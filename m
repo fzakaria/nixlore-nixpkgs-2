@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] usbrelay: init at 0.9
-Date: Wed, 30 Mar 2022 00:00:49 +0000
-Message-ID: <166321.rc838001303@nixpkgs.nixlore.dev>
+Date: Wed, 30 Mar 2022 00:00:55 +0000
+Message-ID: <166321.rc838001360@nixpkgs.nixlore.dev>
 In-Reply-To: <166321.patch.6a5b83906950@nixpkgs.nixlore.dev>
 References: <166321@nixpkgs.nixlore.dev> <166321.patch.6a5b83906950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166321#discussion_r838001303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166321#discussion_r838001360
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/linux/usbrelay/default.nix b/pkgs/os-specific/linux/usbrelay/default.nix
 > @@ -0,0 +1,33 @@
 > [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "usbrelay";
+> +  version = "0.9";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "darrylb123";
 > +    repo = "usbrelay";
 > +    rev = "${version}";
-> +    sha256 = "sha256-bxME4r5W5bZKxMZ/Svi1EenqHKVWIjU6iiKaM8U6lmA=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +  ];
-> +
 
 ```suggestion
+    rev = version;
 ```
