@@ -1,19 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] gotify-desktop: 1.2.0 -> 1.3.1
-Date: Wed, 30 Mar 2022 04:07:41 +0000
-Message-ID: <166294.r925490568@nixpkgs.nixlore.dev>
-In-Reply-To: <166294@nixpkgs.nixlore.dev>
-References: <166294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: init at 1.1.0-alpha.7
+Date: Wed, 30 Mar 2022 04:07:49 +0000
+Message-ID: <166358.c1082599379@nixpkgs.nixlore.dev>
+In-Reply-To: <166358@nixpkgs.nixlore.dev>
+References: <166358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166294#pullrequestreview-925490568
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166358#issuecomment-1082599379
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Oh, oops, I totally missed that https://github.com/NixOS/nixpkgs/pull/143134 already exists.
 
-LGTM.
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Closing in favor of that one, it's better.
