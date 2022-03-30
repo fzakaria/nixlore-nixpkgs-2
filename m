@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] python3.pkgs.twisted: 21.7.0 -> 22.2.0
-Date: Wed, 30 Mar 2022 02:40:10 +0000
-Message-ID: <165706.closed.1648608010@nixpkgs.nixlore.dev>
-In-Reply-To: <165706@nixpkgs.nixlore.dev>
-References: <165706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] z3: init 4.8.15, 4.7.1
+Date: Wed, 30 Mar 2022 03:48:47 +0000
+Message-ID: <165730.c1082591563@nixpkgs.nixlore.dev>
+In-Reply-To: <165730@nixpkgs.nixlore.dev>
+References: <165730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165706
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165730#issuecomment-1082591563
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I removed 4.6.0 and 4.5.0 from the versions I added, instead opting to keep just the latest version of 4.8 and the last release of 4.7.
+
+Thoughts or suggestions are welcome!
