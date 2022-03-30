@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python3Packages.zarr: 2.11.0 -> 2.11.1
-Date: Wed, 30 Mar 2022 21:55:56 +0000
-Message-ID: <166489.patch.81da4deedbb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.ZODB: 5.6.0 -> 5.7.0
+Date: Wed, 30 Mar 2022 21:55:57 +0000
+Message-ID: <166489.patch.8d5f922a8a08@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/81da4deedbb2e9f935a2a95a4e55fbd5624d34cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/8d5f922a8a08114b048f15d5dfaad76eb593b7ad
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zarr/default.nix | 4 ++--
+ pkgs/development/python-modules/zodb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
-index c943f34c52ef..972bd527ad0f 100644
---- a/pkgs/development/python-modules/zarr/default.nix
-+++ b/pkgs/development/python-modules/zarr/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/development/python-modules/zodb/default.nix b/pkgs/development/python-modules/zodb/default.nix
+index e4f1e403cd97..7c788f7a9f8f 100644
+--- a/pkgs/development/python-modules/zodb/default.nix
++++ b/pkgs/development/python-modules/zodb/default.nix
+@@ -16,11 +16,11 @@
  
  buildPythonPackage rec {
-   pname = "zarr";
--  version = "2.11.0";
-+  version = "2.11.1";
-   disabled = isPy27;
+   pname = "ZODB";
+-  version = "5.6.0";
++  version = "5.7.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-sIc74nr1aQc4+hWOp6gC6uRUkEwzmVBWGFrMWnQltFE=";
-+    sha256 = "sha256-EbYo9C3sNuAUeHnovUcVJLWbI4CUubIePDW+eDmcEV4=";
+-    sha256 = "1zh7rd182l15swkbkm3ib0wgyn16xasdz2mzry8k4lwk6dagnm26";
++    sha256 = "sha256-+kC7wF7NoewkNc0MbdAqE7dphGBVikYENm9qCmhAHNM=";
    };
  
-   nativeBuildInputs = [
+   # remove broken test
