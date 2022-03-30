@@ -1,50 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yubikey-manager broken on macOS
-Date: Wed, 30 Mar 2022 02:27:30 +0000
-Message-ID: <166348.c1082552212@nixpkgs.nixlore.dev>
-In-Reply-To: <166348@nixpkgs.nixlore.dev>
-References: <166348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: update.py version update
+Date: Wed, 30 Mar 2022 02:31:21 +0000
+Message-ID: <166347.c1082555031@nixpkgs.nixlore.dev>
+In-Reply-To: <166347@nixpkgs.nixlore.dev>
+References: <166347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166348#issuecomment-1082552212
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166347#issuecomment-1082555031
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe like so:
+`jetbrains.clion` does not build for me on 553b2f048a98c8432d04dfa38bb3e295d1b1c504:
 
-```patch
-diff --git a/pkgs/tools/misc/yubikey-manager/default.nix b/pkgs/tools/misc/yubikey-manager/default.nix
-index 66fd783a00e..b4e3f7ea50d 100644
---- a/pkgs/tools/misc/yubikey-manager/default.nix
-+++ b/pkgs/tools/misc/yubikey-manager/default.nix
-@@ -1,4 +1,4 @@
--{ python3Packages, fetchFromGitHub, lib, yubikey-personalization, libu2f-host, libusb1, procps }:
-+{ stdenv, python3Packages, fetchFromGitHub, lib, yubikey-personalization, libu2f-host, libusb1, procps }:
- 
- python3Packages.buildPythonPackage rec {
-   pname = "yubikey-manager";
-@@ -12,11 +12,17 @@ python3Packages.buildPythonPackage rec {
-     sha256 = "sha256-OszXOu/NhoX4WutsT4Z1LsY54KTOWRKt13yDo2fzDbA=";
-   };
- 
--  postPatch = ''
-+  postPatch = let
-+    pkill = if stdenv.isDarwin then
-+      "/usr/bin/pkill"
-+    else
-+      "${procps}/bin/pkill";
-+  in
-+  ''
-     substituteInPlace pyproject.toml \
-       --replace 'cryptography = "^2.1 || ^3.0"' 'cryptography = "*"'
-     substituteInPlace "ykman/pcsc/__init__.py" \
--      --replace 'pkill' '${procps}/bin/pkill'
-+      --replace 'pkill' '${pkill}'
-   '';
- 
-   nativeBuildInputs = with python3Packages; [ poetry-core ];
+```
+/nix/store/lkk0hf9h4x85mb4lrsf2sh25qm2i4n18-stdenv-linux/setup: line 87: cd: /nix/store/k7xlbwn1sq4is45spnpydc3waq1mphf7-clion-2021.3.4/clion-2021.3.4: No such file or directory
 ```
 
-cc @Lassulus @pinpox @benley
+I think #166320 is probably still needed.
