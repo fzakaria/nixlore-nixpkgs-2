@@ -1,15 +1,17 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.pyqldb: init at 3.2.2
-Date: Wed, 30 Mar 2022 10:38:05 +0000
-Message-ID: <165871.c1082928930@nixpkgs.nixlore.dev>
-In-Reply-To: <165871@nixpkgs.nixlore.dev>
-References: <165871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: apply toPythonApplication
+Date: Wed, 30 Mar 2022 11:55:45 +0000
+Message-ID: <165906.c1083047332@nixpkgs.nixlore.dev>
+In-Reply-To: <165906@nixpkgs.nixlore.dev>
+References: <165906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165871#issuecomment-1082928930
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165906#issuecomment-1083047332
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have now updated the PR with separate commits for each package as well as using `preCheck` and `pytestFlagsArray` in order to execute the tests and still use the default `pytestCheckPhase` definition.
+This PR breaks downstream `poetry2nix` usage involving some of the `mkdocs-*` plugin packages.
+
+Can we revert this change? It doesn't seem necessary.
