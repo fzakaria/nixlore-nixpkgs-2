@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.watchgod: 0.7 -> 0.8.1
-Date: Wed, 30 Mar 2022 21:55:52 +0000
-Message-ID: <166489.patch.d47d2c0bc3f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.websocket-client: 1.3.1 -> 1.3.2
+Date: Wed, 30 Mar 2022 21:55:53 +0000
+Message-ID: <166489.patch.904134e694b6@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/d47d2c0bc3f427f3932c957fbc9c9728a6a96a77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/904134e694b6dc14cf0d0c764393e6e2a9f8690a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/watchgod/default.nix | 4 ++--
+ pkgs/development/python-modules/websocket-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/watchgod/default.nix b/pkgs/development/python-modules/watchgod/default.nix
-index 5bb842586422..a9e6a6ae099f 100644
---- a/pkgs/development/python-modules/watchgod/default.nix
-+++ b/pkgs/development/python-modules/watchgod/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
+index 37d926e50555..42d15476ff88 100644
+--- a/pkgs/development/python-modules/websocket-client/default.nix
++++ b/pkgs/development/python-modules/websocket-client/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "watchgod";
--  version = "0.7";
-+  version = "0.8.1";
+   pname = "websocket-client";
+-  version = "1.3.1";
++  version = "1.3.2";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0aagm0n5fkpzdsfgl0r21gkz5qaicgq3f4rqz2fdvsgbn1i0s528";
-+    sha256 = "sha256-wS0V8999EedAcE5FOYJ3918dePRq1Zyp11Bb/YuNMIY=";
+-    sha256 = "sha256-YninUGU5VBgoP4h958O+r7OqaNraXKy+SyFOjSbaSZs=";
++    sha256 = "sha256-ULIdsAWPepU9Z8wERb5LlI1/wZbsvrgIPWjZRijkq/Y=";
    };
  
-   # no tests in release
+   propagatedBuildInputs = [
