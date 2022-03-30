@@ -1,89 +1,48 @@
-From: "Jacek Galowicz" <jacek@galowicz.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnet: v1.2-rc3 -> v1.2
-Date: Wed, 30 Mar 2022 09:21:38 +0000
-Message-ID: <166391.patch.ae01da1bb2de@nixpkgs.nixlore.dev>
-In-Reply-To: <166391@nixpkgs.nixlore.dev>
-References: <166391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] various GNOME packages: fix build with meson 0.61
+Date: Wed, 30 Mar 2022 09:25:20 +0000
+Message-ID: <166392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166391/commits/ae01da1bb2de5b28c25ba3a4bb9a425a3d730afc
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166392
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libnet/default.nix | 20 +++++++++----
- .../libraries/libnet/fix-includes.patch       | 29 -------------------
- 2 files changed, 14 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/development/libraries/libnet/fix-includes.patch
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libnet/default.nix b/pkgs/development/libraries/libnet/default.nix
-index cb3375708df1..af3c7f82aefa 100644
---- a/pkgs/development/libraries/libnet/default.nix
-+++ b/pkgs/development/libraries/libnet/default.nix
-@@ -1,15 +1,23 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool }:
- 
- stdenv.mkDerivation rec {
-   pname = "libnet";
--  version = "1.2-rc3";
-+  version = "1.2";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/libnet-dev/${pname}-${version}.tar.gz";
--    sha256 = "0qsapqa7dzq9f6lb19kzilif0pj82b64fjv5bq086hflb9w81hvj";
-+  src = fetchFromGitHub {
-+    owner = "sam-github";
-+    repo = "libnet";
-+    rev = "v${version}";
-+    sha256 = "sha256-Y/wd9c4whUbfpvWvKzJV6vJN3AlA14XBejchRG6wBc4=";
-   };
- 
--  patches = [ ./fix-includes.patch ];
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    libtool
-+  ];
-+
-+  preConfigure = "./autogen.sh";
- 
-   meta = with lib; {
-     homepage = "https://github.com/sam-github/libnet";
-diff --git a/pkgs/development/libraries/libnet/fix-includes.patch b/pkgs/development/libraries/libnet/fix-includes.patch
-deleted file mode 100644
-index 5eb86bc37b79..000000000000
---- a/pkgs/development/libraries/libnet/fix-includes.patch
-+++ /dev/null
-@@ -1,29 +0,0 @@
----- libnet-1.1.6.orig/src/libnet_link_linux.c
--+++ libnet-1.1.6/src/libnet_link_linux.c
--@@ -30,26 +30,15 @@
-- #include <sys/time.h>
-- 
-- #include <net/if.h>
---#if (__GLIBC__)
-- #include <netinet/if_ether.h>
-- #include <net/if_arp.h>
---#else
---#include <linux/if_arp.h>
---#include <linux/if_ether.h>
---#endif
-- 
-- #if (HAVE_PACKET_SOCKET)
-- #ifndef SOL_PACKET
-- #define SOL_PACKET 263
-- #endif  /* SOL_PACKET */
---#if __GLIBC__ >= 2 && __GLIBC_MINOR >= 1
-- #include <netpacket/packet.h>
-- #include <net/ethernet.h>     /* the L2 protocols */
---#else
---#include <asm/types.h>
---#include <linux/if_packet.h>
---#include <linux/if_ether.h>   /* The L2 protocols */
---#endif
-- #endif  /* HAVE_PACKET_SOCKET */
-- 
-- #include "../include/libnet.h"
+https://hydra.nixos.org/eval/1751498?filter=aarch64-linux&compare=1751214&full=1#tabs-now-fail
+
+No new release so far
+
+  - https://repology.org/project/devhelp/versions
+  - https://repology.org/project/gnome-books/versions
+  - https://repology.org/project/gnome-screenshot/versions
+  - https://repology.org/project/gnome-2048/versions
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166392
+base-commit: 6a079dad158f0331e866da8d1da443065deba6fa
