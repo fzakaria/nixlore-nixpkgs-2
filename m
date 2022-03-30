@@ -1,54 +1,67 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] dhcp: make client and relay component optional
-Date: Wed, 30 Mar 2022 19:08:48 +0000
-Message-ID: <166456.patch.a2c379d4b6df@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] networkmanager: remove dhcp and pass dhcpcd instead
+Date: Wed, 30 Mar 2022 19:08:49 +0000
+Message-ID: <166456.patch.a31f123c1cb6@nixpkgs.nixlore.dev>
 In-Reply-To: <166456@nixpkgs.nixlore.dev>
 References: <166456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166456/commits/a2c379d4b6df39bb5a0355bb4bb68cc3f75f4cc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166456/commits/a31f123c1cb68e107f54d1a54500de6ba8b9b0ef
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and mark the package with knownVulnerabilities when they are enabled.
-
-Closes: #163472
+The ISC DHCP client has reached its end of life.
 ---
- pkgs/tools/networking/dhcp/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ nixos/modules/services/networking/networkmanager.nix | 3 +--
+ pkgs/tools/networking/networkmanager/default.nix     | 8 ++++----
+ 2 files changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
-index b2d33d0fe3ee..1d1a01d17cfa 100644
---- a/pkgs/tools/networking/dhcp/default.nix
-+++ b/pkgs/tools/networking/dhcp/default.nix
-@@ -1,6 +1,10 @@
- { stdenv, fetchurl, fetchpatch, perl, file, nettools, iputils, iproute2, makeWrapper
- , coreutils, gnused, openldap ? null
- , buildPackages, lib
-+
-+# client and relay are end of life, remove after 4.4.3
-+, withClient ? false
-+, withRelay ? false
- }:
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index 7a9d9e5428a7..f14eea50ada7 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -237,7 +237,7 @@ in {
+       };
  
- stdenv.mkDerivation rec {
-@@ -63,6 +67,10 @@ stdenv.mkDerivation rec {
-         --replace /sbin/ip ${iproute2}/sbin/ip
-       wrapProgram "$out/sbin/dhclient-script" --prefix PATH : \
-         "${nettools}/bin:${nettools}/sbin:${iputils}/bin:${coreutils}/bin:${gnused}/bin"
-+    '' + lib.optionalString (!withClient) ''
-+      rm $out/sbin/{dhclient,dhclient-script,.dhclient-script-wrapped}
-+    '' + lib.optionalString (!withRelay) ''
-+      rm $out/sbin/dhcrelay
-     '';
+       dhcp = mkOption {
+-        type = types.enum [ "dhclient" "dhcpcd" "internal" ];
++        type = types.enum [ "dhcpcd" "internal" ];
+         default = "internal";
+         description = ''
+           Which program (or internal library) should be used for DHCP.
+@@ -497,7 +497,6 @@ in {
+       "d /etc/ipsec.d 0700 root root -"
+       "d /var/lib/NetworkManager-fortisslvpn 0700 root root -"
  
-   preConfigure =
-@@ -89,5 +97,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.isc.org/dhcp/";
-     license = licenses.mpl20;
-     platforms = platforms.unix;
-+    knownVulnerabilities = lib.optional (withClient || withRelay) "The client and relay component of the dhcp package have reached their end of life";
-   };
- }
+-      "d /var/lib/dhclient 0755 root root -"
+       "d /var/lib/misc 0755 root root -" # for dnsmasq.leases
+     ];
+ 
+diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+index 2c984da87377..86195ba86923 100644
+--- a/pkgs/tools/networking/networkmanager/default.nix
++++ b/pkgs/tools/networking/networkmanager/default.nix
+@@ -12,7 +12,7 @@
+ , polkit
+ , gnutls
+ , ppp
+-, dhcp
++, dhcpcd
+ , iptables
+ , nftables
+ , python3
+@@ -96,9 +96,9 @@ stdenv.mkDerivation rec {
+     "-Dresolvconf=${openresolv}/bin/resolvconf"
+ 
+     # DHCP clients
+-    "-Ddhclient=${dhcp}/bin/dhclient"
+-    # Upstream prefers dhclient, so don't add dhcpcd to the closure
+-    "-Ddhcpcd=no"
++    # ISC DHCP client has reached it's end of life, so stop using it
++    "-Ddhclient=no"
++    "-Ddhcpcd=${dhcpcd}/bin/dhcpcd"
+     "-Ddhcpcanon=no"
+ 
+     # Miscellaneous
