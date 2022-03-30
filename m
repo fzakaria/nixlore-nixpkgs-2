@@ -1,15 +1,18 @@
-From: "felix-ulonska" <felix-ulonska@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into master
-Date: Wed, 30 Mar 2022 23:41:20 +0000
-Message-ID: <166498.patch.298d432ad3c1@nixpkgs.nixlore.dev>
-In-Reply-To: <166498@nixpkgs.nixlore.dev>
-References: <166498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] boost17x: 1.77 -> 1.78
+Date: Wed, 30 Mar 2022 23:49:39 +0000
+Message-ID: <166445.c1083793584@nixpkgs.nixlore.dev>
+In-Reply-To: <166445@nixpkgs.nixlore.dev>
+References: <166445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166498/commits/298d432ad3c18e97a59dd5d718882b940f255538
-X-GitHub-Login: felix-ulonska
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166445#issuecomment-1083793584
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 298d432ad3c18e97a59dd5d718882b940f255538 is a merge and has no patch of its own.]
+Thanks for your contribution.
+Some notes: This should go to staging, because it rebuilds >5k packages. Also, the commit messages don't follow CONTRIBUTING.md, I think.
+
+For how to change the target branch to staging _without spamming a bunch of people_, maybe check #166472 or CONTRIBUTING.md, once it's merged.
