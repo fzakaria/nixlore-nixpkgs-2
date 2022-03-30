@@ -1,43 +1,66 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.11] element{-desktop,}: 1.10.7 -> 1.10.8
-Date: Wed, 30 Mar 2022 02:22:31 +0000
-Message-ID: <166352@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] apacheHttpd: 2.4.52 -> 2.4.53
+Date: Wed, 30 Mar 2022 02:22:32 +0000
+Message-ID: <166351.patch.165cec176d7f@nixpkgs.nixlore.dev>
+In-Reply-To: <166351@nixpkgs.nixlore.dev>
+References: <166351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166351/commits/165cec176d7f45e0a1a4758f9b9811426e97ec29
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c223b63439ce7ddb5ac36138c03ba306794a9e1)
+https://downloads.apache.org/httpd/CHANGES_2.4.53
 
-###### Description of changes
+Migrating to pcre2 was recommended in the release notes, since pcre 8.x
+is over 20 years old and has now reached its end of life.
 
-Closes #164548
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: CVE-2022-23943, CVE-2022-22721, CVE-2022-22720, CVE-2022-22719
+(cherry picked from commit 6bf333697510da981f3c641b38c0fdbf97c4b252)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166352
-base-commit: b07247a380c87e2db2b75966313074ccbc9fd4a0
+ pkgs/servers/http/apache-httpd/2.4.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+index 56d66a2e99cf..d72dcb9170b5 100644
+--- a/pkgs/servers/http/apache-httpd/2.4.nix
++++ b/pkgs/servers/http/apache-httpd/2.4.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, perl, zlib, apr, aprutil, pcre, libiconv, lynx
++{ lib, stdenv, fetchurl, perl, zlib, apr, aprutil, pcre2, libiconv, lynx, which
+ , nixosTests
+ , proxySupport ? true
+ , sslSupport ? true, openssl
+@@ -11,17 +11,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "apache-httpd";
+-  version = "2.4.52";
++  version = "2.4.53";
+ 
+   src = fetchurl {
+     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
+-    sha256 = "sha256-ASf33El+mYPpxRR0vtdeRWB/L4cKdnWobckK9tVy9ck=";
++    sha256 = "sha256-0LvREhpXtfKm/5LXuW+AUMWkXT8U2xGPZJedUlhY22M=";
+   };
+ 
+   # FIXME: -dev depends on -doc
+   outputs = [ "out" "dev" "man" "doc" ];
+   setOutputFlags = false; # it would move $out/modules, etc.
+ 
++  nativeBuildInputs = [ which ];
++
+   buildInputs = [ perl ] ++
+     lib.optional brotliSupport brotli ++
+     lib.optional sslSupport openssl ++
+@@ -42,7 +44,7 @@ stdenv.mkDerivation rec {
+     "--with-apr=${apr.dev}"
+     "--with-apr-util=${aprutil.dev}"
+     "--with-z=${zlib.dev}"
+-    "--with-pcre=${pcre.dev}"
++    "--with-pcre=${pcre2.dev}/bin/pcre2-config"
+     "--disable-maintainer-mode"
+     "--disable-debugger-mode"
+     "--enable-mods-shared=all"
