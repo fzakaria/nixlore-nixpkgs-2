@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.stripe: 2.68.0 -> 2.69.0
-Date: Wed, 30 Mar 2022 05:38:46 +0000
-Message-ID: <166370.patch.eedeae90ae52@nixpkgs.nixlore.dev>
-In-Reply-To: <166370@nixpkgs.nixlore.dev>
-References: <166370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.hepunits: init at 2.2.0
+Date: Wed, 30 Mar 2022 05:43:43 +0000
+Message-ID: <166299.rc838138509@nixpkgs.nixlore.dev>
+In-Reply-To: <166299.rc837997402@nixpkgs.nixlore.dev>
+References: <166299@nixpkgs.nixlore.dev> <166299.rc837997402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166370/commits/eedeae90ae52551706b44532ed3053391166cf7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166299#discussion_r838138509
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stripe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/particle/default.nix b/pkgs/development/python-modules/particle/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    deprecated
+> +    hepunits
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytestCheckHook
+> +    pytest-benchmark
+> +    pytest-cov
 
-diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
-index 04adc9721f98..cfefdbda6a48 100644
---- a/pkgs/development/python-modules/stripe/default.nix
-+++ b/pkgs/development/python-modules/stripe/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "stripe";
--  version = "2.68.0";
-+  version = "2.69.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-X3lYAxM/KlC4NjBJrq/4Gze37wpcVKTA11VaQRpAt68=";
-+    hash = "sha256-iDB4/FvTc34dBYDDAIMjxYbaNreuhHmle40WE0DTy58=";
-   };
- 
-   propagatedBuildInputs = [
+> we don't want to use resources for benchmarks or generate cov reports.
+
+But otherwise the build fails:
+
+```
+         > ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]
+         > __main__.py: error: unrecognized arguments: --benchmark-disable
+         >   inifile: /build/particle-0.20.1/pyproject.toml
+         >   rootdir: /build/particle-0.20.1
+```
