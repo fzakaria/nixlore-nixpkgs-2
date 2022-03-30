@@ -1,41 +1,46 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virt-viewer: fix build with meson 0.61
-Date: Wed, 30 Mar 2022 11:49:17 +0000
-Message-ID: <166407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virt-viewer: fix build with meson 0.61
+Date: Wed, 30 Mar 2022 11:49:18 +0000
+Message-ID: <166407.patch.32d1e6082c97@nixpkgs.nixlore.dev>
+In-Reply-To: <166407@nixpkgs.nixlore.dev>
+References: <166407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166407/commits/32d1e6082c970058ad9035fa5d2bfc339b6254f7
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://hydra.nixos.org/build/171061736/nixlog/1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166407
-base-commit: f809e76e83ef12b8ed9377aa3012d1d8a2c7ce3f
+ .../virtualization/virt-viewer/default.nix             | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/virt-viewer/default.nix b/pkgs/applications/virtualization/virt-viewer/default.nix
+index 86474da9ee61..95909e36d0c0 100644
+--- a/pkgs/applications/virtualization/virt-viewer/default.nix
++++ b/pkgs/applications/virtualization/virt-viewer/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , bash-completion
+ , fetchurl
++, fetchpatch
+ , gdbm ? null
+ , glib
+ , gsettings-desktop-schemas
+@@ -43,6 +44,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-pD+iMlxMHHelyMmAZaww7wURohrJjlkPIjQIabrZq9A=";
+   };
+ 
++  patches = [
++    # Fix build with meson 0.61
++    # https://gitlab.com/virt-viewer/virt-viewer/-/merge_requests/117
++    (fetchpatch {
++      url = "https://gitlab.com/virt-viewer/virt-viewer/-/commit/ed19e51407bee53988878a6ebed4e7279d00b1a1.patch";
++      sha256 = "sha256-3AbnkbhWOh0aNjUkmVoSV/9jFQtvTllOr7plnkntb2o=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     glib
+     intltool
