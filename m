@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dconf-editor: Respect NIX_GSETTINGS_OVERRIDES_DIR variable
-Date: Wed, 30 Mar 2022 09:36:56 +0000
-Message-ID: <166211.merged.1648633016@nixpkgs.nixlore.dev>
-In-Reply-To: <166211@nixpkgs.nixlore.dev>
-References: <166211@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python39Packages.mock:_remove_no_longer_require?= =?utf-8?q?d_dependencies,_enable=E2=80=A6?=
+Date: Wed, 30 Mar 2022 09:37:59 +0000
+Message-ID: <166324.c1082848574@nixpkgs.nixlore.dev>
+In-Reply-To: <166324@nixpkgs.nixlore.dev>
+References: <166324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166211
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166324#issuecomment-1082848574
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 645796c0cb544431c0ee3bfad48f12bf9867bd78.
+@ofborg eval
+@ofborg build python3Packages.mock
