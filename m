@@ -1,27 +1,21 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.pyqldb: init at 3.2.2
-Date: Wed, 30 Mar 2022 21:48:37 +0000
-Message-ID: <165871.rc838995738@nixpkgs.nixlore.dev>
-In-Reply-To: <165871.rc838686109@nixpkgs.nixlore.dev>
-References: <165871@nixpkgs.nixlore.dev> <165871.rc838686109@nixpkgs.nixlore.dev>
+Subject: Re: nvidia udev process fails
+Date: Wed, 30 Mar 2022 21:53:37 +0000
+Message-ID: <165719.c1083662845@nixpkgs.nixlore.dev>
+In-Reply-To: <165719@nixpkgs.nixlore.dev>
+References: <165719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165871#discussion_r838995738
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165719#issuecomment-1083662845
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ionhash/default.nix b/pkgs/development/python-modules/ionhash/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    substituteInPlace setup.py --replace "'pytest-runner'," ""
-> +  '';
-> +
-> +  propagatedBuildInputs = [ amazon-ion six ];
-> +
-> +  checkInputs = [ pytestCheckHook ];
+I've got some cleanup commit(s): https://github.com/colemickens/nixpkgs/commits/cmpkgs
 
-I made a PR and went for the fetchpatch solution. Let me know if you prefer a patch in this repo instead.
+ctrl-f "nvidia". I've got a lot of cleanups in progress.
+
+I still have flickering (I think it's a sway issue) but no crashing and actually, I somehow fixed EGL+Xwayland.
+
+I'm not sure what you're experiencing though -- at least, I can't imagine why a failing udev rule would just cause gnome to crash. For the most part these rules seem to be setting permission on hotPLUG rather than unplug. But, I just got it to quiet down, I didn't investigate super thoroughly.
