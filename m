@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disper: remove
-Date: Wed, 30 Mar 2022 23:08:19 +0000
-Message-ID: <164753.merged.1648681699@nixpkgs.nixlore.dev>
-In-Reply-To: <164753@nixpkgs.nixlore.dev>
-References: <164753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjk: update and add Jedi Outcast output
+Date: Wed, 30 Mar 2022 23:50:05 +0000
+Message-ID: <165037.c1083794214@nixpkgs.nixlore.dev>
+In-Reply-To: <165037@nixpkgs.nixlore.dev>
+References: <165037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164753
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165037#issuecomment-1083794214
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2035fe0ec8f5dcb5e8c2e69798c15bf7b14d6dbd.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/796
