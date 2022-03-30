@@ -1,42 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SDAChess" <SDAChess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pluto: 5.6.0 -> 5.7.0
-Date: Wed, 30 Mar 2022 20:30:45 +0000
-Message-ID: <166466.patch.04283b5b08fd@nixpkgs.nixlore.dev>
-In-Reply-To: <166466@nixpkgs.nixlore.dev>
-References: <166466@nixpkgs.nixlore.dev>
+Subject: Cannot execute dotnet generated binary files on NixOS
+Date: Wed, 30 Mar 2022 20:32:39 +0000
+Message-ID: <166467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166466/commits/04283b5b08fdbbe92a086010bf279931256eb59d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166467
+X-GitHub-Login: SDAChess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/pluto/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+When trying to execute dotnet generated binaries, the dotnet linker fails to find the root of the dotnet installation (DOTNET_ROOT).
 
-diff --git a/pkgs/applications/networking/cluster/pluto/default.nix b/pkgs/applications/networking/cluster/pluto/default.nix
-index 1fa4dc161952..4297ec62376d 100644
---- a/pkgs/applications/networking/cluster/pluto/default.nix
-+++ b/pkgs/applications/networking/cluster/pluto/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "pluto";
--  version = "5.6.0";
-+  version = "5.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "FairwindsOps";
-     repo = "pluto";
-     rev = "v${version}";
--    sha256 = "0nr8h8vg8ifgibgw80rs4mk63bj3qhmd37lfjc89iyml4g6p9mwr";
-+    sha256 = "sha256-/H8/wpDqlo96qb6QBIxpIGMv6VtK/nn/GwozIJjZyNY=";
-   };
- 
--  vendorSha256 = "08x5mzypg66s54apkd7hhj6bi5pgbch9if2dbr58ksd3arkji2pv";
-+  vendorSha256 = "sha256-jPVlHyKZ1ygF08OypXOMzHBfb2z5mhg5B8zJmAcQbLk=";
- 
-   ldflags = [
-     "-w" "-s"
+### Steps To Reproduce
+
+Create the following files:
+Test.csproj
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+            <OutputType>Exe</OutputType>
+            <TargetFramework>net5.0</TargetFramework>
+    </PropertyGroup>
+
+</Project>
+```
+Program.cs
+```csharp
+using System;
+
+class TestClass
+{
+    static void Main(string[] args)
+    {
+        Console.WriteLine(args.Length);
+    }
+}
+```
+Execute ```dotnet build``` to compile the "project".
+
+Executing ``dotnet run`` works fine but ``./bin/Debug/net5.0/Test`` crashes with the following error:
+```
+A fatal error occurred. The required library libhostfxr.so could not be found.
+If this is a self-contained application, that library should exist in [/tmp/test/bin/Debug/net5.0/].
+If this is a framework-dependent application, install the runtime in the global location [/usr/share/dotnet] or use the DOTNET_ROOT environment variable to specify the runtime location or register the runtime location in [/etc/dotnet/install_location].
+
+The .NET runtime can be found at:
+  - https://aka.ms/dotnet-core-applaunch?missing_runtime=true&arch=x64&rid=nixos.21.11-x64&apphost_version=5.0.12
+```
+Setting the ``DOTNET_ROOT`` environment variable to the path given by ``whereis dotnet`` fixes the issue.
+
+### Additional context
+I tested this on ``dotnet-sdk_5`` and ``dotnet-sdk_6`` packages and both have the same issue.
+
+### Notify maintainers
+
+Hello, @kuznero :wave:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166467
