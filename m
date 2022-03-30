@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.phonemizer: 3.0.1 -> 3.1.1
-Date: Wed, 30 Mar 2022 21:55:05 +0000
-Message-ID: <166489.patch.4bc65503c695@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.prettytable: 3.1.1 -> 3.2.0
+Date: Wed, 30 Mar 2022 21:55:06 +0000
+Message-ID: <166489.patch.23955a0d8e0e@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/4bc65503c6959509200013f67c6076f52726107e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/23955a0d8e0e06b108cd52f6e320ff926cc2bae1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/phonemizer/default.nix | 4 ++--
+ pkgs/development/python-modules/prettytable/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/phonemizer/default.nix b/pkgs/development/python-modules/phonemizer/default.nix
-index 29f7266b6910..88bb69e9952f 100644
---- a/pkgs/development/python-modules/phonemizer/default.nix
-+++ b/pkgs/development/python-modules/phonemizer/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/prettytable/default.nix b/pkgs/development/python-modules/prettytable/default.nix
+index 25d22c2c5a2f..7c4afe4a7284 100644
+--- a/pkgs/development/python-modules/prettytable/default.nix
++++ b/pkgs/development/python-modules/prettytable/default.nix
+@@ -10,11 +10,11 @@
  
- buildPythonApplication rec {
-   pname = "phonemizer";
--  version = "3.0.1";
-+  version = "3.1.1";
+ buildPythonPackage rec {
+   pname = "prettytable";
+-  version = "3.1.1";
++  version = "3.2.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1b4ea53b8da9a156361dff1d0c04ac1a8e65e6966d1cb9a8147c200960b32296";
-+    sha256 = "sha256-PWVK0NLVa0Rx1xyUyQF2/RvUo3/geskn53FcEv0Jr0c=";
+-    sha256 = "sha256-Q8niMnLKJT0Diudv463eiXlOkuf8qy3fW5SzhkLvTyE=";
++    sha256 = "sha256-rn2WxkEAVD3GFmK0CijzsDwPlKUD7RIcb8ongsWBb4E=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ setuptools-scm ];
