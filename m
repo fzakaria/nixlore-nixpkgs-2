@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tinywrkb" <tinywrkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klee: build with klee-uclibc
-Date: Sun, 27 Mar 2022 11:36:16 +0000
-Message-ID: <156413.merged.1648380976@nixpkgs.nixlore.dev>
-In-Reply-To: <156413@nixpkgs.nixlore.dev>
-References: <156413@nixpkgs.nixlore.dev>
+Subject: Re: Noto-fonts-cjk variable font doesn't work in gedit
+Date: Wed, 30 Mar 2022 23:46:27 +0000
+Message-ID: <156131.c1083788915@nixpkgs.nixlore.dev>
+In-Reply-To: <156131@nixpkgs.nixlore.dev>
+References: <156131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156413
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156131#issuecomment-1083788915
+X-GitHub-Login: tinywrkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d63d0891b8dc4c057df8a0999aa8b4a7448616f.
+Not a NixOS user, but I also hit this issue. This seems to be related to HarfBuzz, and it looks like it's fixed in ~~4.0.0~~ 3.3.0, commit da7dba0002616eab73b7dd1621274992ce6eb2aa.  
+Be aware that even if fixed for the system, it will be still broken for everything else that brings its own broken libharfbuzz.  
+I create an MR for Flatpak, so hopefully it will be soon fixed there, but good luck with AppImages, I expect that they will be broken for a while.
