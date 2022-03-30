@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glslViewer: 1.6.8 -> 2.0.5
-Date: Wed, 30 Mar 2022 01:24:05 +0000
-Message-ID: <164489.r925402125@nixpkgs.nixlore.dev>
-In-Reply-To: <164489@nixpkgs.nixlore.dev>
-References: <164489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: fix certificate validation with modified gnutls options
+Date: Wed, 30 Mar 2022 02:50:55 +0000
+Message-ID: <164134.merged.1648608655@nixpkgs.nixlore.dev>
+In-Reply-To: <164134@nixpkgs.nixlore.dev>
+References: <164134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164489#pullrequestreview-925402125
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164134
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-21.11 as ba93b1d8253ed4b359b9e81d10e02c106d3f8b11.
