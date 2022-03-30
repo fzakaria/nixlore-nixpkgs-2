@@ -1,27 +1,53 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] luarocks-nix: bump
-Date: Wed, 30 Mar 2022 10:52:45 +0000
-Message-ID: <166162.rc838403761@nixpkgs.nixlore.dev>
-In-Reply-To: <166162.rc837866083@nixpkgs.nixlore.dev>
-References: <166162@nixpkgs.nixlore.dev> <166162.rc837866083@nixpkgs.nixlore.dev>
+Subject: python3Packages.pytorchWithCuda: uses unsupported cudatoolkit 10.1
+Date: Wed, 30 Mar 2022 10:55:36 +0000
+Message-ID: <166403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166162#discussion_r838403761
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166403
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-> @@ -97,12 +93,12 @@ in
-> [...]
-> -      "-DLIBLUV_LIBRARY=${luvpath}"
-> +      # Don't use downloaded dependencies. At the end of the configurePhase one
-> +      # can spot that cmake says this option was "not used by the project".
-> +      # That's because all dependencies were found and
-> +      # third-party/CMakeLists.txt is not read at all.
->        "-DUSE_BUNDLED=OFF"
->      ]
-> -    ++ optional doCheck "-DBUSTED_PRG=${neovimLuaEnv}/bin/busted"
+### Describe the bug
 
-Tests fail for me even on branch master :/
+Since pytorch 1.10, `pytorchWithCuda` requires cuda `>= 10.2`.
+Currently, `cudatooklit = cudatoolkit_10 = cudatooklit_10_1`.
+
+Build log: [/nix/store/mdz5mgadv4bg86533g4s9i2diixrxl2z-python3.9-pytorch-1.10.2.drv](https://hercules-ci.com/accounts/github/SomeoneSerge/derivations/%2Fnix%2Fstore%2Fmdz5mgadv4bg86533g4s9i2diixrxl2z-python3.9-pytorch-1.10.2.drv?via-job=f5fc6166-1af1-4d2f-ae08-ad09efb62b6b)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+```nix
+with (import ./. {
+  config.allowUnfree = true;
+  config.cudaSupport = true;
+});
+
+mkShell {
+  buildInputs = [
+    python3Packages.pytorch
+  ];
+}
+```
+### Expected behavior
+Pytorch builds
+
+### Additional context
+
+```
+CMake Error at cmake/public/cuda.cmake:42 (message):
+  PyTorch requires CUDA 10.2 or above.
+```
+
+### Notify maintainers
+
+- [cuda-maintainers](https://github.com/orgs/NixOS/teams/cuda-maintainers)
+- @teh
+- @thoughtpolice 
+- @tscholak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166403
