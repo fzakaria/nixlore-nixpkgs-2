@@ -1,41 +1,58 @@
-From: "mstarzyk" <mstarzyk@users.noreply.github.com>
+From: "Maciek Starzyk" <mstarzyk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tab: 9.0 -> 9.1
-Date: Wed, 30 Mar 2022 20:35:59 +0000
-Message-ID: <166470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tab: 9.0 -> 9.1
+Date: Wed, 30 Mar 2022 20:36:00 +0000
+Message-ID: <166470.patch.aaf2098a361e@nixpkgs.nixlore.dev>
+In-Reply-To: <166470@nixpkgs.nixlore.dev>
+References: <166470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166470/commits/aaf2098a361e5fd9798fee31c2a7e485720b0ad1
 X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changelog for tab 9.1](https://github.com/ivan-tkatchev/tab/releases/tag/9.1)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166470
-base-commit: 0a2ae8bc533dc4320f8460949ec154398800fb09
+ pkgs/tools/text/tab/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/text/tab/default.nix b/pkgs/tools/text/tab/default.nix
+index 18d3e3d004ad..b70171e2908c 100644
+--- a/pkgs/tools/text/tab/default.nix
++++ b/pkgs/tools/text/tab/default.nix
+@@ -1,24 +1,20 @@
+ { lib, stdenv, fetchFromGitHub, python3 }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "9.0";
++  version = "9.1";
+   pname = "tab";
+ 
+   src = fetchFromGitHub {
+     owner = "ivan-tkatchev";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-2keVGPRYV2KCeJ+LgAcl74cjW5wvp6Rmy7VNMtdliBE=";
++    sha256 = "sha256-AhgWeV/ojB8jM16A5ggrOD1YjWfRVcoQbkd3S2bgdyE=";
+   };
+ 
+   checkInputs = [ python3 ];
+ 
+   doCheck = !stdenv.isDarwin;
+ 
+-  preCheck = ''
+-    substituteInPlace Makefile --replace "python2 go2.py" "python go.py"
+-  '';
+-
+   checkTarget = "test";
+ 
+   installPhase = ''
+@@ -32,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Programming language/shell calculator";
+-    homepage    = "https://tkatchev.bitbucket.io/tab/";
++    homepage    = "http://tab-lang.xyz";
+     license     = licenses.boost;
+     maintainers = with maintainers; [ mstarzyk ];
+     platforms   = with platforms; unix;
