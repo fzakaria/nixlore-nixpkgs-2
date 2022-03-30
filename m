@@ -1,72 +1,66 @@
-From: "Jacek Galowicz" <jacek@galowicz.de>
+From: "cyber-murmel" <cyber-murmel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jsoncpp: enable static and USING_SECURE_MEMORY
-Date: Wed, 30 Mar 2022 12:55:01 +0000
-Message-ID: <166415.patch.39cda6be9908@nixpkgs.nixlore.dev>
-In-Reply-To: <166415@nixpkgs.nixlore.dev>
-References: <166415@nixpkgs.nixlore.dev>
+Subject: Cross compiling v4l-utils for aarch64 fails
+Date: Wed, 30 Mar 2022 12:55:03 +0000
+Message-ID: <166416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166415/commits/39cda6be9908275bd5daee82818a675547833c3e
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166416
+X-GitHub-Login: cyber-murmel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/jsoncpp/default.nix | 30 +++++++++++++++++--
- 1 file changed, 27 insertions(+), 3 deletions(-)
+### Describe the bug
+Cross compiling v4l-utils for aarch64 fails with
+```
+error: attribute 'runtimeShell' missing, at /nix/store/pzl7yl8kf47lqnnqns8mzr22a3m8w7b8-ce8cbe3.tar.gz/pkgs/top-level/all-packages.nix:745:17
+```
 
-diff --git a/pkgs/development/libraries/jsoncpp/default.nix b/pkgs/development/libraries/jsoncpp/default.nix
-index 9adf509f8aaa..77d49c700030 100644
---- a/pkgs/development/libraries/jsoncpp/default.nix
-+++ b/pkgs/development/libraries/jsoncpp/default.nix
-@@ -1,4 +1,13 @@
--{ lib, stdenv, fetchFromGitHub, cmake, python3, validatePkgConfig, fetchpatch }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, python3
-+, validatePkgConfig
-+, fetchpatch
-+, secureMemory ? false
-+, enableStatic ? stdenv.hostPlatform.isStatic
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "jsoncpp";
-@@ -30,6 +39,10 @@ stdenv.mkDerivation rec {
-     export sourceRoot=${src.name}
-   '';
- 
-+  postPatch = lib.optionalString secureMemory ''
-+    sed -i 's/#define JSONCPP_USING_SECURE_MEMORY 0/#define JSONCPP_USING_SECURE_MEMORY 1/' include/json/version.h
-+  '';
-+
-   # Hack to be able to run the test, broken because we use
-   # CMAKE_SKIP_BUILD_RPATH to avoid cmake resetting rpath on install
-   preBuild = if stdenv.isDarwin then ''
-@@ -42,10 +55,21 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
--    "-DBUILD_STATIC_LIBS=OFF"
-     "-DBUILD_OBJECT_LIBS=OFF"
-     "-DJSONCPP_WITH_CMAKE_PACKAGE=ON"
--  ] ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "-DJSONCPP_WITH_TESTS=OFF";
-+  ]
-+    # the test's won't compile if secureMemory is used because there is no
-+    # comparison operators and conversion functions between
-+    # std::basic_string<..., Json::SecureAllocator<char>> vs.
-+    # std::basic_string<..., [default allocator]>
-+    ++ lib.optional ((stdenv.buildPlatform != stdenv.hostPlatform) || secureMemory) "-DJSONCPP_WITH_TESTS=OFF"
-+    ++ lib.optional (!enableStatic) "-DBUILD_STATIC_LIBS=OFF";
-+
-+  # this is fixed and no longer necessary in 1.9.5 but there they use
-+  # memset_s without switching to a different c++ standard in the cmake files
-+  postInstall = lib.optionalString enableStatic ''
-+    (cd $out/lib && ln -sf libjsoncpp_static.a libjsoncpp.a)
-+  '';
- 
-   meta = with lib; {
-     homepage = "https://github.com/open-source-parsers/jsoncpp";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```shell
+$ nix-build https://github.com/NixOS/nixpkgs/archive/ce8cbe3.tar.gz \ # nixos-unstable Wed, 30 Mar 2022 12:48:45 +0000
+    -A pkgsCross.aarch64-multiplatform.v4l-utils
+```
+
+### Expected behavior
+I expect a `result` symlink to v4l-utils.
+
+### Screenshots
+Cross compilation on an x86 computer:
+![image](https://user-images.githubusercontent.com/30078229/160838535-c9514c92-0e6e-452c-aacb-f4a581a17b09.png)
+
+Native build on aarch64 machine:
+![image](https://user-images.githubusercontent.com/30078229/160838692-07be88e0-fbfe-4fe3-b9c0-b5e872e2e9f5.png)
+
+### Notify maintainers
+@pSub
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.106, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(marble): `"nixos-unstable-22.05pre356180.d5f23787297"`
+ - channels(root): `"nixos-21.11.336673.d89f18a17e5"`
+ - channels(work): `"nixos-unstable-21.11pre328987.c935f5e0add"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.15.29, NixOS, 22.05 (Quokka), 22.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(nixos): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166416
