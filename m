@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.networkx: 2.7 -> 2.7.1
-Date: Wed, 30 Mar 2022 21:54:58 +0000
-Message-ID: <166489.patch.de9747ea71b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.notebook: 6.4.8 -> 6.4.10
+Date: Wed, 30 Mar 2022 21:54:59 +0000
+Message-ID: <166489.patch.8a7fdd4a86b0@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/de9747ea71b8c63d38d0ca76ef6c79b46b1a2061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/8a7fdd4a86b0dadb3c34880f14516cf6765c160f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/networkx/default.nix | 4 ++--
+ pkgs/development/python-modules/notebook/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/networkx/default.nix b/pkgs/development/python-modules/networkx/default.nix
-index c876c0d549dd..140eb9bb24c9 100644
---- a/pkgs/development/python-modules/networkx/default.nix
-+++ b/pkgs/development/python-modules/networkx/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
+index 586257a4f8db..3ead3cf4fe20 100644
+--- a/pkgs/development/python-modules/notebook/default.nix
++++ b/pkgs/development/python-modules/notebook/default.nix
+@@ -27,12 +27,12 @@
+ 
  buildPythonPackage rec {
-   pname = "networkx";
-   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
--  version = "2.7";
-+  version = "2.7.1";
+   pname = "notebook";
+-  version = "6.4.8";
++  version = "6.4.10";
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-7/t9nNXDbh4NM/QqOu9brd5QMFNYJqNn1c9gihcK9RU=";
-+    sha256 = "sha256-0RlLp1Pl7tB83s0dI8XNejx3IJm9jb0v6jZniM9N57o=";
+-    sha256 = "sha256-Hphcncb2eL3/+53GVzBrVGm/pi1z4D906N77920oQxI=";
++    sha256 = "sha256-JAina8YokoOo7s/KZ+KY7IPGfbUaTC4bcT3RgLs56Q4=";
    };
  
-   propagatedBuildInputs = [ decorator setuptools ];
+   LC_ALL = "en_US.utf8";
