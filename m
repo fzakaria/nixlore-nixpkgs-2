@@ -1,38 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.aioguardian: 2022.03.0 -> 2022.03.1
-Date: Wed, 30 Mar 2022 20:56:54 +0000
-Message-ID: <166474.patch.0ae9d39d53fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.idasen: relax voluptuous constraint
+Date: Wed, 30 Mar 2022 20:56:55 +0000
+Message-ID: <166474.patch.1b2e23209f6d@nixpkgs.nixlore.dev>
 In-Reply-To: <166474@nixpkgs.nixlore.dev>
 References: <166474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166474/commits/0ae9d39d53fd5f97cd3cd2a887a55977f0f5faba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166474/commits/1b2e23209f6dac776eae2164e59b51cc750dd310
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioguardian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/idasen/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioguardian/default.nix b/pkgs/development/python-modules/aioguardian/default.nix
-index 8abf19e2713a..baf84ad89f42 100644
---- a/pkgs/development/python-modules/aioguardian/default.nix
-+++ b/pkgs/development/python-modules/aioguardian/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "aioguardian";
--  version = "2022.03.0";
-+  version = "2022.03.1";
- 
-   src = fetchFromGitHub {
-     owner = "bachya";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Dgmef+4KteMMIBqoM+KCosh0yTgaqGHHyO1LguwoDfQ=";
-+    sha256 = "sha256-UiRTyUAoTcohRkTBF5Jvd/uY2zAbHV5z4HC8Oc0QNTs=";
+diff --git a/pkgs/development/python-modules/idasen/default.nix b/pkgs/development/python-modules/idasen/default.nix
+index b0e9b7d57065..231f9e367698 100644
+--- a/pkgs/development/python-modules/idasen/default.nix
++++ b/pkgs/development/python-modules/idasen/default.nix
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "newAM";
+     repo = "idasen";
+     rev = "v${version}";
+-    sha256 = "sha256-s8CnYMUVl2VbGbVxICSaKH5DxTA+NP/zPX1z7vfMqi4=";
++    hash = "sha256-s8CnYMUVl2VbGbVxICSaKH5DxTA+NP/zPX1z7vfMqi4=";
    };
  
-   format = "pyproject";
+   nativeBuildInputs = [
+@@ -39,7 +39,14 @@ buildPythonPackage rec {
+     pytest-asyncio
+   ];
+ 
+-  pythonImportsCheck = [ "idasen" ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'voluptuous = "^0.12"' 'voluptuous = "*"'
++  '';
++
++  pythonImportsCheck = [
++    "idasen"
++  ];
+ 
+   meta = with lib; {
+     description = "Python API and CLI for the ikea IDÅSEN desk";
