@@ -1,34 +1,22 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatoolkit=5F11:_cudatoolkit=5F11=5F6_?= =?utf-8?q?=E2=86=92_cudatoolkit=5F11=5F5?=
-Date: Wed, 30 Mar 2022 06:16:04 +0000
-Message-ID: <166359.c1082664860@nixpkgs.nixlore.dev>
-In-Reply-To: <166359@nixpkgs.nixlore.dev>
-References: <166359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] Mass expanding of platforms from linux to unix
+Date: Wed, 30 Mar 2022 06:18:49 +0000
+Message-ID: <166371.rc838156109@nixpkgs.nixlore.dev>
+In-Reply-To: <166371.patch.ab32ac8a2bb5@nixpkgs.nixlore.dev>
+References: <166371@nixpkgs.nixlore.dev> <166371.patch.ab32ac8a2bb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166359#issuecomment-1082664860
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166371#discussion_r838156109
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/aardvark-dns/default.nix b/pkgs/tools/networking/aardvark-dns/default.nix
+> @@ -21,6 +21,6 @@ rustPlatform.buildRustPackage rec {
+>      homepage = "https://github.com/containers/aardvark-dns";
+>      license = licenses.asl20;
+>      maintainers = with maintainers; [ ] ++ teams.podman.members;
+> -    platforms = platforms.linux;
 
-  3 packages marked as broken and skipped:
-
-- cudnn_8_1_cudatoolkit_11
-- python310Packages.cupy
-- python39Packages.cupy
-
-  10 packages built:
-
-- colmapWithCuda
-- cudatoolkit_11 (cudaPackages.cudatoolkit_11)
-- cudnn_8_3_cudatoolkit_11
-- forge
-- gromacsCudaMpi
-- katagoWithCuda
-- nccl_cudatoolkit_11
-- python310Packages.jaxlibWithCuda
-- python39Packages.jaxlibWithCuda
-- python39Packages.tensorflowWithCuda
+Why?
