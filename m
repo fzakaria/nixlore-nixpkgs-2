@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fix: dvc daemon patch, instantiate env to a copy of os.environ
-Date: Wed, 30 Mar 2022 07:45:06 +0000
-Message-ID: <162505.c1082739769@nixpkgs.nixlore.dev>
+Date: Wed, 30 Mar 2022 07:45:32 +0000
+Message-ID: <162505.r925663942@nixpkgs.nixlore.dev>
 In-Reply-To: <162505@nixpkgs.nixlore.dev>
 References: <162505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162505#issuecomment-1082739769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162505#pullrequestreview-925663942
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- dvc
-- dvc-with-remotes
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
