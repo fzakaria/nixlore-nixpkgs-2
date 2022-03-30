@@ -1,19 +1,31 @@
 From: "putchar" <putchar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: regression: tianocore/edk2 (ovmf uefi) update breaks qemu/kvm vm's
-Date: Wed, 30 Mar 2022 15:06:36 +0000
-Message-ID: <164064.c1083258000@nixpkgs.nixlore.dev>
+Date: Wed, 30 Mar 2022 19:22:08 +0000
+Message-ID: <164064.c1083535060@nixpkgs.nixlore.dev>
 In-Reply-To: <164064@nixpkgs.nixlore.dev>
 References: <164064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164064#issuecomment-1083258000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164064#issuecomment-1083535060
 X-GitHub-Login: putchar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello guys
-I just updated all of my virt config with the latest revision of `nixos-unstable`
-And it seems to be working again.
+i can confirm my machines works with the following declarative configuration
+```nix
+    virtualisation = {
+      libvirtd = {
+        enable = true;
+        qemu = {
+          ovmf.enable = true;
+          ## as of now, with nixpkgs-unstable,
+          ## when i use OVMFFull it doesn't work anymore
+          #ovmf.package = pkgs.OVMFFull;
+          swtpm.enable = true;
+        };
+      };
+    };
+```
 
-Could you check if your config does work on your side ?
+When I use OVMFFull package it is broken
