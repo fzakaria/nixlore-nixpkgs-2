@@ -1,76 +1,38 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.sqlite3EZ: remove at 0.1.0
-Date: Wed, 30 Mar 2022 15:49:04 +0000
-Message-ID: <166434.patch.87711f1112d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.asn1-combinators: disable with OCaml < 4.08
+Date: Wed, 30 Mar 2022 15:49:05 +0000
+Message-ID: <166434.patch.163becf75fdf@nixpkgs.nixlore.dev>
 In-Reply-To: <166434@nixpkgs.nixlore.dev>
 References: <166434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166434/commits/87711f1112d5a88f74a7bb6196c7cc009716025e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166434/commits/163becf75fdff80ad48f86cb84c7067fc2254ea5
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken by a13cdfe520d87db401dd000fbd67cad728162a60
+Fixes build failures introduced by fbac0f4a6d367974be3a8ee015fd403a679a3402
 ---
- .../ocaml-modules/sqlite3EZ/default.nix       | 36 -------------------
- pkgs/top-level/ocaml-packages.nix             |  2 --
- 2 files changed, 38 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/sqlite3EZ/default.nix
+ pkgs/development/ocaml-modules/asn1-combinators/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/sqlite3EZ/default.nix b/pkgs/development/ocaml-modules/sqlite3EZ/default.nix
-deleted file mode 100644
-index 6009eaecce1d..000000000000
---- a/pkgs/development/ocaml-modules/sqlite3EZ/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, ocaml, findlib, ocamlbuild, twt, ocaml_sqlite3 }:
--
--assert lib.versionAtLeast (lib.getVersion ocaml) "3.12";
--
--if lib.versionAtLeast ocaml.version "4.06"
--then throw "sqlite3EZ is not available for OCaml ${ocaml.version}"
--else
--
--stdenv.mkDerivation rec {
--  pname = "ocaml-sqlite3EZ";
--  version = "0.1.0";
--
--  src = fetchFromGitHub {
--    owner = "mlin";
--    repo = "ocaml-sqlite3EZ";
--    rev = "v${version}";
--    sha256 = "sha256-pKysvth0efxJeyJQY2Dnqarg7OtsKyyLnFV/1ZhsfDY=";
--  };
--
--  nativeBuildInputs = [ ocaml findlib ocamlbuild ];
--  buildInputs = [ twt ];
--
--  propagatedBuildInputs = [ ocaml_sqlite3 ];
--
--  strictDeps = true;
--
--  createFindlibDestdir = true;
--
--  meta = with lib; {
--    homepage = "https://github.com/mlin/ocaml-sqlite3EZ";
--    description = "A thin wrapper for sqlite3-ocaml with a simplified interface";
--    license = licenses.mit;
--    maintainers = [ maintainers.vbgl ];
--    platforms = ocaml.meta.platforms or [ ];
--  };
--}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5a4a03fda066..741d22aa3b38 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1297,8 +1297,6 @@ let
+diff --git a/pkgs/development/ocaml-modules/asn1-combinators/default.nix b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
+index 3c8be666b66a..8447c25cd707 100644
+--- a/pkgs/development/ocaml-modules/asn1-combinators/default.nix
++++ b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
+@@ -3,13 +3,11 @@
+ }:
  
-     spelll = callPackage ../development/ocaml-modules/spelll { };
+ buildDunePackage rec {
+-  minimumOCamlVersion = "4.05";
++  minimalOCamlVersion = "4.08";
  
--    sqlite3EZ = callPackage ../development/ocaml-modules/sqlite3EZ { };
+   pname = "asn1-combinators";
+   version = "0.2.6";
+ 
+-  useDune2 = true;
 -
-     srt = callPackage ../development/ocaml-modules/srt {
-       inherit (pkgs) srt;
-     };
+   src = fetchurl {
+     url = "https://github.com/mirleft/ocaml-asn1-combinators/releases/download/v${version}/asn1-combinators-v${version}.tbz";
+     sha256 = "sha256-ASreDYhp72IQY3UsHPjqAm9rxwL+0Q35r1ZojikbGpE=";
