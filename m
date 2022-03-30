@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] geos: 3.9.1 -> 3.10.2
-Date: Wed, 30 Mar 2022 14:00:15 +0000
-Message-ID: <165322.rc838580687@nixpkgs.nixlore.dev>
-In-Reply-To: <165322.patch.6a3cd2f6d718@nixpkgs.nixlore.dev>
-References: <165322@nixpkgs.nixlore.dev> <165322.patch.6a3cd2f6d718@nixpkgs.nixlore.dev>
+Date: Wed, 30 Mar 2022 15:54:11 +0000
+Message-ID: <165322.rc838708936@nixpkgs.nixlore.dev>
+In-Reply-To: <165322.rc838580687@nixpkgs.nixlore.dev>
+References: <165322@nixpkgs.nixlore.dev> <165322.rc838580687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165322#discussion_r838580687
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165322#discussion_r838708936
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 >    enableParallelBuilding = true;
 
-```suggestion
-```
-already set by cmake
+Change made with latest force push. Thanks for catching!
