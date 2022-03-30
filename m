@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages: reduce black usage to make updates easier
-Date: Wed, 30 Mar 2022 13:59:20 +0000
-Message-ID: <166260.rc838579632@nixpkgs.nixlore.dev>
-In-Reply-To: <166260.patch.fc5af8ec19f9@nixpkgs.nixlore.dev>
-References: <166260@nixpkgs.nixlore.dev> <166260.patch.fc5af8ec19f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bullet: 3.21 -> 3.22a
+Date: Wed, 30 Mar 2022 14:04:35 +0000
+Message-ID: <166230.r926180046@nixpkgs.nixlore.dev>
+In-Reply-To: <166230@nixpkgs.nixlore.dev>
+References: <166230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166260#discussion_r838579632
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166230#pullrequestreview-926180046
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-> @@ -37,13 +36,17 @@ buildPythonPackage rec {
->      sha256 = "sha256-QsI+kLLequYxJmiF3hZWpRehZz1+HbV+jrOku2zVzhs=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace setup.cfg \
-> +      --replace "black" ""
+Approved.
 
-Thats a bit to broad. Let me fix that.
+Reviewed-by: aforemny <aforemny@users.noreply.github.com>
