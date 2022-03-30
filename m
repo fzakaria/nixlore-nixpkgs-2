@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 2048-in-terminal: expand platforms to unix
-Date: Wed, 30 Mar 2022 04:52:06 +0000
-Message-ID: <166365.merged.1648615926@nixpkgs.nixlore.dev>
-In-Reply-To: <166365@nixpkgs.nixlore.dev>
-References: <166365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.clion: fix build
+Date: Wed, 30 Mar 2022 05:02:55 +0000
+Message-ID: <166320.c1082624168@nixpkgs.nixlore.dev>
+In-Reply-To: <166320@nixpkgs.nixlore.dev>
+References: <166320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166365
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166320#issuecomment-1082624168
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26fecc802f687b5a55556d55f9c1f4adf41e81f9.
+im using this along with #166347 and it's working fine (clion definitely says it's on 2021.3.4)
