@@ -1,49 +1,75 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.mccabe: disable broken tests
-Date: Wed, 30 Mar 2022 21:56:01 +0000
-Message-ID: <166489.patch.689b871d18fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.ephemeral-port-reserve: init at 1.1.4
+Date: Wed, 30 Mar 2022 21:56:02 +0000
+Message-ID: <166489.patch.8a719a13e9ee@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/689b871d18fb9959da2d0a1a6677124168d55792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/8a719a13e9ee3e13243ac8f936f923b9bfb2dfaa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mccabe/default.nix            | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ .../ephemeral-port-reserve/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ephemeral-port-reserve/default.nix
 
-diff --git a/pkgs/development/python-modules/mccabe/default.nix b/pkgs/development/python-modules/mccabe/default.nix
-index 8225da409444..f47e4e4d4b6e 100644
---- a/pkgs/development/python-modules/mccabe/default.nix
-+++ b/pkgs/development/python-modules/mccabe/default.nix
-@@ -1,4 +1,11 @@
--{ lib, buildPythonPackage, fetchPypi, pytest, pytest-runner }:
+diff --git a/pkgs/development/python-modules/ephemeral-port-reserve/default.nix b/pkgs/development/python-modules/ephemeral-port-reserve/default.nix
+new file mode 100644
+index 000000000000..ff0eab1aa059
+--- /dev/null
++++ b/pkgs/development/python-modules/ephemeral-port-reserve/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, pytest
-+, hypothesis
-+, hypothesmith
-+, python
++, fetchFromGitHub
++, pytestCheckHook
 +}:
- 
- buildPythonPackage rec {
-   pname = "mccabe";
-@@ -9,7 +16,12 @@ buildPythonPackage rec {
-     sha256 = "sha256-NI4CQMM7YLvfTlIxku+RnyjLLD19XHeU90AJKQ8jYyU=";
-   };
- 
--  buildInputs = [ pytest pytest-runner ];
-+  buildInputs = [
-+    pytest
++
++let
++  pname = "ephemeral-port-reserve";
++  version = "1.1.4";
++in
++buildPythonPackage {
++  inherit pname version;
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "Yelp";
++    repo = "ephemeral-port-reserve";
++    rev = "v${version}";
++    hash = "sha256-R6NRpfaT05PO/cTWgCakiGfCuCyucjVOXbAezn5x1cU=";
++  };
++
++  checkInputs = [
++    pytestCheckHook
 +  ];
 +
-+  # https://github.com/PyCQA/mccabe/issues/93
-+  doCheck = false;
++  pythonImportsCheck = [
++    "ephemeral_port_reserve"
++  ];
++
++  meta = with lib; {
++    description = "Find an unused port, reliably";
++    homepage = "https://github.com/Yelp/ephemeral-port-reserve/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 964e563d0bbf..5d43f789fed1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2662,6 +2662,8 @@ in {
  
-   meta = with lib; {
-     description = "McCabe checker, plugin for flake8";
+   ephem = callPackage ../development/python-modules/ephem { };
+ 
++  ephemeral-port-reserve = callPackage ../development/python-modules/ephemeral-port-reserve { };
++
+   epson-projector = callPackage ../development/python-modules/epson-projector { };
+ 
+   eradicate = callPackage ../development/python-modules/eradicate { };
