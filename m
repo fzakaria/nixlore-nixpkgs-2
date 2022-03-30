@@ -1,27 +1,25 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.treeo: 0.4.0 -> 0.0.9
-Date: Tue, 29 Mar 2022 20:45:34 +0000
-Message-ID: <159933.rc837896440@nixpkgs.nixlore.dev>
-In-Reply-To: <159933.rc805494847@nixpkgs.nixlore.dev>
-References: <159933@nixpkgs.nixlore.dev> <159933.rc805494847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsForQt5.applet-window-buttons: 0.10.1 -> 0.11.1
+Date: Wed, 30 Mar 2022 02:11:15 +0000
+Message-ID: <159644.c1082543585@nixpkgs.nixlore.dev>
+In-Reply-To: <159644@nixpkgs.nixlore.dev>
+References: <159644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159933#discussion_r837896440
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159644#issuecomment-1082543585
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/treeo/default.nix b/pkgs/development/python-modules/treeo/default.nix
-> @@ -4,41 +4,41 @@
-> [...]
->    nativeBuildInputs = [
->      poetry-core
->    ];
->  
->    # jax is not declared in the dependencies, but is necessary.
->    propagatedBuildInputs = [
->      jax
-> +    jaxlib
+Result of `nixpkgs-review pr 159644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We have an established policy of not propagating `jaxlib` in the JAX ecosystem. Sometimes that means deviating from upstreams dependency lists, and creating issues upstream as well.
+  2 packages marked as broken and skipped:
+
+- libsForQt512.applet-window-buttons
+- libsForQt514.applet-window-buttons
+
+  2 packages built:
+
+- index-fm
+- libsForQt5.applet-window-buttons (libsForQt515.applet-window-buttons ,plasma5Packages.applet-window-buttons)
