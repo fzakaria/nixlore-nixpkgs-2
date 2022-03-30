@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unigine-valley: add desktop icon and change libGL to libglvnd
-Date: Tue, 29 Mar 2022 23:54:09 +0000
-Message-ID: <165743.rc837998756@nixpkgs.nixlore.dev>
-In-Reply-To: <165743.patch.b7642726f983@nixpkgs.nixlore.dev>
-References: <165743@nixpkgs.nixlore.dev> <165743.patch.b7642726f983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spike: 1.0.0 -> 1.1.0
+Date: Wed, 30 Mar 2022 00:36:45 +0000
+Message-ID: <165854.rc838014152@nixpkgs.nixlore.dev>
+In-Reply-To: <165854.patch.7e845eda916d@nixpkgs.nixlore.dev>
+References: <165854@nixpkgs.nixlore.dev> <165854.patch.7e845eda916d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165743#discussion_r837998756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165854#discussion_r838014152
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/unigine-valley/default.nix b/pkgs/applications/graphics/unigine-valley/default.nix
-> @@ -1,115 +1,138 @@
+> diff --git a/pkgs/applications/virtualization/spike/default.nix b/pkgs/applications/virtualization/spike/default.nix
+> @@ -2,26 +2,18 @@
 > [...]
-> +    mkdir -p $out/share/icons/hicolor $out/share/applications
-> +    convert $out/lib/unigine/valley/data/launcher/icon.png -resize 128x128 $out/share/icons/Valley.png
-> +    for RES in 16 24 32 48 64 128 256
-> +    do
-> +        mkdir -p $out/share/icons/hicolor/"$RES"x"$RES"/apps
-> +        convert $out/lib/unigine/valley/data/launcher/icon.png -resize "$RES"x"$RES" $out/share/icons/hicolor/"$RES"x"$RES"/apps/Valley.png
-> +    done
-> +    ln -s ${desktopItem}/share/applications/* $out/share/applications
+>    };
+>  
+>    nativeBuildInputs = [ dtc ];
+>    enableParallelBuilding = true;
+>  
+> -  patches = [
+> -    # Add missing headers to fix build.
+> -    (fetchpatch {
 
-Please use copyDesktopItems.
+Please remove the unused fetchpatch from inputs.
