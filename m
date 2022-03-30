@@ -1,38 +1,72 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-resolver: 5.4.4 -> 5.5.0
-Date: Wed, 30 Mar 2022 08:31:00 +0000
-Message-ID: <166382.patch.cf7e268af413@nixpkgs.nixlore.dev>
-In-Reply-To: <166382@nixpkgs.nixlore.dev>
-References: <166382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Always sanitize derivation name
+Date: Wed, 30 Mar 2022 08:35:52 +0000
+Message-ID: <166383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166382/commits/cf7e268af413fa9435ff737cc0f6bfb3beeae77d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166383
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-resolver/-/tags/v5.5.0
-(cherry picked from commit a1a2ae2955ba2a97f4680491cee37975c82c92ac)
----
- pkgs/servers/dns/knot-resolver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index 4d12a6d7172a..d47b5a3e6a3c 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -17,11 +17,11 @@ lua = luajitPackages;
- 
- unwrapped = stdenv.mkDerivation rec {
-   pname = "knot-resolver";
--  version = "5.4.4";
-+  version = "5.5.0";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-resolver/${pname}-${version}.tar.xz";
--    sha256 = "588964319e943679d391cc9c886d40ef858ecd9b33ae160023b4e2b5182b2cea";
-+    sha256 = "4e6f48c74d955f143d603f6072670cb41ab9acdd95d4455d6e74b6908562c55a";
-   };
- 
-   outputs = [ "out" "dev" ];
+Make `mkDerivation` robust.
+
+Fixes #166265
+
+~Naive change stats: https://github.com/NixOS/nixpkgs/pull/166383/checks?check_run_id=5751113354~
+~2.7% total alloc, 8% call increase~
+
+With optimization: mixed stats.
+
+TODO
+ - [x] optimize sanitizeDerivationName
+ - [x] time benchmark. Normally I'd be ok to rely on mem stats alone, but I don't trust regex without a good time measurement (which ofborg can't provide)
+
+Before
+```
+benchmarking ~/nix/result/bin/nix-instantiate -A nixosTests.acme
+time                 16.87 s    (15.23 s .. 18.43 s)
+                     0.999 R²   (0.995 R² .. 1.000 R²)
+mean                 16.71 s    (16.52 s .. 16.99 s)
+std dev              294.7 ms   (27.40 ms .. 373.5 ms)
+variance introduced by outliers: 19% (moderately inflated)
+
+```
+After
+```
+benchmarking ~/nix/result/bin/nix-instantiate -A nixosTests.acme
+time                 16.77 s    (16.33 s .. 17.14 s)
+                     1.000 R²   (1.000 R² .. 1.000 R²)
+mean                 16.71 s    (16.66 s .. 16.79 s)
+std dev              81.45 ms   (16.44 ms .. 107.6 ms)
+variance introduced by outliers: 19% (moderately inflated)
+
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166383
+base-commit: 3344cea254129714919142494ec3e9e75aa09891
