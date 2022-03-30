@@ -1,67 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] networkmanager: remove dhcp and pass dhcpcd instead
-Date: Wed, 30 Mar 2022 19:08:49 +0000
-Message-ID: <166456.patch.a31f123c1cb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pipework: remove dhcp package
+Date: Wed, 30 Mar 2022 19:08:50 +0000
+Message-ID: <166456.patch.c6e3a81aea61@nixpkgs.nixlore.dev>
 In-Reply-To: <166456@nixpkgs.nixlore.dev>
 References: <166456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166456/commits/a31f123c1cb68e107f54d1a54500de6ba8b9b0ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166456/commits/c6e3a81aea61b7e12560e1b346d285f90b70274d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ISC DHCP client has reached its end of life.
+Pipework can optionally use dhclient, but supports other dhcp clients as
+well, so we can safely remove it.
 ---
- nixos/modules/services/networking/networkmanager.nix | 3 +--
- pkgs/tools/networking/networkmanager/default.nix     | 8 ++++----
- 2 files changed, 5 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/pipework/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index 7a9d9e5428a7..f14eea50ada7 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -237,7 +237,7 @@ in {
-       };
+diff --git a/pkgs/os-specific/linux/pipework/default.nix b/pkgs/os-specific/linux/pipework/default.nix
+index 33192392888a..ea274377ced9 100644
+--- a/pkgs/os-specific/linux/pipework/default.nix
++++ b/pkgs/os-specific/linux/pipework/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub, makeWrapper
+-, bridge-utils, iproute2, lxc, openvswitch, docker, busybox, dhcpcd, dhcp
++, bridge-utils, iproute2, lxc, openvswitch, docker, busybox, dhcpcd
+ }:
  
-       dhcp = mkOption {
--        type = types.enum [ "dhclient" "dhcpcd" "internal" ];
-+        type = types.enum [ "dhcpcd" "internal" ];
-         default = "internal";
-         description = ''
-           Which program (or internal library) should be used for DHCP.
-@@ -497,7 +497,6 @@ in {
-       "d /etc/ipsec.d 0700 root root -"
-       "d /var/lib/NetworkManager-fortisslvpn 0700 root root -"
- 
--      "d /var/lib/dhclient 0755 root root -"
-       "d /var/lib/misc 0755 root root -" # for dnsmasq.leases
-     ];
- 
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index 2c984da87377..86195ba86923 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -12,7 +12,7 @@
- , polkit
- , gnutls
- , ppp
--, dhcp
-+, dhcpcd
- , iptables
- , nftables
- , python3
-@@ -96,9 +96,9 @@ stdenv.mkDerivation rec {
-     "-Dresolvconf=${openresolv}/bin/resolvconf"
- 
-     # DHCP clients
--    "-Ddhclient=${dhcp}/bin/dhclient"
--    # Upstream prefers dhclient, so don't add dhcpcd to the closure
--    "-Ddhcpcd=no"
-+    # ISC DHCP client has reached it's end of life, so stop using it
-+    "-Ddhclient=no"
-+    "-Ddhcpcd=${dhcpcd}/bin/dhcpcd"
-     "-Ddhcpcanon=no"
- 
-     # Miscellaneous
+ stdenv.mkDerivation {
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
+   installPhase = ''
+     install -D pipework $out/bin/pipework
+     wrapProgram $out/bin/pipework --prefix PATH : \
+-      ${lib.makeBinPath [ bridge-utils iproute2 lxc openvswitch docker busybox dhcpcd dhcp ]};
++      ${lib.makeBinPath [ bridge-utils iproute2 lxc openvswitch docker busybox dhcpcd ]};
+   '';
+   meta = with lib; {
+     description = "Software-Defined Networking tools for LXC";
