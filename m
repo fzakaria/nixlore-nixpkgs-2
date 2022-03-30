@@ -1,71 +1,50 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python39Packages.pytest-xdist: add hook to add flags
-Date: Wed, 30 Mar 2022 21:56:19 +0000
-Message-ID: <166489.patch.50402f8839f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3Packages.purl: propagate six, add import check
+Date: Wed, 30 Mar 2022 21:56:20 +0000
+Message-ID: <166489.patch.5cc1b54f4e54@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/50402f8839f1a12bed6461a1ea3c232b24706c0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/5cc1b54f4e54f93372a2c821764bdb351a54b5fd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-many of our packages have pytest-xdist in their inputs however
-oftentimes the required flags aren't added to pytest flags
-since we dont use tox and other frameworks
-
-some examples of improvements
-(my pc has ryzen 9 5900x)
-hypothesis 11m:15s on hydra -> <1m on my pc
-hypothesmith 8m on my pc -> <1m on my pc
-
-the whole graph from pytest-xdist (tested by adding postPatch with true to xdist)
-time nix build ".#python3Packages.hypothesmith"
-19m:57s -> 9m:13s
 ---
- pkgs/development/python-modules/pytest-xdist/default.nix  | 8 ++++++++
- .../development/python-modules/pytest-xdist/setup-hook.sh | 7 +++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-xdist/setup-hook.sh
+ .../development/python-modules/purl/default.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
-index 1bdf899ec0c1..b17b6f2f763a 100644
---- a/pkgs/development/python-modules/pytest-xdist/default.nix
-+++ b/pkgs/development/python-modules/pytest-xdist/default.nix
-@@ -29,6 +29,12 @@ buildPythonPackage rec {
-   checkInputs = [ pytestCheckHook filelock pexpect ];
-   propagatedBuildInputs = [ execnet pytest-forked psutil ];
+diff --git a/pkgs/development/python-modules/purl/default.nix b/pkgs/development/python-modules/purl/default.nix
+index aa85ea3965ab..8c7b208df2fe 100644
+--- a/pkgs/development/python-modules/purl/default.nix
++++ b/pkgs/development/python-modules/purl/default.nix
+@@ -1,4 +1,7 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, six
+ , pytestCheckHook
+ }:
  
-+  pytestFlagsArray = [
-+    # pytest can already use xdist at this point
-+    "--numprocesses=$NIX_BUILD_CORES"
-+    "--forked"
+@@ -13,7 +16,17 @@ buildPythonPackage rec {
+     sha256 = "sha256-Jb3JRW/PtQ7NlO4eQ9DmTPu/sjvFTg2mztphoIF79gc=";
+   };
+ 
+-  checkInputs = [ pytestCheckHook];
++  propagatedBuildInputs = [
++    six
 +  ];
 +
-   # access file system
-   disabledTests = [
-     "test_distribution_rsyncdirs_example"
-@@ -41,6 +47,8 @@ buildPythonPackage rec {
-     "test_internal_errors_propagate_to_controller"
-   ];
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "purl"
++  ];
  
-+  setupHook = ./setup-hook.sh;
-+
    meta = with lib; {
-     description = "Pytest xdist plugin for distributed testing and loop-on-failing modes";
-     homepage = "https://github.com/pytest-dev/pytest-xdist";
-diff --git a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
-new file mode 100644
-index 000000000000..8bba79ca3360
---- /dev/null
-+++ b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
-@@ -0,0 +1,7 @@
-+pytestXdistHook() {
-+    pytestFlagsArray+=("--numprocesses=$NIX_BUILD_CORES" "--forked" )
-+}
-+
-+if [ -z "${dontUsePytestXdist-}" ] && [ -z "${dontUsePytestCheck-}" ]; then
-+    addEnvHooks "$hostOffset" pytestXdistHook
-+fi
+     description = "Immutable URL class for easy URL-building and manipulation";
