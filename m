@@ -1,46 +1,58 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dhcp: 4.4.2-P1 -> 4.4.3 and make client & relay support optional
-Date: Wed, 30 Mar 2022 19:08:46 +0000
-Message-ID: <166456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dhcp: 4.4.2-P1 -> 4.4.3
+Date: Wed, 30 Mar 2022 19:08:47 +0000
+Message-ID: <166456.patch.0881f01c5b1f@nixpkgs.nixlore.dev>
+In-Reply-To: <166456@nixpkgs.nixlore.dev>
+References: <166456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166456/commits/0881f01c5b1f1e7fd613b36880f89b379879b856
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://downloads.isc.org/isc/dhcp/4.4.3/dhcp-4.4.3-RELNOTES
-https://twitter.com/ISCdotORG/status/1501596200230952961
-
-Adds `knownVulnerabilities` when `withClient` or `withRelay` are enabled as they've reached their end of life.
-
-Related: https://github.com/NixOS/nixpkgs/issues/163472
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166456
-base-commit: ce5a55e3e5200f00bec369986554c6c922b38802
+ pkgs/tools/networking/dhcp/default.nix | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
+index 10418d978105..b2d33d0fe3ee 100644
+--- a/pkgs/tools/networking/dhcp/default.nix
++++ b/pkgs/tools/networking/dhcp/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dhcp";
+-  version = "4.4.2-P1";
++  version = "4.4.3";
+ 
+   src = fetchurl {
+     url = "https://ftp.isc.org/isc/dhcp/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "06jsr0cg5rsmyibshrpcb9za0qgwvqccashdma7mlm1rflrh8pmh";
++    sha256 = "sha256-Dj7GtMKgXsAUiHS82ZmmbQVRg3jXdCH2B/sLydATWBg=";
+   };
+ 
+   patches =
+@@ -18,20 +18,6 @@ stdenv.mkDerivation rec {
+       # patch, the hostname doesn't get set properly if the old
+       # hostname (i.e. before reboot) is equal to the new hostname.
+       ./set-hostname.patch
+-
+-      (fetchpatch {
+-        # upstream build fix against -fno-common compilers like >=gcc-10
+-        url = "https://gitlab.isc.org/isc-projects/dhcp/-/commit/6c7e61578b1b449272dbb40dd8b98d03dad8a57a.patch";
+-        sha256 = "1g37ix0yf9zza8ri8bg438ygcjviniblfyb20y4gzc8lysy28m8b";
+-      })
+-
+-      # Fix parallel build failure, the patch is pending upstream inclusion:
+-      #  https://gitlab.isc.org/isc-projects/dhcp/-/merge_requests/76
+-      (fetchpatch {
+-        name = "parallel-make.patch";
+-        url = "https://gitlab.isc.org/isc-projects/dhcp/-/commit/46d101b97c5a3b19a3f63f7b60e5f88994a64e22.patch";
+-        sha256 = "1y3nsmqjzcg4bhp1xmqp47v7rkl3bpcildkx6mlrg255yvxapmdp";
+-      })
+     ];
+ 
+   nativeBuildInputs = [ perl makeWrapper ];
