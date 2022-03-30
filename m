@@ -1,37 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] insomnia: 2022.1.1 -> 2022.2.1
-Date: Wed, 30 Mar 2022 03:55:31 +0000
-Message-ID: <166362.patch.07b0465e60e6@nixpkgs.nixlore.dev>
-In-Reply-To: <166362@nixpkgs.nixlore.dev>
-References: <166362@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatoolkit=5F11:_cudatoolkit=5F11=5F6_?= =?utf-8?q?=E2=86=92_cudatoolkit=5F11=5F5?=
+Date: Wed, 30 Mar 2022 03:55:43 +0000
+Message-ID: <166359.c1082594315@nixpkgs.nixlore.dev>
+In-Reply-To: <166359@nixpkgs.nixlore.dev>
+References: <166359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166362/commits/07b0465e60e6bfe8b4739288c5ac8b8ab1969b54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166359#issuecomment-1082594315
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/insomnia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 166359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/web/insomnia/default.nix b/pkgs/development/web/insomnia/default.nix
-index ae6200df5ef0..a1530130aa52 100644
---- a/pkgs/development/web/insomnia/default.nix
-+++ b/pkgs/development/web/insomnia/default.nix
-@@ -15,12 +15,12 @@ let
-   ];
- in stdenv.mkDerivation rec {
-   pname = "insomnia";
--  version = "2022.1.1";
-+  version = "2022.2.1";
- 
-   src = fetchurl {
-     url =
-       "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.deb";
--    sha256 = "sha256-AaRiXGdKCzcsY4GEgLr5PO+f7STsR+p7ybGISdJlCVk=";
-+    sha256 = "sha256-ha/XYviKwrRUiOf8a6qWceSidLNv6uGOfQEQaRi4QUU=";
-   };
- 
-   nativeBuildInputs =
+  3 packages marked as broken and skipped:
+
+- cudnn_8_1_cudatoolkit_11
+- python310Packages.cupy
+- python39Packages.cupy
+
+  11 packages failed to build:
+
+- colmapWithCuda
+- cudaPackages.cudatoolkit_11
+- cudaPackages.cudatoolkit_11_6
+- cudnn_8_3_cudatoolkit_11
+- forge
+- gromacsCudaMpi
+- katagoWithCuda
+- nccl_cudatoolkit_11
+- python310Packages.jaxlibWithCuda
+- python39Packages.jaxlibWithCuda
+- python39Packages.tensorflowWithCuda
