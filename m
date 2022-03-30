@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.packaging: add tests, remove unused six
-Date: Wed, 30 Mar 2022 12:10:11 +0000
-Message-ID: <166303.c1083060603@nixpkgs.nixlore.dev>
-In-Reply-To: <166303@nixpkgs.nixlore.dev>
-References: <166303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_legacy390: mark as broken
+Date: Wed, 30 Mar 2022 12:22:15 +0000
+Message-ID: <166323.c1083072651@nixpkgs.nixlore.dev>
+In-Reply-To: <166323@nixpkgs.nixlore.dev>
+References: <166323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166303#issuecomment-1083060603
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166323#issuecomment-1083072651
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please rebase correctly next time
+I'd like to add that the "new feature branch" build listed on https://www.nvidia.com/en-us/drivers/unix/ (`495.46`) also has the same issue. I guess if the production branch is newer it supersedes it.
