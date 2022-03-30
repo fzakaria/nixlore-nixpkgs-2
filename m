@@ -1,32 +1,32 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] linux: 5.10.104 -> 5.10.105
-Date: Wed, 30 Mar 2022 02:21:17 +0000
-Message-ID: <166351.patch.228772d51db9@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] linux: 5.15.27 -> 5.15.28
+Date: Wed, 30 Mar 2022 02:21:18 +0000
+Message-ID: <166351.patch.e6af67fd6ed1@nixpkgs.nixlore.dev>
 In-Reply-To: <166351@nixpkgs.nixlore.dev>
 References: <166351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166351/commits/228772d51db99c34c0f696519c2896adb7a28349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166351/commits/e6af67fd6ed1fa9c8f23039dcdda537a4e419d20
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a9e63526e22e0736b79247eeadeb2d147d37e520)
+(cherry picked from commit eafbf2255890bf2be0b5d2ab33d2c37309b0ec40)
 ---
- pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
-index 07061ec05bcb..3b59a11e3c15 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+index 821bf940f1eb..ac08bef0a879 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "5.10.104";
-+  version = "5.10.105";
+-  version = "5.15.27";
++  version = "5.15.28";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
@@ -34,7 +34,7 @@ index 07061ec05bcb..3b59a11e3c15 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1wb2ql58md45wi49bp3rck7ppgisyjdl7lxarzqd094fx9kr4jir";
-+    sha256 = "11fb9y6sqrf0hvak83ym7sbbacjl3q51w523vxjdpjmrn850xp1x";
+-    sha256 = "01ksvmcwljzphbdll0pd9zg8ys8jy5xy29b54pxqjs3wq3n8zj9k";
++    sha256 = "1rhhn2a7799nnvx8dj83glb0p0qakxanhxvvl7crznvip7rvp8nq";
    };
- } // (args.argsOverride or {}))
+ } // (args.argsOverride or { }))
