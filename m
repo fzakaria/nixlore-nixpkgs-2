@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.clion: fix build
-Date: Wed, 30 Mar 2022 11:21:34 +0000
-Message-ID: <166320.r925954131@nixpkgs.nixlore.dev>
-In-Reply-To: <166320@nixpkgs.nixlore.dev>
-References: <166320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cupy: fix broken
+Date: Wed, 30 Mar 2022 11:22:17 +0000
+Message-ID: <166276.c1083006295@nixpkgs.nixlore.dev>
+In-Reply-To: <166276@nixpkgs.nixlore.dev>
+References: <166276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166320#pullrequestreview-925954131
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166276#issuecomment-1083006295
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is there a reason to use cudatoolkit\_11\_4 instead of cudatoolkit\_11\_5?  
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+@samuela the reason was that some packages were not available with 11.4, but I can bump to 11.5 accordingly
