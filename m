@@ -1,56 +1,125 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/custom-ca: Split
-Date: Wed, 30 Mar 2022 09:05:19 +0000
-Message-ID: <166386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/custom-ca: Split
+Date: Wed, 30 Mar 2022 09:05:20 +0000
+Message-ID: <166386.patch.07aa4dcee0c3@nixpkgs.nixlore.dev>
+In-Reply-To: <166386@nixpkgs.nixlore.dev>
+References: <166386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166386/commits/07aa4dcee0c35b06ed843dc241e497bf81b5aa8e
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test is [failing on Hydra](https://hydra.nixos.org/build/171143825): qutebrowser emits the error message `OSError: [Errno 24] Too many open files:`  Possibly this is because the test sends SIGTERM to chromium but then immediately launches qutebrowser without waiting for chromium to finish exitting?
-
-Eliminate the whole category of potential problems from interference between browsers during the test by splitting this test into four tests, one for each browser:
-
-###### Description of changes
-
 Run each browser check as a separate NixOS test.
 
-This fixes a problem in which one browser starts up before the previous browser is finished exiting, exhausting a resource and causing a spurious test failure.
+This fixes a problem in which one browser starts up before the previous
+browser is finished exiting, exhausting a resource and causing a
+spurious test failure.
 
 As a bonus, splitting the test
   * Gives more signal about exactly what's broken in the pass/fail status,
   * Makes it easier to quickly diagnose test failures,
   * Makes development iteration faster,
-  * Allows concurrent test execution, which makes the test finish sooner when parallel builds are enabled.
-  * Would allow each browser's test to be included in its nixpkgs passthru.tests, if desired (not done in this commit).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-FYI maintainer @rnhmjoj
-
+  * Allows concurrent test execution, which makes the test finish sooner
+    when parallel builds are enabled.
+  * Would allow each browser's test to be included in its nixpkgs
+    passthru.tests, if desired (not done in this commit).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166386
-base-commit: 6a079dad158f0331e866da8d1da443065deba6fa
+ nixos/tests/custom-ca.nix | 62 +++++++++++++++++++--------------------
+ 1 file changed, 31 insertions(+), 31 deletions(-)
+
+diff --git a/nixos/tests/custom-ca.nix b/nixos/tests/custom-ca.nix
+index a55449a397a7..fa9fe8b5110c 100644
+--- a/nixos/tests/custom-ca.nix
++++ b/nixos/tests/custom-ca.nix
+@@ -3,7 +3,13 @@
+ # (via Midori). The test checks that certificates issued by a custom trusted
+ # CA are accepted but those from an unknown CA are rejected.
+ 
+-import ./make-test-python.nix ({ pkgs, lib, ... }:
++{ system ? builtins.currentSystem,
++  config ? {},
++  pkgs ? import ../.. { inherit system config; }
++}:
++
++with import ../lib/testing-python.nix { inherit system pkgs; };
++with pkgs.lib;
+ 
+ let
+   makeCert = { caName, domain }: pkgs.runCommand "example-cert"
+@@ -70,8 +76,8 @@ let
+ 
+ in
+ 
+-{
+-  name = "custom-ca";
++mapAttrs (browser: testParams: makeTest {
++  name = "custom-ca-${browser}";
+   meta.maintainers = with lib.maintainers; [ rnhmjoj ];
+ 
+   enableOCR = true;
+@@ -110,10 +116,7 @@ in
+ 
+       environment.systemPackages = with pkgs; [
+         xdotool
+-        firefox
+-        chromium
+-        qutebrowser
+-        midori
++        pkgs."${browser}"
+       ];
+     };
+ 
+@@ -151,29 +154,26 @@ in
+     with subtest("Unknown CA is untrusted in curl"):
+         machine.fail("curl -fv https://bad.example.com")
+ 
+-    browsers = {
+-      "firefox": "Security Risk",
+-      "chromium": "not private",
+-      "qutebrowser -T": "Certificate error",
+-      "midori": "Security"
+-    }
+-
+     machine.wait_for_x()
+-    for command, error in browsers.items():
+-        browser = command.split()[0]
+-        with subtest("Good certificate is trusted in " + browser):
+-            execute_as(
+-                "alice", f"{command} https://good.example.com >&2 &"
+-            )
+-            wait_for_window_as("alice", browser)
+-            machine.wait_for_text("It works!")
+-            machine.screenshot("good" + browser)
+-            execute_as("alice", "xdotool key ctrl+w")  # close tab
+-
+-        with subtest("Unknown CA is untrusted in " + browser):
+-            execute_as("alice", f"{command} https://bad.example.com >&2 &")
+-            machine.wait_for_text(error)
+-            machine.screenshot("bad" + browser)
+-            machine.succeed("pkill -f " + browser)
++
++    command = "${browser} ${testParams.args or ""}"
++    with subtest("Good certificate is trusted in ${browser}"):
++        execute_as(
++            "alice", f"{command} https://good.example.com >&2 &"
++        )
++        wait_for_window_as("alice", "${browser}")
++        machine.wait_for_text("It works!")
++        machine.screenshot("good${browser}")
++        execute_as("alice", "xdotool key ctrl+w")  # close tab
++
++    with subtest("Unknown CA is untrusted in ${browser}"):
++        execute_as("alice", f"{command} https://bad.example.com >&2 &")
++        machine.wait_for_text("${testParams.error}")
++        machine.screenshot("bad${browser}")
+   '';
+-})
++}) {
++  firefox = { error = "Security Risk"; };
++  chromium = { error = "not private"; };
++  qutebrowser = { args = "-T"; error = "Certificate error"; };
++  midori = { error = "Security"; };
++}
