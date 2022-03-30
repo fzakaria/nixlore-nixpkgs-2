@@ -1,17 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatoolkit=5F11:_cudatoolkit=5F11=5F4_?= =?utf-8?q?=E2=86=92_cudatoolkit=5F11=5F6?=
-Date: Wed, 30 Mar 2022 18:18:45 +0000
-Message-ID: <165021.c1083464013@nixpkgs.nixlore.dev>
-In-Reply-To: <165021@nixpkgs.nixlore.dev>
-References: <165021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manual: Update copyright years
+Date: Wed, 30 Mar 2022 22:08:19 +0000
+Message-ID: <164570.merged.1648678099@nixpkgs.nixlore.dev>
+In-Reply-To: <164570@nixpkgs.nixlore.dev>
+References: <164570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165021#issuecomment-1083464013
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164570
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a great question... I have no idea! I've gotten weird results from nixpkgs-review in the past as well. My guess is that it's bc cudnn will mark itself broken if used with an incompatible cudatoolkit version. So it could be that packages were transitively marked broken as a result and not built. Problem being that they shouldn't have switched from working -> broken. 
-
-Another thing I can't explain is why it didn't pick up pytorchWithCuda in your run of nixpkgs-review... I'm truly stumped.
+Merged into master as d1e1ba036e4023a459465e799e090f106bc79c45.
