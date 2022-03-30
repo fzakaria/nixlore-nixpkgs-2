@@ -1,27 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "smunix" <smunix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] luarocks-nix: bump
-Date: Wed, 30 Mar 2022 09:55:17 +0000
-Message-ID: <166162.rc838353657@nixpkgs.nixlore.dev>
-In-Reply-To: <166162.rc837866083@nixpkgs.nixlore.dev>
-References: <166162@nixpkgs.nixlore.dev> <166162.rc837866083@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_470.94_=E2=86=92_470.103.01?=
+Date: Wed, 30 Mar 2022 10:02:33 +0000
+Message-ID: <166065.rc838361100@nixpkgs.nixlore.dev>
+In-Reply-To: <166065.rc837999251@nixpkgs.nixlore.dev>
+References: <166065@nixpkgs.nixlore.dev> <166065.rc837999251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166162#discussion_r838353657
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166065#discussion_r838361100
+X-GitHub-Login: smunix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-> @@ -97,12 +93,12 @@ in
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -54,9 +54,9 @@ rec {
 > [...]
-> -      "-DLIBLUV_LIBRARY=${luvpath}"
-> +      # Don't use downloaded dependencies. At the end of the configurePhase one
-> +      # can spot that cmake says this option was "not used by the project".
-> +      # That's because all dependencies were found and
-> +      # third-party/CMakeLists.txt is not read at all.
->        "-DUSE_BUNDLED=OFF"
->      ]
-> -    ++ optional doCheck "-DBUSTED_PRG=${neovimLuaEnv}/bin/busted"
+>    legacy_470 = generic {
+> -      version = "470.94";
+> -      sha256_64bit = "lYWqKTMOutm98izjyiusICbIWpoy8D18WfcUp3mFAOs=";
+> -      settingsSha256 = "blJNKuFu/Th/ceexkKhTH/eYk8miUlTT+ESrcIyJNn0=";
+> +      version = "470.103.01";
+> +      sha256_64bit = "VsIwn4nCE0Y7DEY2D3siddc3HTxyevP+3IjElu3Ih6U=";
+> +      settingsSha256 = "Roc2OFSNEnIGLVwP0D9f8vFTf5v3KkL99S0mZBWN7s0=";
+>        persistencedSha256 = "xnccQ/EgafwnReBlk5Y7iClAj4hwXyFq9gUmwqyEuwE=";
 
-I've tested this PR without your commit and I could run `make functionaltest` (though some tests fail but it has always been the case). Could you check it was the case for you ? and if yes revert the changes that broke it. I use make functionaltest locally to develop on neovim. Tests are too flaky to enable it for everyone but it's important to keep the ability to run them.
+it's fixed now
