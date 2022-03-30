@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 109: keepalived-2.2.2: 1 advisory [5.4]
-Date: Sun, 20 Mar 2022 13:24:00 +0000
-Message-ID: <150683.closed.1647782640@nixpkgs.nixlore.dev>
-In-Reply-To: <150683@nixpkgs.nixlore.dev>
-References: <150683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: enable tests
+Date: Wed, 30 Mar 2022 20:12:45 +0000
+Message-ID: <151035.c1083579331@nixpkgs.nixlore.dev>
+In-Reply-To: <151035@nixpkgs.nixlore.dev>
+References: <151035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150683
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151035#issuecomment-1083579331
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://bugs.busybox.net/show_bug.cgi?id=7898 seems highly related to the above issue.
