@@ -1,93 +1,43 @@
-From: "Euan Kemp" <euank@euank.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm: init at 1.1.0-alpha.7
-Date: Wed, 30 Mar 2022 03:30:31 +0000
-Message-ID: <166358.patch.8adb62d35137@nixpkgs.nixlore.dev>
-In-Reply-To: <166358@nixpkgs.nixlore.dev>
-References: <166358@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_cudatoolkit=5F11:_cudatoolkit=5F11=5F6_=E2=86=92_cu?= =?utf-8?q?datoolkit=5F11=5F5?=
+Date: Wed, 30 Mar 2022 03:40:23 +0000
+Message-ID: <166359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166358/commits/8adb62d35137cccb77c9021d54b7cc64e5dd8712
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166359
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/kanidm/default.nix | 54 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/servers/kanidm/default.nix
+###### Description of changes
 
-diff --git a/pkgs/servers/kanidm/default.nix b/pkgs/servers/kanidm/default.nix
-new file mode 100644
-index 000000000000..709b59d481d0
---- /dev/null
-+++ b/pkgs/servers/kanidm/default.nix
-@@ -0,0 +1,54 @@
-+{ lib, fetchFromGitHub, rustPlatform, openssl, pam, pkg-config, sqlite, udev }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "kanidm";
-+  version = "1.1.0-alpha.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "kanidm";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-C+ITINRQLJjC8sL2PKvnnHHdLQ3y5OWz0wNMDfmn2vw=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ openssl pam sqlite udev ];
-+
-+  KANIDM_BUILD_PROFILE = "nixpkgs_profile";
-+
-+  preBuild = ''
-+    cat > ./profiles/nixpkgs_profile.toml <<EOF
-+      web_ui_pkg_path = "${placeholder "out"}/share/webui/pkg"
-+      # Valid options are none, native, x86_64_v1, x86_64_v3
-+      cpu_flags = "none"
-+    EOF
-+  '';
-+
-+  cargoBuildFlags = [
-+    # Only package things we care about, i.e. don't package orca (load testing tool)
-+    # https://github.com/kanidm/kanidm/blob/5cb429904df2ad21a5a97037ce9197f03d8eb470/Cargo.toml#L7-L20
-+    # This sequence of packages gets 100% of the kanidm commands, and no orca, at the time of writing
-+    "--package" "kanidm"
-+    "--package" "kanidm_tools"
-+    "--package" "kanidm_unix_int"
-+  ];
-+
-+  cargoSha256 = "sha256-Cm3gNm3amUsJxDPsXDsGr+lFnN+H6XzIp4UmiUIdofM=";
-+
-+  postInstall = ''
-+    mkdir -p $out/share/webui/
-+    cp --recursive ./kanidmd_web_ui/pkg $out/share/webui/pkg
-+  '';
-+
-+  preCheck = ''
-+    # Use the default build profile so the tests can find the web ui
-+    unset KANIDM_BUILD_PROFILE
-+  '';
-+
-+  meta = with lib; {
-+    description = "A simple, secure and fast identity management platform ";
-+    license = with licenses; [ mpl20 ];
-+    maintainers = with maintainers; [ euank ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 80f72e7f81d7..6f6ec6122e8d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21526,6 +21526,8 @@ with pkgs;
- 
-   keycloak = callPackage ../servers/keycloak { };
- 
-+  kanidm = callPackage ../servers/kanidm { };
-+
-   knot-dns = callPackage ../servers/dns/knot-dns { };
-   knot-resolver = callPackage ../servers/dns/knot-resolver { };
- 
+Partial rollback of #165021 per request of @samuela.
+
+/cc @NixOS/cuda-maintainers
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166359
+base-commit: a9286c66135309916be0bd74dada4c5171e1c689
