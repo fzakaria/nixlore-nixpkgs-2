@@ -1,48 +1,47 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] various GNOME packages: fix build with meson 0.61
-Date: Wed, 30 Mar 2022 09:25:20 +0000
-Message-ID: <166392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] gnome.devhelp: fix build with meson 0.61
+Date: Wed, 30 Mar 2022 09:25:21 +0000
+Message-ID: <166392.patch.d3dab0e67dcc@nixpkgs.nixlore.dev>
+In-Reply-To: <166392@nixpkgs.nixlore.dev>
+References: <166392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166392/commits/d3dab0e67dcceacc7b09d1c65f7442c6ee7ba656
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://hydra.nixos.org/eval/1751498?filter=aarch64-linux&compare=1751214&full=1#tabs-now-fail
-
-No new release so far
-
-  - https://repology.org/project/devhelp/versions
-  - https://repology.org/project/gnome-books/versions
-  - https://repology.org/project/gnome-screenshot/versions
-  - https://repology.org/project/gnome-2048/versions
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166392
-base-commit: 6a079dad158f0331e866da8d1da443065deba6fa
+ pkgs/desktops/gnome/devtools/devhelp/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/gnome/devtools/devhelp/default.nix b/pkgs/desktops/gnome/devtools/devhelp/default.nix
+index 2ad3c3ff39ad..4a024f6ff413 100644
+--- a/pkgs/desktops/gnome/devtools/devhelp/default.nix
++++ b/pkgs/desktops/gnome/devtools/devhelp/default.nix
+@@ -1,5 +1,7 @@
+-{ lib, stdenv
++{ stdenv
++, lib
+ , fetchurl
++, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -29,6 +31,15 @@ stdenv.mkDerivation rec {
+     sha256 = "7KqQsPTaqPsgMPbcaQv1M/+Zp3NDf+Dhis/oLZl/YNI=";
+   };
+ 
++  patches = [
++    # Fix build with meson 0.61
++    # https://gitlab.gnome.org/GNOME/devhelp/-/issues/59
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/devhelp/-/commit/281bade14c1925cf9e7329fa8e9cf2d82512c66f.patch";
++      sha256 = "LmHoeQ0zJwOhuasAUYy8FfpDnEO+UNfEb293uKttYKo=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
