@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39Packages.pytest-relaxed: mark broken
-Date: Wed, 30 Mar 2022 01:13:22 +0000
-Message-ID: <166307.merged.1648602802@nixpkgs.nixlore.dev>
-In-Reply-To: <166307@nixpkgs.nixlore.dev>
-References: <166307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onefetch: 2.11.0 -> 2.12.0
+Date: Wed, 30 Mar 2022 01:13:33 +0000
+Message-ID: <166337.merged.1648602813@nixpkgs.nixlore.dev>
+In-Reply-To: <166337@nixpkgs.nixlore.dev>
+References: <166337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166337
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 409b34f5817fb6b53fe6c5279eb2a57190c36c41.
+Merged into master as fa841f80534327c3efa01574e5dbf7a1ea07d77a.
