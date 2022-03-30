@@ -1,19 +1,24 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.23.0 -> 0.24.0
-Date: Wed, 30 Mar 2022 00:52:24 +0000
-Message-ID: <166245.c1082507528@nixpkgs.nixlore.dev>
-In-Reply-To: <166245@nixpkgs.nixlore.dev>
-References: <166245@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.rasterio:_1.2.6_=E2=86=92_1.2.1?= =?utf-8?q?0?=
+Date: Wed, 30 Mar 2022 00:55:25 +0000
+Message-ID: <166239.c1082508767@nixpkgs.nixlore.dev>
+In-Reply-To: <166239@nixpkgs.nixlore.dev>
+References: <166239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166245#issuecomment-1082507528
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166239#issuecomment-1082508767
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166245` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-  1 package built:
+Result of `nixpkgs-review pr 166239` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- difftastic
+4 packages built:
+
+- python310Packages.osmnx
+- python310Packages.rasterio
+- python39Packages.osmnx
+- python39Packages.rasterio
