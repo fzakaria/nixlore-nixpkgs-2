@@ -1,31 +1,26 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING: rebase master to staging without pinging people
-Date: Wed, 30 Mar 2022 22:10:02 +0000
-Message-ID: <166472.rc839007340@nixpkgs.nixlore.dev>
-In-Reply-To: <166472.patch.0f4a2f12afb1@nixpkgs.nixlore.dev>
-References: <166472@nixpkgs.nixlore.dev> <166472.patch.0f4a2f12afb1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.cmdliner: Use the upstream Makefile build rules
+Date: Wed, 30 Mar 2022 22:13:40 +0000
+Message-ID: <166150.rc839009257@nixpkgs.nixlore.dev>
+In-Reply-To: <166150.rc838863963@nixpkgs.nixlore.dev>
+References: <166150@nixpkgs.nixlore.dev> <166150.rc838863963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166472#discussion_r839007340
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166150#discussion_r839009257
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -52,6 +52,35 @@ In addition to writing properly formatted commit messages, it's important to inc
-> [...]
-> +```console
-> +# Find the common base between two branches
-> +common=$(git merge-base upstream/master upstream/staging)
-> +# Find the common base between your feature branch and master
-> +commits=$(git merge-base $(git branch --show-current) upstream/master)
-> +# Rebase all commits onto the common base
-> +git rebase --onto=$common $commits
-> +# Force push your changes
+> diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
+> @@ -25,17 +42,15 @@ stdenv.mkDerivation rec {
+>      inherit (param) sha256;
+>    };
+>  
+> -  nativeBuildInputs = [ ocaml ocamlbuild findlib topkg ];
+> -  buildInputs = [ topkg ];
+> +  nativeBuildInputs = [ ocaml ocamlbuild findlib ];
+> +  buildInputs = build.buildInputs or [];
+>    propagatedBuildInputs = [ result ];
 
-```suggestion
-# Force push your changes
-git fetch upstream staging
-git rebase upstream/staging
-```
+It appears to be a dependency of cmdliner-1.0.2.  I'm adding a small cleanup patch to this PR to limit the dependency to that version.
