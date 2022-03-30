@@ -1,38 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.pdm-pep517: 0.11.2 -> 0.12.1
-Date: Wed, 30 Mar 2022 21:55:03 +0000
-Message-ID: <166489.patch.bb6f995600d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.phik: 0.12.0 -> 0.12.2
+Date: Wed, 30 Mar 2022 21:55:04 +0000
+Message-ID: <166489.patch.847e04b03a0d@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/bb6f995600d7874310282ab394ca7e7a255021fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/847e04b03a0db1a13da2faf0d59139fe20ec2f9c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pdm-pep517/default.nix | 4 ++--
+ pkgs/development/python-modules/phik/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pdm-pep517/default.nix b/pkgs/development/python-modules/pdm-pep517/default.nix
-index 5649e092634c..51e46400d678 100644
---- a/pkgs/development/python-modules/pdm-pep517/default.nix
-+++ b/pkgs/development/python-modules/pdm-pep517/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/phik/default.nix b/pkgs/development/python-modules/phik/default.nix
+index a7cb6e7e838e..2919fb5c733a 100644
+--- a/pkgs/development/python-modules/phik/default.nix
++++ b/pkgs/development/python-modules/phik/default.nix
+@@ -19,12 +19,12 @@
  
  buildPythonPackage rec {
-   pname = "pdm-pep517";
--  version = "0.11.2";
-+  version = "0.12.1";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
+   pname = "phik";
+-  version = "0.12.0";
++  version = "0.12.2";
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-4AC6tDUCwZHXGAiiYw3UTs4wGjGdJuACocrqOnMHzSA=";
-+    sha256 = "sha256-w/ms/ceDJjVijpQjUyDg9sGcvNkm6wQcRU+xJGO8dQQ=";
+-    sha256 = "959fd40482246e3f643cdac5ea04135b2c11a487e917af7d4e75843f47183549";
++    sha256 = "sha256-sGdOuCnSMpBDP3GNI2ASK+gEsXDMyAetnZqNHBOYVTM=";
    };
  
-   preCheck = ''
+   checkInputs = [
