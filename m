@@ -1,45 +1,15 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] imlib2: add svg and heif support
-Date: Wed, 30 Mar 2022 18:43:37 +0000
-Message-ID: <166452.patch.078379eb336c@nixpkgs.nixlore.dev>
-In-Reply-To: <166452@nixpkgs.nixlore.dev>
-References: <166452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: 1.2.11 -> 1.2.12 (security, CVE-2018-25032)
+Date: Wed, 30 Mar 2022 18:45:13 +0000
+Message-ID: <166451.c1083493935@nixpkgs.nixlore.dev>
+In-Reply-To: <166451@nixpkgs.nixlore.dev>
+References: <166451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166452/commits/078379eb336c73ebe87323732b53ea06e8e700cb
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166451#issuecomment-1083493935
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/imlib2/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/imlib2/default.nix b/pkgs/development/libraries/imlib2/default.nix
-index 43f3c71d394e..a882a6608335 100644
---- a/pkgs/development/libraries/imlib2/default.nix
-+++ b/pkgs/development/libraries/imlib2/default.nix
-@@ -2,7 +2,7 @@
- # Image file formats
- , libjpeg, libtiff, giflib, libpng, libwebp
- # imlib2 can load images from ID3 tags.
--, libid3tag
-+, libid3tag, librsvg, libheif
- , freetype , bzip2, pkg-config
- , x11Support ? true, xlibsWrapper ? null
- }:
-@@ -21,8 +21,11 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     libjpeg libtiff giflib libpng libwebp
--    bzip2 freetype libid3tag
--  ] ++ optional x11Support xlibsWrapper;
-+    bzip2 freetype libid3tag libheif
-+  ] ++ optional x11Support xlibsWrapper
-+  # Compilation error on Darwin with librsvg. For more information see:
-+  # https://github.com/NixOS/nixpkgs/pull/166452#issuecomment-1090725613
-+  ++ optional (!stdenv.isDarwin) librsvg;
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+ping  @twz123 for review
