@@ -1,44 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opensubdiv: cmake configure fails with cuda11
-Date: Wed, 30 Mar 2022 11:09:42 +0000
-Message-ID: <166405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: update.py version update
+Date: Wed, 30 Mar 2022 11:13:18 +0000
+Message-ID: <166347.c1082998711@nixpkgs.nixlore.dev>
+In-Reply-To: <166347@nixpkgs.nixlore.dev>
+References: <166347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166405
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166347#issuecomment-1082998711
+X-GitHub-Login: dev-null-undefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> > What is causing this issue?
+> 
+> I am not sure, how do you build the package? Are you building the package on [553b2f0](https://github.com/NixOS/nixpkgs/commit/553b2f048a98c8432d04dfa38bb3e295d1b1c504) (and is the git tree clean)?
 
-The opensubdiv fails to configure when calling with `cudatoolkit_11`
-The package is required for building blender with cuda support.
-This issue probably supersedes https://github.com/NixOS/nixpkgs/issues/31426 where opensubdiv seems to have reached the build phase. 
-Build log: [/nix/store/73615l3kilb23l2497qj8lgsjffbgdwn-opensubdiv-3.4.4.drv](https://hercules-ci.com/accounts/github/SomeoneSerge/derivations/%2Fnix%2Fstore%2F73615l3kilb23l2497qj8lgsjffbgdwn-opensubdiv-3.4.4.drv/log?via-job=f5fc6166-1af1-4d2f-ae08-ad09efb62b6b)
-The overlay: https://github.com/SomeoneSerge/nixpkgs-unfree/blob/2a18afff5689f8df6c481da95484e93dea70f491/configs.nix#L16
-
-### Steps to reproduce
-
-```nix
-with (import ./. {
-  config.allowUnfree = true;
-  config.cudaSupport = true;
-  overlays = [(final: prev: {
-    cudatoolkit = final.cudatoolkit_11; # cf. https://github.com/SomeoneSerge/nixpkgs-unfree/blob/2a18afff5689f8df6c481da95484e93dea70f491/configs.nix#L16
-  })];
-});
-
-mkShell {
-  buildInputs = [
-    blender
-  ];
-}
-```
-
-## Notify maintainers
-
-- [cuda-maintainers](https://github.com/orgs/NixOS/teams/cuda-maintainers)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/166405
+You are correct my bad seems like it's indeed still broken my bad I must have been building with unclean git tree I guess. After a hard reset, it fails for me as well.
