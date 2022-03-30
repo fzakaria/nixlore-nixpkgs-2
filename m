@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry: Fix shell completions
-Date: Wed, 30 Mar 2022 01:17:21 +0000
-Message-ID: <164723.r925393112@nixpkgs.nixlore.dev>
-In-Reply-To: <164723@nixpkgs.nixlore.dev>
-References: <164723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buttersink: remove
+Date: Wed, 30 Mar 2022 02:04:14 +0000
+Message-ID: <164748.c1082539631@nixpkgs.nixlore.dev>
+In-Reply-To: <164748@nixpkgs.nixlore.dev>
+References: <164748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164723#pullrequestreview-925393112
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164748#issuecomment-1082539631
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+There's a merge conflict now
