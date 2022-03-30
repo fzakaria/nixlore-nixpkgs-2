@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geos: 3.9.1 -> 3.10.2
-Date: Tue, 29 Mar 2022 23:57:29 +0000
-Message-ID: <165322.r925355952@nixpkgs.nixlore.dev>
-In-Reply-To: <165322@nixpkgs.nixlore.dev>
-References: <165322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushell: 0.44.0 -> 0.60.0
+Date: Wed, 30 Mar 2022 01:15:51 +0000
+Message-ID: <165473.c1082517621@nixpkgs.nixlore.dev>
+In-Reply-To: <165473@nixpkgs.nixlore.dev>
+References: <165473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165322#pullrequestreview-925355952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165473#issuecomment-1082517621
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ofborg eval
