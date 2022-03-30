@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.python-dotenv: 0.19.2 -> 0.20.0
-Date: Wed, 30 Mar 2022 21:55:19 +0000
-Message-ID: <166489.patch.57916c3738ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.python-logstash: 0.4.6 -> 0.4.8
+Date: Wed, 30 Mar 2022 21:55:20 +0000
+Message-ID: <166489.patch.842bae26e3d0@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/57916c3738ea4bc9094367406cd6064e8942b385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/842bae26e3d0d001850bf6659041d1a044ce1dee
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-dotenv/default.nix | 4 ++--
+ pkgs/development/python-modules/python-logstash/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-dotenv/default.nix b/pkgs/development/python-modules/python-dotenv/default.nix
-index 774ca6855aee..d1b5d632b302 100644
---- a/pkgs/development/python-modules/python-dotenv/default.nix
-+++ b/pkgs/development/python-modules/python-dotenv/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/python-logstash/default.nix b/pkgs/development/python-modules/python-logstash/default.nix
+index 55d3c60cd448..7930dcd33e0a 100644
+--- a/pkgs/development/python-modules/python-logstash/default.nix
++++ b/pkgs/development/python-modules/python-logstash/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "python-dotenv";
--  version = "0.19.2";
-+  version = "0.20.0";
-   disabled = pythonOlder "3.5";
+   pname = "python-logstash";
+-  version = "0.4.6";
++  version = "0.4.8";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a5de49a31e953b45ff2d2fd434bbc2670e8db5273606c1e737cc6b93eff3655f";
-+    sha256 = "sha256-t+OwSllpPELDb5qxzCrMRvpd+MeOF4/DOo1M0FyNSY8=";
+-    sha256 = "13763yx0k655y0c8gxv7jj6cqp45zypx2fmnc56jnn9zz1fkx50h";
++    sha256 = "sha256-0E4c4R7MEH5KTzuAf8V9loEelkpVQIGzu7RHMvdO9fk=";
    };
  
-   propagatedBuildInputs = [ click ];
+   # no tests
