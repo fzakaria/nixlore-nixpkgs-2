@@ -1,74 +1,56 @@
-From: "Philipp Riegger" <philipp@riegger.name>
+From: "Dmitriy" <43755002+psydvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] factorio-experimental: 1.1.53 -> 1.1.56
-Date: Wed, 30 Mar 2022 02:22:01 +0000
-Message-ID: <166351.patch.5ef04fc42c6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] obsidian: 0.13.23 -> 0.13.30 (#160469)
+Date: Wed, 30 Mar 2022 02:22:02 +0000
+Message-ID: <166351.patch.64eee4ce43a0@nixpkgs.nixlore.dev>
 In-Reply-To: <166351@nixpkgs.nixlore.dev>
 References: <166351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166351/commits/5ef04fc42c6b930ec965c75a43c5a91390c16396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166351/commits/64eee4ce43a07609b7aa38a59eea5891e9b03a6f
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 90aa1ce3cc6571c78eb3e29caef14f22079bfa8b)
+(cherry picked from commit 64a0f750dba08e09a10c91f7f06ff0cd3ecbf93a)
 ---
- pkgs/games/factorio/versions.json | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/applications/misc/obsidian/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-index 663dffe24982..3c083c555d27 100644
---- a/pkgs/games/factorio/versions.json
-+++ b/pkgs/games/factorio/versions.json
-@@ -2,12 +2,12 @@
-   "x86_64-linux": {
-     "alpha": {
-       "experimental": {
--        "name": "factorio_alpha_x64-1.1.53.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.56.tar.xz",
-         "needsAuth": true,
--        "sha256": "1l5sk9rhf4pq9l87w5sv4a1ikqx8rpby5hf4xn7sdsm9mshd3wyw",
-+        "sha256": "1i9mcq8m48ar0b3x53zgi5x9rsaddmlm2wqaphyf81xampl7ivcx",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.53/alpha/linux64",
--        "version": "1.1.53"
-+        "url": "https://factorio.com/get-download/1.1.56/alpha/linux64",
-+        "version": "1.1.56"
-       },
-       "stable": {
-         "name": "factorio_alpha_x64-1.1.53.tar.xz",
-@@ -20,12 +20,12 @@
-     },
-     "demo": {
-       "experimental": {
--        "name": "factorio_demo_x64-1.1.53.tar.xz",
-+        "name": "factorio_demo_x64-1.1.56.tar.xz",
-         "needsAuth": false,
--        "sha256": "0m3mk296w4azma2v5z6pay1caqql2jfnlcyyd120laxl4rdg2k76",
-+        "sha256": "0g1gphysh79h1frcjpfd5i3fpi05y8mq9gwmgnmalmr56w5n4qlz",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.53/demo/linux64",
--        "version": "1.1.53"
-+        "url": "https://factorio.com/get-download/1.1.56/demo/linux64",
-+        "version": "1.1.56"
-       },
-       "stable": {
-         "name": "factorio_demo_x64-1.1.53.tar.xz",
-@@ -38,12 +38,12 @@
-     },
-     "headless": {
-       "experimental": {
--        "name": "factorio_headless_x64-1.1.53.tar.xz",
-+        "name": "factorio_headless_x64-1.1.56.tar.xz",
-         "needsAuth": false,
--        "sha256": "18ra52h32nhdqxz6vagp9nw3an5pgamariy0ny050xr2xpidw3v1",
-+        "sha256": "174fvi9slpdp3y8j46w0w0ays7i7gy98il74xx5wxh7s94zb1b68",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.53/headless/linux64",
--        "version": "1.1.53"
-+        "url": "https://factorio.com/get-download/1.1.56/headless/linux64",
-+        "version": "1.1.56"
-       },
-       "stable": {
-         "name": "factorio_headless_x64-1.1.53.tar.xz",
+diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+index f293cc60d2a7..876dae6ea0a4 100644
+--- a/pkgs/applications/misc/obsidian/default.nix
++++ b/pkgs/applications/misc/obsidian/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, fetchurl, lib, makeWrapper, electron_13, makeDesktopItem, graphicsmagick
++{ stdenv, fetchurl, lib, makeWrapper, electron_16, makeDesktopItem, graphicsmagick
+ , writeScript }:
+ 
+ let
+-  electron = electron_13;
++  electron = electron_16;
+   icon = fetchurl {
+     url =
+       "https://forum.obsidian.md/uploads/default/original/1X/bf119bd48f748f4fd2d65f2d1bb05d3c806883b5.png";
+@@ -31,11 +31,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "obsidian";
+-  version = "0.12.19";
++  version = "0.13.30";
+ 
+   src = fetchurl {
+     url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
+-    sha256 = "sha256-M9U67+mCL/CziTprCAhfrZTWl6i7HRfH24l/xqUqkIg=";
++    sha256 = "ymdqdDD7WWfol/jLBsz8tEzcN7Ed1HSIrkuA51cvKKw=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper graphicsmagick ];
+@@ -68,6 +68,7 @@ in stdenv.mkDerivation rec {
+     description =
+       "A powerful knowledge base that works on top of a local folder of plain text Markdown files";
+     homepage = "https://obsidian.md";
++    downloadPage = "https://github.com/obsidianmd/obsidian-releases/releases";
+     license = licenses.obsidian;
+     maintainers = with maintainers; [ conradmearns zaninime ];
+     platforms = [ "x86_64-linux" ];
