@@ -1,63 +1,19 @@
-From: "SDAChess" <SDAChess@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot execute dotnet generated binary files on NixOS
-Date: Wed, 30 Mar 2022 20:32:39 +0000
-Message-ID: <166467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] Mass expanding of platforms from linux to unix
+Date: Wed, 30 Mar 2022 20:32:59 +0000
+Message-ID: <166371.c1083597346@nixpkgs.nixlore.dev>
+In-Reply-To: <166371@nixpkgs.nixlore.dev>
+References: <166371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166467
-X-GitHub-Login: SDAChess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166371#issuecomment-1083597346
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to execute dotnet generated binaries, the dotnet linker fails to find the root of the dotnet installation (DOTNET_ROOT).
+> Some of then are only useful on linux but many run on macOS without needing patches. I'm try to cut down on packages that "just build" but aren't useful.
 
-### Steps To Reproduce
+I think mass changes to packages platforms is the wrong approach, you should only change the packages that you personally use / care about and that their upstream explicitly supports non-linux platforms. 
 
-Create the following files:
-Test.csproj
-```xml
-<Project Sdk="Microsoft.NET.Sdk">
-
-    <PropertyGroup>
-            <OutputType>Exe</OutputType>
-            <TargetFramework>net5.0</TargetFramework>
-    </PropertyGroup>
-
-</Project>
-```
-Program.cs
-```csharp
-using System;
-
-class TestClass
-{
-    static void Main(string[] args)
-    {
-        Console.WriteLine(args.Length);
-    }
-}
-```
-Execute ```dotnet build``` to compile the "project".
-
-Executing ``dotnet run`` works fine but ``./bin/Debug/net5.0/Test`` crashes with the following error:
-```
-A fatal error occurred. The required library libhostfxr.so could not be found.
-If this is a self-contained application, that library should exist in [/tmp/test/bin/Debug/net5.0/].
-If this is a framework-dependent application, install the runtime in the global location [/usr/share/dotnet] or use the DOTNET_ROOT environment variable to specify the runtime location or register the runtime location in [/etc/dotnet/install_location].
-
-The .NET runtime can be found at:
-  - https://aka.ms/dotnet-core-applaunch?missing_runtime=true&arch=x64&rid=nixos.21.11-x64&apphost_version=5.0.12
-```
-Setting the ``DOTNET_ROOT`` environment variable to the path given by ``whereis dotnet`` fixes the issue.
-
-### Additional context
-I tested this on ``dotnet-sdk_5`` and ``dotnet-sdk_6`` packages and both have the same issue.
-
-### Notify maintainers
-
-Hello, @kuznero :wave:
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/166467
+Mass changes will very likely _create_ work for _other maintainers_ as any incorrect changes here will generate PR/issues, etc and ultimately need to be reverted.
