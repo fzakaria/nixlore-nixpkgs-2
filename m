@@ -1,31 +1,27 @@
-From: "putchar" <putchar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regression: tianocore/edk2 (ovmf uefi) update breaks qemu/kvm vm's
-Date: Wed, 30 Mar 2022 19:22:08 +0000
-Message-ID: <164064.c1083535060@nixpkgs.nixlore.dev>
-In-Reply-To: <164064@nixpkgs.nixlore.dev>
-References: <164064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.markupsafe: 2.1.0 -> 2.1.1; python3Packages.jinja2: 3.0.3 -> 3.1.1
+Date: Wed, 30 Mar 2022 20:11:38 +0000
+Message-ID: <164269.rc838925384@nixpkgs.nixlore.dev>
+In-Reply-To: <164269.rc837965661@nixpkgs.nixlore.dev>
+References: <164269@nixpkgs.nixlore.dev> <164269.rc837965661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164064#issuecomment-1083535060
-X-GitHub-Login: putchar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164269#discussion_r838925384
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i can confirm my machines works with the following declarative configuration
-```nix
-    virtualisation = {
-      libvirtd = {
-        enable = true;
-        qemu = {
-          ovmf.enable = true;
-          ## as of now, with nixpkgs-unstable,
-          ## when i use OVMFFull it doesn't work anymore
-          #ovmf.package = pkgs.OVMFFull;
-          swtpm.enable = true;
-        };
-      };
-    };
-```
+> diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
+> @@ -10,12 +10,12 @@
+> [...]
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "611bb273cd68f3b993fabdc4064fc858c5b47a973cb5aa7999ec1ba405c87cd7";
+> +    sha256 = "sha256-ZAvtS7UBy9FxlLPKzh3CEm9bYZzwaKcmuYGSoP3nSuk=";
+>    };
+>  
+>    propagatedBuildInputs = [
 
-When I use OVMFFull package it is broken
+I'll drop that when someone confirms this works on python3 i686-linux. It doesn't hurt us to leave it as is now.
