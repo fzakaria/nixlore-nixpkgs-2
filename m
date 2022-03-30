@@ -1,43 +1,103 @@
-From: "whiteley" <whiteley@users.noreply.github.com>
+From: "Matt Whiteley" <mattwhiteley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] zoom.us: darwin support
-Date: Wed, 30 Mar 2022 14:57:06 +0000
-Message-ID: <166428@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] zoom.us: darwin support
+Date: Wed, 30 Mar 2022 14:57:07 +0000
+Message-ID: <166428.patch.f136b6a73010@nixpkgs.nixlore.dev>
+In-Reply-To: <166428@nixpkgs.nixlore.dev>
+References: <166428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166428/commits/f136b6a73010431bbd869e9488b84b55464428dd
 X-GitHub-Login: whiteley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adding Darwin support mainly using the Slack build as a pattern.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I did run `nixpkgs-review` as described above but I'm unsure if it was complete/correct.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166428
-base-commit: 0e319a33248a99d67e45bf3c0b8344a14e3e5ad0
+ .../instant-messengers/zoom-us/default.nix    | 47 +++++++++++++++++--
+ 1 file changed, 43 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index 4aa9dbc9b10c..19974f885765 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -2,6 +2,8 @@
+ , lib
+ , fetchurl
+ , makeWrapper
++, xar
++, cpio
+   # Dynamic libraries
+ , alsa-lib
+ , atk
+@@ -28,8 +30,24 @@
+ }:
+ 
+ let
+-  version = "5.9.6.2225";
++  inherit (stdenv.hostPlatform) system;
++  throwSystem = throw "Unsupported system: ${system}";
++
++  version = {
++    aarch64-darwin = "5.10.1.5839";
++    x86_64-darwin = "5.10.1.5839";
++    x86_64-linux = "5.9.6.2225";
++   }.${system} or throwSystem;
++
+   srcs = {
++    aarch64-darwin = fetchurl {
++       url = "https://zoom.us/client/${version}/Zoom.pkg?archType=arm64";
++       sha256 = "0jg5f9hvb67hhfnifpx5fzz65fcijldy1znlia6pqflxwci3m5rq";
++    };
++    x86_64-darwin = fetchurl {
++      url = "https://zoom.us/client/${version}/Zoom.pkg";
++      sha256 = "1p83691bid8kz5mw09x6l9zvjglfszi5vbhfmbbpiqhiqcxlfz83";
++    };
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
+       sha256 = "0rynpw2fjn9j75f34rk0rgqn9wzyzgzmwh1a3xcx7hqingv45k53";
+@@ -71,21 +89,42 @@ stdenv.mkDerivation rec {
+ 
+   src = srcs.${stdenv.hostPlatform.system};
+ 
+-  dontUnpack = true;
++  unpackPhase = lib.optionalString stdenv.isDarwin ''
++    xar -xf $src
++    zcat < zoomus.pkg/Payload | cpio -i
++  '';
+ 
+   nativeBuildInputs = [
+     makeWrapper
++  ]
++  ++ lib.optionals stdenv.isDarwin [
++    xar
++    cpio
+   ];
+ 
+-  installPhase = ''
++  installPhase = {
++  aarch64-darwin = ''
++    runHook preInstall
++    mkdir -p $out/Applications/zoom.us.app
++    cp -R . $out/Applications/zoom.us.app
++    runHook postInstall
++  '';
++  x86_64-darwin = ''
++    runHook preInstall
++    mkdir -p $out/Applications/zoom.us.app
++    cp -R . $out/Applications/zoom.us.app
++    runHook postInstall
++  '';
++  x86_64-linux = ''
+     runHook preInstall
+     mkdir $out
+     tar -C $out -xf $src
+     mv $out/usr/* $out/
+     runHook postInstall
+   '';
++  }.${stdenv.hostPlatform.system};
+ 
+-  postFixup = ''
++  postFixup = lib.optionalString stdenv.isLinux ''
+     # Desktop File
+     substituteInPlace $out/share/applications/Zoom.desktop \
+         --replace "Exec=/usr/bin/zoom" "Exec=$out/bin/zoom"
