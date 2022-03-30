@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.widgetsnbextension: 3.5.2 -> 3.6.0
-Date: Wed, 30 Mar 2022 21:55:55 +0000
-Message-ID: <166489.patch.36d3f01a687e@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.zarr: 2.11.0 -> 2.11.1
+Date: Wed, 30 Mar 2022 21:55:56 +0000
+Message-ID: <166489.patch.81da4deedbb2@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/36d3f01a687e11c4653f61a677803526907f3293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/81da4deedbb2e9f935a2a95a4e55fbd5624d34cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/widgetsnbextension/default.nix | 4 ++--
+ pkgs/development/python-modules/zarr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/widgetsnbextension/default.nix b/pkgs/development/python-modules/widgetsnbextension/default.nix
-index 8f6cb6ad1867..5b4f535563c2 100644
---- a/pkgs/development/python-modules/widgetsnbextension/default.nix
-+++ b/pkgs/development/python-modules/widgetsnbextension/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
+index c943f34c52ef..972bd527ad0f 100644
+--- a/pkgs/development/python-modules/zarr/default.nix
++++ b/pkgs/development/python-modules/zarr/default.nix
+@@ -12,12 +12,12 @@
  
  buildPythonPackage rec {
-   pname = "widgetsnbextension";
--  version = "3.5.2";
-+  version = "3.6.0";
+   pname = "zarr";
+-  version = "2.11.0";
++  version = "2.11.1";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e0731a60ba540cd19bbbefe771a9076dcd2dde90713a8f87f27f53f2d1db7727";
-+    sha256 = "sha256-6Ep6n8ubrz1XEG4YSnOJqPjrk1v3QaXrnWCqGMwCmoA=";
+-    sha256 = "sha256-sIc74nr1aQc4+hWOp6gC6uRUkEwzmVBWGFrMWnQltFE=";
++    sha256 = "sha256-EbYo9C3sNuAUeHnovUcVJLWbI4CUubIePDW+eDmcEV4=";
    };
  
-   propagatedBuildInputs = [ notebook ];
+   nativeBuildInputs = [
