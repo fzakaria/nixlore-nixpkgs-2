@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: vim-8.2.4186: 8 advisories [8.8]
-Date: Thu, 31 Mar 2022 20:12:43 +0000
-Message-ID: <166703@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: vim-8.2.4350: 7 advisories [8.8]
+Date: Thu, 31 Mar 2022 20:12:45 +0000
+Message-ID: <166704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166704
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,24 +12,19 @@ Content-Transfer-Encoding: 8bit
 
 [search](https://search.nix.gsc.io/?q=vim&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vim+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0729](https://nvd.nist.gov/vuln/detail/CVE-2022-0729) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2022-0554](https://nvd.nist.gov/vuln/detail/CVE-2022-0554) CVSSv3=7.8 (nixos-21.11)
-* [ ] [CVE-2022-0572](https://nvd.nist.gov/vuln/detail/CVE-2022-0572) CVSSv3=7.8 (nixos-21.11)
-* [ ] [CVE-2022-0629](https://nvd.nist.gov/vuln/detail/CVE-2022-0629) CVSSv3=7.8 (nixos-21.11)
-* [ ] [CVE-2022-0685](https://nvd.nist.gov/vuln/detail/CVE-2022-0685) CVSSv3=7.8 (nixos-21.11)
-* [ ] [CVE-2022-0943](https://nvd.nist.gov/vuln/detail/CVE-2022-0943) CVSSv3=7.8 (nixos-21.11)
-* [ ] [CVE-2022-0696](https://nvd.nist.gov/vuln/detail/CVE-2022-0696) CVSSv3=5.5 (nixos-21.11)
-* [ ] [CVE-2022-0714](https://nvd.nist.gov/vuln/detail/CVE-2022-0714) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2022-0729](https://nvd.nist.gov/vuln/detail/CVE-2022-0729) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-0572](https://nvd.nist.gov/vuln/detail/CVE-2022-0572) CVSSv3=7.8 (nixos-unstable)
+* [ ] [CVE-2022-0629](https://nvd.nist.gov/vuln/detail/CVE-2022-0629) CVSSv3=7.8 (nixos-unstable)
+* [ ] [CVE-2022-0685](https://nvd.nist.gov/vuln/detail/CVE-2022-0685) CVSSv3=7.8 (nixos-unstable)
+* [ ] [CVE-2022-0943](https://nvd.nist.gov/vuln/detail/CVE-2022-0943) CVSSv3=7.8 (nixos-unstable)
+* [ ] [CVE-2022-0696](https://nvd.nist.gov/vuln/detail/CVE-2022-0696) CVSSv3=5.5 (nixos-unstable)
+* [ ] [CVE-2022-0714](https://nvd.nist.gov/vuln/detail/CVE-2022-0714) CVSSv3=5.5 (nixos-unstable)
 
 ## CVE details
 
 ### CVE-2022-0729
 
 Use of Out-of-range Pointer Offset in GitHub repository vim/vim prior to 8.2.4440.
-
-### CVE-2022-0554
-
-Use of Out-of-range Pointer Offset in GitHub repository vim/vim prior to 8.2.
 
 ### CVE-2022-0572
 
@@ -56,10 +51,10 @@ NULL Pointer Dereference in GitHub repository vim/vim prior to 8.2.4428.
 Heap-based Buffer Overflow in GitHub repository vim/vim prior to 8.2.4436.
 
 -----
-Scanned versions: nixos-21.11: efea022d6fe.
+Scanned versions: nixos-unstable: 710fed5a248.
 
 Cc @equirosa
 Cc @lovek323
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166703
+GitHub: https://github.com/NixOS/nixpkgs/issues/166704
