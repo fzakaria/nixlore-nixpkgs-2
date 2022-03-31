@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcre: fix hardwired reference to /usr/bin/file in configure
-Date: Thu, 31 Mar 2022 07:39:50 +0000
-Message-ID: <166539.c1084210246@nixpkgs.nixlore.dev>
-In-Reply-To: <166539@nixpkgs.nixlore.dev>
-References: <166539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] powerdns: fix 32-bit builds against glibc
+Date: Thu, 31 Mar 2022 07:41:02 +0000
+Message-ID: <166534.c1084211597@nixpkgs.nixlore.dev>
+In-Reply-To: <166534@nixpkgs.nixlore.dev>
+References: <166534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166539#issuecomment-1084210246
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166534#issuecomment-1084211597
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.mips64el-linux-gnuabi64.pcre
+What will happen if I run this on a pre 5.1 kernel?
