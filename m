@@ -1,19 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bertof" <bertof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.azure-mgmt-media: 8.0.0 -> 9.0.0
-Date: Thu, 31 Mar 2022 08:31:15 +0000
-Message-ID: <166394.r927196107@nixpkgs.nixlore.dev>
-In-Reply-To: <166394@nixpkgs.nixlore.dev>
-References: <166394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joystickwake: autostart
+Date: Thu, 31 Mar 2022 08:31:25 +0000
+Message-ID: <166271.rc839325471@nixpkgs.nixlore.dev>
+In-Reply-To: <166271.patch.aeef08c9f996@nixpkgs.nixlore.dev>
+References: <166271@nixpkgs.nixlore.dev> <166271.patch.aeef08c9f996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166394#pullrequestreview-927196107
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166271#discussion_r839325471
+X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/games/joystickwake/default.nix b/pkgs/tools/games/joystickwake/default.nix
+> @@ -12,6 +12,11 @@ python3.pkgs.buildPythonApplication rec {
+>  
+>    propagatedBuildInputs = with python3.pkgs; [ pyudev xlib ];
+>  
+> +  postInstall = ''
+> +    # autostart file
+> +    ln -s $out/lib/python*/site-packages/etc $out/etc
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+```suggestion
+    ln -s $out/${python3.sitePackages}/etc $out/etc
+```
