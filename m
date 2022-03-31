@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.flask: 2.0.3 -> 2.1.0, add SuperSandro2000 as maintainer
-Date: Thu, 31 Mar 2022 07:17:06 +0000
-Message-ID: <166326.c1084188587@nixpkgs.nixlore.dev>
-In-Reply-To: <166326@nixpkgs.nixlore.dev>
-References: <166326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipinfo: 2.7.0 -> 2.8.0
+Date: Thu, 31 Mar 2022 07:20:48 +0000
+Message-ID: <166465.merged.1648711248@nixpkgs.nixlore.dev>
+In-Reply-To: <166465@nixpkgs.nixlore.dev>
+References: <166465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166326#issuecomment-1084188587
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166465
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 42569db61da06f183115080a3ced3dbb7b3dca4f.
