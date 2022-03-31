@@ -1,38 +1,34 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: peertube-4.1.1: 2 advisories [7.5]
-Date: Thu, 31 Mar 2022 20:07:01 +0000
-Message-ID: <166683@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: pjsip-2.12: 2 advisories [9.8]
+Date: Thu, 31 Mar 2022 20:07:03 +0000
+Message-ID: <166684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166684
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=peertube&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=peertube+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=pjsip&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pjsip+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0133](https://nvd.nist.gov/vuln/detail/CVE-2022-0133) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-0508](https://nvd.nist.gov/vuln/detail/CVE-2022-0508) CVSSv3=5.3 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-24754](https://nvd.nist.gov/vuln/detail/CVE-2022-24754) CVSSv3=9.8 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-24764](https://nvd.nist.gov/vuln/detail/CVE-2022-24764) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-0133
+### CVE-2022-24754
 
-peertube is vulnerable to Improper Access Control
+PJSIP is a free and open source multimedia communication library written in C language. In versions prior to and including 2.12 PJSIP there is a stack-buffer overflow vulnerability which only impacts PJSIP users who accept hashed digest credentials (credentials with data_type `PJSIP_CRED_DATA_DIGEST`). This issue has been patched in the master branch of the PJSIP repository and will be included with the next release. Users unable to upgrade need to check that the hashed digest data length must be equal to `PJSIP_MD5STRLEN` before passing to PJSIP.
 
-### CVE-2022-0508
+### CVE-2022-24764
 
-Server-Side Request Forgery (SSRF) in GitHub repository chocobozzz/peertube prior to f33e515991a32885622b217bf2ed1d1b0d9d6832
+PJSIP is a free and open source multimedia communication library written in C. Versions 2.12 and prior contain a stack buffer overflow vulnerability that affects PJSUA2 users or users that call the API `pjmedia_sdp_print(), pjmedia_sdp_media_print()`. Applications that do not use PJSUA2 and do not directly call `pjmedia_sdp_print()` or `pjmedia_sdp_media_print()` should not be affected. A patch is available on the `master` branch of the `pjsip/pjproject` GitHub repository. There are currently no known workarounds.
 
 -----
 Scanned versions: nixos-21.11: efea022d6fe; nixos-unstable: 710fed5a248.
 
-Cc @immae
-Cc @izorkin
-Cc @matthiasbeyer
-Cc @mohe2015
-Cc @stevenroose
+Cc @olynch
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166683
+GitHub: https://github.com/NixOS/nixpkgs/issues/166684
