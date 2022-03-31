@@ -1,59 +1,32 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: clickhouse-21.8.8.29: 7 advisories [8.8]
-Date: Thu, 31 Mar 2022 19:44:16 +0000
-Message-ID: <166622@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: consul-1.10.3: 1 advisory [6.5]
+Date: Thu, 31 Mar 2022 19:44:19 +0000
+Message-ID: <166623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166623
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=clickhouse&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=clickhouse+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=consul&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=consul+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-43304](https://nvd.nist.gov/vuln/detail/CVE-2021-43304) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2021-43305](https://nvd.nist.gov/vuln/detail/CVE-2021-43305) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2021-42387](https://nvd.nist.gov/vuln/detail/CVE-2021-42387) CVSSv3=8.1 (nixos-21.11)
-* [ ] [CVE-2021-42388](https://nvd.nist.gov/vuln/detail/CVE-2021-42388) CVSSv3=8.1 (nixos-21.11)
-* [ ] [CVE-2021-42389](https://nvd.nist.gov/vuln/detail/CVE-2021-42389) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2021-42390](https://nvd.nist.gov/vuln/detail/CVE-2021-42390) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2021-42391](https://nvd.nist.gov/vuln/detail/CVE-2021-42391) CVSSv3=6.5 (nixos-21.11)
+* [ ] [CVE-2022-24687](https://nvd.nist.gov/vuln/detail/CVE-2022-24687) CVSSv3=6.5 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2021-43304
+### CVE-2022-24687
 
-Heap buffer overflow in Clickhouse's LZ4 compression codec when parsing a malicious query. There is no verification that the copy operations in the LZ4::decompressImpl loop and especially the arbitrary copy operation wildCopy<copy_amount>(op, ip, copy_end), don’t exceed the destination buffer’s limits.
-
-### CVE-2021-43305
-
-Heap buffer overflow in Clickhouse's LZ4 compression codec when parsing a malicious query. There is no verification that the copy operations in the LZ4::decompressImpl loop and especially the arbitrary copy operation wildCopy<copy_amount>(op, ip, copy_end), don’t exceed the destination buffer’s limits. This issue is very similar to CVE-2021-43304, but the vulnerable copy operation is in a different wildCopy call.
-
-### CVE-2021-42387
-
-Heap out-of-bounds read in Clickhouse's LZ4 compression codec when parsing a malicious query. As part of the LZ4::decompressImpl() loop, a 16-bit unsigned user-supplied value ('offset') is read from the compressed data. The offset is later used in the length of a copy operation, without checking the upper bounds of the source of the copy operation.
-
-### CVE-2021-42388
-
-Heap out-of-bounds read in Clickhouse's LZ4 compression codec when parsing a malicious query. As part of the LZ4::decompressImpl() loop, a 16-bit unsigned user-supplied value ('offset') is read from the compressed data. The offset is later used in the length of a copy operation, without checking the lower bounds of the source of the copy operation.
-
-### CVE-2021-42389
-
-Divide-by-zero in Clickhouse's Delta compression codec when parsing a malicious query. The first byte of the compressed buffer is used in a modulo operation without being checked for 0.
-
-### CVE-2021-42390
-
-Divide-by-zero in Clickhouse's DeltaDouble compression codec when parsing a malicious query. The first byte of the compressed buffer is used in a modulo operation without being checked for 0.
-
-### CVE-2021-42391
-
-Divide-by-zero in Clickhouse's Gorilla compression codec when parsing a malicious query. The first byte of the compressed buffer is used in a modulo operation without being checked for 0.
+HashiCorp Consul and Consul Enterprise 1.8.0 through 1.9.14, 1.10.7, and 1.11.2 has Uncontrolled Resource Consumption.
 
 -----
 Scanned versions: nixos-21.11: efea022d6fe.
 
-Cc @orivej
+Cc @kalbasit
+Cc @nh2
+Cc @pradeepchhetri
+Cc @vdemeester
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166622
+GitHub: https://github.com/NixOS/nixpkgs/issues/166623
