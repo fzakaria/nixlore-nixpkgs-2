@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: qemu-6.1.1: 4 advisories [8.8]
-Date: Thu, 31 Mar 2022 20:07:07 +0000
-Message-ID: <166686@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: qemu-6.2.0: 2 advisories [7.5]
+Date: Thu, 31 Mar 2022 20:07:10 +0000
+Message-ID: <166687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166687
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,34 +12,24 @@ Content-Transfer-Encoding: 8bit
 
 [search](https://search.nix.gsc.io/?q=qemu&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qemu+in%3Apath&type=Code)
 
-* [x] [CVE-2021-3748](https://nvd.nist.gov/vuln/detail/CVE-2021-3748) CVSSv3=8.8 (nixos-21.11)
-* [x] [CVE-2021-3930](https://nvd.nist.gov/vuln/detail/CVE-2021-3930) CVSSv3=6.5 (nixos-21.11)
-* [x] [CVE-2021-20257](https://nvd.nist.gov/vuln/detail/CVE-2021-20257) CVSSv3=6.5 (nixos-21.11)
-* [x] [CVE-2022-26354](https://nvd.nist.gov/vuln/detail/CVE-2022-26354) CVSSv3=3.2 (nixos-21.11)
+* [x] [CVE-2022-26353](https://nvd.nist.gov/vuln/detail/CVE-2022-26353) CVSSv3=7.5 (nixos-unstable)
+* [x] [CVE-2022-26354](https://nvd.nist.gov/vuln/detail/CVE-2022-26354) CVSSv3=3.2 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-3748
+### CVE-2022-26353
 
-A use-after-free vulnerability was found in the virtio-net device of QEMU. It could occur when the descriptor's address belongs to the non direct access region, due to num_buffers being set after the virtqueue elem has been unmapped. A malicious guest could use this flaw to crash QEMU, resulting in a denial of service condition, or potentially execute code on the host with the privileges of the QEMU process.
-
-### CVE-2021-3930
-
-An off-by-one error was found in the SCSI device emulation in QEMU. It could occur while processing MODE SELECT commands in mode_sense_page() if the 'page' argument was set to MODE_PAGE_ALLS (0x3f). A malicious guest could use this flaw to potentially crash QEMU, resulting in a denial of service condition.
-
-### CVE-2021-20257
-
-An infinite loop flaw was found in the e1000 NIC emulator of the QEMU. This issue occurs while processing transmits (tx) descriptors in process_tx_desc if various descriptor fields are initialized with invalid values. This flaw allows a guest to consume CPU cycles on the host, resulting in a denial of service. The highest threat from this vulnerability is to system availability.
+A flaw was found in the virtio-net device of QEMU. This flaw was inadvertently introduced with the fix for CVE-2021-3748, which forgot to unmap the cached virtqueue elements on error, leading to memory leakage and other unexpected results. Affected QEMU version: 6.2.0.
 
 ### CVE-2022-26354
 
 A flaw was found in the vhost-vsock device of QEMU. In case of error, an invalid element was not detached from the virtqueue before freeing its memory, leading to memory leakage and other unexpected results. Affected QEMU versions <= 6.2.0.
 
 -----
-Scanned versions: nixos-21.11: efea022d6fe.
+Scanned versions: nixos-unstable: 710fed5a248.
 
 Cc @alyssais
 Cc @edolstra
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166686
+GitHub: https://github.com/NixOS/nixpkgs/issues/166687
