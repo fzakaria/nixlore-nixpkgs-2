@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p2pool: 1.8 -> 1.9
-Date: Thu, 31 Mar 2022 23:21:12 +0000
-Message-ID: <166731.patch.b1d0be8bc7e9@nixpkgs.nixlore.dev>
-In-Reply-To: <166731@nixpkgs.nixlore.dev>
-References: <166731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fenics: fix build, pin to older boost
+Date: Thu, 31 Mar 2022 23:24:53 +0000
+Message-ID: <166728.c1085226322@nixpkgs.nixlore.dev>
+In-Reply-To: <166728@nixpkgs.nixlore.dev>
+References: <166728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166731/commits/b1d0be8bc7e9f51f8df1a7433bf071717a4ea8d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166728#issuecomment-1085226322
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/p2pool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/p2pool/default.nix b/pkgs/applications/misc/p2pool/default.nix
-index f888d162fc44..cb0b53e887b2 100644
---- a/pkgs/applications/misc/p2pool/default.nix
-+++ b/pkgs/applications/misc/p2pool/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "p2pool";
--  version = "1.8";
-+  version = "1.9";
- 
-   src = fetchFromGitHub {
-     owner = "SChernykh";
-     repo = "p2pool";
-     rev = "v${version}";
--    sha256 = "sha256-cQd3dtih7C+pEmkvlrsYTJtQWBVVMiFbtNQUM0Ck3tg=";
-+    sha256 = "sha256-nqJ0F99QjrpwXHRPxZ7kLCYA9VJWGH2ahcr/MBQrhyY=";
-     fetchSubmodules = true;
-   };
- 
+@ofborg test fenics
