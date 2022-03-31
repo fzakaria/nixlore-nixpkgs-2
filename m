@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.azure-mgmt-media: 8.0.0 -> 9.0.0
-Date: Thu, 31 Mar 2022 12:06:32 +0000
-Message-ID: <166394.merged.1648728392@nixpkgs.nixlore.dev>
-In-Reply-To: <166394@nixpkgs.nixlore.dev>
-References: <166394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.48 -> 0.3.49
+Date: Thu, 31 Mar 2022 12:10:34 +0000
+Message-ID: <166441.r927467427@nixpkgs.nixlore.dev>
+In-Reply-To: <166441@nixpkgs.nixlore.dev>
+References: <166441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166394
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166441#pullrequestreview-927467427
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9775ebed1bf14b56bbafabb203ea887943c688ed.
+Approved.
+
+LGTM, no regressions as far as I can see (but I am very good at dodging those somehow)
+
+Reviewed-by: K900 <K900@users.noreply.github.com>
