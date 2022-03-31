@@ -1,32 +1,40 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: mastodon-3.4.6: 1 advisory [6.1]
-Date: Thu, 31 Mar 2022 20:01:27 +0000
-Message-ID: <166669@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: mattermost-5.37.5: 3 advisories [6.5]
+Date: Thu, 31 Mar 2022 20:01:29 +0000
+Message-ID: <166670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166670
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=mastodon&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mastodon+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=mattermost&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mattermost+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0432](https://nvd.nist.gov/vuln/detail/CVE-2022-0432) CVSSv3=6.1 (nixos-unstable)
+* [ ] [CVE-2022-0708](https://nvd.nist.gov/vuln/detail/CVE-2022-0708) CVSSv3=6.5 (nixos-21.11)
+* [ ] [CVE-2022-1002](https://nvd.nist.gov/vuln/detail/CVE-2022-1002) CVSSv3=5.4 (nixos-21.11)
+* [ ] [CVE-2022-1003](https://nvd.nist.gov/vuln/detail/CVE-2022-1003) CVSSv3=4.9 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-0432
+### CVE-2022-0708
 
-Prototype Pollution in GitHub repository mastodon/mastodon prior to 3.5.0.
+Mattermost 6.3.0 and earlier fails to protect email addresses of the creator of the team via one of the APIs, which allows authenticated team members to access this information resulting in sensitive & private information disclosure.
+
+### CVE-2022-1002
+
+Mattermost 6.3.0 and earlier fails to properly sanitize the HTML content in the email invitation sent to guest users, which allows registered users with special permissions to invite guest users to inject unescaped HTML content in the email invitations.
+
+### CVE-2022-1003
+
+One of the API in Mattermost version 6.3.0 and earlier fails to properly protect the permissions, which allows the system administrators to combine the two distinct privileges/capabilities in a way that allows them to override certain restricted configurations like EnableUploads.
 
 -----
-Scanned versions: nixos-unstable: 710fed5a248.
+Scanned versions: nixos-21.11: efea022d6fe.
 
-Cc @erictapen
-Cc @happy-river
-Cc @izorkin
-Cc @petabyteboy
+Cc @fpletz
+Cc @ryantm
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166669
+GitHub: https://github.com/NixOS/nixpkgs/issues/166670
