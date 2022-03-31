@@ -1,24 +1,23 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] stdenv: Disallow output changes in installCheck
-Date: Wed, 30 Mar 2022 19:45:50 +0000
-Message-ID: <143862.c1083555082@nixpkgs.nixlore.dev>
+Date: Thu, 31 Mar 2022 09:19:35 +0000
+Message-ID: <143862.c1084312341@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862#issuecomment-1083555082
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862#issuecomment-1084312341
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth how can i test this? I tried:
+> nix build .#tests
 
-```
-❯ nix build .#tests
-error: flake output attribute 'legacyPackages.x86_64-linux.tests' is not a derivation
-```
+Tests contains a nested attrset of derivations. Try with `nix-build -A tests`, which traverses those attrs and doesn't copy all of your local nixpkgs into the store.
 
-There are some ofborg eval failures, any idea why that is?
+> ofborg eval failures
 
-Sorry that I can't provide any more direct help at the moment.
+I don't think it's technically an eval failure, but rather that the eval status combines the other statuses. The `lib-tests` job did fail because it timed out rebuilding the world.
+
+You could "just" build a package, rebuilding whatever needs to rebuild. A lot. If the build works, the pr works, but I don't know if this will impact many subtly broken tests. Maybe this pr should run separately on hydra first?
