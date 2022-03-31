@@ -1,26 +1,17 @@
 From: "bertof" <bertof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] joystickwake: autostart
-Date: Thu, 31 Mar 2022 08:31:25 +0000
-Message-ID: <166271.rc839325471@nixpkgs.nixlore.dev>
-In-Reply-To: <166271.patch.aeef08c9f996@nixpkgs.nixlore.dev>
-References: <166271@nixpkgs.nixlore.dev> <166271.patch.aeef08c9f996@nixpkgs.nixlore.dev>
+Date: Thu, 31 Mar 2022 08:32:22 +0000
+Message-ID: <166271.r927196327@nixpkgs.nixlore.dev>
+In-Reply-To: <166271@nixpkgs.nixlore.dev>
+References: <166271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166271#discussion_r839325471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166271#pullrequestreview-927196327
 X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/games/joystickwake/default.nix b/pkgs/tools/games/joystickwake/default.nix
-> @@ -12,6 +12,11 @@ python3.pkgs.buildPythonApplication rec {
->  
->    propagatedBuildInputs = with python3.pkgs; [ pyudev xlib ];
->  
-> +  postInstall = ''
-> +    # autostart file
-> +    ln -s $out/lib/python*/site-packages/etc $out/etc
+Changes requested.
 
-```suggestion
-    ln -s $out/${python3.sitePackages}/etc $out/etc
-```
+Hi. It needs some minor changes. Then it should be ready for merge.
