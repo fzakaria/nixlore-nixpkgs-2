@@ -1,15 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 112: envoy-1.17.3: 7 advisories [9.8]
-Date: Thu, 31 Mar 2022 19:50:09 +0000
-Message-ID: <166635.c1085034003@nixpkgs.nixlore.dev>
-In-Reply-To: <166635@nixpkgs.nixlore.dev>
-References: <166635@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: fish-3.3.1: 1 advisory [7.8]
+Date: Thu, 31 Mar 2022 19:50:11 +0000
+Message-ID: <166636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166635#issuecomment-1085034003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166636
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #142963, #138657
+[search](https://search.nix.gsc.io/?q=fish&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=fish+in%3Apath&type=Code)
+
+* [ ] [CVE-2022-20001](https://nvd.nist.gov/vuln/detail/CVE-2022-20001) CVSSv3=7.8 (nixos-21.11)
+
+## CVE details
+
+### CVE-2022-20001
+
+fish is a command line shell. fish version 3.1.0 through version 3.3.1 is vulnerable to arbitrary code execution. git repositories can contain per-repository configuration that change the behavior of git, including running arbitrary commands. When using the default configuration of fish, changing to a directory automatically runs `git` commands in order to display information about the current repository in the prompt. If an attacker can convince a user to change their current directory into one controlled by the attacker, such as on a shared file system or extracted archive, fish will run arbitrary commands under the attacker's control. This problem has been fixed in fish 3.4.0. Note that running git in these directories, including using the git tab completion, remains a potential trigger for this issue. As a workaround, remove the `fish_git_prompt` function from the prompt.
+
+-----
+Scanned versions: nixos-21.11: efea022d6fe.
+
+Cc @cole-h
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166636
