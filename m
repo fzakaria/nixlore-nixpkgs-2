@@ -1,67 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtool: fix /usr/bin/file impurity affecting cross-compilation
-Date: Thu, 31 Mar 2022 22:23:29 +0000
-Message-ID: <166722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtool: fix /usr/bin/file impurity affecting cross-compilation
+Date: Thu, 31 Mar 2022 22:23:30 +0000
+Message-ID: <166722.patch.5117d4a88b38@nixpkgs.nixlore.dev>
+In-Reply-To: <166722@nixpkgs.nixlore.dev>
+References: <166722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166722/commits/5117d4a88b3807bceabcea479fc6ce6d5ba19343
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
-
-libtool's libtool.m4 script assumes that `file` is available, and can be found at `/usr/bin/file` (this path is hardwired).  This fails for sandboxed builds.  Furthermore, the script with this assumption is vendored into the `./configure` scripts of an enormous number of packages.
-
-## Solutions
-
-Oftentimes the fact that `/usr/bin/file` does not exist will not prevent a package from building.  When it does prevent a successful build, there are a few options:
-
-1. set `NIX_REDIRECT=/usr/bin/file=${file}/bin/file`
-
-2. fix `libtool.m4` in the libtool package
-
-   a. ... and use autoreconfHook manually in packages which need it (and do not break when autoreconf'ed with the latest autotools).
-
-3. Add `substituteInPlace ./configure --replace /usr/bin/file
-   ${file}/bin/file` in one of these ways:
-
-   a. in `setup.sh`'s `fixLibtool()`, which exists for the same reason: impurities in pervasively-vendored `libtool.m4`
-
-   b. manually to packages which need it
-
-There are already [36 packages in nixpkgs](https://github.com/NixOS/nixpkgs/search?q=substituteInPlace+%2Fusr%2Fbin%2Ffile) which use 3(b).
-
-## Implementation
+libtool's libtool.m4 script assumes that `file` is available, and can
+be found at `/usr/bin/file` (this path is hardwired).  Furthermore,
+the script with this assumption is vendored into the ./configure
+scripts of an enormous number of packages.
 
 This commit makes two changes:
 
-  * It implements 2 with a `substituteInPlace` in the `libtool` expression, to allow 2(a) where possible.
+  * It adds a `substituteInPlace` in the `libtool` expression so that
+    autoreconfHook'ed packages will find `file` in the correct
+    location.  This is currently guarded by a check for
+    cross-compilation in order to prevent mass-rebuilds.
 
-  * It implements 3(b) by adding a `top-level` expression `fixPathToUsrBinFileInConfigureScript` which implements the third approach, patterned after `autoreconfHook`.
+  * It adds a top-level `fixPathToUsrBinFileInConfigureScript` to
+    `substituteInPlace` the `./configure` script of packages directly,
+    for use with packages which would break if autoreconfHook'ed.
 
-If there is some way to cleverly get `stdenv` to inject `fixPathToUsrBinFileInConfigureScript` as an extra `nativeBuildInput` only when cross-compiling to certain `hostPlatform`s, I would like to include that in this PR.  However I had a very hard time finding an appropriate place to add that.  Suggestions are welcome.  I tried adding it to `pkgs/stdenv/cross/default.nix` in `extraNativeBuildInputs`, where there is a similar workaround for cross-compiling to windows, but this didn't seem to work.
-
-## (Immediate) Motivation
-
-When cross-compiling a libtool.m4-derived package to `{x86_64, powerpc, s390, sparc, mips64*}-linux`, `x86_64-kfreebsd`, `*-solaris`, `*-irix`, and `*-hpux`, the configure script will fail to generate shared libraries if `file` is not callable via `/usr/bin/file`.  It seems that cross-compilations to darwin, riscv, and arm64 hosts are among the few exceptions to this issue, which is why nixpkgs hasn't encountered it until now.
-
-This is [currently preventing](https://logs.nix.ci/?attempt_id=eeeefd2c-7df3-4852-97e9-c2063960f67b&key=nixos%2Fnixpkgs.166484) the generation of Hydra-built `bootstrap-files` for mips64el-linux-gnuabi64, and will affect almost any other new platform we try to bootstrap on. 
-
-The build of the `pcre` package (and a few others) emits these lines when its configure script is run:
-
-```
-  ./configure: line 9843: /usr/bin/file: No such file or directory
-  ./configure: line 9851: /usr/bin/file: No such file or directory
-  ./configure: line 9859: /usr/bin/file: No such file or directory
-  ...
-  checking whether to build shared libraries... no
-```
-
-The build does not fail until much later, when make-bootstrap-files.nix tries to make a copy libpcre.so, which was never built.
-
-This commit allows the mips64el-linux-gnuabi64 bootstrap-files to be built in a sandbox (as required by Hydra) by implementing the two changes above, adding `autoreconfHook` to `gmp` and `pcre`, and `fixPathToUsrBinFileInConfigureScript` to `mpfr` (since `mpfr` breaks if autoreconf'ed with the latest autotools); this was verified with:
+This commit allows the mips64el-linux-gnuabi64 bootstrap-files to be
+built in a sandbox (as required by Hydra) by implementing the two
+changes above, adding `autoreconfHook` to `gmp`, `pcre`, `isl`, and
+`libmpc`, as well as adding `fixPathToUsrBinFileInConfigureScript` to
+`mpfr` (since `mpfr` breaks if autoreconf'ed with the latest
+autotools); this was verified with:
 
 ```
   nix-build \
@@ -70,20 +42,173 @@ This commit allows the mips64el-linux-gnuabi64 bootstrap-files to be built in a 
     pkgs/top-level/release-cross.nix \
     -A bootstrapTools.mips64el-linux-gnuabi64.build
 ```
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] mips64el-linux-gnuabi64 cross from x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166722
-base-commit: ffa7483c97e17d6e60e33fa9804f1f45bb77afa3
+ pkgs/development/libraries/gmp/6.x.nix        |  3 ++-
+ pkgs/development/libraries/isl/generic.nix    |  3 +++
+ pkgs/development/libraries/libmpc/default.nix |  3 ++-
+ pkgs/development/libraries/mpfr/default.nix   |  5 ++++-
+ pkgs/development/libraries/pcre/default.nix   |  3 +++
+ .../tools/misc/libtool/libtool2.nix           | 20 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 11 ++++++++++
+ 7 files changed, 45 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
+index 9093073cecff..7bcc31e4fe8d 100644
+--- a/pkgs/development/libraries/gmp/6.x.nix
++++ b/pkgs/development/libraries/gmp/6.x.nix
+@@ -2,6 +2,7 @@
+ , cxx ? !stdenv.hostPlatform.useAndroidPrebuilt && !stdenv.hostPlatform.isWasm
+ , buildPackages
+ , withStatic ? stdenv.hostPlatform.isStatic
++, autoreconfHook
+ }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -29,7 +30,7 @@ let self = stdenv.mkDerivation rec {
+   passthru.static = self.out;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ m4 ];
++  nativeBuildInputs = [ m4 ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ autoreconfHook ];
+ 
+   configureFlags = [
+     "--with-pic"
+diff --git a/pkgs/development/libraries/isl/generic.nix b/pkgs/development/libraries/isl/generic.nix
+index eb6fe5f9cd69..5a82fdfd6ab3 100644
+--- a/pkgs/development/libraries/isl/generic.nix
++++ b/pkgs/development/libraries/isl/generic.nix
+@@ -6,6 +6,7 @@
+ }:
+ 
+ { lib, stdenv, fetchurl, gmp
++, autoreconfHook
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -17,6 +18,8 @@ stdenv.mkDerivation {
+ 
+   inherit patches;
+ 
++  nativeBuildInputs = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ autoreconfHook ];
++
+   buildInputs = [ gmp ];
+ 
+   inherit configureFlags;
+diff --git a/pkgs/development/libraries/libmpc/default.nix b/pkgs/development/libraries/libmpc/default.nix
+index 2dede1f976d2..d4c575a19434 100644
+--- a/pkgs/development/libraries/libmpc/default.nix
++++ b/pkgs/development/libraries/libmpc/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl
+ , gmp, mpfr
++, fixPathToUsrBinFileInConfigureScript
+ }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -16,7 +17,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0n846hqfqvmsmim7qdlms0qr86f1hck19p12nq3g3z2x74n3sl0p";
+   };
+ 
+-  buildInputs = [ gmp mpfr ];
++  buildInputs = [ gmp mpfr ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ fixPathToUsrBinFileInConfigureScript ];
+ 
+   doCheck = true; # not cross;
+ 
+diff --git a/pkgs/development/libraries/mpfr/default.nix b/pkgs/development/libraries/mpfr/default.nix
+index fc7eeeab9420..88a3bda8a8f0 100644
+--- a/pkgs/development/libraries/mpfr/default.nix
++++ b/pkgs/development/libraries/mpfr/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, gmp }:
++{ lib, stdenv, fetchurl, gmp, fixPathToUsrBinFileInConfigureScript }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+ # cannot use fetchpatch! All mutable patches (generated by GitHub or
+@@ -22,6 +22,9 @@ stdenv.mkDerivation rec {
+   # mpfr.h requires gmp.h
+   propagatedBuildInputs = [ gmp ];
+ 
++  # autoreconf with latest autotools will break mpfr
++  nativeBuildInputs = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ fixPathToUsrBinFileInConfigureScript ];
++
+   configureFlags =
+     lib.optional stdenv.hostPlatform.isSunOS "--disable-thread-safe" ++
+     lib.optional stdenv.hostPlatform.is64bit "--with-pic";
+diff --git a/pkgs/development/libraries/pcre/default.nix b/pkgs/development/libraries/pcre/default.nix
+index 5fc8d496ba91..d8204f7a7962 100644
+--- a/pkgs/development/libraries/pcre/default.nix
++++ b/pkgs/development/libraries/pcre/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl
+ , pcre, windows ? null
++, autoreconfHook
+ , variant ? null
+ }:
+ 
+@@ -20,6 +21,8 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "bin" "dev" "out" "doc" "man" ];
+ 
++  nativeBuildInputs = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ autoreconfHook ];
++
+   # Disable jit on Apple Silicon, https://github.com/zherczeg/sljit/issues/51
+   configureFlags = optional (!stdenv.hostPlatform.isRiscV && !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)) "--enable-jit" ++ [
+     "--enable-unicode-properties"
+diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
+index 44e4c8665c83..109bdd704088 100644
+--- a/pkgs/development/tools/misc/libtool/libtool2.nix
++++ b/pkgs/development/tools/misc/libtool/libtool2.nix
+@@ -1,4 +1,5 @@
+ { lib, stdenv, fetchurl, fetchpatch, autoconf, automake, m4, perl, help2man
++, buildPackages
+ }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -36,6 +37,25 @@ stdenv.mkDerivation rec {
+     popd
+   '';
+ 
++  # When detecting the `LD` (linker) command and flags for cross
++  # compiling, libtool.m4 expects to be able to use "/usr/bin/file" to
++  # detect host details like ABI and linker flags.  Unfortunately this
++  # detection code hardwires the path to /usr/bin/file, which is
++  # inaccessible for sandboxed builds.  This causes the `LD` flag to
++  # be detected incorrectly when cross-compiling to the following
++  # hostPlatforms: {x86_64, powerpc, s390, sparc, mips64*}-linux,
++  # x86_64-kfreebsd, *-solaris, *-irix, and *-hpux.
++  #
++  # This substitution is performed only for cross-compilation in order
++  # to avoid a mass-rebuild.  A separate PR will be submitted to
++  # staging, not to be merged until after nixpkgs-22.05 branch-off,
++  # which deletes this conditional and this comment.
++  #
++  preBuild = if stdenv.buildPlatform == stdenv.targetPlatform
++             then null
++             else ''substituteInPlace m4/libtool.m4 \
++                    --replace "/usr/bin/file" "${buildPackages.file}/bin/file"'';
++
+   nativeBuildInputs = [ perl help2man m4 ] ++ [ autoconf automake ];
+   propagatedBuildInputs = [ m4 ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d52bf43efcb..38f30f5a0f8f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -179,6 +179,17 @@ with pkgs;
+       }
+     '');
+ 
++  # libtool.m4 invokes "/usr/bin/file", and is vendored into many ./configure scripts
++  fixPathToUsrBinFileInConfigureScript = makeSetupHook {}
++    (writeScript "fix-path-to-user-bin-file.sh" ''
++      postUnpackHooks+=(_fixPathToUserBinFile)
++      _fixPathToUserBinFile() {
++        if [ -e $sourceRoot/configure ]; then
++          substituteInPlace $sourceRoot/configure --replace /usr/bin/file ${buildPackages.file}/bin/file
++        fi
++      }
++    '');
++
+   addOpenGLRunpath = callPackage ../build-support/add-opengl-runpath { };
+ 
+   quickemu = callPackage ../development/quickemu { };
