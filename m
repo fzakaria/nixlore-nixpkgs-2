@@ -1,40 +1,42 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: glibc-2.33-123: 3 advisories [9.8]
-Date: Thu, 31 Mar 2022 19:50:25 +0000
-Message-ID: <166642@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: go-1.16.13: 2 advisories [7.5]
+Date: Thu, 31 Mar 2022 19:50:27 +0000
+Message-ID: <166643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166643
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=glibc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=glibc+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=go&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-23218](https://nvd.nist.gov/vuln/detail/CVE-2022-23218) CVSSv3=9.8 (nixos-21.11)
-* [ ] [CVE-2022-23219](https://nvd.nist.gov/vuln/detail/CVE-2022-23219) CVSSv3=9.8 (nixos-21.11)
-* [ ] [CVE-2021-38604](https://nvd.nist.gov/vuln/detail/CVE-2021-38604) CVSSv3=7.5 (nixos-21.11)
+* [ ] [CVE-2022-24921](https://nvd.nist.gov/vuln/detail/CVE-2022-24921) CVSSv3=7.5 (nixos-21.11)
+* [ ] [CVE-2022-27191](https://nvd.nist.gov/vuln/detail/CVE-2022-27191) CVSSv3=7.5 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-23218
+### CVE-2022-24921
 
-The deprecated compatibility function svcunix_create in the sunrpc module of the GNU C Library (aka glibc) through 2.34 copies its path argument on the stack without validating its length, which may result in a buffer overflow, potentially resulting in a denial of service or (if an application is not built with a stack protector enabled) arbitrary code execution.
+regexp.Compile in Go before 1.16.15 and 1.17.x before 1.17.8 allows stack exhaustion via a deeply nested expression.
 
-### CVE-2022-23219
+### CVE-2022-27191
 
-The deprecated compatibility function clnt_create in the sunrpc module of the GNU C Library (aka glibc) through 2.34 copies its hostname argument on the stack without validating its length, which may result in a buffer overflow, potentially resulting in a denial of service or (if an application is not built with a stack protector enabled) arbitrary code execution.
-
-### CVE-2021-38604
-
-In librt in the GNU C Library (aka glibc) through 2.34, sysdeps/unix/sysv/linux/mq_notify.c mishandles certain NOTIFY_REMOVED data, leading to a NULL pointer dereference. NOTE: this vulnerability was introduced as a side effect of the CVE-2021-33574 fix.
+golang.org/x/crypto/ssh before 0.0.0-20220314234659-1baeb1ce4c0b in Go through 1.16.15 and 1.17.x through 1.17.8 allows an attacker to crash a server in certain circumstances involving AddHostKey.
 
 -----
 Scanned versions: nixos-21.11: efea022d6fe.
 
-Cc @edolstra
-Cc @ma27
+Cc @Frostman
+Cc @c00w
+Cc @cstrahan
+Cc @kalbasit
+Cc @mdlayher
+Cc @mic92
+Cc @orivej
+Cc @rvolosatovs
+Cc @zowoq
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166642
+GitHub: https://github.com/NixOS/nixpkgs/issues/166643
