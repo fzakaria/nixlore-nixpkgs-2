@@ -1,15 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.unionFind: init at 20220122
-Date: Thu, 31 Mar 2022 17:57:12 +0000
-Message-ID: <165775.c1084928454@nixpkgs.nixlore.dev>
-In-Reply-To: <165775@nixpkgs.nixlore.dev>
-References: <165775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce4-screensaver: init at 4.16.0
+Date: Thu, 31 Mar 2022 19:21:32 +0000
+Message-ID: <165873.rc839945307@nixpkgs.nixlore.dev>
+In-Reply-To: <165873.rc835916495@nixpkgs.nixlore.dev>
+References: <165873@nixpkgs.nixlore.dev> <165873.rc835916495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165775#issuecomment-1084928454
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165873#discussion_r839945307
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #166603 for `release-21.11`.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10548,6 +10548,13 @@
+>      githubId = 7221768;
+>      name = "Andika Demas Riyandi";
+>    };
+> +  rkjnsn = {
+
+I added myself as maintainer instead, @rkjnsn seems to have lost interest.
