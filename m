@@ -1,25 +1,22 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python3: don't patch out -Wl,-stack_size,1000000"
-Date: Thu, 31 Mar 2022 18:22:41 +0000
-Message-ID: <166516.c1084952082@nixpkgs.nixlore.dev>
-In-Reply-To: <166516@nixpkgs.nixlore.dev>
-References: <166516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pscircle, template-glib: move meson to nativeBuildInputs
+Date: Thu, 31 Mar 2022 18:41:15 +0000
+Message-ID: <166511.rc839915823@nixpkgs.nixlore.dev>
+In-Reply-To: <166511.patch.c611bdf21f12@nixpkgs.nixlore.dev>
+References: <166511@nixpkgs.nixlore.dev> <166511.patch.c611bdf21f12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166516#issuecomment-1084952082
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166511#discussion_r839915823
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW, `python310` does build for me on `aarch64-darwin` with the commit reverted:
-> 
-> ```
-> ~/C/nixpkgs on revert-c7c3187 
-> ❯ nix run .#python310 -- --version
-> Python 3.10.3
-> ```
-> 
-> I'll check on the config for `python` for various distributions on macOS now.
+> diff --git a/pkgs/os-specific/linux/pscircle/default.nix b/pkgs/os-specific/linux/pscircle/default.nix
+> @@ -11,12 +11,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "1sm99423hh90kr4wdjqi9sdrrpk65j2vz2hzj65zcxfxyr6khjci";
+>    };
+>  
+> -  buildInputs = [
 
-Okay, I misremembered, you need to also revert the 49a0059a59a950c9261325fad14a2f905f53036d to trigger the bug.
+It would also be nice to preserve the formatting (i.e. one dependency per-line).
