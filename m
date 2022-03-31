@@ -1,42 +1,74 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starboard: 0.14.1 -> 0.15.3
-Date: Thu, 31 Mar 2022 13:34:13 +0000
-Message-ID: <166570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starboard: 0.14.1 -> 0.15.3
+Date: Thu, 31 Mar 2022 13:34:14 +0000
+Message-ID: <166570.patch.4dd78c63a17c@nixpkgs.nixlore.dev>
+In-Reply-To: <166570@nixpkgs.nixlore.dev>
+References: <166570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166570/commits/4dd78c63a17c6fa816eca53222a7d0d25aa1f4b3
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump starboard to `0.15.3`
-Also fixed the `SOURCE_DATE_EPOCH` I was generating
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166570
-base-commit: ece776133d92144a132b63103b0f007ccaa44477
+ .../networking/cluster/starboard/default.nix  | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/starboard/default.nix b/pkgs/applications/networking/cluster/starboard/default.nix
+index 30ca2ee1cdee..96c853d21e40 100644
+--- a/pkgs/applications/networking/cluster/starboard/default.nix
++++ b/pkgs/applications/networking/cluster/starboard/default.nix
+@@ -2,36 +2,42 @@
+ 
+ buildGoModule rec {
+   pname = "starboard";
+-  version = "0.14.1";
++  version = "0.15.3";
+ 
+   src = fetchFromGitHub {
+     owner = "aquasecurity";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-sB7C0IKadgpQ2h6HuH4D6ku/GXnFfFS+fGCW/RBSc10=";
++    sha256 = "sha256-EBjAB0uSMAyiVr6KxqrT/F+GIkntmOKNPHL1D0RBdG0=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+     postFetch = ''
+       cd "$out"
+-      commit="$(git rev-parse HEAD)"
+-      source_date_epoch=$(git log --date=format:'%Y-%m-%dT%H:%M:%SZ' -1 --pretty=%ad)
+-      substituteInPlace "$out/cmd/starboard/main.go" \
+-        --replace 'commit  = "none"' "commit  = \"$commit\"" \
+-        --replace 'date    = "unknown"' "date    = \"$source_date_epoch\""
++      git rev-parse HEAD > $out/COMMIT
++      # 0000-00-00T00:00:00Z
++      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
+   };
+-  vendorSha256 = "sha256-R7tF724y5WNIByE+9nRoNSZDZzfLtPfK/9tSBkARaN0=";
++  vendorSha256 = "sha256-BxXH+dJyAQRGAq25CljUImxYIT+nCQpmUPUjHOYF0kc=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   subPackages = [ "cmd/starboard" ];
+ 
+   ldflags = [
+-    "-s" "-w" "-X main.version=v${version}"
++    "-s"
++    "-w"
++    "-X main.version=v${version}"
+   ];
+ 
++  # ldflags based on metadata from git and source
++  preBuild = ''
++    ldflags+=" -X main.gitCommit=$(cat COMMIT)"
++    ldflags+=" -X main.buildDate=$(cat SOURCE_DATE_EPOCH)"
++  '';
++
+   preCheck = ''
+     # Remove test that requires networking
+     rm pkg/plugin/aqua/client/client_integration_test.go
