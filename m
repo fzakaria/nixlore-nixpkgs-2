@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocclr: 5.0.2 -> 5.1.0
-Date: Thu, 31 Mar 2022 11:45:18 +0000
-Message-ID: <166555.patch.b77ad9fe75b9@nixpkgs.nixlore.dev>
-In-Reply-To: <166555@nixpkgs.nixlore.dev>
-References: <166555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] tests.haskell.ghcjs-eval: check that ghcjs package set evaluates
+Date: Thu, 31 Mar 2022 11:45:34 +0000
+Message-ID: <166552.rc839512221@nixpkgs.nixlore.dev>
+In-Reply-To: <166552.patch.96c6fc473008@nixpkgs.nixlore.dev>
+References: <166552@nixpkgs.nixlore.dev> <166552.patch.96c6fc473008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166555/commits/b77ad9fe75b9acf29ed43061eb624177fbbac679
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166552#discussion_r839512221
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rocclr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/test/haskell/ghcjs-eval/default.nix b/pkgs/test/haskell/ghcjs-eval/default.nix
+> @@ -0,0 +1,6 @@
+> +# This tests that we at least are able to evaluate a ghcjs-based derivation
+> +# to avoid accidental evaluation-related regressions. We can't test actually
+> +# building ghcjs, as it exceeds the output limit on Hydra.
+> +{ haskell, emptyFile }:
+> +
+> +builtins.deepSeq haskell.packages.ghcjs.hello.drvPath emptyFile
 
-diff --git a/pkgs/development/libraries/rocclr/default.nix b/pkgs/development/libraries/rocclr/default.nix
-index b55c2ef81527..fb847b83fe95 100644
---- a/pkgs/development/libraries/rocclr/default.nix
-+++ b/pkgs/development/libraries/rocclr/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rocclr";
--  version = "5.0.2";
-+  version = "5.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "ROCm-Developer-Tools";
-     repo = "ROCclr";
-     rev = "rocm-${version}";
--    hash = "sha256-x6XwYxgiCoy6Q7gIevSTEWgUQ0aEjPFhKSqMqQahHig=";
-+    hash = "sha256-SFWEGKffhuiTE7ICbkElVV5cldXu4Xbwvjb6LiNmijA=";
-   };
- 
-   prePatch = ''
+```suggestion
+builtins.seq haskell.packages.ghcjs.hello.drvPath emptyFile
+```
+
+This will suffice and has no risk of divergence.
