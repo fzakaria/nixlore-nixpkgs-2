@@ -1,42 +1,60 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keycloak: 16.1.0 -> 17.0.1
-Date: Thu, 31 Mar 2022 17:48:58 +0000
-Message-ID: <166602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keycloak: 16.1.0 -> 17.0.1
+Date: Thu, 31 Mar 2022 17:48:59 +0000
+Message-ID: <166602.patch.dd2cab2b5006@nixpkgs.nixlore.dev>
+In-Reply-To: <166602@nixpkgs.nixlore.dev>
+References: <166602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166602/commits/dd2cab2b5006db3e10563d6041274c50d578936f
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update Keycloak to the latest version.
-
-We have to use the `-legacy` version, since the module has to be ported from Wildfly to Quarkus before we can switch. The switch has to be made [before June](https://www.keycloak.org/migration/migrating-to-quarkus).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166602
-base-commit: 18f19c2bb896bdcc405f912216530f58e5ac92be
+ nixos/tests/keycloak.nix          | 4 ++--
+ pkgs/servers/keycloak/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/tests/keycloak.nix b/nixos/tests/keycloak.nix
+index fce8df2b7e3a..267216a5e5a6 100644
+--- a/nixos/tests/keycloak.nix
++++ b/nixos/tests/keycloak.nix
+@@ -143,7 +143,7 @@ let
+           # post url.
+           keycloak.succeed(
+               "curl -sSf -c cookie '${frontendUrl}/realms/${realm.realm}/protocol/openid-connect/auth?client_id=${client.name}&redirect_uri=urn%3Aietf%3Awg%3Aoauth%3A2.0%3Aoob&scope=openid+email&response_type=code&response_mode=query&nonce=qw4o89g3qqm' >login_form",
+-              "tidy -q -m login_form || true",
++              "tidy -asxml -q -m login_form || true",
+               "xml sel -T -t -m \"_:html/_:body/_:div/_:div/_:div/_:div/_:div/_:div/_:form[@id='kc-form-login']\" -v @action login_form >form_post_url",
+           )
+ 
+@@ -151,7 +151,7 @@ let
+           # the HTML, then extract the authorization code.
+           keycloak.succeed(
+               "curl -sSf -L -b cookie -d 'username=${user.username}' -d 'password=${password}' -d 'credentialId=' \"$(<form_post_url)\" >auth_code_html",
+-              "tidy -q -m auth_code_html || true",
++              "tidy -asxml -q -m auth_code_html || true",
+               "xml sel -T -t -m \"_:html/_:body/_:div/_:div/_:div/_:div/_:div/_:input[@id='code']\" -v @value auth_code_html >auth_code",
+           )
+ 
+diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
+index d9797de6d174..6f7723eb3448 100644
+--- a/pkgs/servers/keycloak/default.nix
++++ b/pkgs/servers/keycloak/default.nix
+@@ -19,11 +19,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname   = "keycloak";
+-  version = "16.1.0";
++  version = "17.0.1";
+ 
+   src = fetchzip {
+-    url    = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
+-    sha256 = "sha256-QVFu3f+mwafoNUttLEVMdoZHMJjjH/TpZAGV7ZvIvh0=";
++    url    = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-legacy-${version}.zip";
++    sha256 = "sha256-oqANNk7T6+CAS818v3I1QNsuxetL/JFZMqxouRn+kdE=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
