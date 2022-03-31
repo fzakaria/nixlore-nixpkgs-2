@@ -1,40 +1,76 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] space-cadet-pinball: fix darwin build
-Date: Thu, 31 Mar 2022 00:48:34 +0000
-Message-ID: <166506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] space-cadet-pinball: fix darwin build
+Date: Thu, 31 Mar 2022 00:48:35 +0000
+Message-ID: <166506.patch.d066c1229893@nixpkgs.nixlore.dev>
+In-Reply-To: <166506@nixpkgs.nixlore.dev>
+References: <166506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166506/commits/d066c1229893851c997d2b79b5747d09ff4c0b8e
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://user-images.githubusercontent.com/8219659/160954259-b7eee4d1-f220-492b-8296-c5dcb1b90eb7.png
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166506
-base-commit: 0392957d1bf9f902b0cf4863b9b4c3b3f9c352cf
+ pkgs/games/space-cadet-pinball/default.nix | 13 ++++++++++---
+ pkgs/top-level/all-packages.nix            |  4 +++-
+ 2 files changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/space-cadet-pinball/default.nix b/pkgs/games/space-cadet-pinball/default.nix
+index 312b2e32823b..31df5377f1d3 100644
+--- a/pkgs/games/space-cadet-pinball/default.nix
++++ b/pkgs/games/space-cadet-pinball/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, fetchzip
+-, cmake, SDL2, SDL2_mixer
++, cmake, SDL2, SDL2_mixer, Cocoa
+ , unrar-wrapper, makeWrapper
+ , fetchpatch
+ }:
+@@ -38,15 +38,21 @@ stdenv.mkDerivation rec {
+     SDL2_mixer
+     cmake
+     makeWrapper
++    Cocoa
+   ];
+ 
+-  postInstall = ''
++  preBuild = ''
+     mkdir -p $out/lib/SpaceCadetPinball
++    mkdir -p $out/bin
++  '';
++
++  installPhase = ''
+     install ${assets}/*.{DAT,DOC,MID,BMP,INF} ${assets}/Sounds/*.WAV $out/lib/SpaceCadetPinball
+ 
+     # Assets are loaded from the directory of the program is stored in
+     # https://github.com/k4zmu2a/SpaceCadetPinball/blob/de13d4e326b2dfa8e6dfb59815c0a8b9657f942d/SpaceCadetPinball/winmain.cpp#L119
+-    mv $out/bin/SpaceCadetPinball $out/lib/SpaceCadetPinball
++    cp ../bin/SpaceCadetPinball $out/bin
++    cp $out/bin/SpaceCadetPinball $out/lib/SpaceCadetPinball
+     makeWrapper $out/lib/SpaceCadetPinball/SpaceCadetPinball $out/bin/SpaceCadetPinball
+   '';
+ 
+@@ -57,5 +63,6 @@ stdenv.mkDerivation rec {
+     license = with licenses; [ unfree mit ];
+     maintainers = [ maintainers.hqurve ];
+     platforms = platforms.all;
++    mainProgram = "SpaceCadetPinball";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7fa2d5eb471a..7f0d13a25e9c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31682,7 +31682,9 @@ with pkgs;
+ 
+   rrootage = callPackage ../games/rrootage { };
+ 
+-  space-cadet-pinball = callPackage ../games/space-cadet-pinball { };
++  space-cadet-pinball = callPackage ../games/space-cadet-pinball {
++    inherit (darwin.apple_sdk.frameworks) Cocoa;
++  };
+ 
+   starsector = callPackage ../games/starsector {
+     openjdk = openjdk8;
