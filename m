@@ -1,27 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: 1.16 -> 2.0
-Date: Thu, 31 Mar 2022 07:46:23 +0000
-Message-ID: <152163.rc839283773@nixpkgs.nixlore.dev>
-In-Reply-To: <152163.rc839265311@nixpkgs.nixlore.dev>
-References: <152163@nixpkgs.nixlore.dev> <152163.rc839265311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add/fix darwin support for various virt-manager dependencies
+Date: Thu, 31 Mar 2022 08:04:36 +0000
+Message-ID: <152348.c1084236399@nixpkgs.nixlore.dev>
+In-Reply-To: <152348@nixpkgs.nixlore.dev>
+References: <152348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152163#discussion_r839283773
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152348#issuecomment-1084236399
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ncdu2/default.nix b/pkgs/tools/misc/ncdu2/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    zig
-> +  ];
-> +
-> +  buildInputs = [ ncurses ];
-> +
-> +  preInstall = ''
-> +    export PREFIX="$out"
-> +  '';
+`asgiref` is not passing tests on Mac OS. I have created https://github.com/django/asgiref/pull/321 and confirmed that it builds and tests pass now.
 
-No, it needs to be an environment variable apparently.
+Depending on upstream, we can wait until `3.5.1` is tagged and released, or we can carry a patch for `asgiref` until that happens. @SuperSandro2000, given you are the maintainer of `asgiref`, thoughts?
