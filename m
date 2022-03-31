@@ -1,27 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] graalvmXX-ce: new update script & init on aarch64-darwin
-Date: Thu, 31 Mar 2022 13:40:12 +0000
-Message-ID: <166537.rc839618404@nixpkgs.nixlore.dev>
-In-Reply-To: <166537.rc839335866@nixpkgs.nixlore.dev>
-References: <166537@nixpkgs.nixlore.dev> <166537.rc839335866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.pytest-xdist: add hook to add flags
+Date: Thu, 31 Mar 2022 13:58:11 +0000
+Message-ID: <166486.r927629511@nixpkgs.nixlore.dev>
+In-Reply-To: <166486@nixpkgs.nixlore.dev>
+References: <166486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166537#discussion_r839618404
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166486#pullrequestreview-927629511
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
-> @@ -20,8 +46,33 @@ in
-> [...]
-> +    };
->      version = "22.0.0.2";
->      javaVersion = "17";
-> -    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-> +    platforms = builtins.attrNames config;
-> +  };
-> +
-> +  graalvm17-ce-dev = mkGraal rec {
+Approved.
 
-We can never remove a name though, this is why aliasing would be necessary in this case.
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
