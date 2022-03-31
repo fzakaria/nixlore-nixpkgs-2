@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: spark-2.4.8: 1 advisory [7.5]
-Date: Thu, 31 Mar 2022 20:07:21 +0000
-Message-ID: <166692@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: spark-3.1.2: 1 advisory [7.5]
+Date: Thu, 31 Mar 2022 20:12:24 +0000
+Message-ID: <166693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166693
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,4 +29,4 @@ Cc @offlinehacker
 Cc @thoughtpolice
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166692
+GitHub: https://github.com/NixOS/nixpkgs/issues/166693
