@@ -1,15 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coq propagate ocamlBuildInputs
-Date: Wed, 30 Mar 2022 14:57:44 +0000
-Message-ID: <161977.c1083246586@nixpkgs.nixlore.dev>
-In-Reply-To: <161977@nixpkgs.nixlore.dev>
-References: <161977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost178: init at 1.78.0
+Date: Thu, 31 Mar 2022 12:02:19 +0000
+Message-ID: <161568.merged.1648728139@nixpkgs.nixlore.dev>
+In-Reply-To: <161568@nixpkgs.nixlore.dev>
+References: <161568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161977#issuecomment-1083246586
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161568
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages_8_7 coqPackages_8_8 coqPackages_8_9 coqPackages_8_10 coqPackages_8_11 coqPackages_8_12 coqPackages_8_13 coqPackages_8_14 coqPackages_8_15
+Merged into staging as c150d9ab2bf6aaee4bd491ef1a94174d66056b83.
