@@ -1,150 +1,780 @@
 From: "Jean-Paul Calderone" <exarkun@twistedmatrix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] tahoe-lafs: unstable-2021-07-09 -> 1.17.1
-Date: Thu, 31 Mar 2022 17:46:50 +0000
-Message-ID: <166601.patch.35e2af58cd95@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tahoe: move implementation to a directory
+Date: Thu, 31 Mar 2022 17:46:51 +0000
+Message-ID: <166601.patch.b92629cc6cd1@nixpkgs.nixlore.dev>
 In-Reply-To: <166601@nixpkgs.nixlore.dev>
 References: <166601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166601/commits/35e2af58cd9536a806989f71a5baba35f0061585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166601/commits/b92629cc6cd17e729f125a7d88846a1b3e86bc56
 X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This makes room to have anothere source file for helper code.
 ---
- .../networking/p2p/tahoe-lafs/default.nix     | 39 ++++++++-----------
- .../p2p/tahoe-lafs/skip-tests.patch           | 28 +++++++++++++
- 2 files changed, 44 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/tools/networking/p2p/tahoe-lafs/skip-tests.patch
+ nixos/modules/module-list.nix                 |   2 +-
+ .../services/network-filesystems/tahoe.nix    | 366 ------------------
+ .../network-filesystems/tahoe/default.nix     | 366 ++++++++++++++++++
+ 3 files changed, 367 insertions(+), 367 deletions(-)
+ delete mode 100644 nixos/modules/services/network-filesystems/tahoe.nix
+ create mode 100644 nixos/modules/services/network-filesystems/tahoe/default.nix
 
-diff --git a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
-index b0f4cd1f788a..9afd6aa2001b 100644
---- a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
-+++ b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
-@@ -1,4 +1,4 @@
--{ lib, nettools, python3Packages, texinfo, fetchFromGitHub }:
-+{ lib, nettools, python3Packages, texinfo }:
- 
- # FAILURES: The "running build_ext" phase fails to compile Twisted
- # plugins, because it tries to write them into Twisted's (immutable)
-@@ -7,30 +7,24 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "tahoe-lafs";
--  version = "unstable-2021-07-09";
-+  version = "1.17.1";
- 
--  src = fetchFromGitHub {
--    owner = "tahoe-lafs";
--    repo = "tahoe-lafs";
--    rev = "8e28a9d0e02fde2388aca549da2b5c452ac4337f";
--    sha256 = "sha256-MuD/ZY+die7RCsuVdcePSD0DdwatXRi7CxW2iFt22L0=";
-+  src = python3Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256:0whngh6j2k768kl70inrsn5l5r2mkw438fcmd7ygkr707w8grird";
-   };
- 
-   outputs = [ "out" "doc" "info" ];
- 
--  postPatch = ''
--    sed -i "src/allmydata/util/iputil.py" \
--        -es"|_linux_path = '/sbin/ifconfig'|_linux_path = '${nettools}/bin/ifconfig'|g"
-+  patches = [ ./skip-tests.patch ];
- 
-+  postPatch = ''
-     # Chroots don't have /etc/hosts and /etc/resolv.conf, so work around
-     # that.
-     for i in $(find src/allmydata/test -type f)
-     do
-       sed -i "$i" -e"s/localhost/127.0.0.1/g"
-     done
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index c11497e46f10..f01959935b62 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -704,7 +704,7 @@
+   ./services/network-filesystems/rsyncd.nix
+   ./services/network-filesystems/samba.nix
+   ./services/network-filesystems/samba-wsdd.nix
+-  ./services/network-filesystems/tahoe.nix
++  ./services/network-filesystems/tahoe/default.nix
+   ./services/network-filesystems/diod.nix
+   ./services/network-filesystems/u9fs.nix
+   ./services/network-filesystems/webdav.nix
+diff --git a/nixos/modules/services/network-filesystems/tahoe.nix b/nixos/modules/services/network-filesystems/tahoe.nix
+deleted file mode 100644
+index 5426463dffac..000000000000
+--- a/nixos/modules/services/network-filesystems/tahoe.nix
++++ /dev/null
+@@ -1,366 +0,0 @@
+-{ config, lib, pkgs, ... }:
 -
--    sed -i 's/"zope.interface.*"/"zope.interface"/' src/allmydata/_auto_deps.py
--    sed -i 's/"pycrypto.*"/"pycrypto"/' src/allmydata/_auto_deps.py
-   '';
- 
-   # Remove broken and expensive tests.
-@@ -44,9 +38,6 @@ python3Packages.buildPythonApplication rec {
-       # These require Tor and I2P.
-       rm test_connections.py test_iputil.py test_hung_server.py test_i2p_provider.py test_tor_provider.py
- 
--      # Fails due to the above tests missing
--      rm test_python3.py
+-with lib;
+-let
+-  cfg = config.services.tahoe;
+-in
+-  {
+-    options.services.tahoe = {
+-      introducers = mkOption {
+-        default = {};
+-        type = with types; attrsOf (submodule {
+-          options = {
+-            nickname = mkOption {
+-              type = types.str;
+-              description = ''
+-                The nickname of this Tahoe introducer.
+-              '';
+-            };
+-            tub.port = mkOption {
+-              default = 3458;
+-              type = types.int;
+-              description = ''
+-                The port on which the introducer will listen.
+-              '';
+-            };
+-            tub.location = mkOption {
+-              default = null;
+-              type = types.nullOr types.str;
+-              description = ''
+-                The external location that the introducer should listen on.
 -
-       # Expensive
-       rm test_system.py
-     )
-@@ -56,13 +47,15 @@ python3Packages.buildPythonApplication rec {
- 
-   # The `backup' command requires `sqlite3'.
-   propagatedBuildInputs = with python3Packages; [
--    appdirs beautifulsoup4 characteristic distro eliot fixtures foolscap future
--    html5lib magic-wormhole netifaces pyasn1 pycrypto pyutil pyyaml recommonmark
--    service-identity simplejson sphinx_rtd_theme testtools treq twisted zfec
--    zope_interface
-+    attrs appdirs autobahn cbor2 characteristic collections-extended
-+    cryptography distro eliot fixtures foolscap future klein magic-wormhole
-+    netifaces pyasn1 pyutil pyyaml recommonmark service-identity simplejson
-+    six sphinx_rtd_theme testtools treq twisted zfec zope_interface
-   ];
- 
--  checkInputs = with python3Packages; [ mock hypothesis twisted ];
-+  checkInputs = with python3Packages; [
-+    beautifulsoup4 html5lib mock hypothesis twisted tenacity prometheus-client
-+  ];
- 
-   # Install the documentation.
-   postInstall = ''
-@@ -80,7 +73,7 @@ python3Packages.buildPythonApplication rec {
-   '';
- 
-   checkPhase = ''
--    trial --rterrors allmydata
-+    trial --rterrors --jobs $NIX_BUILD_CORES allmydata
-   '';
- 
-   meta = with lib; {
-@@ -93,7 +86,7 @@ python3Packages.buildPythonApplication rec {
-     '';
-     homepage = "https://tahoe-lafs.org/";
-     license = [ licenses.gpl2Plus /* or */ "TGPPLv1+" ];
--    maintainers = with lib.maintainers; [ MostAwesomeDude ];
-+    maintainers = with lib.maintainers; [ MostAwesomeDude exarkun ];
-     platforms = platforms.gnu ++ platforms.linux;
-   };
- }
-diff --git a/pkgs/tools/networking/p2p/tahoe-lafs/skip-tests.patch b/pkgs/tools/networking/p2p/tahoe-lafs/skip-tests.patch
+-                If specified, the port should be included.
+-              '';
+-            };
+-            package = mkOption {
+-              default = pkgs.tahoelafs;
+-              defaultText = literalExpression "pkgs.tahoelafs";
+-              type = types.package;
+-              description = ''
+-                The package to use for the Tahoe LAFS daemon.
+-              '';
+-            };
+-          };
+-        });
+-        description = ''
+-          The Tahoe introducers.
+-        '';
+-      };
+-      nodes = mkOption {
+-        default = {};
+-        type = with types; attrsOf (submodule {
+-          options = {
+-            nickname = mkOption {
+-              type = types.str;
+-              description = ''
+-                The nickname of this Tahoe node.
+-              '';
+-            };
+-            tub.port = mkOption {
+-              default = 3457;
+-              type = types.int;
+-              description = ''
+-                The port on which the tub will listen.
+-
+-                This is the correct setting to tweak if you want Tahoe's storage
+-                system to listen on a different port.
+-              '';
+-            };
+-            tub.location = mkOption {
+-              default = null;
+-              type = types.nullOr types.str;
+-              description = ''
+-                The external location that the node should listen on.
+-
+-                This is the setting to tweak if there are multiple interfaces
+-                and you want to alter which interface Tahoe is advertising.
+-
+-                If specified, the port should be included.
+-              '';
+-            };
+-            web.port = mkOption {
+-              default = 3456;
+-              type = types.int;
+-              description = ''
+-                The port on which the Web server will listen.
+-
+-                This is the correct setting to tweak if you want Tahoe's WUI to
+-                listen on a different port.
+-              '';
+-            };
+-            client.introducer = mkOption {
+-              default = null;
+-              type = types.nullOr types.str;
+-              description = ''
+-                The furl for a Tahoe introducer node.
+-
+-                Like all furls, keep this safe and don't share it.
+-              '';
+-            };
+-            client.helper = mkOption {
+-              default = null;
+-              type = types.nullOr types.str;
+-              description = ''
+-                The furl for a Tahoe helper node.
+-
+-                Like all furls, keep this safe and don't share it.
+-              '';
+-            };
+-            client.shares.needed = mkOption {
+-              default = 3;
+-              type = types.int;
+-              description = ''
+-                The number of shares required to reconstitute a file.
+-              '';
+-            };
+-            client.shares.happy = mkOption {
+-              default = 7;
+-              type = types.int;
+-              description = ''
+-                The number of distinct storage nodes required to store
+-                a file.
+-              '';
+-            };
+-            client.shares.total = mkOption {
+-              default = 10;
+-              type = types.int;
+-              description = ''
+-                The number of shares required to store a file.
+-              '';
+-            };
+-            storage.enable = mkEnableOption "storage service";
+-            storage.reservedSpace = mkOption {
+-              default = "1G";
+-              type = types.str;
+-              description = ''
+-                The amount of filesystem space to not use for storage.
+-              '';
+-            };
+-            helper.enable = mkEnableOption "helper service";
+-            sftpd.enable = mkEnableOption "SFTP service";
+-            sftpd.port = mkOption {
+-              default = null;
+-              type = types.nullOr types.int;
+-              description = ''
+-                The port on which the SFTP server will listen.
+-
+-                This is the correct setting to tweak if you want Tahoe's SFTP
+-                daemon to listen on a different port.
+-              '';
+-            };
+-            sftpd.hostPublicKeyFile = mkOption {
+-              default = null;
+-              type = types.nullOr types.path;
+-              description = ''
+-                Path to the SSH host public key.
+-              '';
+-            };
+-            sftpd.hostPrivateKeyFile = mkOption {
+-              default = null;
+-              type = types.nullOr types.path;
+-              description = ''
+-                Path to the SSH host private key.
+-              '';
+-            };
+-            sftpd.accounts.file = mkOption {
+-              default = null;
+-              type = types.nullOr types.path;
+-              description = ''
+-                Path to the accounts file.
+-              '';
+-            };
+-            sftpd.accounts.url = mkOption {
+-              default = null;
+-              type = types.nullOr types.str;
+-              description = ''
+-                URL of the accounts server.
+-              '';
+-            };
+-            package = mkOption {
+-              default = pkgs.tahoelafs;
+-              defaultText = literalExpression "pkgs.tahoelafs";
+-              type = types.package;
+-              description = ''
+-                The package to use for the Tahoe LAFS daemon.
+-              '';
+-            };
+-          };
+-        });
+-        description = ''
+-          The Tahoe nodes.
+-        '';
+-      };
+-    };
+-    config = mkMerge [
+-      (mkIf (cfg.introducers != {}) {
+-        environment = {
+-          etc = flip mapAttrs' cfg.introducers (node: settings:
+-            nameValuePair "tahoe-lafs/introducer-${node}.cfg" {
+-              mode = "0444";
+-              text = ''
+-                # This configuration is generated by Nix. Edit at your own
+-                # peril; here be dragons.
+-
+-                [node]
+-                nickname = ${settings.nickname}
+-                tub.port = ${toString settings.tub.port}
+-                ${optionalString (settings.tub.location != null)
+-                  "tub.location = ${settings.tub.location}"}
+-              '';
+-            });
+-          # Actually require Tahoe, so that we will have it installed.
+-          systemPackages = flip mapAttrsToList cfg.introducers (node: settings:
+-            settings.package
+-          );
+-        };
+-        # Open up the firewall.
+-        # networking.firewall.allowedTCPPorts = flip mapAttrsToList cfg.introducers
+-        #   (node: settings: settings.tub.port);
+-        systemd.services = flip mapAttrs' cfg.introducers (node: settings:
+-          let
+-            pidfile = "/run/tahoe.introducer-${node}.pid";
+-            # This is a directory, but it has no trailing slash. Tahoe commands
+-            # get antsy when there's a trailing slash.
+-            nodedir = "/var/db/tahoe-lafs/introducer-${node}";
+-          in nameValuePair "tahoe.introducer-${node}" {
+-            description = "Tahoe LAFS node ${node}";
+-            wantedBy = [ "multi-user.target" ];
+-            path = [ settings.package ];
+-            restartTriggers = [
+-              config.environment.etc."tahoe-lafs/introducer-${node}.cfg".source ];
+-            serviceConfig = {
+-              Type = "simple";
+-              PIDFile = pidfile;
+-              # Believe it or not, Tahoe is very brittle about the order of
+-              # arguments to $(tahoe run). The node directory must come first,
+-              # and arguments which alter Twisted's behavior come afterwards.
+-              ExecStart = ''
+-                ${settings.package}/bin/tahoe run ${lib.escapeShellArg nodedir} --pidfile=${lib.escapeShellArg pidfile}
+-              '';
+-            };
+-            preStart = ''
+-              if [ ! -d ${lib.escapeShellArg nodedir} ]; then
+-                mkdir -p /var/db/tahoe-lafs
+-                # See https://github.com/NixOS/nixpkgs/issues/25273
+-                tahoe create-introducer \
+-                  --hostname="${config.networking.hostName}" \
+-                  ${lib.escapeShellArg nodedir}
+-              fi
+-
+-              # Tahoe has created a predefined tahoe.cfg which we must now
+-              # scribble over.
+-              # XXX I thought that a symlink would work here, but it doesn't, so
+-              # we must do this on every prestart. Fixes welcome.
+-              # rm ${nodedir}/tahoe.cfg
+-              # ln -s /etc/tahoe-lafs/introducer-${node}.cfg ${nodedir}/tahoe.cfg
+-              cp /etc/tahoe-lafs/introducer-"${node}".cfg ${lib.escapeShellArg nodedir}/tahoe.cfg
+-            '';
+-          });
+-        users.users = flip mapAttrs' cfg.introducers (node: _:
+-          nameValuePair "tahoe.introducer-${node}" {
+-            description = "Tahoe node user for introducer ${node}";
+-            isSystemUser = true;
+-          });
+-      })
+-      (mkIf (cfg.nodes != {}) {
+-        environment = {
+-          etc = flip mapAttrs' cfg.nodes (node: settings:
+-            nameValuePair "tahoe-lafs/${node}.cfg" {
+-              mode = "0444";
+-              text = ''
+-                # This configuration is generated by Nix. Edit at your own
+-                # peril; here be dragons.
+-
+-                [node]
+-                nickname = ${settings.nickname}
+-                tub.port = ${toString settings.tub.port}
+-                ${optionalString (settings.tub.location != null)
+-                  "tub.location = ${settings.tub.location}"}
+-                # This is a Twisted endpoint. Twisted Web doesn't work on
+-                # non-TCP. ~ C.
+-                web.port = tcp:${toString settings.web.port}
+-
+-                [client]
+-                ${optionalString (settings.client.introducer != null)
+-                  "introducer.furl = ${settings.client.introducer}"}
+-                ${optionalString (settings.client.helper != null)
+-                  "helper.furl = ${settings.client.helper}"}
+-
+-                shares.needed = ${toString settings.client.shares.needed}
+-                shares.happy = ${toString settings.client.shares.happy}
+-                shares.total = ${toString settings.client.shares.total}
+-
+-                [storage]
+-                enabled = ${boolToString settings.storage.enable}
+-                reserved_space = ${settings.storage.reservedSpace}
+-
+-                [helper]
+-                enabled = ${boolToString settings.helper.enable}
+-
+-                [sftpd]
+-                enabled = ${boolToString settings.sftpd.enable}
+-                ${optionalString (settings.sftpd.port != null)
+-                  "port = ${toString settings.sftpd.port}"}
+-                ${optionalString (settings.sftpd.hostPublicKeyFile != null)
+-                  "host_pubkey_file = ${settings.sftpd.hostPublicKeyFile}"}
+-                ${optionalString (settings.sftpd.hostPrivateKeyFile != null)
+-                  "host_privkey_file = ${settings.sftpd.hostPrivateKeyFile}"}
+-                ${optionalString (settings.sftpd.accounts.file != null)
+-                  "accounts.file = ${settings.sftpd.accounts.file}"}
+-                ${optionalString (settings.sftpd.accounts.url != null)
+-                  "accounts.url = ${settings.sftpd.accounts.url}"}
+-              '';
+-            });
+-          # Actually require Tahoe, so that we will have it installed.
+-          systemPackages = flip mapAttrsToList cfg.nodes (node: settings:
+-            settings.package
+-          );
+-        };
+-        # Open up the firewall.
+-        # networking.firewall.allowedTCPPorts = flip mapAttrsToList cfg.nodes
+-        #   (node: settings: settings.tub.port);
+-        systemd.services = flip mapAttrs' cfg.nodes (node: settings:
+-          let
+-            pidfile = "/run/tahoe.${node}.pid";
+-            # This is a directory, but it has no trailing slash. Tahoe commands
+-            # get antsy when there's a trailing slash.
+-            nodedir = "/var/db/tahoe-lafs/${node}";
+-          in nameValuePair "tahoe.${node}" {
+-            description = "Tahoe LAFS node ${node}";
+-            wantedBy = [ "multi-user.target" ];
+-            path = [ settings.package ];
+-            restartTriggers = [
+-              config.environment.etc."tahoe-lafs/${node}.cfg".source ];
+-            serviceConfig = {
+-              Type = "simple";
+-              PIDFile = pidfile;
+-              # Believe it or not, Tahoe is very brittle about the order of
+-              # arguments to $(tahoe run). The node directory must come first,
+-              # and arguments which alter Twisted's behavior come afterwards.
+-              ExecStart = ''
+-                ${settings.package}/bin/tahoe run ${lib.escapeShellArg nodedir} --pidfile=${lib.escapeShellArg pidfile}
+-              '';
+-            };
+-            preStart = ''
+-              if [ ! -d ${lib.escapeShellArg nodedir} ]; then
+-                mkdir -p /var/db/tahoe-lafs
+-                tahoe create-node --hostname=localhost ${lib.escapeShellArg nodedir}
+-              fi
+-
+-              # Tahoe has created a predefined tahoe.cfg which we must now
+-              # scribble over.
+-              # XXX I thought that a symlink would work here, but it doesn't, so
+-              # we must do this on every prestart. Fixes welcome.
+-              # rm ${nodedir}/tahoe.cfg
+-              # ln -s /etc/tahoe-lafs/${lib.escapeShellArg node}.cfg ${nodedir}/tahoe.cfg
+-              cp /etc/tahoe-lafs/${lib.escapeShellArg node}.cfg ${lib.escapeShellArg nodedir}/tahoe.cfg
+-            '';
+-          });
+-        users.users = flip mapAttrs' cfg.nodes (node: _:
+-          nameValuePair "tahoe.${node}" {
+-            description = "Tahoe node user for node ${node}";
+-            isSystemUser = true;
+-          });
+-      })
+-    ];
+-  }
+diff --git a/nixos/modules/services/network-filesystems/tahoe/default.nix b/nixos/modules/services/network-filesystems/tahoe/default.nix
 new file mode 100644
-index 000000000000..ba0e231fef5d
+index 000000000000..5426463dffac
 --- /dev/null
-+++ b/pkgs/tools/networking/p2p/tahoe-lafs/skip-tests.patch
-@@ -0,0 +1,28 @@
-+diff --git a/src/allmydata/test/test_storage_http.py b/src/allmydata/test/test_storage_http.py
-+index 181b6d347..dd8aa7ee7 100644
-+--- a/src/allmydata/test/test_storage_http.py
-++++ b/src/allmydata/test/test_storage_http.py
-+@@ -18,6 +18,7 @@ from base64 import b64encode
-+ 
-+ from twisted.internet.defer import inlineCallbacks
-+ 
-++from unittest import skip
-+ from hypothesis import assume, given, strategies as st
-+ from fixtures import Fixture, TempDir
-+ from treq.testing import StubTreq
-+@@ -225,6 +226,7 @@ class GenericHTTPAPITests(AsyncTestCase):
-+         super(GenericHTTPAPITests, self).setUp()
-+         self.http = self.useFixture(HttpTestFixture())
-+ 
-++    @skip("intermittent dirty reactor error")
-+     @inlineCallbacks
-+     def test_bad_authentication(self):
-+         """
-+@@ -240,6 +242,7 @@ class GenericHTTPAPITests(AsyncTestCase):
-+             yield client.get_version()
-+         self.assertEqual(e.exception.args[0], 401)
-+ 
-++    @skip("intermittent dirty reactor error")
-+     @inlineCallbacks
-+     def test_version(self):
-+         """
++++ b/nixos/modules/services/network-filesystems/tahoe/default.nix
+@@ -0,0 +1,366 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++let
++  cfg = config.services.tahoe;
++in
++  {
++    options.services.tahoe = {
++      introducers = mkOption {
++        default = {};
++        type = with types; attrsOf (submodule {
++          options = {
++            nickname = mkOption {
++              type = types.str;
++              description = ''
++                The nickname of this Tahoe introducer.
++              '';
++            };
++            tub.port = mkOption {
++              default = 3458;
++              type = types.int;
++              description = ''
++                The port on which the introducer will listen.
++              '';
++            };
++            tub.location = mkOption {
++              default = null;
++              type = types.nullOr types.str;
++              description = ''
++                The external location that the introducer should listen on.
++
++                If specified, the port should be included.
++              '';
++            };
++            package = mkOption {
++              default = pkgs.tahoelafs;
++              defaultText = literalExpression "pkgs.tahoelafs";
++              type = types.package;
++              description = ''
++                The package to use for the Tahoe LAFS daemon.
++              '';
++            };
++          };
++        });
++        description = ''
++          The Tahoe introducers.
++        '';
++      };
++      nodes = mkOption {
++        default = {};
++        type = with types; attrsOf (submodule {
++          options = {
++            nickname = mkOption {
++              type = types.str;
++              description = ''
++                The nickname of this Tahoe node.
++              '';
++            };
++            tub.port = mkOption {
++              default = 3457;
++              type = types.int;
++              description = ''
++                The port on which the tub will listen.
++
++                This is the correct setting to tweak if you want Tahoe's storage
++                system to listen on a different port.
++              '';
++            };
++            tub.location = mkOption {
++              default = null;
++              type = types.nullOr types.str;
++              description = ''
++                The external location that the node should listen on.
++
++                This is the setting to tweak if there are multiple interfaces
++                and you want to alter which interface Tahoe is advertising.
++
++                If specified, the port should be included.
++              '';
++            };
++            web.port = mkOption {
++              default = 3456;
++              type = types.int;
++              description = ''
++                The port on which the Web server will listen.
++
++                This is the correct setting to tweak if you want Tahoe's WUI to
++                listen on a different port.
++              '';
++            };
++            client.introducer = mkOption {
++              default = null;
++              type = types.nullOr types.str;
++              description = ''
++                The furl for a Tahoe introducer node.
++
++                Like all furls, keep this safe and don't share it.
++              '';
++            };
++            client.helper = mkOption {
++              default = null;
++              type = types.nullOr types.str;
++              description = ''
++                The furl for a Tahoe helper node.
++
++                Like all furls, keep this safe and don't share it.
++              '';
++            };
++            client.shares.needed = mkOption {
++              default = 3;
++              type = types.int;
++              description = ''
++                The number of shares required to reconstitute a file.
++              '';
++            };
++            client.shares.happy = mkOption {
++              default = 7;
++              type = types.int;
++              description = ''
++                The number of distinct storage nodes required to store
++                a file.
++              '';
++            };
++            client.shares.total = mkOption {
++              default = 10;
++              type = types.int;
++              description = ''
++                The number of shares required to store a file.
++              '';
++            };
++            storage.enable = mkEnableOption "storage service";
++            storage.reservedSpace = mkOption {
++              default = "1G";
++              type = types.str;
++              description = ''
++                The amount of filesystem space to not use for storage.
++              '';
++            };
++            helper.enable = mkEnableOption "helper service";
++            sftpd.enable = mkEnableOption "SFTP service";
++            sftpd.port = mkOption {
++              default = null;
++              type = types.nullOr types.int;
++              description = ''
++                The port on which the SFTP server will listen.
++
++                This is the correct setting to tweak if you want Tahoe's SFTP
++                daemon to listen on a different port.
++              '';
++            };
++            sftpd.hostPublicKeyFile = mkOption {
++              default = null;
++              type = types.nullOr types.path;
++              description = ''
++                Path to the SSH host public key.
++              '';
++            };
++            sftpd.hostPrivateKeyFile = mkOption {
++              default = null;
++              type = types.nullOr types.path;
++              description = ''
++                Path to the SSH host private key.
++              '';
++            };
++            sftpd.accounts.file = mkOption {
++              default = null;
++              type = types.nullOr types.path;
++              description = ''
++                Path to the accounts file.
++              '';
++            };
++            sftpd.accounts.url = mkOption {
++              default = null;
++              type = types.nullOr types.str;
++              description = ''
++                URL of the accounts server.
++              '';
++            };
++            package = mkOption {
++              default = pkgs.tahoelafs;
++              defaultText = literalExpression "pkgs.tahoelafs";
++              type = types.package;
++              description = ''
++                The package to use for the Tahoe LAFS daemon.
++              '';
++            };
++          };
++        });
++        description = ''
++          The Tahoe nodes.
++        '';
++      };
++    };
++    config = mkMerge [
++      (mkIf (cfg.introducers != {}) {
++        environment = {
++          etc = flip mapAttrs' cfg.introducers (node: settings:
++            nameValuePair "tahoe-lafs/introducer-${node}.cfg" {
++              mode = "0444";
++              text = ''
++                # This configuration is generated by Nix. Edit at your own
++                # peril; here be dragons.
++
++                [node]
++                nickname = ${settings.nickname}
++                tub.port = ${toString settings.tub.port}
++                ${optionalString (settings.tub.location != null)
++                  "tub.location = ${settings.tub.location}"}
++              '';
++            });
++          # Actually require Tahoe, so that we will have it installed.
++          systemPackages = flip mapAttrsToList cfg.introducers (node: settings:
++            settings.package
++          );
++        };
++        # Open up the firewall.
++        # networking.firewall.allowedTCPPorts = flip mapAttrsToList cfg.introducers
++        #   (node: settings: settings.tub.port);
++        systemd.services = flip mapAttrs' cfg.introducers (node: settings:
++          let
++            pidfile = "/run/tahoe.introducer-${node}.pid";
++            # This is a directory, but it has no trailing slash. Tahoe commands
++            # get antsy when there's a trailing slash.
++            nodedir = "/var/db/tahoe-lafs/introducer-${node}";
++          in nameValuePair "tahoe.introducer-${node}" {
++            description = "Tahoe LAFS node ${node}";
++            wantedBy = [ "multi-user.target" ];
++            path = [ settings.package ];
++            restartTriggers = [
++              config.environment.etc."tahoe-lafs/introducer-${node}.cfg".source ];
++            serviceConfig = {
++              Type = "simple";
++              PIDFile = pidfile;
++              # Believe it or not, Tahoe is very brittle about the order of
++              # arguments to $(tahoe run). The node directory must come first,
++              # and arguments which alter Twisted's behavior come afterwards.
++              ExecStart = ''
++                ${settings.package}/bin/tahoe run ${lib.escapeShellArg nodedir} --pidfile=${lib.escapeShellArg pidfile}
++              '';
++            };
++            preStart = ''
++              if [ ! -d ${lib.escapeShellArg nodedir} ]; then
++                mkdir -p /var/db/tahoe-lafs
++                # See https://github.com/NixOS/nixpkgs/issues/25273
++                tahoe create-introducer \
++                  --hostname="${config.networking.hostName}" \
++                  ${lib.escapeShellArg nodedir}
++              fi
++
++              # Tahoe has created a predefined tahoe.cfg which we must now
++              # scribble over.
++              # XXX I thought that a symlink would work here, but it doesn't, so
++              # we must do this on every prestart. Fixes welcome.
++              # rm ${nodedir}/tahoe.cfg
++              # ln -s /etc/tahoe-lafs/introducer-${node}.cfg ${nodedir}/tahoe.cfg
++              cp /etc/tahoe-lafs/introducer-"${node}".cfg ${lib.escapeShellArg nodedir}/tahoe.cfg
++            '';
++          });
++        users.users = flip mapAttrs' cfg.introducers (node: _:
++          nameValuePair "tahoe.introducer-${node}" {
++            description = "Tahoe node user for introducer ${node}";
++            isSystemUser = true;
++          });
++      })
++      (mkIf (cfg.nodes != {}) {
++        environment = {
++          etc = flip mapAttrs' cfg.nodes (node: settings:
++            nameValuePair "tahoe-lafs/${node}.cfg" {
++              mode = "0444";
++              text = ''
++                # This configuration is generated by Nix. Edit at your own
++                # peril; here be dragons.
++
++                [node]
++                nickname = ${settings.nickname}
++                tub.port = ${toString settings.tub.port}
++                ${optionalString (settings.tub.location != null)
++                  "tub.location = ${settings.tub.location}"}
++                # This is a Twisted endpoint. Twisted Web doesn't work on
++                # non-TCP. ~ C.
++                web.port = tcp:${toString settings.web.port}
++
++                [client]
++                ${optionalString (settings.client.introducer != null)
++                  "introducer.furl = ${settings.client.introducer}"}
++                ${optionalString (settings.client.helper != null)
++                  "helper.furl = ${settings.client.helper}"}
++
++                shares.needed = ${toString settings.client.shares.needed}
++                shares.happy = ${toString settings.client.shares.happy}
++                shares.total = ${toString settings.client.shares.total}
++
++                [storage]
++                enabled = ${boolToString settings.storage.enable}
++                reserved_space = ${settings.storage.reservedSpace}
++
++                [helper]
++                enabled = ${boolToString settings.helper.enable}
++
++                [sftpd]
++                enabled = ${boolToString settings.sftpd.enable}
++                ${optionalString (settings.sftpd.port != null)
++                  "port = ${toString settings.sftpd.port}"}
++                ${optionalString (settings.sftpd.hostPublicKeyFile != null)
++                  "host_pubkey_file = ${settings.sftpd.hostPublicKeyFile}"}
++                ${optionalString (settings.sftpd.hostPrivateKeyFile != null)
++                  "host_privkey_file = ${settings.sftpd.hostPrivateKeyFile}"}
++                ${optionalString (settings.sftpd.accounts.file != null)
++                  "accounts.file = ${settings.sftpd.accounts.file}"}
++                ${optionalString (settings.sftpd.accounts.url != null)
++                  "accounts.url = ${settings.sftpd.accounts.url}"}
++              '';
++            });
++          # Actually require Tahoe, so that we will have it installed.
++          systemPackages = flip mapAttrsToList cfg.nodes (node: settings:
++            settings.package
++          );
++        };
++        # Open up the firewall.
++        # networking.firewall.allowedTCPPorts = flip mapAttrsToList cfg.nodes
++        #   (node: settings: settings.tub.port);
++        systemd.services = flip mapAttrs' cfg.nodes (node: settings:
++          let
++            pidfile = "/run/tahoe.${node}.pid";
++            # This is a directory, but it has no trailing slash. Tahoe commands
++            # get antsy when there's a trailing slash.
++            nodedir = "/var/db/tahoe-lafs/${node}";
++          in nameValuePair "tahoe.${node}" {
++            description = "Tahoe LAFS node ${node}";
++            wantedBy = [ "multi-user.target" ];
++            path = [ settings.package ];
++            restartTriggers = [
++              config.environment.etc."tahoe-lafs/${node}.cfg".source ];
++            serviceConfig = {
++              Type = "simple";
++              PIDFile = pidfile;
++              # Believe it or not, Tahoe is very brittle about the order of
++              # arguments to $(tahoe run). The node directory must come first,
++              # and arguments which alter Twisted's behavior come afterwards.
++              ExecStart = ''
++                ${settings.package}/bin/tahoe run ${lib.escapeShellArg nodedir} --pidfile=${lib.escapeShellArg pidfile}
++              '';
++            };
++            preStart = ''
++              if [ ! -d ${lib.escapeShellArg nodedir} ]; then
++                mkdir -p /var/db/tahoe-lafs
++                tahoe create-node --hostname=localhost ${lib.escapeShellArg nodedir}
++              fi
++
++              # Tahoe has created a predefined tahoe.cfg which we must now
++              # scribble over.
++              # XXX I thought that a symlink would work here, but it doesn't, so
++              # we must do this on every prestart. Fixes welcome.
++              # rm ${nodedir}/tahoe.cfg
++              # ln -s /etc/tahoe-lafs/${lib.escapeShellArg node}.cfg ${nodedir}/tahoe.cfg
++              cp /etc/tahoe-lafs/${lib.escapeShellArg node}.cfg ${lib.escapeShellArg nodedir}/tahoe.cfg
++            '';
++          });
++        users.users = flip mapAttrs' cfg.nodes (node: _:
++          nameValuePair "tahoe.${node}" {
++            description = "Tahoe node user for node ${node}";
++            isSystemUser = true;
++          });
++      })
++    ];
++  }
