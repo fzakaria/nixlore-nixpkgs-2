@@ -1,32 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: go-ethereum-1.10.8: 1 advisory [7.5]
-Date: Thu, 31 Mar 2022 19:55:36 +0000
-Message-ID: <166646@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 112: go-ethereum-1.10.8: 1 advisory [7.5]
+Date: Thu, 31 Mar 2022 19:55:37 +0000
+Message-ID: <166646.c1085038793@nixpkgs.nixlore.dev>
+In-Reply-To: <166646@nixpkgs.nixlore.dev>
+References: <166646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166646#issuecomment-1085038793
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=go-ethereum&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go-ethereum+in%3Apath&type=Code)
-
-* [ ] [CVE-2022-23327](https://nvd.nist.gov/vuln/detail/CVE-2022-23327) CVSSv3=7.5 (nixos-21.11)
-
-## CVE details
-
-### CVE-2022-23327
-
-A design flaw in Go-Ethereum 1.10.12 and older versions allows an attacker node to send 5120 future transactions with a high gas price in one message, which can purge all of pending transactions in a victim node's memory pool, causing a denial of service (DoS).
-
------
-Scanned versions: nixos-21.11: efea022d6fe.
-
-Cc @RaghavSood
-Cc @adisbladis
-Cc @kalbasit
-Cc @lionello
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/166646
+See also: #147880
