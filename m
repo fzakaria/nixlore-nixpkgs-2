@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.doc8: 0.10.1 -> 0.11.0
-Date: Thu, 31 Mar 2022 14:01:00 +0000
-Message-ID: <166574.patch.fca09c10ec8a@nixpkgs.nixlore.dev>
-In-Reply-To: <166574@nixpkgs.nixlore.dev>
-References: <166574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] GNOME Flashback: unbreak & gnome.gnome-bluetooth_1_0: init at 3.34.5
+Date: Thu, 31 Mar 2022 14:03:36 +0000
+Message-ID: <166569.c1084631967@nixpkgs.nixlore.dev>
+In-Reply-To: <166569@nixpkgs.nixlore.dev>
+References: <166569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166574/commits/fca09c10ec8aebc4cb90de7bff8010d664c38fa9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166569#issuecomment-1084631967
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/doc8/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The next build failure for `services.xserver.desktopManager.gnome.flashback.enableMetacity`:
 
-diff --git a/pkgs/development/python-modules/doc8/default.nix b/pkgs/development/python-modules/doc8/default.nix
-index 61c4ca6890a1..ea59cdb0cf57 100644
---- a/pkgs/development/python-modules/doc8/default.nix
-+++ b/pkgs/development/python-modules/doc8/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "doc8";
--  version = "0.10.1";
-+  version = "0.11.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "376e50f4e70a1ae935416ddfcf93db35dd5d4cc0e557f2ec72f0667d0ace4548";
-+    sha256 = "sha256-KCwTdeQUKSaDc4El0NFQtmOQOb6D6g7hLe90XSNf8ec=";
-   };
- 
-   nativeBuildInputs = [
+```
+error: builder for '/nix/store/52ycbm2zmy5yfd6iay473cir1p8nd9a2-gnome-flashback-3.44.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > ) were not met:
+       >
+       > No package 'gnome-bluetooth-1.0' found
+       >
+       > Consider adjusting the PKG_CONFIG_PATH environment variable if you
+       > installed software in a non-standard prefix.
+       >
+       > Alternatively, you may set the environment variables SYSTEM_INDICATORS_CFLAGS
+       > and SYSTEM_INDICATORS_LIBS to avoid the need to call pkg-config.
+       > See the pkg-config man page for more details.
+       For full logs, run 'nix log /nix/store/52ycbm2zmy5yfd6iay473cir1p8nd9a2-gnome-flashback-3.44.0.drv'.
+```
+
+Shall we do https://github.com/NixOS/nixpkgs/commit/26e552ee1992c44a228ccb88a0f435e54716310e?
