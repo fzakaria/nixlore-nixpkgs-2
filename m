@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjk: update and add Jedi Outcast output
-Date: Wed, 30 Mar 2022 23:50:05 +0000
-Message-ID: <165037.c1083794214@nixpkgs.nixlore.dev>
-In-Reply-To: <165037@nixpkgs.nixlore.dev>
-References: <165037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: Fix shell completions
+Date: Thu, 31 Mar 2022 01:35:53 +0000
+Message-ID: <164723.c1083955536@nixpkgs.nixlore.dev>
+In-Reply-To: <164723@nixpkgs.nixlore.dev>
+References: <164723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165037#issuecomment-1083794214
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164723#issuecomment-1083955536
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Fixing in what sense? There isn't anything wrong with shell completions rn afaict.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/796
+Also, this file will get overwritten on the next poetry2nix bump, you should contribute any changes there.
