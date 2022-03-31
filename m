@@ -1,15 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 112: mruby-3.0.0: 9 advisories [9.8]
-Date: Thu, 31 Mar 2022 20:01:42 +0000
-Message-ID: <166674.c1085044504@nixpkgs.nixlore.dev>
-In-Reply-To: <166674@nixpkgs.nixlore.dev>
-References: <166674@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: nats-server-2.6.0: 1 advisory [6.5]
+Date: Thu, 31 Mar 2022 20:01:44 +0000
+Message-ID: <166675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166674#issuecomment-1085044504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166675
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #160679, #155337
+[search](https://search.nix.gsc.io/?q=nats-server&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=nats-server+in%3Apath&type=Code)
+
+* [ ] [CVE-2022-26652](https://nvd.nist.gov/vuln/detail/CVE-2022-26652) CVSSv3=6.5 (nixos-21.11)
+
+## CVE details
+
+### CVE-2022-26652
+
+NATS nats-server before 2.7.4 allows Directory Traversal (with write access) via an element in a ZIP archive for JetStream streams. nats-streaming-server before 0.24.3 is also affected.
+
+-----
+Scanned versions: nixos-21.11: efea022d6fe.
+
+Cc @swdunlop
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166675
