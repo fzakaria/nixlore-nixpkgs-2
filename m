@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.social-auth-core: fix eval
-Date: Thu, 31 Mar 2022 21:25:23 +0000
-Message-ID: <166715.c1085134238@nixpkgs.nixlore.dev>
-In-Reply-To: <166715@nixpkgs.nixlore.dev>
-References: <166715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] fish: 3.3.1 -> 3.4.0
+Date: Thu, 31 Mar 2022 21:26:28 +0000
+Message-ID: <166676.r928193336@nixpkgs.nixlore.dev>
+In-Reply-To: <166676@nixpkgs.nixlore.dev>
+References: <166676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166715#issuecomment-1085134238
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166676#pullrequestreview-928193336
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Arrived at the same solution in 6e5137cd7aa0681a8119eff6ea6bdb32beaa7161, which is already part of python-updates.
+Approved.
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
