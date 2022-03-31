@@ -1,19 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.24.4 -> 0.25.0
-Date: Thu, 31 Mar 2022 16:59:50 +0000
-Message-ID: <166567.c1084850810@nixpkgs.nixlore.dev>
-In-Reply-To: <166567@nixpkgs.nixlore.dev>
-References: <166567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: Set `mainProgram` for `nix run`
+Date: Thu, 31 Mar 2022 17:00:23 +0000
+Message-ID: <166578.r927916534@nixpkgs.nixlore.dev>
+In-Reply-To: <166578@nixpkgs.nixlore.dev>
+References: <166578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166567#issuecomment-1084850810
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166578#pullrequestreview-927916534
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166567` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Nice!
 
-- trivy
+Reviewed-by: roberth <roberth@users.noreply.github.com>
