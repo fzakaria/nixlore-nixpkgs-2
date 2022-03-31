@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] GNOME Flashback: unbreak & gnome.gnome-bluetooth_1_0: init at 3.34.5
-Date: Thu, 31 Mar 2022 15:02:37 +0000
-Message-ID: <166569.c1084715325@nixpkgs.nixlore.dev>
-In-Reply-To: <166569@nixpkgs.nixlore.dev>
-References: <166569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] oil-buku: fixed syntax
+Date: Thu, 31 Mar 2022 15:06:16 +0000
+Message-ID: <166579.c1084722425@nixpkgs.nixlore.dev>
+In-Reply-To: <166579@nixpkgs.nixlore.dev>
+References: <166579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166569#issuecomment-1084715325
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166579#issuecomment-1084722425
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we should just return it to top-level as `gnome-bluetooth_1_0`?
+@ofborg eval
