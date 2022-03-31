@@ -1,41 +1,34 @@
 From: "Kid" <44045911+kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fish: 3.3.1 -> 3.4.0
-Date: Thu, 31 Mar 2022 20:01:45 +0000
-Message-ID: <166676.patch.e77d52f22c04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fish: disable flaky pexpect tests on aarch64-linux
+Date: Thu, 31 Mar 2022 20:01:46 +0000
+Message-ID: <166676.patch.7c1ff432f28c@nixpkgs.nixlore.dev>
 In-Reply-To: <166676@nixpkgs.nixlore.dev>
 References: <166676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166676/commits/e77d52f22c0425fbabc92851aca5111f1422df47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166676/commits/7c1ff432f28cf7f068256d981b267abe16dea8dc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a9f0d6993ab67752d82323936fd3f6daaf00c7a7)
+(cherry picked from commit 50bc5c0f8ff6571e88cf83d9a4a6392769376a1e)
 ---
- pkgs/shells/fish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/fish/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index c154300aa422..f598507a63fc 100644
+index f598507a63fc..a7c65bdb02f2 100644
 --- a/pkgs/shells/fish/default.nix
 +++ b/pkgs/shells/fish/default.nix
-@@ -134,7 +134,7 @@ let
+@@ -180,6 +180,10 @@ let
+       rm tests/pexpects/exit.py
+       rm tests/pexpects/job_summary.py
+       rm tests/pexpects/signals.py
++    '' + lib.optionalString (stdenv.isLinux && stdenv.isAarch64) ''
++      # pexpect tests are flaky on aarch64-linux
++      # See https://github.com/fish-shell/fish-shell/issues/8789
++      rm tests/pexpects/exit_handlers.py
+     '';
  
-   fish = stdenv.mkDerivation rec {
-     pname = "fish";
--    version = "3.3.1";
-+    version = "3.4.0";
- 
-     src = fetchurl {
-       # There are differences between the release tarball and the tarball GitHub
-@@ -144,7 +144,7 @@ let
-       # --version`), as well as the local documentation for all builtins (and
-       # maybe other things).
-       url = "https://github.com/fish-shell/fish-shell/releases/download/${version}/${pname}-${version}.tar.xz";
--      sha256 = "sha256-tbTuGlJpdiy76ZOkvWUH5nXkEAzpu+hCFKXusrGfrok=";
-+      sha256 = "sha256-tbSKuEhrGe9xajL39GuIuepTVhVfDpZ+6Z9Ak2RUE8U=";
-     };
- 
-     # Fix FHS paths in tests
+     nativeBuildInputs = [
