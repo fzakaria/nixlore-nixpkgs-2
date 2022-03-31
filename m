@@ -1,15 +1,25 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsoncpp: enable static and USING_SECURE_MEMORY
-Date: Thu, 31 Mar 2022 08:23:17 +0000
-Message-ID: <166415.c1084255570@nixpkgs.nixlore.dev>
-In-Reply-To: <166415@nixpkgs.nixlore.dev>
-References: <166415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.plac: 1.3.4 -> 1.3.5
+Date: Thu, 31 Mar 2022 08:23:28 +0000
+Message-ID: <166483.c1084255745@nixpkgs.nixlore.dev>
+In-Reply-To: <166483@nixpkgs.nixlore.dev>
+References: <166483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166415#issuecomment-1084255570
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166483#issuecomment-1084255745
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-honestly, i think this is a lot of hassle for such a small library. we get ~400kB extra static library in the output folder, and that only if the user explicitly chose so because it's disabled by default.
+Result of `nixpkgs-review pr 166483` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- python310Packages.plac
+- python310Packages.thinc
+- python39Packages.plac
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- python39Packages.thinc
