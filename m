@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autosuspend: 4.1.0 -> 4.1.1
-Date: Thu, 31 Mar 2022 13:58:57 +0000
-Message-ID: <163719.merged.1648735137@nixpkgs.nixlore.dev>
-In-Reply-To: <163719@nixpkgs.nixlore.dev>
-References: <163719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions: add cachix, hci to passthru.tests
+Date: Thu, 31 Mar 2022 15:27:14 +0000
+Message-ID: <163572.c1084746799@nixpkgs.nixlore.dev>
+In-Reply-To: <163572@nixpkgs.nixlore.dev>
+References: <163572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163719
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163572#issuecomment-1084746799
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8bd8cc3b4705424c08fc3f0536e322a758bd19f.
+That solution breaks down when I need to patch nix, and I've needed to do that.
