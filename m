@@ -1,40 +1,24 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild fails cross-build a flake
-Date: Wed, 30 Mar 2022 23:57:35 +0000
-Message-ID: <166499@nixpkgs.nixlore.dev>
+Subject: Re: Elixir and Erlang RELEASE_COOKIE: let's reach consensus on what to do to fix the current mess
+Date: Thu, 31 Mar 2022 00:04:42 +0000
+Message-ID: <166229.c1083815846@nixpkgs.nixlore.dev>
+In-Reply-To: <166229@nixpkgs.nixlore.dev>
+References: <166229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166499
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166229#issuecomment-1083815846
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+We had a brief discussion offline with NinjaTrappeur.
 
-`nixos-rebuild` does not work when when building a flake and the host and target systems are not the same.
+The actionable on this item would be to make a PR to document the threat model and our choice.
+The default choice of having a cookie is surprising with nix since it could enable any user to access the node (an attacker could get access to the node without being root).
 
-The problem was originally posted by @chvp in https://github.com/NixOS/nixpkgs/issues/153981#issuecomment-1083128534.
+The additional detail that was new to me is that the commands like `pleroma_ctl` don't actually need the "real" cookie to connect, but having a dummy cookie works (I could have sworn that wasn't possible). Probably the best for these commands is to add a wrapper with a dummy cookie.
 
-### Steps To Reproduce
+The last issue we haven't talked about is getting an `iex` shell on the running node. IIRC you need the right cookie to connect. I think though that people who need to get `iex` on a production node working correctly won't be newbies, so we can let them figure it out.
 
-1. On a Darwin system run: `darwin# nixos-rebuild switch --flake ... --build-host linuxhost --target-host linuxhost --config ...`
-2. Observe this error: `error: a 'x86_64-linux' with features {} is required to build '/nix/store/yq1xkqyhb6qh9z4j1bw7b9kdfb0qai2z-nixos-rebuild.drv', but I am a 'aarch64-darwin' with features {benchmark, big-parallel, nixos-test}`    
-
-(@chvp, please correct the above if it's not what you are doing. I don't have a darwin system to test that.)
-
-### Expected behavior
-No error is produced as was the case before #153981.
-
-### Additional context
-
-Recently, `nixos-rebuild` [gained a feature](https://github.com/NixOS/nixpkgs/pull/153981) to reexecute a new version of itself, before building a flake system. This is the same thing that's being done for non-flake systems. The TODO comment requesting addition of the same thing for flakes [was added here](https://github.com/NixOS/nixpkgs/commit/22cc7ab78c3e45ebbb1ec66be6c5b9c7f47f780d#diff-4efef885a98a7c3dcdc7c4cb4fcaa10480fdc0da3627afaa8f5513edc068ab35R240).
-
-One way of resolving the issue could be to disable reexecution if the host and target systems are different. However, I'm not sure whether it's a good thing to have different behavior between cross and native builds. I think that it's generally not possible to build a host version of `nixos-rebuild` to reexecute itself, because the flake being built for the target host might not have any configuration for the host system, just a configuration for the target. Maybe, I'm missing something. Any suggestions?
-
-### Notify maintainers
-
-@Profpatsch (@Enzime @Infinisil)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/166499
+Thank you again for starting the discussion!
