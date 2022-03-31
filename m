@@ -1,39 +1,65 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: vault-1.8.6: 2 advisories [6.5]
-Date: Thu, 31 Mar 2022 20:12:41 +0000
-Message-ID: <166702@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: vim-8.2.4186: 8 advisories [8.8]
+Date: Thu, 31 Mar 2022 20:12:43 +0000
+Message-ID: <166703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166703
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=vault&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vault+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=vim&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vim+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-25243](https://nvd.nist.gov/vuln/detail/CVE-2022-25243) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-25244](https://nvd.nist.gov/vuln/detail/CVE-2022-25244) CVSSv3=6.5 (nixos-21.11)
+* [ ] [CVE-2022-0729](https://nvd.nist.gov/vuln/detail/CVE-2022-0729) CVSSv3=8.8 (nixos-21.11)
+* [ ] [CVE-2022-0554](https://nvd.nist.gov/vuln/detail/CVE-2022-0554) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2022-0572](https://nvd.nist.gov/vuln/detail/CVE-2022-0572) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2022-0629](https://nvd.nist.gov/vuln/detail/CVE-2022-0629) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2022-0685](https://nvd.nist.gov/vuln/detail/CVE-2022-0685) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2022-0943](https://nvd.nist.gov/vuln/detail/CVE-2022-0943) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2022-0696](https://nvd.nist.gov/vuln/detail/CVE-2022-0696) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2022-0714](https://nvd.nist.gov/vuln/detail/CVE-2022-0714) CVSSv3=5.5 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-25243
+### CVE-2022-0729
 
-"Vault and Vault Enterprise 1.8.0 through 1.8.8, and 1.9.3 allowed the PKI secrets engine under certain configurations to issue wildcard certificates to authorized users for a specified domain, even if the PKI role policy attribute allow_subdomains is set to false. Fixed in Vault Enterprise 1.8.9 and 1.9.4.
+Use of Out-of-range Pointer Offset in GitHub repository vim/vim prior to 8.2.4440.
 
-### CVE-2022-25244
+### CVE-2022-0554
 
-Vault Enterprise clusters using the tokenization transform feature can expose the tokenization key through the tokenization key configuration endpoint to authorized operators with `read` permissions on this endpoint. Fixed in Vault Enterprise 1.9.4, 1.8.9 and 1.7.10.
+Use of Out-of-range Pointer Offset in GitHub repository vim/vim prior to 8.2.
+
+### CVE-2022-0572
+
+Heap-based Buffer Overflow in GitHub repository vim/vim prior to 8.2.
+
+### CVE-2022-0629
+
+Stack-based Buffer Overflow in GitHub repository vim/vim prior to 8.2.
+
+### CVE-2022-0685
+
+Use of Out-of-range Pointer Offset in GitHub repository vim/vim prior to 8.2.4418.
+
+### CVE-2022-0943
+
+Heap-based Buffer Overflow occurs in vim in GitHub repository vim/vim prior to 8.2.4563.
+
+### CVE-2022-0696
+
+NULL Pointer Dereference in GitHub repository vim/vim prior to 8.2.4428.
+
+### CVE-2022-0714
+
+Heap-based Buffer Overflow in GitHub repository vim/vim prior to 8.2.4436.
 
 -----
 Scanned versions: nixos-21.11: efea022d6fe.
 
-Cc @Chili-Man
-Cc @kalbasit
-Cc @lnl7
-Cc @offlinehacker
-Cc @pradeepchhetri
-Cc @rushmorem
+Cc @equirosa
+Cc @lovek323
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166702
+GitHub: https://github.com/NixOS/nixpkgs/issues/166703
