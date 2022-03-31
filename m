@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 5.3.0 -> 5.4.1
-Date: Thu, 31 Mar 2022 16:59:57 +0000
-Message-ID: <166237.c1084851102@nixpkgs.nixlore.dev>
-In-Reply-To: <166237@nixpkgs.nixlore.dev>
-References: <166237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove stdenv from buildInputs
+Date: Thu, 31 Mar 2022 17:03:42 +0000
+Message-ID: <166507.merged.1648746222@nixpkgs.nixlore.dev>
+In-Reply-To: <166507@nixpkgs.nixlore.dev>
+References: <166507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166237#issuecomment-1084851102
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166507
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166237` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kube3d
+Merged into master as 9069d6a30d94823bcc8f9f0f0a192aff409f27d3.
