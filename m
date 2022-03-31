@@ -1,15 +1,26 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F14.ocaml:_4.14.0-r?= =?utf-8?q?c2_=E2=86=92_4.14.0?=
+Subject: Re: [PATCH 0/1] treewide: move pkg-config into nativeBuildInputs
 Date: Thu, 31 Mar 2022 11:18:29 +0000
-Message-ID: <166210.c1084441234@nixpkgs.nixlore.dev>
-In-Reply-To: <166210@nixpkgs.nixlore.dev>
-References: <166210@nixpkgs.nixlore.dev>
+Message-ID: <166504.rc839490948@nixpkgs.nixlore.dev>
+In-Reply-To: <166504.patch.110751e97f80@nixpkgs.nixlore.dev>
+References: <166504@nixpkgs.nixlore.dev> <166504.patch.110751e97f80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166210#issuecomment-1084441234
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166504#discussion_r839490948
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocaml-ng.ocamlPackages_4_14.utop
+> diff --git a/pkgs/development/compilers/aliceml/default.nix b/pkgs/development/compilers/aliceml/default.nix
+> @@ -16,12 +16,13 @@ stdenv.mkDerivation {
+>      sha256 = "0mgc6llbq166jmlq3alvagqsg3730670zvbwwkdgsqklw70v9355";
+>    };
+>  
+> +  nativeBuildInputs = [ pkg-config ];
+>    buildInputs = [
+>      stdenv gcc glibc
+>      libtool gnumake autoconf automake
+>      file which zsh m4 gtk2 zlib gmp
+
+`libtool` throught `which` probably too.
