@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cupy: fix broken
-Date: Thu, 31 Mar 2022 07:57:40 +0000
-Message-ID: <166276.c1084228427@nixpkgs.nixlore.dev>
-In-Reply-To: <166276@nixpkgs.nixlore.dev>
-References: <166276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: 1.2.11 -> 1.2.12 (security, CVE-2018-25032)
+Date: Thu, 31 Mar 2022 08:01:28 +0000
+Message-ID: <166451.r927158011@nixpkgs.nixlore.dev>
+In-Reply-To: <166451@nixpkgs.nixlore.dev>
+References: <166451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166276#issuecomment-1084228427
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166451#pullrequestreview-927158011
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GuillaumeDesforges this is bc of https://github.com/NixOS/nixpkgs/issues/166444, which so far we are led to believe is due to a temporary CDN issue.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
