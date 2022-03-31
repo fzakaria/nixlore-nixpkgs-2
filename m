@@ -1,29 +1,20 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: nats-server-2.6.0: 1 advisory [6.5]
+Subject: [PATCH 0/2] [Backport release-21.11] fish: 3.3.1 -> 3.4.0
 Date: Thu, 31 Mar 2022 20:01:44 +0000
-Message-ID: <166675@nixpkgs.nixlore.dev>
+Message-ID: <166676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166675
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166676
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=nats-server&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=nats-server+in%3Apath&type=Code)
+Bot-based backport to `release-21.11`, triggered by a label in #163968.
 
-* [ ] [CVE-2022-26652](https://nvd.nist.gov/vuln/detail/CVE-2022-26652) CVSSv3=6.5 (nixos-21.11)
-
-## CVE details
-
-### CVE-2022-26652
-
-NATS nats-server before 2.7.4 allows Directory Traversal (with write access) via an element in a ZIP archive for JetStream streams. nats-streaming-server before 0.24.3 is also affected.
-
------
-Scanned versions: nixos-21.11: efea022d6fe.
-
-Cc @swdunlop
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166675
+GitHub: https://github.com/NixOS/nixpkgs/pull/166676
+base-commit: 0a58eebd8ec65ffdef2ce9562784123a73922052
