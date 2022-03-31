@@ -1,31 +1,33 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: cosign-1.3.0: 1 advisory [3.3]
-Date: Thu, 31 Mar 2022 19:44:25 +0000
-Message-ID: <166626@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: cri-o-1.22.1: 1 advisory [8.8]
+Date: Thu, 31 Mar 2022 19:44:27 +0000
+Message-ID: <166627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166627
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=cosign&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=cosign+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=cri-o&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=cri-o+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-23649](https://nvd.nist.gov/vuln/detail/CVE-2022-23649) CVSSv3=3.3 (nixos-21.11)
+* [ ] [CVE-2022-0811](https://nvd.nist.gov/vuln/detail/CVE-2022-0811) CVSSv3=8.8 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-23649
+### CVE-2022-0811
 
-Cosign provides container signing, verification, and storage in an OCI registry for the sigstore project. Prior to version 1.5.2, Cosign can be manipulated to claim that an entry for a signature exists in the Rekor transparency log even if it doesn't. This requires the attacker to have pull and push permissions for the signature in OCI. This can happen with both standard signing with a keypair and "keyless signing" with Fulcio. If an attacker has access to the signature in OCI, they can manipulate cosign into believing the entry was stored in Rekor even though it wasn't. The vulnerability has been patched in v1.5.2 of Cosign. The `signature` in the `signedEntryTimestamp` provided by Rekor is now compared to the `signature` that is being verified. If these don't match, then an error is returned. If a valid bundle is copied to a different signature, verification should fail. Cosign output now only informs the user that certificates were verified if a certificate was in fact verified. There is currently no known workaround.
+A flaw was found in CRI-O in the way it set kernel options for a pod. This issue allows anyone with rights to deploy a pod on a Kubernetes cluster that uses the CRI-O runtime to achieve a container escape and arbitrary code execution as root on the cluster node, where the malicious pod was deployed.
 
 -----
 Scanned versions: nixos-21.11: efea022d6fe.
 
-Cc @06kellyjac
-Cc @LeSuisse
+Cc @adisbladis
 Cc @kalbasit
+Cc @saschagrunert
+Cc @vdemeester
+Cc @zowoq
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166626
+GitHub: https://github.com/NixOS/nixpkgs/issues/166627
