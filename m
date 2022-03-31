@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LD_PRELOAD in electron wrapper breaks unwrapped commands called by obsidian.
-Date: Thu, 31 Mar 2022 10:04:49 +0000
-Message-ID: <165148.c1084361756@nixpkgs.nixlore.dev>
-In-Reply-To: <165148@nixpkgs.nixlore.dev>
-References: <165148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-vaapi-driver: mark as high priority for collisions
+Date: Thu, 31 Mar 2022 10:41:32 +0000
+Message-ID: <165064.merged.1648723292@nixpkgs.nixlore.dev>
+In-Reply-To: <165064@nixpkgs.nixlore.dev>
+References: <165064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165148#issuecomment-1084361756
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165064
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly related: #137871
+Merged into master as 8d45556f05f70f67d232995ea031cd71c205edac.
