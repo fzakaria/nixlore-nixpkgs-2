@@ -1,19 +1,24 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "kiyayo" <kiyayo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGraalvmNativeImage: allow usage of arbitrary graalvm derivation
-Date: Thu, 31 Mar 2022 21:54:15 +0000
-Message-ID: <166718.r928217072@nixpkgs.nixlore.dev>
-In-Reply-To: <166718@nixpkgs.nixlore.dev>
-References: <166718@nixpkgs.nixlore.dev>
+Subject: tiktok-scraper
+Date: Thu, 31 Mar 2022 22:01:05 +0000
+Message-ID: <166719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166718#pullrequestreview-928217072
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166719
+X-GitHub-Login: kiyayo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+commandline application to scrape and download useful information from TikTok.
 
-LGTM
+**Metadata**
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+
+* source URL: https://github.com/drawrowfly/tiktok-scraper
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166719
