@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: containerd-1.4.11: 1 advisory [7.5]
-Date: Thu, 31 Mar 2022 19:44:21 +0000
-Message-ID: <166624@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: containerd-1.5.9: 1 advisory [7.5]
+Date: Thu, 31 Mar 2022 19:44:23 +0000
+Message-ID: <166625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166625
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,5 +23,10 @@ containerd is a container runtime available as a daemon for Linux and Windows. A
 -----
 Scanned versions: nixos-21.11: efea022d6fe.
 
+Cc @endocrimes
+Cc @kalbasit
+Cc @offlinehacker
+Cc @vdemeester
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166624
+GitHub: https://github.com/NixOS/nixpkgs/issues/166625
