@@ -1,129 +1,136 @@
 From: "Thibault Gagnaux" <tgagnaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] graalvmXX-ce: extract common config
-Date: Thu, 31 Mar 2022 07:06:52 +0000
-Message-ID: <166537.patch.440d4f9ff71f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] graalvmXX-ce: add review suggestions
+Date: Thu, 31 Mar 2022 07:06:53 +0000
+Message-ID: <166537.patch.bfc501493fd7@nixpkgs.nixlore.dev>
 In-Reply-To: <166537@nixpkgs.nixlore.dev>
 References: <166537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166537/commits/440d4f9ff71f173ebcc6f0c878681eac8006459c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166537/commits/bfc501493fd792d5e9a874db54e15d4f51dfe5b7
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Thiago Kenji Okada <thiagokokada@gmail.com>
 ---
- .../graalvm/community-edition/default.nix     | 76 ++++++++-----------
- 1 file changed, 30 insertions(+), 46 deletions(-)
+ .../graalvm/community-edition/mkGraal.nix     | 74 +++++++++----------
+ .../graalvm/community-edition/update.nix      |  4 +-
+ 2 files changed, 35 insertions(+), 43 deletions(-)
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
-index d480c29317f0..634844a2b209 100644
---- a/pkgs/development/compilers/graalvm/community-edition/default.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/default.nix
-@@ -9,13 +9,6 @@ let
-     inherit Foundation;
-   };
+diff --git a/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix b/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
+index 7642f25ac2ca..2986baca4e9a 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
+@@ -44,7 +44,7 @@ let
+   version = platform.version;
+   name = "graalvm${javaVersion}-ce";
+   sourcesFilename = "${name}-sources.json";
+-  sources = builtins.fromJSON (builtins.readFile (./. + "/${sourcesFilename}"));
++  sources = builtins.fromJSON (builtins.readFile (./${sourcesFilename}));
  
--  commonProducts = [
--    "graalvm-ce"
--    "native-image-installable-svm"
--    "ruby-installable-svm"
--    "wasm-installable-svm"
--  ];
+   runtimeLibraryPath = lib.makeLibraryPath
+     ([ cups ] ++ lib.optionals gtkSupport [ cairo glib gtk3 ]);
+@@ -132,48 +132,40 @@ let
+ 
+     outputs = [ "out" "lib" ];
+ 
+-    installPhase =
+-      let
+-        copyClibrariesToOut = basepath: ''
+-          # provide libraries needed for static compilation
+-          ${
+-            if useMusl then
+-              "for f in ${musl.stdenv.cc.cc}/lib/* ${musl}/lib/* ${zlib.static}/lib/*; do"
+-            else
+-              "for f in ${glibc}/lib/* ${glibc.static}/lib/* ${zlib.static}/lib/*; do"
+-          }
+-            ln -s $f ${basepath}/${platform.arch}/$(basename $f)
+-          done
+-        '';
+-        copyClibrariesToLib = ''
+-          # add those libraries to $lib output too, so we can use them with
+-          # `native-image -H:CLibraryPath=''${lib.getLib graalvm11-ce}/lib ...` and reduce
+-          # closure size by not depending on GraalVM $out (that is much bigger)
+-          mkdir -p $lib/lib
+-          for f in ${glibc}/lib/*; do
+-            ln -s $f $lib/lib/$(basename $f)
+-          done
+-        '';
+-      in
+-      ''
+-        # ensure that $lib/lib exists to avoid breaking builds
+-        mkdir -p $lib/lib
+-        # jni.h expects jni_md.h to be in the header search path.
+-        ln -s $out/include/linux/*_md.h $out/include/
 -
-   /*
-     Looks a bit ugly but makes version update in the update script using sed
-     much easier
-@@ -25,35 +18,45 @@ let
-   graalvm11-ce-dev-version = "22.2.0-dev-20220331_1955";
-   graalvm17-ce-dev-version = "22.2.0-dev-20220331_1955";
- 
-+  commonProducts = [
-+    "graalvm-ce"
-+    "native-image-installable-svm"
-+    "ruby-installable-svm"
-+    "wasm-installable-svm"
-+  ];
+-        # copy-paste openjdk's preFixup
+-        # Set JAVA_HOME automatically.
+-        mkdir -p $out/nix-support
+-        cat > $out/nix-support/setup-hook << EOF
+-          if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
+-        EOF
++    installPhase = ''
++      # ensure that $lib/lib exists to avoid breaking builds
++      mkdir -p $lib/lib
++      # jni.h expects jni_md.h to be in the header search path.
++      ln -s $out/include/linux/*_md.h $out/include/
 +
-+  baseConfig = {
-+    x86_64-darwin = {
-+      arch = "darwin-amd64";
-+      products = commonProducts ++ [ "python-installable-svm" ];
-+      version = graalvm17-ce-release-version;
-+    };
-+    x86_64-linux = {
-+      arch = "linux-amd64";
-+      products = commonProducts ++ [ "python-installable-svm" ];
-+      version = graalvm17-ce-release-version;
-+    };
-+    aarch64-darwin = {
-+      arch = "darwin-aarch64";
-+      products = [
-+        "graalvm-ce"
-+        "native-image-installable-svm"
-+      ];
-+      version = graalvm17-ce-dev-version;
-+    };
-+  };
++      # copy-paste openjdk's preFixup
++      # Set JAVA_HOME automatically.
++      mkdir -p $out/nix-support
++      cat > $out/nix-support/setup-hook << EOF
++        if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
++      EOF
++      ${
++      lib.optionalString (stdenv.isLinux) ''
++        # provide libraries needed for static compilation
+         ${
+-        lib.optionalString (stdenv.isLinux) ''
+-          ${copyClibrariesToOut "$out/lib/svm/clibraries"}
+-          ${copyClibrariesToLib}
+-        ''
++          if useMusl then
++            "for f in ${musl.stdenv.cc.cc}/lib/* ${musl}/lib/* ${zlib.static}/lib/*; do"
++          else
++            "for f in ${glibc}/lib/* ${glibc.static}/lib/* ${zlib.static}/lib/*; do"
+         }
+-      '';
++          ln -s $f $out/lib/svm/clibraries/${platform.arch}/$(basename $f)
++        done
 +
- in
- {
-   inherit mkGraal;
++        # add those libraries to $lib output too, so we can use them with
++        # `native-image -H:CLibraryPath=''${lib.getLib graalvmXX-ce}/lib ...` and reduce
++        # closure size by not depending on GraalVM $out (that is much bigger)
++        mkdir -p $lib/lib
++        for f in ${glibc}/lib/*; do
++          ln -s $f $lib/lib/$(basename $f)
++        done
++      ''
++      }
++    '';
  
-   graalvm11-ce = mkGraal rec {
--    config = {
--      x86_64-darwin = {
--        arch = "darwin-amd64";
--        products = commonProducts ++ [ "python-installable-svm" ];
--        version = graalvm11-ce-release-version;
--      };
--      x86_64-linux = {
--        arch = "linux-amd64";
--        products = commonProducts ++ [ "python-installable-svm" ];
--        version = graalvm11-ce-release-version;
--      };
-+    config = baseConfig // {
-       aarch64-linux = {
-         arch = "linux-aarch64";
-         products = commonProducts;
-         version = graalvm11-ce-release-version;
-       };
--      aarch64-darwin = {
--        arch = "darwin-aarch64";
--        products = [
--          "graalvm-ce"
--          "native-image-installable-svm"
--        ];
--        version = graalvm11-ce-dev-version;
--      };
-     };
-     javaVersion = "11";
-     platforms = builtins.attrNames config;
-@@ -65,26 +68,7 @@ in
-   # directory"/tmp/SVM-4194439592488143713"): error=0, Failed to exec spawn
-   # helper: pid: 19865, exit value: 1"
-   graalvm17-ce = mkGraal rec {
--    config = {
--      x86_64-darwin = {
--        arch = "darwin-amd64";
--        products = commonProducts ++ [ "python-installable-svm" ];
--        version = graalvm17-ce-release-version;
--      };
--      x86_64-linux = {
--        arch = "linux-amd64";
--        products = commonProducts ++ [ "python-installable-svm" ];
--        version = graalvm17-ce-release-version;
--      };
--      aarch64-darwin = {
--        arch = "darwin-aarch64";
--        products = [
--          "graalvm-ce"
--          "native-image-installable-svm"
--        ];
--        version = graalvm17-ce-dev-version;
--      };
--    };
-+    config = baseConfig;
-     javaVersion = "17";
-     platforms = builtins.attrNames config;
-   };
+     dontStrip = true;
+ 
+diff --git a/pkgs/development/compilers/graalvm/community-edition/update.nix b/pkgs/development/compilers/graalvm/community-edition/update.nix
+index 724282e7b92c..a687667eff53 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/update.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/update.nix
+@@ -183,7 +183,7 @@ let
+ 
+   newVersion = getLatestVersion graalVersion;
+   sourcesJson = genSources javaVersion config;
+-  sourcesJsonPath = lib.strings.escapeShellArg ././${sourcesFilename};
++  sourcesJsonPath = lib.strings.escapeShellArg ./${sourcesFilename};
+ 
+   # versionKeyInDefaultNix String -> String
+   versionKeyInDefaultNix = graalVersion:
+@@ -208,7 +208,7 @@ let
+         export PATH="${lib.makeBinPath [ jq gnused ]}:$PATH"
+         jq . ${sourcesJson} > ${sourcesJsonPath}
+         sed -i 's|${versionKey} = "${currentVersion}";|${versionKey} = "${newVersion}";|' \
+-          ${lib.strings.escapeShellArg ././default.nix}
++          ${lib.strings.escapeShellArg ./default.nix}
+       ''
+     else ''echo "No new version found. Skip updating."'';
+ 
