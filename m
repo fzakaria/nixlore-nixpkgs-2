@@ -1,20 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.hepunits: init at 2.2.0
-Date: Thu, 31 Mar 2022 07:15:20 +0000
-Message-ID: <166299.c1084187029@nixpkgs.nixlore.dev>
-In-Reply-To: <166299@nixpkgs.nixlore.dev>
-References: <166299@nixpkgs.nixlore.dev>
+Subject: Re: Hydra's /nix/store appears to be in a bad state
+Date: Thu, 31 Mar 2022 07:15:46 +0000
+Message-ID: <166481.c1084187395@nixpkgs.nixlore.dev>
+In-Reply-To: <166481@nixpkgs.nixlore.dev>
+References: <166481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166299#issuecomment-1084187029
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166481#issuecomment-1084187395
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally we should also add pythonImportsChecks to make sure nothing is missing.
+This is actually an *impurity bug* in pcre.
 
----
+```
+./configure: line 9843: /usr/bin/file: No such file or directory
+./configure: line 9851: /usr/bin/file: No such file or directory
+./configure: line 9859: /usr/bin/file: No such file or directory
+```
 
+Build output [here](https://logs.nix.ci/?attempt_id=eeeefd2c-7df3-4852-97e9-c2063960f67b&key=nixos%2Fnixpkgs.166484).  I don't use the sandbox on my machines (long story); that's why `configure` didn't encounter trouble on them.
 
-@ofborg eval
+Closing this, will reopen another bug to fix pcre.
