@@ -1,49 +1,35 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: tcpreplay-4.4.1: 5 advisories [7.8]
-Date: Thu, 31 Mar 2022 20:12:28 +0000
-Message-ID: <166695@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: tensorflow-2.7.1: 2 advisories [8.1]
+Date: Thu, 31 Mar 2022 20:12:30 +0000
+Message-ID: <166696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166696
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=tcpreplay&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=tcpreplay+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=tensorflow&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=tensorflow+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-27940](https://nvd.nist.gov/vuln/detail/CVE-2022-27940) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2022-27941](https://nvd.nist.gov/vuln/detail/CVE-2022-27941) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2022-27942](https://nvd.nist.gov/vuln/detail/CVE-2022-27942) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2022-25484](https://nvd.nist.gov/vuln/detail/CVE-2022-25484) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2022-27939](https://nvd.nist.gov/vuln/detail/CVE-2022-27939) CVSSv3=5.5 (nixos-unstable)
+* [ ] [CVE-2022-23592](https://nvd.nist.gov/vuln/detail/CVE-2022-23592) CVSSv3=8.1 (nixos-unstable)
+* [ ] [CVE-2022-23593](https://nvd.nist.gov/vuln/detail/CVE-2022-23593) CVSSv3=7.5 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-27940
+### CVE-2022-23592
 
-tcprewrite in Tcpreplay 4.4.1 has a heap-based buffer over-read in get_ipv6_next in common/get.c.
+Tensorflow is an Open Source Machine Learning Framework. TensorFlow's type inference can cause a heap out of bounds read as the bounds checking is done in a `DCHECK` (which is a no-op during production). An attacker can control the `input_idx` variable such that `ix` would be larger than the number of values in `node_t.args`. The fix will be included in TensorFlow 2.8.0. This is the only affected version.
 
-### CVE-2022-27941
+### CVE-2022-23593
 
-tcprewrite in Tcpreplay 4.4.1 has a heap-based buffer over-read in get_l2len_protocol in common/get.c.
-
-### CVE-2022-27942
-
-tcpprep in Tcpreplay 4.4.1 has a heap-based buffer over-read in parse_mpls in common/get.c.
-
-### CVE-2022-25484
-
-tcpprep v4.4.1 has a reachable assertion (assert(l2len > 0)) in packet2tree() at tree.c in tcpprep v4.4.1.
-
-### CVE-2022-27939
-
-tcprewrite in Tcpreplay 4.4.1 has a reachable assertion in get_layer4_v6 in common/get.c.
+Tensorflow is an Open Source Machine Learning Framework. The `simplifyBroadcast` function in the MLIR-TFRT infrastructure in TensorFlow is vulnerable to a segfault (hence, denial of service), if called with scalar shapes. If all shapes are scalar, then `maxRank` is 0, so we build an empty `SmallVector`. The fix will be included in TensorFlow 2.8.0. This is the only affected version.
 
 -----
 Scanned versions: nixos-unstable: 710fed5a248.
 
-Cc @proteansec
+Cc @abbradar
+Cc @jyp
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166695
+GitHub: https://github.com/NixOS/nixpkgs/issues/166696
