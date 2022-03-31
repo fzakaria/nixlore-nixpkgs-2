@@ -1,33 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: cri-o-1.22.1: 1 advisory [8.8]
-Date: Thu, 31 Mar 2022 19:44:27 +0000
-Message-ID: <166627@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: cyrus-sasl-2.1.27: 1 advisory [8.8]
+Date: Thu, 31 Mar 2022 19:44:30 +0000
+Message-ID: <166628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166628
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=cri-o&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=cri-o+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=cyrus-sasl&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=cyrus-sasl+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0811](https://nvd.nist.gov/vuln/detail/CVE-2022-0811) CVSSv3=8.8 (nixos-21.11)
+* [ ] [CVE-2022-24407](https://nvd.nist.gov/vuln/detail/CVE-2022-24407) CVSSv3=8.8 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-0811
+### CVE-2022-24407
 
-A flaw was found in CRI-O in the way it set kernel options for a pod. This issue allows anyone with rights to deploy a pod on a Kubernetes cluster that uses the CRI-O runtime to achieve a container escape and arbitrary code execution as root on the cluster node, where the malicious pod was deployed.
+In Cyrus SASL 2.1.17 through 2.1.27 before 2.1.28, plugins/sql.c does not escape the password for a SQL INSERT or UPDATE statement.
 
 -----
-Scanned versions: nixos-21.11: efea022d6fe.
-
-Cc @adisbladis
-Cc @kalbasit
-Cc @saschagrunert
-Cc @vdemeester
-Cc @zowoq
+Scanned versions: nixos-unstable: 710fed5a248.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166627
+GitHub: https://github.com/NixOS/nixpkgs/issues/166628
