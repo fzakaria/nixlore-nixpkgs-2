@@ -1,15 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 112: cyrus-sasl-2.1.27: 1 advisory [8.8]
-Date: Thu, 31 Mar 2022 19:44:31 +0000
-Message-ID: <166628.c1085028442@nixpkgs.nixlore.dev>
-In-Reply-To: <166628@nixpkgs.nixlore.dev>
-References: <166628@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: discourse-2.9.0.beta1: 1 advisory [7.5]
+Date: Thu, 31 Mar 2022 19:44:33 +0000
+Message-ID: <166629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166628#issuecomment-1085028442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166629
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #116867
+[search](https://search.nix.gsc.io/?q=discourse&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=discourse+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-41082](https://nvd.nist.gov/vuln/detail/CVE-2021-41082) CVSSv3=7.5 (nixos-unstable)
+
+## CVE details
+
+### CVE-2021-41082
+
+Discourse is a platform for community discussion. In affected versions any private message that includes a group had its title and participating user exposed to users that do not have access to the private messages. However, access control for the private messages was not compromised as users were not able to view the posts in the leaked private message despite seeing it in their inbox. The problematic commit was reverted around 32 minutes after it was made. Users are encouraged to upgrade to the latest commit if they are running Discourse against the `tests-passed` branch.
+
+-----
+Scanned versions: nixos-unstable: 710fed5a248.
+
+Cc @talyz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166629
