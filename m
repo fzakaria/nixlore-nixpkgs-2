@@ -1,15 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim derivation failing on Darwin after libstdc++ dependency is added
-Date: Wed, 30 Mar 2022 23:46:36 +0000
-Message-ID: <156806.c1083789131@nixpkgs.nixlore.dev>
-In-Reply-To: <156806@nixpkgs.nixlore.dev>
-References: <156806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixODBCDrivers.redshift: init at 1.4.49.1000
+Date: Thu, 31 Mar 2022 11:06:33 +0000
+Message-ID: <156831.c1084428839@nixpkgs.nixlore.dev>
+In-Reply-To: <156831@nixpkgs.nixlore.dev>
+References: <156831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156806#issuecomment-1083789131
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156831#issuecomment-1084428839
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is an extensive discussion in https://github.com/NixOS/nixpkgs/pull/147658 . The current ldflags is problematic even on linux (you just have to use clang). I plan to remove it in https://github.com/NixOS/nixpkgs/pull/166162
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
