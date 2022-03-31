@@ -1,29 +1,69 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: moodle-3.11.5: 1 advisory [8.8]
-Date: Thu, 31 Mar 2022 20:01:38 +0000
-Message-ID: <166673@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: mruby-3.0.0: 9 advisories [9.8]
+Date: Thu, 31 Mar 2022 20:01:40 +0000
+Message-ID: <166674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166674
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=moodle&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=moodle+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=mruby&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mruby+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0983](https://nvd.nist.gov/vuln/detail/CVE-2022-0983) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-0570](https://nvd.nist.gov/vuln/detail/CVE-2022-0570) CVSSv3=9.8 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0631](https://nvd.nist.gov/vuln/detail/CVE-2022-0631) CVSSv3=9.8 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0623](https://nvd.nist.gov/vuln/detail/CVE-2022-0623) CVSSv3=9.1 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0717](https://nvd.nist.gov/vuln/detail/CVE-2022-0717) CVSSv3=9.1 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-1071](https://nvd.nist.gov/vuln/detail/CVE-2022-1071) CVSSv3=8.2 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0630](https://nvd.nist.gov/vuln/detail/CVE-2022-0630) CVSSv3=7.1 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0614](https://nvd.nist.gov/vuln/detail/CVE-2022-0614) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0632](https://nvd.nist.gov/vuln/detail/CVE-2022-0632) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0890](https://nvd.nist.gov/vuln/detail/CVE-2022-0890) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-0983
+### CVE-2022-0570
 
-An SQL injection risk was identified in Badges code relating to configuring criteria. Access to the relevant capability was limited to teachers and managers by default.
+Heap-based Buffer Overflow in Homebrew mruby prior to 3.2.
+
+### CVE-2022-0631
+
+Heap-based Buffer Overflow in Homebrew mruby prior to 3.2.
+
+### CVE-2022-0623
+
+Out-of-bounds Read in Homebrew mruby prior to 3.2.
+
+### CVE-2022-0717
+
+Out-of-bounds Read in GitHub repository mruby/mruby prior to 3.2.
+
+### CVE-2022-1071
+
+User after free in mrb_vm_exec in GitHub repository mruby/mruby prior to 3.2.
+
+### CVE-2022-0630
+
+Out-of-bounds Read in Homebrew mruby prior to 3.2.
+
+### CVE-2022-0614
+
+Use of Out-of-range Pointer Offset in Homebrew mruby prior to 3.2.
+
+### CVE-2022-0632
+
+NULL Pointer Dereference in Homebrew mruby prior to 3.2.
+
+### CVE-2022-0890
+
+NULL Pointer Dereference in GitHub repository mruby/mruby prior to 3.2.
 
 -----
-Scanned versions: nixos-unstable: 710fed5a248.
+Scanned versions: nixos-21.11: efea022d6fe; nixos-unstable: 710fed5a248.
 
-Cc @freezeboy
+Cc @nicknovitski
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166673
+GitHub: https://github.com/NixOS/nixpkgs/issues/166674
