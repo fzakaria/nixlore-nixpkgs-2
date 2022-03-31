@@ -1,46 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "K1aymore" <K1aymore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra's /nix/store appears to be in a bad state
-Date: Thu, 31 Mar 2022 03:20:43 +0000
-Message-ID: <166481.c1084030658@nixpkgs.nixlore.dev>
-In-Reply-To: <166481@nixpkgs.nixlore.dev>
-References: <166481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] minecraft-fabric-servers: init at 1.14.4 to 1.18.2
+Date: Thu, 31 Mar 2022 03:31:11 +0000
+Message-ID: <166525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166481#issuecomment-1084030658
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166525
+X-GitHub-Login: K1aymore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, hydra definitely has a corrupted (truncated, actually) build output here.
+###### Description of changes
 
-Could somebody please manually `nix-store --delete /nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45` on hydra so it will rebuild?
+Added a package for Minecraft servers with the Fabric modloader.
 
-Correct build:
+###### Things done
 
-```
-nix@moore:~$ find /nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib/libpcre.so.1
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib/libpcre.so
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib/libpcreposix.so.0
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib/libpcreposix.so
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib/libpcre.so.1.2.13
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib/libpcreposix.so.0.0.7
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib/libpcre.la
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib/libpcreposix.la
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Hydra:
+Ran `sudo nixos-rebuild test -I nixpkgs=<directory> --fast` with `services.minecraft-server.package = pkgs.minecraftFabricServers.fabric;`
 
-```
-nix@ostraka:~$ nix copy --from https://cache.nixos.org /nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45 --no-check-sigs
-nix@ostraka:~$ find /nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib/libpcre.a
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib/libpcre.la
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib/libpcreposix.a
-/nix/store/g6281b1ls9xkcyzc530x33z1987h2qqm-pcre-mips64el-linux-gnuabi64-8.45/lib/libpcreposix.la
-```
+Also tested with `services.minecraft-server.package = pkgs.minecraftFabricServers.fabric-1-14;` to test installing different Minecraft versions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166525
+base-commit: 4dbe6fbd696551fb9d03be52940e94060420846d
