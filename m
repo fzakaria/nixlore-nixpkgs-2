@@ -1,41 +1,33 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pscircle: fix buildInputs
-Date: Thu, 31 Mar 2022 01:38:22 +0000
-Message-ID: <166511.patch.c611bdf21f12@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] template-glib: fix buildInputs
+Date: Thu, 31 Mar 2022 01:38:23 +0000
+Message-ID: <166511.patch.ff73ea1c8f25@nixpkgs.nixlore.dev>
 In-Reply-To: <166511@nixpkgs.nixlore.dev>
 References: <166511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166511/commits/c611bdf21f1261c833e05236bfc3d6183bdfcc95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166511/commits/ff73ea1c8f25ee574cb87a5d6c2824100ca6d711
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/pscircle/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/template-glib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/pscircle/default.nix b/pkgs/os-specific/linux/pscircle/default.nix
-index ef7dbc55a9ab..a293790cc97c 100644
---- a/pkgs/os-specific/linux/pscircle/default.nix
-+++ b/pkgs/os-specific/linux/pscircle/default.nix
-@@ -11,11 +11,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1sm99423hh90kr4wdjqi9sdrrpk65j2vz2hzj65zcxfxyr6khjci";
+diff --git a/pkgs/development/libraries/template-glib/default.nix b/pkgs/development/libraries/template-glib/default.nix
+index 375a7c3237a5..23d2e8907ff1 100644
+--- a/pkgs/development/libraries/template-glib/default.nix
++++ b/pkgs/development/libraries/template-glib/default.nix
+@@ -13,8 +13,8 @@ stdenv.mkDerivation {
+     sha256 = "nsm3HgTU9csU91XveQYxzQtFwGA+Ecg2/Hz9niaM0Ho=";
    };
  
-+  nativeBuildInputs = [
-+    meson
-+    pkg-config
-+    ninja
-+  ];
-+
-   buildInputs = [
--      meson
--      pkg-config
--      cairo
--      ninja
-+    cairo
-   ];
+-  buildInputs = [ meson ninja pkg-config gettext flex bison vala glib gtk-doc docbook_xsl docbook_xml_dtd_43 ];
+-  nativeBuildInputs = [ glib gobject-introspection ];
++  nativeBuildInputs = [ meson ninja pkg-config gettext flex bison vala glib gtk-doc docbook_xsl docbook_xml_dtd_43 gobject-introspection ];
++  buildInputs = [ glib ];
  
-   meta = with lib; {
+   mesonFlags = [
+     "-Denable_gtk_doc=true"
