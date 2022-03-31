@@ -1,39 +1,32 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: invoiceplane-1.5.11: 3 advisories [7.5]
-Date: Thu, 31 Mar 2022 19:55:57 +0000
-Message-ID: <166655@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: jenkins-2.332.1: 1 advisory [7.5]
+Date: Thu, 31 Mar 2022 19:55:59 +0000
+Message-ID: <166656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166656
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=invoiceplane&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=invoiceplane+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=jenkins&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=jenkins+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-29024](https://nvd.nist.gov/vuln/detail/CVE-2021-29024) CVSSv3=7.5 (nixos-unstable)
-* [ ] [CVE-2021-29022](https://nvd.nist.gov/vuln/detail/CVE-2021-29022) CVSSv3=5.3 (nixos-unstable)
-* [ ] [CVE-2021-29023](https://nvd.nist.gov/vuln/detail/CVE-2021-29023) CVSSv3=5.3 (nixos-unstable)
+* [ ] [CVE-2022-0538](https://nvd.nist.gov/vuln/detail/CVE-2022-0538) CVSSv3=7.5 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-29024
+### CVE-2022-0538
 
-In InvoicePlane 1.5.11 a misconfigured web server allows unauthenticated directory listing and file download. Allowing an attacker to directory traversal and download files suppose to be private without authentication.
-
-### CVE-2021-29022
-
-In InvoicePlane 1.5.11, the upload feature discloses the full path of the file upload directory.
-
-### CVE-2021-29023
-
-InvoicePlane 1.5.11 doesn't have any rate-limiting for password reset and the reset token is generated using a weak mechanism that is predictable.
+Jenkins 2.333 and earlier, LTS 2.319.2 and earlier defines custom XStream converters that have not been updated to apply the protections for the vulnerability CVE-2021-43859 and allow unconstrained resource usage.
 
 -----
 Scanned versions: nixos-unstable: 710fed5a248.
 
-Cc @onny
+Cc @coreyoconnor
+Cc @earldouglas
+Cc @fpletz
+Cc @nequissimus
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166655
+GitHub: https://github.com/NixOS/nixpkgs/issues/166656
