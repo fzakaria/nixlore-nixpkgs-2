@@ -1,15 +1,41 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 112: go-1.17.5: 2 advisories [7.5]
-Date: Thu, 31 Mar 2022 19:50:32 +0000
-Message-ID: <166644.c1085034350@nixpkgs.nixlore.dev>
-In-Reply-To: <166644@nixpkgs.nixlore.dev>
-References: <166644@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: go-1.17.7: 2 advisories [7.5]
+Date: Thu, 31 Mar 2022 19:50:34 +0000
+Message-ID: <166645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166644#issuecomment-1085034350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166645
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #160651
+[search](https://search.nix.gsc.io/?q=go&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go+in%3Apath&type=Code)
+
+* [ ] [CVE-2022-24921](https://nvd.nist.gov/vuln/detail/CVE-2022-24921) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2022-27191](https://nvd.nist.gov/vuln/detail/CVE-2022-27191) CVSSv3=7.5 (nixos-unstable)
+
+## CVE details
+
+### CVE-2022-24921
+
+regexp.Compile in Go before 1.16.15 and 1.17.x before 1.17.8 allows stack exhaustion via a deeply nested expression.
+
+### CVE-2022-27191
+
+golang.org/x/crypto/ssh before 0.0.0-20220314234659-1baeb1ce4c0b in Go through 1.16.15 and 1.17.x through 1.17.8 allows an attacker to crash a server in certain circumstances involving AddHostKey.
+
+-----
+Scanned versions: nixos-unstable: 710fed5a248.
+
+Cc @Frostman
+Cc @c00w
+Cc @cstrahan
+Cc @kalbasit
+Cc @mic92
+Cc @orivej
+Cc @rvolosatovs
+Cc @zowoq
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166645
