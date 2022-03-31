@@ -1,27 +1,31 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pytorchWithCuda: uses unsupported cudatoolkit 10.1
-Date: Thu, 31 Mar 2022 20:00:56 +0000
-Message-ID: <166403.c1085043682@nixpkgs.nixlore.dev>
-In-Reply-To: <166403@nixpkgs.nixlore.dev>
-References: <166403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] graalvmXX-ce: new update script & init on aarch64-darwin
+Date: Thu, 31 Mar 2022 21:02:24 +0000
+Message-ID: <166537.rc840014774@nixpkgs.nixlore.dev>
+In-Reply-To: <166537.patch.be1232ea2ff0@nixpkgs.nixlore.dev>
+References: <166537@nixpkgs.nixlore.dev> <166537.patch.be1232ea2ff0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166403#issuecomment-1085043682
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166537#discussion_r840014774
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@freemagma 
+> diff --git a/pkgs/development/compilers/graalvm/community-edition/update.nix b/pkgs/development/compilers/graalvm/community-edition/update.nix
+> @@ -0,0 +1,217 @@
+> [...]
+> +        awk -v drvName="$drvName" -i inplace \
+> +        'NR>drvName {sub(/${graalVersion}/, "${newVersion}")} 1' ${defaultNixPath}
+> +      ''
+> +    else ''echo "No new version found. Skip updating."'';
+> +
+> +in
+> +writeScript "update-graal.sh" ''
+> +  #!${runtimeShell}
 
-sure, you just need to pass pytorch the right `cudatoolkit` and `cudnn`, for example:
+Doesn't this work?
 
-```nix
-pkgs.python3Packages.pytorch.override {
-  cudatoolkit = pkgs.cudatoolkit_11_5;
-  cudnn = pkgs.cudnn_8_3_cudatoolkit_11_5;
-  magma = pkgs.magma.override { cudatoolkit = ...; };
-}
+```suggestion
+writeShellScriptBin "update-graal.sh" ''
 ```
-
-You can ensure consistency, by overriding globally the `cudnn` and `cudatoolkit` attributes in an overlay
