@@ -1,44 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 101.0.4951.15 -> 102.0.4972.0
-Date: Thu, 31 Mar 2022 21:32:38 +0000
-Message-ID: <166716.patch.2b7d401ee611@nixpkgs.nixlore.dev>
-In-Reply-To: <166716@nixpkgs.nixlore.dev>
-References: <166716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.11] zlib: 1.2.11 -> 1.2.12
+Date: Thu, 31 Mar 2022 21:36:17 +0000
+Message-ID: <166610.merged.1648762577@nixpkgs.nixlore.dev>
+In-Reply-To: <166610@nixpkgs.nixlore.dev>
+References: <166610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166716/commits/2b7d401ee6117182a4b0811d6301547fed12f73b
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166610
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 33d8040afdee..347952e261bb 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,15 +32,15 @@
-     }
-   },
-   "dev": {
--    "version": "101.0.4951.15",
--    "sha256": "1gm70mz6gzildh1g082q4dg5q9namm9kvxfj5qrdcj67gvz5m66y",
--    "sha256bin64": "0m1q85ai9pyam9anh8aiv7hyadam0hjkkhnsa6s05d82k8kz5rvc",
-+    "version": "102.0.4972.0",
-+    "sha256": "1aihdym7h8sd52wiybnrgjrd618f3yby4bpbkc26xyrl8gviz31d",
-+    "sha256bin64": "0mb67cfr397aclkiy0v9xqga07c166qdylq257k2kmhj7df1gcvn",
-     "deps": {
-       "gn": {
--        "version": "2022-03-14",
-+        "version": "2022-03-29",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "bd99dbf98cbdefe18a4128189665c5761263bcfb",
--        "sha256": "0nql15ckjqkm001xajq3qyn4h4q80i7x6dm9zinxxr1a8q5lppx3"
-+        "rev": "e39d5251c25155b9dfdb96adeab31b795095fd3b",
-+        "sha256": "1clr0f847rmwwpmsl9zv4q6rw1shn09my775666v480szpahj9pk"
-       }
-     }
-   },
+Merged into release-21.11 as 7e2165f9441e8b99912f19aa55e9e3a8e3a9c663.
