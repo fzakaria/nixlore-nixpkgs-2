@@ -1,29 +1,31 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] graalvmXX-ce: new update script & init on aarch64-darwin
-Date: Thu, 31 Mar 2022 08:42:26 +0000
-Message-ID: <166537.rc839335866@nixpkgs.nixlore.dev>
-In-Reply-To: <166537.patch.2d7d3692c125@nixpkgs.nixlore.dev>
-References: <166537@nixpkgs.nixlore.dev> <166537.patch.2d7d3692c125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aeskeyfind: init at 1.0
+Date: Thu, 31 Mar 2022 08:44:45 +0000
+Message-ID: <166420.rc839337995@nixpkgs.nixlore.dev>
+In-Reply-To: <166420.patch.f26d63e26524@nixpkgs.nixlore.dev>
+References: <166420@nixpkgs.nixlore.dev> <166420.patch.f26d63e26524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166537#discussion_r839335866
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166420#discussion_r839337995
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
-> @@ -20,8 +46,33 @@ in
+> diff --git a/pkgs/tools/security/aeskeyfind/default.nix b/pkgs/tools/security/aeskeyfind/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +    };
->      version = "22.0.0.2";
->      javaVersion = "17";
-> -    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-> +    platforms = builtins.attrNames config;
-> +  };
+> +  pname = "aeskeyfind";
+> +  version = "1.0";
 > +
-> +  graalvm17-ce-dev = mkGraal rec {
+> +  src = fetchurl {
+> +    url = "https://citpsite.s3.amazonaws.com/memory-content/src/aeskeyfind-${version}.tar.gz";
+> +    sha256 = "sha256-FBflwbYehruVJ9sfW+4ZlaDuqCR12zy8iA4Ev3Bgg+Q=";
+> +  };
+> +  installPhase = ''
 
-What is the idea when `graalvm17` final is out to `darwin-aarch64`, to alias `graalvm-17-ce-dev = `graalvm17-ce`?
+```suggestion
+  };
 
-Ideally I would prefer that we don't add a new package and if possible it would be better to have `graalvm17-ce` for  `darwin-aarch64` to map to `dev` versions temporary. But if this is not possible I am fine with the solution above too.
+  installPhase = ''
+```
