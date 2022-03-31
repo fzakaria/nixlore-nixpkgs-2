@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] DO NOT MERGE.
-Date: Thu, 31 Mar 2022 07:04:49 +0000
-Message-ID: <166484.c1084175467@nixpkgs.nixlore.dev>
-In-Reply-To: <166484@nixpkgs.nixlore.dev>
-References: <166484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfsec: 1.15.0 -> 1.15.2
+Date: Thu, 31 Mar 2022 07:05:34 +0000
+Message-ID: <166475.merged.1648710334@nixpkgs.nixlore.dev>
+In-Reply-To: <166475@nixpkgs.nixlore.dev>
+References: <166475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166484#issuecomment-1084175467
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166475
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, here we go:
-
-https://logs.nix.ci/?attempt_id=eeeefd2c-7df3-4852-97e9-c2063960f67b&key=nixos%2Fnixpkgs.166484
+Merged into master as b42699b306dbadb019284012ccda38b17048cd92.
