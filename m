@@ -1,44 +1,58 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] GNOME Flashback: unbreak & gnome.gnome-bluetooth_1_0: init at 3.34.5
-Date: Thu, 31 Mar 2022 13:29:47 +0000
-Message-ID: <166569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] gnome.gnome-panel: add missing geocode-glib dependency
+Date: Thu, 31 Mar 2022 13:29:48 +0000
+Message-ID: <166569.patch.dd2c5421967a@nixpkgs.nixlore.dev>
+In-Reply-To: <166569@nixpkgs.nixlore.dev>
+References: <166569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166569/commits/dd2c5421967a598f4b1b7fd81c99b421bd1374c0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The build is failing on master
-
-https://gitlab.gnome.org/GNOME/gnome-panel/-/merge_requests/49
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.gnome.gnome-panel.x86_64-linux
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166569
-base-commit: 2da8e63ce8fa5f85adc38b3462e45bf660c5c961
+ pkgs/desktops/gnome/misc/gnome-panel/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/gnome/misc/gnome-panel/default.nix b/pkgs/desktops/gnome/misc/gnome-panel/default.nix
+index 139e161352a1..0b107f23d78d 100644
+--- a/pkgs/desktops/gnome/misc/gnome-panel/default.nix
++++ b/pkgs/desktops/gnome/misc/gnome-panel/default.nix
+@@ -1,9 +1,12 @@
+-{ lib, stdenv
++{ stdenv
++, lib
+ , fetchurl
++, fetchpatch
+ , autoreconfHook
+ , dconf
+ , evolution-data-server
+ , gdm
++, geocode-glib
+ , gettext
+ , glib
+ , gnome-desktop
+@@ -37,6 +40,13 @@ stdenv.mkDerivation rec {
+     # instead of gnome-panel’s libdir so that the NixOS module can make gnome-panel
+     # load modules from other packages as well.
+     ./modulesdir-env-var.patch
++
++    # Add missing geocode-glib-1.0 dependency
++    # https://gitlab.gnome.org/GNOME/gnome-panel/-/merge_requests/49
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-panel/-/commit/f58a43ec4649a25f1a762b36e1401b81cd2b214b.patch";
++      sha256 = "sha256-DFqaNUjkLh4xd81qgQpl+568eUZeWyF8LxdZoTgMfCQ=";
++    })
+   ];
+ 
+   # make .desktop Exec absolute
+@@ -69,6 +79,7 @@ stdenv.mkDerivation rec {
+     dconf
+     evolution-data-server
+     gdm
++    geocode-glib
+     glib
+     gnome-desktop
+     gnome-menus
