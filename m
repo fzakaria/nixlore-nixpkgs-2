@@ -1,41 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feedback regarding igraph package
-Date: Thu, 31 Mar 2022 18:33:36 +0000
-Message-ID: <166573.c1084961692@nixpkgs.nixlore.dev>
-In-Reply-To: <166573@nixpkgs.nixlore.dev>
-References: <166573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arkade: 0.8.16 -> 0.8.18
+Date: Thu, 31 Mar 2022 18:41:46 +0000
+Message-ID: <166606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166573#issuecomment-1084961692
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166606
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for the feedback!
+###### Description of changes
 
-> It seems that you are simply grabbing a certain commit from GitHub. The recommended way is to use the release tarballs instead
+https://github.com/alexellis/arkade/releases/tag/0.8.18
 
-I actually prefer building docs and parsers from source for e.g. supply chain security reasons.
-Since we supply all build-time dependencies, there should be no real difference between our compiled binary and one compiled from a release tarball. Or do you see a problem?
+###### Things done
 
-> making it unnecessary to build the documentation locally (it's slow)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I don't mind the longer build time since we have a binary cache.
-
-> However, please do make sure that the version written to IGRAPH_VERSION is correct.
-
-This shouldn't be a problem since we set the variable to exactly what the tag is called.
-
-
-
-> After [this line](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/igraph/default.nix#L77) you may want to add `IGRAPH_USE_INTERNAL_PLFIT=ON`. Since igraph 0.9.6, it is possible to use an external plfit, however, Nix does not currently contain this package.
-
-I'll add plfit to Nixpkgs in the coming days.
-
-
-
-> You may want to make an explicit decision about whether to build with OpenMP and set `IGRAPH_OPENMP_SUPPORT` accordingly. The default is `AUTO` as the clang that comes with Xcode does not support OpenMP.
-
-Seems like we don't have an optimal solution for that yet: https://github.com/NixOS/nixpkgs/issues/79818
-I'll unconditionally enable OpenMP anyway.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166606
+base-commit: 366a59cdc312601b1d711a066e858bbf49bb9885
