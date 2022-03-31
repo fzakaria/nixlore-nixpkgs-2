@@ -1,29 +1,35 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: bento4-1.6.0-639: 1 advisory [8.1]
-Date: Thu, 31 Mar 2022 19:44:05 +0000
-Message-ID: <166617@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: blender-2.93.5: 2 advisories [7.8]
+Date: Thu, 31 Mar 2022 19:44:07 +0000
+Message-ID: <166618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166618
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=bento4&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=bento4+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=blender&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=blender+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-27607](https://nvd.nist.gov/vuln/detail/CVE-2022-27607) CVSSv3=8.1 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0545](https://nvd.nist.gov/vuln/detail/CVE-2022-0545) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2022-0544](https://nvd.nist.gov/vuln/detail/CVE-2022-0544) CVSSv3=5.5 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-27607
+### CVE-2022-0545
 
-Bento4 1.6.0-639 has a heap-based buffer over-read in the AP4_HvccAtom class, a different issue than CVE-2018-14531.
+An integer overflow in the processing of loaded 2D images leads to a write-what-where vulnerability and an out-of-bounds read vulnerability, allowing an attacker to leak sensitive information or achieve code execution in the context of the Blender process when a specially crafted image file is loaded. This flaw affects Blender versions prior to 2.83.19, 2.93.8 and 3.1.
+
+### CVE-2022-0544
+
+An integer underflow in the DDS loader of Blender leads to an out-of-bounds read, possibly allowing an attacker to read sensitive data using a crafted DDS image file. This flaw affects Blender versions prior to 2.83.19, 2.93.8 and 3.1.
 
 -----
-Scanned versions: nixos-21.11: efea022d6fe; nixos-unstable: 710fed5a248.
+Scanned versions: nixos-21.11: efea022d6fe.
 
-Cc @makefu
+Cc @cillianderoiste
+Cc @veprbl
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166617
+GitHub: https://github.com/NixOS/nixpkgs/issues/166618
