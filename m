@@ -1,60 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: vim-8.2.4350: 7 advisories [8.8]
-Date: Thu, 31 Mar 2022 20:12:45 +0000
-Message-ID: <166704@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: wasmtime-0.21.0: 1 advisory [8.1]
+Date: Thu, 31 Mar 2022 20:12:47 +0000
+Message-ID: <166705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166705
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=vim&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vim+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=wasmtime&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=wasmtime+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0729](https://nvd.nist.gov/vuln/detail/CVE-2022-0729) CVSSv3=8.8 (nixos-unstable)
-* [ ] [CVE-2022-0572](https://nvd.nist.gov/vuln/detail/CVE-2022-0572) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2022-0629](https://nvd.nist.gov/vuln/detail/CVE-2022-0629) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2022-0685](https://nvd.nist.gov/vuln/detail/CVE-2022-0685) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2022-0943](https://nvd.nist.gov/vuln/detail/CVE-2022-0943) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2022-0696](https://nvd.nist.gov/vuln/detail/CVE-2022-0696) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2022-0714](https://nvd.nist.gov/vuln/detail/CVE-2022-0714) CVSSv3=5.5 (nixos-unstable)
+* [ ] [CVE-2022-23636](https://nvd.nist.gov/vuln/detail/CVE-2022-23636) CVSSv3=8.1 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-0729
+### CVE-2022-23636
 
-Use of Out-of-range Pointer Offset in GitHub repository vim/vim prior to 8.2.4440.
-
-### CVE-2022-0572
-
-Heap-based Buffer Overflow in GitHub repository vim/vim prior to 8.2.
-
-### CVE-2022-0629
-
-Stack-based Buffer Overflow in GitHub repository vim/vim prior to 8.2.
-
-### CVE-2022-0685
-
-Use of Out-of-range Pointer Offset in GitHub repository vim/vim prior to 8.2.4418.
-
-### CVE-2022-0943
-
-Heap-based Buffer Overflow occurs in vim in GitHub repository vim/vim prior to 8.2.4563.
-
-### CVE-2022-0696
-
-NULL Pointer Dereference in GitHub repository vim/vim prior to 8.2.4428.
-
-### CVE-2022-0714
-
-Heap-based Buffer Overflow in GitHub repository vim/vim prior to 8.2.4436.
+Wasmtime is an open source runtime for WebAssembly & WASI. Prior to versions 0.34.1 and 0.33.1, there exists a bug in the pooling instance allocator in Wasmtime's runtime where a failure to instantiate an instance for a module that defines an `externref` global will result in an invalid drop of a `VMExternRef` via an uninitialized pointer. A number of conditions listed in the GitHub Security Advisory must be true in order for an instance to be vulnerable to this issue. Maintainers believe that the effective impact of this bug is relatively small because the usage of `externref` is still uncommon and without a resource limiter configured on the `Store`, which is not the default configuration, it is only possible to trigger the bug from an error returned by `mprotect` or `VirtualAlloc`. Note that on Linux with the `uffd` feature enabled, it is only possible to trigger the bug from a resource limiter as the call to `mprotect` is skipped. The bug has been fixed in 0.34.1 and 0.33.1 and users are encouraged to upgrade as soon as possible. If it is not possible to upgrade to version 0.34.1 or 0.33.1 of the `wasmtime` crate, it is recommend that support for the reference types proposal be disabled by passing `false` to `Config::wasm_reference_types`. Doing so will prevent modules that use `externref` from being loaded entirely.
 
 -----
-Scanned versions: nixos-unstable: 710fed5a248.
+Scanned versions: nixos-21.11: efea022d6fe; nixos-unstable: 710fed5a248.
 
-Cc @equirosa
-Cc @lovek323
+Cc @matthewbauer
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166704
+GitHub: https://github.com/NixOS/nixpkgs/issues/166705
