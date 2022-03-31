@@ -1,41 +1,31 @@
-From: "mtoohey31" <mtoohey31@users.noreply.github.com>
+From: "Matthew Toohey" <contact@mtoohey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/jitsi-meet: fix typo
-Date: Thu, 31 Mar 2022 01:28:10 +0000
-Message-ID: <166510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jitsi-meet: fix typo
+Date: Thu, 31 Mar 2022 01:28:11 +0000
+Message-ID: <166510.patch.a0f7d98c1947@nixpkgs.nixlore.dev>
+In-Reply-To: <166510@nixpkgs.nixlore.dev>
+References: <166510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166510/commits/a0f7d98c1947cb2861e75bf12132831102be3648
 X-GitHub-Login: mtoohey31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixed typo in `caddy.enable` option description.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166510
-base-commit: 0392957d1bf9f902b0cf4863b9b4c3b3f9c352cf
+ nixos/modules/services/web-apps/jitsi-meet.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+index 2f1c4acec1e8..be0b5b94fb26 100644
+--- a/nixos/modules/services/web-apps/jitsi-meet.nix
++++ b/nixos/modules/services/web-apps/jitsi-meet.nix
+@@ -159,7 +159,7 @@ in
+       '';
+     };
+ 
+-    caddy.enable = mkEnableOption "Whether to enablle caddy reverse proxy to expose jitsi-meet";
++    caddy.enable = mkEnableOption "Whether to enable caddy reverse proxy to expose jitsi-meet";
+ 
+     prosody.enable = mkOption {
+       type = bool;
