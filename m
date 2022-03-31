@@ -1,34 +1,38 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: pjsip-2.12: 2 advisories [9.8]
-Date: Thu, 31 Mar 2022 20:07:03 +0000
-Message-ID: <166684@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: postgresql-10.20: 2 advisories [7.2]
+Date: Thu, 31 Mar 2022 20:07:05 +0000
+Message-ID: <166685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166685
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=pjsip&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pjsip+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=postgresql&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=postgresql+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-24754](https://nvd.nist.gov/vuln/detail/CVE-2022-24754) CVSSv3=9.8 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-24764](https://nvd.nist.gov/vuln/detail/CVE-2022-24764) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2019-9193](https://nvd.nist.gov/vuln/detail/CVE-2019-9193) CVSSv3=7.2 (nixos-unstable)
+* [ ] [CVE-2021-3393](https://nvd.nist.gov/vuln/detail/CVE-2021-3393) CVSSv3=4.3 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-24754
+### CVE-2019-9193
 
-PJSIP is a free and open source multimedia communication library written in C language. In versions prior to and including 2.12 PJSIP there is a stack-buffer overflow vulnerability which only impacts PJSIP users who accept hashed digest credentials (credentials with data_type `PJSIP_CRED_DATA_DIGEST`). This issue has been patched in the master branch of the PJSIP repository and will be included with the next release. Users unable to upgrade need to check that the hashed digest data length must be equal to `PJSIP_MD5STRLEN` before passing to PJSIP.
+** DISPUTED ** In PostgreSQL 9.3 through 11.2, the "COPY TO/FROM PROGRAM" function allows superusers and users in the 'pg_execute_server_program' group to execute arbitrary code in the context of the database's operating system user. This functionality is enabled by default and can be abused to run arbitrary operating system commands on Windows, Linux, and macOS. NOTE: Third parties claim/state this is not an issue because PostgreSQL functionality for ‘COPY TO/FROM PROGRAM’ is acting as intended. References state that in PostgreSQL, a superuser can execute commands as the server user without using the ‘COPY FROM PROGRAM’.
 
-### CVE-2022-24764
+### CVE-2021-3393
 
-PJSIP is a free and open source multimedia communication library written in C. Versions 2.12 and prior contain a stack buffer overflow vulnerability that affects PJSUA2 users or users that call the API `pjmedia_sdp_print(), pjmedia_sdp_media_print()`. Applications that do not use PJSUA2 and do not directly call `pjmedia_sdp_print()` or `pjmedia_sdp_media_print()` should not be affected. A patch is available on the `master` branch of the `pjsip/pjproject` GitHub repository. There are currently no known workarounds.
+An information leak was discovered in postgresql in versions before 13.2, before 12.6 and before 11.11. A user having UPDATE permission but not SELECT permission to a particular column could craft queries which, under some circumstances, might disclose values from that column in error messages. An attacker could use this flaw to obtain information stored in a column they are allowed to write but not read.
 
 -----
-Scanned versions: nixos-21.11: efea022d6fe; nixos-unstable: 710fed5a248.
+Scanned versions: nixos-unstable: 710fed5a248.
 
-Cc @olynch
+Cc @danbst
+Cc @globin
+Cc @ivan
+Cc @marsam
+Cc @thoughtpolice
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166684
+GitHub: https://github.com/NixOS/nixpkgs/issues/166685
