@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcWithPackages environment doesn't build with integer-simple
-Date: Thu, 31 Mar 2022 10:14:36 +0000
-Message-ID: <153319.c1084372261@nixpkgs.nixlore.dev>
-In-Reply-To: <153319@nixpkgs.nixlore.dev>
-References: <153319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/mtp: init
+Date: Thu, 31 Mar 2022 19:58:08 +0000
+Message-ID: <153470.c1085041061@nixpkgs.nixlore.dev>
+In-Reply-To: <153470@nixpkgs.nixlore.dev>
+References: <153470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153319#issuecomment-1084372261
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153470#issuecomment-1085041061
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll look into fixing this finally, sorry this fell through the cracks. Since the workaround is so simple it should be quite easy to track down all uses of `ghc.name` that remain.
+@lovesegfault @Ma27
+
+I've used the lesser known `virtualisation.qemu.package` to fix this PR before Qemu 7.0.0 comes out. So now this should be valid and can be merged.
