@@ -1,17 +1,15 @@
 From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 3.4.6 -> 3.5.0
-Date: Thu, 31 Mar 2022 11:18:30 +0000
-Message-ID: <165036.c1084441247@nixpkgs.nixlore.dev>
-In-Reply-To: <165036@nixpkgs.nixlore.dev>
-References: <165036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libepoxy: 1.5.9 -> 1.5.10
+Date: Thu, 31 Mar 2022 11:36:32 +0000
+Message-ID: <164870.merged.1648726592@nixpkgs.nixlore.dev>
+In-Reply-To: <164870@nixpkgs.nixlore.dev>
+References: <164870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165036#issuecomment-1084441247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164870
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fix error:
-
-Could you open a separate PR for this? I wanted to get this merged, before waiting for the tests again. Also could you use the commit that was merged into `main`? https://github.com/mastodon/mastodon/commit/ef196c913c77338be5ebb1e02af2f6225f857080
+Merged into staging as 6efbd34eed5d0d04625a54ea004251ad50fa2792.
