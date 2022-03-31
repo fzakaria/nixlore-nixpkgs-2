@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: git-2.33.1: 1 advisory [7.5]
-Date: Thu, 31 Mar 2022 19:50:16 +0000
-Message-ID: <166638@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: git-2.35.1: 6 advisories [7.5]
+Date: Thu, 31 Mar 2022 19:50:18 +0000
+Message-ID: <166639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166639
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,7 +12,12 @@ Content-Transfer-Encoding: 8bit
 
 [search](https://search.nix.gsc.io/?q=git&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=git+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-24975](https://nvd.nist.gov/vuln/detail/CVE-2022-24975) CVSSv3=7.5 (nixos-21.11)
+* [ ] [CVE-2022-24975](https://nvd.nist.gov/vuln/detail/CVE-2022-24975) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2018-1000182](https://nvd.nist.gov/vuln/detail/CVE-2018-1000182) CVSSv3=6.4 (nixos-unstable)
+* [ ] [CVE-2021-21684](https://nvd.nist.gov/vuln/detail/CVE-2021-21684) CVSSv3=6.1 (nixos-unstable)
+* [ ] [CVE-2020-2136](https://nvd.nist.gov/vuln/detail/CVE-2020-2136) CVSSv3=5.4 (nixos-unstable)
+* [ ] [CVE-2018-1000110](https://nvd.nist.gov/vuln/detail/CVE-2018-1000110) CVSSv3=5.3 (nixos-unstable)
+* [ ] [CVE-2019-1003010](https://nvd.nist.gov/vuln/detail/CVE-2019-1003010) CVSSv3=4.3 (nixos-unstable)
 
 ## CVE details
 
@@ -20,12 +25,32 @@ Content-Transfer-Encoding: 8bit
 
 The --mirror documentation for Git through 2.35.1 does not mention the availability of deleted content, aka the "GitBleed" issue. This could present a security risk if information-disclosure auditing processes rely on a clone operation without the --mirror option.
 
+### CVE-2018-1000182
+
+A server-side request forgery vulnerability exists in Jenkins Git Plugin 3.9.0 and older in AssemblaWeb.java, GitBlitRepositoryBrowser.java, Gitiles.java, TFS2013GitRepositoryBrowser.java, ViewGitWeb.java that allows attackers with Overall/Read access to cause Jenkins to send a GET request to a specified URL.
+
+### CVE-2021-21684
+
+Jenkins Git Plugin 4.8.2 and earlier does not escape the Git SHA-1 checksum parameters provided to commit notifications when displaying them in a build cause, resulting in a stored cross-site scripting (XSS) vulnerability.
+
+### CVE-2020-2136
+
+Jenkins Git Plugin 4.2.0 and earlier does not escape the error message for the repository URL for Microsoft TFS field form validation, resulting in a stored cross-site scripting vulnerability.
+
+### CVE-2018-1000110
+
+An improper authorization vulnerability exists in Jenkins Git Plugin version 3.7.0 and earlier in GitStatus.java that allows an attacker with network access to obtain a list of nodes and users.
+
+### CVE-2019-1003010
+
+A cross-site request forgery vulnerability exists in Jenkins Git Plugin 3.9.1 and earlier in src/main/java/hudson/plugins/git/GitTagAction.java that allows attackers to create a Git tag in a workspace and attach corresponding metadata to a build record.
+
 -----
-Scanned versions: nixos-21.11: efea022d6fe.
+Scanned versions: nixos-unstable: 710fed5a248.
 
 Cc @globin
 Cc @primeos
 Cc @wmertens
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166638
+GitHub: https://github.com/NixOS/nixpkgs/issues/166639
