@@ -1,19 +1,15 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mackerel-agent: 0.72.8 -> 0.72.9
-Date: Thu, 31 Mar 2022 18:17:24 +0000
-Message-ID: <164790.r928002742@nixpkgs.nixlore.dev>
-In-Reply-To: <164790@nixpkgs.nixlore.dev>
-References: <164790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.flask-talisman: 0.8.1 -> 1.0.0
+Date: Thu, 31 Mar 2022 19:03:48 +0000
+Message-ID: <164776.c1084993864@nixpkgs.nixlore.dev>
+In-Reply-To: <164776@nixpkgs.nixlore.dev>
+References: <164776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164790#pullrequestreview-928002742
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164776#issuecomment-1084993864
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on NixOS
-
-Reviewed-by: midchildan <midchildan@users.noreply.github.com>
+fixed PR at #166611
