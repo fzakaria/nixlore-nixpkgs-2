@@ -1,19 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2022-03-24 -> 2022-03-31
-Date: Thu, 31 Mar 2022 17:01:02 +0000
-Message-ID: <166597.c1084853266@nixpkgs.nixlore.dev>
-In-Reply-To: <166597@nixpkgs.nixlore.dev>
-References: <166597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cachix, hercules-ci-agent: nix_2_4 -> nix_2_7
+Date: Thu, 31 Mar 2022 17:10:55 +0000
+Message-ID: <166591.c1084869136@nixpkgs.nixlore.dev>
+In-Reply-To: <166591@nixpkgs.nixlore.dev>
+References: <166591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166597#issuecomment-1084853266
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166591#issuecomment-1084869136
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166597` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- exploitdb
+@domenkozar fyi
