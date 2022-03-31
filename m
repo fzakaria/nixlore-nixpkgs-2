@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move pkg-config into nativeBuildInputs
-Date: Thu, 31 Mar 2022 15:14:46 +0000
-Message-ID: <166504.c1084732504@nixpkgs.nixlore.dev>
-In-Reply-To: <166504@nixpkgs.nixlore.dev>
-References: <166504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dhcp: 4.4.2-P1 -> 4.4.3 and make client & relay support optional
+Date: Thu, 31 Mar 2022 15:17:33 +0000
+Message-ID: <166456.r927771194@nixpkgs.nixlore.dev>
+In-Reply-To: <166456@nixpkgs.nixlore.dev>
+References: <166456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166504#issuecomment-1084732504
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166456#pullrequestreview-927771194
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar usually with these treewide PRs I target one specific package that should go into `nativeBuildInputs`, do you think I should just do a list of all of them?
+Approved.
+
+didn't test, but diff lgtm
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
