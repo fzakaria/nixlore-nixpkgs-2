@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aeskeyfind: init at 1.0
-Date: Thu, 31 Mar 2022 08:45:13 +0000
-Message-ID: <166420.rc839338460@nixpkgs.nixlore.dev>
-In-Reply-To: <166420.patch.f26d63e26524@nixpkgs.nixlore.dev>
-References: <166420@nixpkgs.nixlore.dev> <166420.patch.f26d63e26524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use lib.getLib for OpenSSL libraries
+Date: Thu, 31 Mar 2022 08:45:42 +0000
+Message-ID: <166430.c1084277952@nixpkgs.nixlore.dev>
+In-Reply-To: <166430@nixpkgs.nixlore.dev>
+References: <166430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166420#discussion_r839338460
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166430#issuecomment-1084277952
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/aeskeyfind/default.nix b/pkgs/tools/security/aeskeyfind/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +  meta = with lib; {
-> +    description = "Locates 128-bit and 256-bit AES keys in a captured memory image.";
-> +    homepage = "https://citp.princeton.edu/our-work/memory/";
-> +    maintainers = with maintainers; [ fedx-sudo ];
-> +  };
-> +
-
-```suggestion
-  };
-```
+Hm, this does not change OpenSSL itself, right? Does `getLib` return a different path than `out` alrerady? (trying to understand the rebuild set)
