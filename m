@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] graalvmXX-ce: new update script & init on aarch64-darwin
-Date: Thu, 31 Mar 2022 19:05:15 +0000
-Message-ID: <166537.c1084995190@nixpkgs.nixlore.dev>
-In-Reply-To: <166537@nixpkgs.nixlore.dev>
-References: <166537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.voluptuous: 0.12.2 -> 0.13.0
+Date: Thu, 31 Mar 2022 19:20:15 +0000
+Message-ID: <166474.merged.1648754415@nixpkgs.nixlore.dev>
+In-Reply-To: <166474@nixpkgs.nixlore.dev>
+References: <166474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166537#issuecomment-1084995190
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166474
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing: `buildGraalvmNativeImage` defaults to `graalvm11-ce`, and AFAIK no packages overrides it. This mean this PR is not sufficient to build GraalVM programs on `aarch64-linux`.
-
-We can probably override this default just to `aarch64-linux` for now, of upstream doesn't plan to release a version of GraalVM 11 for aarch64.
+Merged into master as 74cff65a06eda1a58a83f9e74a9ed638ec9a0970.
