@@ -1,17 +1,17 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Noto-fonts-cjk variable font doesn't work in gedit
-Date: Thu, 31 Mar 2022 18:13:52 +0000
-Message-ID: <156131.c1084944228@nixpkgs.nixlore.dev>
-In-Reply-To: <156131@nixpkgs.nixlore.dev>
-References: <156131@nixpkgs.nixlore.dev>
+Subject: Re: NixOS modules: Secrets provided in arguments are exposed to unprivileged users
+Date: Thu, 31 Mar 2022 22:46:46 +0000
+Message-ID: <156400.c1085204806@nixpkgs.nixlore.dev>
+In-Reply-To: <156400@nixpkgs.nixlore.dev>
+References: <156400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156131#issuecomment-1084944228
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156400#issuecomment-1085204806
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since Nixpkgs unstable has HarfBuzz 3.3.2, I've created #166600 to switch noto-fonts-cjk back to variable fonts again. 
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@tinywrkb Thanks for the heads up!
+https://discourse.nixos.org/t/agenix-encrypted-plaintext-passwords-and-builtins-readfile/18425/3
