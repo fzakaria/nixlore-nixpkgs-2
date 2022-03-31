@@ -1,29 +1,32 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: rtl_433-21.12: 1 advisory [5.5]
-Date: Thu, 31 Mar 2022 20:07:19 +0000
-Message-ID: <166691@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: spark-2.4.8: 1 advisory [7.5]
+Date: Thu, 31 Mar 2022 20:07:21 +0000
+Message-ID: <166692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166692
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=rtl_433&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=rtl_433+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=spark&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=spark+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-25051](https://nvd.nist.gov/vuln/detail/CVE-2022-25051) CVSSv3=5.5 (nixos-unstable)
+* [ ] [CVE-2021-38296](https://nvd.nist.gov/vuln/detail/CVE-2021-38296) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-25051
+### CVE-2021-38296
 
-An Off-by-one Error occurs in cmr113_decode of rtl_433 21.12 when decoding a crafted file.
+Apache Spark supports end-to-end encryption of RPC connections via "spark.authenticate" and "spark.network.crypto.enabled". In versions 3.1.2 and earlier, it uses a bespoke mutual authentication protocol that allows for full encryption key recovery. After an initial interactive attack, this would allow someone to decrypt plaintext traffic offline. Note that this does not affect security mechanisms controlled by "spark.authenticate.enableSaslEncryption", "spark.io.encryption.enabled", "spark.ssl", "spark.ui.strictTransportSecurity". Update to Apache Spark 3.1.3 or later
 
 -----
-Scanned versions: nixos-unstable: 710fed5a248.
+Scanned versions: nixos-21.11: efea022d6fe; nixos-unstable: 710fed5a248.
 
-Cc @earldouglas
+Cc @illustris
+Cc @kamilchm
+Cc @offlinehacker
+Cc @thoughtpolice
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166691
+GitHub: https://github.com/NixOS/nixpkgs/issues/166692
