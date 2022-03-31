@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/jellyfin: Add dataDir and cacheDir to module
-Date: Thu, 31 Mar 2022 15:40:47 +0000
-Message-ID: <166014.rc839758862@nixpkgs.nixlore.dev>
-In-Reply-To: <166014.patch.dd082d1f6372@nixpkgs.nixlore.dev>
-References: <166014@nixpkgs.nixlore.dev> <166014.patch.dd082d1f6372@nixpkgs.nixlore.dev>
+Date: Thu, 31 Mar 2022 16:43:24 +0000
+Message-ID: <166014.rc839820222@nixpkgs.nixlore.dev>
+In-Reply-To: <166014.rc839758862@nixpkgs.nixlore.dev>
+References: <166014@nixpkgs.nixlore.dev> <166014.rc839758862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166014#discussion_r839758862
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166014#discussion_r839820222
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,9 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +        StateDirectory = cfg.dataDir;
 > +        CacheDirectory = cfg.cacheDir;
 
-these are invalid according to systemd.exec(5):
-```
-       RuntimeDirectory=, StateDirectory=, CacheDirectory=, LogsDirectory=, ConfigurationDirectory=
-           These options take a whitespace-separated list of directory names. The specified directory
-           names must be relative, and may not include "..".
-```
+My bad, I have actually noticed this yesterday on my server.
+
+Shall we drop `StateDirectory` and `CacheDirectory`?
