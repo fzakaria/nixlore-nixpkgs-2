@@ -1,33 +1,33 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] cudnn: 7.6.5 -> 8.3.2
-Date: Thu, 31 Mar 2022 06:33:43 +0000
-Message-ID: <166533.patch.f42b6a565bab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] cudatoolkit_11: 11.6.1 -> 11.5.0
+Date: Thu, 31 Mar 2022 06:33:44 +0000
+Message-ID: <166533.patch.259ac51d2f66@nixpkgs.nixlore.dev>
 In-Reply-To: <166533@nixpkgs.nixlore.dev>
 References: <166533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166533/commits/f42b6a565babb2d6d6e7b45199186a0f8099516d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166533/commits/259ac51d2f66425880ff094822dee6a01f4acab1
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/cudatoolkit/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c689dc6c221c..d902bd74e410 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4655,8 +4655,8 @@ with pkgs;
-     cudnn_8_3_cudatoolkit_10
-     cudnn_8_3_cudatoolkit_11;
+diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
+index 97aabf36e263..4fa99f80c8e3 100644
+--- a/pkgs/development/compilers/cudatoolkit/default.nix
++++ b/pkgs/development/compilers/cudatoolkit/default.nix
+@@ -86,5 +86,9 @@ rec {
+     gcc = gcc10; # can bump to 11 along with stdenv.cc
+   };
  
--  # TODO(samuela): This is old and should be upgraded to 8.3 at some point.
--  cudnn = cudnn_7_6_cudatoolkit_10_1;
-+  # Make sure to keep this in sync with the `cudatoolkit` version!
-+  cudnn = cudnn_8_3_cudatoolkit_10;
- 
-   cutensorPackages = callPackages ../development/libraries/science/math/cutensor { };
-   inherit (cutensorPackages)
+-  cudatoolkit_11 = cudatoolkit_11_6;
++  # Make sure to only ever update this to a version that is compatible with the
++  # latest cudnn, nccl, cutensor, etc! It sometimes happens that CUDA versions
++  # are released prior to compatibility with the rest of the ecosystem. And
++  # don't forget to request a review from @NixOS/cuda-maintainers!
++  cudatoolkit_11 = cudatoolkit_11_5;
+ }
