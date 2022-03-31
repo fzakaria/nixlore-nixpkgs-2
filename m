@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] tests.haskell.ghcjs-eval: check that ghcjs package set evaluates
-Date: Thu, 31 Mar 2022 11:46:34 +0000
-Message-ID: <166552.r927438620@nixpkgs.nixlore.dev>
-In-Reply-To: <166552@nixpkgs.nixlore.dev>
-References: <166552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.azure-mgmt-media: 8.0.0 -> 9.0.0
+Date: Thu, 31 Mar 2022 12:06:32 +0000
+Message-ID: <166394.merged.1648728392@nixpkgs.nixlore.dev>
+In-Reply-To: <166394@nixpkgs.nixlore.dev>
+References: <166394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166552#pullrequestreview-927438620
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166394
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure how exactly the tooling will respond to an eval failure in this attr, but otherwise lgtm.
+Merged into master as 9775ebed1bf14b56bbafabb203ea887943c688ed.
