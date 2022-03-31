@@ -1,19 +1,21 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftctl: 0.25.0 -> 0.26.0
-Date: Thu, 31 Mar 2022 16:59:26 +0000
-Message-ID: <166586.c1084849953@nixpkgs.nixlore.dev>
-In-Reply-To: <166586@nixpkgs.nixlore.dev>
-References: <166586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-containerregistry: 0.6.0 -> 0.8.0
+Date: Thu, 31 Mar 2022 16:59:35 +0000
+Message-ID: <166583.c1084850260@nixpkgs.nixlore.dev>
+In-Reply-To: <166583@nixpkgs.nixlore.dev>
+References: <166583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166586#issuecomment-1084849953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166583#issuecomment-1084850260
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166586` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 166583` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  3 packages built:
 
-- driftctl
+- crane
+- gcrane
+- go-containerregistry
