@@ -1,44 +1,27 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tests.haskell.ghcjs-eval: check that ghcjs package set evaluates
-Date: Thu, 31 Mar 2022 11:11:08 +0000
-Message-ID: <166552.patch.96c6fc473008@nixpkgs.nixlore.dev>
-In-Reply-To: <166552@nixpkgs.nixlore.dev>
-References: <166552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: move pkg-config into nativeBuildInputs
+Date: Thu, 31 Mar 2022 11:14:16 +0000
+Message-ID: <166504.rc839487851@nixpkgs.nixlore.dev>
+In-Reply-To: <166504.patch.110751e97f80@nixpkgs.nixlore.dev>
+References: <166504@nixpkgs.nixlore.dev> <166504.patch.110751e97f80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166552/commits/96c6fc473008c1f90ea0c16281c587f087340329
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166504#discussion_r839487851
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/test/haskell/default.nix            | 1 +
- pkgs/test/haskell/ghcjs-eval/default.nix | 6 ++++++
- 2 files changed, 7 insertions(+)
- create mode 100644 pkgs/test/haskell/ghcjs-eval/default.nix
+> diff --git a/pkgs/applications/networking/sync/lsyncd/default.nix b/pkgs/applications/networking/sync/lsyncd/default.nix
+> @@ -31,9 +31,10 @@ stdenv.mkDerivation rec {
+> [...]
+>    dontUseCmakeBuildDir = true;
+>  
+> +  nativeBuildInputs = [ pkg-config ];
+>    buildInputs = [
+>      rsync
+> -    cmake lua pkg-config
+> +    cmake lua
+>      asciidoc libxml2 docbook_xml_dtd_45 docbook_xsl libxslt
 
-diff --git a/pkgs/test/haskell/default.nix b/pkgs/test/haskell/default.nix
-index 03e4f3461558..639d88584d5b 100644
---- a/pkgs/test/haskell/default.nix
-+++ b/pkgs/test/haskell/default.nix
-@@ -3,6 +3,7 @@
- lib.recurseIntoAttrs {
-   shellFor = callPackage ./shellFor { };
-   documentationTarball = callPackage ./documentationTarball { };
-+  ghcjs-eval = callPackage ./ghcjs-eval { };
-   setBuildTarget = callPackage ./setBuildTarget { };
-   writers = callPackage ./writers { };
- }
-diff --git a/pkgs/test/haskell/ghcjs-eval/default.nix b/pkgs/test/haskell/ghcjs-eval/default.nix
-new file mode 100644
-index 000000000000..2a1592103232
---- /dev/null
-+++ b/pkgs/test/haskell/ghcjs-eval/default.nix
-@@ -0,0 +1,6 @@
-+# This tests that we at least are able to evaluate a ghcjs-based derivation
-+# to avoid accidental evaluation-related regressions. We can't test actually
-+# building ghcjs, as it exceeds the output limit on Hydra.
-+{ haskell, emptyFile }:
-+
-+builtins.seq haskell.packages.ghcjs.hello.drvPath emptyFile
+Almost everything but lua and rsync should probably go to native.
