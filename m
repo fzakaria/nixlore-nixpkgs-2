@@ -1,68 +1,60 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nuXmv: fix darwin build
-Date: Thu, 31 Mar 2022 04:43:40 +0000
-Message-ID: <166527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nuXmv: fix darwin build
+Date: Thu, 31 Mar 2022 04:43:41 +0000
+Message-ID: <166527.patch.0535074d17ce@nixpkgs.nixlore.dev>
+In-Reply-To: <166527@nixpkgs.nixlore.dev>
+References: <166527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166527/commits/0535074d17cecd8ebed9a1c50cdbdaf2b2194c9d
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-```
-$ NIXPKGS_ALLOW_UNFREE=1 nix run --impure --expr '(import ./. { system = "x86_64-darwin"; }).pkgs.nuXmv'
-*** This is nuXmv 2.0.0 (compiled on Mon Oct 14 17:41:52 2019)
-*** Copyright (c) 2014-2019, Fondazione Bruno Kessler
-*** For more information on nuXmv see https://nuxmv.fbk.eu
-*** or email to <nuxmv@list.fbk.eu>.
-*** Please report bugs at https://nuxmv.fbk.eu/bugs
-*** (click on "Login Anonymously" to access)
-*** Alternatively write to <nuxmv@list.fbk.eu>.
-
-*** This version of nuXmv is linked to NuSMV 2.6.0.
-*** For more information on NuSMV see <http://nusmv.fbk.eu>
-*** or email to <nusmv-users@list.fbk.eu>.
-*** Copyright (C) 2010-2019, Fondazione Bruno Kessler
-
-*** This version of nuXmv is linked to the CUDD library version 2.4.1
-*** Copyright (c) 1995-2004, Regents of the University of Colorado
-
-*** This version of nuXmv is linked to the MiniSat SAT solver. 
-*** See http://minisat.se/MiniSat.html
-*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
-*** Copyright (c) 2007-2010, Niklas Sorensson
-
-*** This version of nuXmv is linked to MathSAT
-*** Copyright (C) 2009-2019 by Fondazione Bruno Kessler
-*** Copyright (C) 2009-2019 by University of Trento and others
-*** See http://mathsat.fbk.eu
-
-Input file is (null). You must set the input file before.
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166527
-base-commit: 4dbe6fbd696551fb9d03be52940e94060420846d
+ .../applications/science/logic/nuXmv/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/nuXmv/default.nix b/pkgs/applications/science/logic/nuXmv/default.nix
+index 021c612d1069..710cfdad39a8 100644
+--- a/pkgs/applications/science/logic/nuXmv/default.nix
++++ b/pkgs/applications/science/logic/nuXmv/default.nix
+@@ -1,25 +1,33 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchurl, gmp, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "nuXmv";
+   version = "2.0.0";
+ 
+   src = fetchurl {
+-    url = "https://es-static.fbk.eu/tools/nuxmv/downloads/nuXmv-${version}-linux64.tar.gz";
+-    sha256 = "0nndrw994clf8lnlcfzdf1mf00vif3fvd4xsiwcjpbyk12091zqr";
++    url = "https://es-static.fbk.eu/tools/nuxmv/downloads/nuXmv-${version}-${if stdenv.isDarwin then "macosx64" else "linux64"}.tar.gz";
++    sha256 = if stdenv.isDarwin
++             then "sha256-48I+FhJUUam1nMCMMM47CwGO82BYsNz0eHDHXBfqO2E="
++             else "sha256-Gf+QgAjTrysZj7qTtt1wcQPganDtO0YtRY4ykhLPzVo=";
+   };
+ 
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = lib.optionals stdenv.isDarwin [ gmp ];
+   installPhase= ''
+     runHook preInstall
+     install -Dm755 -t $out/bin ./bin/nuXmv
+     runHook postInstall
+   '';
+ 
++  postFixup = lib.optionalString stdenv.isDarwin ''
++    wrapProgram $out/bin/nuXmv --prefix DYLD_LIBRARY_PATH : ${gmp}/lib
++  '';
++
+   meta = with lib; {
+     description = "Symbolic model checker for analysis of finite and infinite state systems";
+     homepage = "https://nuxmv.fbk.eu/pmwiki.php";
+     license = licenses.unfree;
+     maintainers = with maintainers; [ siraben ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
+   };
+ }
