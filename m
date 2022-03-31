@@ -1,17 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: 1.2.11 -> 1.2.12 (security, CVE-2018-25032)
-Date: Thu, 31 Mar 2022 16:34:15 +0000
-Message-ID: <166451.c1084823588@nixpkgs.nixlore.dev>
-In-Reply-To: <166451@nixpkgs.nixlore.dev>
-References: <166451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Always sanitize derivation name
+Date: Thu, 31 Mar 2022 16:35:26 +0000
+Message-ID: <166383.rc839812205@nixpkgs.nixlore.dev>
+In-Reply-To: <166383.rc839780341@nixpkgs.nixlore.dev>
+References: <166383@nixpkgs.nixlore.dev> <166383.rc839780341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166451#issuecomment-1084823588
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166383#discussion_r839812205
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It rebuilds all stdenvs, so binaries won't be there so soon either way.  We might want to fix stable sooner than unstable?
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -756,7 +756,14 @@ rec {
+>         sanitizeDerivationName pkgs.hello
+>         => "-nix-store-2g75chlbpxlrqn15zlby2dfh8hr9qwbk-hello-2.10"
+>    */
+> -  sanitizeDerivationName = string: lib.pipe string [
+> +  sanitizeDerivationName =
+> +  let okRegex = match "^[[:alnum:]+_?=-][[:alnum:]+-._?=]*$";
 
-As for unstable; I wasn't following the current staging-next iteration now (as I'm mostly unavailable this week), so perhaps it might be ready enough to go with this at once (say, merge this to staging-next and then soon to master when a few binaries are there).
+Nice attention to ``!
+
+Did I mention I hate regex in its usual form? ("usual" because they're impossible to hate in their theoretical form)
+
+half-way spoiler
+I took the characters from the docs or whatever, noticed the problem, then proceeded to fix it once instead of twice :face_with_head_bandage:
