@@ -1,32 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: jenkins-2.332.1: 1 advisory [7.5]
-Date: Thu, 31 Mar 2022 19:55:59 +0000
-Message-ID: <166656@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: kate-21.08.3: 1 advisory [7.8]
+Date: Thu, 31 Mar 2022 19:56:01 +0000
+Message-ID: <166657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166657
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=jenkins&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=jenkins+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=kate&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=kate+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0538](https://nvd.nist.gov/vuln/detail/CVE-2022-0538) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2022-23853](https://nvd.nist.gov/vuln/detail/CVE-2022-23853) CVSSv3=7.8 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-0538
+### CVE-2022-23853
 
-Jenkins 2.333 and earlier, LTS 2.319.2 and earlier defines custom XStream converters that have not been updated to apply the protections for the vulnerability CVE-2021-43859 and allow unconstrained resource usage.
+The LSP (Language Server Protocol) plugin in KDE Kate before 21.12.2 and KTextEditor before 5.91.0 tries to execute the associated LSP server binary when opening a file of a given type. If this binary is absent from the PATH, it will try running the LSP server binary in the directory of the file that was just opened (due to a misunderstanding of the QProcess API, that was never intended). This can be an untrusted directory.
 
 -----
-Scanned versions: nixos-unstable: 710fed5a248.
+Scanned versions: nixos-21.11: efea022d6fe.
 
-Cc @coreyoconnor
-Cc @earldouglas
-Cc @fpletz
-Cc @nequissimus
+Cc @ttuegel
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166656
+GitHub: https://github.com/NixOS/nixpkgs/issues/166657
