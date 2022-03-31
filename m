@@ -1,34 +1,29 @@
-From: "Kid" <44045911+kidonng@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fish: disable flaky pexpect tests on aarch64-linux
-Date: Thu, 31 Mar 2022 20:01:46 +0000
-Message-ID: <166676.patch.7c1ff432f28c@nixpkgs.nixlore.dev>
-In-Reply-To: <166676@nixpkgs.nixlore.dev>
-References: <166676@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: nats-streaming-server-0.22.1: 1 advisory [6.5]
+Date: Thu, 31 Mar 2022 20:01:47 +0000
+Message-ID: <166677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166676/commits/7c1ff432f28cf7f068256d981b267abe16dea8dc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166677
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50bc5c0f8ff6571e88cf83d9a4a6392769376a1e)
----
- pkgs/shells/fish/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+[search](https://search.nix.gsc.io/?q=nats-streaming-server&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=nats-streaming-server+in%3Apath&type=Code)
 
-diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index f598507a63fc..a7c65bdb02f2 100644
---- a/pkgs/shells/fish/default.nix
-+++ b/pkgs/shells/fish/default.nix
-@@ -180,6 +180,10 @@ let
-       rm tests/pexpects/exit.py
-       rm tests/pexpects/job_summary.py
-       rm tests/pexpects/signals.py
-+    '' + lib.optionalString (stdenv.isLinux && stdenv.isAarch64) ''
-+      # pexpect tests are flaky on aarch64-linux
-+      # See https://github.com/fish-shell/fish-shell/issues/8789
-+      rm tests/pexpects/exit_handlers.py
-     '';
- 
-     nativeBuildInputs = [
+* [ ] [CVE-2022-26652](https://nvd.nist.gov/vuln/detail/CVE-2022-26652) CVSSv3=6.5 (nixos-21.11)
+
+## CVE details
+
+### CVE-2022-26652
+
+NATS nats-server before 2.7.4 allows Directory Traversal (with write access) via an element in a ZIP archive for JetStream streams. nats-streaming-server before 0.24.3 is also affected.
+
+-----
+Scanned versions: nixos-21.11: efea022d6fe.
+
+Cc @swdunlop
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166677
