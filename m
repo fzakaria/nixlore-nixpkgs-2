@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vala=5F0=5F48:_0.48.23_=E2=86=92_0.48.24?=
-Date: Thu, 31 Mar 2022 11:01:34 +0000
-Message-ID: <166550.c1084424446@nixpkgs.nixlore.dev>
-In-Reply-To: <166550@nixpkgs.nixlore.dev>
-References: <166550@nixpkgs.nixlore.dev>
+Subject: Re: cudnn fails to download
+Date: Thu, 31 Mar 2022 11:02:36 +0000
+Message-ID: <166444.c1084425378@nixpkgs.nixlore.dev>
+In-Reply-To: <166444@nixpkgs.nixlore.dev>
+References: <166444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166550#issuecomment-1084424446
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166444#issuecomment-1084425378
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build vala_0_48
+The `.../redist/cudnn/v${ver}` URLs work again, it must've been a temporary outage on NVIDIA's part.
+But this only demonstrates that in terms of reliability, cudnn _needs_ to be cached, no matter how confusing the license is
