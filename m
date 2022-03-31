@@ -1,47 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: nomad-1.0.13: 4 advisories [7.5]
-Date: Thu, 31 Mar 2022 20:06:49 +0000
-Message-ID: <166678@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 112: nomad-1.0.13: 4 advisories [7.5]
+Date: Thu, 31 Mar 2022 20:06:50 +0000
+Message-ID: <166678.c1085049689@nixpkgs.nixlore.dev>
+In-Reply-To: <166678@nixpkgs.nixlore.dev>
+References: <166678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166678#issuecomment-1085049689
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=nomad&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=nomad+in%3Apath&type=Code)
-
-* [ ] [CVE-2022-24683](https://nvd.nist.gov/vuln/detail/CVE-2022-24683) CVSSv3=7.5 (nixos-21.11)
-* [ ] [CVE-2022-24685](https://nvd.nist.gov/vuln/detail/CVE-2022-24685) CVSSv3=7.5 (nixos-21.11)
-* [ ] [CVE-2022-24684](https://nvd.nist.gov/vuln/detail/CVE-2022-24684) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-24686](https://nvd.nist.gov/vuln/detail/CVE-2022-24686) CVSSv3=5.9 (nixos-21.11)
-
-## CVE details
-
-### CVE-2022-24683
-
-HashiCorp Nomad and Nomad Enterprise 0.9.2 through 1.0.17, 1.1.11, and 1.2.5 allow operators with read-fs and alloc-exec (or job-submit) capabilities to read arbitrary files on the host filesystem as root.
-
-### CVE-2022-24685
-
-HashiCorp Nomad and Nomad Enterprise 1.x before 1.0.17, 1.1.x before 1.1.12, and 1.2.x before 1.2.6 has Uncontrolled Resource Consumption.
-
-### CVE-2022-24684
-
-HashiCorp Nomad and Nomad Enterprise before 1.0.17, 1.1.x before 1.1.12, and 1.2.x before 1.2.6 has Uncontrolled Resource Consumption.
-
-### CVE-2022-24686
-
-HashiCorp Nomad and Nomad Enterprise 0.3.0 through 1.0.17, 1.1.11, and 1.2.5 artifact download functionality has a race condition such that the Nomad client agent could download the wrong artifact into the wrong destination. Fixed in 1.0.18, 1.1.12, and 1.2.6
-
------
-Scanned versions: nixos-21.11: efea022d6fe.
-
-Cc @endocrimes
-Cc @maxeaubrey
-Cc @pradeepchhetri
-Cc @rushmorem
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/166678
+See also: #155339
