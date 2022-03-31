@@ -1,19 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python3: don't patch out -Wl,-stack_size,1000000"
-Date: Thu, 31 Mar 2022 07:14:55 +0000
-Message-ID: <166516.r927103649@nixpkgs.nixlore.dev>
-In-Reply-To: <166516@nixpkgs.nixlore.dev>
-References: <166516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.hepunits: init at 2.2.0
+Date: Thu, 31 Mar 2022 07:15:20 +0000
+Message-ID: <166299.c1084187029@nixpkgs.nixlore.dev>
+In-Reply-To: <166299@nixpkgs.nixlore.dev>
+References: <166299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166516#pullrequestreview-927103649
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166299#issuecomment-1084187029
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ideally we should also add pythonImportsChecks to make sure nothing is missing.
 
-Let's give @veprbl some days to reply. If there is no reply we can merge.
+---
 
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+
+@ofborg eval
