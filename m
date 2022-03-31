@@ -1,30 +1,31 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/22] scalafmt: enable installCheckPhase (doInstallCheck)
-Date: Thu, 31 Mar 2022 23:20:48 +0000
-Message-ID: <166730.patch.f4a43e3588cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/22] chiaki: (explicitly) disable failing installCheckPhase
+Date: Thu, 31 Mar 2022 23:20:49 +0000
+Message-ID: <166730.patch.25345956f63d@nixpkgs.nixlore.dev>
 In-Reply-To: <166730@nixpkgs.nixlore.dev>
 References: <166730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166730/commits/f4a43e3588cd11029f501090dcf3d332230cdfca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166730/commits/25345956f63db75944ce22a7c3a4a39cabe0deb1
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removing it in the future, might make sense, but for now just be clear what's executed/not.
 ---
- pkgs/development/tools/scalafmt/default.nix | 1 +
+ pkgs/games/chiaki/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/scalafmt/default.nix b/pkgs/development/tools/scalafmt/default.nix
-index 6a442424c4f7..2866f1ef5723 100644
---- a/pkgs/development/tools/scalafmt/default.nix
-+++ b/pkgs/development/tools/scalafmt/default.nix
-@@ -34,6 +34,7 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
+diff --git a/pkgs/games/chiaki/default.nix b/pkgs/games/chiaki/default.nix
+index 29ac2d0da3e3..88fd6c10283e 100644
+--- a/pkgs/games/chiaki/default.nix
++++ b/pkgs/games/chiaki/default.nix
+@@ -52,6 +52,7 @@ mkDerivation rec {
  
-+  doInstallCheck = true;
-   installCheckPhase = ''
-     $out/bin/${baseName} --version | grep -q "${version}"
-   '';
+   doCheck = true;
+ 
++  doInstallCheck = false; # error, can't connect to display
+   installCheckPhase = "$out/bin/chiaki --help";
+ 
+   meta = with lib; {
