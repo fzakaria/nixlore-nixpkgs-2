@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.pyqldb: init at 3.2.2
-Date: Thu, 31 Mar 2022 12:29:18 +0000
-Message-ID: <165871.merged.1648729758@nixpkgs.nixlore.dev>
-In-Reply-To: <165871@nixpkgs.nixlore.dev>
-References: <165871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless-ng: fix mail importer
+Date: Thu, 31 Mar 2022 14:52:06 +0000
+Message-ID: <165772.merged.1648738326@nixpkgs.nixlore.dev>
+In-Reply-To: <165772@nixpkgs.nixlore.dev>
+References: <165772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165871
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165772
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73957ce6aa38a0fa24ee8f367b37f5b77d4eaa1d.
+Merged into master as e80642bdcb9642d0dcdd83ebb8a09c84e25f4f1f.
