@@ -1,19 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/basic-eval.yml: try to parallelize
+Subject: Vulnerability roundup 112: drill-0.7.2: 1 advisory [5.4]
 Date: Thu, 31 Mar 2022 19:49:59 +0000
-Message-ID: <166599.c1085033824@nixpkgs.nixlore.dev>
-In-Reply-To: <166599@nixpkgs.nixlore.dev>
-References: <166599@nixpkgs.nixlore.dev>
+Message-ID: <166631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166599#issuecomment-1085033824
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166631
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The limit is 20 concurrent jobs. Running 4 in parallel slows down the jobs queue for other PRs. I don't think it matters how fast `basic-eval` is as long as it is faster than `ofborg`.
+[search](https://search.nix.gsc.io/?q=drill&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=drill+in%3Apath&type=Code)
 
-I don't see that this is an improvement.
+* [ ] [CVE-2017-12630](https://nvd.nist.gov/vuln/detail/CVE-2017-12630) CVSSv3=5.4 (nixos-unstable)
 
-https://docs.github.com/en/actions/learn-github-actions/usage-limits-billing-and-administration#usage-limits
+## CVE details
+
+### CVE-2017-12630
+
+In Apache Drill 1.11.0 and earlier when submitting form from Query page users are able to pass arbitrary script or HTML which will take effect on Profile page afterwards. Example: after submitting special script that returns cookie information from Query page, malicious user may obtain this information from Profile page afterwards.
+
+-----
+Scanned versions: nixos-unstable: 710fed5a248.
+
+Cc @Br1ght0ne
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166631
