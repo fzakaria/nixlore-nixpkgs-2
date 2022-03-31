@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra Migration
-Date: Thu, 31 Mar 2022 15:12:10 +0000
-Message-ID: <166572.c1084729496@nixpkgs.nixlore.dev>
-In-Reply-To: <166572@nixpkgs.nixlore.dev>
-References: <166572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] oil-buku: fixed syntax
+Date: Thu, 31 Mar 2022 15:21:03 +0000
+Message-ID: <166579.merged.1648740063@nixpkgs.nixlore.dev>
+In-Reply-To: <166579@nixpkgs.nixlore.dev>
+References: <166579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166572#issuecomment-1084729496
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166579
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The webserver is up, evaluations appear to be proceeding normally. Working on the queue runner, which involves a new SSH key.
+Merged into release-21.11 as 3864fef7d7c9104e9c5dd7ba414d09e7c80dcb78.
