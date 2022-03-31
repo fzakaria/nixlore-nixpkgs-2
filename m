@@ -1,23 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jellyfin-ffmpeg: init at 4.4.1-4, use as default for jellyfin
-Date: Wed, 30 Mar 2022 00:15:03 +0000
-Message-ID: <151617.rc838006626@nixpkgs.nixlore.dev>
-In-Reply-To: <151617.patch.e6e91ba24b43@nixpkgs.nixlore.dev>
-References: <151617@nixpkgs.nixlore.dev> <151617.patch.e6e91ba24b43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix ghc c++ exceptions
+Date: Thu, 31 Mar 2022 13:51:10 +0000
+Message-ID: <152037.c1084605201@nixpkgs.nixlore.dev>
+In-Reply-To: <152037@nixpkgs.nixlore.dev>
+References: <152037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151617#discussion_r838006626
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152037#issuecomment-1084605201
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-> @@ -0,0 +1,29 @@
-> +{ ffmpeg, ffmpeg-full, fetchFromGitHub, lib }:
-> +(ffmpeg-full.override { ffmpeg = ffmpeg; }).overrideAttrs (old: rec {
+> not before upstream has accepted the patch.
 
-```suggestion
-(ffmpeg-full.override { }).overrideAttrs (old: rec {
-```
-ffmpeg_3 got removed.
+It has been accepted in 9.4, backported to 9.2.
+9.0 has only seen two commits backported since its latest release 3 months ago, so I'm not getting my hopes up for an upstream backport.
+
+Following this up in #166571
