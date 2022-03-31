@@ -1,45 +1,48 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [haskell-updates] ghc: Backport compact unwind support
-Date: Thu, 31 Mar 2022 13:44:54 +0000
-Message-ID: <166571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskell.compiler.ghc902: Backport -fcompact-unwind
+Date: Thu, 31 Mar 2022 13:44:55 +0000
+Message-ID: <166571.patch.76be6eaf29de@nixpkgs.nixlore.dev>
+In-Reply-To: <166571@nixpkgs.nixlore.dev>
+References: <166571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166571/commits/76be6eaf29de81e7cdbad268e8f90106dcf021b5
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation
-
- - Allow to fix C++ exception handling in GHC-linked programs.
-
- - Make sure inline-c-cpp actually works using its test suite
-
- - Solve a problem with hercules-ci-agent on darwin (tbd in upcoming release)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin (already tested previously, just not these exact commits)
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166571
-base-commit: e5622af8b65d6f1aecf31f8466b4117afd8882ac
+ pkgs/development/compilers/ghc/9.0.2.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/development/compilers/ghc/9.0.2.nix b/pkgs/development/compilers/ghc/9.0.2.nix
+index 04e29ed66861..0968b8539922 100644
+--- a/pkgs/development/compilers/ghc/9.0.2.nix
++++ b/pkgs/development/compilers/ghc/9.0.2.nix
+@@ -5,6 +5,7 @@
+ , autoconf, automake, coreutils, fetchurl, perl, python3, m4, sphinx, xattr
+ , autoSignDarwinBinariesHook
+ , bash
++, fetchpatch
+ 
+ , libiconv ? null, ncurses
+ , glibcLocales ? null
+@@ -182,6 +183,17 @@ stdenv.mkDerivation (rec {
+ 
+   outputs = [ "out" "doc" ];
+ 
++  patches = [
++    # Add flag that fixes C++ exception handling; opt-in. Merged in 9.4 and 9.2.2.
++    # https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7423
++    (fetchpatch {
++      name = "ghc-9.0.2-fcompact-unwind.patch";
++      # Note that the test suite is not packaged.
++      url = "https://gitlab.haskell.org/ghc/ghc/-/commit/c6132c782d974a7701e7f6447bdcd2bf6db4299a.patch?merge_request_iid=7423";
++      sha256 = "sha256-b4feGZIaKDj/UKjWTNY6/jH4s2iate0wAgMxG3rAbZI=";
++    })
++  ];
++
+   postPatch = "patchShebangs .";
+ 
+   # GHC needs the locale configured during the Haddock phase.
