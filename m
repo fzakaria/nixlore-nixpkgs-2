@@ -1,32 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: consul-1.10.3: 1 advisory [6.5]
-Date: Thu, 31 Mar 2022 19:44:19 +0000
-Message-ID: <166623@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: containerd-1.4.11: 1 advisory [7.5]
+Date: Thu, 31 Mar 2022 19:44:21 +0000
+Message-ID: <166624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166624
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=consul&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=consul+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=containerd&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=containerd+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-24687](https://nvd.nist.gov/vuln/detail/CVE-2022-24687) CVSSv3=6.5 (nixos-21.11)
+* [ ] [CVE-2022-23648](https://nvd.nist.gov/vuln/detail/CVE-2022-23648) CVSSv3=7.5 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-24687
+### CVE-2022-23648
 
-HashiCorp Consul and Consul Enterprise 1.8.0 through 1.9.14, 1.10.7, and 1.11.2 has Uncontrolled Resource Consumption.
+containerd is a container runtime available as a daemon for Linux and Windows. A bug was found in containerd prior to versions 1.6.1, 1.5.10, and 1.14.12 where containers launched through containerd’s CRI implementation on Linux with a specially-crafted image configuration could gain access to read-only copies of arbitrary files and directories on the host. This may bypass any policy-based enforcement on container setup (including a Kubernetes Pod Security Policy) and expose potentially sensitive information. Kubernetes and crictl can both be configured to use containerd’s CRI implementation. This bug has been fixed in containerd 1.6.1, 1.5.10, and 1.4.12. Users should update to these versions to resolve the issue.
 
 -----
 Scanned versions: nixos-21.11: efea022d6fe.
 
-Cc @kalbasit
-Cc @nh2
-Cc @pradeepchhetri
-Cc @vdemeester
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166623
+GitHub: https://github.com/NixOS/nixpkgs/issues/166624
