@@ -1,38 +1,45 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: postgresql-10.20: 2 advisories [7.2]
-Date: Thu, 31 Mar 2022 20:07:05 +0000
-Message-ID: <166685@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 112: qemu-6.1.1: 4 advisories [8.8]
+Date: Thu, 31 Mar 2022 20:07:07 +0000
+Message-ID: <166686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166686
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=postgresql&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=postgresql+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=qemu&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qemu+in%3Apath&type=Code)
 
-* [ ] [CVE-2019-9193](https://nvd.nist.gov/vuln/detail/CVE-2019-9193) CVSSv3=7.2 (nixos-unstable)
-* [ ] [CVE-2021-3393](https://nvd.nist.gov/vuln/detail/CVE-2021-3393) CVSSv3=4.3 (nixos-unstable)
+* [x] [CVE-2021-3748](https://nvd.nist.gov/vuln/detail/CVE-2021-3748) CVSSv3=8.8 (nixos-21.11)
+* [x] [CVE-2021-3930](https://nvd.nist.gov/vuln/detail/CVE-2021-3930) CVSSv3=6.5 (nixos-21.11)
+* [x] [CVE-2021-20257](https://nvd.nist.gov/vuln/detail/CVE-2021-20257) CVSSv3=6.5 (nixos-21.11)
+* [x] [CVE-2022-26354](https://nvd.nist.gov/vuln/detail/CVE-2022-26354) CVSSv3=3.2 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2019-9193
+### CVE-2021-3748
 
-** DISPUTED ** In PostgreSQL 9.3 through 11.2, the "COPY TO/FROM PROGRAM" function allows superusers and users in the 'pg_execute_server_program' group to execute arbitrary code in the context of the database's operating system user. This functionality is enabled by default and can be abused to run arbitrary operating system commands on Windows, Linux, and macOS. NOTE: Third parties claim/state this is not an issue because PostgreSQL functionality for ‘COPY TO/FROM PROGRAM’ is acting as intended. References state that in PostgreSQL, a superuser can execute commands as the server user without using the ‘COPY FROM PROGRAM’.
+A use-after-free vulnerability was found in the virtio-net device of QEMU. It could occur when the descriptor's address belongs to the non direct access region, due to num_buffers being set after the virtqueue elem has been unmapped. A malicious guest could use this flaw to crash QEMU, resulting in a denial of service condition, or potentially execute code on the host with the privileges of the QEMU process.
 
-### CVE-2021-3393
+### CVE-2021-3930
 
-An information leak was discovered in postgresql in versions before 13.2, before 12.6 and before 11.11. A user having UPDATE permission but not SELECT permission to a particular column could craft queries which, under some circumstances, might disclose values from that column in error messages. An attacker could use this flaw to obtain information stored in a column they are allowed to write but not read.
+An off-by-one error was found in the SCSI device emulation in QEMU. It could occur while processing MODE SELECT commands in mode_sense_page() if the 'page' argument was set to MODE_PAGE_ALLS (0x3f). A malicious guest could use this flaw to potentially crash QEMU, resulting in a denial of service condition.
+
+### CVE-2021-20257
+
+An infinite loop flaw was found in the e1000 NIC emulator of the QEMU. This issue occurs while processing transmits (tx) descriptors in process_tx_desc if various descriptor fields are initialized with invalid values. This flaw allows a guest to consume CPU cycles on the host, resulting in a denial of service. The highest threat from this vulnerability is to system availability.
+
+### CVE-2022-26354
+
+A flaw was found in the vhost-vsock device of QEMU. In case of error, an invalid element was not detached from the virtqueue before freeing its memory, leading to memory leakage and other unexpected results. Affected QEMU versions <= 6.2.0.
 
 -----
-Scanned versions: nixos-unstable: 710fed5a248.
+Scanned versions: nixos-21.11: efea022d6fe.
 
-Cc @danbst
-Cc @globin
-Cc @ivan
-Cc @marsam
-Cc @thoughtpolice
+Cc @alyssais
+Cc @edolstra
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166685
+GitHub: https://github.com/NixOS/nixpkgs/issues/166686
