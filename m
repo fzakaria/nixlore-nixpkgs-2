@@ -1,41 +1,40 @@
-From: "oati" <oati@users.noreply.github.com>
+From: "Erin Kim" <79354991+oati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.sanic: enable since GHSA-7p79-6x2v-5h88 is resolved for >=20.12.6
-Date: Thu, 31 Mar 2022 16:36:44 +0000
-Message-ID: <166593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] revert commit bf149c4
+Date: Thu, 31 Mar 2022 16:36:45 +0000
+Message-ID: <166593.patch.c6abb356ef29@nixpkgs.nixlore.dev>
+In-Reply-To: <166593@nixpkgs.nixlore.dev>
+References: <166593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166593/commits/c6abb356ef29e9c8bc0e772fe586a105b67a78bb
 X-GitHub-Login: oati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This commit reverts bf149c4, since GHSA-7p79-6x2v-5h88 only applies to sanic <20.12.6
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166593
-base-commit: 710fed5a2483f945b14f4a58af2cd3676b42d8c8
+ pkgs/development/python-modules/sanic/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+index 63c24e9936fc..660ca5de80bf 100644
+--- a/pkgs/development/python-modules/sanic/default.nix
++++ b/pkgs/development/python-modules/sanic/default.nix
+@@ -13,7 +13,6 @@
+ , pytest-sugar
+ , pytestCheckHook
+ , pythonOlder
+-, pythonAtLeast
+ , sanic-routing
+ , sanic-testing
+ , ujson
+@@ -27,8 +26,7 @@ buildPythonPackage rec {
+   version = "21.12.1";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.7" ||
+-    pythonAtLeast "3.10";  # see GHSA-7p79-6x2v-5h88
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "sanic-org";
