@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wl-mirror: 0.8.1 -> 0.9.2
-Date: Wed, 30 Mar 2022 20:22:43 +0000
-Message-ID: <163785.closed.1648671763@nixpkgs.nixlore.dev>
-In-Reply-To: <163785@nixpkgs.nixlore.dev>
-References: <163785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autosuspend: 4.1.0 -> 4.1.1
+Date: Thu, 31 Mar 2022 09:52:42 +0000
+Message-ID: <163719.r927302908@nixpkgs.nixlore.dev>
+In-Reply-To: <163719@nixpkgs.nixlore.dev>
+References: <163719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163785
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163719#pullrequestreview-927302908
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>
