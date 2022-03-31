@@ -1,41 +1,40 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] arcanist: add missing deps
-Date: Thu, 31 Mar 2022 11:27:53 +0000
-Message-ID: <166554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] arcanist: add missing dependency 'which'
+Date: Thu, 31 Mar 2022 11:27:54 +0000
+Message-ID: <166554.patch.7c10b247dfcd@nixpkgs.nixlore.dev>
+In-Reply-To: <166554@nixpkgs.nixlore.dev>
+References: <166554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166554/commits/7c10b247dfcdfa7c83f2d8ef6c296deb062feb5c
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-* Add `which` (fixes lookup of external programs).
-* Add `python3`, fixes `arc anoid`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+'arc' uses 'which' to find external programs at runtime.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166554
-base-commit: 18f19c2bb896bdcc405f912216530f58e5ac92be
+ pkgs/development/tools/misc/arcanist/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/arcanist/default.nix b/pkgs/development/tools/misc/arcanist/default.nix
+index a2af61fb6a16..9540f1e0a6c8 100644
+--- a/pkgs/development/tools/misc/arcanist/default.nix
++++ b/pkgs/development/tools/misc/arcanist/default.nix
+@@ -5,6 +5,7 @@
+ , php
+ , lib, stdenv
+ , installShellFiles
++, which
+ }:
+ 
+ # Make a custom wrapper. If `wrapProgram` is used, arcanist thinks .arc-wrapped is being
+@@ -14,7 +15,7 @@
+ let makeArcWrapper = toolset: ''
+   cat << WRAPPER > $out/bin/${toolset}
+   #!$shell -e
+-  export PATH='${php}/bin/'\''${PATH:+':'}\$PATH
++  export PATH='${php}/bin:${which}/bin'\''${PATH:+':'}\$PATH
+   exec ${php}/bin/php $out/libexec/arcanist/bin/${toolset} "\$@"
+   WRAPPER
+   chmod +x $out/bin/${toolset}
