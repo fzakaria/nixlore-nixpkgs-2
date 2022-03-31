@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
-Date: Thu, 31 Mar 2022 12:57:17 +0000
-Message-ID: <164943.rc839573980@nixpkgs.nixlore.dev>
-In-Reply-To: <164943.patch.7ebb4ebe404a@nixpkgs.nixlore.dev>
-References: <164943@nixpkgs.nixlore.dev> <164943.patch.7ebb4ebe404a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fclones: 0.17.1 -> 0.18.1
+Date: Thu, 31 Mar 2022 13:19:01 +0000
+Message-ID: <164999.c1084566957@nixpkgs.nixlore.dev>
+In-Reply-To: <164999@nixpkgs.nixlore.dev>
+References: <164999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r839573980
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164999#issuecomment-1084566957
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-> @@ -0,0 +1,376 @@
-> [...]
-> +            default = null;
-> +          };
-> +        };
-> +      });
-> +    };
-> +
-> +    emergencyHashedPassword = mkOption {
-> +      type = types.str;
-
-`coercedTo (enum [ null ]) (_: "!") str` would make a lot of sense conceptually, fwiw.
+Merging as aarch64-linux build is [already failing on master](https://hydra.nixos.org/job/nixpkgs/trunk/fclones.aarch64-linux) (of course it will be nice if anyone can take a look on it).
