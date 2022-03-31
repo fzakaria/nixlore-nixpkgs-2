@@ -1,35 +1,58 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "arriven" <arriven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 112: trytond-6.2.3: 2 advisories [7.5]
-Date: Thu, 31 Mar 2022 20:12:37 +0000
-Message-ID: <166699@nixpkgs.nixlore.dev>
+Subject: golangci-lint not working with go1.18
+Date: Thu, 31 Mar 2022 20:12:38 +0000
+Message-ID: <166700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166699
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166700
+X-GitHub-Login: arriven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=trytond&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=trytond+in%3Apath&type=Code)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-* [ ] [CVE-2022-26662](https://nvd.nist.gov/vuln/detail/CVE-2022-26662) CVSSv3=7.5 (nixos-unstable)
-* [ ] [CVE-2022-26661](https://nvd.nist.gov/vuln/detail/CVE-2022-26661) CVSSv3=6.5 (nixos-unstable)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable package override for go to go_1_18 `nixpkgs.config.packageOverrides = pkgs:{ go = pkgs.go_1_18; };`
+2. Add golangci-lint to `environment.systemPackages`
+3. rebuild nix with `nixos-rebuild test`
+4. run `golangci-lint` and get the following error
+```console
+golangci-lint
+panic: load embedded ruleguard rules: rules/rules.go:13: can't load fmt
 
-## CVE details
+goroutine 1 [running]:
+github.com/go-critic/go-critic/checkers.init.22()
+	github.com/go-critic/go-critic@v0.6.2/checkers/embedded_rules.go:46 +0x4b4
+```
 
-### CVE-2022-26662
+### Expected behavior
+working program
 
-An XML Entity Expansion (XEE) issue was discovered in Tryton Application Platform (Server) 5.x through 5.0.45, 6.x through 6.0.15, and 6.1.x and 6.2.x through 6.2.5, and Tryton Application Platform (Command Line Client (proteus)) 5.x through 5.0.11, 6.x through 6.0.4, and 6.1.x and 6.2.x through 6.2.1. An unauthenticated user can send a crafted XML-RPC message to consume all the resources of the server.
+### Additional context
+Apparently this is a bug in golangci-lint when you try to run the executable built with go1.17 while using go1.18 - see [link](https://github.com/golangci/golangci-lint/issues/2649)
+What bugs me is that [nix derivation](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/tools/golangci-lint/default.nix) for golangci-lint uses `buildGoModule` which should be using `pkgs.go` which points to `go_1_18` in my case but it doesn't seem to do so. Am I doing something wrong and is there a way to work around this that doesn't require setting up act or docker to lint my workspace?
 
-### CVE-2022-26661
+### Notify maintainers
+@anpryl
+@manveru 
+@Mic92 
 
-An XXE issue was discovered in Tryton Application Platform (Server) 5.x through 5.0.45, 6.x through 6.0.15, and 6.1.x and 6.2.x through 6.2.5, and Tryton Application Platform (Command Line Client (proteus)) 5.x through 5.0.11, 6.x through 6.0.4, and 6.1.x and 6.2.x through 6.2.1. An authenticated user can make the server parse a crafted XML SEPA file to access arbitrary files on the system.
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
------
-Scanned versions: nixos-unstable: 710fed5a248.
-
-Cc @johbo
-Cc @udono
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.99, NixOS, 22.05 (Quokka), 22.05pre365448.1063244793d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166699
+GitHub: https://github.com/NixOS/nixpkgs/issues/166700
