@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pybindgen: 0.22.0 -> 0.22.1
-Date: Thu, 31 Mar 2022 08:13:19 +0000
-Message-ID: <166492.r927172819@nixpkgs.nixlore.dev>
-In-Reply-To: <166492@nixpkgs.nixlore.dev>
-References: <166492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: move autoconf, automake to nativeBuildInputs
+Date: Thu, 31 Mar 2022 08:15:41 +0000
+Message-ID: <166508.merged.1648714541@nixpkgs.nixlore.dev>
+In-Reply-To: <166508@nixpkgs.nixlore.dev>
+References: <166508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166492#pullrequestreview-927172819
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166508
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 5187709ff77987d212d0f37b73c9a66d201e7fe6.
