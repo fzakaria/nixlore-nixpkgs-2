@@ -1,25 +1,17 @@
-From: "serge-belov" <serge-belov@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KACST TrueType Arabic fonts
-Date: Fri, 01 Apr 2022 00:25:31 +0000
-Message-ID: <166735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] renderdoc: 1.18 -> 1.19 +
+Date: Fri, 01 Apr 2022 00:33:54 +0000
+Message-ID: <166727.c1085266748@nixpkgs.nixlore.dev>
+In-Reply-To: <166727@nixpkgs.nixlore.dev>
+References: <166727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166735
-X-GitHub-Login: serge-belov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166727#issuecomment-1085266748
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> @Ralith wanna take over the package? AFAIK you have more use for this than I do these days and lately the updates have been pretty trivial so r-ryantm should get them anyway.
 
-This is a set of TrueType Arabic fonts released by the King Abdulaziz City for Science and Technology (KACST).
-
-**Metadata**
-
-* homepage URL: https://packages.debian.org/bullseye/fonts-kacst
-* source URL: mirror://debian/pool/main/f/fonts-kacst/fonts-kacst_2.01+mry.orig.tar.bz2
-* license: gpl2+
-* platforms: all
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/166735
+Sure, I won't be closely tracking releases but I am indeed a regular user still.
