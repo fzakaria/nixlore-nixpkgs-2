@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.glean-parser: 5.1.0 -> 5.1.1
-Date: Fri, 01 Apr 2022 15:51:13 +0000
-Message-ID: <166785.merged.1648828273@nixpkgs.nixlore.dev>
-In-Reply-To: <166785@nixpkgs.nixlore.dev>
-References: <166785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] mediawiki: 1.36.3 -> 1.36.4
+Date: Fri, 01 Apr 2022 15:52:55 +0000
+Message-ID: <166721.r929131438@nixpkgs.nixlore.dev>
+In-Reply-To: <166721@nixpkgs.nixlore.dev>
+References: <166721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166785
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166721#pullrequestreview-929131438
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 355b09d75974cef72b4a8473a4152be8a350293e.
+Approved.
+
+works on a normal installation
+
+Reviewed-by: hax404 <hax404@users.noreply.github.com>
