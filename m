@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] separateDebugInfo: allow any reasonable length of build ID
-Date: Mon, 21 Mar 2022 12:35:58 +0000
-Message-ID: <146275.c1073840183@nixpkgs.nixlore.dev>
-In-Reply-To: <146275@nixpkgs.nixlore.dev>
-References: <146275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] Update nodePackages with node2nix 1.10.0
+Date: Fri, 01 Apr 2022 15:18:13 +0000
+Message-ID: <146440.c1086028133@nixpkgs.nixlore.dev>
+In-Reply-To: <146440@nixpkgs.nixlore.dev>
+References: <146440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146275#issuecomment-1073840183
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146440#issuecomment-1086028133
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, of course.  But existence of a collision in a huge repo only breaks info on (some of) the colliding files, nowhere else.  There will still be very very few of the collisions.
+This fixes node2nix when using Node.js >= 15, right?
+Since electron 14, which is the last version supporting Node.js 14, is now EOL (https://github.com/NixOS/nixpkgs/pull/166825), we should really try to get this merged.
+cc @prusnak @teutat3s
