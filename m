@@ -1,41 +1,83 @@
-From: "shadaj" <shadaj@users.noreply.github.com>
+From: "Shadaj Laddad" <shadaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cvc5: init at 1.0.0 & symfpu: init at 8fbe139b
-Date: Fri, 01 Apr 2022 01:31:25 +0000
-Message-ID: <166740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] symfpu: init at unstable-2019-05-17
+Date: Fri, 01 Apr 2022 01:31:26 +0000
+Message-ID: <166740.patch.2d1621012c52@nixpkgs.nixlore.dev>
+In-Reply-To: <166740@nixpkgs.nixlore.dev>
+References: <166740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166740/commits/2d1621012c52e4e6af53903d06a3017a77b3eff3
 X-GitHub-Login: shadaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds the CVC5 package (an SMT solver), along with its dependency symfpu (which provides symbolic floating point APIs).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166740
-base-commit: 2bd4c44257d8da8f96d2f3701b620adcb918f75c
+ maintainers/maintainer-list.nix               |  6 +++++
+ .../science/logic/symfpu/default.nix          | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/science/logic/symfpu/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index af379f48cb2b..505eccda603d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11271,6 +11271,12 @@
+     githubId = 1151264;
+     name = "Sebastian Graf";
+   };
++  shadaj = {
++    email = "shadaj@users.noreply.github.com";
++    github = "shadaj";
++    githubId = 543055;
++    name = "Shadaj Laddad";
++  };
+   shahrukh330 = {
+     email = "shahrukh330@gmail.com";
+     github = "shahrukh330";
+diff --git a/pkgs/applications/science/logic/symfpu/default.nix b/pkgs/applications/science/logic/symfpu/default.nix
+new file mode 100644
+index 000000000000..af61b7c617c7
+--- /dev/null
++++ b/pkgs/applications/science/logic/symfpu/default.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "symfpu";
++  version = "unstable-2019-05-17";
++
++  src = fetchFromGitHub {
++    owner  = "martin-cs";
++    repo   = "symfpu";
++    rev    = "8fbe139bf0071cbe0758d2f6690a546c69ff0053";
++    sha256 = "1jf5lkn67q136ppfacw3lsry369v7mdr1rhidzjpbz18jfy9zl9q";
++  };
++
++  installPhase = ''
++    mkdir -p $out/symfpu
++    cp -r * $out/symfpu/
++  '';
++
++  meta = with lib; {
++    description = "A (concrete or symbolic) implementation of IEEE-754 / SMT-LIB floating-point";
++    homepage    = "https://github.com/martin-cs/symfpu";
++    license     = licenses.gpl3Only;
++    platforms   = platforms.unix;
++    maintainers = with maintainers; [ shadaj ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3a88b23b73b5..eadd2c5fd94b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32934,6 +32934,8 @@ with pkgs;
+ 
+   symbiyosys = callPackage ../applications/science/logic/symbiyosys {};
+ 
++  symfpu = callPackage ../applications/science/logic/symfpu {};
++
+   mcy = callPackage ../applications/science/logic/mcy {};
+ 
+   lingeling = callPackage ../applications/science/logic/lingeling {};
