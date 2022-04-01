@@ -1,8 +1,8 @@
 From: "mofrim" <mofrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
-Date: Fri, 01 Apr 2022 22:42:08 +0000
-Message-ID: <120479.closed.1648852928@nixpkgs.nixlore.dev>
+Date: Fri, 01 Apr 2022 22:42:22 +0000
+Message-ID: <120479.reopened.1648852942@nixpkgs.nixlore.dev>
 In-Reply-To: <120479@nixpkgs.nixlore.dev>
 References: <120479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
