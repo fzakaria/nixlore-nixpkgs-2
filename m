@@ -1,17 +1,17 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ng mail-fetching broken
-Date: Thu, 31 Mar 2022 16:26:17 +0000
-Message-ID: <160376.c1084815646@nixpkgs.nixlore.dev>
-In-Reply-To: <160376@nixpkgs.nixlore.dev>
-References: <160376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging] pulseaudio: 14.2 -> 15.0, switch to meson, enable tests
+Date: Fri, 01 Apr 2022 12:17:47 +0000
+Message-ID: <160097.c1085827269@nixpkgs.nixlore.dev>
+In-Reply-To: <160097@nixpkgs.nixlore.dev>
+References: <160097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160376#issuecomment-1084815646
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160097#issuecomment-1085827269
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If the new fork gets enough traction, I'll submit a PR here to point to the new version.
+> As long as pulseaudio-modules-bt isn't outright broken, I'd prefer to defer its removal to a later PR. I think it makes sense to give users some more time for migration to the native bluetooth support.
 
-definitelyseems like that, going by https://github.com/jonaswinkler/paperless-ng/issues/1599 and https://github.com/jonaswinkler/paperless-ng/issues/1632. The paperless-ngx repo has 1.8k stars already at this point, has almost daily active commits by contributors previously active on -ng, and seems to be mostly recognized as the new upstream.
+I checked again, the system still builds with `pulseaudio-modules-bt` as a `pulseaudio.extraModules`, so the deprecation can happen in a follow up PR.
