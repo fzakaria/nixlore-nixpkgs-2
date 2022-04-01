@@ -1,15 +1,20 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.65.2 -> 1.66.0
-Date: Fri, 01 Apr 2022 13:20:25 +0000
-Message-ID: <166565.merged.1648819225@nixpkgs.nixlore.dev>
-In-Reply-To: <166565@nixpkgs.nixlore.dev>
-References: <166565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] vscodium: 1.65.2 -> 1.66.0
+Date: Fri, 01 Apr 2022 13:24:53 +0000
+Message-ID: <166819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166565
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166819
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d625c265e32eea6a9600d28122383ef7cd0cb0a1.
+Bot-based backport to `release-21.11`, triggered by a label in #166565.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166819
+base-commit: ec4ee3bfa918dce7dc31ea30164fd7a727ec02ac
