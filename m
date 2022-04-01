@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electron_17: 17.1.2 -> 17.3.1, electron_16: 16.1.0 -> 16.2.1, electron_15: 15.4.1 -> 15.5.1, electron_14: 14.2.7 -> 14.2.9 (EOL)
-Date: Fri, 01 Apr 2022 14:07:23 +0000
-Message-ID: <166587.c1085947858@nixpkgs.nixlore.dev>
-In-Reply-To: <166587@nixpkgs.nixlore.dev>
-References: <166587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2022.03.26-18.47.08 -> 2022.03.31-20.00.20
+Date: Fri, 01 Apr 2022 14:12:04 +0000
+Message-ID: <166823.r928991581@nixpkgs.nixlore.dev>
+In-Reply-To: <166823@nixpkgs.nixlore.dev>
+References: <166823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166587#issuecomment-1085947858
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166823#pullrequestreview-928991581
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda https://github.com/NixOS/nixpkgs/pull/166825
+Approved.
+
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
