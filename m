@@ -1,63 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.libthumbor: disable on older Python releases
-Date: Fri, 01 Apr 2022 11:50:55 +0000
-Message-ID: <166806.patch.af09feefd543@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.libthumbor: add missing input
+Date: Fri, 01 Apr 2022 11:50:56 +0000
+Message-ID: <166806.patch.00b41eee6bf6@nixpkgs.nixlore.dev>
 In-Reply-To: <166806@nixpkgs.nixlore.dev>
 References: <166806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166806/commits/af09feefd543087646128c196c3a805c614a7d99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166806/commits/00b41eee6bf6cf05390b46ad6c811cba91fafe1f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add pythonImportsCheck
 ---
- .../python-modules/libthumbor/default.nix     | 23 +++++++++++++++----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/libthumbor/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/libthumbor/default.nix b/pkgs/development/python-modules/libthumbor/default.nix
-index 1565b4da9e5b..2d953d863de1 100644
+index 2d953d863de1..0fdb4c4fab94 100644
 --- a/pkgs/development/python-modules/libthumbor/default.nix
 +++ b/pkgs/development/python-modules/libthumbor/default.nix
-@@ -9,21 +9,34 @@
+@@ -4,6 +4,7 @@
+ , django
+ , six
+ , pycrypto
++, pythonOlder
+ }:
+ 
  buildPythonPackage rec {
-   pname = "libthumbor";
-   version = "2.0.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-1PsiFZrTDVQqy8A3nkaM5LdPiBoriRgHkklTOiczN+g=";
-+    hash = "sha256-1PsiFZrTDVQqy8A3nkaM5LdPiBoriRgHkklTOiczN+g=";
+@@ -19,7 +20,7 @@ buildPythonPackage rec {
    };
  
--  buildInputs = [ django ];
--  propagatedBuildInputs = [ six pycrypto ];
-+  buildInputs = [
-+    django 
-+  ];
-+
-+  propagatedBuildInputs = [
-+    six
-+    pycrypto
-+  ];
+   buildInputs = [
+-    django 
++    django
+   ];
  
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "libthumbor"
-+  ];
-+
-   meta = with lib; {
--    description = "libthumbor is the python extension to thumbor";
-+    description = "Python extension to thumbor";
-     homepage = "https://github.com/heynemann/libthumbor";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
--
- }
+   propagatedBuildInputs = [
