@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 1.0.3 -> 1.0.4
-Date: Fri, 01 Apr 2022 15:48:25 +0000
-Message-ID: <166791.merged.1648828105@nixpkgs.nixlore.dev>
-In-Reply-To: <166791@nixpkgs.nixlore.dev>
-References: <166791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] GNOME Flashback: unbreak & gnome.gnome-bluetooth_1_0: init at 3.34.5
+Date: Fri, 01 Apr 2022 15:50:37 +0000
+Message-ID: <166569.merged.1648828237@nixpkgs.nixlore.dev>
+In-Reply-To: <166569@nixpkgs.nixlore.dev>
+References: <166569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166791
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166569
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a9ea69734c431b76d4e1381ba8603edaf05c7ee.
+Merged into master as 3c583c82265afacddefd4a985409e1301f580e7a.
