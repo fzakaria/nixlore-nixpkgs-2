@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] boost17x: 1.77 -> 1.78
-Date: Fri, 01 Apr 2022 19:11:35 +0000
-Message-ID: <166445.c1086240794@nixpkgs.nixlore.dev>
-In-Reply-To: <166445@nixpkgs.nixlore.dev>
-References: <166445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arcanist: add missing deps
+Date: Fri, 01 Apr 2022 19:38:55 +0000
+Message-ID: <166554.merged.1648841935@nixpkgs.nixlore.dev>
+In-Reply-To: <166554@nixpkgs.nixlore.dev>
+References: <166554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166445#issuecomment-1086240794
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166554
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! The commit messages should follow the pattern [outlined here](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes). I know it's kind of pedantic, but it makes commit logs easier to read IMO.
+Merged into master as da3204266c9c5feed9b3973d5e76bea4d0fd4c2d.
