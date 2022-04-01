@@ -1,28 +1,26 @@
-From: "mannp" <mannp@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cryptomator: 1.5.15 -> 1.6.7
-Date: Fri, 01 Apr 2022 08:43:40 +0000
-Message-ID: <160628.c1085619716@nixpkgs.nixlore.dev>
-In-Reply-To: <160628@nixpkgs.nixlore.dev>
-References: <160628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: allow webDomain option
+Date: Fri, 01 Apr 2022 09:59:18 +0000
+Message-ID: <160916.rc840427257@nixpkgs.nixlore.dev>
+In-Reply-To: <160916.patch.289da081d797@nixpkgs.nixlore.dev>
+References: <160916@nixpkgs.nixlore.dev> <160916.patch.289da081d797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160628#issuecomment-1085619716
-X-GitHub-Login: mannp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160916#discussion_r840427257
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bachp many thanks for the update 👍🏻 wanted to report my version number is showing as 'Snapshot' and I have lost my icon in gnome....as well as the gnome application name showing as 'java' rather than cryptomator.
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -215,6 +216,25 @@ in {
+>          type = lib.types.str;
+>        };
+>  
+> +      webDomain = lib.mkOption {
+> +        description = ''
+> +          You can use this option if you want the Mastodon username domain part to
 
-I am not sure how to check the GUI version outside of the 'snapshot' to know which version I am actually using.
+The [docs](https://docs.joinmastodon.org/admin/config/#web-domain) mention that one should never change this setting for a running server. I think we should reflect that in our documentation of the option.
 
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.16.18, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"home-manager, nixos, nixos-unstable-small"`
- - channels(local): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+All in all I'm somewhat hesitant of adding this option. Wouldn't it be better to just allow people to add attributes to `env`? This way people would have to read the official docs and really know what they are doing.
