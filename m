@@ -1,27 +1,21 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "Tenzer" <Tenzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] graalvmXX-ce: new update script & init on aarch64-darwin
-Date: Fri, 01 Apr 2022 12:28:50 +0000
-Message-ID: <166537.rc840537818@nixpkgs.nixlore.dev>
-In-Reply-To: <166537.rc840020339@nixpkgs.nixlore.dev>
-References: <166537@nixpkgs.nixlore.dev> <166537.rc840020339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add block size to dd command
+Date: Fri, 01 Apr 2022 12:29:33 +0000
+Message-ID: <166461.c1085839087@nixpkgs.nixlore.dev>
+In-Reply-To: <166461@nixpkgs.nixlore.dev>
+References: <166461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166537#discussion_r840537818
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166461#issuecomment-1085839087
+X-GitHub-Login: Tenzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/community-edition/update.nix b/pkgs/development/compilers/graalvm/community-edition/update.nix
-> @@ -0,0 +1,217 @@
-> [...]
-> +  "platform/arch2": {
-> +  ...
-> +  }
-> +  }
-> +*/
-> +
-> +let
-> +  productJavaVersionGraalVersionSep = "|";
+Did you check the manual on macOS? I guess that's where this is relevant.
 
-Good point, I named it just `separator`.
+`man dd` on a macOS 12.3 machine says:
+
+> Where sizes or speed are specified, a decimal, octal, or hexadecimal number of bytes is expected.  If the number ends with a “b”, “k”, “m”, “g”, “t”, “p”, or “w”, the number is multiplied by 512, 1024 (1K), 1048576 (1M), 1073741824 (1G), 1099511627776 (1T), 1125899906842624 (1P) or the number of bytes in an integer, respectively.  Two or more numbers may be separated by an “x” to indicate a product.
+
+It works with either uppercase or lowercase though, so I can still change it if you'd like.
