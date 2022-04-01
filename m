@@ -1,15 +1,17 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: mark versions <= 14 as EOL
-Date: Fri, 01 Apr 2022 14:49:17 +0000
-Message-ID: <166825.merged.1648824557@nixpkgs.nixlore.dev>
-In-Reply-To: <166825@nixpkgs.nixlore.dev>
-References: <166825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electron_17: 17.1.2 -> 17.3.1, electron_16: 16.1.0 -> 16.2.1, electron_15: 15.4.1 -> 15.5.1, electron_14: 14.2.7 -> 14.2.9 (EOL)
+Date: Fri, 01 Apr 2022 14:50:35 +0000
+Message-ID: <166587.c1085994946@nixpkgs.nixlore.dev>
+In-Reply-To: <166587@nixpkgs.nixlore.dev>
+References: <166587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166587#issuecomment-1085994946
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aefc8a3c3b48318ab18a7ff740478d7c7ee0823c.
+> @dotlambda #166825
+
+Merged and added to the backport PR https://github.com/NixOS/nixpkgs/pull/166783
