@@ -1,51 +1,110 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos: maestral and maestral-gui tests
-Date: Fri, 01 Apr 2022 02:46:34 +0000
-Message-ID: <166748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos: add maestral tests
+Date: Fri, 01 Apr 2022 02:46:35 +0000
+Message-ID: <166748.patch.222fc09939a0@nixpkgs.nixlore.dev>
+In-Reply-To: <166748@nixpkgs.nixlore.dev>
+References: <166748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166748/commits/222fc09939a0cb5848a3df229b65ee26cba5b6d2
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add testing framework for maestral.
-- nixos: add maestral tests
-- maestral: add NixOS tests
-
-Upstream has moved to Qt6 and will only be supporting Qt5 via a compatibility
-layer with no testing by upstream on Qt5, so ensure that both CLI and GUI
-versions of maestral actually run.
-
-We don't have a NixOS module for maestral, so the tests implement the module
-logic which is a bit of a code smell and should be refactored if we get a proper
-NixOS module. We may not though as this really belongs in home-manager IMHO.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166748
-base-commit: 8dc7ebc9cb2b36d285e8c1a406312027cab5855f
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/maestral.nix  | 72 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 nixos/tests/maestral.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ab6906cd24e2..0f7542996a8c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -281,6 +281,7 @@ in
+   #logstash = handleTest ./logstash.nix {};
+   lorri = handleTest ./lorri/default.nix {};
+   maddy = handleTest ./maddy.nix {};
++  maestral = handleTest ./maestral.nix {};
+   magic-wormhole-mailbox-server = handleTest ./magic-wormhole-mailbox-server.nix {};
+   magnetico = handleTest ./magnetico.nix {};
+   mailcatcher = handleTest ./mailcatcher.nix {};
+diff --git a/nixos/tests/maestral.nix b/nixos/tests/maestral.nix
+new file mode 100644
+index 000000000000..ba2e0b2f3baa
+--- /dev/null
++++ b/nixos/tests/maestral.nix
+@@ -0,0 +1,72 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "maestral";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ peterhoeg ];
++  };
++
++  nodes =
++    let
++      common = attrs:
++        pkgs.lib.recursiveUpdate
++          {
++            imports = [ ./common/user-account.nix ];
++            systemd.user.services.maestral = {
++              description = "Maestral Dropbox Client";
++              serviceConfig.Type = "exec";
++            };
++          }
++          attrs;
++
++    in
++    {
++      cli = { ... }: common {
++        systemd.user.services.maestral = {
++          wantedBy = [ "default.target" ];
++          serviceConfig.ExecStart = "${pkgs.maestral}/bin/maestral start --foreground";
++        };
++      };
++
++      gui = { ... }: common {
++        services.xserver = {
++          enable = true;
++          displayManager.sddm.enable = true;
++          displayManager.defaultSession = "plasma";
++          desktopManager.plasma5.enable = true;
++          desktopManager.plasma5.runUsingSystemd = true;
++          displayManager.autoLogin = {
++            enable = true;
++            user = "alice";
++          };
++        };
++
++        systemd.user.services = {
++          maestral = {
++            wantedBy = [ "graphical-session.target" ];
++            serviceConfig.ExecStart = "${pkgs.maestral-gui}/bin/maestral_qt";
++          };
++          # PowerDevil doesn't like our VM
++          plasma-powerdevil.enable = false;
++        };
++      };
++    };
++
++  testScript = { nodes, ... }:
++    let
++      user = nodes.cli.config.users.users.alice;
++    in
++    ''
++      start_all()
++
++      with subtest("CLI"):
++        # we need SOME way to give the user an active login session
++        cli.execute("loginctl enable-linger ${user.name}")
++        cli.systemctl("start user@${toString user.uid}")
++        cli.wait_for_unit("maestral.service", "${user.name}")
++
++      with subtest("GUI"):
++        gui.wait_for_x()
++        gui.succeed("xauth merge ${user.home}/.Xauthority")
++        gui.wait_for_window("^Desktop ")
++        gui.wait_for_unit("maestral.service", "${user.name}")
++    '';
++})
