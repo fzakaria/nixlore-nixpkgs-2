@@ -1,36 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.libthumbor: 2.0.1 -> 2.0.2
-Date: Fri, 01 Apr 2022 11:50:54 +0000
-Message-ID: <166806.patch.f7e7f925ec4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.libthumbor: disable on older Python releases
+Date: Fri, 01 Apr 2022 11:50:55 +0000
+Message-ID: <166806.patch.af09feefd543@nixpkgs.nixlore.dev>
 In-Reply-To: <166806@nixpkgs.nixlore.dev>
 References: <166806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166806/commits/f7e7f925ec4ec91ac03c88c1bd1e83ab8e715054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166806/commits/af09feefd543087646128c196c3a805c614a7d99
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+add pythonImportsCheck
 ---
- pkgs/development/python-modules/libthumbor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/libthumbor/default.nix     | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/libthumbor/default.nix b/pkgs/development/python-modules/libthumbor/default.nix
-index c3d8ec9526ff..1565b4da9e5b 100644
+index 1565b4da9e5b..2d953d863de1 100644
 --- a/pkgs/development/python-modules/libthumbor/default.nix
 +++ b/pkgs/development/python-modules/libthumbor/default.nix
-@@ -8,11 +8,11 @@
- 
+@@ -9,21 +9,34 @@
  buildPythonPackage rec {
    pname = "libthumbor";
--  version = "2.0.1";
-+  version = "2.0.2";
+   version = "2.0.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ed4fe5f27f8f90e7285b7e6dce99c1b67d43a140bf370e989080b43d80ce25f0";
-+    sha256 = "sha256-1PsiFZrTDVQqy8A3nkaM5LdPiBoriRgHkklTOiczN+g=";
+-    sha256 = "sha256-1PsiFZrTDVQqy8A3nkaM5LdPiBoriRgHkklTOiczN+g=";
++    hash = "sha256-1PsiFZrTDVQqy8A3nkaM5LdPiBoriRgHkklTOiczN+g=";
    };
  
-   buildInputs = [ django ];
+-  buildInputs = [ django ];
+-  propagatedBuildInputs = [ six pycrypto ];
++  buildInputs = [
++    django 
++  ];
++
++  propagatedBuildInputs = [
++    six
++    pycrypto
++  ];
+ 
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "libthumbor"
++  ];
++
+   meta = with lib; {
+-    description = "libthumbor is the python extension to thumbor";
++    description = "Python extension to thumbor";
+     homepage = "https://github.com/heynemann/libthumbor";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+-
+ }
