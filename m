@@ -1,56 +1,40 @@
-From: "jkozak" <jkozak@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Clarify that nixos-rebuild's --target-host doesn't cause cross compilation
-Date: Fri, 01 Apr 2022 17:07:33 +0000
-Message-ID: <166838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apfsprogs: unstable-2021-10-26 -> unstable-2022-02-23
+Date: Fri, 01 Apr 2022 17:09:05 +0000
+Message-ID: <166839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166838
-X-GitHub-Login: jkozak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166839
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Trying to use `nixos-rebuild` with `--target-host` to install onto a remote host.  Fails at what I think is the last hurdle.
+###### Description of changes
+This update only adds a single commit: https://github.com/linux-apfs/apfsprogs/commit/5bce5c7f42843dfbbed90767640e748062e23dd2.
 
-Here's the end of the output:
-```console
-copying path '/nix/store/y4wx0h1vad0k20njmhxr6s0i3bx8hy7y-system-units' to 'ssh://root@standus'...
-copying path '/nix/store/6f97przhzd9l3p4xciqlmmgi0mhk8gv2-user-units' to 'ssh://root@standus'...
-copying path '/nix/store/mr72r6vr69gncnn3p86504135c3k6s4p-etc' to 'ssh://root@standus'...
-copying path '/nix/store/qdd3z2mwkyb9mmqchhsb3k696wbk8sb5-nixos-system-standus-21.11.336755.efea022d6fe' to 'ssh://root@standus'...
-/nix/store/qdd3z2mwkyb9mmqchhsb3k696wbk8sb5-nixos-system-standus-21.11.336755.efea022d6fe/bin/switch-to-configuration: line 3: use: command not found
-/nix/store/qdd3z2mwkyb9mmqchhsb3k696wbk8sb5-nixos-system-standus-21.11.336755.efea022d6fe/bin/switch-to-configuration: line 4: use: command not found
-/nix/store/qdd3z2mwkyb9mmqchhsb3k696wbk8sb5-nixos-system-standus-21.11.336755.efea022d6fe/bin/switch-to-configuration: line 5: syntax error near unexpected token `('
-/nix/store/qdd3z2mwkyb9mmqchhsb3k696wbk8sb5-nixos-system-standus-21.11.336755.efea022d6fe/bin/switch-to-configuration: line 5: `use File::Path qw(make_path);'
-warning: error(s) occurred while switching to the new configuration
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-`NIXOS_CONFIG=<cfg> nixos-rebuild --target-host root@host switch`
+###### Things done
 
-### Expected behavior
-New system installed on remote machine.
-
-### Additional context
-Command was run on a x86-64, target host is an i686.
-
-Trying to do this, I had previously encountered bug #159082 which I worked around as I described in that issue.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-jia:~/nixos$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.182, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.336755.efea022d6fe, nixos-unstable-22.05pre358986.062a0c5437b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166838
+GitHub: https://github.com/NixOS/nixpkgs/pull/166839
+base-commit: 0b1a2907d63c740abfb7c954a7aade2d38a1d490
