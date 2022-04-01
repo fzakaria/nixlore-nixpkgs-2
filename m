@@ -1,110 +1,78 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos: add maestral tests
-Date: Fri, 01 Apr 2022 02:46:35 +0000
-Message-ID: <166748.patch.222fc09939a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maestral: add NixOS tests
+Date: Fri, 01 Apr 2022 02:46:36 +0000
+Message-ID: <166748.patch.c6411d3f5aeb@nixpkgs.nixlore.dev>
 In-Reply-To: <166748@nixpkgs.nixlore.dev>
 References: <166748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166748/commits/222fc09939a0cb5848a3df229b65ee26cba5b6d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166748/commits/c6411d3f5aeb9f417468e66598d96f1290a3c0cc
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/maestral.nix  | 72 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 73 insertions(+)
- create mode 100644 nixos/tests/maestral.nix
+ .../networking/maestral-qt/default.nix         |  3 +++
+ .../python-modules/maestral/default.nix        | 18 +++++++++++++++++-
+ 2 files changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index ab6906cd24e2..0f7542996a8c 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -281,6 +281,7 @@ in
-   #logstash = handleTest ./logstash.nix {};
-   lorri = handleTest ./lorri/default.nix {};
-   maddy = handleTest ./maddy.nix {};
-+  maestral = handleTest ./maestral.nix {};
-   magic-wormhole-mailbox-server = handleTest ./magic-wormhole-mailbox-server.nix {};
-   magnetico = handleTest ./magnetico.nix {};
-   mailcatcher = handleTest ./mailcatcher.nix {};
-diff --git a/nixos/tests/maestral.nix b/nixos/tests/maestral.nix
-new file mode 100644
-index 000000000000..ba2e0b2f3baa
---- /dev/null
-+++ b/nixos/tests/maestral.nix
-@@ -0,0 +1,72 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "maestral";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ peterhoeg ];
-+  };
+diff --git a/pkgs/applications/networking/maestral-qt/default.nix b/pkgs/applications/networking/maestral-qt/default.nix
+index 2f0f3bd74ff1..9b87073f3f41 100644
+--- a/pkgs/applications/networking/maestral-qt/default.nix
++++ b/pkgs/applications/networking/maestral-qt/default.nix
+@@ -2,6 +2,7 @@
+ , fetchFromGitHub
+ , python3
+ , wrapQtAppsHook
++, nixosTests
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -44,6 +45,8 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   pythonImportsCheck = [ "maestral_qt" ];
+ 
++  passthru.tests.maestral = nixosTests.maestral;
 +
-+  nodes =
-+    let
-+      common = attrs:
-+        pkgs.lib.recursiveUpdate
-+          {
-+            imports = [ ./common/user-account.nix ];
-+            systemd.user.services.maestral = {
-+              description = "Maestral Dropbox Client";
-+              serviceConfig.Type = "exec";
-+            };
-+          }
-+          attrs;
+   meta = with lib; {
+     description = "GUI front-end for maestral (an open-source Dropbox client) for Linux";
+     license = licenses.mit;
+diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
+index ccbd70ff48e3..63cb8db5fd46 100644
+--- a/pkgs/development/python-modules/maestral/default.nix
++++ b/pkgs/development/python-modules/maestral/default.nix
+@@ -3,9 +3,23 @@
+ , fetchFromGitHub
+ , pythonOlder
+ , python
+-, click, desktop-notifier, dropbox, fasteners, keyring, keyrings-alt, packaging, pathspec, Pyro5, requests, setuptools, sdnotify, survey, watchdog
++, click
++, desktop-notifier
++, dropbox
++, fasteners
++, keyring
++, keyrings-alt
++, packaging
++, pathspec
++, Pyro5
++, requests
++, setuptools
++, sdnotify
++, survey
++, watchdog
+ , importlib-metadata
+ , pytestCheckHook
++, nixosTests
+ }:
+ 
+ buildPythonPackage rec {
+@@ -66,6 +80,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "maestral" ];
+ 
++  passthru.tests.maestral = nixosTests.maestral;
 +
-+    in
-+    {
-+      cli = { ... }: common {
-+        systemd.user.services.maestral = {
-+          wantedBy = [ "default.target" ];
-+          serviceConfig.ExecStart = "${pkgs.maestral}/bin/maestral start --foreground";
-+        };
-+      };
-+
-+      gui = { ... }: common {
-+        services.xserver = {
-+          enable = true;
-+          displayManager.sddm.enable = true;
-+          displayManager.defaultSession = "plasma";
-+          desktopManager.plasma5.enable = true;
-+          desktopManager.plasma5.runUsingSystemd = true;
-+          displayManager.autoLogin = {
-+            enable = true;
-+            user = "alice";
-+          };
-+        };
-+
-+        systemd.user.services = {
-+          maestral = {
-+            wantedBy = [ "graphical-session.target" ];
-+            serviceConfig.ExecStart = "${pkgs.maestral-gui}/bin/maestral_qt";
-+          };
-+          # PowerDevil doesn't like our VM
-+          plasma-powerdevil.enable = false;
-+        };
-+      };
-+    };
-+
-+  testScript = { nodes, ... }:
-+    let
-+      user = nodes.cli.config.users.users.alice;
-+    in
-+    ''
-+      start_all()
-+
-+      with subtest("CLI"):
-+        # we need SOME way to give the user an active login session
-+        cli.execute("loginctl enable-linger ${user.name}")
-+        cli.systemctl("start user@${toString user.uid}")
-+        cli.wait_for_unit("maestral.service", "${user.name}")
-+
-+      with subtest("GUI"):
-+        gui.wait_for_x()
-+        gui.succeed("xauth merge ${user.home}/.Xauthority")
-+        gui.wait_for_window("^Desktop ")
-+        gui.wait_for_unit("maestral.service", "${user.name}")
-+    '';
-+})
+   meta = with lib; {
+     description = "Open-source Dropbox client for macOS and Linux";
+     license = licenses.mit;
