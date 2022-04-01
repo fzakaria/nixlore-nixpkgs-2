@@ -1,27 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "booniepepper" <booniepepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytorchWithCuda: consistent cuda
-Date: Fri, 01 Apr 2022 08:28:56 +0000
-Message-ID: <166734.rc840355412@nixpkgs.nixlore.dev>
-In-Reply-To: <166734.rc840178840@nixpkgs.nixlore.dev>
-References: <166734@nixpkgs.nixlore.dev> <166734.rc840178840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaru-theme: 22.04.2 -> 22.04.3.1
+Date: Fri, 01 Apr 2022 08:29:16 +0000
+Message-ID: <166589.r928597032@nixpkgs.nixlore.dev>
+In-Reply-To: <166589@nixpkgs.nixlore.dev>
+References: <166589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166734#discussion_r840355412
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166589#pullrequestreview-928597032
+X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8360,9 +8360,17 @@ in {
-> [...]
->  
-> -  pytorch = callPackage ../development/python-modules/pytorch {
-> -    cudaSupport = pkgs.config.cudaSupport or false;
-> -  };
-> +  pytorch =
-> +    let
-> +      cudnn = pkgs.cudnn_8_3_cudatoolkit_11;
-> +      cudatoolkit = cudnn.cudatoolkit;
+Approved.
 
-Check out the diff in https://github.com/NixOS/nixpkgs/pull/166784
+Reviewed-by: booniepepper <booniepepper@users.noreply.github.com>
