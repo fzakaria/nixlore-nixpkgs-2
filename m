@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.glean-parser: 5.1.0 -> 5.1.1
-Date: Fri, 01 Apr 2022 15:51:05 +0000
-Message-ID: <166785.r929129358@nixpkgs.nixlore.dev>
-In-Reply-To: <166785@nixpkgs.nixlore.dev>
-References: <166785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: print the time the phase took if it was longer than 30s
+Date: Fri, 01 Apr 2022 15:51:11 +0000
+Message-ID: <166827.c1086069664@nixpkgs.nixlore.dev>
+In-Reply-To: <166827@nixpkgs.nixlore.dev>
+References: <166827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166785#pullrequestreview-929129358
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166827#issuecomment-1086069664
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Is it intended that there's newlines?
 
-Change looks good to me.
+```
+gettext> configurePhase completed in 1 minutes
+gettext> 41 seconds
+```
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Seems to work though, so that's already looking good. Implementation seems quite straightforward to me.
