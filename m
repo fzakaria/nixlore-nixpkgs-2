@@ -1,46 +1,77 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "hqurve" <hqurve@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Space cadet pinball: fix non-darwin builds
-Date: Fri, 01 Apr 2022 11:51:07 +0000
-Message-ID: <166807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "space-cadet-pinball: fix darwin build"
+Date: Fri, 01 Apr 2022 11:51:08 +0000
+Message-ID: <166807.patch.00bbc3f18e95@nixpkgs.nixlore.dev>
+In-Reply-To: <166807@nixpkgs.nixlore.dev>
+References: <166807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166807/commits/00bbc3f18e95e69b579594a3f022cc0bce42d11e
 X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Refactor changes made in https://github.com/NixOS/nixpkgs/pull/166506 to be compatible with non-darwin systems.
-
-The custom installPhase works on linux and hence I expect it to also work on darwin. This custom installphase is needed since the darwin is specifically excluded from the cmakeLists install https://github.com/k4zmu2a/SpaceCadetPinball/blob/0f88e43ba261bc21fa5c3ef9d44969a2a079d0de/CMakeLists.txt#L221
-However, I believe we should keep the install phase which uses cmake since it also installs icons and desktop files which are useful for linux users.
-
-Also, I'm unsure if to squash both commits into one.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit d066c1229893851c997d2b79b5747d09ff4c0b8e.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166807
-base-commit: e741da0bc838a40f81ff48c0eb491932468cc563
+ pkgs/games/space-cadet-pinball/default.nix | 13 +++----------
+ pkgs/top-level/all-packages.nix            |  4 +---
+ 2 files changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/games/space-cadet-pinball/default.nix b/pkgs/games/space-cadet-pinball/default.nix
+index 31df5377f1d3..312b2e32823b 100644
+--- a/pkgs/games/space-cadet-pinball/default.nix
++++ b/pkgs/games/space-cadet-pinball/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, fetchzip
+-, cmake, SDL2, SDL2_mixer, Cocoa
++, cmake, SDL2, SDL2_mixer
+ , unrar-wrapper, makeWrapper
+ , fetchpatch
+ }:
+@@ -38,21 +38,15 @@ stdenv.mkDerivation rec {
+     SDL2_mixer
+     cmake
+     makeWrapper
+-    Cocoa
+   ];
+ 
+-  preBuild = ''
++  postInstall = ''
+     mkdir -p $out/lib/SpaceCadetPinball
+-    mkdir -p $out/bin
+-  '';
+-
+-  installPhase = ''
+     install ${assets}/*.{DAT,DOC,MID,BMP,INF} ${assets}/Sounds/*.WAV $out/lib/SpaceCadetPinball
+ 
+     # Assets are loaded from the directory of the program is stored in
+     # https://github.com/k4zmu2a/SpaceCadetPinball/blob/de13d4e326b2dfa8e6dfb59815c0a8b9657f942d/SpaceCadetPinball/winmain.cpp#L119
+-    cp ../bin/SpaceCadetPinball $out/bin
+-    cp $out/bin/SpaceCadetPinball $out/lib/SpaceCadetPinball
++    mv $out/bin/SpaceCadetPinball $out/lib/SpaceCadetPinball
+     makeWrapper $out/lib/SpaceCadetPinball/SpaceCadetPinball $out/bin/SpaceCadetPinball
+   '';
+ 
+@@ -63,6 +57,5 @@ stdenv.mkDerivation rec {
+     license = with licenses; [ unfree mit ];
+     maintainers = [ maintainers.hqurve ];
+     platforms = platforms.all;
+-    mainProgram = "SpaceCadetPinball";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7f0d13a25e9c..7fa2d5eb471a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31682,9 +31682,7 @@ with pkgs;
+ 
+   rrootage = callPackage ../games/rrootage { };
+ 
+-  space-cadet-pinball = callPackage ../games/space-cadet-pinball {
+-    inherit (darwin.apple_sdk.frameworks) Cocoa;
+-  };
++  space-cadet-pinball = callPackage ../games/space-cadet-pinball { };
+ 
+   starsector = callPackage ../games/starsector {
+     openjdk = openjdk8;
