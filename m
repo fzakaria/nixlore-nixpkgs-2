@@ -1,58 +1,42 @@
-From: "arriven" <arriven@users.noreply.github.com>
+From: "B4rc1" <B4rc1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: golangci-lint not working with go1.18
-Date: Fri, 01 Apr 2022 10:11:55 +0000
-Message-ID: <166700.c1085714627@nixpkgs.nixlore.dev>
-In-Reply-To: <166700@nixpkgs.nixlore.dev>
-References: <166700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailspring: 1.9.2 -> 1.10.2
+Date: Fri, 01 Apr 2022 10:15:08 +0000
+Message-ID: <166798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166700#issuecomment-1085714627
-X-GitHub-Login: arriven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166798
+X-GitHub-Login: B4rc1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, found how to fix it locally but I'll prepare a PR to bump go version used to build it pretty soon (as soon as I finish cloning nixpkgs)
+###### Description of changes
 
-for those struggling like me you can just import following nix derivation instead of the package (a bit hacky but does the job):
-```nix
-with import <nixpkgs>{};
+https://github.com/Foundry376/Mailspring/releases
 
-buildGo118Module rec {
-  pname = "golangci-lint";
-  version = "1.45.2";
+###### Things done
 
-  src = fetchFromGitHub {
-    owner = "golangci";
-    repo = "golangci-lint";
-    rev = "v${version}";
-    sha256 = "sha256-Mr45nJbpyzxo0ZPwx22JW2WrjyjI9FPpl+gZ7NIc6WQ=";
-  };
 
-  vendorSha256 = "sha256-pcbKg1ePN8pObS9EzP3QYjtaty27L9sroKUs/qEPtJo=";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  doCheck = false;
-
-  subPackages = [ "cmd/golangci-lint" ];
-
-  nativeBuildInputs = [ installShellFiles ];
-
-  ldflags = [
-    "-s" "-w" "-X main.version=${version}" "-X main.commit=v${version}" "-X main.date=19700101-00:00:00"
-  ];
-
-  postInstall = ''
-    for shell in bash zsh fish; do
-      HOME=$TMPDIR $out/bin/golangci-lint completion $shell > golangci-lint.$shell
-      installShellCompletion golangci-lint.$shell
-    done
-  '';
-
-  meta = with lib; {
-    description = "Fast linters Runner for Go";
-    homepage = "https://golangci-lint.run/";
-    license = licenses.gpl3Plus;
-    maintainers = with maintainers; [ anpryl manveru mic92 ];
-  };
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166798
+base-commit: 18f19c2bb896bdcc405f912216530f58e5ac92be
