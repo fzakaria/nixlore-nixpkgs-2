@@ -1,15 +1,25 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] tree-wide: fix unused installCheckPhase's (or be explicit about disabling them)
-Date: Fri, 01 Apr 2022 13:44:01 +0000
-Message-ID: <166730.c1085919499@nixpkgs.nixlore.dev>
-In-Reply-To: <166730@nixpkgs.nixlore.dev>
-References: <166730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fix `pytorchWithCuda`, fix `cupy`, upgrade `cudnn`
+Date: Fri, 01 Apr 2022 14:00:31 +0000
+Message-ID: <166784.c1085939675@nixpkgs.nixlore.dev>
+In-Reply-To: <166784@nixpkgs.nixlore.dev>
+References: <166784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166730#issuecomment-1085919499
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166784#issuecomment-1085939675
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Absolutely! Definitely think this would be good for lint-y tools (was wondering the same while going through this haha).  cc https://github.com/jtojnar/nixpkgs-hammering as another candidate maybe :).  I think same goes for checkPhase/doCheck(/checkTarget/checkInputs)?  Ideally filtering out places where it's explicitly disabled in the expression, or to be robust in various language mkDerivation wrappers/builders.  But yes that would be great! :)
+Breaks torchvision:
+
+https://hercules-ci.com/github/SomeoneSerge/nixpkgs-unfree/jobs/121
+
+```
+/utils/cpp_extension.py", line 781, in _check_cuda_version
+    raise RuntimeError(CUDA_MISMATCH_MESSAGE.format(cuda_str_version, torch.version.cuda))
+RuntimeError: 
+The detected CUDA version (11.5) mismatches the version that was used to compile
+PyTorch (10.2). Please make sure to use the same CUDA versions.
+```
