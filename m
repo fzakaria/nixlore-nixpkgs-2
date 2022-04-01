@@ -1,17 +1,15 @@
-From: "tboerger" <tboerger@users.noreply.github.com>
+From: "szhorvat" <szhorvat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ansible-later: 2.0.8 -> 2.0.9
-Date: Fri, 01 Apr 2022 07:15:57 +0000
-Message-ID: <166739.r928521749@nixpkgs.nixlore.dev>
-In-Reply-To: <166739@nixpkgs.nixlore.dev>
-References: <166739@nixpkgs.nixlore.dev>
+Subject: Re: Feedback regarding igraph package
+Date: Fri, 01 Apr 2022 07:18:17 +0000
+Message-ID: <166573.c1085523128@nixpkgs.nixlore.dev>
+In-Reply-To: <166573@nixpkgs.nixlore.dev>
+References: <166573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166739#pullrequestreview-928521749
-X-GitHub-Login: tboerger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166573#issuecomment-1085523128
+X-GitHub-Login: szhorvat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tboerger <tboerger@users.noreply.github.com>
+Yes. `OFF` means disabled, no risk of error. `AUTO` means enabled if available, no risk of error. `ON` means enabled unconditionally, error if unsupported.
