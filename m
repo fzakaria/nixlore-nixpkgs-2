@@ -1,20 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/12]_firefox:_spring_cleaning_=F0=9F=A6=8A?=
-Date: Fri, 01 Apr 2022 11:23:05 +0000
-Message-ID: <165161.c1085780360@nixpkgs.nixlore.dev>
-In-Reply-To: <165161@nixpkgs.nixlore.dev>
-References: <165161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Document `_module.args`
+Date: Fri, 01 Apr 2022 11:29:20 +0000
+Message-ID: <165540.c1085785830@nixpkgs.nixlore.dev>
+In-Reply-To: <165540@nixpkgs.nixlore.dev>
+References: <165540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165161#issuecomment-1085780360
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165540#issuecomment-1085785830
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well in that case it's up to the users of the overlay to not expect an overlay to be stable when combined with an *unstable* channel.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Updates will continue be backported but things like this cleaning won't.
-
-We should be mindful of others when making changes but not to the point where we should "worry" about making breaking changes.  
-This is explicitly *unstable*; breaking changes are expected and encouraged.
+https://discourse.nixos.org/t/tweag-nix-dev-update-27/18433/1
