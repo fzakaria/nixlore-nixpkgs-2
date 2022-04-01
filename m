@@ -1,36 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.cloudflare: 2.8.15 -> 2.9.8
-Date: Fri, 01 Apr 2022 04:33:30 +0000
-Message-ID: <166760.patch.569cdd47faef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cloudflare: disable on older Python releases
+Date: Fri, 01 Apr 2022 04:33:31 +0000
+Message-ID: <166760.patch.b85bfe9989ab@nixpkgs.nixlore.dev>
 In-Reply-To: <166760@nixpkgs.nixlore.dev>
 References: <166760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166760/commits/569cdd47faeff2f2f0f416e9977e178b1b81af56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166760/commits/b85bfe9989ab44301d93d3eaecc090bc669c6a7c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cloudflare/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/cloudflare/default.nix           | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cloudflare/default.nix b/pkgs/development/python-modules/cloudflare/default.nix
-index 39e3fe9d84cb..faeb5b511451 100644
+index faeb5b511451..b4ceb96ebb55 100644
 --- a/pkgs/development/python-modules/cloudflare/default.nix
 +++ b/pkgs/development/python-modules/cloudflare/default.nix
-@@ -11,11 +11,11 @@
+@@ -7,15 +7,19 @@
+ , future
+ , pyyaml
+ , jsonlines
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "cloudflare";
--  version = "2.8.15";
-+  version = "2.9.8";
+   version = "2.9.8";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1f47bd324f80e91487dea2c79be934b1dc612bcfa63e784dcf74c6a2f52a41cc";
-+    sha256 = "sha256-rIIzwsGQidTRqE0eba7X/xicsMtWPxZ2PCGr6OUy+7U=";
+-    sha256 = "sha256-rIIzwsGQidTRqE0eba7X/xicsMtWPxZ2PCGr6OUy+7U=";
++    hash = "sha256-rIIzwsGQidTRqE0eba7X/xicsMtWPxZ2PCGr6OUy+7U=";
    };
  
    propagatedBuildInputs = [
+@@ -29,12 +33,15 @@ buildPythonPackage rec {
+ 
+   # no tests associated with package
+   doCheck = false;
+-  pythonImportsCheck = [ "CloudFlare" ];
++
++  pythonImportsCheck = [
++    "CloudFlare"
++  ];
+ 
+   meta = with lib; {
+     description = "Python wrapper for the Cloudflare v4 API";
+     homepage = "https://github.com/cloudflare/python-cloudflare";
+     license = licenses.mit;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
