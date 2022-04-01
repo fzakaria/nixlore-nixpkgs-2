@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.treex` build failure on x86_64-linux as of `70aa8d9e`
-Date: Thu, 31 Mar 2022 07:13:49 +0000
-Message-ID: <159455.closed.1648710829@nixpkgs.nixlore.dev>
-In-Reply-To: <159455@nixpkgs.nixlore.dev>
-References: <159455@nixpkgs.nixlore.dev>
+Subject: Re: Discord renders a black window on Wayland
+Date: Fri, 01 Apr 2022 08:07:41 +0000
+Message-ID: <159267.c1085569117@nixpkgs.nixlore.dev>
+In-Reply-To: <159267@nixpkgs.nixlore.dev>
+References: <159267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159455
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159267#issuecomment-1085569117
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Electron 17.3.1 with the upstream fix has been released. I guess we need to wait until Discord upgrades their Electron version.
