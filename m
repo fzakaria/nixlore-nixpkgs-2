@@ -1,72 +1,40 @@
-From: "hqurve" <hqurve@outlook.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] space-cadet-pinball: reimplement fix darwin build
-Date: Fri, 01 Apr 2022 11:51:09 +0000
-Message-ID: <166807.patch.7683eadc8768@nixpkgs.nixlore.dev>
-In-Reply-To: <166807@nixpkgs.nixlore.dev>
-References: <166807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] include-what-you-use: 0.17 -> 0.18
+Date: Fri, 01 Apr 2022 11:52:02 +0000
+Message-ID: <166808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166807/commits/7683eadc8768cada0c4e427a56f58f1a85459de7
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166808
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin builds need a custom installPhase since it is excluded from the cmake install
-https://github.com/k4zmu2a/SpaceCadetPinball/blob/0f88e43ba261bc21fa5c3ef9d44969a2a079d0de/CMakeLists.txt#L221
----
- pkgs/games/space-cadet-pinball/default.nix | 14 ++++++++++++--
- pkgs/top-level/all-packages.nix            |  4 +++-
- 2 files changed, 15 insertions(+), 3 deletions(-)
+###### Description of changes
+https://github.com/include-what-you-use/include-what-you-use/releases/tag/0.18
 
-diff --git a/pkgs/games/space-cadet-pinball/default.nix b/pkgs/games/space-cadet-pinball/default.nix
-index 312b2e32823b..307fc2043a64 100644
---- a/pkgs/games/space-cadet-pinball/default.nix
-+++ b/pkgs/games/space-cadet-pinball/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, fetchzip
--, cmake, SDL2, SDL2_mixer
-+, cmake, SDL2, SDL2_mixer, Cocoa
- , unrar-wrapper, makeWrapper
- , fetchpatch
- }:
-@@ -38,7 +38,16 @@ stdenv.mkDerivation rec {
-     SDL2_mixer
-     cmake
-     makeWrapper
--  ];
-+  ] ++ lib.optional stdenv.isDarwin Cocoa;
-+
-+  # Darwin needs a custom installphase since it is excluded from the cmake install
-+  # https://github.com/k4zmu2a/SpaceCadetPinball/blob/0f88e43ba261bc21fa5c3ef9d44969a2a079d0de/CMakeLists.txt#L221
-+  installPhase = lib.optionalString stdenv.isDarwin ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    install ../bin/SpaceCadetPinball $out/bin
-+    runHook postInstall
-+  '';
- 
-   postInstall = ''
-     mkdir -p $out/lib/SpaceCadetPinball
-@@ -57,5 +66,6 @@ stdenv.mkDerivation rec {
-     license = with licenses; [ unfree mit ];
-     maintainers = [ maintainers.hqurve ];
-     platforms = platforms.all;
-+    mainProgram = "SpaceCadetPinball";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7fa2d5eb471a..7f0d13a25e9c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31682,7 +31682,9 @@ with pkgs;
- 
-   rrootage = callPackage ../games/rrootage { };
- 
--  space-cadet-pinball = callPackage ../games/space-cadet-pinball { };
-+  space-cadet-pinball = callPackage ../games/space-cadet-pinball {
-+    inherit (darwin.apple_sdk.frameworks) Cocoa;
-+  };
- 
-   starsector = callPackage ../games/starsector {
-     openjdk = openjdk8;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166808
+base-commit: e741da0bc838a40f81ff48c0eb491932468cc563
