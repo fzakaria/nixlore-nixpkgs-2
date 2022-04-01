@@ -1,39 +1,36 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gofu: unstable-2021-09-11 -> unstable-2022-04-01
-Date: Fri, 01 Apr 2022 12:39:18 +0000
-Message-ID: <166815.patch.9ad324aec588@nixpkgs.nixlore.dev>
-In-Reply-To: <166815@nixpkgs.nixlore.dev>
-References: <166815@nixpkgs.nixlore.dev>
+Subject: Updating elmPackages
+Date: Fri, 01 Apr 2022 12:44:45 +0000
+Message-ID: <166816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166815/commits/9ad324aec58875ee4a61a0b9510990d60e1ea7b5
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166816
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gofu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hello! I'm wondering, how does one update `elmPackages`? I needed a newer `elm-language-server` and I just found that I'm walking knee-deep into some npm stuff and a simple override won't do it
 
-diff --git a/pkgs/applications/misc/gofu/default.nix b/pkgs/applications/misc/gofu/default.nix
-index 13cb7129a00b..ea3cbde3adb7 100644
---- a/pkgs/applications/misc/gofu/default.nix
-+++ b/pkgs/applications/misc/gofu/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gofu";
--  version = "unstable-2021-09-11";
-+  version = "unstable-2022-04-01";
- 
-   src = fetchFromGitHub {
-     owner = "majewsky";
-     repo = pname;
--    rev = "cb398f58a5cb4f3e858fe60e84debde6ab58f7c8";
--    sha256 = "sha256-R8Pr8SyLeoTaYKKV+PzHDPi1/RY4j7pkUbW8kE4ydBU=";
-+    rev = "be0e424eecec3fec19ba3518f8fd1bb07b6908dc";
-+    sha256 = "sha256-jMOmvCsuRtL9EgPicdNEksVgFepL/JZA53o2wzr8uzQ=";
-   };
- 
-   vendorSha256 = null;
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: elm-language-server
+
+current version: 2.3.0
+desired version: 2.4.1
+
+###### Notify maintainers
+
+maintainers: @turboMaCk
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166816
