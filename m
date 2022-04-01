@@ -1,44 +1,47 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spark: CVE-2021-38296
-Date: Fri, 01 Apr 2022 06:36:31 +0000
-Message-ID: <166770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spark: mark 2.4 as vulnerable
+Date: Fri, 01 Apr 2022 06:36:32 +0000
+Message-ID: <166770.patch.8a21b4ea923d@nixpkgs.nixlore.dev>
+In-Reply-To: <166770@nixpkgs.nixlore.dev>
+References: <166770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166770/commits/8a21b4ea923dded54c529122476bb1c9f5f39acf
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-CVE-2021-38296
-
-https://github.com/NixOS/nixpkgs/issues/166693
-https://github.com/NixOS/nixpkgs/issues/166692
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166770
-base-commit: ee1c4365d1dbdb595a175e0d7c5cdc3e4910482e
+ pkgs/applications/networking/cluster/spark/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/spark/default.nix b/pkgs/applications/networking/cluster/spark/default.nix
+index 69cdcc8d1316..594567c459e4 100644
+--- a/pkgs/applications/networking/cluster/spark/default.nix
++++ b/pkgs/applications/networking/cluster/spark/default.nix
+@@ -14,7 +14,7 @@
+ with lib;
+ 
+ let
+-  spark = { pname, version, sha256 }:
++  spark = { pname, version, sha256, extraMeta ? {} }:
+     stdenv.mkDerivation rec {
+       inherit pname version;
+       src = fetchzip {
+@@ -63,7 +63,7 @@ let
+         license = lib.licenses.asl20;
+         platforms = lib.platforms.all;
+         maintainers = with maintainers; [ thoughtpolice offline kamilchm illustris ];
+-      };
++      } // extraMeta;
+     };
+ in
+ {
+@@ -81,5 +81,6 @@ in
+     pname = "spark";
+     version = "2.4.8";
+     sha256 = "1mkyq0gz9fiav25vr0dba5ivp0wh0mh7kswwnx8pvsmb6wbwyfxv";
++    extraMeta.knownVulnerabilities = [ "CVE-2021-38296" ];
+   };
+ }
