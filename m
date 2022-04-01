@@ -1,17 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.289.1 -> 2.289.2
-Date: Fri, 01 Apr 2022 19:30:34 +0000
-Message-ID: <166859.r929343628@nixpkgs.nixlore.dev>
-In-Reply-To: <166859@nixpkgs.nixlore.dev>
-References: <166859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] steam-fhs: remove unecessary symlink
+Date: Fri, 01 Apr 2022 19:32:33 +0000
+Message-ID: <166773.r929345270@nixpkgs.nixlore.dev>
+In-Reply-To: <166773@nixpkgs.nixlore.dev>
+References: <166773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166859#pullrequestreview-929343628
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166773#pullrequestreview-929345270
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
