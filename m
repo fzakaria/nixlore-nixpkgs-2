@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioairzone: 0.2.1 -> 0.3.1
-Date: Fri, 01 Apr 2022 15:45:11 +0000
-Message-ID: <166612.merged.1648827911@nixpkgs.nixlore.dev>
-In-Reply-To: <166612@nixpkgs.nixlore.dev>
-References: <166612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-builder: 7.5.4 -> 7.5.5
+Date: Fri, 01 Apr 2022 15:45:49 +0000
+Message-ID: <166737.r929122625@nixpkgs.nixlore.dev>
+In-Reply-To: <166737@nixpkgs.nixlore.dev>
+References: <166737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166737#pullrequestreview-929122625
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e4bd7a8ad8966455881daaa519c9225abc0c6b5.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
