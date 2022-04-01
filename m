@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitlab: 14.9.1 -> 14.9.2
-Date: Fri, 01 Apr 2022 21:48:12 +0000
-Message-ID: <166869.c1086355416@nixpkgs.nixlore.dev>
+Date: Fri, 01 Apr 2022 21:48:24 +0000
+Message-ID: <166869.merged.1648849704@nixpkgs.nixlore.dev>
 In-Reply-To: <166869@nixpkgs.nixlore.dev>
 References: <166869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166869#issuecomment-1086355416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166869
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran the test on both aarch64-linux and x86_64-linux.
+Merged into master as 557959c7c5fcca1f41cf140f772b4ec05ddc93fa.
