@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fish: 3.3.1 -> 3.4.0
-Date: Thu, 31 Mar 2022 20:08:21 +0000
-Message-ID: <163968.c1085051195@nixpkgs.nixlore.dev>
-In-Reply-To: <163968@nixpkgs.nixlore.dev>
-References: <163968@nixpkgs.nixlore.dev>
+Subject: Re: Package request: whatweb
+Date: Fri, 01 Apr 2022 20:37:25 +0000
+Message-ID: <163746.c1086302680@nixpkgs.nixlore.dev>
+In-Reply-To: <163746@nixpkgs.nixlore.dev>
+References: <163746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163968#issuecomment-1085051195
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163746#issuecomment-1086302680
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+@Jonathan-M-C I was able to build it, check it here https://github.com/WolfangAukang/nixpkgs/tree/whatweb
