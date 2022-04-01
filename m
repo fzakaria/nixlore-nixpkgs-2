@@ -1,10 +1,12 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linode-cli: Remove update check
-Date: Fri, 01 Apr 2022 22:02:47 +0000
-Message-ID: <166880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linode-cli: Remove update check
+Date: Fri, 01 Apr 2022 22:02:48 +0000
+Message-ID: <166880.patch.ebfb266f3104@nixpkgs.nixlore.dev>
+In-Reply-To: <166880@nixpkgs.nixlore.dev>
+References: <166880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166880/commits/ebfb266f31046b5725a626beced278e67a33a7c3
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,31 +23,41 @@ show a warning like
 
 This is not really useful with Nix, as the update message is wrong. And
 connecting to a third-party on each usage is not desired, either.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166880
-base-commit: 9ee60b9fb39fc56e8843b0cc8042fd280e010e0f
+ pkgs/tools/virtualization/linode-cli/default.nix      |  4 ++++
+ .../linode-cli/remove-update-check.patch              | 11 +++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/tools/virtualization/linode-cli/remove-update-check.patch
+
+diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
+index 6ba947fb2f5b..8484762e3896 100644
+--- a/pkgs/tools/virtualization/linode-cli/default.nix
++++ b/pkgs/tools/virtualization/linode-cli/default.nix
+@@ -33,6 +33,10 @@ buildPythonApplication rec {
+     inherit sha256;
+   };
+ 
++  patches = [
++    ./remove-update-check.patch
++  ];
++
+   # remove need for git history
+   prePatch = ''
+     substituteInPlace setup.py \
+diff --git a/pkgs/tools/virtualization/linode-cli/remove-update-check.patch b/pkgs/tools/virtualization/linode-cli/remove-update-check.patch
+new file mode 100644
+index 000000000000..316d2855b1f4
+--- /dev/null
++++ b/pkgs/tools/virtualization/linode-cli/remove-update-check.patch
+@@ -0,0 +1,11 @@
++--- a/linodecli/cli.py
+++++ b/linodecli/cli.py
++@@ -555,7 +555,7 @@
++         if self.debug_request:
++             self.print_response_debug_info(result)
++ 
++-        if not self.suppress_warnings:
+++        if False:
++             # check the major/minor version API reported against what we were built
++             # with to see if an upgrade should be available
++             api_version_higher = False
