@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitUpdater: add explicit url parameter to specify a git tree for tags
-Date: Fri, 01 Apr 2022 17:13:00 +0000
-Message-ID: <166841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitUpdater: add explicit url parameter to specify a git tree for tags
+Date: Fri, 01 Apr 2022 17:13:01 +0000
+Message-ID: <166841.patch.219ca5845235@nixpkgs.nixlore.dev>
+In-Reply-To: <166841@nixpkgs.nixlore.dev>
+References: <166841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166841/commits/219ca5845235c7481e48096e32b34aac78630d79
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,32 @@ releases for .nix files that don't use git directly to define builds.
 
 An example is iproute2 package which does not have a single place
 to lookup most recent release.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166841
-base-commit: 0b1a2907d63c740abfb7c954a7aade2d38a1d490
+ pkgs/common-updater/git-updater.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/common-updater/git-updater.nix b/pkgs/common-updater/git-updater.nix
+index 304bad9af60c..edeb2dfb2c65 100644
+--- a/pkgs/common-updater/git-updater.nix
++++ b/pkgs/common-updater/git-updater.nix
+@@ -1,4 +1,5 @@
+-{ genericUpdater
++{ lib
++, genericUpdater
+ , common-updater-scripts
+ }:
+ 
+@@ -9,9 +10,12 @@
+ , rev-prefix ? ""
+ , odd-unstable ? false
+ , patchlevel-unstable ? false
++# explicit url is useful when git protocol is used only for tags listing
++# while actual release is referred by tarball
++, url ? null
+ }:
+ 
+ genericUpdater {
+   inherit pname version attrPath ignoredVersions rev-prefix odd-unstable patchlevel-unstable;
+-  versionLister = "${common-updater-scripts}/bin/list-git-tags";
++  versionLister = "${common-updater-scripts}/bin/list-git-tags ${lib.optionalString (url != null) "--url=${url}"}";
+ }
