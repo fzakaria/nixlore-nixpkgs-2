@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] GNOME Flashback: unbreak & gnome.gnome-bluetooth_1_0: init at 3.34.5
-Date: Fri, 01 Apr 2022 15:50:37 +0000
-Message-ID: <166569.merged.1648828237@nixpkgs.nixlore.dev>
-In-Reply-To: <166569@nixpkgs.nixlore.dev>
-References: <166569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.glean-parser: 5.1.0 -> 5.1.1
+Date: Fri, 01 Apr 2022 15:51:05 +0000
+Message-ID: <166785.r929129358@nixpkgs.nixlore.dev>
+In-Reply-To: <166785@nixpkgs.nixlore.dev>
+References: <166785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166569
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166785#pullrequestreview-929129358
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c583c82265afacddefd4a985409e1301f580e7a.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
