@@ -1,79 +1,74 @@
 From: "fedx-sudo" <fedx-sudo@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] aeskeyfind: init at 1.0
-Date: Fri, 01 Apr 2022 19:19:23 +0000
-Message-ID: <166857.patch.c879571ecf6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pylnk3: init at 0.4.2
+Date: Fri, 01 Apr 2022 19:19:24 +0000
+Message-ID: <166857.patch.1a04718f33a4@nixpkgs.nixlore.dev>
 In-Reply-To: <166857@nixpkgs.nixlore.dev>
 References: <166857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166857/commits/c879571ecf6b78e9e2a4d5bdb794debd91531cc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166857/commits/1a04718f33a42a9e32367bf7dcec29e1cac80042
 X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/tools/security/aeskeyfind/default.nix
-
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
-
-Update pkgs/tools/security/aeskeyfind/default.nix
-
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
-
-Update pkgs/tools/security/aeskeyfind/default.nix
-
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
 ---
- pkgs/tools/security/aeskeyfind/default.nix | 29 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/security/aeskeyfind/default.nix
+ .../python-modules/pylnk3/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylnk3/default.nix
 
-diff --git a/pkgs/tools/security/aeskeyfind/default.nix b/pkgs/tools/security/aeskeyfind/default.nix
+diff --git a/pkgs/development/python-modules/pylnk3/default.nix b/pkgs/development/python-modules/pylnk3/default.nix
 new file mode 100644
-index 000000000000..d6a03e1424cc
+index 000000000000..83e06d3a2a75
 --- /dev/null
-+++ b/pkgs/tools/security/aeskeyfind/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/pylnk3/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
-+, stdenv
-+, fetchurl
++, buildPythonPackage
++, fetchPypi
++, pytest
++, twine
++, invoke
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "aeskeyfind";
-+  version = "1.0";
++buildPythonPackage rec {
++  pname = "pylnk3";
++  version = "0.4.2";
 +
-+  src = fetchurl {
-+    url = "https://citpsite.s3.amazonaws.com/memory-content/src/aeskeyfind-${version}.tar.gz";
-+    sha256 = "sha256-FBflwbYehruVJ9sfW+4ZlaDuqCR12zy8iA4Ev3Bgg+Q=";
++  src = fetchPypi {
++    inherit version;
++    pname = "pylnk3";
++    sha256 = "sha256-yu4BNvYai3iBVNyOfAOsLd5XrcFw8cR4arRyFJHKbpk=";
 +  };
 +
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp aeskeyfind $out/bin
-+    runHook postInstall
-+  '';
++   propagatedBuildInputs = [
++     pytest
++     twine
++     invoke
++   ];
++
++  pythonImportsCheck = [
++    "pylnk3"
++  ];
 +
 +  meta = with lib; {
-+    description = "Locates 128-bit and 256-bit AES keys in a captured memory image";
-+    homepage = "https://citp.princeton.edu/our-work/memory/";
++    description = "Python library for reading and writing Windows shortcut files (.lnk)";
++    homepage = "https://github.com/strayge/pylnk";
++    license = with licenses; [ lgpl3 ];
 +    maintainers = with maintainers; [ fedx-sudo ];
 +  };
-+
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 664c196a659b..4ae5ae6a0867 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -186,6 +186,8 @@ in {
+ 
+   actdiag = callPackage ../development/python-modules/actdiag { };
+ 
++  pylnk3 = callPackage ../development/python-modules/pylnk3 { };
 +
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 169717737aeb..606938a3303e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -190,6 +190,8 @@ with pkgs;
+   adafruit-platformdetect = callPackage ../development/python-modules/adafruit-platformdetect { };
  
-   aesfix = callPackage ../tools/security/aesfix { };
- 
-+  aeskeyfind = callPackage ../tools/security/aeskeyfind { };
-+
-   astrolog = callPackage ../applications/science/astronomy/astrolog { };
- 
-   atkinson-hyperlegible = callPackage ../data/fonts/atkinson-hyperlegible { };
+   adafruit-pureio = callPackage ../development/python-modules/adafruit-pureio { };
