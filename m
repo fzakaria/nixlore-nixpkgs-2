@@ -1,15 +1,19 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.36.122 -> 1.37.109
-Date: Fri, 01 Apr 2022 00:44:52 +0000
-Message-ID: <166712.merged.1648773892@nixpkgs.nixlore.dev>
-In-Reply-To: <166712@nixpkgs.nixlore.dev>
-References: <166712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spectre-meltdown-checker: 0.44 -> 0.45
+Date: Fri, 01 Apr 2022 00:50:11 +0000
+Message-ID: <166733.c1085274624@nixpkgs.nixlore.dev>
+In-Reply-To: <166733@nixpkgs.nixlore.dev>
+References: <166733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166712
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166733#issuecomment-1085274624
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 601e1d9d4b605af2811e88e168d451f0aba4bafe.
+Result of `nixpkgs-review pr 166733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- spectre-meltdown-checker
