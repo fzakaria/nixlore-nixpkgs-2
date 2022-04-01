@@ -1,31 +1,41 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: added myself as maintainer
-Date: Fri, 01 Apr 2022 20:39:52 +0000
-Message-ID: <166872.patch.cd16da586740@nixpkgs.nixlore.dev>
-In-Reply-To: <166872@nixpkgs.nixlore.dev>
-References: <166872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: 4.0.2 -> 4.0.3
+Date: Fri, 01 Apr 2022 20:45:39 +0000
+Message-ID: <166873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166872/commits/cd16da586740d63c897011e8b6f1ba1028f0d9fc
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166873
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/chromium/browser.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/containers/podman/releases/tag/v4.0.3
 
-diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
-index 40a0d7997528..ca52cf94d8c6 100644
---- a/pkgs/applications/networking/browsers/chromium/browser.nix
-+++ b/pkgs/applications/networking/browsers/chromium/browser.nix
-@@ -87,7 +87,7 @@ mkChromiumDerivation (base: rec {
-       then "https://github.com/Eloston/ungoogled-chromium"
-       else "https://www.chromium.org/";
-     maintainers = with maintainers; if ungoogled
--      then [ squalus primeos ]
-+      then [ squalus primeos michaeladler ]
-       else [ primeos thefloweringash ];
-     license = if enableWideVine then licenses.unfree else licenses.bsd3;
-     platforms = platforms.linux;
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166873
+base-commit: e42f06f93fa5ffda66250d2a3a2d993ba78b32c2
