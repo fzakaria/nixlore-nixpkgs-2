@@ -1,13 +1,13 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
-Date: Fri, 01 Apr 2022 08:59:04 +0000
-Message-ID: <164943.rc840379572@nixpkgs.nixlore.dev>
+Date: Fri, 01 Apr 2022 10:05:31 +0000
+Message-ID: <164943.rc840431861@nixpkgs.nixlore.dev>
 In-Reply-To: <164943.rc839573980@nixpkgs.nixlore.dev>
 References: <164943@nixpkgs.nixlore.dev> <164943.rc839573980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r840379572
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r840431861
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    emergencyHashedPassword = mkOption {
 > +      type = types.str;
 
-Is what I just pushed a viable alternative?
+Not just viable, but better than what I was philosophizing about :)
+
+The lack of tagged unions makes me uneasy sometimes, but whatever.
+
+:+1:
