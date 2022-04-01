@@ -1,16 +1,15 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: electron,google-chrome: Ozone/Wayland is broken
-Date: Fri, 01 Apr 2022 11:12:30 +0000
-Message-ID: <158175.c1085771731@nixpkgs.nixlore.dev>
+Date: Fri, 01 Apr 2022 23:48:33 +0000
+Message-ID: <158175.c1086416976@nixpkgs.nixlore.dev>
 In-Reply-To: <158175@nixpkgs.nixlore.dev>
 References: <158175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158175#issuecomment-1085771731
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158175#issuecomment-1086416976
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure if this is the bast way to do this, but I just updated from the current unstable to master with `nix flake lock --override-input nixpkgs github:NixOS/nixpkgs/master --update-input nixpkgs` (as unstable is apparenty currently blocked :/ )
-The rebuild takes a while now 😅
+@prusnak which apps use the nixpkgs electron17? VSCode is on 17 but it bundles electron (should really fix that). Obsidian should be on 17 but is currently on 16. Will probably bump it and test if someone doesn't first.
