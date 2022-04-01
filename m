@@ -1,27 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] graalvmXX-ce: new update script & init on aarch64-darwin
-Date: Fri, 01 Apr 2022 16:02:18 +0000
-Message-ID: <166537.rc840726107@nixpkgs.nixlore.dev>
-In-Reply-To: <166537.rc840724192@nixpkgs.nixlore.dev>
-References: <166537@nixpkgs.nixlore.dev> <166537.rc840724192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arcanist: add missing deps
+Date: Fri, 01 Apr 2022 16:18:44 +0000
+Message-ID: <166554.r929162034@nixpkgs.nixlore.dev>
+In-Reply-To: <166554@nixpkgs.nixlore.dev>
+References: <166554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166537#discussion_r840726107
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166554#pullrequestreview-929162034
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
-> @@ -1,17 +1,62 @@
-> [...]
->  
->    graalvm11-ce = mkGraal rec {
-> -    version = "22.0.0.2";
-> +    config = {
-> +      x86_64-darwin = {
-> +        arch = "darwin-amd64";
-> +        products = commonProducts ++ [ "python-installable-svm" ];
-> +        version = graalvm11-ce-release-version;
+Approved.
 
-Doing it this way we wouldn't even need those constants. We can just use the version directly because there wouldn't be repetitions.
+I see that the important features are now taken care of ❤️, LGTM
+
+Result of `nixpkgs-review pr 166554` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- arcanist
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
