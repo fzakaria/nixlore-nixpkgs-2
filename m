@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-builder: 7.5.4 -> 7.5.5
-Date: Fri, 01 Apr 2022 15:46:00 +0000
-Message-ID: <166737.merged.1648827960@nixpkgs.nixlore.dev>
-In-Reply-To: <166737@nixpkgs.nixlore.dev>
-References: <166737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pynetgear: 0.9.1 -> 0.9.2
+Date: Fri, 01 Apr 2022 15:46:32 +0000
+Message-ID: <166757.r929123974@nixpkgs.nixlore.dev>
+In-Reply-To: <166757@nixpkgs.nixlore.dev>
+References: <166757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166757#pullrequestreview-929123974
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb0bb60a5c34b3ba63783c0fa6e1de1935179482.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
