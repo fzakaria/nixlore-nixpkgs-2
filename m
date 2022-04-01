@@ -1,38 +1,31 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: minetest on Darwin aarch64 fails to run with Killed: 9
-Date: Fri, 01 Apr 2022 01:50:37 +0000
-Message-ID: <166742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cvc5: init at 1.0.0 & symfpu: init at 8fbe139b
+Date: Fri, 01 Apr 2022 01:54:17 +0000
+Message-ID: <166740.c1085309625@nixpkgs.nixlore.dev>
+In-Reply-To: <166740@nixpkgs.nixlore.dev>
+References: <166740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166742
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166740#issuecomment-1085309625
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-minetest fails to run and reports Killed: 9
+Please specify gpl3Only or gpl3Plus, if you would :).
 
-### Steps To Reproduce
-build minetest and run on macos aarch64 (I can't confirm if x86 is also broken).
+symfpu:
+Also, convention for packages built from an unofficial or untagged revision (aka no version number), is to set version to "unstable-2022-01-22" or so, where that's the commit date in year-month-day form.
 
-### Expected behavior
-A clear and concise description of what you expected to happen.
+The first "mkdir -p" can be dropped, the second one makes it redundant (that's what the -p flag is for).
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+Installing everything to a subdir of $out ($out/symfpu) is unusual but without inspection I trust that makes sense for some reason? Not a big deal I don't think, but don't think I've seen that before.
 
-### Additional context
-Add any other context about the problem here.
+Cvc5:
+Please drop the  "with pkgs;", I am on my phone so haven't checked but not sure where "pkgs" even comes from.  Does this evaluate as-is?
 
-### Notify maintainers
+Oh, no, probably not.  In all-packages  cvc5 is defined as a callPackage to the cvc4 path (the first line this PR adds to that file).  Change that to cvc5 and let's see where things stand :).
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+Thanks for packaging this!
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/166742
+Btw sorry for not doing this as a proper review attached to changes, my client is erroring when I try.  If you have questions or if anything's unclear please let me know!
