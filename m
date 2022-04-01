@@ -1,38 +1,36 @@
 From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] mate-control-center: make desktop font setting working
-Date: Fri, 01 Apr 2022 04:04:28 +0000
-Message-ID: <166756.patch.cbebf2e15e13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mate-panel: fix workspace switcher settings
+Date: Fri, 01 Apr 2022 04:04:29 +0000
+Message-ID: <166756.patch.bf2b42a2c18d@nixpkgs.nixlore.dev>
 In-Reply-To: <166756@nixpkgs.nixlore.dev>
 References: <166756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166756/commits/cbebf2e15e132d1e5a01b6e6ae1362b0e7151d7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166756/commits/bf2b42a2c18d91687cd2c139df8a138abf002677
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-control-center/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/desktops/mate/mate-panel/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/desktops/mate/mate-control-center/default.nix b/pkgs/desktops/mate/mate-control-center/default.nix
-index e95f3696e288..58828aa52b9d 100644
---- a/pkgs/desktops/mate/mate-control-center/default.nix
-+++ b/pkgs/desktops/mate/mate-control-center/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, pkg-config, gettext, itstool, libxml2, dbus-glib
--, libxklavier, libcanberra-gtk3, librsvg, libappindicator-gtk3
-+, libxklavier, libcanberra-gtk3, librsvg, libappindicator-gtk3, glib
- , desktop-file-utils, dconf, gtk3, polkit, mate, hicolor-icon-theme, wrapGAppsHook
- , mateUpdateScript
- }:
-@@ -45,6 +45,8 @@ stdenv.mkDerivation rec {
-     gappsWrapperArgs+=(
-       # WM keyboard shortcuts
-       --prefix XDG_DATA_DIRS : "${mate.marco}/share"
-+      # Desktop font, works only when passed after gtk3 schemas in the wrapper for some reason
-+      --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath mate.caja}"
-     )
-   '';
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
+index 3a2f57a86270..77569e116642 100644
+--- a/pkgs/desktops/mate/mate-panel/default.nix
++++ b/pkgs/desktops/mate/mate-panel/default.nix
+@@ -37,6 +37,13 @@ stdenv.mkDerivation rec {
+     "INTROSPECTION_TYPELIBDIR=$(out)/lib/girepository-1.0"
+   ];
  
++  preFixup = ''
++    gappsWrapperArgs+=(
++      # Workspace switcher settings, works only when passed after gtk3 schemas in the wrapper for some reason
++      --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath mate.marco}"
++    )
++  '';
++
+   enableParallelBuilding = true;
+ 
+   passthru.updateScript = mateUpdateScript { inherit pname version; };
