@@ -1,107 +1,59 @@
-From: "fedx-sudo" <fedx-sudo@pm.me>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pylnk3: init at 0.4.2
-Date: Fri, 01 Apr 2022 19:57:48 +0000
-Message-ID: <166864.patch.d6ddf68c114b@nixpkgs.nixlore.dev>
-In-Reply-To: <166864@nixpkgs.nixlore.dev>
-References: <166864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: add meta.mainProgram to many packages
+Date: Fri, 01 Apr 2022 19:59:36 +0000
+Message-ID: <166865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166864/commits/d6ddf68c114bcfff0d365fdc54c0a3bdfa339f8a
-X-GitHub-Login: FedX-sudo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166865
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aeskeyfind: init at 1.0
+###### Description of changes
 
-Update pkgs/tools/security/aeskeyfind/default.nix
+I often like to use `nix run` to use a package that's currently not installed on my system. Sometimes I run into cases where `nix run` fails due to the package's name differing from that of the executable. I've filed a few PRs manually adding `mainProgram` to few packages' `meta` attribute set to get them working with `nix run`. This is kind of annoying to do, so I got to thinking about whether there was a way I could automate this. This is my first attempt.
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+I created a hacky script that uses `nix-{index,locate}` to try and:
+* find all packages that included a single executable in `/bin`;
+* check if the single executable's name was an exact match for the packages name in `nixpkgs`; and
+* if it wasn't an exact match,
+  * check whether the package's `meta` attribute set contained a `mainProgram` attribute; and
+  * if it didn't, adds the `mainProgram` attribute, set to the name of the single executable.
 
-Update pkgs/tools/security/aeskeyfind/default.nix
+I excluded packages defined in places like `pkgs/development/{libraries,haskell-modules}` and a few others to reduce false positives.
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+I then manually looked through the diff to sanity check the changes, spot checking many with `nix run` (especially the ones that looked the most suspect) and removed a few where the single executable didn't really make sense to define as the `mainProgram`.
 
-Update pkgs/tools/security/aeskeyfind/default.nix
+This process will have missed a bunch of cases, e.g.,
+* cases where the package has a single executable, but it was wrapped, so a second executable was present in `/bin` with the suffix "-wrapped";
+* cases where my in-place substitution with `sed` failed;
+* among many others.
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+But even at that, this PR should enable `nix run` to work with 143 additional packages.
 
-Update pkgs/tools/security/aeskeyfind/default.nix
+###### Things done
 
-Co-authored-by: papojari <papojari-git.ovoid@aleeas.com>
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-pylnk3: init at 0.4.2
-
-pylnk3: init at 0.4.2
-
-pylnk3: init at 0.4.2
-
-pylnk3: init at 0.4.2
-
-pylnk3: init at 0.4.2
-
-pylnk3: init at 0.4.2
 ---
- .../python-modules/pylnk3/default.nix         | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylnk3/default.nix
-
-diff --git a/pkgs/development/python-modules/pylnk3/default.nix b/pkgs/development/python-modules/pylnk3/default.nix
-new file mode 100644
-index 000000000000..bfb180319897
---- /dev/null
-+++ b/pkgs/development/python-modules/pylnk3/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytest
-+, twine
-+, invoke
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pylnk3";
-+  version = "0.4.2";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "pylnk3";
-+    sha256 = "sha256-yu4BNvYai3iBVNyOfAOsLd5XrcFw8cR4arRyFJHKbpk=";
-+  };
-+
-+   propagatedBuildInputs = [
-+     pytest
-+     invoke
-+  ];
-+  # There are no tests in pylnk3.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "pylnk3"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python library for reading and writing Windows shortcut files (.lnk)";
-+    homepage = "https://github.com/strayge/pylnk";
-+    license = with licenses; [ lgpl3Only ];
-+    maintainers = with maintainers; [ fedx-sudo ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 664c196a659b..53f75d41cad9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7122,6 +7122,8 @@ in {
- 
-   py-lru-cache = callPackage ../development/python-modules/py-lru-cache { };
- 
-+  pylnk3 = callPackage ../development/python-modules/pylnk3 { };
-+
-   pylru = callPackage ../development/python-modules/pylru { };
- 
-   pyls-black = callPackage ../development/python-modules/pyls-black { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/166865
+base-commit: 9a5459efddbcce460fddf7f199fe85ba6e3f6ed4
