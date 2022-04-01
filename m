@@ -1,32 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytorchWithCuda: consistent cuda
-Date: Fri, 01 Apr 2022 08:32:22 +0000
-Message-ID: <166734.rc840358049@nixpkgs.nixlore.dev>
-In-Reply-To: <166734.rc840178840@nixpkgs.nixlore.dev>
-References: <166734@nixpkgs.nixlore.dev> <166734.rc840178840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: fix pkg-config cross
+Date: Fri, 01 Apr 2022 08:33:08 +0000
+Message-ID: <166781.c1085605803@nixpkgs.nixlore.dev>
+In-Reply-To: <166781@nixpkgs.nixlore.dev>
+References: <166781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166734#discussion_r840358049
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166781#issuecomment-1085605803
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8360,9 +8360,17 @@ in {
-> [...]
->  
-> -  pytorch = callPackage ../development/python-modules/pytorch {
-> -    cudaSupport = pkgs.config.cudaSupport or false;
-> -  };
-> +  pytorch =
-> +    let
-> +      cudnn = pkgs.cudnn_8_3_cudatoolkit_11;
-> +      cudatoolkit = cudnn.cudatoolkit;
+Will ofborg build anything of these for us?
 
-😓 I thought for a moment the same, but
-
-```nix
-nix-repl> pkgs.cudnn_8_3_cudatoolkit_11.cudatoolkit.version
-"11.5.0"
-```
+@ofborg build pkgsStatic.haskellPackages.alsa-core pkgsStatic.haskellPackages.libffi pkgsStatic.haskellPackages.Xauth
