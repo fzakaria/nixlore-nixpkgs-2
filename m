@@ -1,43 +1,44 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] steam-fhs: remove unecessary symlink
-Date: Fri, 01 Apr 2022 07:05:46 +0000
-Message-ID: <166773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam-fhs: remove unecessary symlink
+Date: Fri, 01 Apr 2022 07:05:47 +0000
+Message-ID: <166773.patch.0c430febd3c8@nixpkgs.nixlore.dev>
+In-Reply-To: <166773@nixpkgs.nixlore.dev>
+References: <166773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166773/commits/0c430febd3c8fd0239cf3cb89aebe79a26c14281
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Targeting #165406 for stabilization, steam-fhs fails to build due to a file name collision.
-
-/cc @vcunat
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166773
-base-commit: fc17fe64173caad8e33a1a9545f1059c51a06320
+ pkgs/games/steam/fhsenv.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index c5fba68b22a1..d18accd0d546 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -206,12 +206,6 @@ in buildFHSUserEnv rec {
+   ++ steamPackages.steam-runtime-wrapped.overridePkgs
+   ++ extraLibraries pkgs;
+ 
+-  extraBuildCommands = ''
+-    ln -s /usr/lib/libbz2.so usr/lib/libbz2.so.1.0
+-  '' + lib.optionalString (steam-runtime-wrapped-i686 != null) ''
+-    ln -s /usr/lib32/libbz2.so usr/lib32/libbz2.so.1.0
+-  '';
+-
+   extraInstallCommands = ''
+     mkdir -p $out/share/applications
+     ln -s ${steam}/share/icons $out/share
+@@ -269,7 +263,7 @@ in buildFHSUserEnv rec {
+     name = "steam-run";
+ 
+     targetPkgs = commonTargetPkgs;
+-    inherit multiPkgs extraBuildCommands profile extraInstallCommands;
++    inherit multiPkgs profile extraInstallCommands;
+ 
+     inherit unshareIpc unsharePid;
+ 
