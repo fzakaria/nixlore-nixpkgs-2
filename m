@@ -1,40 +1,79 @@
-From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
+From: "fedx-sudo" <fedx-sudo@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Pylnk: init at 0.4.2
-Date: Fri, 01 Apr 2022 19:19:22 +0000
-Message-ID: <166857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] aeskeyfind: init at 1.0
+Date: Fri, 01 Apr 2022 19:19:23 +0000
+Message-ID: <166857.patch.c879571ecf6b@nixpkgs.nixlore.dev>
+In-Reply-To: <166857@nixpkgs.nixlore.dev>
+References: <166857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166857/commits/c879571ecf6b78e9e2a4d5bdb794debd91531cc0
 X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add pylnk, needed for CrackMapExec
+Update pkgs/tools/security/aeskeyfind/default.nix
 
-###### Things done
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Update pkgs/tools/security/aeskeyfind/default.nix
 
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+
+Update pkgs/tools/security/aeskeyfind/default.nix
+
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166857
-base-commit: baedfc4da94daa30728d9ade4aa34f4a530d1e65
+ pkgs/tools/security/aeskeyfind/default.nix | 29 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/security/aeskeyfind/default.nix
+
+diff --git a/pkgs/tools/security/aeskeyfind/default.nix b/pkgs/tools/security/aeskeyfind/default.nix
+new file mode 100644
+index 000000000000..d6a03e1424cc
+--- /dev/null
++++ b/pkgs/tools/security/aeskeyfind/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, stdenv
++, fetchurl
++}:
++
++stdenv.mkDerivation rec {
++  pname = "aeskeyfind";
++  version = "1.0";
++
++  src = fetchurl {
++    url = "https://citpsite.s3.amazonaws.com/memory-content/src/aeskeyfind-${version}.tar.gz";
++    sha256 = "sha256-FBflwbYehruVJ9sfW+4ZlaDuqCR12zy8iA4Ev3Bgg+Q=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp aeskeyfind $out/bin
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Locates 128-bit and 256-bit AES keys in a captured memory image";
++    homepage = "https://citp.princeton.edu/our-work/memory/";
++    maintainers = with maintainers; [ fedx-sudo ];
++  };
++
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 169717737aeb..606938a3303e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -190,6 +190,8 @@ with pkgs;
+ 
+   aesfix = callPackage ../tools/security/aesfix { };
+ 
++  aeskeyfind = callPackage ../tools/security/aeskeyfind { };
++
+   astrolog = callPackage ../applications/science/astronomy/astrolog { };
+ 
+   atkinson-hyperlegible = callPackage ../data/fonts/atkinson-hyperlegible { };
