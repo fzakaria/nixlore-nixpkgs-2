@@ -1,41 +1,54 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Arjan Schrijver" <github@anymore.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-search-pulse: init at 2017-01-05
-Date: Fri, 01 Apr 2022 07:27:58 +0000
-Message-ID: <166776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-search-pulse: init at 2017-01-05
+Date: Fri, 01 Apr 2022 07:27:59 +0000
+Message-ID: <166776.patch.de77577258ab@nixpkgs.nixlore.dev>
+In-Reply-To: <166776@nixpkgs.nixlore.dev>
+References: <166776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166776/commits/de77577258abb51482da78f301d5d45e7b8c1cec
 X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add missing vim plugin: vim-search-pulse.
-Edit: found out how to test it. It's working perfectly.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166776
-base-commit: ece776133d92144a132b63103b0f007ccaa44477
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 59fe030b2412..b68d7fd41317 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10629,6 +10629,18 @@ final: prev:
+     meta.homepage = "https://github.com/tpope/vim-scriptease/";
+   };
+ 
++  vim-search-pulse = buildVimPluginFrom2Nix {
++    pname = "vim-search-pulse";
++    version = "2017-01-05";
++    src = fetchFromGitHub {
++      owner = "inside";
++      repo = "vim-search-pulse";
++      rev = "9f8f473e3813bd76ecb66e8d6182d96bda39b6df";
++      sha256 = "1xr90a8wvjfkgw1yrh0zcvpvp9ma6z0wqkl8v8pabf20vckgy2q0";
++    };
++    meta.homepage = "https://github.com/inside/vim-search-pulse/";
++  };
++
+   vim-sensible = buildVimPluginFrom2Nix {
+     pname = "vim-sensible";
+     version = "2019-11-24";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 065063091a5c..017a17dd096a 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -891,6 +891,7 @@ https://github.com/mhinz/vim-sayonara/,7e774f58c5865d9c10d40396850b35ab95af17c5,
+ https://github.com/derekwyatt/vim-scala/,,
+ https://github.com/thinca/vim-scouter/,,
+ https://github.com/tpope/vim-scriptease/,,
++https://github.com/inside/vim-search-pulse/,,
+ https://github.com/tpope/vim-sensible/,,
+ https://github.com/guns/vim-sexp/,,
+ https://github.com/tpope/vim-sexp-mappings-for-regular-people/,,
