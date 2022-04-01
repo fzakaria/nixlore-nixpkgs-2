@@ -1,17 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: 2.6.6 -> 2.7.1
-Date: Fri, 01 Apr 2022 09:49:22 +0000
-Message-ID: <166010.c1085692865@nixpkgs.nixlore.dev>
-In-Reply-To: <166010@nixpkgs.nixlore.dev>
-References: <166010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oauth2_proxy: add user group
+Date: Fri, 01 Apr 2022 11:32:11 +0000
+Message-ID: <165764.r928797109@nixpkgs.nixlore.dev>
+In-Reply-To: <165764@nixpkgs.nixlore.dev>
+References: <165764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166010#issuecomment-1085692865
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165764#pullrequestreview-928797109
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The integration seems to fail on x86_64-linux, at least that should be fixed. I can have a look into that later.
+Approved.
 
-I don't understand why aarch64-darwin doesn't attempt to build.
+Thank you.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
