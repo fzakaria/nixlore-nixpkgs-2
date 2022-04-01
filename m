@@ -1,15 +1,24 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pypugjs: 5.9.10 -> 5.9.11
-Date: Fri, 01 Apr 2022 18:15:54 +0000
-Message-ID: <166849.c1086199650@nixpkgs.nixlore.dev>
-In-Reply-To: <166849@nixpkgs.nixlore.dev>
-References: <166849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cdcs: 0.1.6 -> 0.1.8
+Date: Fri, 01 Apr 2022 18:18:07 +0000
+Message-ID: <166850.c1086201409@nixpkgs.nixlore.dev>
+In-Reply-To: <166850@nixpkgs.nixlore.dev>
+References: <166850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166849#issuecomment-1086199650
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166850#issuecomment-1086201409
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test buildbot
+Result of `nixpkgs-review pr 166850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python310Packages.atomman
+- python310Packages.cdcs
+- python310Packages.potentials
+- python39Packages.atomman
+- python39Packages.cdcs
+- python39Packages.potentials
