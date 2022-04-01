@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] earthly: 0.6.12 -> 0.6.13
-Date: Fri, 01 Apr 2022 16:19:28 +0000
-Message-ID: <166834.patch.0a18263a1883@nixpkgs.nixlore.dev>
-In-Reply-To: <166834@nixpkgs.nixlore.dev>
-References: <166834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_14.clang: include clang-tools-extra in src for use
+Date: Fri, 01 Apr 2022 16:21:30 +0000
+Message-ID: <166835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166834/commits/0a18263a1883a11aeb279042f5603f0c5edd5d4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166835
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/earthly/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
-index 377d287e531e..86805daf1c73 100644
---- a/pkgs/development/tools/earthly/default.nix
-+++ b/pkgs/development/tools/earthly/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "earthly";
--  version = "0.6.12";
-+  version = "0.6.13";
- 
-   src = fetchFromGitHub {
-     owner = "earthly";
-     repo = "earthly";
-     rev = "v${version}";
--    sha256 = "sha256-M8DnSpQhW4i83cu9wp0ZKyP7137IQVjyBl0cgVvQmPI=";
-+    sha256 = "sha256-xOsLFFa6OsfdXOjYZBV71gafaAAX9PfMokppMKJzlZg=";
-   };
- 
--  vendorSha256 = "sha256-GvTWj0uEsCyC4/RL6woym8UwA3OCFx8NWkNQApnVMM8=";
-+  vendorSha256 = "sha256-2bOaJdK12qGjjVtoBp3LeSyIiFwm4ZvxNI5yR0HriXI=";
- 
-   ldflags = [
-     "-s" "-w"
+Fixes #166833.
+
+The build creates a symlink for this assuming it's present,
+so be sure it's there when filtering the source for clang.
+
+Alternatively we could use LLVM_EXTERNAL_CLANG_TOOLS_EXTRA_SOURCE_DIR.
+
+Also fix for the git version while visiting this.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166835
+base-commit: 355b09d75974cef72b4a8473a4152be8a350293e
