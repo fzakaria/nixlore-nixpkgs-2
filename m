@@ -1,12 +1,12 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pytorchWithCuda: consistent cuda
-Date: Fri, 01 Apr 2022 08:28:38 +0000
-Message-ID: <166734.rc840355173@nixpkgs.nixlore.dev>
+Date: Fri, 01 Apr 2022 08:28:56 +0000
+Message-ID: <166734.rc840355412@nixpkgs.nixlore.dev>
 In-Reply-To: <166734.rc840178840@nixpkgs.nixlore.dev>
 References: <166734@nixpkgs.nixlore.dev> <166734.rc840178840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166734#discussion_r840355173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166734#discussion_r840355412
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      cudnn = pkgs.cudnn_8_3_cudatoolkit_11;
 > +      cudatoolkit = cudnn.cudatoolkit;
 
-IIUC cudnn currently points to cudnn_7_6_cudatoolkit_10_1
+Check out the diff in https://github.com/NixOS/nixpkgs/pull/166784
