@@ -1,19 +1,19 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linode-cli: Remove update check
-Date: Fri, 01 Apr 2022 23:02:56 +0000
-Message-ID: <166880.r929477391@nixpkgs.nixlore.dev>
+Date: Fri, 01 Apr 2022 23:04:15 +0000
+Message-ID: <166880.c1086400415@nixpkgs.nixlore.dev>
 In-Reply-To: <166880@nixpkgs.nixlore.dev>
 References: <166880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166880#pullrequestreview-929477391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166880#issuecomment-1086400415
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 166880` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good. Thanks!
+  1 package built:
 
-Reviewed-by: ryantm <ryantm@users.noreply.github.com>
+- linode-cli
