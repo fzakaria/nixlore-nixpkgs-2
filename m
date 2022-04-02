@@ -1,41 +1,31 @@
-From: "demokritos" <demokritos@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NetworkManager wired connection settings are not applied
-Date: Sat, 02 Apr 2022 09:41:54 +0000
-Message-ID: <166915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: unbreak
+Date: Sat, 02 Apr 2022 10:07:06 +0000
+Message-ID: <166907.c1086607300@nixpkgs.nixlore.dev>
+In-Reply-To: <166907@nixpkgs.nixlore.dev>
+References: <166907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166915
-X-GitHub-Login: demokritos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166907#issuecomment-1086607300
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I changed settings of wired connection in Gnome Control Center, but these settings are not applied.
-If I turn off the connection, it creates another connection. If I set the connection not to make the default route, it does not obey this and makes another default route so that I have two default routes.
+I can confirm davinci-resolve breaks my nixpkgs-review run with:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. put lan jack to your computer
-2. In gnome-control-center, turn off the connection
-3. If another connection is created, select the previous connection
-4. Edit the connection, check "Use this connection only for resources on its network" in ipv4 and ipv6 tabs (not to make default route)
-5. restart NetworkManager.service
-6. check routing table by `ip r` in terminal
+```
+error: undefined variable 'python'
 
-### Expected behavior
-2 -> it should not create another connection, just turn off the connection
-6 -> there should be no default route to the wired connection device
+       at /home/runner/.cache/nixpkgs-review/rev-cd8af3ad0ad8cfb2941928b07fc671435288ddc3/nixpkgs/pkgs/applications/video/davinci-resolve/default.nix:157:5:
 
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.0-zen1, NixOS, 22.05 (Quokka), 22.05pre365028.710fed5a248`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixos"`
- - channels(esrevinu): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+          156|     xdg-utils # xdg-open needed to open URLs
+          157|     python
+             |     ^
+          158|     # currently they want python 3.6 which is EOL
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/166915
+       … while evaluating the attribute 'passAsFile'
+
+...
+```
+(Is python [an alias of](https://github.com/NixOS/nixpkgs/blob/fd211d7aaa4210cc9dc9e8e75976dcb5daba5542/pkgs/top-level/aliases.nix#L980) python2 here? :thinking:)
