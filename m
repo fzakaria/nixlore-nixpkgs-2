@@ -1,19 +1,65 @@
-From: "oati" <oati@users.noreply.github.com>
+From: "ngerstle" <ngerstle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sanic: enable since GHSA-7p79-6x2v-5h88 is resolved
-Date: Sat, 02 Apr 2022 21:54:38 +0000
-Message-ID: <166594.c1086730718@nixpkgs.nixlore.dev>
-In-Reply-To: <166594@nixpkgs.nixlore.dev>
-References: <166594@nixpkgs.nixlore.dev>
+Subject: mplus-outline-fonts is broken
+Date: Sat, 02 Apr 2022 21:56:08 +0000
+Message-ID: <166974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166594#issuecomment-1086730718
-X-GitHub-Login: oati
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166974
+X-GitHub-Login: ngerstle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But have you seen what 20.12.6 does to "fix" it? [sanic-org/sanic#2400](https://github.com/sanic-org/sanic/pull/2400)
+### Describe the bug
+Adding `mplus-outline-fonts` to system `fonts.fonts` results in a bad type error:
 
-Oh, I never saw that :/
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add
+```
+  fonts.fonts = with pkgs; [
+    mplus-outline-fonts
+  ];
+```
+to `configuration.nix`
+2. build system:
+```
+$ sudo nixos-rebuild build 
+building the system configuration...
 
-The reason I was looking into this was that spaCy depends on sanic, but nix fails to find sanic in 3.10. It looks like spaCy supports 3.10, so I'm wondering if this would still be worth it.
+error: A definition for option `fonts.fonts.[definition 1-entry 7]' is not of type `path'. Definition values:
+       - In `/nix/store/mqkma522w1g3pfk9fr6llyvyg2dalnhv-source/configuration.nix':
+           {
+             githubRelease = <derivation /nix/store/fhaliawkzgb6r6dmysavhsr4mngx1c10-mplus-outline-fonts-github.drv>;
+             osdnRelease = <derivation /nix/store/9lv5h4ss87aqizr9y46f7x2dxvl5q6wp-mplus-outline-fonts-osdn.drv>;
+             override = <function, args: {fetchFromGitHub, fetchzip, lib}>;
+             overrideDerivation = <function>;
+           ...
+(use '--show-trace' to show detailed location information)
+```
+### Expected behavior
+A successful build, and addition of mplus-outline-fonts
+
+### Additional context
+This has been a recent change, and is occurring two systems which use flakes on an OS level (as well as an erase-your-darlings setup).
+
+### Notify maintainers
+
+@uakci (sorry, but given the recency of the issue, I can't help but wonder if it's tied to https://github.com/NixOS/nixpkgs/pull/151705 ?),
+@henrytill
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.1, NixOS, 22.05 (Quokka), 22.05.20220330.710fed5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166974
