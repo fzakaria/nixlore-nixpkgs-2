@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.18
-Date: Fri, 01 Apr 2022 23:13:56 +0000
-Message-ID: <164320.c1086405144@nixpkgs.nixlore.dev>
-In-Reply-To: <164320@nixpkgs.nixlore.dev>
-References: <164320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gost: enable tests
+Date: Sat, 02 Apr 2022 12:24:50 +0000
+Message-ID: <164444.c1086629157@nixpkgs.nixlore.dev>
+In-Reply-To: <164444@nixpkgs.nixlore.dev>
+References: <164444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164320#issuecomment-1086405144
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164444#issuecomment-1086629157
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing some build failures due to our outdated `stdenv` on `x86_64-darwin`, missing `_SecTrustEvaluateWithError` and `_utimensat` (so far). 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`go` upstream stated >= 10.13 stdenv was required with 1.17 but didn't end up being a problem for us, seems it is required for some packages with 1.18.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/802
