@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fix `pytorchWithCuda`, fix `cupy`, upgrade `cudnn`
-Date: Sat, 02 Apr 2022 17:13:24 +0000
-Message-ID: <166784.c1086681083@nixpkgs.nixlore.dev>
-In-Reply-To: <166784@nixpkgs.nixlore.dev>
-References: <166784@nixpkgs.nixlore.dev>
+Subject: Re: Elasticsearch and Kibana 7 still on 7.11
+Date: Sat, 02 Apr 2022 17:27:29 +0000
+Message-ID: <166840.c1086684371@nixpkgs.nixlore.dev>
+In-Reply-To: <166840@nixpkgs.nixlore.dev>
+References: <166840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166784#issuecomment-1086681083
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166840#issuecomment-1086684371
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh @SomeoneSerge Created an issue to track the torchvision cudatoolkit discrepancy: https://github.com/NixOS/nixpkgs/issues/166948
+Have you upgraded your nixos channel recently? Try `sudo nix-channel ---upgrade`, then `nixos-rebuild switch`.
