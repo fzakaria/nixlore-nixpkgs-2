@@ -1,26 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: davinci-resolve: package studio version
-Date: Sat, 02 Apr 2022 02:59:32 +0000
-Message-ID: <166902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: add patch to fix -stack_size flag issue on darwin
+Date: Sat, 02 Apr 2022 03:04:30 +0000
+Message-ID: <166661.merged.1648868670@nixpkgs.nixlore.dev>
+In-Reply-To: <166661@nixpkgs.nixlore.dev>
+References: <166661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166902
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166661
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Create package "davinci-resolve-studio".
-
-Might need some changes to support license: https://github.com/NixOS/nixpkgs/pull/152113#issuecomment-1075642604
-
-Check out other derivations like [nvidia](https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/pkgs/os-specific/linux/nvidia-x11/default.nix) to prevent duplication of code. Have one file for general package build and another one for specific versions. (not sure what the best practices are now)
-
-You can add the beta versions too.
-
-Follow up to https://github.com/NixOS/nixpkgs/pull/152113.
-
-@jshcmpbll
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/166902
+Merged into master as eec8114f2d3c2c0712a0471e1f65ba4d891bdae8.
