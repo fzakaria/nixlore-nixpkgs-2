@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] steam-fhs: remove unecessary symlink
-Date: Sat, 02 Apr 2022 20:16:56 +0000
-Message-ID: <166773.merged.1648930616@nixpkgs.nixlore.dev>
-In-Reply-To: <166773@nixpkgs.nixlore.dev>
-References: <166773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.libthumbor: 2.0.1 -> 2.0.2
+Date: Sat, 02 Apr 2022 20:17:35 +0000
+Message-ID: <166806.r929601424@nixpkgs.nixlore.dev>
+In-Reply-To: <166806@nixpkgs.nixlore.dev>
+References: <166806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166773
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166806#pullrequestreview-929601424
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 40a18fbf7c677d7f34755a6b567e6d756a7c84b6.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
