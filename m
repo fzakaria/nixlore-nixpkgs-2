@@ -1,15 +1,21 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] steam-fhs: remove unecessary symlink
-Date: Sat, 02 Apr 2022 16:53:11 +0000
-Message-ID: <166773.r929586909@nixpkgs.nixlore.dev>
-In-Reply-To: <166773@nixpkgs.nixlore.dev>
-References: <166773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] lrzip: 0.641 -> 0.650
+Date: Sat, 02 Apr 2022 16:53:58 +0000
+Message-ID: <166939.r929586956@nixpkgs.nixlore.dev>
+In-Reply-To: <166939@nixpkgs.nixlore.dev>
+References: <166939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166773#pullrequestreview-929586909
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166939#pullrequestreview-929586956
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-extraBuildCommands is referenced in line 266 (previously 272), so you should remove it there as well
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64.
+
+`pkgsMusl` variant builds, nixos x86_64. `pkgsStatic` and `pkgsCross.aarch64-multiplatform` variants already not working on this branch.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
