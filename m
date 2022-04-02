@@ -1,19 +1,15 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.DigestSRI: init at 0.02
-Date: Sat, 02 Apr 2022 06:05:24 +0000
-Message-ID: <162923.r929529273@nixpkgs.nixlore.dev>
-In-Reply-To: <162923@nixpkgs.nixlore.dev>
-References: <162923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.32.1 -> 0.33.0
+Date: Sat, 02 Apr 2022 06:27:31 +0000
+Message-ID: <162723.closed.1648880851@nixpkgs.nixlore.dev>
+In-Reply-To: <162723@nixpkgs.nixlore.dev>
+References: <162723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162923#pullrequestreview-929529273
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162723
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks @stigtsp ! 💯
-
-Reviewed-by: zakame <zakame@users.noreply.github.com>
+Closed without merging.
