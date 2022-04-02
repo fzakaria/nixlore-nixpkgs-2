@@ -1,15 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drogon: 1.7.4 -> 1.7.5
-Date: Fri, 01 Apr 2022 17:37:49 +0000
-Message-ID: <161045.c1086170429@nixpkgs.nixlore.dev>
-In-Reply-To: <161045@nixpkgs.nixlore.dev>
-References: <161045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.osmpythontools: 0.3.3 -> 0.3.4
+Date: Sat, 02 Apr 2022 10:29:04 +0000
+Message-ID: <160880.c1086610542@nixpkgs.nixlore.dev>
+In-Reply-To: <160880@nixpkgs.nixlore.dev>
+References: <160880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161045#issuecomment-1086170429
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160880#issuecomment-1086610542
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #166842 for `release-21.11`.
+Result of `nixpkgs-review pr 160880` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.osmpythontools
+- python39Packages.osmpythontools
