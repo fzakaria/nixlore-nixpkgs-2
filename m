@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 2.4.0 -> 2.5.0
-Date: Sat, 02 Apr 2022 20:36:14 +0000
-Message-ID: <166889.c1086718257@nixpkgs.nixlore.dev>
-In-Reply-To: <166889@nixpkgs.nixlore.dev>
-References: <166889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.glean-parser: 5.1.1 -> 5.1.2
+Date: Sat, 02 Apr 2022 20:43:47 +0000
+Message-ID: <166961.merged.1648932227@nixpkgs.nixlore.dev>
+In-Reply-To: <166961@nixpkgs.nixlore.dev>
+References: <166961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166889#issuecomment-1086718257
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166961
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #166971 for `release-21.11`.
+Merged into master as fd2520494904c90c2fe5329652673ff6e2374123.
