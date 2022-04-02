@@ -1,17 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cross-compilation.chapter.md: fix minor typo
-Date: Sat, 02 Apr 2022 23:23:39 +0000
-Message-ID: <166982.c1086741087@nixpkgs.nixlore.dev>
-In-Reply-To: <166982@nixpkgs.nixlore.dev>
-References: <166982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cvc5: init at 1.0.0 & symfpu: init at 8fbe139b
+Date: Sat, 02 Apr 2022 23:23:58 +0000
+Message-ID: <166740.c1086741108@nixpkgs.nixlore.dev>
+In-Reply-To: <166740@nixpkgs.nixlore.dev>
+References: <166740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166982#issuecomment-1086741087
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166740#issuecomment-1086741108
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314, would you mind taking a quick look at this?  If I have misunderstood the notation please let me know.
+On nixos x86_64:
 
-I'm going to submit another PR that expands the examples explaining this notation, but if I've totally misunderstood it I'd rather know sooner than later.
+```
+builder for '/nix/store/vvwb79x55a4vpn8ri40wpr8fv22bhssq-cvc5-0.0.7.drv' failed with exit code 2; last 10 log lines:
+  make[2]: *** [src/parser/CMakeFiles/cvc5parser-objs.dir/build.make:108: src/parser/CMakeFiles/cvc5parser-objs.dir/antlr_input.cpp.o] Error 1
+  make[2]: *** Waiting for unfinished jobs....
+  In file included from /build/source/src/parser/antlr_input_imports.cpp:59:
+  /build/source/src/./parser/parser.h:28:10: fatal error: expr/kind.h: No such file or directory
+     28 | #include "expr/kind.h"
+        |          ^~~~~~~~~~~~~
+  compilation terminated.
+  make[2]: *** [src/parser/CMakeFiles/cvc5parser-objs.dir/build.make:122: src/parser/CMakeFiles/cvc5parser-objs.dir/antlr_input_imports.cpp.o] Error 1
+  make[1]: *** [CMakeFiles/Makefile2:683: src/parser/CMakeFiles/cvc5parser-objs.dir/all] Error 2
+  make: *** [Makefile:146: all] Error 2
+```
+
+Both build happily for me on macos 10.15 though.
