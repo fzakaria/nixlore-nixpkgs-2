@@ -1,29 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fix `pytorchWithCuda`, fix `cupy`, upgrade `cudnn`
-Date: Sat, 02 Apr 2022 14:54:59 +0000
-Message-ID: <166784.c1086656590@nixpkgs.nixlore.dev>
-In-Reply-To: <166784@nixpkgs.nixlore.dev>
-References: <166784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] gitlab: 14.9.1 -> 14.9.2
+Date: Sat, 02 Apr 2022 15:07:12 +0000
+Message-ID: <166876.r929578653@nixpkgs.nixlore.dev>
+In-Reply-To: <166876@nixpkgs.nixlore.dev>
+References: <166876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166784#issuecomment-1086656590
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166876#pullrequestreview-929578653
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> torchvision
-> ... works for me
-> @samuela 
+Approved.
 
-You're right, the vanilla build succeeds, it's the overlay with cuda 11 that breaks.
-It breaks because now calling pytorch with custom values, overriding just the unversioned top-level attributes has no effect and the torchvision build ends up consuming several versions of cuda.
-This has always been a problem (e.g. with tensorflow), and there are old related problems (overriding cuda at the user site and forgetting to override cudnn) which we need to address, but don't need to address in this PR
+LGTM.
 
+`nixpkgs-review` happy, nixos x86_64. Passthru tests pass.
 
-> pytorch with CUDA 11
-> @freemagma 
-
-I can confirm that pytorch 1.10 fails to build with cuda=11.5 ([attempted hotfix with cuda 11.5](https://hercules-ci.com/github/SomeoneSerge/nixpkgs-unfree/jobs/129)) and succeeds to build with cuda=10.2 ([this pr](https://hercules-ci.com/github/SomeoneSerge/nixpkgs-unfree/jobs/121), and [a hotfix on top of unstable](https://hercules-ci.com/github/SomeoneSerge/nixpkgs-unfree/jobs/133), see `neverBreak.vanilla.pyPackages.pytorch`)
-
-In my home config I'm building pytorch 1.09 from nixpkgs-21.11 with cuda 11.4 and it works, but I'm still struggling with master
+Reviewed-by: risicle <risicle@users.noreply.github.com>
