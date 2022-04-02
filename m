@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] gitlab: 14.9.1 -> 14.9.2
-Date: Sat, 02 Apr 2022 15:07:20 +0000
-Message-ID: <166876.merged.1648912040@nixpkgs.nixlore.dev>
-In-Reply-To: <166876@nixpkgs.nixlore.dev>
-References: <166876@nixpkgs.nixlore.dev>
+Subject: Re: Unable to `nixos-rebuild switch` on 21.11; HTTP 403 downloading a blob from Intel
+Date: Sat, 02 Apr 2022 15:07:36 +0000
+Message-ID: <166886.c1086658815@nixpkgs.nixlore.dev>
+In-Reply-To: <166886@nixpkgs.nixlore.dev>
+References: <166886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166876
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166886#issuecomment-1086658815
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as e8f6571c42b642ba7fd505c7348a3e70cf33e651.
+I wonder if this needs an alternate source. Both URLs 403 for me with wget, and both 404 for me with Firefox.
