@@ -1,19 +1,19 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tarsnap: fix build on darwin aarch64-darwin
-Date: Sat, 02 Apr 2022 20:56:24 +0000
-Message-ID: <166970.r929603847@nixpkgs.nixlore.dev>
-In-Reply-To: <166970@nixpkgs.nixlore.dev>
-References: <166970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.cloudflare: 2.8.15 -> 2.9.8
+Date: Sat, 02 Apr 2022 20:58:07 +0000
+Message-ID: <166760.r929603961@nixpkgs.nixlore.dev>
+In-Reply-To: <166760@nixpkgs.nixlore.dev>
+References: <166760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166970#pullrequestreview-929603847
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166760#pullrequestreview-929603961
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM, don't have a darwin machine for confirmation.
+Change looks good to me.
 
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
