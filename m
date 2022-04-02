@@ -1,18 +1,27 @@
 From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] graalvmXX-ce: new update script & init on aarch64-darwin
-Date: Sat, 02 Apr 2022 09:41:31 +0000
-Message-ID: <166537.c1086602752@nixpkgs.nixlore.dev>
-In-Reply-To: <166537@nixpkgs.nixlore.dev>
-References: <166537@nixpkgs.nixlore.dev>
+Date: Sat, 02 Apr 2022 09:44:50 +0000
+Message-ID: <166537.rc841055518@nixpkgs.nixlore.dev>
+In-Reply-To: <166537.rc840872549@nixpkgs.nixlore.dev>
+References: <166537@nixpkgs.nixlore.dev> <166537.rc840872549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166537#issuecomment-1086602752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166537#discussion_r841055518
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada at some point, we should also check that this builds on `aarch64-linux` because if I run it through my remote docker builder it fails during the jshell test. However, it passes the native image tests so maybe we can fix the following todo:
-https://github.com/NixOS/nixpkgs/blob/2d7d3692c125cc07954b342f84c797019c37633c/pkgs/development/compilers/graalvm/community-edition/default.nix#L60-L64
+> diff --git a/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix b/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
+> @@ -33,16 +32,19 @@
+> [...]
+> -    x86_64-linux = "linux-amd64";
+> -    x86_64-darwin = "darwin-amd64";
+> -  }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+> +  platform = config.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+> +  version = platform.version;
+> +  name = "graalvm${javaVersion}-ce";
+> +  sourcesFilename = "${name}-sources.json";
+> +  sources = builtins.fromJSON (builtins.readFile (./. + "/${sourcesFilename}"));
 
-Can you test this on `aarch64-linux`?
+Looks like this change fails the output comparison test. Is it ok if I revert?
