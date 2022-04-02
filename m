@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to `nixos-rebuild switch` on 21.11; HTTP 403 downloading a blob from Intel
-Date: Sat, 02 Apr 2022 22:52:03 +0000
-Message-ID: <166886.c1086737876@nixpkgs.nixlore.dev>
-In-Reply-To: <166886@nixpkgs.nixlore.dev>
-References: <166886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] intel-ocl: add http url to url list
+Date: Sat, 02 Apr 2022 22:52:22 +0000
+Message-ID: <166904.merged.1648939942@nixpkgs.nixlore.dev>
+In-Reply-To: <166904@nixpkgs.nixlore.dev>
+References: <166904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166886#issuecomment-1086737876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166904
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a webarchive url could be added
+Merged into release-21.11 as a8217b4d3c2d690d37f6a3a808774e53a07a6e6b.
