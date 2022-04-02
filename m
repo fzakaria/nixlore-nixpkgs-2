@@ -1,15 +1,15 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squeezer: init at 2.5.4
-Date: Tue, 29 Mar 2022 04:46:11 +0000
-Message-ID: <93816.closed.1648529171@nixpkgs.nixlore.dev>
-In-Reply-To: <93816@nixpkgs.nixlore.dev>
-References: <93816@nixpkgs.nixlore.dev>
+Subject: Re: Package DaVinci Resolve
+Date: Sat, 02 Apr 2022 02:43:28 +0000
+Message-ID: <94032.closed.1648867408@nixpkgs.nixlore.dev>
+In-Reply-To: <94032@nixpkgs.nixlore.dev>
+References: <94032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93816
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94032
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
