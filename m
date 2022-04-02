@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.cloudflare: 2.8.15 -> 2.9.8
-Date: Sat, 02 Apr 2022 21:26:57 +0000
-Message-ID: <166760.merged.1648934817@nixpkgs.nixlore.dev>
-In-Reply-To: <166760@nixpkgs.nixlore.dev>
-References: <166760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cvc5: init at 1.0.0 & symfpu: init at 8fbe139b
+Date: Sat, 02 Apr 2022 21:29:38 +0000
+Message-ID: <166740.c1086727498@nixpkgs.nixlore.dev>
+In-Reply-To: <166740@nixpkgs.nixlore.dev>
+References: <166740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166740#issuecomment-1086727498
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff13f3f8f590eab0a9ff8b5304a2500d727c2c63.
+Ideally these should be two separate commits, `symfpu` first and `cvc5` after.
