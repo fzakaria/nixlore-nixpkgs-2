@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcr: use wrapGAppsHook
-Date: Sat, 02 Apr 2022 11:31:00 +0000
-Message-ID: <166920.c1086620292@nixpkgs.nixlore.dev>
-In-Reply-To: <166920@nixpkgs.nixlore.dev>
-References: <166920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] touchegg: 2.0.13 -> 2.0.14
+Date: Sat, 02 Apr 2022 11:31:52 +0000
+Message-ID: <166921.c1086620439@nixpkgs.nixlore.dev>
+In-Reply-To: <166921@nixpkgs.nixlore.dev>
+References: <166921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166920#issuecomment-1086620292
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166921#issuecomment-1086620439
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good. But just out of curiosity, does it cause any issues?
+@ofborg test pantheon
