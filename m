@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] perlPackages.CompressRawZlib: doCheck = false; for now
-Date: Sat, 02 Apr 2022 12:43:33 +0000
-Message-ID: <166910.c1086632305@nixpkgs.nixlore.dev>
-In-Reply-To: <166910@nixpkgs.nixlore.dev>
-References: <166910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obliv-c: fix build & update
+Date: Sat, 02 Apr 2022 13:00:28 +0000
+Message-ID: <166906.merged.1648904428@nixpkgs.nixlore.dev>
+In-Reply-To: <166906@nixpkgs.nixlore.dev>
+References: <166906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166910#issuecomment-1086632305
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166906
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libreoffice
+Merged into master as fe5e27bddb0001606c5a0fd78aa4efc1940a56ce.
