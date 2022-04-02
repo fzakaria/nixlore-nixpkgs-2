@@ -1,13 +1,13 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: don't hardcode ssh to reduce rebuild amounts of openssh
-Date: Sat, 02 Apr 2022 18:34:46 +0000
-Message-ID: <166334.rc841105993@nixpkgs.nixlore.dev>
+Date: Sat, 02 Apr 2022 18:56:26 +0000
+Message-ID: <166334.rc841108102@nixpkgs.nixlore.dev>
 In-Reply-To: <166334.rc840951661@nixpkgs.nixlore.dev>
 References: <166334@nixpkgs.nixlore.dev> <166334.rc840951661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166334#discussion_r841105993
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166334#discussion_r841108102
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 >  
 >    postPatch = ''
 
-The key phrase is "if you have SSH installed". If I am using `gitFull` I expect to be able to use all of the features of Git. Not get errors about missing dependencies.
+> The key phrase is "if you have SSH installed".
 
-I think a wrapped package for `gitFull` would be acceptable. That way the rebuild is trivial without having a disfunctional git package.
+Yes, and my point is that this should be the intended behaviour (SSH is a completely optional run time dependency and there are multiple SSH client packages available (plus different versions and configurations)).
+
+> I think a wrapped package for gitFull would be acceptable.
+
+That sounds fair to me.
