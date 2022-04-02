@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.azure-keyvault: 4.1.0 -> 4.2.0
-Date: Sat, 02 Apr 2022 20:59:47 +0000
-Message-ID: <166749.c1086722695@nixpkgs.nixlore.dev>
-In-Reply-To: <166749@nixpkgs.nixlore.dev>
-References: <166749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Space cadet pinball: fix non-darwin builds
+Date: Sat, 02 Apr 2022 21:04:30 +0000
+Message-ID: <166807.c1086723903@nixpkgs.nixlore.dev>
+In-Reply-To: <166807@nixpkgs.nixlore.dev>
+References: <166807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166749#issuecomment-1086722695
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166807#issuecomment-1086723903
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166749` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 166807` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+  1 package built:
 
-- azure-cli
-- python310Packages.azure-keyvault
-- python39Packages.azure-keyvault
+- space-cadet-pinball
