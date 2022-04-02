@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logrotate adds bloat to installation media closure
-Date: Fri, 01 Apr 2022 03:21:17 +0000
-Message-ID: <162001.closed.1648783277@nixpkgs.nixlore.dev>
-In-Reply-To: <162001@nixpkgs.nixlore.dev>
-References: <162001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brmodelo: init at 3.31
+Date: Sat, 02 Apr 2022 07:11:42 +0000
+Message-ID: <161706.c1086571123@nixpkgs.nixlore.dev>
+In-Reply-To: <161706@nixpkgs.nixlore.dev>
+References: <161706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162001
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161706#issuecomment-1086571123
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/477
