@@ -1,10 +1,12 @@
-From: "Lucus16" <Lucus16@users.noreply.github.com>
+From: "Lars Jellema" <lars.jellema@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obsidian: Fix meta
-Date: Sat, 02 Apr 2022 12:04:36 +0000
-Message-ID: <166924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obsidian: Fix meta
+Date: Sat, 02 Apr 2022 12:04:37 +0000
+Message-ID: <166924.patch.672763c76f5f@nixpkgs.nixlore.dev>
+In-Reply-To: <166924@nixpkgs.nixlore.dev>
+References: <166924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166924/commits/672763c76f5fccab23dd45ade24175f5d774607f
 X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,29 +17,74 @@ Content-Transfer-Encoding: 8bit
    and it seems to run fine.
 3. Move some stuff around to avoid recursive attribute sets to avoid
    infinite recursion when updating meta.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166924
-base-commit: 1bab8ca98a788726e3eb9c0750e54b4d849ba506
+ pkgs/applications/misc/obsidian/default.nix | 40 ++++++++++-----------
+ 1 file changed, 20 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+index 3dad5c846952..711968c8cf00 100644
+--- a/pkgs/applications/misc/obsidian/default.nix
++++ b/pkgs/applications/misc/obsidian/default.nix
+@@ -13,6 +13,7 @@ let
+   inherit (stdenv.hostPlatform) system;
+   pname = "obsidian";
+   version = "0.14.2";
++  appname = "Obsidian";
+   meta = with lib; {
+     description = "A powerful knowledge base that works on top of a local folder of plain text Markdown files";
+     homepage = "https://obsidian.md";
+@@ -27,24 +28,24 @@ let
+     sha256 = if stdenv.isDarwin then "128kgqkf54ljkglwqa6i0qnfqhhmsv7hwbaqnml95n5dzyxrbm4s" else "00gip6pvkbywywlx71j87sxyh8yhkd36i1ydncbpnhsplr6smsq3";
+   };
+ 
+-  linux = stdenv.mkDerivation rec {
+-    icon = fetchurl {
+-      url = "https://forum.obsidian.md/uploads/default/original/1X/bf119bd48f748f4fd2d65f2d1bb05d3c806883b5.png";
+-      sha256 = "18ylnbvxr6k4x44c4i1d55wxy2dq4fdppp43a4wl6h6zar0sc9s2";
+-    };
++  icon = fetchurl {
++    url = "https://forum.obsidian.md/uploads/default/original/1X/bf119bd48f748f4fd2d65f2d1bb05d3c806883b5.png";
++    sha256 = "18ylnbvxr6k4x44c4i1d55wxy2dq4fdppp43a4wl6h6zar0sc9s2";
++  };
+ 
+-    desktopItem = makeDesktopItem {
+-      name = "obsidian";
+-      desktopName = "Obsidian";
+-      comment = "Knowledge base";
+-      icon = "obsidian";
+-      exec = "obsidian %u";
+-      categories = [ "Office" ];
+-      mimeTypes = [ "x-scheme-handler/obsidian" ];
+-    };
++  desktopItem = makeDesktopItem {
++    name = "obsidian";
++    desktopName = "Obsidian";
++    comment = "Knowledge base";
++    icon = "obsidian";
++    exec = "obsidian %u";
++    categories = [ "Office" ];
++    mimeTypes = [ "x-scheme-handler/obsidian" ];
++  };
+ 
+-    inherit pname version src;
+-    meta.platforms = [ "x86_64-linux" ];
++  linux = stdenv.mkDerivation {
++    inherit pname version src desktopItem icon;
++    meta = meta // { platforms = [ "x86_64-linux" "aarch64-linux" ]; };
+     nativeBuildInputs = [ makeWrapper graphicsmagick ];
+     installPhase = ''
+       runHook preInstall
+@@ -71,10 +72,9 @@ let
+     '';
+   };
+ 
+-  darwin = stdenv.mkDerivation rec {
+-    appname = "Obsidian";
+-    inherit pname version src;
+-    meta.platforms = [ "x86_64-darwin" "aarch64-darwin" ];
++  darwin = stdenv.mkDerivation {
++    inherit pname version src appname;
++    meta = meta // { platforms = [ "x86_64-darwin" "aarch64-darwin" ]; };
+     sourceRoot = "${appname}.app";
+     nativeBuildInputs = [ makeWrapper undmg unzip ];
+     installPhase = ''
