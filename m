@@ -1,33 +1,16 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.CompressRawZlib: doCheck = false; for now
-Date: Sat, 02 Apr 2022 08:47:44 +0000
-Message-ID: <166910.patch.1d24330a01bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] perlPackages.CompressRawZlib: doCheck = false; for now
+Date: Sat, 02 Apr 2022 08:51:40 +0000
+Message-ID: <166910.c1086593875@nixpkgs.nixlore.dev>
 In-Reply-To: <166910@nixpkgs.nixlore.dev>
 References: <166910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166910/commits/1d24330a01bff983892b0d0f828c4295e72faa48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166910#issuecomment-1086593875
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure triggered by the (security) zlib update in PR #166610.
----
- pkgs/top-level/perl-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3435eeee25e4..3700efe3185a 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -3566,7 +3566,8 @@ let
-       EOF
-     '';
- 
--    doCheck = !stdenv.isDarwin;
-+    # Temporarily disabled?  https://github.com/pmqs/Compress-Raw-Zlib/issues/7
-+    doCheck = false && !stdenv.isDarwin;
- 
-     meta = {
-       license = with lib.licenses; [ artistic1 gpl1Plus ];
+- I'm filing this at 21.11, as that's about to be finished, but soon we'll also want to address it in staging-next (or master later).  It's possible that upstream will better analyze the failure in the meantime.
+- I checked building `libreoffice` and `hydra-unstable`.  Missing `libreoffice*` would surely cause upgrading issues to many users, perhaps leaving their systems with insecure zlib instead.
