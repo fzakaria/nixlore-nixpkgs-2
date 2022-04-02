@@ -1,25 +1,42 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.leveldb-haskell: fix build
-Date: Sat, 02 Apr 2022 11:46:41 +0000
-Message-ID: <166892.rc841067070@nixpkgs.nixlore.dev>
-In-Reply-To: <166892.rc841062296@nixpkgs.nixlore.dev>
-References: <166892@nixpkgs.nixlore.dev> <166892.rc841062296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipewire: apply patch for missing declarations
+Date: Sat, 02 Apr 2022 11:49:27 +0000
+Message-ID: <166922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166892#discussion_r841067070
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166922
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -23,6 +23,12 @@ self: super: {
->    # There are numerical tests on random data, that may fail occasionally
->    lapack = dontCheck super.lapack;
->  
-> +  # fix tests failure for base≥4.15
-> +  leveldb-haskell = appendPatch (fetchpatch {
-> +    url = "https://github.com/kim/leveldb-haskell/pull/41.patch";
+###### Description of changes
 
-Uhm, it's true but also hides the fact the patch comes from a pull request. 
-I put the link in the comment.
+###### Things done
+
+Upstream patch https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/1205
+This fixes build of xdg-desktop-portal-wlr after https://github.com/NixOS/nixpkgs/pull/166441
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166922
+base-commit: 474f700b19782fd6bdaf28fe77627d8d991ee14a
