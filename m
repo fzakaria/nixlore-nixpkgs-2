@@ -1,23 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtool: fix /usr/bin/file impurity
-Date: Sat, 02 Apr 2022 17:03:53 +0000
-Message-ID: <166879.c1086678787@nixpkgs.nixlore.dev>
-In-Reply-To: <166879@nixpkgs.nixlore.dev>
-References: <166879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fix `pytorchWithCuda`, fix `cupy`, upgrade `cudnn`
+Date: Sat, 02 Apr 2022 17:04:36 +0000
+Message-ID: <166784.c1086678948@nixpkgs.nixlore.dev>
+In-Reply-To: <166784@nixpkgs.nixlore.dev>
+References: <166784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166879#issuecomment-1086678787
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166784#issuecomment-1086678948
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So this is a temporary solution until libtool is upgraded?
+> > there are old related problems (overriding cuda at the user site and forgetting to override cudnn) which we need to address, but don't need to address in this PR
+> 
+> It might be an idea to use `passthru`. For example, having `cudnn` in the `passthru` of `cudatoolkit` and add `cudatoolkit` to the `passthru` of packages using it. Another option is to make a `cudaPackages` set for each cuda version that contains `cudnn` and others and add that in the `passthru` of the `cudatoolkit` package. Similar to what we do with say Python.
 
-No.
+On the topic of a cudaPackages package set, check out the proposal here: https://github.com/NixOS/nixpkgs/issues/163704
 
-Read the section titled "implementation".  There are two changes, only one of them can be removed when libtool is upgraded.
-
-The one that can be removed is [clearly marked with a comment mentioning this](https://github.com/a-m-joseph/nixpkgs/blob/1ac68d687f40dab0f4b73ec434ccda1dd9bce50b/pkgs/development/tools/misc/libtool/libtool2.nix#L50), and is found in the same file where the `version` will be upgraded, so it isn't likely to be overlooked.
-
-The rest needs to stay due to vendoring in `./configure` scripts.  We can't remove it until every single upstream package re-runs autoreconf, which will basically take decades.  This is needed for the exact same reason that the standard builder has to have [`fixLibtool()`](https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/pkgs/stdenv/generic/setup.sh#L990) instead of nixpkgs simply patching the libtool source code in `libtool2.nix`.
+Re passthru: I think that's absolutely the way to go for the time being. This PR is already rather beefy, so I'd prefer to accomplish that separately, but I totally agree that we ought to do so.
