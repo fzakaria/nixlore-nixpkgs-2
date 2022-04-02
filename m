@@ -1,15 +1,20 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runner: systemd service hardening
-Date: Fri, 01 Apr 2022 19:22:55 +0000
-Message-ID: <163030.c1086249800@nixpkgs.nixlore.dev>
-In-Reply-To: <163030@nixpkgs.nixlore.dev>
-References: <163030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.DigestSRI: init at 0.02
+Date: Sat, 02 Apr 2022 06:04:49 +0000
+Message-ID: <162923.c1086558829@nixpkgs.nixlore.dev>
+In-Reply-To: <162923@nixpkgs.nixlore.dev>
+References: <162923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163030#issuecomment-1086249800
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162923#issuecomment-1086558829
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to resolve conflicts.
+Result of `nixpkgs-review pr 162923` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- perl532Packages.DigestSRI
+- perl534Packages.DigestSRI
