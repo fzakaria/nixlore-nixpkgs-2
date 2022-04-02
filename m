@@ -1,19 +1,43 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: Disk quota module
-Date: Sat, 02 Apr 2022 19:05:31 +0000
-Message-ID: <166575.r929595407@nixpkgs.nixlore.dev>
-In-Reply-To: <166575@nixpkgs.nixlore.dev>
-References: <166575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] saw: init at 0.2.2
+Date: Sat, 02 Apr 2022 19:05:49 +0000
+Message-ID: <166956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166575#pullrequestreview-929595407
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166956
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-having four options that are actually a 2x2 matrix suggests there might be a better way to organise this. `quota.«fs».limits.{blocks,inodes}.{soft,hard}` might be better.
+###### Description of changes
 
-for reasons of quotas actually being tied to filesystems and not to directories that may no longer correspond to a filesystem if a mountpoint changes, quotas *really* shouldn't be separated from filesystems like this. it doesn't make review much easier, but it does introduce a ton of failure points.
+Add package [saw](https://github.com/TylerBrock/saw) - a fast, multi-purpose tool for AWS CloudWatch Logs.
 
-can't really say whether adding a generic quota module is even a good idea. xfs for example has more quota options available (and xfs project quotas already exist, in `programs` of all places).
+I guess it is a bit similar to the already packaged [awslogs](https://github.com/jorgebastida/awslogs). I have not tried that one yet, so I am not fully aware of the differences.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166956
+base-commit: 70b2abc3ff78850705aba55eded84c2165e6fc77
