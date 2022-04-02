@@ -1,27 +1,29 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/envoy: init
-Date: Sat, 02 Apr 2022 22:40:15 +0000
-Message-ID: <166894.rc841127211@nixpkgs.nixlore.dev>
-In-Reply-To: <166894.patch.1b4b16e1bdc7@nixpkgs.nixlore.dev>
-References: <166894@nixpkgs.nixlore.dev> <166894.patch.1b4b16e1bdc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] prometheus: fix build
+Date: Sat, 02 Apr 2022 22:41:22 +0000
+Message-ID: <166968.c1086736602@nixpkgs.nixlore.dev>
+In-Reply-To: <166968@nixpkgs.nixlore.dev>
+References: <166968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166894#discussion_r841127211
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166968#issuecomment-1086736602
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/envoy.nix b/nixos/modules/services/networking/envoy.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    systemd.services.envoy = {
-> +      description = "Envoy reverse proxy";
-> +      after = [ "network-online.target" ];
-> +      requires = [ "network-online.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig =
-> +        let
-> +          format = pkgs.formats.json { };
-
-usually it's better to have this binding in the toplevel let of the module for maintainability. having the others in this let at the toplevel is also not unusual.
+```diff
+diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
+index 25053e83794..4ab3c8854dc 100644
+--- a/pkgs/servers/monitoring/prometheus/default.nix
++++ b/pkgs/servers/monitoring/prometheus/default.nix
+@@ -95,7 +95,7 @@ buildGoModule rec {
+ 
+   vendorSha256 = "0qyv8vybx5wg8k8hwvrpp4hz9wv6g4kf9sq5v5qc2bxx6apc0s9r";
+ 
+-  excludedPackages = [ "documentation/prometheus-mixin" ];
++  subPackages = [ "cmd/prometheus" "cmd/promtool" ];
+ 
+   nativeBuildInputs = [ nodejs-14_x ];
+ 
+```
