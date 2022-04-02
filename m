@@ -1,24 +1,28 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [haskell-updates] ghc: Backport compact unwind support
-Date: Sat, 02 Apr 2022 10:53:37 +0000
-Message-ID: <166571.rc841062108@nixpkgs.nixlore.dev>
-In-Reply-To: <166571.patch.76be6eaf29de@nixpkgs.nixlore.dev>
-References: <166571@nixpkgs.nixlore.dev> <166571.patch.76be6eaf29de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.leveldb-haskell: fix build
+Date: Sat, 02 Apr 2022 10:55:32 +0000
+Message-ID: <166892.rc841062296@nixpkgs.nixlore.dev>
+In-Reply-To: <166892.patch.96d3a051c615@nixpkgs.nixlore.dev>
+References: <166892@nixpkgs.nixlore.dev> <166892.patch.96d3a051c615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166571#discussion_r841062108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166892#discussion_r841062296
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/9.0.2.nix b/pkgs/development/compilers/ghc/9.0.2.nix
-> @@ -182,6 +183,17 @@ stdenv.mkDerivation (rec {
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -23,6 +23,12 @@ self: super: {
+>    # There are numerical tests on random data, that may fail occasionally
+>    lapack = dontCheck super.lapack;
 >  
->    outputs = [ "out" "doc" ];
->  
-> +  patches = [
-> +    # Add flag that fixes C++ exception handling; opt-in. Merged in 9.4 and 9.2.2.
-> +    # https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7423
+> +  # fix tests failure for base≥4.15
+> +  leveldb-haskell = appendPatch (fetchpatch {
+> +    url = "https://github.com/kim/leveldb-haskell/pull/41.patch";
 
-I left a comment on the ghc MR w.r.t. documentation, given that it's a full rebuild to update it, can you take a look at that?
+Using the commit is a bit more robust as it wouldn't change content on a force push:
+
+```suggestion
+    url = "https://github.com/kim/leveldb-haskell/commit/f5249081f589233890ddb1945ec548ca9fb717cf.patch";
+```
