@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pex: 2.1.74 -> 2.1.75
-Date: Sat, 02 Apr 2022 20:48:00 +0000
-Message-ID: <166758.merged.1648932480@nixpkgs.nixlore.dev>
-In-Reply-To: <166758@nixpkgs.nixlore.dev>
-References: <166758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarsnap: fix build on darwin aarch64-darwin
+Date: Sat, 02 Apr 2022 20:56:24 +0000
+Message-ID: <166970.r929603847@nixpkgs.nixlore.dev>
+In-Reply-To: <166970@nixpkgs.nixlore.dev>
+References: <166970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166758
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166970#pullrequestreview-929603847
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa66d42aca77679433b3989640395ea0340e7c55.
+Approved.
+
+Diff LGTM, don't have a darwin machine for confirmation.
+
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>
