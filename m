@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: add patch to fix -stack_size flag issue on darwin
-Date: Sat, 02 Apr 2022 03:04:30 +0000
-Message-ID: <166661.merged.1648868670@nixpkgs.nixlore.dev>
-In-Reply-To: <166661@nixpkgs.nixlore.dev>
-References: <166661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Space cadet pinball: fix non-darwin builds
+Date: Sat, 02 Apr 2022 03:14:09 +0000
+Message-ID: <166807.c1086531016@nixpkgs.nixlore.dev>
+In-Reply-To: <166807@nixpkgs.nixlore.dev>
+References: <166807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166661
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166807#issuecomment-1086531016
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eec8114f2d3c2c0712a0471e1f65ba4d891bdae8.
+Result of `nixpkgs-review pr 166807` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- space-cadet-pinball
