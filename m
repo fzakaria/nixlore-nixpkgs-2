@@ -1,65 +1,49 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mozc: make mozc.el to find mozc_emacs_helper
-Date: Sat, 02 Apr 2022 09:15:06 +0000
-Message-ID: <166914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mozc: make mozc.el to find mozc_emacs_helper
+Date: Sat, 02 Apr 2022 09:15:07 +0000
+Message-ID: <166914.patch.8b7daabf5bbc@nixpkgs.nixlore.dev>
+In-Reply-To: <166914@nixpkgs.nixlore.dev>
+References: <166914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166914/commits/8b7daabf5bbc44d7f99db5a137983c954b47d326
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`mozc.el`, a Japanese input method for Emacs, could not find helper program `mozc_emacs_helper`.  This PR installs the helper and set `mozc-helper-program-name` to its absolute path.
-
-Fixes #165894.
-
-How to test:
-
-1. Build `emacs` with the package:
-
-   ```
-   nix-build -I nixpkgs=. -o emacs -E "let pkgs = (import <nixpkgs> {}); in pkgs.emacs.pkgs.withPackages (epkgs: (with epkgs; [ mozc-im ]))"
-   ```
-2. Run it:
-   ```
-   ./emacs/bin/emacs -q
-   ```
-3. Evaluate following expressions:
-   ```
-   (require 'mozc-im)
-   (setq default-input-method "japanese-mozc-im")
-   ```
-4. Type `C-\`.
-
-5. Type some Japanese text, for example: `nihongodesu SPC ENT`
-
-6. This should input a sentence `日本語です`.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166914
-base-commit: 83bf24b066709c492a93eb2ae07979ac0af17165
+ .../editors/emacs/elisp-packages/melpa-packages.nix        | 7 +++++++
+ pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix | 1 +
+ 2 files changed, 8 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 18c8549b9cca..7c481c6d977e 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -547,6 +547,13 @@ let
+               '';
+           });
+         });
++
++        mozc = super.mozc.overrideAttrs (attrs: {
++          postPatch = attrs.postPatch or "" + ''
++            substituteInPlace src/unix/emacs/mozc.el \
++              --replace '"mozc_emacs_helper"' '"${pkgs.ibus-engines.mozc}/lib/mozc/mozc_emacs_helper"'
++          '';
++        });
+       };
+ 
+     in lib.mapAttrs (n: v: if lib.hasAttr n overrides then overrides.${n} else v) super);
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
+index 049e369e296e..8d4a93a375ec 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
+@@ -73,6 +73,7 @@ stdenv.mkDerivation rec {
+     install    -m 644 data/images/unix/ui-alpha_half.png    $out/share/ibus-mozc/alpha_half.png
+     install    -m 644 data/images/unix/ui-alpha_full.png    $out/share/ibus-mozc/alpha_full.png
+     install -D -m 755 out_linux/Release/mozc_renderer       $out/lib/mozc/mozc_renderer
++    install -D -m 755 out_linux/Release/mozc_emacs_helper   $out/lib/mozc/mozc_emacs_helper
+ 
+     runHook postInstall
+   '';
