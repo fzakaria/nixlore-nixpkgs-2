@@ -1,48 +1,23 @@
-From: "jkozak" <jkozak@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clarify that nixos-rebuild's --target-host doesn't cause cross compilation
-Date: Sat, 02 Apr 2022 17:11:14 +0000
-Message-ID: <166838.c1086680585@nixpkgs.nixlore.dev>
-In-Reply-To: <166838@nixpkgs.nixlore.dev>
-References: <166838@nixpkgs.nixlore.dev>
+Subject: Ensure that `torchvision` uses the same `cudatoolkit` version as `pytorch`
+Date: Sat, 02 Apr 2022 17:12:35 +0000
+Message-ID: <166948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166838#issuecomment-1086680585
-X-GitHub-Login: jkozak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166948
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running on the `x86_64`:
-```console
-jia:~/nixos$ /nix/store/qdd3z2mwkyb9mmqchhsb3k696wbk8sb5-nixos-system-standus-21.11.336755.efea022d6fe/bin/switch-to-configuration
-Usage: /nix/store/qdd3z2mwkyb9mmqchhsb3k696wbk8sb5-nixos-system-standus-21.11.336755.efea022d6fe/bin/switch-to-configuration [switch|boot|test]
+## Issue description
+As pointed out [here](https://github.com/NixOS/nixpkgs/pull/166784#issuecomment-1086656590), it's possible for the builds of pytorch and torchvision to use different cudatoolkit versions. We should eliminate this possibility in the same way that we eliminate the possibility of conflicting cudatoolkit versions when building pytorch:
 
-switch:       make the configuration the boot default and activate now
-boot:         make the configuration the boot default
-test:         activate the configuration, but don't make it the boot default
-dry-activate: show what would be done if this configuration were activated
-```
+https://github.com/NixOS/nixpkgs/blob/484bf4b741634c18e8b5fb68311782ba2d85f08b/pkgs/development/python-modules/pytorch/default.nix#L37-L38
 
-and on the `i686`:
-```console
-[jk@standus:~]$ /nix/store/qdd3z2mwkyb9mmqchhsb3k696wbk8sb5-nixos-system-standus-21.11.336755.efea022d6fe/bin/switch-to-configuration
-/nix/store/qdd3z2mwkyb9mmqchhsb3k696wbk8sb5-nixos-system-standus-21.11.336755.efea022d6fe/bin/switch-to-configuration: line 3: use: command not found
-/nix/store/qdd3z2mwkyb9mmqchhsb3k696wbk8sb5-nixos-system-standus-21.11.336755.efea022d6fe/bin/switch-to-configuration: line 4: use: command not found
-/nix/store/qdd3z2mwkyb9mmqchhsb3k696wbk8sb5-nixos-system-standus-21.11.336755.efea022d6fe/bin/switch-to-configuration: line 5: syntax error near unexpected token `('
-/nix/store/qdd3z2mwkyb9mmqchhsb3k696wbk8sb5-nixos-system-standus-21.11.336755.efea022d6fe/bin/switch-to-configuration: line 5: `use File::Path qw(make_path);'
-```
+There are two possible solutions:
+* Create a `pytorch_compat_cudatoolkit` alias, similar to what TF does.
+* Add cudatoolkit to the passthru of pytorch and then add asserts to the torchvision derivation. This has been proposed by @FRidh [here](https://github.com/NixOS/nixpkgs/blob/484bf4b741634c18e8b5fb68311782ba2d85f08b/pkgs/development/python-modules/pytorch/default.nix#L37-L38). Personally, I also think this is the best course of action.
 
-the shebang for `switch-to-configutation` is:
-```
-#! /nix/store/4lfqnjvn4xm9nsm5mw78lvv31qmpjx1d-perl-5.34.0-env/bin/perl
-```
-
-and running that binary on the `i686` gives:
-```console
-[jk@standus:~]$ /nix/store/4lfqnjvn4xm9nsm5mw78lvv31qmpjx1d-perl-5.34.0-env/bin/perl -h
-/nix/store/4lfqnjvn4xm9nsm5mw78lvv31qmpjx1d-perl-5.34.0-env/bin/perl: line 3: /nix/store/j4gm826s1ajlnqifayprzm528kjnznw2-perl-5.34.0/bin/perl: cannot execute binary file: Exec format error
-/nix/store/4lfqnjvn4xm9nsm5mw78lvv31qmpjx1d-perl-5.34.0-env/bin/perl: line 3: /nix/store/j4gm826s1ajlnqifayprzm528kjnznw2-perl-5.34.0/bin/perl: Success
-
-```
-the same binary behaves as expected on the `x86_64` (prints `perl` help)
-so it's trying to use an `x86_64` binary on an `i686`?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166948
