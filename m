@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 29.4.5 -> 29.4.5.1, add version test
-Date: Sat, 02 Apr 2022 13:25:10 +0000
-Message-ID: <166916.merged.1648905910@nixpkgs.nixlore.dev>
-In-Reply-To: <166916@nixpkgs.nixlore.dev>
-References: <166916@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.8.1_=E2=86=92_5.9.0?=
+Date: Sat, 02 Apr 2022 13:25:12 +0000
+Message-ID: <166893.r929570642@nixpkgs.nixlore.dev>
+In-Reply-To: <166893@nixpkgs.nixlore.dev>
+References: <166893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166916
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166893#pullrequestreview-929570642
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2c318b29062ee771220ee9de850dce75b84d7a6.
+Approved.
+
+Reviewed-by: das-g <das-g@users.noreply.github.com>
