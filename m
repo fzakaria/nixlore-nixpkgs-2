@@ -1,15 +1,27 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.DigestSRI: init at 0.02
-Date: Sat, 02 Apr 2022 12:27:06 +0000
-Message-ID: <162923.merged.1648902426@nixpkgs.nixlore.dev>
-In-Reply-To: <162923@nixpkgs.nixlore.dev>
-References: <162923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sq: init at 0.15.4
+Date: Sat, 02 Apr 2022 19:48:19 +0000
+Message-ID: <162835.rc841112663@nixpkgs.nixlore.dev>
+In-Reply-To: <162835.rc820150953@nixpkgs.nixlore.dev>
+References: <162835@nixpkgs.nixlore.dev> <162835.rc820150953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162923
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162835#discussion_r841112663
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b4459e127cb7815ae982f8f3770adf05f65a6ba.
+> diff --git a/pkgs/development/tools/sq/default.nix b/pkgs/development/tools/sq/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  vendorSha256 = "sha256-lNpWXKtnzwySzinNPxAKuaLqweWuS6zz8s2W4xXWlqM=";
+> +
+> +  # Some tests violates sandbox constraints.
+> +  doCheck = false;
+
+Addressed.
