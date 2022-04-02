@@ -1,53 +1,19 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcr: use wrapGAppsHook
-Date: Sat, 02 Apr 2022 11:05:23 +0000
-Message-ID: <166920.patch.d8d3deb8d91c@nixpkgs.nixlore.dev>
-In-Reply-To: <166920@nixpkgs.nixlore.dev>
-References: <166920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.11] zlib: 1.2.11 -> 1.2.12
+Date: Sat, 02 Apr 2022 11:13:03 +0000
+Message-ID: <166610.c1086617697@nixpkgs.nixlore.dev>
+In-Reply-To: <166610@nixpkgs.nixlore.dev>
+References: <166610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166920/commits/d8d3deb8d91c01892f70e7e5ab7fdf182ab6d71d
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166610#issuecomment-1086617697
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The manual wrapProgram invocation missed binaries in libexec.
----
- pkgs/development/libraries/gcr/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+I can't confirm it yet (I am without access with a Linux machine at the moment), however this will probably break all packages depending on GraalVM and using the `zip` module in Java. This is a known bug: https://github.com/oracle/graal/issues/4439 (yeah, it is closed because the original bug report is for the removal of 1.2.11 version from zlib website, but the issue itself is not fixed and I am trying to raise this).
 
-diff --git a/pkgs/development/libraries/gcr/default.nix b/pkgs/development/libraries/gcr/default.nix
-index b277a52a6583..6c1c3de08a2e 100644
---- a/pkgs/development/libraries/gcr/default.nix
-+++ b/pkgs/development/libraries/gcr/default.nix
-@@ -16,7 +16,7 @@
- , openssh
- , systemd
- , gobject-introspection
--, makeWrapper
-+, wrapGAppsHook
- , libxslt
- , vala
- , gnome
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-     gettext
-     gobject-introspection
-     libxslt
--    makeWrapper
-+    wrapGAppsHook
-     vala
-     shared-mime-info
-   ];
-@@ -96,11 +96,6 @@ stdenv.mkDerivation rec {
-     patchShebangs meson_post_install.py
-   '';
- 
--  preFixup = ''
--    wrapProgram "$out/bin/gcr-viewer" \
--      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
--  '';
--
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
+Given this issue and the one with Perl linked above, wouldn't it better that we just backport the security patches (#165951) instead for `release-21.11` instead? I fear that this may break more things than expected.
+
+Of course, on `master` we should continue with the 1.2.12 bump instead.
