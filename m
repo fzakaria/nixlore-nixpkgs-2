@@ -1,18 +1,24 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "ngerstle" <ngerstle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: 0.5.9.1 -> 0.5.10
-Date: Sat, 02 Apr 2022 21:40:10 +0000
-Message-ID: <166969.c1086729002@nixpkgs.nixlore.dev>
-In-Reply-To: <166969@nixpkgs.nixlore.dev>
-References: <166969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 16.1.0 -> 17.0.1
+Date: Sat, 02 Apr 2022 21:44:36 +0000
+Message-ID: <166602.rc841122696@nixpkgs.nixlore.dev>
+In-Reply-To: <166602.rc840016528@nixpkgs.nixlore.dev>
+References: <166602@nixpkgs.nixlore.dev> <166602.rc840016528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166969#issuecomment-1086729002
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166602#discussion_r841122696
+X-GitHub-Login: ngerstle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [#85899 (comment)](https://github.com/NixOS/nixpkgs/pull/85899#discussion_r414521710) https://github.com/lutris/lutris/blob/d4f77d6b259a75b067bed5ba7c689edc6832a32e/lutris/util/magic.py#L207-L236
-> 
+> diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
+> @@ -19,11 +19,11 @@ let
+>  in
+>  stdenv.mkDerivation rec {
+>    pname   = "keycloak";
+> -  version = "16.1.0";
+> +  version = "17.0.1";
 
-thank you very much, it works with this patch. I pushed the new ocmmit, lutris works as expected for me, this is wonderful!
+hmm- I'd prefer a separate version to indicate legacy, and follow the upstream versioning scheme in the version here.
+We could add a check to the module to require <17 || 17*-pre, at least until we're able to update the module (and then assert >= 17)..
