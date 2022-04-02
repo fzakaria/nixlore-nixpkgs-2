@@ -1,15 +1,16 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ungoogled-chromium 92.0.4515.159 crashes with wayland flags
-Date: Fri, 01 Apr 2022 20:01:31 +0000
-Message-ID: <137688.closed.1648843291@nixpkgs.nixlore.dev>
-In-Reply-To: <137688@nixpkgs.nixlore.dev>
-References: <137688@nixpkgs.nixlore.dev>
+Subject: Re: `pkgsCross.aarch64-multiplatform.gcc` is broken on `aarch64-darwin`
+Date: Sat, 02 Apr 2022 02:30:35 +0000
+Message-ID: <137877.c1086502920@nixpkgs.nixlore.dev>
+In-Reply-To: <137877@nixpkgs.nixlore.dev>
+References: <137877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137688
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137877#issuecomment-1086502920
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm interested in this.
+Perhaps being over optimistic, but is there a chance that this could work if gcc was updated ?
