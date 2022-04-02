@@ -1,15 +1,21 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetype: 2.11.1 -> 2.12.0
-Date: Sat, 02 Apr 2022 21:04:40 +0000
-Message-ID: <166846.c1086723941@nixpkgs.nixlore.dev>
-In-Reply-To: <166846@nixpkgs.nixlore.dev>
-References: <166846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.11] spark: CVE-2021-38296, 3.1.2 -> 3.1.3
+Date: Sat, 02 Apr 2022 21:06:33 +0000
+Message-ID: <166949.r929604497@nixpkgs.nixlore.dev>
+In-Reply-To: <166949@nixpkgs.nixlore.dev>
+References: <166949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166846#issuecomment-1086723941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166949#pullrequestreview-929604497
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+`nixpkgs-review` happy, nixos x86_64. Already broken on this branch, macos 10.15.
+
+`nixosTests.spark` passes.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
