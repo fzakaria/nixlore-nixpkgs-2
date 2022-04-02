@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtool: fix /usr/bin/file impurity
-Date: Sat, 02 Apr 2022 06:30:55 +0000
-Message-ID: <166879.c1086564144@nixpkgs.nixlore.dev>
-In-Reply-To: <166879@nixpkgs.nixlore.dev>
-References: <166879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 10.4 -> 10.5
+Date: Sat, 02 Apr 2022 07:17:53 +0000
+Message-ID: <166877.r929540933@nixpkgs.nixlore.dev>
+In-Reply-To: <166877@nixpkgs.nixlore.dev>
+References: <166877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166879#issuecomment-1086564144
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166877#pullrequestreview-929540933
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't this be a part of autoreconfHook?
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
