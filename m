@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fix `pytorchWithCuda`, fix `cupy`, upgrade `cudnn`
-Date: Sat, 02 Apr 2022 15:55:51 +0000
-Message-ID: <166784.c1086667289@nixpkgs.nixlore.dev>
-In-Reply-To: <166784@nixpkgs.nixlore.dev>
-References: <166784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: unbreak
+Date: Sat, 02 Apr 2022 15:56:11 +0000
+Message-ID: <166907.merged.1648914971@nixpkgs.nixlore.dev>
+In-Reply-To: <166907@nixpkgs.nixlore.dev>
+References: <166907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166784#issuecomment-1086667289
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166907
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there are old related problems (overriding cuda at the user site and forgetting to override cudnn) which we need to address, but don't need to address in this PR
-
-It might be an idea to use `passthru`. For example, having `cudnn` in the `passthru` of `cudatoolkit` and add `cudatoolkit` to the `passthru` of packages using it. Another option is to make a `cudaPackages` set for each cuda version that contains `cudnn` and others and add that in the `passthru` of the `cudatoolkit` package. Similar to what we do with say Python.
+Merged into master as b652b434a4d0bb11411024648121b3666f1faa92.
