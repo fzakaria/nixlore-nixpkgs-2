@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cvc5: init at 1.0.0 & symfpu: init at 8fbe139b
-Date: Sat, 02 Apr 2022 23:45:02 +0000
-Message-ID: <166740.c1086743139@nixpkgs.nixlore.dev>
-In-Reply-To: <166740@nixpkgs.nixlore.dev>
-References: <166740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saw: init at 0.2.2
+Date: Sun, 03 Apr 2022 00:39:08 +0000
+Message-ID: <166956.c1086750088@nixpkgs.nixlore.dev>
+In-Reply-To: <166956@nixpkgs.nixlore.dev>
+References: <166956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166740#issuecomment-1086743139
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166956#issuecomment-1086750088
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-p.s. did you have a go at enabling the tests for `cvc5`? A quick try suggests a small amount of `LD_LIBRARY_PATH`/`DYLD_LIBRARY_PATH` manipulation may be needed, but might not be too difficult.
+> I guess it is a bit similar to the already packaged [awslogs](https://github.com/jorgebastida/awslogs). I have not tried that one yet, so I am not fully aware of the differences.
+
+Well, you should.
