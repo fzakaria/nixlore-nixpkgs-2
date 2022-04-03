@@ -1,28 +1,46 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argononed: init at unstable-2022-03-26
-Date: Sun, 03 Apr 2022 04:46:33 +0000
-Message-ID: <166988.rc841159699@nixpkgs.nixlore.dev>
-In-Reply-To: <166988.rc841146634@nixpkgs.nixlore.dev>
-References: <166988@nixpkgs.nixlore.dev> <166988.rc841146634@nixpkgs.nixlore.dev>
+Subject: nixosTests.containers-{ip,imperative} are failing on master
+Date: Sun, 03 Apr 2022 05:24:39 +0000
+Message-ID: <167001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166988#discussion_r841159699
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167001
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/argononed/default.nix b/pkgs/misc/drivers/argononed/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    install -Dm644 OS/_common/argononed.service $out/lib/systemd/system/argononed.service
-> +    install -Dm644 OS/_common/argononed.logrotate $out/etc/logrotate.d/argononed
-> +    install -Dm644 LICENSE $out/share/argononed/LICENSE
-> +
-> +    installShellCompletion --bash --name argonone-cli OS/_common/argonone-cli-complete.bash
-> +  '';
-> +
-> +
+Both `nixosTests.containers-ip` and `nixosTests.containers-imperative` are failing on master, which prevents nixos-unstable from advancing.
 
-![image](https://user-images.githubusercontent.com/5727578/161411956-d68c7532-7043-4cdf-bf81-e4185bc4cd63.png)
-It seems nixpkgs-fmt is not catching those
+Hydra log:
+https://hydra.nixos.org/build/171257813/nixlog/1
+
+Bisected to:
+```
+a3e0698bf6fd676d96b89bdb4cd54c73ea502746 is the first bad commit
+commit a3e0698bf6fd676d96b89bdb4cd54c73ea502746
+Author: Janne Heß <janne@hess.ooo>
+Date:   Wed Mar 23 15:56:23 2022 +0100
+
+    nixos/systemd: Switch to ManagerEnvironment=
+    
+    This accomplishes multiple things:
+    - Allows us to start systemd without stage-2-init.sh. This was not
+      possible before because the environment would have been wrong
+    - `systemctl daemon-reexec` also changes the environment, giving us
+      newer tools for the fs packages
+    - Starts systemd in a fully clean environment, making everything more
+      consistent and pure
+
+ nixos/modules/system/boot/stage-2-init.sh |  8 ++------
+ nixos/modules/system/boot/stage-2.nix     | 11 ++---------
+ nixos/modules/system/boot/systemd.nix     | 23 +++++++++++++++++++++++
+ nixos/tests/systemd.nix                   |  4 ++++
+ 4 files changed, 31 insertions(+), 15 deletions(-)
+```
+Introduced in #165453
+
+@ajs124 @flokli @dasJ
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/167001
