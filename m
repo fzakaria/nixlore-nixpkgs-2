@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 22.05 Feature Freeze
-Date: Sun, 03 Apr 2022 15:29:28 +0000
-Message-ID: <167025.c1086891919@nixpkgs.nixlore.dev>
-In-Reply-To: <167025@nixpkgs.nixlore.dev>
-References: <167025@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/logrotate:_use_packages_from_buildPackage?= =?utf-8?q?s_in_configuration_che=E2=80=A6?=
+Date: Sun, 03 Apr 2022 15:34:40 +0000
+Message-ID: <166992.c1086892922@nixpkgs.nixlore.dev>
+In-Reply-To: <166992@nixpkgs.nixlore.dev>
+References: <166992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1086891919
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166992#issuecomment-1086892922
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg Thanks, I added them to the Blockers project. If you want to add the team to the next announcement, you can just set the `featureFreezePing` flag in the list :)
+@GrahamcOfBorg test logrotate
