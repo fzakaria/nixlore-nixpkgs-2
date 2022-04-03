@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.55.0 -> 1.55.2
-Date: Sun, 03 Apr 2022 21:03:26 +0000
-Message-ID: <165745.c1086948794@nixpkgs.nixlore.dev>
-In-Reply-To: <165745@nixpkgs.nixlore.dev>
-References: <165745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: enable tests
+Date: Sun, 03 Apr 2022 22:07:25 +0000
+Message-ID: <166012.merged.1649023645@nixpkgs.nixlore.dev>
+In-Reply-To: <166012@nixpkgs.nixlore.dev>
+References: <166012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165745#issuecomment-1086948794
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166012
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #167086 for `release-21.11`.
+Merged into master as 2a693d5b1316f993ae3a7f2b5e5d296cf1826b1b.
