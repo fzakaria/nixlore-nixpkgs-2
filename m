@@ -1,113 +1,74 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/39] myserver: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:47:04 +0000
-Message-ID: <167027.patch.7a5f25594e48@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/39] ncbi_tools: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:47:05 +0000
+Message-ID: <167027.patch.60f1e6ffe29a@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/7a5f25594e48d366c588eab8d252ac223b2e8f54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/60f1e6ffe29a4b288f3801ff97b74e035109eee1
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 8a7f3c36185ddb801372b3461ff65109978ab46b by Eelco Dolstra on 2014-08-08 (commited on 2014-08-08)
+It was marked in commit b9948fedc636daddd5851e71b634314fb0c34830 by Robin Gloster on 2017-03-30 (commited on 2017-03-30)
 ---
- pkgs/servers/http/myserver/default.nix        | 53 -------------------
- .../disable-dns-lookup-in-chroot.patch        | 12 -----
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 67 deletions(-)
- delete mode 100644 pkgs/servers/http/myserver/default.nix
- delete mode 100644 pkgs/servers/http/myserver/disable-dns-lookup-in-chroot.patch
+ .../science/biology/ncbi-tools/default.nix    | 34 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 36 deletions(-)
+ delete mode 100644 pkgs/applications/science/biology/ncbi-tools/default.nix
 
-diff --git a/pkgs/servers/http/myserver/default.nix b/pkgs/servers/http/myserver/default.nix
+diff --git a/pkgs/applications/science/biology/ncbi-tools/default.nix b/pkgs/applications/science/biology/ncbi-tools/default.nix
 deleted file mode 100644
-index be659114d470..000000000000
---- a/pkgs/servers/http/myserver/default.nix
+index dff041971ea7..000000000000
+--- a/pkgs/applications/science/biology/ncbi-tools/default.nix
 +++ /dev/null
-@@ -1,53 +0,0 @@
--{ lib, fetchurl, stdenv, libgcrypt, libevent, libidn, gnutls
--, libxml2, zlib, guile, texinfo, cppunit, killall }:
+@@ -1,34 +0,0 @@
+-{stdenv, fetchurl, cpio}:
 -
--let version = "0.11"; in
+-# The NCBI package only builds on 32bits - on 64bits it breaks because
+-# of position dependent code. Debian packagers have written replacement
+-# make files(!). Either we use these, or negotiate a version which can
+-# be pushed upstream to NCBI.
+-#
+-# Another note: you may want the older and deprecated C-libs at ftp://ftp.ncbi.nih.gov/toolbox/ncbi_tools++/2008/Mar_17_2008/NCBI_C_Toolkit/ncbi_c--Mar_17_2008.tar.gz
 -
 -stdenv.mkDerivation rec {
--  pname = "myserver";
--  inherit version;
--
+-  pname = "ncbi_tools";
+-  version = "Dec_31_2008";
 -  src = fetchurl {
--    url = "mirror://gnu/myserver/${version}/${pname}-${version}.tar.xz";
--    sha256 = "02y3vv4hxpy5h710y79s8ipzshhc370gbz1wm85x0lnq5nqxj2ax";
+-    url = "ftp://ftp.ncbi.nih.gov/toolbox/ncbi_tools++/2008/${version}/ncbi_cxx--${version}.tar.gz";
+-    sha256 = "1b2v0dcdqn3bysgdkj57sxmd6s0hc9wpnxssviz399g6plhxggbr";
 -  };
 -
--  patches =
--    [ ./disable-dns-lookup-in-chroot.patch ];
--
--  buildInputs = [
--    libgcrypt libevent libidn gnutls libxml2 zlib guile texinfo
+-  configureFlags = [
+-    "--without-debug"
+-    "--with-bin-release"
+-    "--with-dll"
+-    "--without-static"
 -  ];
--
--  checkInputs = [ cppunit ];
--
--  makeFlags = [ "V=1" ];
--
--  doCheck = true;
--
--  enableParallelBuilding = true;
--
--  # On GNU/Linux the `test_suite' process sometimes stays around, so
--  # forcefully terminate it.
--  postCheck = "${killall}/bin/killall test_suite || true";
+-  buildInputs = [ cpio ];
 -
 -  meta = {
--    description = "GNU MyServer, a powerful and easy to configure web server";
--
--    longDescription = ''
--      GNU MyServer is a powerful and easy to configure web server.  Its
--      multi-threaded architecture makes it extremely scalable and usable in
--      large scale sites as well as in small networks, it has a lot of
--      built-in features.  Share your files in minutes!
--    '';
--
--    homepage = "https://www.gnu.org/software/myserver/";
--
--    license = lib.licenses.gpl3Plus;
--
--    # libevent fails to build on Cygwin and Guile has troubles on Darwin.
--    platforms = lib.platforms.gnu ++ lib.platforms.linux;
--
--    broken = true; # needs patch for gets()
+-    description = "NCBI Bioinformatics toolbox (incl. BLAST)";
+-    longDescription = "The NCBI Bioinformatics toolsbox, including command-line utilties, libraries and include files. No X11 support";
+-    homepage = "http://www.ncbi.nlm.nih.gov/IEB/ToolBox/";
+-    license = "GPL";
+-    priority = 5;   # zlib.so gives a conflict with zlib
+-    broken = true;
 -  };
 -}
-diff --git a/pkgs/servers/http/myserver/disable-dns-lookup-in-chroot.patch b/pkgs/servers/http/myserver/disable-dns-lookup-in-chroot.patch
-deleted file mode 100644
-index 31b24915c4da..000000000000
---- a/pkgs/servers/http/myserver/disable-dns-lookup-in-chroot.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--Disable this test because it attempts to do a DNS lookup, which fails
--in a chroot.
--
----- myserver-0.10/tests/test_socket.cpp	2010-10-19 00:12:59.000000000 +0200
--+++ myserver-0.10/tests/test_socket.cpp	2010-10-19 00:13:07.000000000 +0200
--@@ -56,7 +56,6 @@ class TestSocket : public CppUnit::TestF
-- 
--   CPPUNIT_TEST (testGethostname);
--   CPPUNIT_TEST (testRecv);
---  CPPUNIT_TEST (testGetLocalIPsList);
-- 
--   CPPUNIT_TEST_SUITE_END ();
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 485e9384ea43..ba3000f148c3 100644
+index ba3000f148c3..ae0830ed717b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21629,8 +21629,6 @@ with pkgs;
-     buildGoModule = buildGo116Module;
-   };
+@@ -32353,8 +32353,6 @@ with pkgs;
  
--  myserver = callPackage ../servers/http/myserver { };
+   mosdepth = callPackage ../applications/science/biology/mosdepth { };
+ 
+-  ncbi_tools = callPackage ../applications/science/biology/ncbi-tools { };
 -
-   napalm = with python3Packages; toPythonApplication (
-     napalm.overridePythonAttrs (attrs: {
-       # add community frontends that depend on the napalm python package
+   niftyreg = callPackage ../applications/science/biology/niftyreg { };
+ 
+   niftyseg = callPackage ../applications/science/biology/niftyseg { };
