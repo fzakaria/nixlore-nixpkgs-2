@@ -1,36 +1,63 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squashfs-tools-ng: 1.1.3 -> 1.1.4
-Date: Sun, 03 Apr 2022 11:30:26 +0000
-Message-ID: <167024.patch.6c031ea098cc@nixpkgs.nixlore.dev>
-In-Reply-To: <167024@nixpkgs.nixlore.dev>
-References: <167024@nixpkgs.nixlore.dev>
+Subject: 22.05 Feature Freeze
+Date: Sun, 03 Apr 2022 11:33:05 +0000
+Message-ID: <167025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167024/commits/6c031ea098ccbc17146c9ffd3fe0da3b0a07aacb
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/squashfs-tools-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It's time for another feature freeze!
 
-diff --git a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
-index 1dbaee5ad14c..b2c0ae45f468 100644
---- a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
-+++ b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "squashfs-tools-ng";
--  version = "1.1.3";
-+  version = "1.1.4";
- 
-   src = fetchurl {
-     url = "https://infraroot.at/pub/squashfs/squashfs-tools-ng-${version}.tar.xz";
--    sha256 = "sha256-q84Pz5qK4cM1Lk5eh+Gwd/VEEdpRczLqg7XnzpSN1w0=";
-+    sha256 = "06pnr3ilywqxch942l8xdg7k053xrqjkkziivx9h89bvy5j7hgvg";
-   };
- 
-   nativeBuildInputs = [ doxygen graphviz pkg-config perl ];
+Let's clarify any blocking concerns for the 22.05 release in this thread, which will go live on May 30th.
+Feature Freeze issue of th previous release: #140168
+Release Schedule: #165792
+
+**Edit**: I have crossed out subsystems that have responded that there are no blockers
+
+Nix/nix-cli ecosystem: @Profpatsch @edolstra @grahamc @nbp
+Mobile: @samueldr
+~~NixOS Modules / internals: @ericson2314 @infinisil @alyssais @roberth~~
+~~NixOS tests: @tfc~~
+Marketing: @garbas @tomberek
+~~Docs: @ryantm~~
+Release: @NixOS/nixos-release-managers
+Darwin: @NixOS/darwin-maintainers
+
+~~BEAM: @NixOS/beam @minijackson~~
+C: @matthewbauer @mic92
+Coq: @CohenCyril @Zimmi48 @siraben @vbgl
+~~Dhall: @Gabriel439 @ehmry~~
+~~Emacs: @adisbladis~~
+~~Vim/Neovim: @jonringer @softinio @teto~~
+Go: @c00w @cstrahan @Frostman @kalbasit @mic92 @orivej @rvolosatovs @zowoq
+Haskell: @NixOS/haskell
+~~Python: @fridh @mweinelt @jonringer~~
+Perl: @stigtsp
+~~PHP: @NixOS/php @ma27~~
+Ruby: @marsam
+Rust: @andir @lnl7 @mic92 @zowoq
+~~R: @bcdarwin @jbedo~~
+
+Bazel: @mboes @marsam @uri-canva @avdv @olebedev @groodt @aherrmann @ylecornec
+Blockchains: @mmahut @RaghavSood
+Cinnamon: @mkg20001
+~~DockerTools: @roberth @utdemir~~
+GNOME: @NixOS/gnome @bobby285271 @dasj19 @maxeaubrey
+~~Pantheon: @NixOS/pantheon~~
+Podman: @NixOS/podman
+PostgreSQL: @thoughtpolice
+Qt / KDE: @NixOS/qt-kde
+systemd: @NixOS/systemd
+
+Everyone else: @NixOS/nixpkgs-committers @NixOS/release-engineers
+
+If you think some subsystem/person/GitHub team should be added or removed for the next release, you can modify the list [here](https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-list.nix#L17).
+
+No issue is too big or too small, but let's remember that we are all working on the project voluntarily in our free time here, so let's focus on the issues that can be realistically addressed by release time. Thanks everyone!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/167025
