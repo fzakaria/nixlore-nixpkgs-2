@@ -1,26 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnet: 1.2-rc3 -> 1.2
-Date: Sun, 03 Apr 2022 17:43:49 +0000
-Message-ID: <166391.c1086915856@nixpkgs.nixlore.dev>
-In-Reply-To: <166391@nixpkgs.nixlore.dev>
-References: <166391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde/plasma5: 5.24.3 -> 5.24.4
+Date: Sun, 03 Apr 2022 17:44:30 +0000
+Message-ID: <166266.r929703848@nixpkgs.nixlore.dev>
+In-Reply-To: <166266@nixpkgs.nixlore.dev>
+References: <166266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166391#issuecomment-1086915856
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166266#pullrequestreview-929703848
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166391` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+LGTM
 
-- arping
-- arpoison
-- ettercap
-- libnet
-- netdiscover
-- ssldump
-- sslsplit
-- tcptraceroute
+Reviewed-by: drupol <drupol@users.noreply.github.com>
