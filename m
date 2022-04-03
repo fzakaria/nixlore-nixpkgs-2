@@ -1,40 +1,58 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hut: unstable-2022-03-02 -> 0.1.0
-Date: Sun, 03 Apr 2022 12:48:11 +0000
-Message-ID: <167035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hut: unstable-2022-03-02 -> 0.1.0
+Date: Sun, 03 Apr 2022 12:48:12 +0000
+Message-ID: <167035.patch.994627c44d60@nixpkgs.nixlore.dev>
+In-Reply-To: <167035@nixpkgs.nixlore.dev>
+References: <167035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167035/commits/994627c44d60ad1a3662f7b63c0070514cb02ed1
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is Symbol’s value as variable is void: sandbox\ set in Symbol’s value as variable is void: nix\.conf\? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using Symbol’s value as variable is void: nix-shell\. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in Symbol’s value as variable is void: \./result/bin/)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `\nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167035
-base-commit: 34e9589d5a28a220aed8d18514e86d9b94881bc7
+ .../git-and-tools/hut/default.nix                   | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/hut/default.nix b/pkgs/applications/version-management/git-and-tools/hut/default.nix
+index ad0c02aa2e0d..49e5fa675a94 100644
+--- a/pkgs/applications/version-management/git-and-tools/hut/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/hut/default.nix
+@@ -2,21 +2,20 @@
+ , buildGoModule
+ , fetchFromSourcehut
+ , scdoc
+-, unstableGitUpdater
+ }:
+ 
+-buildGoModule {
++buildGoModule rec {
+   pname = "hut";
+-  version = "unstable-2022-03-02";
++  version = "0.1.0";
+ 
+   src = fetchFromSourcehut {
+     owner = "~emersion";
+     repo = "hut";
+-    rev = "55ad2fbd9ceeeb9e7dc203c15476fa785f1209e0";
+-    sha256 = "sha256-j2IVwCm7iq3JKccPL8noRBhqw+V+4qfcpAwV65xhZk0=";
++    rev = "v${version}";
++    sha256 = "sha256-2YUrDPulpLQQGw31nEasHoQ/AppECg7acwwqu6JDT5U=";
+   };
+ 
+-  vendorSha256 = "sha256-zdQvk0M1a+Y90pnhqIpKxLJnlVJqMoSycewTep2Oux4=";
++  vendorSha256 = "sha256-EmokL3JlyM6C5/NOarCAJuqNsDO2tgHwqQdv0rAk+Xk=";
+ 
+   nativeBuildInputs = [
+     scdoc
+@@ -32,8 +31,6 @@ buildGoModule {
+     make $makeFlags install
+   '';
+ 
+-  passthru.updateScript = unstableGitUpdater { };
+-
+   meta = with lib; {
+     homepage = "https://sr.ht/~emersion/hut/";
+     description = "A CLI tool for Sourcehut / sr.ht";
