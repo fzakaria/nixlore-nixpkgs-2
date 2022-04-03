@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nomachine-client: Added nomachine server and rename to nomachine
-Date: Sun, 03 Apr 2022 00:52:43 +0000
-Message-ID: <153072.rc841135973@nixpkgs.nixlore.dev>
+Date: Sun, 03 Apr 2022 00:53:32 +0000
+Message-ID: <153072.rc841136018@nixpkgs.nixlore.dev>
 In-Reply-To: <153072.patch.63686e66b744@nixpkgs.nixlore.dev>
 References: <153072@nixpkgs.nixlore.dev> <153072.patch.63686e66b744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153072#discussion_r841135973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153072#discussion_r841136018
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/admin/nomachine.nix b/nixos/modules/services/admin/nomachine.nix
 > @@ -0,0 +1,233 @@
-> +{
-> +  config,
-> +  lib,
-> +  pkgs,
-> +  ...
-> +}:
-> +with lib; let
+> [...]
+> +        source = "${nxserver}/NX/bin/nxexec.orig";
+> +        owner = "root";
+> +        group = "root";
+> +        setuid = true;
+> +      };
+> +    };
+> +
+> +    networking.firewall.allowedTCPPorts = mkIf (cfg.openFirewall) [4000];
 
-Avoid using top level `with`s, those can lead to bugs that are very hard to debug
+Nit: put one space at each side of the port number, like [ 4000 ]
