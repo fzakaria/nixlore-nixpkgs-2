@@ -1,17 +1,24 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: XEmbed tray icons on MATE became broken
-Date: Sun, 03 Apr 2022 16:01:10 +0000
-Message-ID: <122053.c1086897588@nixpkgs.nixlore.dev>
+Date: Sun, 03 Apr 2022 16:24:33 +0000
+Message-ID: <122053.c1086901588@nixpkgs.nixlore.dev>
 In-Reply-To: <122053@nixpkgs.nixlore.dev>
 References: <122053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122053#issuecomment-1086897588
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122053#issuecomment-1086901588
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So I replaced the default volume/battery/keyboard icons with the built-in volume applet and ayatana-indicator-power + ayatana-indicator-keyboard (there's built-in battstat applet, but it bugs on NixOS by appearing and disappearing randomly, works OK on non-NixOS) ![изображение](https://user-images.githubusercontent.com/17829319/161407052-8528b46d-4989-4678-91e2-ad0eb3c0d028.png) This is a workaround, but I'm fine while I don't see it.
-
-How did you proceed to replace those icons? It is not clear to me what are _default icons_ and _built-in icons_.
+default icons are icons enabled by default (the ones that broken). I said _built-in applets_, not _built-in icons_. It's the applets provided out-of-the-box by MATE, can be added by 'Add to panel' in the panel's context menu. For Ayatana indicators, I patched multiple packages in nixpkgs and wrote multiple additional derivations.
+https://github.com/ilya-fedin/nur-repository/blob/master/overlays/indicator/default.nix
+https://github.com/ilya-fedin/nur-repository/blob/master/pkgs/ayatana-indicator-keyboard/default.nix
+https://github.com/ilya-fedin/nur-repository/blob/master/pkgs/ayatana-indicator-power/default.nix
+https://github.com/ilya-fedin/nur-repository/blob/master/pkgs/libayatana-common/default.nix
+https://github.com/ilya-fedin/nur-repository/blob/master/pkgs/cmake-extras/default.nix
+https://github.com/ilya-fedin/nixos-configuration/blob/master/configuration.nix#L204-L205
+https://github.com/ilya-fedin/nixos-configuration/blob/master/configuration.nix#L232-L235
+https://github.com/ilya-fedin/nixos-configuration/blob/master/configuration.nix#L250-L258
+https://github.com/ilya-fedin/nixos-configuration/blob/master/configuration.nix#L372
