@@ -1,36 +1,41 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "ngerstle" <ngerstle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wasmtime: 0.21.0 -> 0.35.2
-Date: Sun, 03 Apr 2022 20:18:56 +0000
-Message-ID: <166965.c1086941505@nixpkgs.nixlore.dev>
-In-Reply-To: <166965@nixpkgs.nixlore.dev>
-References: <166965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 16.1.0 -> 17.0.1 (quarkus)
+Date: Sun, 03 Apr 2022 20:22:14 +0000
+Message-ID: <167036.c1086942058@nixpkgs.nixlore.dev>
+In-Reply-To: <167036@nixpkgs.nixlore.dev>
+References: <167036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166965#issuecomment-1086941505
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167036#issuecomment-1086942058
+X-GitHub-Login: ngerstle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nomeata I will keep looking into it. `v8` was being problematic so the first approach I wanted was to disable checks only on darwin. Now, I'm getting a linker error. I will open a PR when I have something that works :)
+The change should enable quite a bit of cleanup- I started working on a
+version of the module with the `kc.sh start -h` options in addition to the
+nixos specific options.
 
-WIP: https://github.com/NixOS/nixpkgs/compare/master...ereslibre:wasmtime-build-darwin
+It was unclear to me from the quarkus upgrade guide whether the existing
+plugins will continue to work, I haven't come along far enough to check.
 
-The error, in case is meaningful:
+I'm guessing you've made more progress- I'll keep going, but just ping me
+for review, I'm eager to see what you're doing.
 
-```
-error: could not compile `wasmtime-cli` due to previous error
-error: builder for '/nix/store/rjx90jsczzn5v4y74qd79v4yivgl8255-wasmtime-0.35.2.drv' failed with exit code 101;
-       last 10 log lines:
-       >   = note: Undefined symbols for architecture x86_64:
-       >             "_futimens", referenced from:
-       >                 rustix::imp::fs::syscalls::futimens::h8cff26252e668e9b in librustix-960c26ac3e1fab35.rlib(rustix-960c26ac3e1fab35.rustix.00f71eac-cgu.4.rcgu.o)
-       >             "_utimensat", referenced from:
-       >                 rustix::imp::fs::syscalls::utimensat::h92f324ed16adf14b in librustix-960c26ac3e1fab35.rlib(rustix-960c26ac3e1fab35.rustix.00f71eac-cgu.4.rcgu.o)
-       >           ld: symbol(s) not found for architecture x86_64
-       >           clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-       >
-       >
-       > error: could not compile `wasmtime-cli` due to previous error
-       For full logs, run 'nix log /nix/store/rjx90jsczzn5v4y74qd79v4yivgl8255-wasmtime-0.35.2.drv'.
-```
+On Sun, Apr 3, 2022, 21:50 Kim Lindberger ***@***.***> wrote:
+
+> I'm also working on packaging the quarkus version and was planning on
+> making all the changes at once in the same commit. I'm pretty far along in
+> the process - the tests are working. The admin console doesn't yet, though
+> and I'm not sure why yet. Also, a lot of cleanup of the module is still
+> needed, but the core functionality is there.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/167036#issuecomment-1086936669>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAHZ6CHTXPNJNF33NVVXDO3VDHZBFANCNFSM5SNFSPEA>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>
