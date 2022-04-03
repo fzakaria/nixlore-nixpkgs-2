@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mycli: 1.24.4 -> 1.25.0
-Date: Sun, 03 Apr 2022 23:15:43 +0000
-Message-ID: <167100.patch.59729543d034@nixpkgs.nixlore.dev>
-In-Reply-To: <167100@nixpkgs.nixlore.dev>
-References: <167100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CompressRawZlib: 2.101 -> 2.103
+Date: Sun, 03 Apr 2022 23:44:35 +0000
+Message-ID: <167080.c1086976198@nixpkgs.nixlore.dev>
+In-Reply-To: <167080@nixpkgs.nixlore.dev>
+References: <167080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167100/commits/59729543d0349f31cf414113435ffd2c593a828e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167080#issuecomment-1086976198
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/mycli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The bundled zlib for this module contains a patch to deal with crc errors. Should we consider https://github.com/madler/zlib/commit/ec3df00224d4b396e2ac6586ab5d25f673caa4c2 in our `zlib` as well?
 
-diff --git a/pkgs/tools/admin/mycli/default.nix b/pkgs/tools/admin/mycli/default.nix
-index 32f42128c356..dc8ce72d99d4 100644
---- a/pkgs/tools/admin/mycli/default.nix
-+++ b/pkgs/tools/admin/mycli/default.nix
-@@ -7,11 +7,11 @@ with python3.pkgs;
- 
- buildPythonApplication rec {
-   pname = "mycli";
--  version = "1.24.4";
-+  version = "1.25.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Q0W5XJ/pRMqvgz3I4Ytj6vNBP798R04E2MDNKx11xQc=";
-+    sha256 = "sha256-/vEu2BJf0T7fSgSXflq56Ilaih7RAhhilZUgbNzZYQg=";
-   };
- 
-   propagatedBuildInputs = [
+I'm not sure how we want to progreaa with staging-next, but another patch would throw us back quite a bit, so I have to wonder if that is worth it, or if we can address this with the next staging-next.
