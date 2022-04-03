@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fix `pytorchWithCuda`, fix `cupy`, upgrade `cudnn`
-Date: Sun, 03 Apr 2022 18:43:26 +0000
-Message-ID: <166784.merged.1649011406@nixpkgs.nixlore.dev>
-In-Reply-To: <166784@nixpkgs.nixlore.dev>
-References: <166784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/boot: fix after aa0f27abb06ca66a1dc99493ada65e2bbd6000c9
+Date: Sun, 03 Apr 2022 18:52:04 +0000
+Message-ID: <167048.merged.1649011924@nixpkgs.nixlore.dev>
+In-Reply-To: <167048@nixpkgs.nixlore.dev>
+References: <167048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166784
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167048
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c77281417a325ee03f94b466475242eb875397ca.
+Merged into master as 95a0726449423912ce1407b5f88d3416da70106d.
