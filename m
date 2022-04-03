@@ -1,16 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next 2022-03-23
-Date: Sun, 03 Apr 2022 09:37:47 +0000
-Message-ID: <165406.c1086823351@nixpkgs.nixlore.dev>
-In-Reply-To: <165406@nixpkgs.nixlore.dev>
-References: <165406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.total-connect-client: 2022.2.1 -> 2022.3
+Date: Sun, 03 Apr 2022 18:38:37 +0000
+Message-ID: <165065.c1086924818@nixpkgs.nixlore.dev>
+In-Reply-To: <165065@nixpkgs.nixlore.dev>
+References: <165065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406#issuecomment-1086823351
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165065#issuecomment-1086924818
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Video playback is broken in Firefox and Chromium, running in sway.
-Using a Chromium from master does not fix it, so probably something related to the compositor or drm stack.
+@ofborg eval
