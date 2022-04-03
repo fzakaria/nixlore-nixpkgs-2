@@ -1,98 +1,89 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/39] bitkeeper: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:46:44 +0000
-Message-ID: <167027.patch.e4d66b08e959@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/39] bonfire: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:46:45 +0000
+Message-ID: <167027.patch.00514a0289d0@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/e4d66b08e959b4de4ed3eee6f0d72cf405633d00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/00514a0289d061c5217c997328b351b71d708247
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit e04772230b0c02819d52fac6fc7be8938d2f8314 by Franz Pletz on 2017-08-27 (commited on 2017-08-28)
+It was marked in commit 128d6068cb2c1951ed23f1fd962c0cd94cbc14e8 by Jonathan Ringer on 2019-12-22 (commited on 2019-12-30)
 ---
- .../version-management/bitkeeper/default.nix  | 56 -------------------
- pkgs/top-level/all-packages.nix               |  4 --
- 2 files changed, 60 deletions(-)
- delete mode 100644 pkgs/applications/version-management/bitkeeper/default.nix
+ pkgs/tools/misc/bonfire/default.nix | 49 -----------------------------
+ pkgs/top-level/all-packages.nix     |  2 --
+ 2 files changed, 51 deletions(-)
+ delete mode 100644 pkgs/tools/misc/bonfire/default.nix
 
-diff --git a/pkgs/applications/version-management/bitkeeper/default.nix b/pkgs/applications/version-management/bitkeeper/default.nix
+diff --git a/pkgs/tools/misc/bonfire/default.nix b/pkgs/tools/misc/bonfire/default.nix
 deleted file mode 100644
-index c185a4fb759b..000000000000
---- a/pkgs/applications/version-management/bitkeeper/default.nix
+index f71d8a8b8ef3..000000000000
+--- a/pkgs/tools/misc/bonfire/default.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
--{ lib, stdenv, fetchurl, perl, gperf, bison, groff
--, pkg-config, libXft, pcre
--, libtomcrypt, libtommath, lz4 }:
+@@ -1,49 +0,0 @@
+-{ lib, python3Packages, fetchFromGitHub }:
 -
--stdenv.mkDerivation rec {
--  pname = "bitkeeper";
--  version = "7.3.1ce";
+-with python3Packages;
 -
--  src = fetchurl {
--    url = "https://www.bitkeeper.org/downloads/${version}/bk-${version}.src.tar.gz";
--    sha256 = "0l6jwvcg4s1q00vb01hdv58jgv03l8x5mhjl73cwgfiff80zx147";
+-buildPythonApplication rec {
+-  pname = "bonfire";
+-  version = "unstable-2017-01-19";
+-
+-  # use latest git version with --endpoint flag
+-  # https://github.com/blue-yonder/bonfire/pull/18
+-  src = fetchFromGitHub {
+-    owner = "blue-yonder";
+-    repo = pname;
+-    rev = "d0af9ca10394f366cfa3c60f0741f1f0918011c2";
+-    sha256 = "193zcvzbhxwwkwbgmnlihhhazwkajycxf4r71jz1m12w301sjhq5";
 -  };
 -
--  hardeningDisable = [ "fortify" ];
--
--  enableParallelBuilding = true;
--
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [
--    perl gperf bison groff libXft
--    pcre libtomcrypt libtommath lz4
--  ];
--
 -  postPatch = ''
--        substituteInPlace port/unix_platform.sh \
--                --replace /bin/rm rm
--        substituteInPlace ./undo.c \
--                --replace /bin/cat cat
+-    # https://github.com/blue-yonder/bonfire/pull/24
+-    substituteInPlace requirements.txt \
+-      --replace "arrow>=0.5.4,<0.8" "arrow>=0.5.4" \
+-      --replace "keyring>=9,<10"    "keyring>=9" \
+-      --replace "click>=3.3,<7"     "click>=3.3"
+-    # pip fails when encountering the git hash for the package version
+-    substituteInPlace setup.py \
+-      --replace "version=version," "version='${version}',"
+-    # remove extraneous files
+-    substituteInPlace setup.cfg \
+-      --replace "data_files = *.rst, *.txt" ""
 -  '';
 -
--  sourceRoot = "bk-${version}/src";
--  buildPhase = ''
--    make -j6 V=1 p
--    make image
+-  buildInputs = [ httpretty pytest pytest-cov ];
+-
+-  preCheck = ''
+-    # fix compatibility with pytest 4
+-    substituteInPlace setup.cfg --replace "[pytest]" "[tool:pytest]"
 -  '';
 -
--  installPhase = ''
--    ./utils/bk-* $out/bitkeeper
--    mkdir -p $out/bin
--    $out/bitkeeper/bk links $out/bin
--    chmod g-w $out
--  '';
+-  propagatedBuildInputs = [ arrow click keyring parsedatetime requests six termcolor ];
 -
--  meta = {
--    description     = "A distributed version control system";
--    longDescription = ''
--      BitKeeper is a fast, enterprise-ready, distributed SCM that
--      scales up to very large projects and down to tiny ones.
--    '';
--    homepage    = "https://www.bitkeeper.org/";
--    license     = lib.licenses.asl20;
--    platforms   = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ wscott thoughtpolice ];
--    broken      = true; # seems to fail on recent glibc versions
+-  meta = with lib; {
+-    homepage = "https://pypi.python.org/pypi/bonfire";
+-    description = "CLI Graylog Client with Follow Mode";
+-    license = licenses.bsd3;
+-    maintainers = [ maintainers.womfoo ];
+-    platforms = platforms.linux;
+-    broken = true; # no longer compatible with new arrow package
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ba154e053a2..86d7bad15123 100644
+index 86d7bad15123..b6946cb5e36e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24983,10 +24983,6 @@ with pkgs;
-     glew = glew110;
-   };
+@@ -1677,8 +1677,6 @@ with pkgs;
  
--  bitkeeper = callPackage ../applications/version-management/bitkeeper {
--    gperf = gperf_3_0;
--  };
+   bonnie = callPackage ../tools/filesystems/bonnie { };
+ 
+-  bonfire = callPackage ../tools/misc/bonfire { };
 -
-   bitlbee = callPackage ../applications/networking/instant-messengers/bitlbee { };
-   bitlbee-plugins = callPackage ../applications/networking/instant-messengers/bitlbee/plugins.nix { };
+   botamusique = callPackage ../tools/audio/botamusique { };
  
+   boulder = callPackage ../tools/admin/boulder { };
