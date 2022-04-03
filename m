@@ -1,21 +1,27 @@
-From: "DolphinChips" <DolphinChips@users.noreply.github.com>
+From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenCL programs segfault when used in combination with AMD GPUs
-Date: Sun, 03 Apr 2022 12:19:58 +0000
-Message-ID: <166315.c1086855669@nixpkgs.nixlore.dev>
-In-Reply-To: <166315@nixpkgs.nixlore.dev>
-References: <166315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aeskeyfind: init at 1.0
+Date: Sun, 03 Apr 2022 12:21:28 +0000
+Message-ID: <166420.rc841214428@nixpkgs.nixlore.dev>
+In-Reply-To: <166420.rc841129801@nixpkgs.nixlore.dev>
+References: <166420@nixpkgs.nixlore.dev> <166420.rc841129801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166315#issuecomment-1086855669
-X-GitHub-Login: DolphinChips
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166420#discussion_r841214428
+X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did previous versions work on that system?
+> diff --git a/pkgs/tools/security/aeskeyfind/default.nix b/pkgs/tools/security/aeskeyfind/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Locates 128-bit and 256-bit AES keys in a captured memory image";
+> +    homepage = "https://citp.princeton.edu/our-work/memory/";
+> +    maintainers = with maintainers; [ fedx-sudo ];
+> +  };
 
-Didn't try, if you know how easy way to get older version of ROCm without having to change nixpkgs' version, let me know
-
-> Also are you using amdgpu or amdgpu-pro drivers?
-
-I'm using amdgpu, I did try amdgpu-pro, but X11 was glitched with it nor `clinfo` listed any available devices (although it didn't segfault!)
+There is no license that I can find.
