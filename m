@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cross-compilation.chapter.md: give examples of all depFooBar cases
-Date: Sun, 03 Apr 2022 17:51:29 +0000
-Message-ID: <166991.merged.1649008289@nixpkgs.nixlore.dev>
-In-Reply-To: <166991@nixpkgs.nixlore.dev>
-References: <166991@nixpkgs.nixlore.dev>
+Subject: Re: 22.05 Feature Freeze
+Date: Sun, 03 Apr 2022 17:51:50 +0000
+Message-ID: <167025.c1086917105@nixpkgs.nixlore.dev>
+In-Reply-To: <167025@nixpkgs.nixlore.dev>
+References: <167025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166991
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1086917105
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1510ef31015670ba1896a8b9d97ce67068df3af3.
+since I've noticed you started crossing topics: 
+- no blocker for the lua ecosystem
+- for (neo)vim, there will be a neovim release in 2 weeks and I would like to merge https://github.com/NixOS/nixpkgs/pull/166941 . None should be an issue though, I've already updated the required dependencies for neovim master
