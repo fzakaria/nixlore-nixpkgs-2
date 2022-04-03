@@ -1,41 +1,49 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests/boot: fix after aa0f27abb06ca66a1dc99493ada65e2bbd6000c9
-Date: Sun, 03 Apr 2022 16:12:34 +0000
-Message-ID: <167048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/boot: fix after aa0f27abb06ca66a1dc99493ada65e2bbd6000c9
+Date: Sun, 03 Apr 2022 16:12:35 +0000
+Message-ID: <167048.patch.4e9f1e537ed6@nixpkgs.nixlore.dev>
+In-Reply-To: <167048@nixpkgs.nixlore.dev>
+References: <167048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167048/commits/4e9f1e537ed673b53b5a3e7d9e3601c9c84961eb
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-was mistakenly changed in #165035
-
-cc @roberth @erictapen 
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167048
-base-commit: 1510ef31015670ba1896a8b9d97ce67068df3af3
+ nixos/tests/boot.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
+index 8e469a654972..ec2a9f6527c9 100644
+--- a/nixos/tests/boot.nix
++++ b/nixos/tests/boot.nix
+@@ -42,7 +42,7 @@ let
+         nodes = { };
+         testScript =
+           ''
+-            nodes.machine = create_machine(${machineConfig})
++            machine = create_machine(${machineConfig})
+             machine.start()
+             machine.wait_for_unit("multi-user.target")
+             machine.succeed("nix store verify --no-trust -r --option experimental-features nix-command /run/current-system")
+@@ -83,7 +83,7 @@ let
+         name = "boot-netboot-" + name;
+         nodes = { };
+         testScript = ''
+-            nodes.machine = create_machine(${machineConfig})
++            machine = create_machine(${machineConfig})
+             machine.start()
+             machine.wait_for_unit("multi-user.target")
+             machine.shutdown()
+@@ -138,7 +138,7 @@ in {
+         if os.system("qemu-img create -f qcow2 -F raw -b ${sdImage} ${mutableImage}") != 0:
+             raise RuntimeError("Could not create mutable linked image")
+ 
+-        nodes.machine = create_machine(${machineConfig})
++        machine = create_machine(${machineConfig})
+         machine.start()
+         machine.wait_for_unit("multi-user.target")
+         machine.succeed("nix store verify -r --no-trust --option experimental-features nix-command /run/current-system")
