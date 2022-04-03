@@ -1,39 +1,25 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cross-compilation.chapter.md: give examples of all depFooBar cases
-Date: Sun, 03 Apr 2022 17:33:23 +0000
-Message-ID: <166991.rc841254111@nixpkgs.nixlore.dev>
-In-Reply-To: <166991.patch.7dbe7487b675@nixpkgs.nixlore.dev>
-References: <166991@nixpkgs.nixlore.dev> <166991.patch.7dbe7487b675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/boot: fix after aa0f27abb06ca66a1dc99493ada65e2bbd6000c9
+Date: Sun, 03 Apr 2022 17:38:34 +0000
+Message-ID: <167048.c1086915029@nixpkgs.nixlore.dev>
+In-Reply-To: <167048@nixpkgs.nixlore.dev>
+References: <167048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166991#discussion_r841254111
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167048#issuecomment-1086915029
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
-> @@ -78,21 +78,46 @@ If both the dependency and depending packages aren't compilers or other machine-
-> [...]
-> +| build→ build   | build                      | build                        |
-> +| build→ host    | build                      | host                         |
-> +| build→ target  | build                      | target                       |
-> +| host→ *        | host                       | (none)                       |
-> +| host→ host     | host                       | host                         |
-> +| host→ target   | host                       | target                       |
-> +| target→ *      | target                     | (none)                       |
-> +| target→ target | target                     | target                       |
-
-```suggestion
-| Dependency type | Dependency’s host platform | Dependency’s target platform |
-|-----------------|----------------------------|------------------------------|
-| build → *       | build                      | (none)                       |
-| build → build   | build                      | build                        |
-| build → host    | build                      | host                         |
-| build → target  | build                      | target                       |
-| host → *        | host                       | (none)                       |
-| host → host     | host                       | host                         |
-| host → target   | host                       | target                       |
-| target → *      | target                     | (none)                       |
-| target → target | target                     | target                       |
+Hmm, the boot tests are still failing for me at the moment with:
+```
+Check whether the channel got installed correctly
+machine: must succeed: nix-instantiate --dry-run '<nixpkgs>' -A hello
+machine # warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
+machine # warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+machine # error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
+machine: output:
+Test "Check whether the channel got installed correctly" failed with error: "command `nix-instantiate --dry-run '<nixpkgs>' -A hello` failed (exit code 1)"
+cleanup
 ```
