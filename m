@@ -1,79 +1,46 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please update lapce
-Date: Sun, 03 Apr 2022 19:35:12 +0000
-Message-ID: <167063.c1086934116@nixpkgs.nixlore.dev>
-In-Reply-To: <167063@nixpkgs.nixlore.dev>
-References: <167063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tusd: init at 1.8.0
+Date: Sun, 03 Apr 2022 19:36:03 +0000
+Message-ID: <167076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167063#issuecomment-1086934116
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167076
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
-index 2653806a14f..2da2a1f4677 100644
---- a/pkgs/applications/editors/lapce/default.nix
-+++ b/pkgs/applications/editors/lapce/default.nix
-@@ -21,18 +21,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lapce";
--  version = "0.0.10";
-+  version = "0.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "lapce";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "tOVFm4DFQurFU4DtpPwxXQLbTGCZnrV1FfYKtvkRxRE=";
-+    sha256 = "sha256-ZFQjQ5+G0b0Fgg3+du/drt+62rC/TCNR5MIdJXAkTrE=";
-   };
- 
--  cargoPatches = [ ./fix-version.patch ];
--
--  cargoSha256 = "BwB3KgmI5XnZ5uHv6f+kGKBzpyxPWcoKvF7qw90eorI=";
-+  cargoSha256 = "sha256-sMTootPsenaWzLLFImo6HWC1pcm2uFupPhVWsUJp1Ak=";
- 
-   nativeBuildInputs = [
-     cmake
-diff --git a/pkgs/applications/editors/lapce/fix-version.patch b/pkgs/applications/editors/lapce/fix-version.patch
-deleted file mode 100644
-index 2a8d96be169..00000000000
---- a/pkgs/applications/editors/lapce/fix-version.patch
-+++ /dev/null
-@@ -1,31 +0,0 @@
--diff --git a/Cargo.lock b/Cargo.lock
--index bc9a0f8..45a74ad 100644
----- a/Cargo.lock
--+++ b/Cargo.lock
--@@ -2165,7 +2165,7 @@ dependencies = [
-- 
-- [[package]]
-- name = "lapce"
---version = "0.0.9"
--+version = "0.0.10"
-- dependencies = [
--  "lapce-core",
--  "lapce-proxy",
--@@ -2173,7 +2173,7 @@ dependencies = [
-- 
-- [[package]]
-- name = "lapce-core"
---version = "0.0.9"
--+version = "0.0.10"
-- dependencies = [
--  "Inflector",
--  "alacritty_terminal 0.15.0",
--@@ -2233,7 +2233,7 @@ dependencies = [
-- 
-- [[package]]
-- name = "lapce-proxy"
---version = "0.0.9"
--+version = "0.0.10"
-- dependencies = [
--  "alacritty_terminal 0.16.0-rc2",
--  "anyhow",
-```
+###### Description of changes
+
+* Packages `tusd`, the reference server implementation of https://tus.io
+* As requested on https://github.com/tus/tusd/issues/683
+* Also a NixOS VM test
+* The `curl`-based test upload script is from https://github.com/tus/tus.io/issues/96#issuecomment-312036573
+
+I would like to have co-maintainers for this, since I'm just trying out `tusd` currently.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167076
+base-commit: 3bcad8df94b009e6172fb5ffff765b0fd99b1b4f
