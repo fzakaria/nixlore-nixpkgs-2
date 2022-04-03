@@ -1,15 +1,22 @@
-From: "tboerger" <tboerger@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godns: 2.7.1 -> 2.7.3
-Date: Sun, 03 Apr 2022 18:33:21 +0000
-Message-ID: <167041.c1086924064@nixpkgs.nixlore.dev>
-In-Reply-To: <167041@nixpkgs.nixlore.dev>
-References: <167041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pylnk: Init at 0.4.2
+Date: Sun, 03 Apr 2022 18:40:14 +0000
+Message-ID: <166864.rc841261441@nixpkgs.nixlore.dev>
+In-Reply-To: <166864.rc840910888@nixpkgs.nixlore.dev>
+References: <166864@nixpkgs.nixlore.dev> <166864.rc840910888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167041#issuecomment-1086924064
-X-GitHub-Login: tboerger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166864#discussion_r841261441
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@linyinfeng maybe you want to take a look at https://github.com/NixOS/nixpkgs/pull/167060 which already integrates the new config values?
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -186,6 +186,8 @@ in {
+>  
+>    actdiag = callPackage ../development/python-modules/actdiag { };
+>  
+> +  adafruit-io = callPackage ../development/python-modules/adafruit-io { };
+
+`adafruit-io` was added approx. a month ago. Did you try to rebase your branch on the latest master?
