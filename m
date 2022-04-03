@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.PyChromecast: 10.3.0 -> 11.0.0
-Date: Sun, 03 Apr 2022 07:07:21 +0000
-Message-ID: <167002.merged.1648969641@nixpkgs.nixlore.dev>
-In-Reply-To: <167002@nixpkgs.nixlore.dev>
-References: <167002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jing-trang: use jdk_headless instead of jdk
+Date: Sun, 03 Apr 2022 07:10:52 +0000
+Message-ID: <166985.r929635190@nixpkgs.nixlore.dev>
+In-Reply-To: <166985@nixpkgs.nixlore.dev>
+References: <166985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167002
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166985#pullrequestreview-929635190
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afc3f40b4cd009f63db3410c97b491deba3cce68.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
