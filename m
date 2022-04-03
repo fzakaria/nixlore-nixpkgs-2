@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "charlesrocket" <charlesrocket@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTest: remove `machine` syntax sugar
-Date: Sun, 03 Apr 2022 16:15:10 +0000
-Message-ID: <165035.c1086900042@nixpkgs.nixlore.dev>
-In-Reply-To: <165035@nixpkgs.nixlore.dev>
-References: <165035@nixpkgs.nixlore.dev>
+Subject: Re: Crystal fails to compile on macos
+Date: Sun, 03 Apr 2022 16:41:44 +0000
+Message-ID: <164648.c1086904584@nixpkgs.nixlore.dev>
+In-Reply-To: <164648@nixpkgs.nixlore.dev>
+References: <164648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165035#issuecomment-1086900042
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164648#issuecomment-1086904584
+X-GitHub-Login: charlesrocket
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed by #167048, but I'm still running tests. I skimmed the rest of aa0f27abb06ca66a1dc99493ada65e2bbd6000c9 and it seems fine.
+@peterhoeg oh I see, thanks
