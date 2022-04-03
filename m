@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-box: 6.0.1 -> 6.0.2
-Date: Sun, 03 Apr 2022 08:15:12 +0000
-Message-ID: <167009.merged.1648973712@nixpkgs.nixlore.dev>
-In-Reply-To: <167009@nixpkgs.nixlore.dev>
-References: <167009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.mizani: 0.7.3 -> 0.7.4
+Date: Sun, 03 Apr 2022 08:16:15 +0000
+Message-ID: <166984.c1086800897@nixpkgs.nixlore.dev>
+In-Reply-To: <166984@nixpkgs.nixlore.dev>
+References: <166984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167009
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166984#issuecomment-1086800897
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc3376905b61325dbb4348d96c39be5828a70d5b.
+LGTM too. Seems like ofborg is taking quite a while to finish up though?
