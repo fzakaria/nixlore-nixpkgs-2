@@ -1,56 +1,41 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] udisks2: use autoreconfHook, enable strictDeps, add passthru
-Date: Sun, 03 Apr 2022 03:50:34 +0000
-Message-ID: <166997.patch.4509a43f2515@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] udisk2: add sysconfdir flags, fixes changing options in gnome-disk-utility
+Date: Sun, 03 Apr 2022 03:50:35 +0000
+Message-ID: <166997.patch.172165a1ba85@nixpkgs.nixlore.dev>
 In-Reply-To: <166997@nixpkgs.nixlore.dev>
 References: <166997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166997/commits/4509a43f25150c1c32a5155bbc5c3227016b4ba0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166997/commits/172165a1ba85c14696b4ab9559f15c05e26277a2
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/udisks/2-default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/udisks/2-default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
-index 427e19ac9215..2f644ff36923 100644
+index 2f644ff36923..5aff6e969705 100644
 --- a/pkgs/os-specific/linux/udisks/2-default.nix
 +++ b/pkgs/os-specific/linux/udisks/2-default.nix
-@@ -1,8 +1,9 @@
--{ lib, stdenv, fetchFromGitHub, substituteAll, libtool, pkg-config, gettext, gnused
-+{ lib, stdenv, fetchFromGitHub, substituteAll, pkg-config, gnused, autoreconfHook
- , gtk-doc, acl, systemd, glib, libatasmart, polkit, coreutils, bash, which
- , expat, libxslt, docbook_xsl, util-linux, mdadm, libgudev, libblockdev, parted
--, gobject-introspection, docbook_xml_dtd_412, docbook_xml_dtd_43, autoconf, automake
-+, gobject-introspection, docbook_xml_dtd_412, docbook_xml_dtd_43
- , xfsprogs, f2fs-tools, dosfstools, e2fsprogs, btrfs-progs, exfat, nilfs-utils, ntfs3g
-+, nixosTests
- }:
+@@ -64,6 +64,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-@@ -41,8 +42,11 @@ stdenv.mkDerivation rec {
-     })
+   configureFlags = [
+     (lib.enableFeature (stdenv.buildPlatform == stdenv.hostPlatform) "gtk-doc")
++    "--sysconfdir=/etc"
+     "--localstatedir=/var"
+     "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
+     "--with-udevdir=$(out)/lib/udev"
+@@ -75,6 +76,10 @@ stdenv.mkDerivation rec {
+     "INTROSPECTION_TYPELIBDIR=$(out)/lib/girepository-1.0"
    ];
  
-+  strictDeps = true;
-+  # pkg-config had to be in both to find gtk-doc and gobject-introspection
-+  depsBuildBuild = [ pkg-config ];
-   nativeBuildInputs = [
--    autoconf automake pkg-config libtool gettext which gobject-introspection
-+    autoreconfHook which gobject-introspection pkg-config
-     gtk-doc libxslt docbook_xml_dtd_412 docbook_xml_dtd_43 docbook_xsl
-   ];
- 
-@@ -75,6 +79,8 @@ stdenv.mkDerivation rec {
++  installFlags = [
++    "sysconfdir=${placeholder "out"}/etc"
++  ];
++
+   enableParallelBuilding = true;
  
    doCheck = true;
- 
-+  passthru.tests.vm = nixosTests.udisks2;
-+
-   meta = with lib; {
-     description = "A daemon, tools and libraries to access and manipulate disks, storage devices and technologies";
-     homepage = "https://www.freedesktop.org/wiki/Software/udisks/";
