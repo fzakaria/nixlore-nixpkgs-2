@@ -1,38 +1,44 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] haskellPackages: update stackage and hackage
-Date: Sun, 03 Apr 2022 12:17:44 +0000
-Message-ID: <167031@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] ghcWithPackages: use packageCfgDir over ghc.name where appropriate
+Date: Sun, 03 Apr 2022 12:17:45 +0000
+Message-ID: <167031.patch.383fbfadccaa@nixpkgs.nixlore.dev>
+In-Reply-To: <167031@nixpkgs.nixlore.dev>
+References: <167031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167031/commits/383fbfadccaa12f908f79ab83f21fa5dbe10c6be
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
-
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
+This is an incorrectness pointed out in #153319 which we already have
+a proper solution for.
 ---
+ pkgs/development/haskell-modules/with-packages-wrapper.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-This is the follow-up to #166460. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/167031
-base-commit: d1f7cc85b53d58947360f0217928e6899e7a0911
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index 7c7add61679d..65a575e08e8a 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -121,7 +121,7 @@ symlinkJoin {
+ 
+   '' + (lib.optionalString (stdenv.targetPlatform.isDarwin && !isGhcjs && !stdenv.targetPlatform.isiOS) ''
+     # Work around a linker limit in macOS Sierra (see generic-builder.nix):
+-    local packageConfDir="$out/lib/${ghc.name}/package.conf.d";
++    local packageConfDir="${packageCfgDir}";
+     local dynamicLinksDir="$out/lib/links"
+     mkdir -p $dynamicLinksDir
+     # Clean up the old links that may have been (transitively) included by
+@@ -148,8 +148,8 @@ symlinkJoin {
+      # to another nix derivation, so they are not writable.  Removing
+      # them allow the correct behavior of ghc-pkg recache
+      # See: https://github.com/NixOS/nixpkgs/issues/79441
+-     rm $out/lib/${ghc.name}/package.conf.d/package.cache.lock
+-     rm $out/lib/${ghc.name}/package.conf.d/package.cache
++     rm ${packageCfgDir}/package.cache.lock
++     rm ${packageCfgDir}/package.cache
+ 
+      $out/bin/${ghcCommand}-pkg recache
+      ''}
