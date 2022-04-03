@@ -1,19 +1,18 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: Fix meta
-Date: Sun, 03 Apr 2022 20:22:34 +0000
-Message-ID: <166924.r929717631@nixpkgs.nixlore.dev>
-In-Reply-To: <166924@nixpkgs.nixlore.dev>
-References: <166924@nixpkgs.nixlore.dev>
+Subject: Re: 22.05 Feature Freeze
+Date: Sun, 03 Apr 2022 20:39:27 +0000
+Message-ID: <167025.c1086945130@nixpkgs.nixlore.dev>
+In-Reply-To: <167025@nixpkgs.nixlore.dev>
+References: <167025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166924#pullrequestreview-929717631
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1086945130
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ * **NixOS module system**: no blocking issues.
+Infinisil and I have made some quality of life improvements that have been merged for some time. We'll take it easy until branch-off, as far as I'm concerned.
 
-LGTM. The only thing I'd consider is scoping `appname` to the darwin part, as it's only used there.
-
-Reviewed-by: zaninime <zaninime@users.noreply.github.com>
+ * **dockerTools**: also no blocking issues.
