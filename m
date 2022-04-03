@@ -1,41 +1,65 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] crosvm: 99.14468.0.0-rc1 -> 100.14526.0.0-rc1
-Date: Sun, 03 Apr 2022 12:01:42 +0000
-Message-ID: <167030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] crosvm.updateScript: generate Cargo.lock
+Date: Sun, 03 Apr 2022 12:01:43 +0000
+Message-ID: <167030.patch.ecf18c184774@nixpkgs.nixlore.dev>
+In-Reply-To: <167030@nixpkgs.nixlore.dev>
+References: <167030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167030/commits/ecf18c184774ad3f2b2f84d90de5c89b1db6c8cb
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-With the `updateScript` enhancement, @r-ryantm should be able to update crosvm all on its own next time!  (Unless they change the build system yet again.)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167030
-base-commit: f4edf20487ef7493b4f797e7b6e51c7ab332c3e3
+ .../virtualization/crosvm/generate-cargo.sh          |  7 +++++++
+ pkgs/applications/virtualization/crosvm/update.py    | 12 ++++++++++--
+ 2 files changed, 17 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/virtualization/crosvm/generate-cargo.sh
+
+diff --git a/pkgs/applications/virtualization/crosvm/generate-cargo.sh b/pkgs/applications/virtualization/crosvm/generate-cargo.sh
+new file mode 100644
+index 000000000000..216cafe367ca
+--- /dev/null
++++ b/pkgs/applications/virtualization/crosvm/generate-cargo.sh
+@@ -0,0 +1,7 @@
++dir="$(mktemp -d)" &&
++    cd "$dir" &&
++    unpackPhase &&
++    cd "${sourceRoot:-}" &&
++    cargo generate-lockfile &&
++    mv Cargo.lock "$1"
++rm -rf "$dir"
+diff --git a/pkgs/applications/virtualization/crosvm/update.py b/pkgs/applications/virtualization/crosvm/update.py
+index 6e36e524b78d..f9fc90c6b349 100755
+--- a/pkgs/applications/virtualization/crosvm/update.py
++++ b/pkgs/applications/virtualization/crosvm/update.py
+@@ -5,9 +5,10 @@
+ import base64
+ import json
+ import re
++import shlex
+ import subprocess
+ from codecs import iterdecode
+-from os.path import dirname, splitext
++from os.path import abspath, dirname, splitext
+ from lxml import etree
+ from lxml.etree import HTMLParser
+ from urllib.request import urlopen
+@@ -78,7 +79,14 @@ argv = ['nix-instantiate', '--eval', '--json', '-A', 'crosvm.meta.position']
+ position = json.loads(subprocess.check_output(argv).decode('utf-8'))
+ filename = re.match(r'[^:]*', position)[0]
+ 
+-# Finally, write the output.
++# Write the output.
+ with open(dirname(filename) + '/upstream-info.json', 'w') as out:
+     json.dump(data, out, indent=2)
+     out.write('\n')
++
++# Generate a Cargo.lock
++run = ['.',
++       dirname(abspath(__file__)) + '/generate-cargo.sh',
++       dirname(filename) + '/Cargo.lock']
++expr = '(import ./. {}).crosvm.overrideAttrs (_: { dontCargoSetupPostUnpack = true; })'
++subprocess.run(['nix-shell', '-E', expr, '--run', shlex.join(run)])
