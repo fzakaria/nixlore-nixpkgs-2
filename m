@@ -1,29 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 22.05 Feature Freeze
-Date: Sun, 03 Apr 2022 19:38:55 +0000
-Message-ID: <167025.c1086934675@nixpkgs.nixlore.dev>
-In-Reply-To: <167025@nixpkgs.nixlore.dev>
-References: <167025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 16.1.0 -> 17.0.1 (quarkus)
+Date: Sun, 03 Apr 2022 19:50:30 +0000
+Message-ID: <167036.c1086936669@nixpkgs.nixlore.dev>
+In-Reply-To: <167036@nixpkgs.nixlore.dev>
+References: <167036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1086934675
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167036#issuecomment-1086936669
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For GNOME, we will want to include
-
-- [x] https://github.com/NixOS/nixpkgs/pull/166298
-- [x] https://github.com/NixOS/nixpkgs/pull/166096
-
-And there are still some annoying regression. For some of them, we expect them to be fixed in GNOME 42.1 ([April 23](https://wiki.gnome.org/FortyTwo)).
-
-- [x] One of those makes GNOME Shell crash when clicking close button in window overview (Activities): https://gitlab.gnome.org/GNOME/gnome-shell/-/issues/5137 so we would want to update at least Shell and Mutter to 42.1. https://github.com/NixOS/nixpkgs/pull/171904
-- [ ] Some NetworkManager VPN plug-ins do not support GTK 4 so when one tries to configure them in GNOME Settings, they will only see `(Error: unable to load VPN connection editor)`. Not sure what to do about that. Perhaps we could merge https://github.com/NixOS/nixpkgs/pull/164531 and do not include them by default, since they are unmaintained any way.
-
-----
-
-For docs, we want:
-
-- [x] https://github.com/NixOS/nixpkgs/pull/166509
+I'm also working on packaging the quarkus version and was planning on making all the changes at once in the same commit. I'm pretty far along in the process - the tests are working. The admin console doesn't yet, though and I'm not sure why yet. Also, a lot of cleanup of the module is still needed, but the core functionality is there.
