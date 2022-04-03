@@ -1,17 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 22.05 Feature Freeze
-Date: Sun, 03 Apr 2022 19:21:26 +0000
-Message-ID: <167025.c1086931911@nixpkgs.nixlore.dev>
-In-Reply-To: <167025@nixpkgs.nixlore.dev>
-References: <167025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtool: fix /usr/bin/file impurity
+Date: Sun, 03 Apr 2022 19:22:53 +0000
+Message-ID: <166879.c1086932152@nixpkgs.nixlore.dev>
+In-Reply-To: <166879@nixpkgs.nixlore.dev>
+References: <166879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1086931911
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166879#issuecomment-1086932152
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On behalf of the newly created @NixOS/cuda-maintainers, we're finishing an important major bump ([cudnn 7.6 -> 8.3](https://github.com/NixOS/nixpkgs/pull/166784/), cuda 10.1 -> 11.4) that we'd like to get into the release. There are a few failing packages that hadn't been tested with CUDA until now, that we would like to meet the release in an already fixed state: https://github.com/NixOS/nixpkgs/issues/167068
+> 2\. fix `libtool.m4` in the libtool package (this [is fixed upstream](https://git.savannah.gnu.org/cgit/libtool.git/commit/?h=branch-1-5&id=da2e352735722917bf0786284411262195a6a3f6)  in libtool 2.4.7)
 
-P.S. Keep in mind we're just getting acquainted with the release process:)
+#167071 is a PR to upgrade to libtool 2.4.7.  ~~Unfortunately it causes downstream build failures with `--option sandbox true`.  I have a mass-rebuild running with `--option sandbox false` and it's going very well, so the sandboxing issue is probably the only obstacle.~~ [Fixed](https://github.com/NixOS/nixpkgs/pull/167071/commits/272648878aa64a4531fd42c84faa977b87c73a1e).
+
+If #167071 merges first then the changes to `pkgs/development/tools/misc/libtool/libtool2.nix` in this PR can be dropped.  However the rest of this PR remains necessary regardless of the libtool upgrade.
