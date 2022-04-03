@@ -1,17 +1,15 @@
-From: "sioodmy" <sioodmy@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] todo: init at 2.4
-Date: Sun, 03 Apr 2022 07:29:48 +0000
-Message-ID: <164045.c1086794438@nixpkgs.nixlore.dev>
-In-Reply-To: <164045@nixpkgs.nixlore.dev>
-References: <164045@nixpkgs.nixlore.dev>
+Subject: Re: [proposal] split up `cudatoolkit` package into its constituent pieces
+Date: Sun, 03 Apr 2022 09:20:22 +0000
+Message-ID: <163704.c1086820389@nixpkgs.nixlore.dev>
+In-Reply-To: <163704@nixpkgs.nixlore.dev>
+References: <163704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164045#issuecomment-1086794438
-X-GitHub-Login: sioodmy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163704#issuecomment-1086820389
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just one more suggestion, after thats adressed I'll gladly merge this :)
-
-done
+Draft in https://github.com/NixOS/nixpkgs/pull/167016.
