@@ -1,82 +1,100 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/39] gdata-sharp: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:46:50 +0000
-Message-ID: <167027.patch.46604954b9dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/39] git-dit: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:46:51 +0000
+Message-ID: <167027.patch.7fdc84763a94@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/46604954b9dc35196ae226fc7234555dd7c922c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/7fdc84763a94139d5ac6315551474d42e5faf00c
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
+It was marked in commit 68a64b2afea20d1293289f3c2bbed15a0af3621b by Benjamin Hipple on 2020-03-07 (commited on 2020-03-12)
 ---
- .../libraries/gdata-sharp/default.nix         | 42 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 2 files changed, 44 deletions(-)
- delete mode 100644 pkgs/development/libraries/gdata-sharp/default.nix
+ .../git-and-tools/git-dit/default.nix         | 58 -------------------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 2 files changed, 62 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/git-and-tools/git-dit/default.nix
 
-diff --git a/pkgs/development/libraries/gdata-sharp/default.nix b/pkgs/development/libraries/gdata-sharp/default.nix
+diff --git a/pkgs/applications/version-management/git-and-tools/git-dit/default.nix b/pkgs/applications/version-management/git-and-tools/git-dit/default.nix
 deleted file mode 100644
-index 21cb79ba8158..000000000000
---- a/pkgs/development/libraries/gdata-sharp/default.nix
+index f1aeda1a5c7b..000000000000
+--- a/pkgs/applications/version-management/git-and-tools/git-dit/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
--{ lib, stdenv, fetchsvn, pkg-config, mono, dotnetPackages }:
+@@ -1,58 +0,0 @@
+-{ lib, stdenv
+-, fetchFromGitHub
+-, openssl_1_0_2
+-, zlib
+-, libssh
+-, cmake
+-, perl
+-, pkg-config
+-, rustPlatform
+-, curl
+-, libiconv
+-, CoreFoundation
+-, Security
+-}:
 -
--let
--  newtonsoft-json = dotnetPackages.NewtonsoftJson;
--in stdenv.mkDerivation {
--  pname = "gdata-sharp";
--  version = "2.2.0.0";
+-with rustPlatform;
 -
--  src = fetchsvn {
--    url = "http://google-gdata.googlecode.com/svn/trunk/";
--    rev = "1217";
--    sha256 = "0b0rvgg3xsbbg2fdrpz0ywsy9rcahlyfskndaagd3yzm83gi6bhk";
+-buildRustPackage rec {
+-  pname = "git-dit";
+-  version = "0.4.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "neithernut";
+-    repo = "git-dit";
+-    rev = "v${version}";
+-    sha256 = "1sx6sc2dj3l61gbiqz8vfyhw5w4xjdyfzn1ixz0y8ipm579yc7a2";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ mono newtonsoft-json ];
+-  cargoSha256 = "1vbcwl4aii0x4l8w9jhm70vi4s95jr138ly65jpkkv26rl6zjiph";
 -
--  sourceRoot = "svn-r1217/clients/cs";
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    perl
+-  ];
 -
--  dontStrip = true;
--
--  postPatch = ''
--    sed -i -e 's#^\(DEFINES=.*\)\(.\)#\1 /r:third_party/Newtonsoft.Json.dll\2#' Makefile
--    #             carriage return ^
--  '';
--
--  makeFlags = [ "PREFIX=$(out)" ];
+-  buildInputs = [
+-    openssl_1_0_2
+-    libssh
+-    zlib
+-  ] ++ lib.optionals (stdenv.isDarwin) [
+-    curl
+-    libiconv
+-    CoreFoundation
+-    Security
+-  ];
 -
 -  meta = with lib; {
--    homepage = "https://code.google.com/archive/p/google-gdata/";
--
--    description = "The Google Data APIs";
--    longDescription = ''
--      The Google Data APIs provide a simple protocol for reading and writing
--      data on the web.
--    '';
--
--    license = licenses.asl20;
--    platforms = platforms.linux;
+-    inherit (src.meta) homepage;
+-    description = "Decentralized Issue Tracking for git";
+-    # This has not had a release in years and its cargo vendored dependencies
+-    # fail to compile. It also depends on an unsupported openssl:
+-    # https://github.com/NixOS/nixpkgs/issues/77503
 -    broken = true;
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ Profpatsch matthiasbeyer ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a57734e4ed51..947fbe187214 100644
+index 947fbe187214..074175ceb95f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17376,8 +17376,6 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-   };
+@@ -5949,10 +5949,6 @@ with pkgs;
  
--  gdata-sharp = callPackage ../development/libraries/gdata-sharp { };
+   git-delete-merged-branches = callPackage ../applications/version-management/git-and-tools/git-delete-merged-branches { };
+ 
+-  git-dit = callPackage ../applications/version-management/git-and-tools/git-dit {
+-    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+-  };
 -
-   gdk-pixbuf = callPackage ../development/libraries/gdk-pixbuf { };
+   git-extras = callPackage ../applications/version-management/git-and-tools/git-extras { };
  
-   gdk-pixbuf-xlib = callPackage ../development/libraries/gdk-pixbuf/xlib.nix { };
+   git-fame = callPackage ../applications/version-management/git-and-tools/git-fame {};
