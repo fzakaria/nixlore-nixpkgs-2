@@ -1,23 +1,21 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] remove some packages that were marked as broken over two years ago
-Date: Sun, 03 Apr 2022 15:15:39 +0000
-Message-ID: <167027.rc841237071@nixpkgs.nixlore.dev>
-In-Reply-To: <167027.rc841228407@nixpkgs.nixlore.dev>
-References: <167027@nixpkgs.nixlore.dev> <167027.rc841228407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hut: unstable-2022-03-02 -> 0.1.0
+Date: Sun, 03 Apr 2022 15:16:52 +0000
+Message-ID: <167035.c1086889648@nixpkgs.nixlore.dev>
+In-Reply-To: <167035@nixpkgs.nixlore.dev>
+References: <167035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027#discussion_r841237071
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167035#issuecomment-1086889648
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24376,8 +24376,6 @@ with pkgs;
->  
->    quattrocento-sans = callPackage ../data/fonts/quattrocento-sans {};
->  
-> -  r3rs = callPackage ../data/documentation/rnrs/r3rs.nix { };
+Result of `nixpkgs-review pr 167035` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-oops, fixed. The initial set of these changes was performed in an automated way.
-I'd maybe like to put the script into nixpkgs eventually, so this could be automated periodically (e.g. before each release).
+  1 package built:
+
+- hut
+
+The executable's help menu works too.
