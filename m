@@ -1,15 +1,206 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "StridBot" <StridBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lrzip: 0.641 -> 0.650
-Date: Sat, 02 Apr 2022 16:10:35 +0000
-Message-ID: <162191.c1086670080@nixpkgs.nixlore.dev>
-In-Reply-To: <162191@nixpkgs.nixlore.dev>
-References: <162191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages treewide: strictDeps all packages
+Date: Sun, 03 Apr 2022 06:29:36 +0000
+Message-ID: <162385.c1086786622@nixpkgs.nixlore.dev>
+In-Reply-To: <162385@nixpkgs.nixlore.dev>
+References: <162385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162191#issuecomment-1086670080
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162385#issuecomment-1086786622
+X-GitHub-Login: StridBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #166939 for `release-21.11`.
+Result of `nixpkgs-review pr 162385` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- tlaps
+- usync
+
+  183 packages built:
+
+- abella
+- acgtk
+- alt-ergo
+- anders
+- beluga
+- bibtex2html
+- coccinelle
+- comby
+- compcert
+- coq (coqPackages.coq ,coq_8_13)
+- coqPackages.Cheerios
+- coqPackages.CoLoR
+- coqPackages.ITree
+- coqPackages.InfSeqExt
+- coqPackages.LibHyps
+- coqPackages.QuickChick
+- coqPackages.StructTact
+- coqPackages.VST
+- coqPackages.Verdi
+- coqPackages.aac-tactics
+- coqPackages.addition-chains
+- coqPackages.autosubst
+- coqPackages.bignums
+- coqPackages.category-theory
+- coqPackages.ceres
+- coqPackages.compcert
+- coqPackages.coq-bits
+- coqPackages.coq-elpi
+- coqPackages.coq-ext-lib
+- coqPackages.coq-record-update
+- coqPackages.coqeal
+- coqPackages.coqhammer
+- coqPackages.coqprime
+- coqPackages.coqtail-math
+- coqPackages.coquelicot
+- coqPackages.corn
+- coqPackages.deriving
+- coqPackages.dpdgraph
+- coqPackages.equations
+- coqPackages.extructures
+- coqPackages.flocq
+- coqPackages.fourcolor
+- coqPackages.gaia
+- coqPackages.gaia-hydras
+- coqPackages.gappalib
+- coqPackages.goedel
+- coqPackages.graph-theory
+- coqPackages.hierarchy-builder
+- coqPackages.hydra-battles
+- coqPackages.interval
+- coqPackages.iris
+- coqPackages.itauto
+- coqPackages.math-classes
+- coqPackages.mathcomp
+- coqPackages.mathcomp-abel
+- coqPackages.mathcomp-algebra
+- coqPackages.mathcomp-analysis
+- coqPackages.mathcomp-bigenough
+- coqPackages.mathcomp-character
+- coqPackages.mathcomp-field
+- coqPackages.mathcomp-fingroup
+- coqPackages.mathcomp-finmap
+- coqPackages.mathcomp-real-closed
+- coqPackages.mathcomp-solvable
+- coqPackages.ssreflect (coqPackages.mathcomp-ssreflect)
+- coqPackages.mathcomp-tarjan
+- coqPackages.mathcomp-word
+- coqPackages.mathcomp-zify
+- coqPackages.metalib
+- coqPackages.multinomials
+- coqPackages.odd-order
+- coqPackages.paco
+- coqPackages.paramcoq
+- coqPackages.parsec
+- coqPackages.pocklington
+- coqPackages.reglang
+- coqPackages.relation-algebra
+- coqPackages.semantics
+- coqPackages.serapi
+- coqPackages.simple-io
+- coqPackages.smpl
+- coqPackages.stdpp
+- coqPackages.tlc
+- coqPackages.topology
+- coqPackages.zorns-lemma
+- coq_8_10
+- coq_8_11
+- coq_8_12
+- coq_8_14
+- coq_8_15
+- coq_8_5
+- coq_8_6
+- coq_8_7
+- coq_8_8
+- coq_8_9
+- cryptoverif
+- csvtool
+- cubicle
+- cvehound
+- diffoscope
+- dot-merlin-reader
+- dune-release
+- eff
+- flitter
+- flow
+- framac
+- fstar
+- glsurf
+- google-drive-ocamlfuse
+- haxe (haxe_4_2)
+- hxcpp (haxePackages.hxcpp)
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- haxe_3_2
+- haxe_3_4
+- haxe_4_0
+- haxe_4_1
+- hevea
+- hol_light
+- iprover
+- jackline
+- ledit
+- leo2
+- libbap
+- libguestfs
+- ligo
+- liquidsoap
+- llpp
+- megam
+- mldonkey
+- monotoneViz
+- obelisk
+- obuild
+- ocaml-crunch
+- ocaml-top
+- ocamlformat (ocamlformat_0_20_1)
+- ocamlformat_0_11_0
+- ocamlformat_0_12
+- ocamlformat_0_13_0
+- ocamlformat_0_14_0
+- ocamlformat_0_14_1
+- ocamlformat_0_14_2
+- ocamlformat_0_14_3
+- ocamlformat_0_15_0
+- ocamlformat_0_15_1
+- ocamlformat_0_16_0
+- ocamlformat_0_17_0
+- ocamlformat_0_18_0
+- ocamlformat_0_19_0
+- ocamlformat_0_20_0
+- ocsigen-i18n
+- omake
+- opa
+- opaline
+- opam
+- opam-installer
+- opam_1_2
+- orpie
+- ott
+- patdiff
+- pdfsandwich
+- prooftree
+- proverif
+- python310Packages.bap
+- python310Packages.guestfs
+- python39Packages.bap
+- python39Packages.guestfs
+- reason
+- satallax
+- satysfi
+- sawjap
+- sks
+- soupault
+- statverif
+- stog
+- teyjus
+- unison
+- vagrant
+- virt-top
+- wayland-proxy-virtwl
+- why3
+- wyrd
