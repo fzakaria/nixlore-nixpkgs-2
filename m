@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] matrix-synapse: 1.55.0 -> 1.55.2
-Date: Sun, 03 Apr 2022 21:03:24 +0000
-Message-ID: <167086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 1.55.0 -> 1.55.2
+Date: Sun, 03 Apr 2022 21:03:25 +0000
+Message-ID: <167086.patch.7c759f6223c2@nixpkgs.nixlore.dev>
+In-Reply-To: <167086@nixpkgs.nixlore.dev>
+References: <167086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167086/commits/7c759f6223c2d7464ed5c2c935c103a40edd1e5b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #165745.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 2ec30e4b14e7a32147c62eeb2bf410ab3acb6446)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167086
-base-commit: a59507e9a695d5c2ad80d3cc74a227dd8e765ae2
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index cd762c7dc8be..ffe76b25b191 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -11,11 +11,11 @@ in
+ with python3.pkgs;
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.55.0";
++  version = "1.55.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-IfLyp6IexNTMrq795qUMAPQ62mrMPwFyLE1yL8cu0T0=";
++    sha256 = "sha256-MCdwatNo4cDAaq9a3UFwSLJzT1ZxhoYqPOu/a957D2Y=";
+   };
+ 
+   buildInputs = [ openssl ];
