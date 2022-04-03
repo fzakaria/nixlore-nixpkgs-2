@@ -1,81 +1,74 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/39] qmc2: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:47:16 +0000
-Message-ID: <167027.patch.de7dfaf2acca@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/39] qxt: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:47:17 +0000
+Message-ID: <167027.patch.c33000fbdd38@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/de7dfaf2acca2a626e9d76dd01d0226d6b59c650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/c33000fbdd38f337280a05db4674ccaa7c3e5c02
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
+It was marked in commit 40ed22650737a444fee7883e69e852fd4b808133 by Robin Gloster on 2017-09-28 (commited on 2017-09-30)
 ---
- pkgs/applications/emulators/qmc2/default.nix | 41 --------------------
- pkgs/top-level/all-packages.nix              |  2 -
- 2 files changed, 43 deletions(-)
- delete mode 100644 pkgs/applications/emulators/qmc2/default.nix
+ pkgs/development/libraries/qxt/default.nix | 34 ----------------------
+ pkgs/top-level/all-packages.nix            |  2 --
+ 2 files changed, 36 deletions(-)
+ delete mode 100644 pkgs/development/libraries/qxt/default.nix
 
-diff --git a/pkgs/applications/emulators/qmc2/default.nix b/pkgs/applications/emulators/qmc2/default.nix
+diff --git a/pkgs/development/libraries/qxt/default.nix b/pkgs/development/libraries/qxt/default.nix
 deleted file mode 100644
-index 6c6a52fc65ca..000000000000
---- a/pkgs/applications/emulators/qmc2/default.nix
+index 9d035ce9d89a..000000000000
+--- a/pkgs/development/libraries/qxt/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
--{ lib, stdenv
--, fetchurl, qttools, pkg-config
--, minizip, zlib
--, qtbase, qtsvg, qtmultimedia, qtwebkit, qttranslations, qtxmlpatterns
--, rsync, SDL2, xwininfo
--, util-linux
--, xorg
--}:
+@@ -1,34 +0,0 @@
+-{ lib, stdenv, which, coreutils, fetchzip, qt4 }:
 -
 -stdenv.mkDerivation rec {
--  pname = "qmc2";
--  version = "0.195";
+-  pname = "qxt";
+-  version = "0.6.2";
 -
--  src = fetchurl {
--      url = "mirror://sourceforge/project/qmc2/qmc2/${version}/${pname}-${version}.tar.gz";
--      sha256 = "1dzmjlfk8pdspns6zg1jmd5fqzg8igd4q38cz4a1vf39lx74svns";
+-  src = fetchzip {
+-    url = "https://bitbucket.org/libqxt/libqxt/get/v${version}.tar.gz";
+-    sha256 = "0zmqfn0h8cpky7wgaaxlfh0l89r9r0isi87587kaicyap7a6kxwz";
 -  };
 -
--  preBuild = ''
--    patchShebangs scripts
+-  buildInputs = [ qt4 which ];
+-
+-  patchPhase = ''
+-    patchShebangs configure
+-    substituteInPlace configure --replace "/bin/pwd" "${coreutils}/bin/pwd"
 -  '';
 -
--  nativeBuildInputs = [ qttools pkg-config ];
--  buildInputs = [ minizip qtbase qtsvg qtmultimedia qtwebkit
--                  qttranslations qtxmlpatterns rsync SDL2
--                  xwininfo zlib util-linux xorg.libxcb ];
+-  prefixKey = "-prefix ";
 -
--  makeFlags = [ "DESTDIR=$(out)"
--                "PREFIX=/"
--                "DATADIR=/share/"
--                "SYSCONFDIR=/etc" ];
--
--  meta = with lib; {
--    description = "A Qt frontend for MAME/MESS";
--    homepage = "https://qmc2.batcom-it.net";
--    license = licenses.gpl2;
--    maintainers = [ ];
--    platforms = platforms.linux;
+-  meta = {
+-    homepage = "http://libqxt.org";
+-    description = "An extension library for Qt";
+-    longDescription = ''
+-      An extension library for Qt providing a suite of cross-platform utility
+-      classes to add functionality not readily available in the Qt toolkit by Qt
+-      Development Frameworks, Nokia.
+-    '';
+-    license = lib.licenses.gpl2;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ forkk ];
 -    broken = true;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a77d31c46985..f184f071aae3 100644
+index f184f071aae3..bb8871ecc51e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24384,8 +24384,6 @@ with pkgs;
+@@ -19941,8 +19941,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) AGL;
+   };
  
-   poppler_data = callPackage ../data/misc/poppler-data { };
- 
--  qmc2 = libsForQt514.callPackage ../applications/emulators/qmc2 { };
+-  qxt = callPackage ../development/libraries/qxt {};
 -
-   quattrocento = callPackage ../data/fonts/quattrocento {};
+   rabbitmq-c = callPackage ../development/libraries/rabbitmq-c {};
  
-   quattrocento-sans = callPackage ../data/fonts/quattrocento-sans {};
+   raft-canonical = callPackage ../development/libraries/raft-canonical { };
