@@ -1,68 +1,41 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "gruve-p" <gruve-p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/fcitx5: add the setting of RIME_DATA_DIR and options for rime-data
-Date: Sun, 03 Apr 2022 12:37:39 +0000
-Message-ID: <167032.patch.2474c8c89a3a@nixpkgs.nixlore.dev>
-In-Reply-To: <167032@nixpkgs.nixlore.dev>
-References: <167032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electrum-grs: 4.1.5 -> 4.2.0
+Date: Sun, 03 Apr 2022 12:39:37 +0000
+Message-ID: <167033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167032/commits/2474c8c89a3af7c88a653fc040056d600414307b
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167033
+X-GitHub-Login: gruve-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/i18n/input-method/fcitx5.nix | 27 +++++++++++++++++-----
- 1 file changed, 21 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
-index 6fea28e22345..b4b887606e95 100644
---- a/nixos/modules/i18n/input-method/fcitx5.nix
-+++ b/nixos/modules/i18n/input-method/fcitx5.nix
-@@ -5,7 +5,9 @@ with lib;
- let
-   im = config.i18n.inputMethod;
-   cfg = im.fcitx5;
--  fcitx5Package = pkgs.fcitx5-with-addons.override { inherit (cfg) addons; };
-+  addons = cfg.addons ++ optional cfg.enableRimeData pkgs.rime-data;
-+  fcitx5Package = pkgs.fcitx5-with-addons.override { inherit addons; };
-+  whetherRimeDataDir = any (p: p.pname == "fcitx5-rime") cfg.addons;
- in {
-   options = {
-     i18n.inputMethod.fcitx5 = {
-@@ -17,16 +19,29 @@ in {
-           Enabled Fcitx5 addons.
-         '';
-       };
-+
-+      enableRimeData = mkEnableOption "default rime-data with fcitx5-rime";
-     };
-   };
- 
-   config = mkIf (im.enabled == "fcitx5") {
-     i18n.inputMethod.package = fcitx5Package;
- 
--    environment.variables = {
--      GTK_IM_MODULE = "fcitx";
--      QT_IM_MODULE = "fcitx";
--      XMODIFIERS = "@im=fcitx";
--    };
-+    environment = mkMerge [{
-+      variables = {
-+        GTK_IM_MODULE = "fcitx";
-+        QT_IM_MODULE = "fcitx";
-+        XMODIFIERS = "@im=fcitx";
-+      };
-+    }
-+    (mkIf whetherRimeDataDir {
-+      pathsToLink = [
-+        "/share/rime-data"
-+      ];
-+
-+      variables =  {
-+        NIX_RIME_DATA_DIR = "/run/current-system/sw/share/rime-data";
-+      };
-+    })];
-   };
- }
+* New upstream release: https://github.com/Groestlcoin/electrum-grs/blob/master/RELEASE-NOTES
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167033
+base-commit: 34e9589d5a28a220aed8d18514e86d9b94881bc7
