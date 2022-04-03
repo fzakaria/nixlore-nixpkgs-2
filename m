@@ -1,15 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aeskeyfind: init at 1.0
-Date: Sat, 02 Apr 2022 23:16:09 +0000
-Message-ID: <166420.r929611691@nixpkgs.nixlore.dev>
-In-Reply-To: <166420@nixpkgs.nixlore.dev>
-References: <166420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] banking: fix build with meson 0.61
+Date: Sun, 03 Apr 2022 03:55:33 +0000
+Message-ID: <166538.merged.1648958133@nixpkgs.nixlore.dev>
+In-Reply-To: <166538@nixpkgs.nixlore.dev>
+References: <166538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166420#pullrequestreview-929611691
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166538
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 752e85be8d2784078a4c08a0f9533d7d82cf4f23.
