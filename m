@@ -1,38 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pysnooper: 1.1.0 -> 1.1.1
-Date: Sun, 03 Apr 2022 06:52:45 +0000
-Message-ID: <167004.patch.6fb4383ad48c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pysnooper: disable on older Python releases
+Date: Sun, 03 Apr 2022 06:52:46 +0000
+Message-ID: <167004.patch.f3aa17de8603@nixpkgs.nixlore.dev>
 In-Reply-To: <167004@nixpkgs.nixlore.dev>
 References: <167004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167004/commits/6fb4383ad48c2d627e82298ec5eea7fa048900a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167004/commits/f3aa17de86033e1906c05a43c89e089a2326e9fc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- switch to pytestCheckHook
+- add pythonImportsCheck
 ---
- pkgs/development/python-modules/pysnooper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pysnooper/default.nix      | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pysnooper/default.nix b/pkgs/development/python-modules/pysnooper/default.nix
-index f5675aae8ed8..f09f81f6da3b 100644
+index f09f81f6da3b..370ed373da55 100644
 --- a/pkgs/development/python-modules/pysnooper/default.nix
 +++ b/pkgs/development/python-modules/pysnooper/default.nix
-@@ -6,13 +6,13 @@
+@@ -1,25 +1,29 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pytest
+-, isPy27
++, pytestCheckHook
++, pythonOlder
  }:
  
  buildPythonPackage rec {
--  version = "1.1.0";
-+  version = "1.1.1";
+-  version = "1.1.1";
    pname = "pysnooper";
++  version = "1.1.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit version;
      pname = "PySnooper";
--    sha256 = "0fa932ad396d2bac089d4b1f94f0ce49cde4140ee64ddd24a4065fadea10fcc9";
-+    sha256 = "sha256-0X3JHMoVk8ECMNzkXkax0/8PiRDww46UHt9roSYLOCA=";
+-    sha256 = "sha256-0X3JHMoVk8ECMNzkXkax0/8PiRDww46UHt9roSYLOCA=";
++    hash = "sha256-0X3JHMoVk8ECMNzkXkax0/8PiRDww46UHt9roSYLOCA=";
    };
  
-   # test dependency python-toolbox fails with py27
+-  # test dependency python-toolbox fails with py27
+-  doCheck = !isPy27;
+-
+   checkInputs = [
+-    pytest
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "pysnooper"
+   ];
+ 
+   meta = with lib; {
