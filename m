@@ -1,161 +1,117 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/39] openfire: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:47:07 +0000
-Message-ID: <167027.patch.eb13e249f08c@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/39] openmvs: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:47:08 +0000
+Message-ID: <167027.patch.f9ad6fb74402@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/eb13e249f08c7cd85ef0853758b5e4405510181f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/f9ad6fb74402bdfa8532743207dc4f975ef0fbaf
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 567c1a360f1f3b531847432e734e6f7e6eec41a5 by Michael Raskin on 2017-01-04 (commited on 2017-01-04)
+It was marked in commit 796050feddb05379a72487e080e3d5e47b745d9d by Michael Raskin on 2019-04-14 (commited on 2019-04-14)
 ---
- nixos/modules/module-list.nix                 |  1 -
- nixos/modules/rename.nix                      |  1 +
- .../modules/services/networking/openfire.nix  | 56 -------------------
- pkgs/servers/xmpp/openfire/default.nix        | 31 ----------
+ .../science/misc/openmvs/default.nix          | 77 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
- 5 files changed, 1 insertion(+), 90 deletions(-)
- delete mode 100644 nixos/modules/services/networking/openfire.nix
- delete mode 100644 pkgs/servers/xmpp/openfire/default.nix
+ 2 files changed, 79 deletions(-)
+ delete mode 100644 pkgs/applications/science/misc/openmvs/default.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 789faea91977..d6c65251c628 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -850,7 +850,6 @@
-   ./services/networking/ofono.nix
-   ./services/networking/oidentd.nix
-   ./services/networking/onedrive.nix
--  ./services/networking/openfire.nix
-   ./services/networking/openvpn.nix
-   ./services/networking/ostinato.nix
-   ./services/networking/owamp.nix
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 195cf87e6a85..72395b2ee869 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -91,6 +91,7 @@ with lib;
-     (mkRemovedOptionModule [ "services" "shellinabox" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "gogoclient" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "virtuoso" ] "The corresponding package was removed from nixpkgs.")
-+    (mkRemovedOptionModule [ "services" "openfire" ] "The corresponding package was removed from nixpkgs.")
- 
-     # Do NOT add any option renames here, see top of the file
-   ];
-diff --git a/nixos/modules/services/networking/openfire.nix b/nixos/modules/services/networking/openfire.nix
+diff --git a/pkgs/applications/science/misc/openmvs/default.nix b/pkgs/applications/science/misc/openmvs/default.nix
 deleted file mode 100644
-index fe0499d52323..000000000000
---- a/nixos/modules/services/networking/openfire.nix
+index a92920c5e795..000000000000
+--- a/pkgs/applications/science/misc/openmvs/default.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
--{ config, lib, pkgs, ... }:
+@@ -1,77 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, pkg-config
+-, cmake
+-, eigen
+-, opencv
+-, ceres-solver
+-, cgal
+-, boost
+-, vcg
+-, gmp
+-, mpfr
+-, glog
+-, gflags
+-, libjpeg_turbo
+-}:
 -
--with lib;
+-stdenv.mkDerivation {
+-  pname = "openmvs";
+-  version = "unstable-2018-05-26";
 -
--{
--  ###### interface
--
--  options = {
--
--    services.openfire = {
--
--      enable = mkEnableOption "OpenFire XMPP server";
--
--      usePostgreSQL = mkOption {
--        type = types.bool;
--        default = true;
--        description = "
--          Whether you use PostgreSQL service for your storage back-end.
--        ";
--      };
--
--    };
--
+-  src = fetchFromGitHub {
+-    owner = "cdcseacave";
+-    repo = "openmvs";
+-    rev = "939033c55b50478339084431aac2c2318041afad";
+-    sha256 = "12dgkwwfdp24581y3i41gsd1k9hq0aw917q0ja5s0if4qbmc8pni";
 -  };
 -
+-  buildInputs = [ eigen opencv ceres-solver cgal boost vcg gmp mpfr glog gflags libjpeg_turbo ];
 -
--  ###### implementation
+-  nativeBuildInputs = [ cmake pkg-config ];
 -
--  config = mkIf config.services.openfire.enable {
--
--    assertions = singleton
--      { assertion = !(config.services.openfire.usePostgreSQL -> config.services.postgresql.enable);
--        message = "OpenFire configured to use PostgreSQL but services.postgresql.enable is not enabled.";
--      };
--
--    systemd.services.openfire = {
--      description = "OpenFire XMPP server";
--      wantedBy = [ "multi-user.target" ];
--      after = [ "networking.target" ] ++
--        optional config.services.openfire.usePostgreSQL "postgresql.service";
--      path = with pkgs; [ jre openfire coreutils which gnugrep gawk gnused ];
--      script = ''
--        export HOME=/tmp
--        mkdir /var/log/openfire || true
--        mkdir /etc/openfire || true
--        for i in ${pkgs.openfire}/conf.inst/*; do
--            if ! test -f /etc/openfire/$(basename $i); then
--                cp $i /etc/openfire/
--            fi
--        done
--        openfire start
--      ''; # */
--    };
--  };
--
--}
-diff --git a/pkgs/servers/xmpp/openfire/default.nix b/pkgs/servers/xmpp/openfire/default.nix
-deleted file mode 100644
-index a655f1c348f6..000000000000
---- a/pkgs/servers/xmpp/openfire/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib, stdenv, fetchurl, jre }:
--
--stdenv.mkDerivation rec {
--  pname = "openfire";
--  version  = "3_6_3";
--
--  src = fetchurl {
--    url = "http://www.igniterealtime.org/downloadServlet?filename=openfire/openfire_${version}.tar.gz";
--    sha256 = "0ibzhmh9qw4lmx45ir1i280p30npgwnj7vrkl432kj3zi7hp79q2";
--  };
--
--  buildInputs = [ jre ];
--
--  installPhase = ''
--    sed -e 's@\(common_jvm_locations=\).*@\1${jre}@' -i bin/openfire
--    cp -r . $out
--    rm -r $out/logs
--    mv $out/conf $out/conf.inst
--    ln -s /var/log/openfire $out/logs
--    ln -s /etc/openfire $out/conf
+-  preConfigure = ''
+-    cmakeFlagsArray=(
+-      $cmakeFlagsArray
+-      "-DCMAKE_CXX_FLAGS=-std=c++11"
+-      "-DBUILD_SHARED_LIBS=ON"
+-      "-DBUILD_STATIC_RUNTIME=ON"
+-      "-DINSTALL_BIN_DIR=$out/bin"
+-      "-DVCG_DIR=${vcg}"
+-      "-DCGAL_ROOT=${cgal}/lib/cmake/CGAL"
+-      "-DCERES_DIR=${ceres-solver}/lib/cmake/Ceres/"
+-    )
 -  '';
 -
--  meta = {
--    description = "XMPP server in Java";
--    platforms = lib.platforms.unix;
--    # Some security advisories seem to apply, and each next version wants to
--    # write into larger parts of installation directory; installation is just
--    # unpacking, though
+-  postFixup = ''
+-    rp=$(patchelf --print-rpath $out/bin/DensifyPointCloud)
+-    patchelf --set-rpath $rp:$out/lib/OpenMVS $out/bin/DensifyPointCloud
+-
+-    rp=$(patchelf --print-rpath $out/bin/InterfaceVisualSFM)
+-    patchelf --set-rpath $rp:$out/lib/OpenMVS $out/bin/InterfaceVisualSFM
+-
+-    rp=$(patchelf --print-rpath $out/bin/ReconstructMesh)
+-    patchelf --set-rpath $rp:$out/lib/OpenMVS $out/bin/ReconstructMesh
+-
+-    rp=$(patchelf --print-rpath $out/bin/RefineMesh)
+-    patchelf --set-rpath $rp:$out/lib/OpenMVS $out/bin/RefineMesh
+-
+-    rp=$(patchelf --print-rpath $out/bin/TextureMesh)
+-    patchelf --set-rpath $rp:$out/lib/OpenMVS $out/bin/TextureMesh
+-  '';
+-
+-  cmakeDir = "./";
+-
+-  dontUseCmakeBuildDir = true;
+-
+-  meta = with lib; {
+-    description = "A library for computer-vision scientists and especially targeted to the Multi-View Stereo reconstruction community";
+-    homepage = "http://cdcseacave.github.io/openMVS/";
+-    license = licenses.agpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ mdaiter ];
+-    # 20190414-174115: CMake cannot find CGAL which is passed as build input
 -    broken = true;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 35a2b85d0e3d..ec031da6644a 100644
+index ec031da6644a..b6945d10c320 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21974,8 +21974,6 @@ with pkgs;
+@@ -8667,8 +8667,6 @@ with pkgs;
  
-   oidentd = callPackage ../servers/identd/oidentd { };
+   openmvg = callPackage ../applications/science/misc/openmvg { };
  
--  openfire = callPackage ../servers/xmpp/openfire { };
+-  openmvs = callPackage ../applications/science/misc/openmvs { };
 -
-   softether = callPackage ../servers/softether { };
+   openntpd = callPackage ../tools/networking/openntpd { };
  
-   qboot = pkgsi686Linux.callPackage ../applications/virtualization/qboot { };
+   openntpd_nixos = openntpd.override {
