@@ -1,73 +1,134 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.ebooklik: init at 0.17.1
-Date: Sun, 03 Apr 2022 13:39:01 +0000
-Message-ID: <167039.patch.2093631aa221@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] goosepaper: init at 0.5.0 (WIP)
+Date: Sun, 03 Apr 2022 13:39:02 +0000
+Message-ID: <167039.patch.bcfe7c234ca0@nixpkgs.nixlore.dev>
 In-Reply-To: <167039@nixpkgs.nixlore.dev>
 References: <167039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167039/commits/2093631aa2215cf684dcbeca706587f79709fe6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167039/commits/bcfe7c234ca0b4995f79ab4a75682cf85e5fe81a
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ebooklib/default.nix       | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/ebooklib/default.nix
+ pkgs/applications/misc/goosepaper/default.nix | 95 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 97 insertions(+)
+ create mode 100644 pkgs/applications/misc/goosepaper/default.nix
 
-diff --git a/pkgs/development/python-modules/ebooklib/default.nix b/pkgs/development/python-modules/ebooklib/default.nix
+diff --git a/pkgs/applications/misc/goosepaper/default.nix b/pkgs/applications/misc/goosepaper/default.nix
 new file mode 100644
-index 000000000000..24dcc4fefe9d
+index 000000000000..28cacf10bd11
 --- /dev/null
-+++ b/pkgs/development/python-modules/ebooklib/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/applications/misc/goosepaper/default.nix
+@@ -0,0 +1,95 @@
 +{ lib
-+, buildPythonPackage
 +, fetchFromGitHub
 +
-+# dependencies
++# goosepaper
++, buildPythonApplication
 +, lxml
-+, six
++, feedparser
++, readability-lxml
++, ebooklib
++, pandas
++, requests
++, weasyprint
++, beautifulsoup4
++
++# rmapy fork
++, buildPythonPackage
++, pyaml
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "ebooklib";
-+  version = "0.17.1";
++let
++
++  # Custom fork of "rmapi", used only in "goosepaper"
++  rmapy = buildPythonPackage rec {
++    pname = "rmapy";
++    version = "unstable-2022-01-14";
++
++    src = fetchFromGitHub {
++      owner = "j6k4m8";
++      repo = pname;
++      rev = "61c2885b9c6761cbd8bd33c5f830c00444b55e3c";
++      sha256 = "sha256-qrmcpKXsEVYBTDn+7eVxzRMUkhgzrfbTFH12xTv5dj0=";
++    };
++
++    postPatch = ''
++      substituteInPlace setup.py \
++        --replace 'pyaml==19.4.1' 'pyaml'
++    '';
++
++    propagatedBuildInputs = [
++      requests
++      pyaml
++    ];
++
++    pythonImportsCheck = [ "rmapy" ];
++
++    meta = with lib; {
++      description = "FORK PARTY! A unofficial python module for interacting with the Remarkable Cloud.";
++      homepage = "https://github.com/j6k4m8/rmapy";
++      license = licenses.mit;
++    };
++  };
++
++in buildPythonApplication rec {
++  pname = "goosepaper";
++  version = "0.5.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "aerkalov";
++    owner = "j6k4m8";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "sha256-efTrImakI4ZapaxN71Wq5+a7YOFkmbz129AgcIzO5ZQ=";
++    sha256 = "sha256-RKz84yZKFy5HOYYWcPkAFdOI+/zK2Jy9BvYetTuG4cA=";
 +  };
++
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace bs4 beautifulsoup4
++
++    # Missing dependency for this provider
++    sed -i '/MultiTwitterStoryProvider/d' **/*.py
++  '';
 +
 +  propagatedBuildInputs = [
 +    lxml
-+    six
++    feedparser
++    readability-lxml
++    ebooklib
++    pandas
++    requests
++    weasyprint
++    beautifulsoup4
++    rmapy
++    # TODO: "twint" for Twitter story provider
 +  ];
 +
-+  pythonImportsCheck = [ "ebooklib" ];
++  doCheck = false;  # Tests want to connect to the Internet
++
++  pythonImportsCheck = [ "goosepaper" ];
 +
 +  meta = with lib; {
-+    description = "Python E-book library for handling books in EPUB2/EPUB3 format";
-+    homepage = "https://github.com/aerkalov/ebooklib/";
-+    license = licenses.agpl3;
++    description = "generate and deliver a daily newspaper to you or your remarkable tablet";
++    homepage = "https://github.com/j6k4m8/goosepaper";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ pacien ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2748194d20d4..f327295ab69b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2542,6 +2542,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 60ae4faa4391..35c21a4e41ef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25985,6 +25985,8 @@ with pkgs;
+     python = python3;
+   };
  
-   ebaysdk = callPackage ../development/python-modules/ebaysdk { };
- 
-+  ebooklib = callPackage ../development/python-modules/ebooklib { };
++  goosepaper = python3Packages.callPackage ../applications/misc/goosepaper { };
 +
-   ec2instanceconnectcli = callPackage ../tools/virtualization/ec2instanceconnectcli { };
+   gopher = callPackage ../applications/networking/gopher/gopher { };
  
-   eccodes = toPythonModule (pkgs.eccodes.override {
+   gophernotes = callPackage ../applications/editors/gophernotes { };
