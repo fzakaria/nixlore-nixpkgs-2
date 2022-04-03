@@ -1,415 +1,143 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/39] openspace: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:47:09 +0000
-Message-ID: <167027.patch.64a3d95fc11c@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/39] openxpki: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:47:10 +0000
+Message-ID: <167027.patch.06be988015f6@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/64a3d95fc11c7bdf4ff63f65987ee57c6358f7f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/06be988015f6efef126a066e64c37b2fe0acad45
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit e6223c022b94fad4b85e88319515d6f58910b5d7 by Jonathan Ringer on 2019-07-14 (commited on 2019-07-14)
+It was marked in commit dfd64de89bb2f51aa72871539d06d51784ede43a by Robin Gloster on 2019-08-21 (commited on 2019-08-21)
 ---
- .../science/astronomy/openspace/assets.patch  | 100 ------------------
- .../science/astronomy/openspace/config.patch  |  49 ---------
- .../astronomy/openspace/constexpr.patch       |  91 ----------------
- .../science/astronomy/openspace/default.nix   |  90 ----------------
- .../science/astronomy/openspace/vrpn.patch    |  13 ---
- pkgs/top-level/all-packages.nix               |   2 -
- 6 files changed, 345 deletions(-)
- delete mode 100644 pkgs/applications/science/astronomy/openspace/assets.patch
- delete mode 100644 pkgs/applications/science/astronomy/openspace/config.patch
- delete mode 100644 pkgs/applications/science/astronomy/openspace/constexpr.patch
- delete mode 100644 pkgs/applications/science/astronomy/openspace/default.nix
- delete mode 100644 pkgs/applications/science/astronomy/openspace/vrpn.patch
+ pkgs/servers/openxpki/default.nix           | 83 ---------------------
+ pkgs/servers/openxpki/vergen_revision_state | 12 ---
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 97 deletions(-)
+ delete mode 100644 pkgs/servers/openxpki/default.nix
+ delete mode 100644 pkgs/servers/openxpki/vergen_revision_state
 
-diff --git a/pkgs/applications/science/astronomy/openspace/assets.patch b/pkgs/applications/science/astronomy/openspace/assets.patch
+diff --git a/pkgs/servers/openxpki/default.nix b/pkgs/servers/openxpki/default.nix
 deleted file mode 100644
-index 38c17ad4593a..000000000000
---- a/pkgs/applications/science/astronomy/openspace/assets.patch
+index 52464afb9abb..000000000000
+--- a/pkgs/servers/openxpki/default.nix
 +++ /dev/null
-@@ -1,100 +0,0 @@
--diff --git a/data/assets/scene/solarsystem/planets/jupiter/jup310.asset b/data/assets/scene/solarsystem/planets/jupiter/jup310.asset
--index c15f6d9..1f8ddaf 100755
----- a/data/assets/scene/solarsystem/planets/jupiter/jup310.asset
--+++ b/data/assets/scene/solarsystem/planets/jupiter/jup310.asset
--@@ -1,8 +1,8 @@
---local Kernels = asset.syncedResource({
---    Name = "Jupiter Spice Kernels (jup310)",
---    Type = "TorrentSynchronization",
---    Identifier = "jup310",
---    Magnet = "magnet:?xt=urn:btih:E8B7D7E136DE1C6249158B254BFC8B9ECE2A0539&dn=jup310.bsp&tr=udp%3a%2f%2ftracker.openbittorrent.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.publicbt.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.ccc.de%3a80%2fannounce"
---})
--+-- local Kernels = asset.syncedResource({
--+--     Name = "Jupiter Spice Kernels (jup310)",
--+--     Type = "TorrentSynchronization",
--+--     Identifier = "jup310",
--+--     Magnet = "magnet:?xt=urn:btih:E8B7D7E136DE1C6249158B254BFC8B9ECE2A0539&dn=jup310.bsp&tr=udp%3a%2f%2ftracker.openbittorrent.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.publicbt.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.ccc.de%3a80%2fannounce"
--+-- })
-- 
---asset.export("Kernels", Kernels .. '/jup310.bsp')
--+-- asset.export("Kernels", Kernels .. '/jup310.bsp')
--diff --git a/data/assets/scene/solarsystem/planets/mars/mar097.asset b/data/assets/scene/solarsystem/planets/mars/mar097.asset
--index e77d67d..8d738a6 100755
----- a/data/assets/scene/solarsystem/planets/mars/mar097.asset
--+++ b/data/assets/scene/solarsystem/planets/mars/mar097.asset
--@@ -1,8 +1,8 @@
---local Kernels = asset.syncedResource({
---    Name = "Mars Spice Kernels",
---    Type = "TorrentSynchronization",
---    Identifier = "mat097",
---    Magnet = "magnet:?xt=urn:btih:308F326B9AF864294D73042FBBED33B17291E27E&dn=mar097.bsp&tr=udp%3a%2f%2ftracker.openbittorrent.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.publicbt.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.ccc.de%3a80%2fannounce"
---})
--+-- local Kernels = asset.syncedResource({
--+--     Name = "Mars Spice Kernels",
--+--     Type = "TorrentSynchronization",
--+--     Identifier = "mat097",
--+--     Magnet = "magnet:?xt=urn:btih:308F326B9AF864294D73042FBBED33B17291E27E&dn=mar097.bsp&tr=udp%3a%2f%2ftracker.openbittorrent.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.publicbt.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.ccc.de%3a80%2fannounce"
--+-- })
-- 
---asset.export("Kernels", Kernels .. '/mar097.bsp')
--+-- asset.export("Kernels", Kernels .. '/mar097.bsp')
--diff --git a/data/assets/scene/solarsystem/planets/neptune/nep081.asset b/data/assets/scene/solarsystem/planets/neptune/nep081.asset
--index e9c49ce..cfb5fac 100755
----- a/data/assets/scene/solarsystem/planets/neptune/nep081.asset
--+++ b/data/assets/scene/solarsystem/planets/neptune/nep081.asset
--@@ -1,8 +1,8 @@
---local Kernels = asset.syncedResource({
---    Name = "Neptune Spice Kernels (nep081)",
---    Type = "TorrentSynchronization",
---    Identifier = "nep081",
---    Magnet = "magnet:?xt=urn:btih:A6079CF8D4BF3B6BB38F4F9F633CB7724FF91693&dn=nep081.bsp&tr=udp%3a%2f%2ftracker.openbittorrent.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.publicbt.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.ccc.de%3a80%2fannounce"
---})
--+-- local Kernels = asset.syncedResource({
--+--     Name = "Neptune Spice Kernels (nep081)",
--+--     Type = "TorrentSynchronization",
--+--     Identifier = "nep081",
--+--     Magnet = "magnet:?xt=urn:btih:A6079CF8D4BF3B6BB38F4F9F633CB7724FF91693&dn=nep081.bsp&tr=udp%3a%2f%2ftracker.openbittorrent.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.publicbt.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.ccc.de%3a80%2fannounce"
--+-- })
-- 
---asset.export("Kernels", Kernels .. '/nep081.bsp')
--+-- asset.export("Kernels", Kernels .. '/nep081.bsp')
--diff --git a/data/assets/scene/solarsystem/planets/saturn/sat375.asset b/data/assets/scene/solarsystem/planets/saturn/sat375.asset
--index a55f2ed..f904b3c 100755
----- a/data/assets/scene/solarsystem/planets/saturn/sat375.asset
--+++ b/data/assets/scene/solarsystem/planets/saturn/sat375.asset
--@@ -1,8 +1,8 @@
---local Kernels = asset.syncedResource({
---    Name = "Saturn Spice Kernels (sat375)",
---    Type = "TorrentSynchronization",
---    Identifier = "sat375",
---    Magnet = "magnet:?xt=urn:btih:79083d2069df389e65d7688bb326c7aaf1953845&dn=sat375.bsp"
---})
--+-- local Kernels = asset.syncedResource({
--+--     Name = "Saturn Spice Kernels (sat375)",
--+--     Type = "TorrentSynchronization",
--+--     Identifier = "sat375",
--+--     Magnet = "magnet:?xt=urn:btih:79083d2069df389e65d7688bb326c7aaf1953845&dn=sat375.bsp"
--+-- })
-- 
---asset.export("Kernels", Kernels .. '/sat375.bsp')
--+-- asset.export("Kernels", Kernels .. '/sat375.bsp')
--diff --git a/data/assets/scene/solarsystem/planets/uranus/ura111.asset b/data/assets/scene/solarsystem/planets/uranus/ura111.asset
--index 665d059..8f95f34 100755
----- a/data/assets/scene/solarsystem/planets/uranus/ura111.asset
--+++ b/data/assets/scene/solarsystem/planets/uranus/ura111.asset
--@@ -1,8 +1,8 @@
---local Kernels = asset.syncedResource({
---    Name = "Uranus Spice Kernels (ura111)",
---    Type = "TorrentSynchronization",
---    Identifier = "ura111",
---    Magnet = "magnet:?xt=urn:btih:26C4903D1A12AE439480F31B45BAEB5781D2B305&dn=ura111.bsp&tr=udp%3a%2f%2ftracker.openbittorrent.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.publicbt.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.ccc.de%3a80%2fannounce"
---})
--+-- local Kernels = asset.syncedResource({
--+--     Name = "Uranus Spice Kernels (ura111)",
--+--     Type = "TorrentSynchronization",
--+--     Identifier = "ura111",
--+--     Magnet = "magnet:?xt=urn:btih:26C4903D1A12AE439480F31B45BAEB5781D2B305&dn=ura111.bsp&tr=udp%3a%2f%2ftracker.openbittorrent.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.publicbt.com%3a80%2fannounce&tr=udp%3a%2f%2ftracker.ccc.de%3a80%2fannounce"
--+-- })
-- 
---asset.export("Kernels", Kernels .. '/ura111.bsp')
--+-- asset.export("Kernels", Kernels .. '/ura111.bsp')
-diff --git a/pkgs/applications/science/astronomy/openspace/config.patch b/pkgs/applications/science/astronomy/openspace/config.patch
-deleted file mode 100644
-index 826edea09071..000000000000
---- a/pkgs/applications/science/astronomy/openspace/config.patch
-+++ /dev/null
-@@ -1,49 +0,0 @@
--diff --git a/openspace.cfg b/openspace.cfg
--index c86830b..e7f89d9 100755
----- a/openspace.cfg
--+++ b/openspace.cfg
--@@ -2,18 +2,21 @@
-- -- require('scripts/configuration_helper.lua')
-- -- which defines helper functions useful to customize the configuration
-- 
--+userdir = os.getenv("HOME") .. "/.openspace/"
--+os.execute("mkdir -p " .. userdir)
--+
-- return {
--     -- Determines which SGCT configuration file is loaded, that is, if there rendering
--     -- occurs in a single window, a fisheye projection, or a dome cluster system
-- 
--     -- A regular 1280x720 window
---    SGCTConfig = sgct.config.single{},
--+    -- SGCTConfig = sgct.config.single{},
-- 
--     -- A regular 1920x1080 window
--     -- SGCTConfig = sgct.config.single{1920, 1080},
--     
--     -- A windowed 1920x1080 fullscreen
---    -- SGCTConfig = sgct.config.single{1920, 1080, border=false, windowPos={0,0}, shared=true, name="WV_OBS_SPOUT1"},
--+    SGCTConfig = sgct.config.single{1920, 1080, border=false, windowPos={0,0}, shared=true, name="WV_OBS_SPOUT1"},
-- 
--     -- A 1k fisheye rendering
--     -- SGCTConfig = sgct.config.fisheye{1024, 1024},
--@@ -53,15 +56,15 @@ return {
--         TASKS = "${DATA}/tasks",
--         WEB = "${DATA}/web",
-- 
---        CACHE = "${BASE}/cache",
--+        CACHE  = userdir .. "cache",
--         CONFIG = "${BASE}/config",
---        DOCUMENTATION = "${BASE}/documentation",
---        LOGS = "${BASE}/logs",
--+        DOCUMENTATION = userdir .. "documentation",
--+        LOGS    = userdir .. "logs",
--         MODULES = "${BASE}/modules",
--         SCRIPTS = "${BASE}/scripts",
--         SHADERS = "${BASE}/shaders",
---        SYNC = "${BASE}/sync",
---        TESTDIR = "${BASE}/tests"
--+        SYNC    = userdir .. "sync",
--+        TESTDIR = userdir .. "tests"
--     },
--     Fonts = {
--         Mono = "${FONTS}/Bitstream-Vera-Sans-Mono/VeraMono.ttf",
-diff --git a/pkgs/applications/science/astronomy/openspace/constexpr.patch b/pkgs/applications/science/astronomy/openspace/constexpr.patch
-deleted file mode 100644
-index d9fc91d7c277..000000000000
---- a/pkgs/applications/science/astronomy/openspace/constexpr.patch
-+++ /dev/null
-@@ -1,91 +0,0 @@
--diff --git a/include/openspace/util/distanceconversion.h b/include/openspace/util/distanceconversion.h
--index 80a3a96..7059752 100755
----- a/include/openspace/util/distanceconversion.h
--+++ b/include/openspace/util/distanceconversion.h
--@@ -159,24 +159,34 @@ constexpr const char* nameForDistanceUnit(DistanceUnit unit, bool pluralForm = f
-- }
-- 
-- constexpr DistanceUnit distanceUnitFromString(const char* unitName) {
--+    int result = -1;
--+  
--     int i = 0;
--     for (const char* val : DistanceUnitNamesSingular) {
--         if (ghoul::equal(unitName, val)) {
---            return static_cast<DistanceUnit>(i);
--+            result = i;
--+            break;
--         }
--         ++i;
--     }
-- 
---    i = 0;
---    for (const char* val : DistanceUnitNamesPlural) {
---        if (ghoul::equal(unitName, val)) {
---            return static_cast<DistanceUnit>(i);
--+    if (result == -1) {
--+        i = 0;
--+        for (const char* val : DistanceUnitNamesPlural) {
--+            if (ghoul::equal(unitName, val)) {
--+                result = i;
--+                break;
--+            }
--+            ++i;
--         }
---        ++i;
--     }
-- 
---    ghoul_assert(false, "Unit name is not a valid name");
---    throw ghoul::MissingCaseException();
--+    if (result != -1)
--+        return static_cast<DistanceUnit>(result);
--+    else {
--+        ghoul_assert(false, "Unit name is not a valid name");
--+        throw ghoul::MissingCaseException();
--+    }
-- }
-- 
-- 
--diff --git a/include/openspace/util/timeconversion.h b/include/openspace/util/timeconversion.h
--index a36c92a..699bca9 100755
----- a/include/openspace/util/timeconversion.h
--+++ b/include/openspace/util/timeconversion.h
--@@ -142,23 +142,32 @@ constexpr const char* nameForTimeUnit(TimeUnit unit, bool pluralForm = false) {
-- }
-- 
-- constexpr TimeUnit timeUnitFromString(const char* unitName) {
--+    int result = -1;
--+    
--     int i = 0;
--     for (const char* val : TimeUnitNamesSingular) {
--         if (ghoul::equal(unitName, val)) {
---            return static_cast<TimeUnit>(i);
--+            result = i;
--+            break;
--         }
--         ++i;
--     }
-- 
---    i = 0;
---    for (const char* val : TimeUnitNamesPlural) {
---        if (ghoul::equal(unitName, val)) {
---            return static_cast<TimeUnit>(i);
--+    if (result == -1) {
--+        i = 0;
--+        for (const char* val : TimeUnitNamesPlural) {
--+            if (ghoul::equal(unitName, val)) {
--+                result = i;
--+                break;
--+            }
--+            ++i;
--         }
---        ++i;
--     }
-- 
---    throw ghoul::MissingCaseException();
--+    if (result != -1)
--+        return static_cast<TimeUnit>(result);
--+    else
--+        throw ghoul::MissingCaseException();
-- }
-- 
-- std::pair<double, std::string> simplifyTime(double seconds,
-diff --git a/pkgs/applications/science/astronomy/openspace/default.nix b/pkgs/applications/science/astronomy/openspace/default.nix
-deleted file mode 100644
-index 17c721ac8693..000000000000
---- a/pkgs/applications/science/astronomy/openspace/default.nix
-+++ /dev/null
-@@ -1,90 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, fetchurl, makeWrapper, cmake
--, curl, boost, gdal, glew, soil
--, libX11, libXi, libXxf86vm, libXcursor, libXrandr, libXinerama }:
+@@ -1,83 +0,0 @@
+-{ lib, fetchgit, perl, openssl, perlPackages, gettext, python3Packages
+-# TODO: Remove extra dependencies once it is clear that they are NOT needed somewhere.
+-, extraDependencies1 ? false, extraDependencies2 ? false, extraDependencies3 ? false }:
 -
--stdenv.mkDerivation rec {
--  version = "0.11.1";
--  pname = "openspace";
+-perlPackages.buildPerlPackage {
+-  pname = "openxpki";
+-  version = "git20150807";
 -
--  src = fetchFromGitHub {
--    owner  = "OpenSpace";
--    repo   = "OpenSpace";
--    rev    = "a65eea61a1b8807ce3d69e9925e75f8e3dfb085d";
--    sha256 = "0msqixf30r0d41xmfmzkdfw6w9jkx2ph5clq8xiwrg1jc3z9q7nv";
--    fetchSubmodules = true;
+-  src = fetchgit {
+-    url = "https://github.com/openxpki/openxpki";
+-    rev = "5cb76c553b6b1a81ede380857700628a7521f6e3";
+-    sha256 = "05bmhani2c7ays488xv3hx5xbxb612bnwq5rdjwmsj51xpaz454p";
 -  };
 -
--  nativeBuildInputs = [ cmake makeWrapper ];
--  buildInputs = [
--    curl boost gdal glew soil
--    libX11 libXi libXxf86vm libXcursor libXrandr libXinerama
--  ];
--
--  glmPlatformH = fetchurl {
--    url    = "https://raw.githubusercontent.com/g-truc/glm/dd48b56e44d699a022c69155c8672caacafd9e8a/glm/simd/platform.h";
--    sha256 = "0y91hlbgn5va7ijg5mz823gqkq9hqxl00lwmdwnf8q2g086rplzw";
--  };
--
--  # See <https://github.com/g-truc/glm/issues/726>
--  prePatch = ''
--    cp ${glmPlatformH} ext/sgct/include/glm/simd/platform.h
--    cp ${glmPlatformH} ext/ghoul/ext/glm/glm/simd/platform.h
--  '';
--
--  patches = [
--    # See <https://github.com/opensgct/sgct/issues/13>
--    ./vrpn.patch
--
--    ./constexpr.patch
--    ./config.patch
--
--    # WARNING: This patch disables some slow torrents in a very dirty way.
--    ./assets.patch
--  ];
--
--  bundle = "$out/usr/share/openspace";
+-  buildInputs = [ perl openssl gettext python3Packages.sphinx ];
+-  propagatedBuildInputs = with perlPackages;
+-    [ # dependencies from Makefile.PL
+-      libintl-perl ConfigVersioned LWP ClassAccessorChained IOSocketSSL ClassStd
+-      CGISession ConfigStd ConfigMerge Connector CryptCBC CryptOpenSSLAES CryptPKCS10
+-      DBDMock DataPassword DataSerializer DateTimeFormatDateParse IOPrompt
+-      IPCShareLite JSON LogLog4perl LWPProtocolConnect LWPProtocolHttps MailRFC822Address
+-      Moose NetAddrIP NetDNS NetIP perlldap NetHTTP NetServer NetSSLeay ParamsValidate PathClass
+-      ProcProcessTable ProcSafeExec RegexpCommon SOAPLite Switch SysSigAction TemplateToolkit
+-      TestPod TestPodCoverage TextCSV_XS Workflow XMLFilterXInclude XMLParser
+-      XMLSAX XMLSAXWriter XMLSimple XMLValidatorSchema ]
+-    ++ lib.optionals extraDependencies1
+-    [ # dependencies from parsing through core/server
+-      ClassAccessor PathTools DataDumper DateTime DateTimeFormatStrptime DBI
+-      Encode ExceptionClass FilePath FileTemp Filter GetoptLong HTMLParser
+-      ScalarListUtils MathBigInt Memoize libnet RTClientREST
+-      Storable ]
+-    ++ lib.optionals extraDependencies2
+-    [ # dependencies taken from Debian
+-      MooseXTypesPathClass DataStreamBulk MooseXStrictConstructor GitPurePerl
+-      ConfigGitLike DevelStackTrace TreeDAGNode ClassObservable ClassFactory TimeDate ConfigAny
+-      CGIFast ClassISA YAML YAMLLibYAML AuthenSASL TextCSV FileFindRulePerl IODigest ]
+-    ++ lib.optionals extraDependencies3
+-    [ # dependencies taken from https://metacpan.org/pod/release/ALECH/Bundle-OpenXPKI-0.06/lib/Bundle/OpenXPKI.pm
+-      AttributeParamsValidate BC CGI CPAN CacheCache ClassClassgenclassgen
+-      ClassContainer ClassDataInheritable ClassSingleton ConvertASN1 DBDSQLite DBIxHTMLViewLATEST
+-      DBFile DataPage DataSpreadPagination DateTimeLocale DateTimeTimeZone DevelPPPort
+-      DevelSymdump DigestSHA1 Env Error ExtUtilsConstant ExtUtilsInstall
+-      ExtUtilsMakeMaker FileCheckTree GoferTransporthttp HTMLMason HTMLTagset
+-      HTTPServerSimpleMason IO IPCSysV LocaleCodes LogDispatch MathBigRat
+-      MathRound ModuleBuild ModuleBuildDeprecated NetPing PodChecker
+-      PodCoverage PodLaTeX PodParser PodPerldoc PodPlainer PodSimple
+-      SubUplevel SysSyslog TemplatePluginAutoformat TermReadKey TestException
+-      TestHTTPServerSimple TestHarnessStraps TextBalanced TextIconv TextSoundex
+-      ThreadQueue TieFile TieRefHash TimeLocal URI
+-      UnicodeNormalize WWWMechanize Want XMLFilterBufferText XMLNamespaceSupport bignum
+-      libapreq2 libnet podlators threadsshared version ];
 -
 -  preConfigure = ''
--    cmakeFlagsArray=(
--      $cmakeFlagsArray
--      "-DCMAKE_BUILD_TYPE="
--      "-DCMAKE_INSTALL_PREFIX=${bundle}"
--    )
--  '';
--
--  preInstall = ''
--    mkdir -p $out/bin
--    mkdir -p ${bundle}
--  '';
+-    substituteInPlace core/server/Makefile.PL \
+-      --replace "my \$openssl_inc_dir = ''';" "my \$openssl_inc_dir = '${openssl.dev}/include';" \
+-      --replace "my \$openssl_lib_dir = ''';" "my \$openssl_lib_dir = '${lib.getLib openssl}/lib';" \
+-      --replace "my \$openssl_binary  = ''';" "my \$openssl_binary  = '${openssl.bin}/bin/openssl';"
+-    substituteInPlace tools/vergen --replace "#!/usr/bin/perl" "#!${perl}/bin/perl"
+-    cp ${./vergen_revision_state} .vergen_revision_state
+-    cd core/server
+-    '';
 -
 -  postInstall = ''
--    cp ext/spice/libSpice.so       ${bundle}/lib
--    cp ext/ghoul/ext/lua/libLua.so ${bundle}/lib
--  '';
+-    mkdir -p $out/share/openxpki
+-    cp -r ../htdocs_source $out/share/openxpki/.
+-    cp -r ../../config $out/share/openxpki/.
+-    cp -r ../../qatest $out/share/openxpki/.
+-    (cd ../i18n; make scan; make; make install PREFIX=$out)
+-    (cd ../../clients/perl/OpenXPKI-Client-Enrollment; perl Makefile.PL PREFIX=$out; make; make install PREFIX=$out)
+-    (cd ../../doc; make html man; cp _build/man/* $out/share/man/man1/.; mkdir -p $out/share/openxpki/doc; cp -r _build/{html,doctrees} $out/share/openxpki/doc/.)
+-    '';
 -
--  postFixup = ''
--    for bin in ${bundle}/bin/*
--    do
--      rpath=$(patchelf --print-rpath $bin)
--      patchelf --set-rpath $rpath:${bundle}/lib $bin
--
--      name=$(basename $bin)
--      makeWrapper $bin $out/bin/$name --run "cd ${bundle}"
--    done
--  '';
+-  doCheck = false;
 -
 -  meta = {
--    description     = "Open-source astrovisualization project";
--    longDescription = ''
--      OpenSpace is open source interactive data visualization software
--      designed to visualize the entire known universe and portray our
--      ongoing efforts to investigate the cosmos.
--
--      WARNING: This build is not very usable for now.
--    '';
--    homepage  = "https://www.openspaceproject.com/";
--    license   = lib.licenses.mit;
--    platforms = lib.platforms.linux;
--    broken = true; # fails to build
+-    homepage = "http://www.openxpki.org";
+-    description = "Enterprise-grade PKI/Trustcenter software";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ tstrobel ];
+-    platforms = with lib.platforms; linux;
+-    broken = true;  # broken with openssl 1.1 (v2.x might fix this)
 -  };
 -}
-diff --git a/pkgs/applications/science/astronomy/openspace/vrpn.patch b/pkgs/applications/science/astronomy/openspace/vrpn.patch
+diff --git a/pkgs/servers/openxpki/vergen_revision_state b/pkgs/servers/openxpki/vergen_revision_state
 deleted file mode 100644
-index 9386d0257b7f..000000000000
---- a/pkgs/applications/science/astronomy/openspace/vrpn.patch
+index 9a5d7b531de4..000000000000
+--- a/pkgs/servers/openxpki/vergen_revision_state
 +++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/ext/sgct/src/deps/vrpn/vrpn_Connection.C b/ext/sgct/src/deps/vrpn/vrpn_Connection.C
--index d6ffdc5..f90a2b2 100755
----- a/ext/sgct/src/deps/vrpn/vrpn_Connection.C
--+++ b/ext/sgct/src/deps/vrpn/vrpn_Connection.C
--@@ -2489,7 +2489,7 @@ static int vrpn_start_server(const char *machine, char *server_name, char *args,
-- #if defined(sparc) || defined(FreeBSD) || defined(_AIX) || defined(__ANDROID__)
--             int status; // doesn't exist on sparc_solaris or FreeBSD
-- #else
---            union wait status;
--+            int status;
-- #endif
-- 
--             /* Check to see if they called back yet. */
+@@ -1,12 +0,0 @@
+-$revision_info = {
+-                   'git-tag' => 'v0.33.0',
+-                   'git-tags' => 'v0.33.0',
+-                   'git-branch' => 'master',
+-                   'git-description-root' => undef,
+-                   'git-description' => 'v0.33.0',
+-                   'revision' => '1591',
+-                   'last-changed-revision' => '1591',
+-                   'git-abbreviated-commit-hash' => '5cb76c5',
+-                   'git-commit-hash' => '5cb76c553b6b1a81ede380857700628a7521f6e3',
+-                   'git-commit-date' => 'Tue, 4 Aug 2015 12:47:29 +0200'
+-                 };
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b6945d10c320..a95f9b2ca1a8 100644
+index a95f9b2ca1a8..08bfb6dc4c78 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -33145,8 +33145,6 @@ with pkgs;
+@@ -21720,8 +21720,6 @@ with pkgs;
+   opensmtpd-extras = callPackage ../servers/mail/opensmtpd/extras.nix { };
+   opensmtpd-filter-rspamd = callPackage ../servers/mail/opensmtpd/filter-rspamd.nix { };
  
-   sq = callPackage ../development/tools/sq { };
- 
--  openspace = callPackage ../applications/science/astronomy/openspace { };
+-  openxpki = callPackage ../servers/openxpki { };
 -
-   stellarium = libsForQt5.callPackage ../applications/science/astronomy/stellarium { };
+   openxr-loader = callPackage ../development/libraries/openxr-loader { };
  
-   stellarsolver = libsForQt5.callPackage ../development/libraries/science/astronomy/stellarsolver { };
+   osrm-backend = callPackage ../servers/osrm-backend { };
