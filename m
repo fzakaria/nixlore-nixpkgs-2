@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CompressRawZlib: 2.101 -> 2.103
-Date: Sun, 03 Apr 2022 22:44:13 +0000
-Message-ID: <167080.merged.1649025853@nixpkgs.nixlore.dev>
-In-Reply-To: <167080@nixpkgs.nixlore.dev>
-References: <167080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.zenity: 3.41.0 -> 3.42.0
+Date: Sun, 03 Apr 2022 22:45:38 +0000
+Message-ID: <167093.r929729846@nixpkgs.nixlore.dev>
+In-Reply-To: <167093@nixpkgs.nixlore.dev>
+References: <167093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167080
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167093#pullrequestreview-929729846
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0dc07236e232d1a581dd33adb48e36194f43535.
+Approved.
+
+(https://ftp.gnome.org/pub/GNOME/sources/zenity/3.42/zenity-3.42.0.news)
+
+> Zenity 3.42.0
+>     - tree: Clicking row checks radio/checkboxes (Logan Rathbone)
+>     - Fix search column selection with --imagelist (Janne Pulkkinen)
+>     - Translation updates
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
