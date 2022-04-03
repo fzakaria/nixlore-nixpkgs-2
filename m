@@ -1,74 +1,70 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/39] ncbi_tools: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:47:05 +0000
-Message-ID: <167027.patch.60f1e6ffe29a@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/39] notbit: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:47:06 +0000
+Message-ID: <167027.patch.357bf5e7fe07@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/60f1e6ffe29a4b288f3801ff97b74e035109eee1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/357bf5e7fe076995e8d9e96857855998ade96fe5
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit b9948fedc636daddd5851e71b634314fb0c34830 by Robin Gloster on 2017-03-30 (commited on 2017-03-30)
+It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- .../science/biology/ncbi-tools/default.nix    | 34 -------------------
+ .../networking/mailreaders/notbit/default.nix | 30 -------------------
  pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 36 deletions(-)
- delete mode 100644 pkgs/applications/science/biology/ncbi-tools/default.nix
+ 2 files changed, 32 deletions(-)
+ delete mode 100644 pkgs/applications/networking/mailreaders/notbit/default.nix
 
-diff --git a/pkgs/applications/science/biology/ncbi-tools/default.nix b/pkgs/applications/science/biology/ncbi-tools/default.nix
+diff --git a/pkgs/applications/networking/mailreaders/notbit/default.nix b/pkgs/applications/networking/mailreaders/notbit/default.nix
 deleted file mode 100644
-index dff041971ea7..000000000000
---- a/pkgs/applications/science/biology/ncbi-tools/default.nix
+index 5c979bde6040..000000000000
+--- a/pkgs/applications/networking/mailreaders/notbit/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
--{stdenv, fetchurl, cpio}:
+@@ -1,30 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config,
+-  gettext, openssl
+-}:
 -
--# The NCBI package only builds on 32bits - on 64bits it breaks because
--# of position dependent code. Debian packagers have written replacement
--# make files(!). Either we use these, or negotiate a version which can
--# be pushed upstream to NCBI.
--#
--# Another note: you may want the older and deprecated C-libs at ftp://ftp.ncbi.nih.gov/toolbox/ncbi_tools++/2008/Mar_17_2008/NCBI_C_Toolkit/ncbi_c--Mar_17_2008.tar.gz
+-with lib;
 -
--stdenv.mkDerivation rec {
--  pname = "ncbi_tools";
--  version = "Dec_31_2008";
--  src = fetchurl {
--    url = "ftp://ftp.ncbi.nih.gov/toolbox/ncbi_tools++/2008/${version}/ncbi_cxx--${version}.tar.gz";
--    sha256 = "1b2v0dcdqn3bysgdkj57sxmd6s0hc9wpnxssviz399g6plhxggbr";
+-stdenv.mkDerivation {
+-  pname = "notbit";
+-  version = "2018-01-09";
+-
+-  src = fetchFromGitHub {
+-    owner  = "bpeel";
+-    repo   = "notbit";
+-    rev    = "8b5d3d2da8ce54abae2536b4d97641d2c798cff3";
+-    sha256 = "1623n0lvx42mamvb2vwin5i38hh0nxpxzmkr5188ss2x7m20lmii";
 -  };
 -
--  configureFlags = [
--    "--without-debug"
--    "--with-bin-release"
--    "--with-dll"
--    "--without-static"
--  ];
--  buildInputs = [ cpio ];
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-
+-  buildInputs = [ openssl gettext ];
 -
 -  meta = {
--    description = "NCBI Bioinformatics toolbox (incl. BLAST)";
--    longDescription = "The NCBI Bioinformatics toolsbox, including command-line utilties, libraries and include files. No X11 support";
--    homepage = "http://www.ncbi.nlm.nih.gov/IEB/ToolBox/";
--    license = "GPL";
--    priority = 5;   # zlib.so gives a conflict with zlib
+-    description = "A minimal Bitmessage client";
+-    homepage = "https://github.com/bpeel/notbit";
+-    license = licenses.mit;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ mog ];
 -    broken = true;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba3000f148c3..ae0830ed717b 100644
+index ae0830ed717b..35a2b85d0e3d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32353,8 +32353,6 @@ with pkgs;
+@@ -28222,8 +28222,6 @@ with pkgs;
  
-   mosdepth = callPackage ../applications/science/biology/mosdepth { };
+   notepadqq = libsForQt514.callPackage ../applications/editors/notepadqq { };
  
--  ncbi_tools = callPackage ../applications/science/biology/ncbi-tools { };
+-  notbit = callPackage ../applications/networking/mailreaders/notbit { };
 -
-   niftyreg = callPackage ../applications/science/biology/niftyreg { };
- 
-   niftyseg = callPackage ../applications/science/biology/niftyseg { };
+   notmuch = callPackage ../applications/networking/mailreaders/notmuch {
+     gmime = gmime3;
+     pythonPackages = python3Packages;
