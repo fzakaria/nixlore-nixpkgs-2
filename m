@@ -1,41 +1,71 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "gruve-p" <jackielove4u@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum-grs: 4.1.5 -> 4.2.0
-Date: Sun, 03 Apr 2022 12:39:37 +0000
-Message-ID: <167033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum-grs: 4.1.5 -> 4.2.0
+Date: Sun, 03 Apr 2022 12:39:38 +0000
+Message-ID: <167033.patch.973e3f8b9c29@nixpkgs.nixlore.dev>
+In-Reply-To: <167033@nixpkgs.nixlore.dev>
+References: <167033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167033/commits/973e3f8b9c29bd661245989f517fd1d74d6af8db
 X-GitHub-Login: gruve-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* New upstream release: https://github.com/Groestlcoin/electrum-grs/blob/master/RELEASE-NOTES
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167033
-base-commit: 34e9589d5a28a220aed8d18514e86d9b94881bc7
+ .../misc/electrum-grs/default.nix             | 24 +++----------------
+ 1 file changed, 3 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/applications/misc/electrum-grs/default.nix b/pkgs/applications/misc/electrum-grs/default.nix
+index c8fb9f84ad19..d35941ccfb1b 100644
+--- a/pkgs/applications/misc/electrum-grs/default.nix
++++ b/pkgs/applications/misc/electrum-grs/default.nix
+@@ -9,7 +9,7 @@
+ }:
+ 
+ let
+-  version = "4.1.5";
++  version = "4.2.0";
+ 
+   libsecp256k1_name =
+     if stdenv.isLinux then "libsecp256k1.so.0"
+@@ -20,19 +20,6 @@ let
+     if stdenv.isLinux then "libzbar.so.0"
+     else "libzbar${stdenv.hostPlatform.extensions.sharedLibrary}";
+ 
+-  py = python3.override {
+-    packageOverrides = self: super: {
+-
+-      aiorpcx = super.aiorpcx.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.18.7";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "1rswrspv27x33xa5bnhrkjqzhv0sknv5kd7pl1vidw9d2z4rx2l0";
+-        };
+-      });
+-    };
+-  };
+-
+ in
+ 
+ python3.pkgs.buildPythonApplication {
+@@ -43,17 +30,12 @@ python3.pkgs.buildPythonApplication {
+     owner = "Groestlcoin";
+     repo = "electrum-grs";
+     rev = "refs/tags/v${version}";
+-    sha256 = "0wvbjj80r1zxpz24adkicxsdjnv3nciga6rl1wfmky463w03rca2";
++    sha256 = "15n6snrs1kgdqkhp4wgs0bxxdz6mzl8dvf8h7s0jzc6r4b74vv3n";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace contrib/requirements/requirements.txt \
+-      --replace "dnspython>=2.0,<2.1" "dnspython>=2.0"
+-  '';
+-
+   nativeBuildInputs = lib.optionals enableQt [ wrapQtAppsHook ];
+ 
+-  propagatedBuildInputs = with py.pkgs; [
++  propagatedBuildInputs = with python3.pkgs; [
+     aiohttp
+     aiohttp-socks
+     aiorpcx
