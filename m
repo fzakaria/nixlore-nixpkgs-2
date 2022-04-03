@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mcstatus: 9.0.3 -> 9.0.4
-Date: Sun, 03 Apr 2022 00:50:33 +0000
-Message-ID: <166983.patch.50150c52661e@nixpkgs.nixlore.dev>
-In-Reply-To: <166983@nixpkgs.nixlore.dev>
-References: <166983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatweb: init at 0.5.5
+Date: Sun, 03 Apr 2022 00:58:29 +0000
+Message-ID: <166870.rc841136384@nixpkgs.nixlore.dev>
+In-Reply-To: <166870.patch.9b09e3f7ad53@nixpkgs.nixlore.dev>
+References: <166870@nixpkgs.nixlore.dev> <166870.patch.9b09e3f7ad53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166983/commits/50150c52661e05b656458c5ce8acc73feec9da3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166870#discussion_r841136384
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mcstatus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/whatweb/default.nix b/pkgs/tools/security/whatweb/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    owner = "urbanadventurer";
+> +    repo = "whatweb";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-HLF55x4C8n8aPO4SI0d6Z9wZe80krtUaGUFmMaYRBIE=";
+> +  };
+> +
+> +  prePatch = ''
+> +    substituteInPlace Makefile --replace "/usr/lib" "$out"
 
-diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
-index fcacc7cbf763..f2745bf3f6f8 100644
---- a/pkgs/development/python-modules/mcstatus/default.nix
-+++ b/pkgs/development/python-modules/mcstatus/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "mcstatus";
--  version = "9.0.3";
-+  version = "9.0.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "py-mine";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-ckT3eSjOgIG2/Ci9Ig6QLCrO9iMF9VyZNJy9KfHUg4A=";
-+    hash = "sha256-h5pPtzs04TDqOkDFBpcn6faFN4sz/nEMsjjiH7mTEH0=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+```
+`/usr/lib` is not even in the Makefile.
