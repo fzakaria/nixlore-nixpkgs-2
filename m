@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ThePurox" <ThePurox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 7.4 -> 7.4.2
-Date: Sun, 03 Apr 2022 16:58:20 +0000
-Message-ID: <167018.merged.1649005100@nixpkgs.nixlore.dev>
-In-Reply-To: <167018@nixpkgs.nixlore.dev>
-References: <167018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{jitsi-meet,prosody}: Reload prosody after switch
+Date: Sun, 03 Apr 2022 16:58:49 +0000
+Message-ID: <167013.c1086907736@nixpkgs.nixlore.dev>
+In-Reply-To: <167013@nixpkgs.nixlore.dev>
+References: <167013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167018
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167013#issuecomment-1086907736
+X-GitHub-Login: ThePurox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 901cc106205bd64f122463ceac4e069faa139599.
+> Sorry, the PR (#161587) was not merged yet :/
+
+So I don't need to do anything and this PR can be merged? Or do we wait for the other PR to be merged?
