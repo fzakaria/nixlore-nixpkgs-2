@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_[staging]_linux.stdenv:_gcc=5F10_=E2=86=92_gcc?= =?utf-8?q?=5F11?=
-Date: Sun, 03 Apr 2022 08:21:29 +0000
-Message-ID: <165732.c1086801625@nixpkgs.nixlore.dev>
-In-Reply-To: <165732@nixpkgs.nixlore.dev>
-References: <165732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-2-init: Clean up legacy commands
+Date: Sun, 03 Apr 2022 12:12:52 +0000
+Message-ID: <165684.merged.1648987972@nixpkgs.nixlore.dev>
+In-Reply-To: <165684@nixpkgs.nixlore.dev>
+References: <165684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165732#issuecomment-1086801625
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165684
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Worth moving `gfortran` to 11 version as well?
-
-Probably, but didn't test; it is not necessary afaik.
+Merged into master as e65b825672d6e1807101fcd4d39ead3bf07e235d.
