@@ -1,66 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smartdns: 35 -> 36
-Date: Sun, 03 Apr 2022 19:48:19 +0000
-Message-ID: <167078.patch.daaeb8af9c49@nixpkgs.nixlore.dev>
-In-Reply-To: <167078@nixpkgs.nixlore.dev>
-References: <167078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imlib2: add some key reverse-dependencies to passthru.tests
+Date: Sun, 03 Apr 2022 19:58:53 +0000
+Message-ID: <167079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167078/commits/daaeb8af9c4929902fac07c69a70094decade333
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167079
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/smartdns/default.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+###### Description of changes
+Packages that have a large reverse dependency set are hard to test because a full rebuild is infeasible. But on the other hand, it's tricky for reviewers to remember which reverse dependencies of a particular package are particularly important to ensure are working or are known to be particularly sensitive to changes in the depended package.
 
-diff --git a/pkgs/tools/networking/smartdns/default.nix b/pkgs/tools/networking/smartdns/default.nix
-index 8ac1e137ca43..fd4cdbaf977d 100644
---- a/pkgs/tools/networking/smartdns/default.nix
-+++ b/pkgs/tools/networking/smartdns/default.nix
-@@ -1,34 +1,32 @@
--{ lib, stdenv, fetchFromGitHub, openssl }:
-+{ lib, stdenv, fetchFromGitHub, openssl, testVersion, smartdns }:
- 
- stdenv.mkDerivation rec {
-   pname = "smartdns";
--  version = "35";
-+  version = "36";
- 
-   src = fetchFromGitHub {
-     owner = "pymumu";
-     repo = pname;
-     rev = "Release${version}";
--    sha256 = "sha256-5822qe3mdn4wPO8fHW5AsgMA7xbJnMjZn9DbiMU3GX0=";
-+    sha256 = "sha256-sjrRPmTJRCUnMrA08M/VdYhL7/OfQY30/t1loLPSrlQ=";
-   };
- 
-   buildInputs = [ openssl ];
- 
--  # Force the systemd service file to be regenerated from it's template.  This
--  # file is erroneously added in version 35 and it has already been deleted from
--  # upstream's git repository.  So this "postPatch" phase can be deleted in next
--  # release.
--  postPatch = ''
--    rm -f systemd/smartdns.service
--  '';
--
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
-     "SYSTEMDSYSTEMUNITDIR=${placeholder "out"}/lib/systemd/system"
-     "RUNSTATEDIR=/run"
-+    # by default it is the build time... weird... https://github.com/pymumu/smartdns/search?q=ver
-+    "VER=${version}"
-   ];
- 
-   installFlags = [ "SYSCONFDIR=${placeholder "out"}/etc" ];
- 
-+  passthru.tests = {
-+    version = testVersion { package = smartdns; };
-+  };
-+
-   meta = with lib; {
-     description =
-       "A local DNS server to obtain the fastest website IP for the best Internet experience";
+Therefore it makes sense to add a small selection of such packages to `passthru.tests`. Done here for `imlib2`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167079
+base-commit: 3141204b2261ceb8807b7b82dfebe68bf7df3de6
