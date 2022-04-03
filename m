@@ -1,12 +1,12 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/39] lean2: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:47:00 +0000
-Message-ID: <167027.patch.33e8308dbc0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/39] meo: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:47:01 +0000
+Message-ID: <167027.patch.d0063f803c07@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/33e8308dbc0a3a05a5f5142520a49f913ae01248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/d0063f803c0756d50b16a98527b8c1e80cd6f79c
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,63 +14,65 @@ Content-Transfer-Encoding: 8bit
 
 It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- .../science/logic/lean2/default.nix           | 37 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 2 files changed, 38 deletions(-)
- delete mode 100644 pkgs/applications/science/logic/lean2/default.nix
+ pkgs/tools/security/meo/default.nix | 36 -----------------------------
+ pkgs/top-level/all-packages.nix     |  4 ----
+ 2 files changed, 40 deletions(-)
+ delete mode 100644 pkgs/tools/security/meo/default.nix
 
-diff --git a/pkgs/applications/science/logic/lean2/default.nix b/pkgs/applications/science/logic/lean2/default.nix
+diff --git a/pkgs/tools/security/meo/default.nix b/pkgs/tools/security/meo/default.nix
 deleted file mode 100644
-index 24d11c3a5319..000000000000
---- a/pkgs/applications/science/logic/lean2/default.nix
+index 491bef3e0543..000000000000
+--- a/pkgs/tools/security/meo/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, cmake, gmp, mpfr, python2
--, gperftools, ninja, makeWrapper }:
+@@ -1,36 +0,0 @@
+-{ lib, stdenv, fetchhg, openssl, pcre-cpp, qt4, boost, pkcs11helper }:
 -
 -stdenv.mkDerivation {
--  pname = "lean2";
--  version = "2017-07-22";
+-  pname = "meo";
+-  version = "unstable-2012-11-13";
 -
--  src = fetchFromGitHub {
--    owner  = "leanprover";
--    repo   = "lean2";
--    rev    = "34dbd6c3ae612186b8f0f80d12fbf5ae7a059ec9";
--    sha256 = "1xv3j487zhh1zf2b4v19xzw63s2sgjhg8d62a0kxxyknfmdf3khl";
+-  src = fetchhg {
+-    url = "http://oss.stamfest.net/hg/meo";
+-    rev = "b48e5f16cff8";
+-    sha256 = "0ifg7y28s89i9gwda6fyj1jbrykbcvq8bf1m6rxmdcv5afi3arbq";
 -  };
 -
--  nativeBuildInputs = [ cmake makeWrapper ninja ];
--  buildInputs = [ gmp mpfr python2 gperftools ];
+-  buildFlags = [ "QMAKE=qmake" ];
+-
+-  buildInputs = [ openssl pcre-cpp qt4 boost pkcs11helper ];
 -
 -  preConfigure = ''
--    patchShebangs bin/leantags
--    cd src
+-    sed -i s,-mt$,, meo-gui/meo-gui.pro
 -  '';
 -
--  cmakeFlags = [ "-GNinja" ];
--
--  postInstall = ''
--    wrapProgram $out/bin/linja --prefix PATH : $out/bin:${ninja}/bin
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp tools/{meo,p11} $out/bin
+-    cp meo-gui/meo-gui $out/bin
+-    cp meo-gui/meo-gui $out/bin
 -  '';
 -
 -  meta = with lib; {
--    description = "Automatic and interactive theorem prover (version with HoTT support)";
--    homepage    = "http://leanprover.github.io";
--    license     = licenses.asl20;
--    platforms   = platforms.unix;
--    maintainers = with maintainers; [ thoughtpolice gebner ];
+-    homepage = "http://oss.stamfest.net/wordpress/meo-multiple-eyepairs-only";
+-    description = "Tools to use cryptography for things like four-eyes principles";
+-    license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ viric ];
+-    platforms = platforms.linux;
 -    broken = true;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0333cd94eb16..6d144b1a9953 100644
+index 6d144b1a9953..1a4a777d3ab7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32805,7 +32805,6 @@ with pkgs;
-   keymapviz = callPackage ../tools/misc/keymapviz { };
+@@ -7956,10 +7956,6 @@ with pkgs;
  
-   lean = callPackage ../applications/science/logic/lean {};
--  lean2 = callPackage ../applications/science/logic/lean2 {};
-   lean3 = lean;
-   elan = callPackage ../applications/science/logic/elan {};
-   mathlibtools = with python3Packages; toPythonApplication mathlibtools;
+   memtest86plus = callPackage ../tools/misc/memtest86+ { };
+ 
+-  meo = callPackage ../tools/security/meo {
+-    boost = boost155;
+-  };
+-
+   mbutil = python3Packages.callPackage ../applications/misc/mbutil { };
+ 
+   mc = callPackage ../tools/misc/mc {
