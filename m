@@ -1,15 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Manual: move note re: `useOSProber` option under GRUB subheading
-Date: Sun, 03 Apr 2022 16:17:48 +0000
-Message-ID: <166154.merged.1649002668@nixpkgs.nixlore.dev>
-In-Reply-To: <166154@nixpkgs.nixlore.dev>
-References: <166154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] powerdns: fix 32-bit builds against glibc
+Date: Sun, 03 Apr 2022 16:43:03 +0000
+Message-ID: <166534.rc841248531@nixpkgs.nixlore.dev>
+In-Reply-To: <166534.rc841242795@nixpkgs.nixlore.dev>
+References: <166534@nixpkgs.nixlore.dev> <166534.rc841242795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166154
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166534#discussion_r841248531
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aafec3d77898b1bff5b1e6434e6e2f8fca17a5e7.
+> diff --git a/pkgs/servers/dns/pdns/default.nix b/pkgs/servers/dns/pdns/default.nix
+> @@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
+>      libyamlcpp libsodium curl unixODBC openssl systemd lmdb tinycdb
+>    ];
+>  
+> +  # Configure phase requires 64-bit time_t even on 32-bit platforms.
+> +  NIX_CFLAGS_COMPILE = lib.optionals stdenv.hostPlaftorm.is32bit [
+
+Thanks, no idea how I missed this.
