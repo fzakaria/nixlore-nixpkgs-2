@@ -1,15 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 22.05 Feature Freeze
-Date: Sun, 03 Apr 2022 15:51:45 +0000
-Message-ID: <167025.c1086895997@nixpkgs.nixlore.dev>
-In-Reply-To: <167025@nixpkgs.nixlore.dev>
-References: <167025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hut: unstable-2022-03-02 -> 0.1.0
+Date: Sun, 03 Apr 2022 16:03:10 +0000
+Message-ID: <167035.rc841243092@nixpkgs.nixlore.dev>
+In-Reply-To: <167035.rc841237529@nixpkgs.nixlore.dev>
+References: <167035@nixpkgs.nixlore.dev> <167035.rc841237529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1086895997
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167035#discussion_r841243092
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really up on what is going on with the docs themselves, but I'm not aware of anything blocking the technical aspect of generating the docs. I don't have much to report on progress with generating the docs either. `mmdoc` is now packaged in nixpkgs, but it still needs more work to be a polished solution.
+> diff --git a/pkgs/applications/version-management/git-and-tools/hut/default.nix b/pkgs/applications/version-management/git-and-tools/hut/default.nix
+> @@ -32,8 +31,6 @@ buildGoModule {
+>      make $makeFlags install
+>    '';
+>  
+> -  passthru.updateScript = unstableGitUpdater { };
+> -
+
+I would hope so. If it is properly tagged, why shouldn't it?
