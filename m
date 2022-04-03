@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs: 0.12.0 -> 0.12.1
-Date: Sat, 02 Apr 2022 13:50:00 +0000
-Message-ID: <164980.merged.1648907400@nixpkgs.nixlore.dev>
-In-Reply-To: <164980@nixpkgs.nixlore.dev>
-References: <164980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
+Date: Sun, 03 Apr 2022 13:53:03 +0000
+Message-ID: <164943.merged.1648993983@nixpkgs.nixlore.dev>
+In-Reply-To: <164943@nixpkgs.nixlore.dev>
+References: <164943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164980
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9c7fae2406dd968c6c9f79af796642f9375bee8.
+Merged into master as 7cdc4dd5d1a2869d6e3c089f960ed6feae06ae77.
