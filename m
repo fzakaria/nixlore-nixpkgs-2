@@ -1,93 +1,65 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/39] otter: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:47:12 +0000
-Message-ID: <167027.patch.672ea43d0ed3@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/39] packetbeat: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:47:13 +0000
+Message-ID: <167027.patch.63828897eb76@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/672ea43d0ed3c71d4a3f90a4bfaa179b4364548e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/63828897eb7680347f66fcc218f0d44677d8338b
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit ca0e724266c7adc61f27607dfda16a08a423eb06 by Tuomas Tynkkynen on 2016-04-27 (commited on 2016-04-27)
+It was marked in commit 5aa4b19 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- .../science/logic/otter/default.nix           | 53 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 2 files changed, 55 deletions(-)
- delete mode 100644 pkgs/applications/science/logic/otter/default.nix
+ pkgs/misc/logging/beats/6.x.nix | 14 --------------
+ pkgs/top-level/all-packages.nix |  2 --
+ 2 files changed, 16 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/otter/default.nix b/pkgs/applications/science/logic/otter/default.nix
-deleted file mode 100644
-index 2ad066e53f74..000000000000
---- a/pkgs/applications/science/logic/otter/default.nix
-+++ /dev/null
-@@ -1,53 +0,0 @@
--{lib, stdenv, fetchurl, tcsh, libXaw, libXt, libX11}:
--let
--  s = # Generated upstream information
--  rec {
--    version = "3.3f";
--    name = "otter";
--    url = "https://www.cs.unm.edu/~mccune/otter/otter-${version}.tar.gz";
--    sha256 = "16mc1npl7sk9cmqhrf3ghfmvx29inijw76f1b1lsykllaxjqqb1r";
+diff --git a/pkgs/misc/logging/beats/6.x.nix b/pkgs/misc/logging/beats/6.x.nix
+index f5e31924791b..bdef9dd21391 100644
+--- a/pkgs/misc/logging/beats/6.x.nix
++++ b/pkgs/misc/logging/beats/6.x.nix
+@@ -41,20 +41,6 @@ in rec {
+         elk = nixosTests.elk.ELK-6;
+       };
+   };
+-  packetbeat6 = beat "packetbeat" {
+-    buildInputs = [ libpcap ];
+-    meta.broken = true;
+-    meta.description = "Network packet analyzer that ships data to Elasticsearch";
+-    meta.longDescription = ''
+-      Packetbeat is an open source network packet analyzer that ships the
+-      data to Elasticsearch.
+-
+-      Think of it like a distributed real-time Wireshark with a lot more
+-      analytics features. The Packetbeat shippers sniff the traffic between
+-      your application processes, parse on the fly protocols like HTTP, MySQL,
+-      PostgreSQL, Redis or Thrift and correlate the messages into transactions.
+-    '';
 -  };
--  buildInputs = [
--    tcsh libXaw libXt libX11
--  ];
--in
--stdenv.mkDerivation {
--  name = "${s.name}-${s.version}";
--  inherit buildInputs;
--  src = fetchurl {
--    inherit (s) url sha256;
--  };
--
--  hardeningDisable = [ "format" ];
--
--  buildPhase = ''
--    find . -name Makefile | xargs sed -i -e "s@/bin/rm@$(type -P rm)@g"
--    find . -name Makefile | xargs sed -i -e "s@/bin/mv@$(type -P mv)@g"
--    find . -perm -0100 -type f | xargs sed -i -e "s@/bin/csh@$(type -P csh)@g"
--    find . -perm -0100 -type f | xargs sed -i -e "s@/bin/rm@$(type -P rm)@g"
--    find . -perm -0100 -type f | xargs sed -i -e "s@/bin/mv@$(type -P mv)@g"
--
--    sed -i -e "s/^XLIBS *=.*/XLIBS=-lXaw -lXt -lX11/" source/formed/Makefile
--
--    make all
--    make -C examples all
--    make -C examples-mace2 all
--    make -C source/formed realclean
--    make -C source/formed formed
--  '';
--
--  installPhase = ''
--    mkdir -p "$out"/{bin,share/otter}
--    cp bin/* source/formed/formed "$out/bin/"
--    cp -r examples examples-mace2 documents README* Legal Changelog Contents index.html "$out/share/otter/"
--  '';
--
--  meta = {
--    inherit (s) version;
--    description = "A reliable first-order theorem prover";
--    license = lib.licenses.publicDomain ;
--    maintainers = [lib.maintainers.raskin];
--    platforms = lib.platforms.linux;
--    broken = true;
--  };
--}
+   journalbeat6  = beat "journalbeat" {
+     meta.description = ''
+       Journalbeat is an open source data collector to read and forward
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 35655577e66f..9874e79db083 100644
+index 9874e79db083..8f38585c041d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32812,8 +32812,6 @@ with pkgs;
+@@ -2294,7 +2294,6 @@ with pkgs;
+     filebeat6
+     heartbeat6
+     metricbeat6
+-    packetbeat6
+     journalbeat6;
  
-   ott = callPackage ../applications/science/logic/ott { };
+   inherit (callPackages ../misc/logging/beats/7.x.nix { })
+@@ -2306,7 +2305,6 @@ with pkgs;
+   filebeat = filebeat6;
+   heartbeat = heartbeat6;
+   metricbeat = metricbeat6;
+-  packetbeat = packetbeat6;
+   journalbeat = journalbeat6;
  
--  otter = callPackage ../applications/science/logic/otter {};
--
-   picosat = callPackage ../applications/science/logic/picosat {};
- 
-   libpoly = callPackage ../applications/science/logic/poly {};
+   bfr = callPackage ../tools/misc/bfr { };
