@@ -1,43 +1,73 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] goosepaper: init at 0.5.0
-Date: Sun, 03 Apr 2022 13:39:00 +0000
-Message-ID: <167039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.ebooklik: init at 0.17.1
+Date: Sun, 03 Apr 2022 13:39:01 +0000
+Message-ID: <167039.patch.2093631aa221@nixpkgs.nixlore.dev>
+In-Reply-To: <167039@nixpkgs.nixlore.dev>
+References: <167039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167039/commits/2093631aa2215cf684dcbeca706587f79709fe6a
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package for [goosepaper], a newspaper generator.
-
-[goosepaper]: https://github.com/j6k4m8/goosepaper
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167039
-base-commit: 803c1abb38afa5037f9576796a32248d2a7ecbcf
+ .../python-modules/ebooklib/default.nix       | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ebooklib/default.nix
+
+diff --git a/pkgs/development/python-modules/ebooklib/default.nix b/pkgs/development/python-modules/ebooklib/default.nix
+new file mode 100644
+index 000000000000..24dcc4fefe9d
+--- /dev/null
++++ b/pkgs/development/python-modules/ebooklib/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# dependencies
++, lxml
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "ebooklib";
++  version = "0.17.1";
++
++  src = fetchFromGitHub {
++    owner = "aerkalov";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-efTrImakI4ZapaxN71Wq5+a7YOFkmbz129AgcIzO5ZQ=";
++  };
++
++  propagatedBuildInputs = [
++    lxml
++    six
++  ];
++
++  pythonImportsCheck = [ "ebooklib" ];
++
++  meta = with lib; {
++    description = "Python E-book library for handling books in EPUB2/EPUB3 format";
++    homepage = "https://github.com/aerkalov/ebooklib/";
++    license = licenses.agpl3;
++    maintainers = with maintainers; [ pacien ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2748194d20d4..f327295ab69b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2542,6 +2542,8 @@ in {
+ 
+   ebaysdk = callPackage ../development/python-modules/ebaysdk { };
+ 
++  ebooklib = callPackage ../development/python-modules/ebooklib { };
++
+   ec2instanceconnectcli = callPackage ../tools/virtualization/ec2instanceconnectcli { };
+ 
+   eccodes = toPythonModule (pkgs.eccodes.override {
