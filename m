@@ -1,15 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srb2: init at 2.2.8
-Date: Sun, 03 Apr 2022 00:30:33 +0000
-Message-ID: <105087.r929615039@nixpkgs.nixlore.dev>
-In-Reply-To: <105087@nixpkgs.nixlore.dev>
-References: <105087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
+Date: Sun, 03 Apr 2022 18:01:42 +0000
+Message-ID: <105153.c1086918882@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105087#pullrequestreview-929615039
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-1086918882
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Periodic merge from `staging-next` into `staging` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/2086062758).
