@@ -1,25 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mosh: support cross compile
-Date: Sun, 03 Apr 2022 19:41:14 +0000
-Message-ID: <167062.rc841268200@nixpkgs.nixlore.dev>
-In-Reply-To: <167062.rc841267468@nixpkgs.nixlore.dev>
-References: <167062@nixpkgs.nixlore.dev> <167062.rc841267468@nixpkgs.nixlore.dev>
+Date: Sun, 03 Apr 2022 19:42:42 +0000
+Message-ID: <167062.c1086935299@nixpkgs.nixlore.dev>
+In-Reply-To: <167062@nixpkgs.nixlore.dev>
+References: <167062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167062#discussion_r841268200
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167062#issuecomment-1086935299
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
-> @@ -11,11 +11,13 @@ stdenv.mkDerivation rec {
->      sha256 = "05hjhlp6lk8yjcy59zywpf0r6s0h0b9zxq0lw66dh9x8vxrhaq6s";
->    };
->  
-> -  nativeBuildInputs = [ autoreconfHook pkg-config makeWrapper ];
-> +  nativeBuildInputs = [ autoreconfHook pkg-config makeWrapper protobuf ]
-> +    ++ (with perlPackages; [ perl IOTty ]);
->    buildInputs = [ protobuf ncurses zlib openssl bash-completion ]
-
-Yeah, that's what I thought. Thanks for checking 🙂
+Oops, there's a problem with this - `bin/.mosh-wrapped` now has an unpatched perl shebang line.
