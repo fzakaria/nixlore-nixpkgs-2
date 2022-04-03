@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cross-compilation.chapter.md: give examples of all depFooBar cases
-Date: Sun, 03 Apr 2022 17:43:49 +0000
-Message-ID: <166991.rc841255249@nixpkgs.nixlore.dev>
-In-Reply-To: <166991.rc841254111@nixpkgs.nixlore.dev>
-References: <166991@nixpkgs.nixlore.dev> <166991.rc841254111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Sun, 03 Apr 2022 17:46:09 +0000
+Message-ID: <167016.rc841255507@nixpkgs.nixlore.dev>
+In-Reply-To: <167016.patch.ab8a7444ba06@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev> <167016.patch.ab8a7444ba06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166991#discussion_r841255249
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r841255507
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
-> @@ -78,21 +78,46 @@ If both the dependency and depending packages aren't compilers or other machine-
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -0,0 +1,142 @@
 > [...]
-> +| build→ build   | build                      | build                        |
-> +| build→ host    | build                      | host                         |
-> +| build→ target  | build                      | target                       |
-> +| host→ *        | host                       | (none)                       |
-> +| host→ host     | host                       | host                         |
-> +| host→ target   | host                       | target                       |
-> +| target→ *      | target                     | (none)                       |
-> +| target→ target | target                     | target                       |
+> +
+> +  buildCudaToolkitRedistPackage = callPackage ../development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix { };
+> +
+> +  buildCudaToolkitRedistPackages = { version, manifest }: let
+> +    attrs = filterAttrs (key: value: key != "release_date") (importJSON manifest);
+> +  in mapAttrs buildCudaToolkitRedistPackage attrs;
+> +
+> +  cudaToolkitRedistPackages = if hasAttr cudaVersion cudaToolkitRedistManifests then
 
-Thanks, my terminal (alacritty) still doesn't seem to handle unicode properly 100% of the time for some reason.
+can use ? operator
