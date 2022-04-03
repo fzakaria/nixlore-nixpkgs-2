@@ -1,157 +1,180 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/39] gnutls-kdh: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:46:53 +0000
-Message-ID: <167027.patch.71276302bb3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/39] gtkmathview: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:46:54 +0000
+Message-ID: <167027.patch.72602b6e9e1f@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/71276302bb3bd33972f1282ab1daff03dcf0584d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/72602b6e9e1f2bf1f07244374e545cc070492287
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 36fe55487a05c0f5aec84f9308d744780c0218bd by Peter Simons on 2019-10-30 (commited on 2019-10-30)
+It was marked in commit 43a8ce0f5eebf351d720612d22c207dc6eb3404a by Kirill Boltaev on 2016-09-12 (commited on 2016-09-12)
 ---
- pkgs/development/libraries/gnutls-kdh/3.5.nix | 12 ---
- .../libraries/gnutls-kdh/generic.nix          | 95 -------------------
- pkgs/top-level/all-packages.nix               |  4 -
- 3 files changed, 111 deletions(-)
- delete mode 100644 pkgs/development/libraries/gnutls-kdh/3.5.nix
- delete mode 100644 pkgs/development/libraries/gnutls-kdh/generic.nix
+ .../libraries/gtkmathview/default.nix         | 29 --------
+ .../gtkmathview/gcc-4.3-build-fixes.patch     | 74 -------------------
+ .../gtkmathview/gcc-4.4-build-fixes.patch     | 21 ------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 126 deletions(-)
+ delete mode 100644 pkgs/development/libraries/gtkmathview/default.nix
+ delete mode 100644 pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch
+ delete mode 100644 pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch
 
-diff --git a/pkgs/development/libraries/gnutls-kdh/3.5.nix b/pkgs/development/libraries/gnutls-kdh/3.5.nix
+diff --git a/pkgs/development/libraries/gtkmathview/default.nix b/pkgs/development/libraries/gtkmathview/default.nix
 deleted file mode 100644
-index 015163b32931..000000000000
---- a/pkgs/development/libraries/gnutls-kdh/3.5.nix
+index b5399553f960..000000000000
+--- a/pkgs/development/libraries/gtkmathview/default.nix
 +++ /dev/null
-@@ -1,12 +0,0 @@
--{ callPackage, fetchFromGitHub, autoreconfHook, ... } @ args:
+@@ -1,29 +0,0 @@
+-{lib, stdenv, fetchurl, pkg-config, gtk2, t1lib, glib, libxml2, popt, gmetadom ? null }:
 -
--callPackage ./generic.nix (args // {
--  version = "1.0";
--
--  src = fetchFromGitHub {
--    owner = "arpa2";
--    repo = "gnutls-kdh";
--    rev = "ff3bb36f70a746f28554641d466e124098dfcb25";
--    sha256 = "1rr3p4r145lnprxn8hqyyzh3qkj3idsbqp08g07ndrhqnxq0k0sw";
--  };
--})
-diff --git a/pkgs/development/libraries/gnutls-kdh/generic.nix b/pkgs/development/libraries/gnutls-kdh/generic.nix
-deleted file mode 100644
-index 7b3b4561efb1..000000000000
---- a/pkgs/development/libraries/gnutls-kdh/generic.nix
-+++ /dev/null
-@@ -1,95 +0,0 @@
--{ config, lib, stdenv, zlib, lzo, libtasn1, nettle, pkg-config, lzip
--, perl, gmp, autogen, libidn, p11-kit, unbound, libiconv
--, guileBindings ? config.gnutls.guile or false, guile
--, tpmSupport ? true, trousers, nettools, gperftools, gperf, gettext, automake
--, bison, texinfo
--
--# Version dependent args
--, version, src, patches ? [], postPatch ? "", nativeBuildInputs ? []
--, ...}:
--
--assert guileBindings -> guile != null;
 -let
--  # XXX: Gnulib's `test-select' fails on FreeBSD:
--  # https://hydra.nixos.org/build/2962084/nixlog/1/raw .
--  doCheck = !stdenv.isFreeBSD && !stdenv.isDarwin && lib.versionAtLeast version "3.4";
+-  pname = "gtkmathview";
+-  version = "0.8.0";
 -in
+-
 -stdenv.mkDerivation {
--  pname = "gnutls-kdh";
--  inherit version;
+-  name = "${pname}-${version}";
 -
--  inherit src patches;
+-  src = fetchurl {
+-    url = "http://helm.cs.unibo.it/mml-widget/sources/${pname}-${version}.tar.gz";
+-    sha256 = "0hwcamf5fi35frg7q6kgisc9v0prqbhsplb2gl55cg3av9sh3hqx";
+-  };
 -
--  outputs = [ "bin" "dev" "out" ];
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ t1lib glib gmetadom libxml2 popt];
+-  propagatedBuildInputs = [gtk2 t1lib];
 -
--  patchPhase = ''
--      # rm -fR ./po
--      # substituteInPlace configure "po/Makefile.in" " "
--      substituteInPlace doc/manpages/Makefile.in  --replace "gnutls_cipher_list.3" " "
--      substituteInPlace doc/manpages/Makefile.in  --replace "gnutls_cipher_self_test.3" " "
--      substituteInPlace doc/manpages/Makefile.in  --replace "gnutls_digest_self_test.3" " "
--      substituteInPlace doc/manpages/Makefile.in  --replace "gnutls_mac_self_test.3" " "
--      substituteInPlace doc/manpages/Makefile.in  --replace "gnutls_pk_self_test.3" " "
--      printf "all: ;\n\ninstall: ;" > "po/Makefile.in"
--      printf "all: ;\n\ninstall: ;" > "po/Makefile.in.in"
--      '';
+-  patches = [ ./gcc-4.3-build-fixes.patch ./gcc-4.4-build-fixes.patch ];
 -
--  postPatch = lib.optionalString (lib.versionAtLeast version "3.4") ''
--    sed '2iecho "name constraints tests skipped due to datefudge problems"\nexit 0' \
--      -i tests/cert-tests/name-constraints
--  '' + postPatch;
--
--  preConfigure = "patchShebangs .";
--  configureFlags =
--    lib.optional stdenv.isLinux "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
--  ++ [
--    "--disable-dependency-tracking"
--    "--enable-fast-install"
--  ] ++ lib.optional guileBindings
--    [ "--enable-guile" "--with-guile-site-dir=\${out}/share/guile/site" ];
--
--  # Build of the Guile bindings is not parallel-safe.  See
--  # <https://github.com/arpa2/gnutls-kdh/commit/330995a920037b6030ec0282b51dde3f8b493cad>
--  # for the actual fix.  Also an apparent race in the generation of
--  # systemkey-args.h.
--  enableParallelBuilding = false;
--
--  buildInputs = [ lzo lzip nettle libtasn1 libidn p11-kit zlib gmp
--  autogen gperftools gperf gettext automake bison texinfo ]
--    ++ lib.optional doCheck nettools
--    ++ lib.optional (stdenv.isFreeBSD || stdenv.isDarwin) libiconv
--    ++ lib.optional (tpmSupport && stdenv.isLinux) trousers
--    ++ [ unbound ]
--    ++ lib.optional guileBindings guile;
--
--  nativeBuildInputs = [ perl pkg-config ] ++ nativeBuildInputs;
--
--  #inherit doCheck;
--  doCheck = false;
--
--  # Fixup broken libtool and pkg-config files
--  preFixup = lib.optionalString (!stdenv.isDarwin) ''
--    sed ${lib.optionalString tpmSupport "-e 's,-ltspi,-L${trousers}/lib -ltspi,'"} \
--        -e 's,-lz,-L${zlib.out}/lib -lz,' \
--        -e 's,-L${gmp.dev}/lib,-L${gmp.out}/lib,' \
--        -e 's,-lgmp,-L${gmp.out}/lib -lgmp,' \
--        -i $out/lib/*.la "$dev/lib/pkgconfig/gnutls.pc"
--  '';
--
--  meta = with lib; {
--    description = "GnuTLS with additional TLS-KDH ciphers: Kerberos + Diffie-Hellman";
--
--    longDescription = ''
--       The ARPA2 project aims to add security. This is an enhanced
--       version of GnuTLS,  a project that aims to develop a library which
--       provides a secure layer, over a reliable transport
--       layer. It adds TLS-KDH ciphers: Kerberos + Diffie-Hellman.
--    '';
--
--    homepage = "https://github.com/arpa2/gnutls-kdh";
--    license = licenses.lgpl21Plus;
--    maintainers = with maintainers; [ leenaars ];
--    platforms = platforms.all;
+-  meta = {
+-    homepage = "http://helm.cs.unibo.it/mml-widget/";
+-    description = "C++ rendering engine for MathML documents";
+-    license = lib.licenses.lgpl3Plus;
+-    maintainers = [ lib.maintainers.roconnor ];
 -    broken = true;
 -  };
 -}
+diff --git a/pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch b/pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch
+deleted file mode 100644
+index 14ad594b38b8..000000000000
+--- a/pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch
++++ /dev/null
+@@ -1,74 +0,0 @@
+-From: Stefano Zacchiroli <zack@upsilon.cc>
+-Date: Fri, 11 Dec 2009 12:58:56 +0100
+-Subject: [PATCH] gcc 4.3 build fixes
+-
+----
+- mathmlps/main.cc                    |    1 +
+- mathmlsvg/SMS.cc                    |    1 +
+- mathmlsvg/main.cc                   |    1 +
+- src/backend/ps/T1_FontDataBase.cc   |    2 +-
+- src/engine/mathml/mathVariantAux.cc |    1 +
+- 5 files changed, 5 insertions(+), 1 deletions(-)
+-
+-diff --git a/mathmlps/main.cc b/mathmlps/main.cc
+-index cc6cd1c..48339af 100644
+---- a/mathmlps/main.cc
+-+++ b/mathmlps/main.cc
+-@@ -19,6 +19,7 @@
+- #include <config.h>
+- 
+- #include <cassert>
+-+#include <cstring>
+- #include <fstream>
+- 
+- #include <popt.h>
+-diff --git a/mathmlsvg/SMS.cc b/mathmlsvg/SMS.cc
+-index a76266e..be7add8 100644
+---- a/mathmlsvg/SMS.cc
+-+++ b/mathmlsvg/SMS.cc
+-@@ -18,6 +18,7 @@
+- 
+- #include <config.h>
+- 
+-+#include <cstring>
+- #include <sstream>
+- #include "defs.h"
+- #include "AbstractLogger.hh"
+-diff --git a/mathmlsvg/main.cc b/mathmlsvg/main.cc
+-index 259d67e..c49e8ac 100644
+---- a/mathmlsvg/main.cc
+-+++ b/mathmlsvg/main.cc
+-@@ -19,6 +19,7 @@
+- #include <config.h>
+- 
+- #include <cassert>
+-+#include <cstring>
+- #include <fstream>
+- 
+- #include <popt.h>
+-diff --git a/src/backend/ps/T1_FontDataBase.cc b/src/backend/ps/T1_FontDataBase.cc
+-index b6490eb..3dd436c 100644
+---- a/src/backend/ps/T1_FontDataBase.cc
+-+++ b/src/backend/ps/T1_FontDataBase.cc
+-@@ -19,7 +19,7 @@
+- #include <t1lib.h>
+- #include <config.h>
+- #include <map>
+--#include <string>
+-+#include <cstring>
+- #include <stdlib.h>
+- #include <iostream>
+- #include <list>
+-diff --git a/src/engine/mathml/mathVariantAux.cc b/src/engine/mathml/mathVariantAux.cc
+-index 736acc1..dcf1826 100644
+---- a/src/engine/mathml/mathVariantAux.cc
+-+++ b/src/engine/mathml/mathVariantAux.cc
+-@@ -19,6 +19,7 @@
+- #include <config.h>
+- 
+- #include <cassert>
+-+#include <cstring>
+- 
+- #include "mathVariantAux.hh"
+- 
+--- 
+diff --git a/pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch b/pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch
+deleted file mode 100644
+index 0ebd31ef2a78..000000000000
+--- a/pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-From: Stefano Zacchiroli <zack@upsilon.cc>
+-Date: Fri, 11 Dec 2009 13:26:26 +0100
+-Subject: [PATCH] gcc 4.4 build fixes
+-
+----
+- src/common/AbstractLogger.cc |    1 +
+- 1 files changed, 1 insertions(+), 0 deletions(-)
+-
+-diff --git a/src/common/AbstractLogger.cc b/src/common/AbstractLogger.cc
+-index 6f638fb..c5b7e3d 100644
+---- a/src/common/AbstractLogger.cc
+-+++ b/src/common/AbstractLogger.cc
+-@@ -19,6 +19,7 @@
+- #include <config.h>
+- 
+- #include <stdarg.h>
+-+#include <stdio.h>
+- 
+- #include "AbstractLogger.hh"
+- 
+--- 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd3e9edf235f..13aa6f347769 100644
+index 13aa6f347769..da42fc7efc1b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17272,10 +17272,6 @@ with pkgs;
-     autoconf = buildPackages.autoconf269;
-   };
+@@ -17302,8 +17302,6 @@ with pkgs;
  
--  gnutls-kdh = callPackage ../development/libraries/gnutls-kdh/3.5.nix {
--    gperf = gperf_3_0;
--  };
+   gtkimageview = callPackage ../development/libraries/gtkimageview { };
+ 
+-  gtkmathview = callPackage ../development/libraries/gtkmathview { };
 -
-   gpac = callPackage ../applications/video/gpac { };
- 
-   gpgme = callPackage ../development/libraries/gpgme { };
+   glib = callPackage ../development/libraries/glib (let
+     glib-untested = glib.override { doCheck = false; };
+   in {
