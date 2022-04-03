@@ -1,180 +1,136 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/39] gtkmathview: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:46:54 +0000
-Message-ID: <167027.patch.72602b6e9e1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/39] hhvm: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:46:55 +0000
+Message-ID: <167027.patch.852a93a6c88c@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/72602b6e9e1f2bf1f07244374e545cc070492287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/852a93a6c88c4bc4b3aab651bc31c895812b3a8c
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 43a8ce0f5eebf351d720612d22c207dc6eb3404a by Kirill Boltaev on 2016-09-12 (commited on 2016-09-12)
+It was marked in commit f23c7658271e83d3ba903c8bd9655737ee959b39 by Vincent Laporte on 2018-08-29 (commited on 2018-08-29)
 ---
- .../libraries/gtkmathview/default.nix         | 29 --------
- .../gtkmathview/gcc-4.3-build-fixes.patch     | 74 -------------------
- .../gtkmathview/gcc-4.4-build-fixes.patch     | 21 ------
+ pkgs/development/compilers/hhvm/default.nix   | 68 -------------------
+ .../hhvm/flexible-array-members-gcc6.patch    | 20 ------
  pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 126 deletions(-)
- delete mode 100644 pkgs/development/libraries/gtkmathview/default.nix
- delete mode 100644 pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch
- delete mode 100644 pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch
+ 3 files changed, 90 deletions(-)
+ delete mode 100644 pkgs/development/compilers/hhvm/default.nix
+ delete mode 100644 pkgs/development/compilers/hhvm/flexible-array-members-gcc6.patch
 
-diff --git a/pkgs/development/libraries/gtkmathview/default.nix b/pkgs/development/libraries/gtkmathview/default.nix
+diff --git a/pkgs/development/compilers/hhvm/default.nix b/pkgs/development/compilers/hhvm/default.nix
 deleted file mode 100644
-index b5399553f960..000000000000
---- a/pkgs/development/libraries/gtkmathview/default.nix
+index d8495977e780..000000000000
+--- a/pkgs/development/compilers/hhvm/default.nix
 +++ /dev/null
-@@ -1,29 +0,0 @@
--{lib, stdenv, fetchurl, pkg-config, gtk2, t1lib, glib, libxml2, popt, gmetadom ? null }:
+@@ -1,68 +0,0 @@
+-{ lib, stdenv, fetchgit, cmake, pkg-config, boost, libunwind, libmemcached
+-, pcre, libevent, gd, curl, libxml2, icu, flex, bison, openssl, zlib, php
+-, expat, libcap, oniguruma, libdwarf, libmcrypt, tbb, gperftools, glog, libkrb5
+-, bzip2, openldap, readline, libelf, uwimap, binutils, cyrus_sasl, pam, libpng
+-, libxslt, freetype, gdb, git, perl, libmysqlclient, gmp, libyaml, libedit
+-, libvpx, imagemagick, fribidi, gperf, which, ocamlPackages
+-}:
 -
--let
--  pname = "gtkmathview";
--  version = "0.8.0";
--in
+-stdenv.mkDerivation rec {
+-  pname = "hhvm";
+-  version = "3.23.2";
 -
--stdenv.mkDerivation {
--  name = "${pname}-${version}";
--
--  src = fetchurl {
--    url = "http://helm.cs.unibo.it/mml-widget/sources/${pname}-${version}.tar.gz";
--    sha256 = "0hwcamf5fi35frg7q6kgisc9v0prqbhsplb2gl55cg3av9sh3hqx";
+-  # use git version since we need submodules
+-  src = fetchgit {
+-    url    = "https://github.com/facebook/hhvm.git";
+-    rev    = "HHVM-${version}";
+-    sha256 = "1nic49j8nghx82lgvz0b95r78sqz46qaaqv4nx48p8yrj9ysnd7i";
+-    fetchSubmodules = true;
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ t1lib glib gmetadom libxml2 popt];
--  propagatedBuildInputs = [gtk2 t1lib];
+-  nativeBuildInputs = [ cmake pkg-config flex bison ];
+-  buildInputs =
+-    [ boost libunwind libmysqlclient libmemcached pcre gdb git perl
+-      libevent gd curl libxml2 icu openssl zlib php expat libcap
+-      oniguruma libdwarf libmcrypt tbb gperftools bzip2 openldap readline
+-      libelf uwimap binutils cyrus_sasl pam glog libpng libxslt libkrb5
+-      gmp libyaml libedit libvpx imagemagick fribidi gperf which
+-      ocamlPackages.ocaml ocamlPackages.ocamlbuild
+-    ];
 -
--  patches = [ ./gcc-4.3-build-fixes.patch ./gcc-4.4-build-fixes.patch ];
+-  patches = [
+-    ./flexible-array-members-gcc6.patch
+-  ];
+-
+-  dontUseCmakeBuildDir = true;
+-  NIX_LDFLAGS = "-lpam -L${pam}/lib";
+-
+-  # work around broken build system
+-  NIX_CFLAGS_COMPILE = "-I${freetype.dev}/include/freetype2";
+-
+-  # the cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR correctly
+-  # (setting it to an absolute path causes include files to go to $out/$out/include,
+-  #  because the absolute path is interpreted with root at $out).
+-  cmakeFlags = [ "-DCMAKE_INSTALL_INCLUDEDIR=include" ];
+-
+-  prePatch = ''
+-    substituteInPlace ./configure \
+-      --replace "/usr/bin/env bash" ${stdenv.shell}
+-    substituteInPlace ./third-party/ocaml/CMakeLists.txt \
+-      --replace "/bin/bash" ${stdenv.shell}
+-    perl -pi -e 's/([ \t(])(isnan|isinf)\(/$1std::$2(/g' \
+-      hphp/runtime/base/*.cpp \
+-      hphp/runtime/ext/std/*.cpp \
+-      hphp/runtime/ext_zend_compat/php-src/main/*.cpp \
+-      hphp/runtime/ext_zend_compat/php-src/main/*.h
+-    sed '1i#include <functional>' -i third-party/mcrouter/src/mcrouter/lib/cycles/Cycles.h
+-    patchShebangs .
+-  '';
 -
 -  meta = {
--    homepage = "http://helm.cs.unibo.it/mml-widget/";
--    description = "C++ rendering engine for MathML documents";
--    license = lib.licenses.lgpl3Plus;
--    maintainers = [ lib.maintainers.roconnor ];
--    broken = true;
+-    description = "High-performance JIT compiler for PHP/Hack";
+-    homepage    = "https://hhvm.com";
+-    license     = "PHP/Zend";
+-    platforms   = [ "x86_64-linux" ];
+-    maintainers = [ lib.maintainers.thoughtpolice ];
+-    broken = true; # Since 2018-04-21, see https://hydra.nixos.org/build/73059373
 -  };
 -}
-diff --git a/pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch b/pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch
+diff --git a/pkgs/development/compilers/hhvm/flexible-array-members-gcc6.patch b/pkgs/development/compilers/hhvm/flexible-array-members-gcc6.patch
 deleted file mode 100644
-index 14ad594b38b8..000000000000
---- a/pkgs/development/libraries/gtkmathview/gcc-4.3-build-fixes.patch
+index 61b6e5e8d8c3..000000000000
+--- a/pkgs/development/compilers/hhvm/flexible-array-members-gcc6.patch
 +++ /dev/null
-@@ -1,74 +0,0 @@
--From: Stefano Zacchiroli <zack@upsilon.cc>
--Date: Fri, 11 Dec 2009 12:58:56 +0100
--Subject: [PATCH] gcc 4.3 build fixes
+@@ -1,20 +0,0 @@
+-diff --git a/third-party/re2/src/re2/dfa.cc b/third-party/re2/src/re2/dfa.cc
+-index 483f678..3aa3610 100644
+---- a/third-party/re2/src/re2/dfa.cc
+-+++ b/third-party/re2/src/re2/dfa.cc
+-@@ -101,8 +101,13 @@ class DFA {
+-     uint flag_;         // Empty string bitfield flags in effect on the way
+-                         // into this state, along with kFlagMatch if this
+-                         // is a matching state.
+--    std::atomic<State*> next_[];    // Outgoing arrows from State,
+--                        // one per input byte class
+-+// Work around the bug affecting flexible array members in GCC 6.1 and 6.2.
+-+// (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=70932)
+-+#if !defined(__clang__) && defined(__GNUC__) && __GNUC__ == 6 && __GNUC_MINOR__ >= 1
+-+    std::atomic<State*> next_[0];   // Outgoing arrows from State, one per input byte class
+-+#else
+-+    std::atomic<State*> next_[];    // Outgoing arrows from State, one per input byte class
+-+#endif
+-   };
 -
-----
-- mathmlps/main.cc                    |    1 +
-- mathmlsvg/SMS.cc                    |    1 +
-- mathmlsvg/main.cc                   |    1 +
-- src/backend/ps/T1_FontDataBase.cc   |    2 +-
-- src/engine/mathml/mathVariantAux.cc |    1 +
-- 5 files changed, 5 insertions(+), 1 deletions(-)
--
--diff --git a/mathmlps/main.cc b/mathmlps/main.cc
--index cc6cd1c..48339af 100644
----- a/mathmlps/main.cc
--+++ b/mathmlps/main.cc
--@@ -19,6 +19,7 @@
-- #include <config.h>
-- 
-- #include <cassert>
--+#include <cstring>
-- #include <fstream>
-- 
-- #include <popt.h>
--diff --git a/mathmlsvg/SMS.cc b/mathmlsvg/SMS.cc
--index a76266e..be7add8 100644
----- a/mathmlsvg/SMS.cc
--+++ b/mathmlsvg/SMS.cc
--@@ -18,6 +18,7 @@
-- 
-- #include <config.h>
-- 
--+#include <cstring>
-- #include <sstream>
-- #include "defs.h"
-- #include "AbstractLogger.hh"
--diff --git a/mathmlsvg/main.cc b/mathmlsvg/main.cc
--index 259d67e..c49e8ac 100644
----- a/mathmlsvg/main.cc
--+++ b/mathmlsvg/main.cc
--@@ -19,6 +19,7 @@
-- #include <config.h>
-- 
-- #include <cassert>
--+#include <cstring>
-- #include <fstream>
-- 
-- #include <popt.h>
--diff --git a/src/backend/ps/T1_FontDataBase.cc b/src/backend/ps/T1_FontDataBase.cc
--index b6490eb..3dd436c 100644
----- a/src/backend/ps/T1_FontDataBase.cc
--+++ b/src/backend/ps/T1_FontDataBase.cc
--@@ -19,7 +19,7 @@
-- #include <t1lib.h>
-- #include <config.h>
-- #include <map>
---#include <string>
--+#include <cstring>
-- #include <stdlib.h>
-- #include <iostream>
-- #include <list>
--diff --git a/src/engine/mathml/mathVariantAux.cc b/src/engine/mathml/mathVariantAux.cc
--index 736acc1..dcf1826 100644
----- a/src/engine/mathml/mathVariantAux.cc
--+++ b/src/engine/mathml/mathVariantAux.cc
--@@ -19,6 +19,7 @@
-- #include <config.h>
-- 
-- #include <cassert>
--+#include <cstring>
-- 
-- #include "mathVariantAux.hh"
-- 
---- 
-diff --git a/pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch b/pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch
-deleted file mode 100644
-index 0ebd31ef2a78..000000000000
---- a/pkgs/development/libraries/gtkmathview/gcc-4.4-build-fixes.patch
-+++ /dev/null
-@@ -1,21 +0,0 @@
--From: Stefano Zacchiroli <zack@upsilon.cc>
--Date: Fri, 11 Dec 2009 13:26:26 +0100
--Subject: [PATCH] gcc 4.4 build fixes
--
-----
-- src/common/AbstractLogger.cc |    1 +
-- 1 files changed, 1 insertions(+), 0 deletions(-)
--
--diff --git a/src/common/AbstractLogger.cc b/src/common/AbstractLogger.cc
--index 6f638fb..c5b7e3d 100644
----- a/src/common/AbstractLogger.cc
--+++ b/src/common/AbstractLogger.cc
--@@ -19,6 +19,7 @@
-- #include <config.h>
-- 
-- #include <stdarg.h>
--+#include <stdio.h>
-- 
-- #include "AbstractLogger.hh"
-- 
---- 
+-   enum {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13aa6f347769..da42fc7efc1b 100644
+index da42fc7efc1b..8a00a8e2164b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17302,8 +17302,6 @@ with pkgs;
+@@ -12719,8 +12719,6 @@ with pkgs;
+   haxePackages = recurseIntoAttrs (callPackage ./haxe-packages.nix { });
+   inherit (haxePackages) hxcpp;
  
-   gtkimageview = callPackage ../development/libraries/gtkimageview { };
- 
--  gtkmathview = callPackage ../development/libraries/gtkmathview { };
+-  hhvm = callPackage ../development/compilers/hhvm { };
 -
-   glib = callPackage ../development/libraries/glib (let
-     glib-untested = glib.override { doCheck = false; };
-   in {
+   hop = callPackage ../development/compilers/hop { };
+ 
+   falcon = callPackage ../development/interpreters/falcon { };
