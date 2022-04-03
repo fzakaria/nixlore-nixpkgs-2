@@ -1,36 +1,37 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] openttd: 12.1 -> 12.2
-Date: Sun, 03 Apr 2022 11:55:26 +0000
-Message-ID: <167029.patch.98e1f0ba4e95@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openttd-jgrpp: 0.44.0 -> 0.47.1
+Date: Sun, 03 Apr 2022 11:55:27 +0000
+Message-ID: <167029.patch.3d16e9db858e@nixpkgs.nixlore.dev>
 In-Reply-To: <167029@nixpkgs.nixlore.dev>
 References: <167029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167029/commits/98e1f0ba4e95a8d23a77900155649397b840ab73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167029/commits/3d16e9db858e54b48ea58ef965c1ecaa0bf8fac3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/openttd/default.nix | 4 ++--
+ pkgs/games/openttd/jgrpp.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
-index 3219ec50760d..7aac53ae9403 100644
---- a/pkgs/games/openttd/default.nix
-+++ b/pkgs/games/openttd/default.nix
-@@ -29,11 +29,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "openttd";
--  version = "12.1";
-+  version = "12.2";
+diff --git a/pkgs/games/openttd/jgrpp.nix b/pkgs/games/openttd/jgrpp.nix
+index 19f50ab780e3..0d8263398a92 100644
+--- a/pkgs/games/openttd/jgrpp.nix
++++ b/pkgs/games/openttd/jgrpp.nix
+@@ -2,12 +2,12 @@
  
-   src = fetchurl {
-     url = "https://cdn.openttd.org/openttd-releases/${version}/${pname}-${version}-source.tar.xz";
--    sha256 = "sha256-JYv1uZgwEIkLoQUYtQa8SrgPfAjM7FlJfpulWkqj5+M=";
-+    hash = "sha256-gVCPDek6DCZLIW71agX4OB//e/+m0BASGiFJC02s6Vw=";
+ openttd.overrideAttrs (oldAttrs: rec {
+   pname = "openttd-jgrpp";
+-  version = "0.44.0";
++  version = "0.47.1";
+ 
+   src = fetchFromGitHub rec {
+     owner = "JGRennison";
+     repo = "OpenTTD-patches";
+     rev = "jgrpp-${version}";
+-    sha256 = "sha256-/kqwMZGXUYWlCnjk6uShJ5UARtvBSZWPExVel5o4xA8=";
++    hash = "sha256-AMd2KXy/ODByeV9CkEd51KbE/+fZ8Us3WzsWCnn7nh0=";
    };
- 
-   nativeBuildInputs = [ cmake makeWrapper ];
+ })
