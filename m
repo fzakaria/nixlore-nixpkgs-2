@@ -1,32 +1,25 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.58.1 -> 1.59.0
-Date: Sat, 02 Apr 2022 23:17:29 +0000
-Message-ID: <161726.c1086740521@nixpkgs.nixlore.dev>
-In-Reply-To: <161726@nixpkgs.nixlore.dev>
-References: <161726@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.pytorchWithCuda` build failure on x86_64-linux as of `3058e76a`
+Date: Sun, 03 Apr 2022 02:46:09 +0000
+Message-ID: <161843.c1086764724@nixpkgs.nixlore.dev>
+In-Reply-To: <161843@nixpkgs.nixlore.dev>
+References: <161843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161726#issuecomment-1086740521
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161843#issuecomment-1086764724
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect says dc93e10397b6efadefe58fe0a74925595d273d75 `rust: 1.58.1 -> 1.59.0` broke `rustfmt` in `staging` and `staging-next`:
+As mentioned in https://github.com/NixOS/nixpkgs/pull/166784#issuecomment-1086762659 the current pytorch (1.10) fails with 11.1 and 11.5, but has been confirmed to work with 11.3 and 11.4. That PR will be probably merged tomorrow, but just in case, a workaround that works could be:
 
+```nix
+final: prev: {
+  cudatoolkit_11 = prev.cudatoolkit_11_4;
+  cudatoolkit = final.cudatoolkit_11;
+  cudnn = final.cudnn_8_3_cudatoolkit_11_4;
+}
 ```
-$ nix build -f. rustfmt
-...
-rustfmt> Mismatch at src/ignore_path.rs:37:
-rustfmt>      #[nightly_only_test]
-rustfmt>      #[test]
-rustfmt>      fn test_ignore_path_set() {
-rustfmt> -        use std::path::{Path, PathBuf};
-rustfmt>          use crate::config::{Config, FileName};
-rustfmt>          use crate::ignore_path::IgnorePathSet;
-rustfmt> +        use std::path::{Path, PathBuf};
-rustfmt>
-rustfmt>          let config =
-rustfmt>              Config::from_toml(r#"ignore = ["foo.rs", "bar_dir/*"]"#, Path::new("")).unwrap();
-rustfmt> test test::self_tests ... FAILED
-```
+
+cc https://github.com/NixOS/nixpkgs/issues/166403#issuecomment-1084876713
