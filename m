@@ -1,74 +1,84 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/39] metaocaml_3_09: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:47:02 +0000
-Message-ID: <167027.patch.aa2c7c30df3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/39] mht2htm: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:47:03 +0000
+Message-ID: <167027.patch.3156594f923e@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/aa2c7c30df3a41f9e61421a440581c319465253a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/3156594f923e469679b6b7d5442ec1730e8dc4fb
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit ea171c39d79fa3976e931b5b4b358680162ed368 by Kirill Boltaev on 2016-09-19 (commited on 2016-09-26)
+It was marked in commit 9768b0457a82cdab882e3547d44fbc1569770c28 by xeji on 2018-04-11 (commited on 2018-04-12)
 ---
- .../compilers/ocaml/metaocaml-3.09.nix        | 34 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 36 deletions(-)
- delete mode 100644 pkgs/development/compilers/ocaml/metaocaml-3.09.nix
+ pkgs/tools/misc/mht2htm/default.nix | 44 -----------------------------
+ pkgs/top-level/all-packages.nix     |  2 --
+ 2 files changed, 46 deletions(-)
+ delete mode 100644 pkgs/tools/misc/mht2htm/default.nix
 
-diff --git a/pkgs/development/compilers/ocaml/metaocaml-3.09.nix b/pkgs/development/compilers/ocaml/metaocaml-3.09.nix
+diff --git a/pkgs/tools/misc/mht2htm/default.nix b/pkgs/tools/misc/mht2htm/default.nix
 deleted file mode 100644
-index e13f3006be57..000000000000
---- a/pkgs/development/compilers/ocaml/metaocaml-3.09.nix
+index e417c0e665db..000000000000
+--- a/pkgs/tools/misc/mht2htm/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib, stdenv, fetchurl, xlibsWrapper, ncurses }:
+@@ -1,44 +0,0 @@
+-{ lib, stdenv, fetchurl, unzip, fpc, lazarus }:
 -
--stdenv.mkDerivation ({
+-let
+-  date = "07.apr.2016";
 -
--  pname = "metaocaml";
--  version = "3.09-alpha-30";
+-in stdenv.mkDerivation rec {
+-  pname = "mht2mht";
+-  version = "1.8.1.35";
 -
 -  src = fetchurl {
--    url = "http://www.metaocaml.org/dist/old/MetaOCaml_309_alpha_030.tar.gz";
--    sha256 = "0migbn0zwfb7yb24dy7qfqi19sv3drqcv4369xi7xzpds2cs35fd";
+-    # there is a disconnect between the directory name date and file name date
+-    # you should verify if that is still then case when the next version is released
+-    url    = "mirror://sourceforge/mht2htm/mht2htm/1.8.1%20%2805.apr.2016%29/mht2htmcl-${version}_${date}.source.zip";
+-    sha256 = "16r6zkihp84yqllp2hyaf0nvymdn9ji3g30mc5scfwycdfanja6f";
 -  };
 -
--  prefixKey = "-prefix ";
--  configureFlags = ["-no-tk" "-x11lib" xlibsWrapper];
--  buildFlags = [ "world" "bootstrap" "world.opt" ];
--  buildInputs = [xlibsWrapper ncurses];
--  installTargets = "install installopt";
--  patchPhase = ''
--    CAT=$(type -tp cat)
--    sed -e "s@/bin/cat@$CAT@" -i config/auto-aux/sharpbang
--  '';
--  postBuild = ''
--    mkdir -p $out/include
--    ln -sv $out/lib/ocaml/caml $out/include/caml
+-  sourceRoot = ".";
+-
+-  buildInputs = [ fpc lazarus ];
+-
+-  nativeBuildInputs = [ unzip ];
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    lazbuild --lazarusdir=${lazarus}/share/lazarus mht2htmcl.lpi
+-    runHook postBuild
 -  '';
 -
--  meta = {
--    homepage = "http://www.metaocaml.org/";
--    license = with lib.licenses; [ qpl lgpl2 ];
--    description = "A compiled, type-safe, multi-stage programming language";
--    broken = true;
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 -t $out/bin               mht2htmcl
+-    install -Dm644 -t $out/share/doc/mht2htm CHANGELOG COPYING README
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "Convert .mht files to .html";
+-    homepage    = "http://pgm.bpalanka.com/mht2htm.html";
+-    license     = licenses.gpl3;
+-    maintainers = with maintainers; [ peterhoeg ];
+-    platforms   = platforms.all;
+-    broken = true; # 2018-04-11
 -  };
--
--})
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a4a777d3ab7..17c75471294e 100644
+index 17c75471294e..485e9384ea43 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13234,8 +13234,6 @@ with pkgs;
+@@ -595,8 +595,6 @@ with pkgs;
  
-   orocos-kdl = callPackage ../development/libraries/orocos-kdl { };
+   broadlink-cli = callPackage ../tools/misc/broadlink-cli {};
  
--  metaocaml_3_09 = callPackage ../development/compilers/ocaml/metaocaml-3.09.nix { };
+-  mht2htm = callPackage ../tools/misc/mht2htm { };
 -
-   ber_metaocaml = callPackage ../development/compilers/ocaml/ber-metaocaml.nix { };
- 
-   ocaml_make = callPackage ../development/ocaml-modules/ocamlmake { };
+   fetchpatch = callPackage ../build-support/fetchpatch { }
+     // {
+       tests = pkgs.tests.fetchpatch;
