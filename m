@@ -1,78 +1,74 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/39] meo: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:47:01 +0000
-Message-ID: <167027.patch.d0063f803c07@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/39] metaocaml_3_09: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:47:02 +0000
+Message-ID: <167027.patch.aa2c7c30df3a@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/d0063f803c0756d50b16a98527b8c1e80cd6f79c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/aa2c7c30df3a41f9e61421a440581c319465253a
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
+It was marked in commit ea171c39d79fa3976e931b5b4b358680162ed368 by Kirill Boltaev on 2016-09-19 (commited on 2016-09-26)
 ---
- pkgs/tools/security/meo/default.nix | 36 -----------------------------
- pkgs/top-level/all-packages.nix     |  4 ----
- 2 files changed, 40 deletions(-)
- delete mode 100644 pkgs/tools/security/meo/default.nix
+ .../compilers/ocaml/metaocaml-3.09.nix        | 34 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 36 deletions(-)
+ delete mode 100644 pkgs/development/compilers/ocaml/metaocaml-3.09.nix
 
-diff --git a/pkgs/tools/security/meo/default.nix b/pkgs/tools/security/meo/default.nix
+diff --git a/pkgs/development/compilers/ocaml/metaocaml-3.09.nix b/pkgs/development/compilers/ocaml/metaocaml-3.09.nix
 deleted file mode 100644
-index 491bef3e0543..000000000000
---- a/pkgs/tools/security/meo/default.nix
+index e13f3006be57..000000000000
+--- a/pkgs/development/compilers/ocaml/metaocaml-3.09.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, stdenv, fetchhg, openssl, pcre-cpp, qt4, boost, pkcs11helper }:
+@@ -1,34 +0,0 @@
+-{ lib, stdenv, fetchurl, xlibsWrapper, ncurses }:
 -
--stdenv.mkDerivation {
--  pname = "meo";
--  version = "unstable-2012-11-13";
+-stdenv.mkDerivation ({
 -
--  src = fetchhg {
--    url = "http://oss.stamfest.net/hg/meo";
--    rev = "b48e5f16cff8";
--    sha256 = "0ifg7y28s89i9gwda6fyj1jbrykbcvq8bf1m6rxmdcv5afi3arbq";
+-  pname = "metaocaml";
+-  version = "3.09-alpha-30";
+-
+-  src = fetchurl {
+-    url = "http://www.metaocaml.org/dist/old/MetaOCaml_309_alpha_030.tar.gz";
+-    sha256 = "0migbn0zwfb7yb24dy7qfqi19sv3drqcv4369xi7xzpds2cs35fd";
 -  };
 -
--  buildFlags = [ "QMAKE=qmake" ];
--
--  buildInputs = [ openssl pcre-cpp qt4 boost pkcs11helper ];
--
--  preConfigure = ''
--    sed -i s,-mt$,, meo-gui/meo-gui.pro
+-  prefixKey = "-prefix ";
+-  configureFlags = ["-no-tk" "-x11lib" xlibsWrapper];
+-  buildFlags = [ "world" "bootstrap" "world.opt" ];
+-  buildInputs = [xlibsWrapper ncurses];
+-  installTargets = "install installopt";
+-  patchPhase = ''
+-    CAT=$(type -tp cat)
+-    sed -e "s@/bin/cat@$CAT@" -i config/auto-aux/sharpbang
+-  '';
+-  postBuild = ''
+-    mkdir -p $out/include
+-    ln -sv $out/lib/ocaml/caml $out/include/caml
 -  '';
 -
--  installPhase = ''
--    mkdir -p $out/bin
--    cp tools/{meo,p11} $out/bin
--    cp meo-gui/meo-gui $out/bin
--    cp meo-gui/meo-gui $out/bin
--  '';
--
--  meta = with lib; {
--    homepage = "http://oss.stamfest.net/wordpress/meo-multiple-eyepairs-only";
--    description = "Tools to use cryptography for things like four-eyes principles";
--    license = licenses.agpl3Plus;
--    maintainers = with maintainers; [ viric ];
--    platforms = platforms.linux;
+-  meta = {
+-    homepage = "http://www.metaocaml.org/";
+-    license = with lib.licenses; [ qpl lgpl2 ];
+-    description = "A compiled, type-safe, multi-stage programming language";
 -    broken = true;
 -  };
--}
+-
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d144b1a9953..1a4a777d3ab7 100644
+index 1a4a777d3ab7..17c75471294e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7956,10 +7956,6 @@ with pkgs;
+@@ -13234,8 +13234,6 @@ with pkgs;
  
-   memtest86plus = callPackage ../tools/misc/memtest86+ { };
+   orocos-kdl = callPackage ../development/libraries/orocos-kdl { };
  
--  meo = callPackage ../tools/security/meo {
--    boost = boost155;
--  };
+-  metaocaml_3_09 = callPackage ../development/compilers/ocaml/metaocaml-3.09.nix { };
 -
-   mbutil = python3Packages.callPackage ../applications/misc/mbutil { };
+   ber_metaocaml = callPackage ../development/compilers/ocaml/ber-metaocaml.nix { };
  
-   mc = callPackage ../tools/misc/mc {
+   ocaml_make = callPackage ../development/ocaml-modules/ocamlmake { };
