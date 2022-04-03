@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsboat: 2.26 -> 2.27
-Date: Sun, 03 Apr 2022 07:40:45 +0000
-Message-ID: <166996.merged.1648971645@nixpkgs.nixlore.dev>
-In-Reply-To: <166996@nixpkgs.nixlore.dev>
-References: <166996@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/logrotate:_use_packages_from_buildPackage?= =?utf-8?q?s_in_configuration_che=E2=80=A6?=
+Date: Sun, 03 Apr 2022 07:44:14 +0000
+Message-ID: <166992.c1086796371@nixpkgs.nixlore.dev>
+In-Reply-To: <166992@nixpkgs.nixlore.dev>
+References: <166992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166992#issuecomment-1086796371
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2abee3b82bdb06430ce1131aecd24db55e4d4df4.
+Can you please add to the commit message why this change is needed?
