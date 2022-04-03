@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfetch: init at unstable-2022-03-24
-Date: Sun, 03 Apr 2022 15:57:15 +0000
-Message-ID: <164132.merged.1649001435@nixpkgs.nixlore.dev>
-In-Reply-To: <164132@nixpkgs.nixlore.dev>
-References: <164132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: enable tests
+Date: Sun, 03 Apr 2022 16:27:45 +0000
+Message-ID: <164059.rc841246772@nixpkgs.nixlore.dev>
+In-Reply-To: <164059.patch.835c3419d9b9@nixpkgs.nixlore.dev>
+References: <164059@nixpkgs.nixlore.dev> <164059.patch.835c3419d9b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164132
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164059#discussion_r841246772
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea97f88d44d1332d426400ddd3d2584b2ee9790a.
+> diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+> @@ -44,7 +45,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # disable test "Connect multiple replicas at the same time": even
+> +    # upstream find this test too timing-sensitive
+> +    substituteInPlace tests/integration/replication.tcl \
+> +      --replace 'foreach mdl {no yes}' 'foreach mdl {}'
+> +
+> +    ./runtest \
+> +      --no-latency \
+> +      --timeout 2000 \
+
+2 seconds? Or 2000 seconds?
