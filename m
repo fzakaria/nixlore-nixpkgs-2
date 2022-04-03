@@ -1,17 +1,15 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.awscrt: 0.13.6 -> 0.13.7
-Date: Sun, 03 Apr 2022 17:23:15 +0000
-Message-ID: <167017.r929701686@nixpkgs.nixlore.dev>
-In-Reply-To: <167017@nixpkgs.nixlore.dev>
-References: <167017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/boot: fix after aa0f27abb06ca66a1dc99493ada65e2bbd6000c9
+Date: Sun, 03 Apr 2022 17:25:08 +0000
+Message-ID: <167048.c1086912794@nixpkgs.nixlore.dev>
+In-Reply-To: <167048@nixpkgs.nixlore.dev>
+References: <167048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167017#pullrequestreview-929701686
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167048#issuecomment-1086912794
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: davegallant <davegallant@users.noreply.github.com>
+Fixed my regressions by pushing onto the PR branch
