@@ -1,42 +1,41 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/logrotate: use packages from buildPackages in configuration checkPhase, fixing cross compilation
-Date: Sun, 03 Apr 2022 02:40:17 +0000
-Message-ID: <166992.patch.c784837afbe5@nixpkgs.nixlore.dev>
-In-Reply-To: <166992@nixpkgs.nixlore.dev>
-References: <166992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metadata-cleaner: 2.1.5 -> 2.2.1
+Date: Sun, 03 Apr 2022 02:52:01 +0000
+Message-ID: <166993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166992/commits/c784837afbe565cf6fa58578913f9419a7d10bd7
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166993
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/logging/logrotate.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
-index 332a2a597edc..e6eb0552c9e9 100644
---- a/nixos/modules/services/logging/logrotate.nix
-+++ b/nixos/modules/services/logging/logrotate.nix
-@@ -162,8 +162,8 @@ let
-       # file exist, but we only have sandboxed users here so brown these
-       # out. according to man page that means su, create and createolddir.
-       # files required to exist also won't be present, so missingok is forced.
--      user=$(${pkgs.coreutils}/bin/id -un)
--      group=$(${pkgs.coreutils}/bin/id -gn)
-+      user=$(${pkgs.buildPackages.coreutils}/bin/id -un)
-+      group=$(${pkgs.buildPackages.coreutils}/bin/id -gn)
-       sed -e "s/\bsu\s.*/su $user $group/" \
-           -e "s/\b\(create\s\+[0-9]*\s*\|createolddir\s\+[0-9]*\s\+\).*/\1$user $group/" \
-           -e "1imissingok" -e "s/\bnomissingok\b//" \
-@@ -173,7 +173,7 @@ let
-       # 'error:' at common log level, so we can use grep, taking care
-       # to keep error codes
-       set -o pipefail
--      if ! ${pkgs.logrotate}/sbin/logrotate --debug /tmp/logrotate.conf 2>&1 \
-+      if ! ${pkgs.buildPackages.logrotate}/sbin/logrotate --debug /tmp/logrotate.conf 2>&1 \
-           | ( ! grep "error:" ) > /tmp/logrotate-error; then
-               echo "Logrotate configuration check failed."
-               echo "The failing configuration (after adjustments to pass tests in sandbox) was:"
+###### Description of changes
+https://gitlab.com/rmnvgr/metadata-cleaner/-/blob/v2.2.1/CHANGELOG.md
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166993
+base-commit: 21299f3dd3ff475f19bc8933f30ebb6a135799f1
