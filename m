@@ -1,70 +1,99 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/39] imatix_gsl: remove after being marked broken for over two years
-Date: Sun, 03 Apr 2022 11:46:57 +0000
-Message-ID: <167027.patch.b4713da648a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/39] inav: remove after being marked broken for over two years
+Date: Sun, 03 Apr 2022 11:46:58 +0000
+Message-ID: <167027.patch.b0c83c33405b@nixpkgs.nixlore.dev>
 In-Reply-To: <167027@nixpkgs.nixlore.dev>
 References: <167027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/b4713da648a425a9f8cf9b44828e5281ff99d6ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167027/commits/b0c83c33405b6b311057d99bcd4615bfb54f8049
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 5ee52f9d4e620c908a733070b2e9fab668678f4a by xeji on 2018-04-10 (commited on 2018-04-12)
+It was marked in commit 5aa4b1994629ed0701b8b6d6e094da9d7d912721 by Linus Heckemann on 2019-10-07 (commited on 2019-10-08)
 ---
- pkgs/development/tools/imatix_gsl/default.nix | 30 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 32 deletions(-)
- delete mode 100644 pkgs/development/tools/imatix_gsl/default.nix
+ .../embedded/stm32/inav/default.nix           | 56 -------------------
+ pkgs/top-level/all-packages.nix               |  5 --
+ 2 files changed, 61 deletions(-)
+ delete mode 100644 pkgs/development/embedded/stm32/inav/default.nix
 
-diff --git a/pkgs/development/tools/imatix_gsl/default.nix b/pkgs/development/tools/imatix_gsl/default.nix
+diff --git a/pkgs/development/embedded/stm32/inav/default.nix b/pkgs/development/embedded/stm32/inav/default.nix
 deleted file mode 100644
-index ad729923d67a..000000000000
---- a/pkgs/development/tools/imatix_gsl/default.nix
+index c1f762e47d86..000000000000
+--- a/pkgs/development/embedded/stm32/inav/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, pcre } :
+@@ -1,56 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub
+-, gcc-arm-embedded, binutils-arm-embedded, ruby
+-}:
 -
--stdenv.mkDerivation {
--  pname = "imatix_gsl";
--  version = "4.1";
+-stdenv.mkDerivation rec {
+-
+-  pname = "inav";
+-  version = "2.0.0-rc2";
 -
 -  src = fetchFromGitHub {
--    owner = "imatix";
--    repo = "gsl";
--    rev = "72192d0d9de17de08d9379602d6482b4e5d402d0";
--    sha256 = "1apy11avgqc27xlczyjh15y10qjdyqsqab1wrl2067qgpdiy58w7";
+-    owner = "iNavFlight";
+-    repo = "inav";
+-    rev = "a8415e89c2956d133d8175827c079bcf3bc3766c"; # Always use a commit id here!
+-    sha256 = "15zai8qf43b06fmws1sbkmdgip51zp7gkfj7pp9b6gi8giarzq3y";
 -  };
 -
--  buildInputs = [ pcre ];
+-  nativeBuildInputs = [
+-    gcc-arm-embedded binutils-arm-embedded
+-    ruby
+-  ];
 -
--  CCNAME = "cc";
+-  postPatch = ''
+-    sed -ri "s/REVISION.*=.*shell git.*/REVISION = ${builtins.substring 0 10 src.rev}/" Makefile # Simulate abbrev'd rev.
+-    sed -ri "s/-j *[0-9]+//" Makefile # Eliminate parallel build args in submakes
+-    sed -ri "s/binary hex/hex/" Makefile # No need for anything besides .hex
 -
--  postPatch = "sed -e 's,/usr/bin/install,install,g' -i src/Makefile";
--  preBuild = "cd src";
--  installFlags = [ "DESTDIR=$(out)" ];
+-    substituteInPlace Makefile \
+-      --replace "--specs=nano.specs" ""
+-  '';
+-
+-  enableParallelBuilding = true;
+-
+-  preBuild = ''
+-    buildFlagsArray=(
+-      all
+-    )
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out
+-    cp obj/*.hex $out
+-
+-    runHook postInstall
+-  '';
 -
 -  meta = with lib; {
--    license = licenses.gpl3Plus;
--    homepage = "https://github.com/imatix/gsl/";
--    description = "A universal code generator";
--    platforms = platforms.unix;
--    maintainers = [ maintainers.moosingin3space ];
--    broken = stdenv.isLinux; # 2018-04-10
+-    description = "Navigation-enabled flight control software";
+-    homepage = "https://inavflight.github.io";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ elitak ];
+-    broken = true;
 -  };
+-
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 73327a714a1e..6e97dab642aa 100644
+index 6e97dab642aa..63062c41d1b8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34727,8 +34727,6 @@ with pkgs;
- 
-   tomb = callPackage ../os-specific/linux/tomb {};
- 
--  imatix_gsl = callPackage ../development/tools/imatix_gsl {};
--
-   sccache = callPackage ../development/tools/misc/sccache {
-     inherit (darwin.apple_sdk.frameworks) Security;
+@@ -14379,11 +14379,6 @@ with pkgs;
+     guile = guile_2_0;
    };
+ 
+-  inav = callPackage ../development/embedded/stm32/inav {
+-    gcc-arm-embedded = pkgsCross.arm-embedded.buildPackages.gcc;
+-    binutils-arm-embedded = pkgsCross.arm-embedded.buildPackages.binutils;
+-  };
+-
+   inav-blackbox-tools = callPackage ../tools/misc/inav-blackbox-tools { };
+ 
+   infracost = callPackage ../tools/misc/infracost { };
