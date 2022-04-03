@@ -1,38 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fix `pytorchWithCuda`, fix `cupy`, upgrade `cudnn`
-Date: Sun, 03 Apr 2022 03:53:09 +0000
-Message-ID: <166784.rc841156059@nixpkgs.nixlore.dev>
-In-Reply-To: <166784.rc841154577@nixpkgs.nixlore.dev>
-References: <166784@nixpkgs.nixlore.dev> <166784.rc841154577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.27.0 -> 3.28.0
+Date: Sun, 03 Apr 2022 03:57:26 +0000
+Message-ID: <166998.c1086771242@nixpkgs.nixlore.dev>
+In-Reply-To: <166998@nixpkgs.nixlore.dev>
+References: <166998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166784#discussion_r841156059
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166998#issuecomment-1086771242
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cutensor/generic.nix b/pkgs/development/libraries/science/math/cutensor/generic.nix
-> @@ -21,7 +21,7 @@ stdenv.mkDerivation {
->  
->    src = fetchurl {
->      url = "https://developer.download.nvidia.com/compute/cutensor/${mostOfVersion}/local_installers/libcutensor-${stdenv.hostPlatform.parsed.kernel.name}-${stdenv.hostPlatform.parsed.cpu.name}-${version}.tar.gz";
-> -    inherit sha256;
-> +    inherit hash;
+Result of `nixpkgs-review pr 166998` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-# fetchurl/default.nix
+  1 package built:
 
-, # SRI hash.
-  hash ? ""
-
-, # Legacy ways of specifying the hash.
-  outputHash ? ""
-, outputHashAlgo ? ""
-, md5 ? ""
-, sha1 ? ""
-, sha256 ? ""
-, sha512 ? ""
-```
-
-Hmm, I guess
+- pulumi-bin
