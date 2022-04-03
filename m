@@ -1,46 +1,75 @@
-From: "drperceptron" <drperceptron@users.noreply.github.com>
+From: "Dr Perceptron" <92106371+drperceptron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quake3e: 2020-04-04 -> 2022-04-01-dev
-Date: Sun, 03 Apr 2022 07:18:36 +0000
-Message-ID: <167007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quake3e: 2020-04-04 -> 2022-04-01-dev
+Date: Sun, 03 Apr 2022 07:18:37 +0000
+Message-ID: <167007.patch.4565febba825@nixpkgs.nixlore.dev>
+In-Reply-To: <167007@nixpkgs.nixlore.dev>
+References: <167007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167007/commits/4565febba8250c2e830e932279be21915fcab8cf
 X-GitHub-Login: drperceptron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #167005
-
-Changes 3 things:
- 1. Bumps version
- 2. Reverts `USE_SDL` default change (from 0 to 1, fix back to 0) which stopped this game from launching on my system
- 3. Removes `.x64` suffix on binaries
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167007
-base-commit: 7b587ffe610266ae575400c1f6d0f259561c5cf0
+ pkgs/games/quake3/quake3e/default.nix | 29 +++++++++++++++++++--------
+ 1 file changed, 21 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/games/quake3/quake3e/default.nix b/pkgs/games/quake3/quake3e/default.nix
+index 7a1da6f6398c..2346e6022d94 100644
+--- a/pkgs/games/quake3/quake3e/default.nix
++++ b/pkgs/games/quake3/quake3e/default.nix
+@@ -1,31 +1,44 @@
+-{ lib, stdenv, curl, libGL, libX11, libXxf86dga, alsa-lib, libXrandr, libXxf86vm, libXext, fetchFromGitHub }:
++{ lib, stdenv, fetchFromGitHub, makeWrapper
++, curl, libGL, libX11, libXxf86dga, alsa-lib, libXrandr, libXxf86vm, libXext, SDL2, glibc
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "Quake3e";
+-  version = "2020-04-04";
++  version = "2022-04-01-dev";
+ 
+   src = fetchFromGitHub {
+     owner = "ec-";
+     repo = pname;
+-    rev = version;
+-    sha256 = "1jvk8qd0mi0x8lslknhkfd8h6ridwca34c6qahsbmmpcgsvdv16s";
++    rev = "c6cec00b858aa5955eb1d6eb65b9bfd41fd869cb";
++    sha256 = "0qd13fndbhgkkmhxbprpzmj2l2v9ihacxagpdqi9sg9nrzvahr9h";
+   };
+ 
+-  buildInputs = [ curl libGL libX11 libXxf86dga alsa-lib libXrandr libXxf86vm libXext ];
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ curl libGL libX11 libXxf86dga alsa-lib libXrandr libXxf86vm libXext SDL2 glibc ];
++  NIX_CFLAGS_COMPILE = "-I${SDL2.dev}/include/SDL2";
+   enableParallelBuilding = true;
+ 
+   postPatch = ''
+     sed -i -e 's#OpenGLLib = dlopen( dllname#OpenGLLib = dlopen( "${libGL}/lib/libGL.so"#' code/unix/linux_qgl.c
++    sed -i -e 's#Sys_LoadLibrary( "libpthread.so.0" )#Sys_LoadLibrary( "${glibc}/lib/libpthread.so.0" )#' code/unix/linux_snd.c
+     sed -i -e 's#Sys_LoadLibrary( "libasound.so.2" )#Sys_LoadLibrary( "${alsa-lib}/lib/libasound.so.2" )#' code/unix/linux_snd.c
++    sed -i -e 's#Sys_LoadLibrary( "libXxf86dga.so.1" )#Sys_LoadLibrary( "${libXxf86dga}/lib/libXxf86dga.so.1" )#' code/unix/x11_dga.c
+     sed -i -e 's#Sys_LoadLibrary( "libXrandr.so.2" )#Sys_LoadLibrary( "${libXrandr}/lib/libXrandr.so.2" )#' code/unix/x11_randr.c
+     sed -i -e 's#Sys_LoadLibrary( "libXxf86vm.so.1" )#Sys_LoadLibrary( "${libXxf86vm}/lib/libXxf86vm.so.1" )#' code/unix/x11_randr.c
+-    sed -i -e 's#Sys_LoadLibrary( "libXxf86dga.so.1" )#Sys_LoadLibrary( "${libXxf86dga}/lib/libXxf86dga.so.1" )#' code/unix/x11_dga.c
++    sed -i -e 's#Sys_LoadLibrary( "libXxf86vm.so.1" )#Sys_LoadLibrary( "${libXxf86vm}/lib/libXxf86vm.so.1" )#' code/unix/x11_vidmode.c
+     sed -i -e 's#"libcurl.so.4"#"${curl.out}/lib/libcurl.so.4"#' code/client/cl_curl.h
+   '';
+ 
++  # Default value for `USE_SDL` changed (from 0 to 1) in 5f8ce6d (2020-12-26)
++  # Setting `USE_SDL=0` in `makeFlags` doesn't work
++  preConfigure = ''
++    sed -i 's/USE_SDL *= 1/USE_SDL = 0/' Makefile
++  '';
++
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp build/*/*x64 $out/bin
++    make install DESTDIR=$out/lib
++    makeWrapper $out/lib/quake3e.x64 $out/bin/quake3e
++    makeWrapper $out/lib/quake3e.ded.x64 $out/bin/quake3e.ded
+   '';
+ 
+   meta = with lib; {
