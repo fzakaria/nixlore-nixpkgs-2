@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] config.allowAliases: Define as option
-Date: Mon, 04 Apr 2022 18:09:58 +0000
-Message-ID: <166792.r930771647@nixpkgs.nixlore.dev>
-In-Reply-To: <166792@nixpkgs.nixlore.dev>
-References: <166792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Mon, 04 Apr 2022 18:17:46 +0000
+Message-ID: <167016.c1087868105@nixpkgs.nixlore.dev>
+In-Reply-To: <167016@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166792#pullrequestreview-930771647
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1087868105
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+@FRidh Do you think it'd be possible to pull these JSON manifests with `fetchurl`?
