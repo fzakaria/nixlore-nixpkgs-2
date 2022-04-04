@@ -1,51 +1,39 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: =?utf-8?q?Tristan_Dani=C3=ABl_Maat?= <tm@tlater.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia_x11: 495.44 -> 510.60.02
-Date: Mon, 04 Apr 2022 14:18:22 +0000
-Message-ID: <167188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia_x11: 495.44 -> 510.60.02
+Date: Mon, 04 Apr 2022 14:18:23 +0000
+Message-ID: <167188.patch.6ffff269fc90@nixpkgs.nixlore.dev>
+In-Reply-To: <167188@nixpkgs.nixlore.dev>
+References: <167188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167188/commits/6ffff269fc905568d9fdc51ed18b4c8683f04757
 X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Bump the driver version to the latest stable version to fix incompatibility with Linux 5.17.1.
-
-I realize 22.05 is right around the corner, but I'd very much like to update my systems over the next 8 weeks, especially considering the recent zlib vulnerability.
-
-Note that this steps through [510.47.03](https://www.nvidia.com/Download/driverResults.aspx/186156/en-us), which does raise the minimum kernel version (though we don't have kernels as old as 2.x anyway), and also removes some features (which had already been deprecated and unsupported). Subsequent releases, including [510.60.02](https://www.nvidia.com/Download/driverResults.aspx/187162/en-us) itself were bug-fix releases and should be updated to if we update at all.
-
-I'm not sure if this counts as a breaking change as a result, however currently the driver is completely incompatible with `linuxPackages_latest`, so this may comply with the package update requirements anyway. If it's more appropriate to localize the update to 5.17.1 somehow, I'd be happy to do that instead, but I don't think the kernel packaging mechanisms currently support that?
-
-###### Things done
-
-I have also tested against both 5.17.1 and 5.10 (latest and default, respectively), including boot and running some games via proton, but this doesn't cover any of the more enterprise use cases a la cuda.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-  - I *think*
-
+Bump the driver version to the latest stable version to fix
+incompatibility with Linux 5.17.1.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167188
-base-commit: fcc07c40a30567772b349d163a32e10324c02aaa
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 1b010d51a09b..a35458a86854 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -19,10 +19,10 @@ rec {
+   # Policy: use the highest stable version as the default (on our master).
+   stable = if stdenv.hostPlatform.system == "x86_64-linux"
+     then generic {
+-      version = "495.44";
+-      sha256_64bit = "0j4agxfdswadxkd9hz9j5cq4q3jmhwdnvqclxxkhl5jvh5knm1zi";
+-      settingsSha256 = "0v8gqbhjsjjsc83cqacikj9bvs10bq6i34ca8l07zvsf8hfr2ziz";
+-      persistencedSha256 = "19rv7vskv61q4gh59nyrfyqyqi565wzjbcfddp8wfvng4dcy18ld";
++      version = "510.60.02";
++      sha256_64bit = "sha256-qADfwFSQeP2Mbo5ngO+47uh4cuYFXH9fOGpHaM4H4AM=";
++      settingsSha256 = "sha256-Voa1JZ2qqJ1t+bfwKh/mssEi/hjzLTPwef2XG/gAC+0=";
++      persistencedSha256 = "sha256-THgK2GpRcttqSN2WxcuJu5My++Q+Y34jG8hm7daxhAQ=";
+     }
+     else legacy_390;
+ 
