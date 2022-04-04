@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde/plasma5: 5.24.3 -> 5.24.4
-Date: Mon, 04 Apr 2022 15:18:03 +0000
-Message-ID: <166266.c1087690855@nixpkgs.nixlore.dev>
-In-Reply-To: <166266@nixpkgs.nixlore.dev>
-References: <166266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.cmdliner: Use the upstream Makefile build rules
+Date: Mon, 04 Apr 2022 15:25:29 +0000
+Message-ID: <166150.c1087699297@nixpkgs.nixlore.dev>
+In-Reply-To: <166150@nixpkgs.nixlore.dev>
+References: <166150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166266#issuecomment-1087690855
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166150#issuecomment-1087699297
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+You may want to clean this package even more and drop the legacy version 1.0.2
