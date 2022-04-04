@@ -1,17 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clarify that nixos-rebuild's --target-host doesn't cause cross compilation
-Date: Mon, 04 Apr 2022 19:50:05 +0000
-Message-ID: <166838.c1087948605@nixpkgs.nixlore.dev>
-In-Reply-To: <166838@nixpkgs.nixlore.dev>
-References: <166838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Mon, 04 Apr 2022 19:52:36 +0000
+Message-ID: <167016.c1087950460@nixpkgs.nixlore.dev>
+In-Reply-To: <167016@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166838#issuecomment-1087948605
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1087950460
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iblech's [comment](https://github.com/nixos/nixpkgs/issues/166838#issuecomment-1087716102) has the answer I believe: `--build-host` and `--target-host` just tell `nixos-rebuild` where to run things *without any regard to their `system` architecture*. You need to make sure that your system configuration is cross compiled properly when going from x86_64 to i686.
+This is lovely! It removes so many pain points of the current packaging. I built a couple of them (`cudaPackages.cuda_demo_suite`, `cudaPackages.cuda_gdb`, `cudaPackages.cuda_memcheck`).
+My major comment on this PR is that I think we should be more generous with the `addOpenGLRunpath`. There's a lot of executables and libraries in there that do load `libcuda.so.1` via `dlopen()` and won't function properly if the `addOpenGLRunpath` is missing. I'm not aware of any way to check that in advance. Best approximation is to grep for `"libcuda.so.1"` in the binary.
+This seems to "work" for the demo programs. In the case of cuda-gdb the `grep` doesn't work, but I'm still 90% sure that if `cuda-gdb` doesn't get the `/run/opengl-driver/lib` in the RUNPATH then it won't work as expected.
 
-When using an `i686` host as the builder you need to make sure that nixpkgs / the system configuration knows it's supposed to be built on `i686` as well.
+Anyway what do you think about just unconditionally running `addOpenGLRunpath` on all elf binaries that we can find? Then it's less likely something will slip through. I doubt it will hurt if we add one too many.
