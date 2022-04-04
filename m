@@ -1,13 +1,13 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Mon, 04 Apr 2022 00:26:13 +0000
-Message-ID: <167016.rc841301685@nixpkgs.nixlore.dev>
-In-Reply-To: <167016.rc841295348@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev> <167016.rc841295348@nixpkgs.nixlore.dev>
+Date: Mon, 04 Apr 2022 00:33:54 +0000
+Message-ID: <167016.rc841302933@nixpkgs.nixlore.dev>
+In-Reply-To: <167016.rc841295602@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev> <167016.rc841295602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r841301685
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r841302933
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
 > @@ -0,0 +1,142 @@
 > [...]
-> +    };
+> +  cutensor = buildCuTensorPackage rec {
+> +    version = if cudaMajorMinorVersion == "10.1" then "1.2.2.5" else "1.3.1.3";
+> +    inherit (cuTensorVersions.${version}) sha256;
+> +    # This can go into generic.nix
+> +    libPath = "lib/${if cudaMajorVersion == "10" then cudaMajoMinorVersion else cudaMajorVersion}";
 > +  };
 > +
-> +  cudnnVersionForCuda = {
-> +    "10.0" = "7.4.2";
-> +    "10.1" = "7.6.3";
-> +    "10.2" = "7.6.5";
-> +  }.${cudaVersion} or "8.1.1";
+> +  magma = pkgs.magma.override { inherit cudatoolkit; };
 
-EDIT: It appears there's already a [`cudaPackages`](https://search.nixos.org/packages?channel=unstable&from=0&size=50&buckets=%7B%22package_attr_set%22%3A%5B%22cudaPackages%22%5D%2C%22package_license_set%22%3A%5B%5D%2C%22package_maintainers_set%22%3A%5B%5D%2C%22package_platforms%22%3A%5B%5D%7D&sort=relevance&type=packages&query=cuda) :/ Hmm maybe we can replace it?
+One line between magma and pytorch could be that magma is nvidia-specific and always links to cudatoolkit, whereas pytorch can be built and used without cuda
