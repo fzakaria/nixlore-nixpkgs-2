@@ -1,16 +1,26 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] liquibase: add support for Amazon Redshift
-Date: Mon, 04 Apr 2022 15:05:10 +0000
-Message-ID: <150966.c1087672569@nixpkgs.nixlore.dev>
-In-Reply-To: <150966@nixpkgs.nixlore.dev>
-References: <150966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] openssl_1_0_2: drop
+Date: Mon, 04 Apr 2022 15:15:03 +0000
+Message-ID: <150880.c1087687352@nixpkgs.nixlore.dev>
+In-Reply-To: <150880@nixpkgs.nixlore.dev>
+References: <150880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150966#issuecomment-1087672569
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150880#issuecomment-1087687352
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Result of `nixpkgs-review pr 150880` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+  1 package marked as broken and skipped:
+
+- sipwitch
+
+  4 packages built:
+
+- ccrtp
+- twinkle
+- ucommon
+- wapiti
