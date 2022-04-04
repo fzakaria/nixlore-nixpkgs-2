@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Mon, 04 Apr 2022 06:58:44 +0000
-Message-ID: <167016.rc841418678@nixpkgs.nixlore.dev>
-In-Reply-To: <167016.rc841295602@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev> <167016.rc841295602@nixpkgs.nixlore.dev>
+Date: Mon, 04 Apr 2022 06:59:32 +0000
+Message-ID: <167016.rc841419160@nixpkgs.nixlore.dev>
+In-Reply-To: <167016.rc841323861@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev> <167016.rc841323861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r841418678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r841419160
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
 > @@ -0,0 +1,142 @@
 > [...]
-> +  cutensor = buildCuTensorPackage rec {
-> +    version = if cudaMajorMinorVersion == "10.1" then "1.2.2.5" else "1.3.1.3";
-> +    inherit (cuTensorVersions.${version}) sha256;
-> +    # This can go into generic.nix
-> +    libPath = "lib/${if cudaMajorVersion == "10" then cudaMajoMinorVersion else cudaMajorVersion}";
-> +  };
+> +      ln -s $out/lib/libcufile.so $out/lib/libcufile.so.0
+> +      addOpenGLRunpath --force-rpath {$out,$lib}/lib/lib*.so
+> +      for program in $out/tools/gdsio; do
+> +        isELF "$program" || continue
+> +        addOpenGLRunpath "$program"
+> +      done
 > +
-> +  magma = pkgs.magma.override { inherit cudatoolkit; };
+> +      # addOpenGLRunpath --force-rpath {$out}/tools/*
 
-Not magma, but yes to cudnn and cutensor
+Let's see what people reply to on that discussion, and let's see if we can have a look at say a tensorflow or pytorch linked to libcuda, what does ldd say?
