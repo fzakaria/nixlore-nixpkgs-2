@@ -1,269 +1,202 @@
 From: "Tomas Morstein" <tomas.morstein@idea.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] yottadb: use ASAN while running tests
-Date: Mon, 04 Apr 2022 18:52:01 +0000
-Message-ID: <167220.patch.2ad50c04ab7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] yottadb: remove patch no longer needed for new versions of YDB
+Date: Mon, 04 Apr 2022 18:52:02 +0000
+Message-ID: <167220.patch.d653ea297f5e@nixpkgs.nixlore.dev>
 In-Reply-To: <167220@nixpkgs.nixlore.dev>
 References: <167220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167220/commits/2ad50c04ab7de16671d8366450e7d5279fabcd58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167220/commits/d653ea297f5eb2c56de71fcbb26a0ee027f678d0
 X-GitHub-Login: ztmr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/yottadb.nix              | 129 ++++++++++++++++-----------
- pkgs/development/yottadb/default.nix |  31 +++++--
- 2 files changed, 101 insertions(+), 59 deletions(-)
+ .../yottadb/01-gtmsecshr-relocate.patch       | 177 ------------------
+ 1 file changed, 177 deletions(-)
+ delete mode 100644 pkgs/development/yottadb/01-gtmsecshr-relocate.patch
 
-diff --git a/nixos/tests/yottadb.nix b/nixos/tests/yottadb.nix
-index 8460470ce40e..b8568e75ea4e 100644
---- a/nixos/tests/yottadb.nix
-+++ b/nixos/tests/yottadb.nix
-@@ -1,27 +1,31 @@
- import ./make-test-python.nix ({ pkgs, ...} :
- let
--    ydbTestRtn = pkgs.writeText "ydbTest.m" ''
--      writeDb N I F I=0:1:100 S ^ydbTest(I)=$J
--        ZHALT $G(^ydbTest($R(100)))'=$J
--      checkProcName N F,X S F="/proc/self/comm" O F U F R X U 0 C F
--        ZHALT X'="yottadb"
--      checkHelp
--        ; gtmhelp is readonly (Nix store), but why can't we just read it?
--        ; Let's move gtmhelp to /tmp for our tests:
--        ZSY "cp $ydb_dist/gtmhelp.* /tmp/"
--        ; And update `gld` to point to a new `dat` copy:
--        ZSY "env ydb_gbldir=/tmp/gtmhelp.gld $ydb_dist/gde change -segment DEFAULT -file=/tmp/gtmhelp.dat"
--        ;
--        S $zgbldir="/tmp/gtmhelp.gld"
--        I $ZSYSLOG("DATA-ON-HELP="_$D(^HELP))
--        ZHALT $O(^HELP(""))'="s"
--    '';
--    ydbTestGde = pkgs.writeText "ydbtest.gde" ''
--      C -S DEFAULT -F=/tmp/ydbtest.dat
--      VER
--      SH
--      EX
--    '';
-+  ydbWithAsan = pkgs.yottadb.overrideAttrs (_prev: {
-+    enableAsan = true;
-+  });
-+  ydbTestRtn = pkgs.writeText "ydbTest.m" ''
-+    writeDb N I F I=0:1:100 S ^ydbTest(I)=$J
-+      ZHALT $G(^ydbTest($R(100)))'=$J
-+    checkProcName N F,X S F="/proc/self/comm" O F U F R X U 0 C F
-+      ZHALT X'="yottadb"
-+    checkHelp
-+      ; gtmhelp is readonly (Nix store), but why can't we just read it?
-+      ; Let's move gtmhelp to /tmp for our tests:
-+      ZSY "cp $ydb_dist/gtmhelp.* /tmp/"
-+      ; And update `gld` to point to a new `dat` copy:
-+      ZSY "env ydb_gbldir=/tmp/gtmhelp.gld $ydb_dist/gde change -segment DEFAULT -file=/tmp/gtmhelp.dat"
-+      ;
-+      S $zgbldir="/tmp/gtmhelp.gld"
-+      I $ZSYSLOG("DATA-ON-HELP="_$D(^HELP))
-+      ZHALT $O(^HELP(""))'="s"
-+  '';
-+  ydbTestGde = pkgs.writeText "ydbtest.gde" ''
-+    C -S DEFAULT -F=/tmp/ydbtest.dat
-+    VER
-+    SH
-+    EX
-+  '';
-+  testJnl = "/tmp/test.mjl";
- in {
-   name = "yottadb";
-   meta = with pkgs.lib.maintainers; {
-@@ -29,14 +33,18 @@ in {
-   };
- 
-   nodes = {
--    machine = { pkgs, ... }: {
--      programs.yottadb.enable = true;
-+    ydbvm = { pkgs, ... }: {
-+      programs.yottadb = {
-+        enable = true;
-+        package = ydbWithAsan;
-+      };
-       environment = {
--        systemPackages = [ pkgs.yottadb ];
-+        systemPackages = [ ydbWithAsan pkgs.lsof ];
-         variables = {
--          ydb_routines = "${pkgs.yottadb}/lib/libyottadbutil-utf8.so /tmp/";
-+          ydb_routines = "${ydbWithAsan}/lib/libyottadbutil-utf8.so /tmp/";
-           ydb_gbldir = "/tmp/ydbtest.gld";
--          ydb_dist = "${pkgs.yottadb}/dist";
-+          ydb_dist = "${ydbWithAsan}/dist";
-+          ASAN_OPTIONS = ydbWithAsan.asanOptions;
-         };
-       };
-     };
-@@ -47,45 +55,62 @@ in {
- 
-     start_all()
- 
--    machine.succeed("gde @${ydbTestGde}")
--    machine.succeed("mupip create")
--    machine.succeed("cp ${ydbTestRtn} /tmp/ydbTest.m")
--    machine.succeed("yottadb -r checkProcName^ydbTest")
--    machine.succeed("yottadb -r writeDb^ydbTest")
-+    ydbvm.succeed("gde @${ydbTestGde}")
-+    ydbvm.succeed("mupip create")
-+    ydbvm.succeed("cp ${ydbTestRtn} /tmp/ydbTest.m")
-+    ydbvm.succeed("yottadb -r checkProcName^ydbTest")
-+    ydbvm.succeed("yottadb -r writeDb^ydbTest")
- 
--    machine.succeed("test $(stat -L -c %a ${pkgs.yottadb.ydbSecRunDir}/gtmsecshr) -eq 4555")
--    machine.succeed("test $(stat -L -c %a ${pkgs.yottadb.ydbSecRunDir}/gtmsecshrdir) -eq 0500")
--    machine.succeed("test $(stat -L -c %a ${pkgs.yottadb.ydbSecRunDir}/gtmsecshrdir/gtmsecshr) -eq 4500")
-+    ydbvm.succeed("test $(stat -L -c %a ${ydbWithAsan.ydbSecRunDir}/gtmsecshr) -eq 4555")
-+    ydbvm.succeed("test $(stat -L -c %a ${ydbWithAsan.ydbSecRunDir}/gtmsecshrdir) -eq 0500")
-+    ydbvm.succeed("test $(stat -L -c %a ${ydbWithAsan.ydbSecRunDir}/gtmsecshrdir/gtmsecshr) -eq 4500")
- 
-     def getSyslogTs():
-       _ts = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S.%f")
-       # For some reason, utcnow gives ~1.5s more than journalctl timestamp
--      machine.succeed("sleep 2")
-+      ydbvm.succeed("sleep 2")
-       return _ts
- 
-+    # Test manual `gtmsecshr` start using full absolute path
-     ts = getSyslogTs()
--    machine.succeed("${pkgs.yottadb.ydbSecRunDir}/gtmsecshr")
--    machine.fail("journalctl --no-pager -S '%s' -g 'E-SECSHR'" % ts)
--    machine.succeed("journalctl --no-pager -S '%s' -g 'I-GTMSECSHRDMNSTARTED'" % ts)
-+    ydbvm.succeed("${ydbWithAsan.ydbSecRunDir}/gtmsecshr")
-+    ydbvm.fail("journalctl --no-pager -S '%s' -g 'E-SECSHR'" % ts)
-+    ydbvm.succeed("journalctl --no-pager -S '%s' -g 'I-GTMSECSHRDMNSTARTED'" % ts)
-+    ydbvm.succeed("ls -la ${ydbWithAsan.ydbSecRunDir}/gtmsecshrdir/")
-+    ydbvm.succeed("lsof -p \"$(pgrep gtmsecshr)\" | grep /ydb_secshr")
-+    ydbvm.succeed("test -S /tmp/ydb_secshr$(journalctl --no-pager -S '%s' -g 'I-GTMSECSHRDMNSTARTED' | sed 's,.*key: 0x\\([0-9A-F]*\\)).*,\\1,g')" % ts)
- 
-     ts = getSyslogTs()
--    machine.succeed("yottadb -r checkHelp^ydbTest")
--    machine.succeed("journalctl --no-pager -S '%s' -g 'DATA-ON-HELP=11'" % ts)
-+    ydbvm.succeed("yottadb -r checkHelp^ydbTest")
-+    ydbvm.succeed("journalctl --no-pager -S '%s' -g 'DATA-ON-HELP=11'" % ts)
- 
-     ts = getSyslogTs()
--    machine.succeed("mupip extend -b=1024 DEFAULT")
--    machine.succeed("journalctl --no-pager -S '%s' -g 'I-DBFILEXT'" % ts)
--    machine.succeed("mupip reorg -region DEFAULT -fill_factor=100 -index_fill_factor=100 -truncate")
--    machine.succeed("journalctl --no-pager -S '%s' -g 'I-MUTRUNCSUCCESS'" % ts)
-+    ydbvm.succeed("mupip extend -b=1024 DEFAULT")
-+    ydbvm.succeed("journalctl --no-pager -S '%s' -g 'I-DBFILEXT'" % ts)
-+    ydbvm.succeed("mupip reorg -region DEFAULT -fill_factor=100 -index_fill_factor=100 -truncate")
-+    ydbvm.succeed("journalctl --no-pager -S '%s' -g 'I-MUTRUNCSUCCESS'" % ts)
-     integLog = "/tmp/mupip-integ.log"
--    machine.succeed("mupip integ -region DEFAULT 2>&1 | tee %s" % integLog)
--    machine.succeed("grep -q 'No errors detected' %s" % integLog)
-+    ydbvm.succeed("mupip integ -region DEFAULT 2>&1 | tee %s" % integLog)
-+    ydbvm.succeed("grep -q 'No errors detected' %s" % integLog)
- 
--    # NOTE: gtmsecshr blocks shutdown for some reason, and killing it
--    # makes the test vm shutdown faster...
--    machine.succeed("${pkgs.yottadb.ydbSecRunDir}/gtmsecshr STOP")
--    machine.succeed("pkill gtmsecshr")
-+    ts = getSyslogTs()
-+    ydbvm.succeed("mupip stop 0$(pgrep gtmsecshr)")
-+    ydbvm.succeed("journalctl --no-pager -S '%s' -g 'I-MUPIPSIG, STOP'" % ts)
-+    ydbvm.fail("pgrep gtmsecshr")
-+
-+    # Test automatic `gtmsecshr` start and correct operation
-+    ts = getSyslogTs()
-+    ydbvm.succeed("mupip set -journal=enable,on,before,fi=${testJnl} -reg DEFAULT")
-+    ydbvm.succeed("yottadb -r writeDb^ydbTest")
-+    ydbvm.succeed("mupip journal -extract -noverify -detail -forward -fences=none ${testJnl}")
-+    ydbvm.succeed("journalctl --no-pager -S '%s' -g 'I-GTMSECSHRDMNSTARTED'" % ts)
-+    ydbvm.succeed("journalctl --no-pager -S '%s' -g 'I-GTMSECSHRUPDDBHDR'" % ts)
-+    ydbvm.succeed("journalctl --no-pager -S '%s' -g 'updated for open'" % ts)
-+    ydbvm.succeed("journalctl --no-pager -S '%s' -g 'updated for close'" % ts)
-+    ydbvm.succeed("mupip stop 0$(pgrep gtmsecshr)")
-+    ydbvm.succeed("journalctl --no-pager -S '%s' -g 'I-MUPIPSIG, STOP'" % ts)
-+    ydbvm.fail("pgrep gtmsecshr")
- 
--    machine.shutdown()
-+    ydbvm.shutdown()
-   '';
- })
-diff --git a/pkgs/development/yottadb/default.nix b/pkgs/development/yottadb/default.nix
-index 4ded101d7995..00b14f36a17b 100644
---- a/pkgs/development/yottadb/default.nix
-+++ b/pkgs/development/yottadb/default.nix
-@@ -15,6 +15,7 @@
-   libxcrypt,
-   icu,
-   ncurses,
-+  readline,
-   openssl,
-   pkg-config,
-   tcsh,
-@@ -25,23 +26,23 @@
- # To test this package, go to $NIXPKGS/nixos/tests and run:
- #   $ $(nix-build -A driverInteractive yottadb.nix)/bin/nixos-test-driver -I
- #   >>> test_script()
-+#
-+# Or non-interactive:
-+#   $ $(nix-build -A driver yottadb.nix)/bin/nixos-test-driver
- 
- stdenv.mkDerivation rec {
-   pname = "yottadb";
--  version = "1.38";
-+  version = "1.38-git-8c7f5808";
- 
-   src = fetchFromGitLab {
-     owner = "YottaDB";
-     repo = "DB/YDB";
--    rev = "r${version}";
-+    # rev = "r${version}";
-+    rev = "8c7f5808a019fc6a9de21a0739a02eb29b752188";
-     leaveDotGit = true;
--    hash = "sha256-k6kAIdPW75cqdT+dXqjlS8TpT2NjQYBTceDzMvWD/oE=";
-+    hash = "sha256-sXzHZJ8MXxZwiRT27FKVRrCx/jF4ZA78L/hnoGPIzDE=";
-   };
- 
--  patches = [
--    ./01-gtmsecshr-relocate.patch
--  ];
+diff --git a/pkgs/development/yottadb/01-gtmsecshr-relocate.patch b/pkgs/development/yottadb/01-gtmsecshr-relocate.patch
+deleted file mode 100644
+index b08c3afd447d..000000000000
+--- a/pkgs/development/yottadb/01-gtmsecshr-relocate.patch
++++ /dev/null
+@@ -1,177 +0,0 @@
+-diff --git a/sr_unix/gtmsecshr.c b/sr_unix/gtmsecshr.c
+-index 331dd504..1fa6c569 100755
+---- a/sr_unix/gtmsecshr.c
+-+++ b/sr_unix/gtmsecshr.c
+-@@ -315,8 +315,8 @@ void gtmsecshr_init(char_ptr_t argv[], char **rundir, int *rundir_len)
+- 	int		file_des, save_errno, len = 0;
+- 	int		create_attempts = 0;
+- 	int		secshr_sem;
+--	int		semop_res, rndirln, modlen, ydbdistlen;
+--	char		*name_ptr, *rndir, *tmp_ptr, ydbdist[YDB_PATH_MAX];
+-+	int		semop_res, rndirln, modlen, parentdirlen;
+-+	char		*name_ptr, *rndir, *tmp_ptr, parentdir[YDB_PATH_MAX];
+- 	char		gtmsecshr_realpath[YDB_PATH_MAX];
+- 	char		*path, *chrrv;
+- 	pid_t		pid;
+-@@ -356,27 +356,31 @@ void gtmsecshr_init(char_ptr_t argv[], char **rundir, int *rundir_len)
+- 			RTS_ERROR_LITERAL("Server 1"), process_id, ERR_GTMSECSHRNOARG0);
+- 		gtmsecshr_exit(UNABLETODETERMINEPATH, FALSE);
+- 	}
+--	path = ydb_dist;
+--	chrrv = realpath(path, ydbdist);
+-+	/* NOTE: can we not do `realpath(ydb_dist)` directly, without `path`?
+-+	 * The first argument is not supposed to be modified in any way and
+-+	 * we're not using `path` anywhere else...
+-+	 */
+-+	path = ydb_dist;  /* ydb_dist is GBLREF */
+-+	chrrv = realpath(SECSHR_PARENT_DIR(path), parentdir);
+- 	if (NULL != chrrv)
+- 	{
+--		ydbdistlen = STRLEN(ydbdist);
+-+		parentdirlen = STRLEN(parentdir);
+- 		/* Now compute the length of the string "$ydb_dist/gtmsecshrdir/gtmsecshr" */
+--		if (SIZEOF(ydbdist) >= (ydbdistlen + STR_LIT_LEN(GTMSECSHR_DIR_SUFFIX) + 1 + SIZEOF(GTMSECSHR_EXECUTABLE)))
+-+		if (SIZEOF(parentdir) >= (parentdirlen + STR_LIT_LEN(GTMSECSHR_DIR_SUFFIX) + 1 + SIZEOF(GTMSECSHR_EXECUTABLE)))
+- 		{
+--			tmp_ptr = ydbdist + ydbdistlen;
+-+			tmp_ptr = parentdir + parentdirlen;
+- 			memcpy(tmp_ptr, GTMSECSHR_DIR_SUFFIX, STR_LIT_LEN(GTMSECSHR_DIR_SUFFIX));
+- 			tmp_ptr += STR_LIT_LEN(GTMSECSHR_DIR_SUFFIX);
+- 			*tmp_ptr++ = '/';
+- 			memcpy(tmp_ptr, GTMSECSHR_EXECUTABLE, STR_LIT_LEN(GTMSECSHR_EXECUTABLE));
+- 			tmp_ptr += STR_LIT_LEN(GTMSECSHR_EXECUTABLE);
+- 			*tmp_ptr = '\0';
+--			ydbdistlen = tmp_ptr - ydbdist;
+-+			parentdirlen = tmp_ptr - parentdir;
+- 		} else
+--			ydbdistlen = 0;
+-+			parentdirlen = 0;
+- 	} else
+--		ydbdistlen = 0;
+--	if ((rndirln != ydbdistlen) || (0 != memcmp(rndir, ydbdist, rndirln)))
+-+		parentdirlen = 0;
+-+	if ((rndirln != parentdirlen) || (0 != memcmp(rndir, parentdir, rndirln)))
+- 	{
+- 		send_msg_csa(CSA_ARG(NULL) VARLSTCNT(6) ERR_GTMSECSHRSTART, 3,
+- 			RTS_ERROR_LITERAL("Server 2"), process_id, ERR_GTMSECSHRBADDIR);
+-@@ -386,12 +390,12 @@ void gtmsecshr_init(char_ptr_t argv[], char **rundir, int *rundir_len)
+- 	/* Take off the "/gtmsecshr" suffix (leaves "$ydb_dist/gtmsecshrdir") and use this to compare current working directory */
+- 	rndirln -= SIZEOF(GTMSECSHR_EXECUTABLE); /* SIZEOF includes 1 for trailing null byte but we use that for leading '/') */
+- 	rndir[rndirln] = '\0';			/* Terminate directory string (executable/dir name already checked) */
+--	chrrv = getcwd(ydbdist, YDB_PATH_MAX);	/* Use ydbdist 'cause it's convenient */
+-+	chrrv = getcwd(parentdir, YDB_PATH_MAX);	/* Use parentdir 'cause it's convenient */
+- 	if (NULL != chrrv)
+--		ydbdistlen = STRLEN(ydbdist);
+-+		parentdirlen = STRLEN(parentdir);
+- 	else
+--		ydbdistlen = 0;
+--	if ((rndirln != ydbdistlen) || (0 != memcmp(rndir, ydbdist, rndirln)))
+-+		parentdirlen = 0;
+-+	if ((rndirln != parentdirlen) || (0 != memcmp(rndir, parentdir, rndirln)))
+- 	{
+- 		send_msg_csa(CSA_ARG(NULL) VARLSTCNT(6) ERR_GTMSECSHRSTART, 3,
+- 			RTS_ERROR_LITERAL("Server 3"), process_id, ERR_GTMSECSHRBADDIR);
+-diff --git a/sr_unix/gtmsecshr.h b/sr_unix/gtmsecshr.h
+-index 80c41c7f..96ec47e2 100755
+---- a/sr_unix/gtmsecshr.h
+-+++ b/sr_unix/gtmsecshr.h
+-@@ -62,6 +62,14 @@
+- #define GTMSECSHR_DIR_SUFFIX		"/gtmsecshrdir"
+- #define GTMSECSHR_EXECUTABLE		"gtmsecshr"
 -
-   NIX_CFLAGS_COMPILE = "-DYDB_EXTERNAL_SECSHR_PARENT_DIR=\"${ydbSecRunDir}\"";
- 
-   enableParallelBuilding = true;
-@@ -52,6 +53,7 @@ stdenv.mkDerivation rec {
-     icu.dev
-     makeWrapper
-     ncurses
-+    readline
-     pkg-config
-     tcsh
-     zlib
-@@ -72,6 +74,18 @@ stdenv.mkDerivation rec {
-   # Do not modify the git repo in any way!
-   dontFixCmake = true;
- 
-+  enableAsan = false;
-+
-+  asanOptions = lib.concatStringsSep ":"
-+    (lib.mapAttrsToList (x: y: "${x}=${if y then "1" else "0"}") {
-+      detect_leaks = false;
-+      disable_coredump = false;
-+      unmap_shadow_on_exit = true;
-+      abort_on_error = true;
-+    });
-+
-+  cmakeFlags = if enableAsan then [ "-DENABLE_ASAN=ON" ] else [];
-+
-   preConfigure = ''
-     # The following cannot be passed to cmakeFlags directly due
-     # to variable substitution
-@@ -121,6 +135,9 @@ stdenv.mkDerivation rec {
-     # of `ydbinstall` and `configure` scripts while
-     # adding Nix-specific changes on top of that.
- 
-+    # Only applicable when built with enableAsan=true
-+    export ASAN_OPTIONS="${asanOptions}"
-+
-     mkdir -p $out/bin $out/lib $out/dist/utf8
-     mkdir -p $out/lib/pkgconfig $out/include
- 
+-+#ifdef YDB_EXTERNAL_SECSHR_PARENT_DIR
+-+#define SECSHR_PARENT_DIR(x)      (YDB_EXTERNAL_SECSHR_PARENT_DIR)
+-+#define SECSHR_PARENT_DIR_LEN(x)  (STR_LIT_LEN(YDB_EXTERNAL_SECSHR_PARENT_DIR))
+-+#else
+-+#define SECSHR_PARENT_DIR(x)      (x)
+-+#define SECSHR_PARENT_DIR_LEN(x)  (x)
+-+#endif
+-+
+- #define	ROOTUID				0
+-
+- #ifdef SHORT_GTMSECSHR_TIMEOUT
+-diff --git a/sr_unix/gtmsecshr_wrapper.c b/sr_unix/gtmsecshr_wrapper.c
+-index a9999cb5..d572a12e 100644
+---- a/sr_unix/gtmsecshr_wrapper.c
+-+++ b/sr_unix/gtmsecshr_wrapper.c
+-@@ -70,6 +70,15 @@
+- #define MAX_ENV_NAME_LEN 2048
+- #define	PERMALL		07777
+-
+-+/* NOTE: duplicate to gtmsecshr.h definitions, can we safely include it instead? */
+-+#ifdef YDB_EXTERNAL_SECSHR_PARENT_DIR
+-+#define SECSHR_PARENT_DIR(x)      (YDB_EXTERNAL_SECSHR_PARENT_DIR)
+-+#define SECSHR_PARENT_DIR_LEN(x)  (STR_LIT_LEN(YDB_EXTERNAL_SECSHR_PARENT_DIR))
+-+#else
+-+#define SECSHR_PARENT_DIR(x)      (x)
+-+#define SECSHR_PARENT_DIR_LEN(x)  (x)
+-+#endif
+-+
+- /* Build up some defines for use with AIX and reading /etc/environment to pick up a default TZ value plus some defines
+-  * for testing AIX errors in this wrapper with white box test cases.
+-  */
+-@@ -310,7 +319,7 @@ int main()
+- 	if (env_var_ptr = ydb_getenv(YDBENVINDX_DIST_ONLY, NULL_SUFFIX, NULL_IS_YDB_ENV_MATCH))	/* Warning - assignment */
+- 	{
+- 		if (MAX_ALLOWABLE_LEN <
+--				(strlen(env_var_ptr) + STR_LIT_LEN(SUB_PATH_TO_GTMSECSHRDIR) + STR_LIT_LEN(GTMSECSHR_BASENAME)))
+-+				SECSHR_PARENT_DIR_LEN(strlen(env_var_ptr)) + STR_LIT_LEN(SUB_PATH_TO_GTMSECSHRDIR) + STR_LIT_LEN(GTMSECSHR_BASENAME))
+- 		{
+- 			SYSLOG(LOG_USER | LOG_INFO, ERR_SECSHRYDBDIST2LONG);
+- 			ret = -1;
+-@@ -319,13 +328,13 @@ int main()
+- 			snprintf(ydb_dist_val, SIZEOF(ydb_dist_val), "%s", env_var_ptr);
+- 			/* point the path to the real gtmsecshr - for display purposes only */
+- 			snprintf(gtm_secshr_path, MAX_ENV_VAR_VAL_LEN, "%s%s%s",
+--					env_var_ptr, SUB_PATH_TO_GTMSECSHRDIR, GTMSECSHR_BASENAME);
+-+					SECSHR_PARENT_DIR(env_var_ptr), SUB_PATH_TO_GTMSECSHRDIR, GTMSECSHR_BASENAME);
+- 			strsanitize(gtm_secshr_path, gtm_secshr_path_display);
+- 			/* point the path to the real gtmsecshrdir */
+--			snprintf(gtm_secshrdir_path, MAX_ENV_VAR_VAL_LEN, "%s%s", env_var_ptr, SUB_PATH_TO_GTMSECSHRDIR);
+-+			snprintf(gtm_secshrdir_path, MAX_ENV_VAR_VAL_LEN, "%s%s", SECSHR_PARENT_DIR(env_var_ptr), SUB_PATH_TO_GTMSECSHRDIR);
+- 			strsanitize(gtm_secshrdir_path, gtm_secshrdir_path_display);
+- 			/* the path to gtmsecshr wrapper that we want to display in a PS listing */
+--			snprintf(gtm_secshr_orig_path, MAX_ENV_VAR_VAL_LEN, "%s%s", env_var_ptr, GTMSECSHR_BASENAME);
+-+			snprintf(gtm_secshr_orig_path, MAX_ENV_VAR_VAL_LEN, "%s%s", SECSHR_PARENT_DIR(env_var_ptr), GTMSECSHR_BASENAME);
+- 		}
+- 	} else
+- 	{
+-diff --git a/sr_unix/secshr_client.c b/sr_unix/secshr_client.c
+-index f9a5a6e8..aa6892d4 100755
+---- a/sr_unix/secshr_client.c
+-+++ b/sr_unix/secshr_client.c
+-@@ -198,11 +198,11 @@ int send_mesg2gtmsecshr(unsigned int code, unsigned int id, char *path, int path
+- 	if (!gtmsecshr_file_check_done)
+- 	{
+- 		len = STRLEN(ydb_dist);
+--		memcpy(gtmsecshr_path, ydb_dist, len);
+--		gtmsecshr_path[len] =  '/';
+--		memcpy(gtmsecshr_path + len + 1, GTMSECSHR_EXECUTABLE, STRLEN(GTMSECSHR_EXECUTABLE));
+-+		memcpy(gtmsecshr_path, SECSHR_PARENT_DIR(ydb_dist), SECSHR_PARENT_DIR_LEN(len));
+-+		gtmsecshr_path[SECSHR_PARENT_DIR_LEN(len)] =  '/';
+-+		memcpy(gtmsecshr_path + SECSHR_PARENT_DIR_LEN(len) + 1, GTMSECSHR_EXECUTABLE, STRLEN(GTMSECSHR_EXECUTABLE));
+- 		gtmsecshr_pathname.addr = gtmsecshr_path;
+--		gtmsecshr_pathname.len = len + 1 + STRLEN(GTMSECSHR_EXECUTABLE);
+-+		gtmsecshr_pathname.len = SECSHR_PARENT_DIR_LEN(len) + 1 + STRLEN(GTMSECSHR_EXECUTABLE);
+- 		assertpro(YDB_PATH_MAX > gtmsecshr_pathname.len);
+- 		gtmsecshr_pathname.addr[gtmsecshr_pathname.len] = '\0';
+- 		if (-1 == Stat(gtmsecshr_pathname.addr, &stat_buf))
+-diff --git a/sr_unix/ydb_init.c b/sr_unix/ydb_init.c
+-index 9df28a39..c8d30466 100644
+---- a/sr_unix/ydb_init.c
+-+++ b/sr_unix/ydb_init.c
+-@@ -287,10 +287,10 @@ int ydb_init()
+- 		else if (YDB_DIST_PATH_MAX <= dist_len)
+- 			rts_error_csa(CSA_ARG(NULL) VARLSTCNT(3) ERR_DISTPATHMAX, 1, YDB_DIST_PATH_MAX);
+- 		/* Verify that $ydb_dist/gtmsecshr is available with setuid root */
+--		memcpy(path, ydb_dist, dist_len);
+--		path[dist_len] =  '/';
+--		memcpy(path + dist_len + 1, GTMSECSHR_EXECUTABLE, STRLEN(GTMSECSHR_EXECUTABLE));
+--		path_len = dist_len + 1 + STRLEN(GTMSECSHR_EXECUTABLE);
+-+		memcpy(path, SECSHR_PARENT_DIR(ydb_dist), SECSHR_PARENT_DIR_LEN(dist_len));
+-+		path[SECSHR_PARENT_DIR_LEN(dist_len)] =  '/';
+-+		memcpy(path + SECSHR_PARENT_DIR_LEN(dist_len) + 1, GTMSECSHR_EXECUTABLE, STRLEN(GTMSECSHR_EXECUTABLE));
+-+		path_len = SECSHR_PARENT_DIR_LEN(dist_len) + 1 + STRLEN(GTMSECSHR_EXECUTABLE);
+- 		assertpro(YDB_PATH_MAX > path_len);
+- 		path[path_len] = '\0';
+- 		if (-1 == Stat(path, &stat_buf))
