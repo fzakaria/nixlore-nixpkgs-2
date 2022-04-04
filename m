@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "MarcelRobitaille" <MarcelRobitaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Start decoupling X and graphics support with `videoDrivers`
-Date: Sat, 02 Apr 2022 00:16:25 +0000
-Message-ID: <153808.c1086425861@nixpkgs.nixlore.dev>
-In-Reply-To: <153808@nixpkgs.nixlore.dev>
-References: <153808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-motd: 0.1.1 -> 0.2.1
+Date: Mon, 04 Apr 2022 05:34:34 +0000
+Message-ID: <153860.c1087135511@nixpkgs.nixlore.dev>
+In-Reply-To: <153860@nixpkgs.nixlore.dev>
+References: <153860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153808#issuecomment-1086425861
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153860#issuecomment-1087135511
+X-GitHub-Login: MarcelRobitaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am fine with such an incremental plan, but it would good to get @jonringer's thoughts here. I don't know much usual overflowing strong opinions with this :)
+This should be fixed in 0.2.1
