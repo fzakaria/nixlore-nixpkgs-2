@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bctoolbox: 5.1.12 -> 5.1.17
-Date: Mon, 04 Apr 2022 05:41:54 +0000
-Message-ID: <167135.patch.226f12b555d2@nixpkgs.nixlore.dev>
-In-Reply-To: <167135@nixpkgs.nixlore.dev>
-References: <167135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CompressRawZlib: 2.101 -> 2.103
+Date: Mon, 04 Apr 2022 05:45:22 +0000
+Message-ID: <167080.c1087140366@nixpkgs.nixlore.dev>
+In-Reply-To: <167080@nixpkgs.nixlore.dev>
+References: <167080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167135/commits/226f12b555d2bfcddf2d6b01229ed9eae39c9050
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167080#issuecomment-1087140366
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/bctoolbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/bctoolbox/default.nix b/pkgs/development/libraries/bctoolbox/default.nix
-index 869f38622418..d18975266462 100644
---- a/pkgs/development/libraries/bctoolbox/default.nix
-+++ b/pkgs/development/libraries/bctoolbox/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bctoolbox";
--  version = "5.1.12";
-+  version = "5.1.17";
- 
-   nativeBuildInputs = [ cmake bcunit ];
-   buildInputs = [ mbedtls ];
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     group = "BC";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-tmZ1XC8z4NUww58pvvqxZifOxFNXSrEBMY2biCJ55XM=";
-+    sha256 = "sha256-p1rpFFMCYG/c35lqQT673j/Uicxe+PLhaktQfM6uF8Y=";
-   };
- 
-   # Do not build static libraries
+I haven't noticed any regressions on Hydra from that on 21.11.
