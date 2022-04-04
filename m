@@ -1,70 +1,34 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] ethminer: fix cuda11 support
-Date: Mon, 04 Apr 2022 22:58:57 +0000
-Message-ID: <167250.patch.be32f3d54bc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] gpu-screen-recorder{,-gtk}: only build with cuda10
+Date: Mon, 04 Apr 2022 22:58:58 +0000
+Message-ID: <167250.patch.3655e56e5832@nixpkgs.nixlore.dev>
 In-Reply-To: <167250@nixpkgs.nixlore.dev>
 References: <167250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167250/commits/be32f3d54bc79eb408cd4561c40e80c0c8134605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167250/commits/3655e56e5832c447adfc40d13b180912f5957a79
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cuda11 removes support for compute_30
-cosmetic changes: move postPatch and patches closer to src
 ---
- pkgs/tools/misc/ethminer/default.nix | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/ethminer/default.nix b/pkgs/tools/misc/ethminer/default.nix
-index ce68e9f82098..32d1c5500b80 100644
---- a/pkgs/tools/misc/ethminer/default.nix
-+++ b/pkgs/tools/misc/ethminer/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch,
-   fetchFromGitHub,
-   opencl-headers,
-   cmake,
-@@ -31,6 +32,21 @@ stdenv.mkDerivation rec {
-       fetchSubmodules = true;
-     };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 10f279a55b07..5d0aa0d6533b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26406,7 +26406,10 @@ with pkgs;
  
-+  patches = [
-+    # global context library is separated from libethash
-+    ./add-global-context.patch
-+
-+    # CUDA 11 no longer support SM30
-+    (fetchpatch {
-+      url = "https://github.com/ethereum-mining/ethminer/commit/dae359dff28f376d4ce7ddfbd651dcd34d6dad8f.patch";
-+      hash = "sha256-CJGKc0rXOcKDX1u5VBzc8gyBi1Me9CNATfQzKViqtAA=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    sed -i 's/_lib_static//' libpoolprotocols/CMakeLists.txt
-+  '';
-+
-   # NOTE: dbus is broken
-   cmakeFlags = [
-     "-DHUNTER_ENABLED=OFF"
-@@ -64,15 +80,6 @@ stdenv.mkDerivation rec {
-     cudatoolkit
-   ];
+   gpsprune = callPackage ../applications/misc/gpsprune { };
  
--  patches = [
--    # global context library is separated from libethash
--    ./add-global-context.patch
--  ];
--
--  preConfigure = ''
--    sed -i 's/_lib_static//' libpoolprotocols/CMakeLists.txt
--  '';
--
-   postInstall = ''
-     wrapProgram $out/bin/ethminer --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib
-   '';
+-  gpu-screen-recorder = callPackage ../applications/video/gpu-screen-recorder { };
++  gpu-screen-recorder = callPackage ../applications/video/gpu-screen-recorder {
++    # rm me as soon as this package gains the support for cuda 11
++    cudatoolkit = cudatoolkit_10;
++  };
+ 
+   gpu-screen-recorder-gtk = callPackage ../applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix { };
+ 
