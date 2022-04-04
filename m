@@ -1,23 +1,22 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s-tui: 1.0.1 -> 1.1.3
-Date: Mon, 04 Apr 2022 06:31:34 +0000
-Message-ID: <165937.rc841402888@nixpkgs.nixlore.dev>
-In-Reply-To: <165937.rc841374895@nixpkgs.nixlore.dev>
-References: <165937@nixpkgs.nixlore.dev> <165937.rc841374895@nixpkgs.nixlore.dev>
+Subject: Re: Cross compiling Python `libgpiod` for Raspberry Pi fails
+Date: Mon, 04 Apr 2022 07:36:31 +0000
+Message-ID: <166049.c1087217005@nixpkgs.nixlore.dev>
+In-Reply-To: <166049@nixpkgs.nixlore.dev>
+References: <166049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165937#discussion_r841402888
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166049#issuecomment-1087217005
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/s-tui/default.nix b/pkgs/tools/system/s-tui/default.nix
-> @@ -1,25 +1,36 @@
-> -{ lib, python3Packages }:
-> +{ lib
-> +, stdenv
-> +, python3Packages
-> +, runCommand
+Annoyingly, just adding `python3` to nativeBuildInputs doesn't fix this.
 
-Oops, thanks.
+Looks like the armv6 python is on path somehow..
+```
+configure:19281: checking for a Python interpreter with version >= 3.0
+configure:19299: python -c import sys # split strings by '.' and convert to numeric. Append some zeros # because we need at least 4 digits for the hex conversion. # map returns an iterator in Python 3.0 and a list in 2.x minver = list(map(int, '3.0'.split('.'))) + [0, 0, 0] minverhex = 0 # xrange is not present in Python 3.0 and range returns an iterator for i in list(range(0, 4)): minverhex = (minverhex << 8) + minver[i] sys.exit(sys.hexversion < minverhex)
+./configure: line 19300: /nix/store/ka3chzpwx7xqpqfj1586zlva124xybnr-python3-armv6l-unknown-linux-gnueabihf-3.9.10/bin/python: cannot execute binary file: Exec format error
+```
