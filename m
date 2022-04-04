@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.numba: added optional CUDA support
-Date: Mon, 04 Apr 2022 16:48:29 +0000
-Message-ID: <167194.c1087784668@nixpkgs.nixlore.dev>
-In-Reply-To: <167194@nixpkgs.nixlore.dev>
-References: <167194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scsh: Update to latest head, unbreaking the build
+Date: Mon, 04 Apr 2022 16:50:42 +0000
+Message-ID: <167201.r930682644@nixpkgs.nixlore.dev>
+In-Reply-To: <167201@nixpkgs.nixlore.dev>
+References: <167201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167194#issuecomment-1087784668
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167201#pullrequestreview-930682644
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just one remark. Why pick the tensorflow_compat set of packages? Any specific reason? Did it not function otherwise?
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
