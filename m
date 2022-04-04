@@ -1,17 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.google-re2: 0.2.20220201 -> 0.2.20220401
-Date: Mon, 04 Apr 2022 08:16:30 +0000
-Message-ID: <166787.c1087253373@nixpkgs.nixlore.dev>
-In-Reply-To: <166787@nixpkgs.nixlore.dev>
-References: <166787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pikepdf: 5.0.1 -> 5.1.1
+Date: Mon, 04 Apr 2022 08:17:10 +0000
+Message-ID: <166999.merged.1649060230@nixpkgs.nixlore.dev>
+In-Reply-To: <166999@nixpkgs.nixlore.dev>
+References: <166999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166787#issuecomment-1087253373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166999
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it important we synchronize this with https://github.com/NixOS/nixpkgs/pull/166903?
-
-I'm not sure but it looks that way.
+Merged into master as c00d9ed0bd16788fdb0109f354753300d9b75c41.
