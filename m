@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_[staging]_linux.stdenv:_gcc=5F10_=E2=86=92_gcc?= =?utf-8?q?=5F11?=
-Date: Mon, 04 Apr 2022 04:28:11 +0000
-Message-ID: <165732.c1087102424@nixpkgs.nixlore.dev>
-In-Reply-To: <165732@nixpkgs.nixlore.dev>
-References: <165732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rPackages: Disable stackprotector on aarch64-darwin
+Date: Mon, 04 Apr 2022 04:39:45 +0000
+Message-ID: <165765.c1087108593@nixpkgs.nixlore.dev>
+In-Reply-To: <165765@nixpkgs.nixlore.dev>
+References: <165765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165732#issuecomment-1087102424
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165765#issuecomment-1087108593
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was able to reproduce locally on current staging ( c9154e5e14918154579fd767b4098eb213c97c5f ), investigating the cause and possible fixes.
+I don't have an M1 so hard to test this, strikes me as perhaps something that should be fixed in stdenv rather than here if M1s just don't work with the stack protector? Also bit surprised nloptr requires additional requirements, the builds for aarch64-linux and x86_64-linux are fine without.
