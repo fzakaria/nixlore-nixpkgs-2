@@ -1,65 +1,176 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gramps: 5.1.4 -> 5.1.5
-Date: Mon, 04 Apr 2022 20:52:53 +0000
-Message-ID: <167234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gramps: 5.1.4 -> 5.1.5
+Date: Mon, 04 Apr 2022 20:52:54 +0000
+Message-ID: <167234.patch.16a293e2120b@nixpkgs.nixlore.dev>
+In-Reply-To: <167234@nixpkgs.nixlore.dev>
+References: <167234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167234/commits/16a293e2120b392b14127140d9e03592d91aeb8d
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump gramps to `5.1.5`
-
 migrate from depricated pythonPath
-clarify license (https://www.gramps-project.org/wiki/index.php/Project_License)
+clarify license
 added changelog
-added myself as a maintainer
-
-As a note the tests seem to take quite a while (although I'm on a machine with weak single threadded performance and the tests just run in 1 thread)
-They have added a lot more tests though
-
-Also the previous tests didn't work when I built it and they doubled the test count
-
-before:
-```
-Ran 11339 tests in 72.272s
-
-FAILED (failures=40, errors=92)
-```
-after:
-```
-Ran 21924 tests in 516.467s
-
-OK (skipped=55)
-```
-![image](https://user-images.githubusercontent.com/9866621/161630227-73c6f565-ad68-407b-9346-f2e4de58d462.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167234
-base-commit: 287131c409bcb8fb53c401ed028815c3e20b6b39
+ pkgs/applications/misc/gramps/default.nix | 117 +++++++++++++---------
+ pkgs/top-level/all-packages.nix           |   4 +-
+ 2 files changed, 71 insertions(+), 50 deletions(-)
+
+diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
+index 7365d297e3b8..88d5b30c1541 100644
+--- a/pkgs/applications/misc/gramps/default.nix
++++ b/pkgs/applications/misc/gramps/default.nix
+@@ -1,16 +1,57 @@
+-{ lib, fetchFromGitHub, gtk3, pythonPackages, intltool, gexiv2,
+-  pango, gobject-introspection, wrapGAppsHook, gettext,
+-# Optional packages:
+- enableOSM ? true, osm-gps-map, glib-networking,
+- enableGraphviz ? true, graphviz,
+- enableGhostscript ? true, ghostscript
+- }:
++{ lib
++, fetchFromGitHub
++, gtk3
++, buildPythonApplication
++, intltool
++, gexiv2
++, pango
++, gobject-introspection
++, wrapGAppsHook
++, gettext
++, glibcLocales
++, fetchpatch
++  # optional packages:
++, enableOSM ? true
++, osm-gps-map
++, glib-networking
++, enableGraphviz ? true
++, graphviz
++, enableGhostscript ? true
++, ghostscript
++# python packages
++, bsddb3
++, PyICU
++, pygobject3
++, pycairo
++# python test packages
++, jsonschema
++, lxml
++, mock
++}:
+ 
+-let
+-  inherit (pythonPackages) python buildPythonApplication;
+-in buildPythonApplication rec {
+-  version = "5.1.4";
++buildPythonApplication rec {
+   pname = "gramps";
++  version = "5.1.5";
++
++  src = fetchFromGitHub {
++    owner = "gramps-project";
++    repo = "gramps";
++    rev = "v${version}";
++    sha256 = "sha256-j5wRnu9cDiLXDEiXtT6EfpsNjJRBgzKfl89OuIYAdm0=";
++  };
++
++  patches = [
++    # fix for running tests with a temporary home - remove next release
++    # https://gramps-project.org/bugs/view.php?id=12577
++    (fetchpatch {
++      url = "https://github.com/gramps-project/gramps/commit/1e95d8a6b5193d655d8caec1e6ab13628ad123db.patch";
++      sha256 = "sha256-2riWB13Yl+tk9+Tuo0YDLoxY2Rc0xrJKfb+ZU7Puzxk=";
++    })
++  ];
++
++  # https://github.com/NixOS/nixpkgs/issues/149812
++  # https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks-gobject-introspection
++  strictDeps = false;
+ 
+   nativeBuildInputs = [ wrapGAppsHook intltool gettext ];
+   buildInputs = [ gtk3 gobject-introspection pango gexiv2 ]
+@@ -21,47 +62,29 @@ in buildPythonApplication rec {
+     # Ghostscript support
+     ++ lib.optional enableGhostscript ghostscript
+   ;
++  propagatedBuildInputs = [ bsddb3 PyICU pygobject3 pycairo ];
++  checkInputs = [ glibcLocales jsonschema lxml mock ];
+ 
+-  src = fetchFromGitHub {
+-    owner = "gramps-project";
+-    repo = "gramps";
+-    rev = "v${version}";
+-    sha256 = "00358nzyw686ypqv45imc5k9frcqnhla0hpx9ynna3iy6iz5006x";
+-  };
+-
+-  pythonPath = with pythonPackages; [ bsddb3 PyICU pygobject3 pycairo ];
+-
+-  # Same installPhase as in buildPythonApplication but without --old-and-unmanageble
+-  # install flag.
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p "$out/lib/${python.libPrefix}/site-packages"
+-
+-    export PYTHONPATH="$out/lib/${python.libPrefix}/site-packages:$PYTHONPATH"
+-
+-    ${python}/bin/${python.executable} setup.py install \
+-      --install-lib=$out/lib/${python.libPrefix}/site-packages \
+-      --prefix="$out"
+-
+-    eapth="$out/lib/${python.libPrefix}"/site-packages/easy-install.pth
+-    if [ -e "$eapth" ]; then
+-        # move colliding easy_install.pth to specifically named one
+-        mv "$eapth" $(dirname "$eapth")/${pname}-${version}.pth
+-    fi
+-
+-    rm -f "$out/lib/${python.libPrefix}"/site-packages/site.py*
+-
+-    runHook postInstall
++  preCheck = ''
++    # $HOME must be prefixed with $TMPDIR in order to skip a specific test
++    # https://github.com/gramps-project/gramps/pull/1347
++    export HOME="$(mktemp -d)"
+   '';
+ 
+-  # https://github.com/NixOS/nixpkgs/issues/149812
+-  # https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks-gobject-introspection
+-  strictDeps = false;
++  doCheck = true;
+ 
+   meta = with lib; {
+-    description = "Genealogy software";
+     homepage = "https://gramps-project.org";
+-    license = licenses.gpl2;
++    changelog = "https://github.com/gramps-project/gramps/blob/v${version}/ChangeLog";
++    description = "Genealogy software";
++    longDescription = ''
++      Every person has their own story but they are also part of a collective
++      family history. Gramps gives you the ability to record the many details of
++      an individual's life as well as the complex relationships between various
++      people, places and events. All of your research is kept organized,
++      searchable and as precise as you need it to be.
++    '';
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ jk ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 89a75938c830..9a579ca4691f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29069,9 +29069,7 @@ with pkgs;
+ 
+   gphoto2fs = callPackage ../applications/misc/gphoto2/gphotofs.nix { };
+ 
+-  gramps = callPackage ../applications/misc/gramps {
+-        pythonPackages = python3Packages;
+-  };
++  gramps = python3.pkgs.callPackage ../applications/misc/gramps { };
+ 
+   graphicsmagick = callPackage ../applications/graphics/graphicsmagick { };
+   graphicsmagick_q16 = graphicsmagick.override { quantumdepth = 16; };
