@@ -1,41 +1,278 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] grub legacy: remove
-Date: Mon, 04 Apr 2022 17:05:59 +0000
-Message-ID: <167204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] grub1: remove
+Date: Mon, 04 Apr 2022 17:06:00 +0000
+Message-ID: <167204.patch.4233784810b6@nixpkgs.nixlore.dev>
+In-Reply-To: <167204@nixpkgs.nixlore.dev>
+References: <167204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167204/commits/4233784810b63d58c8c3e9d27c962445ae310fb1
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-It's been a while, maybe now is finally the time to get rid of this?
-
-If you're still using this and _need_ it, please tell me why.
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167204
-base-commit: 45d2bbcf6498830dcc0d34b152189d379b9c4537
+ pkgs/tools/misc/grub/buggybios.patch   | 11 ----
+ pkgs/tools/misc/grub/default.nix       | 40 ---------------
+ pkgs/tools/misc/grub/grub1.patches.nix | 34 -------------
+ pkgs/tools/misc/grub/grub1.patches.sh  | 70 --------------------------
+ pkgs/tools/misc/grub/symlink.patch     | 37 --------------
+ pkgs/top-level/aliases.nix             |  1 +
+ pkgs/top-level/all-packages.nix        |  4 --
+ 7 files changed, 1 insertion(+), 196 deletions(-)
+ delete mode 100644 pkgs/tools/misc/grub/buggybios.patch
+ delete mode 100644 pkgs/tools/misc/grub/default.nix
+ delete mode 100644 pkgs/tools/misc/grub/grub1.patches.nix
+ delete mode 100755 pkgs/tools/misc/grub/grub1.patches.sh
+ delete mode 100644 pkgs/tools/misc/grub/symlink.patch
+
+diff --git a/pkgs/tools/misc/grub/buggybios.patch b/pkgs/tools/misc/grub/buggybios.patch
+deleted file mode 100644
+index 1453a8adaa00..000000000000
+--- a/pkgs/tools/misc/grub/buggybios.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-Taken from: http://savannah.gnu.org/bugs/?func=detailitem&item_id=10433
+---- grub-0.95.orig/stage2/bios.c 2004-03-27 17:34:04.000000000 +0100
+-+++ grub-0.95/stage2/bios.c 2005-03-02 01:02:29.192582200 +0100
+-@@ -147,6 +147,7 @@
+-   grub_memset (&cdrp, 0, sizeof (cdrp));
+-   cdrp.size = sizeof (cdrp) - sizeof (cdrp.dummy);
+-   err = biosdisk_int13_extensions (0x4B01, drive, &cdrp);
+-+  err = 0; /* really ugly hack to circumvent faulty BIOS versions like Acer 292LMi */
+-   if (! err && cdrp.drive_no == drive)
+-     {
+-        if ((cdrp.media_type & 0x0F) == 0)
+diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
+deleted file mode 100644
+index bf66a467620d..000000000000
+--- a/pkgs/tools/misc/grub/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, texinfo, buggyBiosCDSupport ? true }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "grub";
+-  version = "0.97-73";
+-
+-  src = fetchurl {
+-    url = "https://alpha.gnu.org/gnu/grub/grub-${lib.versions.majorMinor version}.tar.gz";
+-    sha256 = "02r6b52r0nsp6ryqfiqchnl7r1d9smm80sqx24494gmx5p8ia7af";
+-  };
+-
+-  patches = [
+-    # Properly handle the case of symlinks such as
+-    # /dev/disk/by-label/bla.  The symlink resolution code in
+-    # grub-install isn't smart enough.
+-    ./symlink.patch
+-  ]
+-  ++ (lib.optional buggyBiosCDSupport ./buggybios.patch)
+-  ++ map fetchurl (import ./grub1.patches.nix)
+-  ;
+-
+-  preConfigure = ''
+-    substituteInPlace ./configure.ac --replace 'AC_PREREQ(2.61)' 'AC_PREREQ(2.64)'
+-  '';
+-
+-  # autoreconfHook required for the splashimage patch.
+-  nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs = [ texinfo ];
+-
+-  hardeningDisable = [ "format" "stackprotector" ];
+-
+-  passthru.grubTarget = "";
+-
+-  meta = with lib; {
+-    homepage = "https://www.gnu.org/software/grub";
+-    description = "GRand Unified Bootloader";
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/tools/misc/grub/grub1.patches.nix b/pkgs/tools/misc/grub/grub1.patches.nix
+deleted file mode 100644
+index 5ee8722b5eca..000000000000
+--- a/pkgs/tools/misc/grub/grub1.patches.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-# Generated by grub1-patches.sh
+-let
+-  prefix = "https://salsa.debian.org/grub-team/grub-legacy/raw/1dad5507d74ef97fdd3c6cf2a028084f6f2850c3/debian/patches";
+-in
+-[
+-{ url = "${prefix}/snapshot.patch"; sha256 = "0ixymrn5w1dq0kkxnzdjwwvhjchgyrlivfvnrfncxcv30v84xzna"; }
+-{ url = "${prefix}/menu.lst_gnu-hurd.patch"; sha256 = "0mz8dvgmxlyrl28dza1ncfq1xipihxgymw4aw688bgg7xxmw7jbs"; }
+-{ url = "${prefix}/graphics.patch"; sha256 = "1v9kp832f3rhncfdrd28djhw0zfrznfmiadch33mclnkcxprcqcs"; }
+-{ url = "${prefix}/raid.patch"; sha256 = "0cq6dz5s7m48g76frvbf296bv4pvqkxqcbydsvs43ymqdsary7hj"; }
+-{ url = "${prefix}/raid_cciss.patch"; sha256 = "0sy5xvzjsllgbn26nykkq4b69lp1fcwjkjs2kmxq38sk3dzadjfl"; }
+-{ url = "${prefix}/xfs_freeze.patch"; sha256 = "1wqgj8ar4x4zwa37bj4a7kldiz5v92msigy3cv879nnk6sz4rmhg"; }
+-{ url = "${prefix}/2gb_limit.patch"; sha256 = "06f9lfl4va3alz87wzli0df5ay0xxlqj2akr2dcay6jr27z6ks29"; }
+-{ url = "${prefix}/grub-special_device_names.patch"; sha256 = "098608xh20sqdjqf42fm2z23r8xd9ify1v0vmy1j9qhrhk3g9qyz"; }
+-{ url = "${prefix}/grub-xvd_drives.patch"; sha256 = "13k0m1c1w5d1d4qd1bshjc8kp7qba4agk2j64gb7mg8vfzjd35bj"; }
+-{ url = "${prefix}/initrd_max_address.patch"; sha256 = "05q90rxdnyncpanhbkrknshkk7g8ff4v8fpk7wj4sg8666d9llg3"; }
+-{ url = "${prefix}/splashimage_help.patch"; sha256 = "1lj3xh56wf1pdcf0fg585vmggrz7qqfzbhg91qv0rf4snf3ybfvr"; }
+-{ url = "${prefix}/grub-install_addsyncs.patch"; sha256 = "1dzcpxi806kw3j8mx4amyy4ibc0ir3qhqyyyxz3w43741p351r65"; }
+-{ url = "${prefix}/grub-install_regexp.patch"; sha256 = "0ph9lb63x858019c25aa3fpsm8rzn00ad8fp88yqqvq0xq2jxq69"; }
+-{ url = "${prefix}/grub-install_aoe_support.patch"; sha256 = "19szmvg13h2hhijrwbgdszldg26iz7vjnagvajxb7nav7vca6k3n"; }
+-{ url = "${prefix}/grub-install_xvd.patch"; sha256 = "1cgh731nhs0chj2r2dzh5dcfj5xmap34i3fk0i0aq59j83cwflgz"; }
+-{ url = "${prefix}/geometry-26kernel.patch"; sha256 = "01vka7jrxrwlj9m1d6schygyh964a3k1rdrm3j9x910xkz74i13n"; }
+-{ url = "${prefix}/print_func.patch"; sha256 = "0dvrcy1i58fgrv2x1qniqfr5az9b834hm5l94k0cy8ii2nfvk27g"; }
+-{ url = "${prefix}/mprotect.patch"; sha256 = "0ahgnhgw2b86j024ajs6m3h2fy2shqdssjzz0ahk8ny9f4mnvns6"; }
+-{ url = "${prefix}/savedefault.patch"; sha256 = "1l6x1s9mxkrf3k4j9dpg7qhvrk816vs70sw073iiisvqspnrz2j3"; }
+-{ url = "${prefix}/find-grub-dir.patch"; sha256 = "1vkgig4dylji03jflwikhap87lz8l470ck1bhmcy8jh0slg6ndbf"; }
+-{ url = "${prefix}/intelmac.patch"; sha256 = "04l9mk9xm9ml8vdlpbv3qbj7gbaa0g5k4dl7xp8wm7kmqwxd9l3m"; }
+-{ url = "${prefix}/crossreference_manpages.patch"; sha256 = "0kd12ck4s4bg414fmllgvq8n4b58i3kgdhmcx6riaz43gg2g2b9p"; }
+-{ url = "${prefix}/ext3_256byte_inode.patch"; sha256 = "0ay9svbdj7mw8p1ld0iiryg6nhd9hc1xpmr9rqg9990xzmg2h4pi"; }
+-{ url = "${prefix}/objcopy-absolute.patch"; sha256 = "0hkmicjli7bsmc56kr40ls21v6x3yd188xpwc08dvqxnb0763077"; }
+-{ url = "${prefix}/no-reorder-functions.patch"; sha256 = "0gmv0nzkqim2901hd0an90kwnr83155qp2zjp52biznad2p415gw"; }
+-{ url = "${prefix}/modern-automake.patch"; sha256 = "08l3y6cbk6gfj63kpqlpzrlain7nmvki7jjjxq86n7himj078znj"; }
+-{ url = "${prefix}/no-combine-stack-adjustments.patch"; sha256 = "0h4di8zja0rg45rs02x9qm8q1vxly1bcl6ms08wgdl5ywn6849nr"; }
+-{ url = "${prefix}/no-pie.patch"; sha256 = "0kshdsclza7lsd31apd28qq04arv42nd6wsj2v6q6jx7f8bgdaqw"; }
+-]
+diff --git a/pkgs/tools/misc/grub/grub1.patches.sh b/pkgs/tools/misc/grub/grub1.patches.sh
+deleted file mode 100755
+index a7db25afb64f..000000000000
+--- a/pkgs/tools/misc/grub/grub1.patches.sh
++++ /dev/null
+@@ -1,70 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -p nix -i bash --pure
+-
+-# Does like `maintainers/scripts/debian-patches.sh`, but specialized for
+-# grub1 patches, and using the new salsa service.
+-
+-# Most common usage: `pkgs/tools/misc/grub/grub1.patches.sh pkgs/tools/misc/grub/grub1.patches.nix`
+-# That is, after updating the script with the new list from the series file,
+-# removing (by commenting) patches as required.
+-
+-set -e
+-set -u
+-
+-# https://salsa.debian.org/grub-team/grub-legacy/tree/master/debian/patches
+-SERIES=(
+-    snapshot.patch
+-    menu.lst_gnu-hurd.patch
+-    graphics.patch
+-    raid.patch
+-    raid_cciss.patch
+-    xfs_freeze.patch
+-    2gb_limit.patch
+-    grub-special_device_names.patch
+-    grub-xvd_drives.patch
+-    initrd_max_address.patch
+-    splashimage_help.patch
+-    grub-install_addsyncs.patch
+-    grub-install_regexp.patch
+-    grub-install_aoe_support.patch
+-    grub-install_xvd.patch
+-    geometry-26kernel.patch
+-    print_func.patch
+-    mprotect.patch
+-    savedefault.patch
+-    find-grub-dir.patch
+-    intelmac.patch
+-    crossreference_manpages.patch
+-    ext3_256byte_inode.patch
+-    # Breaks on NixOS.
+-    #use_grub-probe_in_grub-install.patch
+-    objcopy-absolute.patch
+-    no-reorder-functions.patch
+-
+-    # We aren't building amd64 binaries, see #244498
+-    #fix_amd64_compile.patch
+-    modern-automake.patch
+-    no-combine-stack-adjustments.patch
+-    no-pie.patch
+-)
+-
+-# Revision mapping to current tip of the 0.97-73 branch.
+-rev="1dad5507d74ef97fdd3c6cf2a028084f6f2850c3"
+-prefix="https://salsa.debian.org/grub-team/grub-legacy/raw/${rev}/debian/patches"
+-FILE="$1"
+-shift
+-
+-cat <<EOF > "$FILE"
+-# Generated by grub1-patches.sh
+-let
+-  prefix = "${prefix}";
+-in
+-[
+-EOF
+-
+-for PATCH in "${SERIES[@]}"; do
+-    URL="$prefix/$PATCH"
+-    HASH="$(nix-prefetch-url "$URL")"
+-    echo "{ url = \"\${prefix}/$PATCH\"; sha256 = \"$HASH\"; }" >> "$FILE"
+-done
+-echo "]" >> "$FILE"
+diff --git a/pkgs/tools/misc/grub/symlink.patch b/pkgs/tools/misc/grub/symlink.patch
+deleted file mode 100644
+index ac38be046188..000000000000
+--- a/pkgs/tools/misc/grub/symlink.patch
++++ /dev/null
+@@ -1,37 +0,0 @@
+-diff -rc grub-0.97-orig/util/grub-install.in grub-0.97/util/grub-install.in
+-*** grub-0.97-orig/util/grub-install.in	2008-09-18 11:32:13.000000000 +0200
+---- grub-0.97/util/grub-install.in	2008-09-18 11:36:40.000000000 +0200
+-***************
+-*** 194,217 ****
+-  # Usage: resolve_symlink file
+-  # Find the real file/device that file points at
+-  resolve_symlink () {
+-! 	tmp_fname=$1
+-! 	# Resolve symlinks
+-! 	while test -L $tmp_fname; do
+-! 		tmp_new_fname=`ls -al $tmp_fname | sed -n 's%.*-> \(.*\)%\1%p'`
+-! 		if test -z "$tmp_new_fname"; then
+-! 			echo "Unrecognized ls output" 2>&1
+-! 			exit 1
+-! 		fi
+-! 
+-! 		# Convert relative symlinks
+-! 		case $tmp_new_fname in
+-! 			/*) tmp_fname="$tmp_new_fname"
+-! 			;;
+-! 			*) tmp_fname="`echo $tmp_fname | sed 's%/[^/]*$%%'`/$tmp_new_fname"
+-! 			;;
+-! 		esac
+-! 	done
+-! 	echo "$tmp_fname"
+-  }
+-  
+-  # Usage: find_device file
+---- 194,200 ----
+-  # Usage: resolve_symlink file
+-  # Find the real file/device that file points at
+-  resolve_symlink () {
+-! 	readlink -f $1
+-  }
+-  
+-  # Usage: find_device file
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c22d2e9f65cd..08622c30e6da 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -648,6 +648,7 @@ mapAliases ({
+   gr-osmosdr = gnuradio3_7.pkgs.osmosdr; # Added 2019-05-27, changed 2020-10-16
+   gr-rds = gnuradio3_7.pkgs.rds; # Added 2019-05-27, changed 2020-10-16
+   grub2_full = grub2; # Added 2022-11-18
++  grub = throw "grub1 was removed after not being maintained upstream for a decade. Please switch to another bootloader"; # Added 2023-04-11
+   grv = throw "grv has been dropped due to the lack of maintenance from upstream since 2019"; # Added 2022-06-01
+   gsettings_desktop_schemas = throw "'gsettings_desktop_schemas' has been renamed to/replaced by 'gsettings-desktop-schemas'"; # Converted to throw 2022-02-22
+   gsl_1 = throw "'gsl_1' has been renamed to/replaced by 'gsl'"; # Added 2022-11-19
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 95e9a31f694e..cf02c1ffca76 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8168,10 +8168,6 @@ with pkgs;
+ 
+   grpc-client-cli = callPackage ../development/tools/misc/grpc-client-cli { };
+ 
+-  grub = pkgsi686Linux.callPackage ../tools/misc/grub ({
+-    stdenv = overrideCC stdenv buildPackages.pkgsi686Linux.gcc6;
+-  } // (config.grub or {}));
+-
+   trustedGrub = pkgsi686Linux.callPackage ../tools/misc/grub/trusted.nix { };
+ 
+   trustedGrub-for-HP = pkgsi686Linux.callPackage ../tools/misc/grub/trusted.nix { for_HP_laptop = true; };
