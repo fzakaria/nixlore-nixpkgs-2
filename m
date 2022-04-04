@@ -1,17 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] emacsPackages.tree-sitter: fix grammar/native executor
-Date: Mon, 28 Mar 2022 14:08:10 +0000
-Message-ID: <150239.c1080700148@nixpkgs.nixlore.dev>
-In-Reply-To: <150239@nixpkgs.nixlore.dev>
-References: <150239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ethminer: only pull in cudatoolkit when needed
+Date: Mon, 04 Apr 2022 09:50:25 +0000
+Message-ID: <150446.merged.1649065825@nixpkgs.nixlore.dev>
+In-Reply-To: <150446@nixpkgs.nixlore.dev>
+References: <150446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150239#issuecomment-1080700148
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150446
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you add a passtrhu.updateScript, the bot will start using it.
-
-https://nixos.org/manual/nixpkgs/stable/#special-variables
+Merged into master as 966953354cd9c59f72e1b1748eb8d74c47815b5a.
