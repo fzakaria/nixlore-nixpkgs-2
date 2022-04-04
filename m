@@ -1,27 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/stage-1-systemd: Implement job scripts
-Date: Mon, 04 Apr 2022 10:49:07 +0000
-Message-ID: <167153.rc841604809@nixpkgs.nixlore.dev>
-In-Reply-To: <167153.rc841565644@nixpkgs.nixlore.dev>
-References: <167153@nixpkgs.nixlore.dev> <167153.rc841565644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 22.0.1 -> 22.0.2
+Date: Mon, 04 Apr 2022 11:13:18 +0000
+Message-ID: <167144.merged.1649070798@nixpkgs.nixlore.dev>
+In-Reply-To: <167144@nixpkgs.nixlore.dev>
+References: <167144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167153#discussion_r841604809
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167144
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
-> @@ -284,71 +284,107 @@ in rec {
-> [...]
-> +    })
-> +    (mkIf (config.postStop != "") rec {
-> +      jobScripts = makeJobScript "${name}-post-stop" config.postStop;
-> +      serviceConfig.ExecStopPost = jobScripts;
-> +    })
-> +  ];
-> +
-> +  };
-
-Done
+Merged into master as 1a069f4e72b179f07cef6178f85dfc15eed5e321.
