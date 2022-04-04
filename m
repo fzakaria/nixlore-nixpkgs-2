@@ -1,15 +1,24 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 112: openssh-8.8p1: 1 advisory [3.7]
-Date: Mon, 04 Apr 2022 08:18:57 +0000
-Message-ID: <166682.c1087256202@nixpkgs.nixlore.dev>
-In-Reply-To: <166682@nixpkgs.nixlore.dev>
-References: <166682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beekeeper-studio: 3.1.0 -> 3.3.8
+Date: Mon, 04 Apr 2022 08:21:24 +0000
+Message-ID: <167049.r929994559@nixpkgs.nixlore.dev>
+In-Reply-To: <167049@nixpkgs.nixlore.dev>
+References: <167049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166682#issuecomment-1087256202
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167049#pullrequestreview-929994559
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would leave 21.11 alone since this is a low-impact vulnerability.
+Approved.
+
+##### Reviewed points
+
+- [x] package version fits guidelines
+- [x] package build on x86_64
+- [x] executables tested on x86_64
+- [x] all depending packages build
+
+Reviewed-by: Alexnortung <Alexnortung@users.noreply.github.com>
