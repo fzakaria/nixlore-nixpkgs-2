@@ -1,432 +1,54 @@
 From: "Tomas Morstein" <nix@fooboo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] yottadb: move away from the (broken) gtmsecshr wrappers
-Date: Mon, 04 Apr 2022 18:51:59 +0000
-Message-ID: <167220.patch.fc1628c36e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] maintainers: fix sorting and structure post-rebase
+Date: Mon, 04 Apr 2022 18:52:00 +0000
+Message-ID: <167220.patch.34f95e91e5ba@nixpkgs.nixlore.dev>
 In-Reply-To: <167220@nixpkgs.nixlore.dev>
 References: <167220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167220/commits/fc1628c36e30d2d5ba5f5ea3e2e327b32d8edc64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167220/commits/34f95e91e5ba12dbdfd487110e8b1500aab1915e
 X-GitHub-Login: ztmr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/yottadb.nix            |  32 ++--
- nixos/tests/yottadb.nix                       |   8 +-
- .../yottadb/01-gtmsecshr-relocate.patch       | 177 ++++++++++++++++++
- pkgs/development/yottadb/default.nix          |  99 +++-------
- 4 files changed, 221 insertions(+), 95 deletions(-)
- create mode 100644 pkgs/development/yottadb/01-gtmsecshr-relocate.patch
+ maintainers/maintainer-list.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/programs/yottadb.nix b/nixos/modules/programs/yottadb.nix
-index 16eef1f8136e..f7d9368cc768 100644
---- a/nixos/modules/programs/yottadb.nix
-+++ b/nixos/modules/programs/yottadb.nix
-@@ -18,19 +18,23 @@ in {
-     in
-     mkIf cfg.enable {
-       environment.systemPackages = [ package ];
--      security.wrappers."${package.gtmsecshrSuidName}" = {
--        setuid = true;
--        owner = "root";
--        group = "${package.ydbGroup}";
--        permissions = "u+rx";
--        source = "${package}/${package.gtmsecshrSuidTargetRelative}";
--      };
--      security.wrappers."${package.gtmsecshrWrapperSuidName}" = {
--        setuid = true;
--        owner = "root";
--        group = "${package.ydbGroup}";
--        permissions = "a+rx";
--        source = "${package}/${package.gtmsecshrWrapperSuidTargetRelative}";
--      };
-+
-+      # boot.specialFileSystems.${package.ydbSecRunDir} = {
-+      #   fsType = "tmpfs";
-+      #   options = [ "nodev" "mode=755" "size=32M" ];
-+      # };
-+
-+      systemd.tmpfiles.rules = [
-+        # Create `gtmsrcshrdir` with the right permissions and ownership
-+        "d  ${package.ydbSecRunDir}/gtmsecshrdir 0500 root root"
-+
-+        # Copy `gtmsecshr` binary and set the right permissions and ownership
-+        "C+ ${package.ydbSecRunDir}/gtmsecshrdir/gtmsecshr - - - - ${package}/dist/gtmsecshr-real"
-+        "z  ${package.ydbSecRunDir}/gtmsecshrdir/gtmsecshr 4500 root root"
-+
-+        # Copy `gtmsecshr` *wrapper* binary and set the right permissions and ownership
-+        "C+ ${package.ydbSecRunDir}/gtmsecshr - - - - ${package}/dist/gtmsecshr-wrap"
-+        "z  ${package.ydbSecRunDir}/gtmsecshr 4555 root root"
-+      ];
-     };
- }
-diff --git a/nixos/tests/yottadb.nix b/nixos/tests/yottadb.nix
-index 9c17130acf37..8460470ce40e 100644
---- a/nixos/tests/yottadb.nix
-+++ b/nixos/tests/yottadb.nix
-@@ -53,8 +53,9 @@ in {
-     machine.succeed("yottadb -r checkProcName^ydbTest")
-     machine.succeed("yottadb -r writeDb^ydbTest")
- 
--    #machine.succeed("test $(stat -L -c %a $ydb_dist/gtmsecshrdir) -eq 500")
--    #machine.succeed("test $(stat -L -c %a $ydb_dist/utf8/gtmsecshrdir) -eq 500")
-+    machine.succeed("test $(stat -L -c %a ${pkgs.yottadb.ydbSecRunDir}/gtmsecshr) -eq 4555")
-+    machine.succeed("test $(stat -L -c %a ${pkgs.yottadb.ydbSecRunDir}/gtmsecshrdir) -eq 0500")
-+    machine.succeed("test $(stat -L -c %a ${pkgs.yottadb.ydbSecRunDir}/gtmsecshrdir/gtmsecshr) -eq 4500")
- 
-     def getSyslogTs():
-       _ts = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S.%f")
-@@ -63,7 +64,7 @@ in {
-       return _ts
- 
-     ts = getSyslogTs()
--    machine.succeed("$ydb_dist/gtmsecshr STOP")
-+    machine.succeed("${pkgs.yottadb.ydbSecRunDir}/gtmsecshr")
-     machine.fail("journalctl --no-pager -S '%s' -g 'E-SECSHR'" % ts)
-     machine.succeed("journalctl --no-pager -S '%s' -g 'I-GTMSECSHRDMNSTARTED'" % ts)
- 
-@@ -82,6 +83,7 @@ in {
- 
-     # NOTE: gtmsecshr blocks shutdown for some reason, and killing it
-     # makes the test vm shutdown faster...
-+    machine.succeed("${pkgs.yottadb.ydbSecRunDir}/gtmsecshr STOP")
-     machine.succeed("pkill gtmsecshr")
- 
-     machine.shutdown()
-diff --git a/pkgs/development/yottadb/01-gtmsecshr-relocate.patch b/pkgs/development/yottadb/01-gtmsecshr-relocate.patch
-new file mode 100644
-index 000000000000..b08c3afd447d
---- /dev/null
-+++ b/pkgs/development/yottadb/01-gtmsecshr-relocate.patch
-@@ -0,0 +1,177 @@
-+diff --git a/sr_unix/gtmsecshr.c b/sr_unix/gtmsecshr.c
-+index 331dd504..1fa6c569 100755
-+--- a/sr_unix/gtmsecshr.c
-++++ b/sr_unix/gtmsecshr.c
-+@@ -315,8 +315,8 @@ void gtmsecshr_init(char_ptr_t argv[], char **rundir, int *rundir_len)
-+ 	int		file_des, save_errno, len = 0;
-+ 	int		create_attempts = 0;
-+ 	int		secshr_sem;
-+-	int		semop_res, rndirln, modlen, ydbdistlen;
-+-	char		*name_ptr, *rndir, *tmp_ptr, ydbdist[YDB_PATH_MAX];
-++	int		semop_res, rndirln, modlen, parentdirlen;
-++	char		*name_ptr, *rndir, *tmp_ptr, parentdir[YDB_PATH_MAX];
-+ 	char		gtmsecshr_realpath[YDB_PATH_MAX];
-+ 	char		*path, *chrrv;
-+ 	pid_t		pid;
-+@@ -356,27 +356,31 @@ void gtmsecshr_init(char_ptr_t argv[], char **rundir, int *rundir_len)
-+ 			RTS_ERROR_LITERAL("Server 1"), process_id, ERR_GTMSECSHRNOARG0);
-+ 		gtmsecshr_exit(UNABLETODETERMINEPATH, FALSE);
-+ 	}
-+-	path = ydb_dist;
-+-	chrrv = realpath(path, ydbdist);
-++	/* NOTE: can we not do `realpath(ydb_dist)` directly, without `path`?
-++	 * The first argument is not supposed to be modified in any way and
-++	 * we're not using `path` anywhere else...
-++	 */
-++	path = ydb_dist;  /* ydb_dist is GBLREF */
-++	chrrv = realpath(SECSHR_PARENT_DIR(path), parentdir);
-+ 	if (NULL != chrrv)
-+ 	{
-+-		ydbdistlen = STRLEN(ydbdist);
-++		parentdirlen = STRLEN(parentdir);
-+ 		/* Now compute the length of the string "$ydb_dist/gtmsecshrdir/gtmsecshr" */
-+-		if (SIZEOF(ydbdist) >= (ydbdistlen + STR_LIT_LEN(GTMSECSHR_DIR_SUFFIX) + 1 + SIZEOF(GTMSECSHR_EXECUTABLE)))
-++		if (SIZEOF(parentdir) >= (parentdirlen + STR_LIT_LEN(GTMSECSHR_DIR_SUFFIX) + 1 + SIZEOF(GTMSECSHR_EXECUTABLE)))
-+ 		{
-+-			tmp_ptr = ydbdist + ydbdistlen;
-++			tmp_ptr = parentdir + parentdirlen;
-+ 			memcpy(tmp_ptr, GTMSECSHR_DIR_SUFFIX, STR_LIT_LEN(GTMSECSHR_DIR_SUFFIX));
-+ 			tmp_ptr += STR_LIT_LEN(GTMSECSHR_DIR_SUFFIX);
-+ 			*tmp_ptr++ = '/';
-+ 			memcpy(tmp_ptr, GTMSECSHR_EXECUTABLE, STR_LIT_LEN(GTMSECSHR_EXECUTABLE));
-+ 			tmp_ptr += STR_LIT_LEN(GTMSECSHR_EXECUTABLE);
-+ 			*tmp_ptr = '\0';
-+-			ydbdistlen = tmp_ptr - ydbdist;
-++			parentdirlen = tmp_ptr - parentdir;
-+ 		} else
-+-			ydbdistlen = 0;
-++			parentdirlen = 0;
-+ 	} else
-+-		ydbdistlen = 0;
-+-	if ((rndirln != ydbdistlen) || (0 != memcmp(rndir, ydbdist, rndirln)))
-++		parentdirlen = 0;
-++	if ((rndirln != parentdirlen) || (0 != memcmp(rndir, parentdir, rndirln)))
-+ 	{
-+ 		send_msg_csa(CSA_ARG(NULL) VARLSTCNT(6) ERR_GTMSECSHRSTART, 3,
-+ 			RTS_ERROR_LITERAL("Server 2"), process_id, ERR_GTMSECSHRBADDIR);
-+@@ -386,12 +390,12 @@ void gtmsecshr_init(char_ptr_t argv[], char **rundir, int *rundir_len)
-+ 	/* Take off the "/gtmsecshr" suffix (leaves "$ydb_dist/gtmsecshrdir") and use this to compare current working directory */
-+ 	rndirln -= SIZEOF(GTMSECSHR_EXECUTABLE); /* SIZEOF includes 1 for trailing null byte but we use that for leading '/') */
-+ 	rndir[rndirln] = '\0';			/* Terminate directory string (executable/dir name already checked) */
-+-	chrrv = getcwd(ydbdist, YDB_PATH_MAX);	/* Use ydbdist 'cause it's convenient */
-++	chrrv = getcwd(parentdir, YDB_PATH_MAX);	/* Use parentdir 'cause it's convenient */
-+ 	if (NULL != chrrv)
-+-		ydbdistlen = STRLEN(ydbdist);
-++		parentdirlen = STRLEN(parentdir);
-+ 	else
-+-		ydbdistlen = 0;
-+-	if ((rndirln != ydbdistlen) || (0 != memcmp(rndir, ydbdist, rndirln)))
-++		parentdirlen = 0;
-++	if ((rndirln != parentdirlen) || (0 != memcmp(rndir, parentdir, rndirln)))
-+ 	{
-+ 		send_msg_csa(CSA_ARG(NULL) VARLSTCNT(6) ERR_GTMSECSHRSTART, 3,
-+ 			RTS_ERROR_LITERAL("Server 3"), process_id, ERR_GTMSECSHRBADDIR);
-+diff --git a/sr_unix/gtmsecshr.h b/sr_unix/gtmsecshr.h
-+index 80c41c7f..96ec47e2 100755
-+--- a/sr_unix/gtmsecshr.h
-++++ b/sr_unix/gtmsecshr.h
-+@@ -62,6 +62,14 @@
-+ #define GTMSECSHR_DIR_SUFFIX		"/gtmsecshrdir"
-+ #define GTMSECSHR_EXECUTABLE		"gtmsecshr"
-+
-++#ifdef YDB_EXTERNAL_SECSHR_PARENT_DIR
-++#define SECSHR_PARENT_DIR(x)      (YDB_EXTERNAL_SECSHR_PARENT_DIR)
-++#define SECSHR_PARENT_DIR_LEN(x)  (STR_LIT_LEN(YDB_EXTERNAL_SECSHR_PARENT_DIR))
-++#else
-++#define SECSHR_PARENT_DIR(x)      (x)
-++#define SECSHR_PARENT_DIR_LEN(x)  (x)
-++#endif
-++
-+ #define	ROOTUID				0
-+
-+ #ifdef SHORT_GTMSECSHR_TIMEOUT
-+diff --git a/sr_unix/gtmsecshr_wrapper.c b/sr_unix/gtmsecshr_wrapper.c
-+index a9999cb5..d572a12e 100644
-+--- a/sr_unix/gtmsecshr_wrapper.c
-++++ b/sr_unix/gtmsecshr_wrapper.c
-+@@ -70,6 +70,15 @@
-+ #define MAX_ENV_NAME_LEN 2048
-+ #define	PERMALL		07777
-+
-++/* NOTE: duplicate to gtmsecshr.h definitions, can we safely include it instead? */
-++#ifdef YDB_EXTERNAL_SECSHR_PARENT_DIR
-++#define SECSHR_PARENT_DIR(x)      (YDB_EXTERNAL_SECSHR_PARENT_DIR)
-++#define SECSHR_PARENT_DIR_LEN(x)  (STR_LIT_LEN(YDB_EXTERNAL_SECSHR_PARENT_DIR))
-++#else
-++#define SECSHR_PARENT_DIR(x)      (x)
-++#define SECSHR_PARENT_DIR_LEN(x)  (x)
-++#endif
-++
-+ /* Build up some defines for use with AIX and reading /etc/environment to pick up a default TZ value plus some defines
-+  * for testing AIX errors in this wrapper with white box test cases.
-+  */
-+@@ -310,7 +319,7 @@ int main()
-+ 	if (env_var_ptr = ydb_getenv(YDBENVINDX_DIST_ONLY, NULL_SUFFIX, NULL_IS_YDB_ENV_MATCH))	/* Warning - assignment */
-+ 	{
-+ 		if (MAX_ALLOWABLE_LEN <
-+-				(strlen(env_var_ptr) + STR_LIT_LEN(SUB_PATH_TO_GTMSECSHRDIR) + STR_LIT_LEN(GTMSECSHR_BASENAME)))
-++				SECSHR_PARENT_DIR_LEN(strlen(env_var_ptr)) + STR_LIT_LEN(SUB_PATH_TO_GTMSECSHRDIR) + STR_LIT_LEN(GTMSECSHR_BASENAME))
-+ 		{
-+ 			SYSLOG(LOG_USER | LOG_INFO, ERR_SECSHRYDBDIST2LONG);
-+ 			ret = -1;
-+@@ -319,13 +328,13 @@ int main()
-+ 			snprintf(ydb_dist_val, SIZEOF(ydb_dist_val), "%s", env_var_ptr);
-+ 			/* point the path to the real gtmsecshr - for display purposes only */
-+ 			snprintf(gtm_secshr_path, MAX_ENV_VAR_VAL_LEN, "%s%s%s",
-+-					env_var_ptr, SUB_PATH_TO_GTMSECSHRDIR, GTMSECSHR_BASENAME);
-++					SECSHR_PARENT_DIR(env_var_ptr), SUB_PATH_TO_GTMSECSHRDIR, GTMSECSHR_BASENAME);
-+ 			strsanitize(gtm_secshr_path, gtm_secshr_path_display);
-+ 			/* point the path to the real gtmsecshrdir */
-+-			snprintf(gtm_secshrdir_path, MAX_ENV_VAR_VAL_LEN, "%s%s", env_var_ptr, SUB_PATH_TO_GTMSECSHRDIR);
-++			snprintf(gtm_secshrdir_path, MAX_ENV_VAR_VAL_LEN, "%s%s", SECSHR_PARENT_DIR(env_var_ptr), SUB_PATH_TO_GTMSECSHRDIR);
-+ 			strsanitize(gtm_secshrdir_path, gtm_secshrdir_path_display);
-+ 			/* the path to gtmsecshr wrapper that we want to display in a PS listing */
-+-			snprintf(gtm_secshr_orig_path, MAX_ENV_VAR_VAL_LEN, "%s%s", env_var_ptr, GTMSECSHR_BASENAME);
-++			snprintf(gtm_secshr_orig_path, MAX_ENV_VAR_VAL_LEN, "%s%s", SECSHR_PARENT_DIR(env_var_ptr), GTMSECSHR_BASENAME);
-+ 		}
-+ 	} else
-+ 	{
-+diff --git a/sr_unix/secshr_client.c b/sr_unix/secshr_client.c
-+index f9a5a6e8..aa6892d4 100755
-+--- a/sr_unix/secshr_client.c
-++++ b/sr_unix/secshr_client.c
-+@@ -198,11 +198,11 @@ int send_mesg2gtmsecshr(unsigned int code, unsigned int id, char *path, int path
-+ 	if (!gtmsecshr_file_check_done)
-+ 	{
-+ 		len = STRLEN(ydb_dist);
-+-		memcpy(gtmsecshr_path, ydb_dist, len);
-+-		gtmsecshr_path[len] =  '/';
-+-		memcpy(gtmsecshr_path + len + 1, GTMSECSHR_EXECUTABLE, STRLEN(GTMSECSHR_EXECUTABLE));
-++		memcpy(gtmsecshr_path, SECSHR_PARENT_DIR(ydb_dist), SECSHR_PARENT_DIR_LEN(len));
-++		gtmsecshr_path[SECSHR_PARENT_DIR_LEN(len)] =  '/';
-++		memcpy(gtmsecshr_path + SECSHR_PARENT_DIR_LEN(len) + 1, GTMSECSHR_EXECUTABLE, STRLEN(GTMSECSHR_EXECUTABLE));
-+ 		gtmsecshr_pathname.addr = gtmsecshr_path;
-+-		gtmsecshr_pathname.len = len + 1 + STRLEN(GTMSECSHR_EXECUTABLE);
-++		gtmsecshr_pathname.len = SECSHR_PARENT_DIR_LEN(len) + 1 + STRLEN(GTMSECSHR_EXECUTABLE);
-+ 		assertpro(YDB_PATH_MAX > gtmsecshr_pathname.len);
-+ 		gtmsecshr_pathname.addr[gtmsecshr_pathname.len] = '\0';
-+ 		if (-1 == Stat(gtmsecshr_pathname.addr, &stat_buf))
-+diff --git a/sr_unix/ydb_init.c b/sr_unix/ydb_init.c
-+index 9df28a39..c8d30466 100644
-+--- a/sr_unix/ydb_init.c
-++++ b/sr_unix/ydb_init.c
-+@@ -287,10 +287,10 @@ int ydb_init()
-+ 		else if (YDB_DIST_PATH_MAX <= dist_len)
-+ 			rts_error_csa(CSA_ARG(NULL) VARLSTCNT(3) ERR_DISTPATHMAX, 1, YDB_DIST_PATH_MAX);
-+ 		/* Verify that $ydb_dist/gtmsecshr is available with setuid root */
-+-		memcpy(path, ydb_dist, dist_len);
-+-		path[dist_len] =  '/';
-+-		memcpy(path + dist_len + 1, GTMSECSHR_EXECUTABLE, STRLEN(GTMSECSHR_EXECUTABLE));
-+-		path_len = dist_len + 1 + STRLEN(GTMSECSHR_EXECUTABLE);
-++		memcpy(path, SECSHR_PARENT_DIR(ydb_dist), SECSHR_PARENT_DIR_LEN(dist_len));
-++		path[SECSHR_PARENT_DIR_LEN(dist_len)] =  '/';
-++		memcpy(path + SECSHR_PARENT_DIR_LEN(dist_len) + 1, GTMSECSHR_EXECUTABLE, STRLEN(GTMSECSHR_EXECUTABLE));
-++		path_len = SECSHR_PARENT_DIR_LEN(dist_len) + 1 + STRLEN(GTMSECSHR_EXECUTABLE);
-+ 		assertpro(YDB_PATH_MAX > path_len);
-+ 		path[path_len] = '\0';
-+ 		if (-1 == Stat(path, &stat_buf))
-diff --git a/pkgs/development/yottadb/default.nix b/pkgs/development/yottadb/default.nix
-index 6aa88a86b059..4ded101d7995 100644
---- a/pkgs/development/yottadb/default.nix
-+++ b/pkgs/development/yottadb/default.nix
-@@ -3,7 +3,6 @@
-   config,
-   makeWrapper,
-   stdenv,
--  wrapperDir ? "/run/wrappers/bin",
-   writeText,
-   writeScript,
- 
-@@ -39,6 +38,12 @@ stdenv.mkDerivation rec {
-     hash = "sha256-k6kAIdPW75cqdT+dXqjlS8TpT2NjQYBTceDzMvWD/oE=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 88c27fd6c19a..b89e94224260 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25765,6 +25765,15 @@
+     githubId = 332534;
+     name = "Zach Shipko";
    };
- 
-+  patches = [
-+    ./01-gtmsecshr-relocate.patch
-+  ];
-+
-+  NIX_CFLAGS_COMPILE = "-DYDB_EXTERNAL_SECSHR_PARENT_DIR=\"${ydbSecRunDir}\"";
-+
-   enableParallelBuilding = true;
- 
-   nativeBuildInputs = buildInputs ++ [
-@@ -73,66 +78,15 @@ stdenv.mkDerivation rec {
-     cmakeFlags="$cmakeFlags -DYDB_INSTALL_DIR:STRING=$out/dist"
-   '';
- 
-+  prePatch = ''
-+    # Revert any potential repo modifications to keep the release clean
-+    git reset --hard
-+  '';
-+
-   preBuild = ''
-     # Make sure that we can find all the runtime libs in order to
-     # use the freshly built M compiler to build the M code...
-     export LD_LIBRARY_PATH="${lib.makeLibraryPath buildInputs}:$LD_LIBRARY_PATH"
--
--    # Revert any potential repo modifications to keep the release clean
--    git reset --hard
--
--    # =========
--    # The following changes are not done as a conventional
--    # patchset because we need to hardcode a fixed Nix store path
--    # that is only known at package build time ($out).
--    #
--    # Background and motivation:
--    #
--    # gtmsecshr and gtmsecshr wrapper are two binaries that are
--    # assumed to be SUID and owned by root user, they are also
--    # assumed to be in $ydb_dist ($out/dist/gtmsecshr or
--    # $out/dist/utf8/gtmsecshr) in case of gtmsecshr wrapper
--    # and in $ydb_dist/gtmsecshrdir/gtmsecshr (or
--    # $ydb_dist/utf8/gtmsecshrdir/gtmsecshr) in case of the
--    # gtmsecshr daemon itself. The gtmsecshrdir is assumed to
--    # be 0500 (but Nix store has all directories as 0555).
--    #
--    # The problem is that NixOS does not allow SUID binaries
--    # in the Nix store itself, and all SUID has to be done
--    # using security wrappers. These are stored outside of
--    # the Nix store, which causes issues when the binary
--    # assumes to be in a directory relative to the package
--    # directory. Hardlinks are not possible because security
--    # wrapper does not exist before package is installed
--    # (chicken and egg problem), and softlinks are causing
--    # realpath syscall to return path to the wrapper that
--    # is outside of the package directory, breaking all the
--    # runtime assertions.
--    # Using makeBinWrapper that calls the security wrapper
--    # does not fix this, because it only manipulates argv[0],
--    # but YottaDB is using /proc/self/comm instead.
--    #
--    # Note that the changes below are developer enablers only,
--    # and are NOT meant for production use until this is solved
--    # properly. We don't know how is the YDB security model
--    # affected by these changes...
--    #
--    # Changes required:
--    #
--    # (1) Nix Store does not support 500 on directories, only 555
--    sed -ie s,0277,0222,g ../sr_unix/gtmsecshr_wrapper.c
--    #
--    # (2) gtmsecshr is SUID-wrapped and symlinked, so the realpath
--    # and ydb_dist checks are not working correctly, so we need
--    # to hack this a bit...
--    fullSecshrPath="$out/${gtmsecshrSuidTargetRelative}"
--    suffix="${gtmsecshrNosuidSuffix}"
--    rndirLen=$((''${#fullSecshrPath}-''${#suffix}))
--    sed -i \
--        -e 's@rndir = realpath(PROCSELF, gtmsecshr_realpath);@rndir = realpath("'"$out/${gtmsecshrSuidTargetRelative}"'", gtmsecshr_realpath); rndir['$rndirLen'] = NULL;@g' \
--        -e 's,path = ydb_dist,path = "'$out/dist'",g' \
--        ../sr_unix/gtmsecshr.c
--    # =========
-   '';
- 
-   # NOTE: Setting exec_prefix=@@YDB_EXEDIR@@, includedir=@@YDB_INCDIR@@
-@@ -152,13 +106,8 @@ stdenv.mkDerivation rec {
-     Libs: -L''${libdir} -lyottadb -Wl,-rpath,''${libdir}
-   '';
- 
--  gtmsecshrNosuidSuffix = ".nosuid";
--  gtmsecshrSuidName = "gtmsecshr";
--  gtmsecshrSuidTargetRelative = "dist/gtmsecshrdir/gtmsecshr${gtmsecshrNosuidSuffix}";
--  gtmsecshrWrapperSuidName = "gtmsecshr-wrapper";
--  gtmsecshrWrapperSuidTargetRelative = "dist/gtmsecshr${gtmsecshrNosuidSuffix}";
--
--  ydbGroup = "root";
-+  # Managed by `systemd-tmpfiles` via `program.yottadb` module
-+  ydbSecRunDir = "/var/lib/yottadb/${version}";
- 
-   yottadbGde = writeScript "gde" ''
-     #!/usr/bin/env bash
-@@ -175,22 +124,14 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin $out/lib $out/dist/utf8
-     mkdir -p $out/lib/pkgconfig $out/include
- 
--    # We cannot set SUID for gtmsecshr wrapper, it has to be done
--    # using Nix Security Wrapper (wrapping the wrapper)
--    cd $out/dist
--    # This is the gtmsecshr wrapper:
--    mv gtmsecshr "$out/${gtmsecshrWrapperSuidTargetRelative}"
--    # Can be symlink? We can't do hard-link before the wrapper is created!
--    ln -rs "${wrapperDir}/${gtmsecshrWrapperSuidName}" gtmsecshr
--
--    chmod 700 gtmsecshrdir
--    cd $out/dist/gtmsecshrdir
--    mv gtmsecshr "$out/${gtmsecshrSuidTargetRelative}"
--    # Can be symlink? We can't do hard-link before the wrapper is created!
--    ln -rs "${wrapperDir}/${gtmsecshrSuidName}" gtmsecshr
--    chmod 500 $out/dist/gtmsecshrdir  # is this needed?
-     cd $out/dist
- 
-+    mv gtmsecshr gtmsecshr-wrap
-+    mv gtmsecshrdir/gtmsecshr gtmsecshr-real
-+    rmdir gtmsecshrdir
-+    ln -s ${ydbSecRunDir}/gtmsecshrdir .
-+    ln -s ${ydbSecRunDir}/gtmsecshr .
-+
-     # Make sure we have ICU in library path (why is this needed only for ICU?)
-     # NOTE: make{Binary}Wrapper can manipulate argv0, but not /proc/self/comm
-     # so we will cheat a bit and have the following call structure:
-@@ -221,7 +162,9 @@ stdenv.mkDerivation rec {
-       ln -rs $inc ../include/
-       ln -rs $inc ./utf8/
-     done
-+
-     ln -rs $out/dist/gtmsecshrdir $out/dist/utf8/gtmsecshrdir
-+    ln -rs $out/dist/gtmsecshr $out/dist/utf8/gtmsecshr
- 
-     sed -e s,@@YDB_DIST@@,$out/dist,g \
-         -e s,@@YDB_EXEDIR@@,$out/bin,g \
++  ztmr = {
++    name = "Tomas Morstein";
++    github = "ztmr";
++    githubId = 1504424;
++    matrix = "@ztmr:matrix.org";
++    keys = [{
++      fingerprint = "A8C4 D329 0201 B564 7F55  7BC8 1352 80C2 690F CF0F";
++    }];
++  };
+   ztzg = {
+     email = "dd@crosstwine.com";
+     github = "ztzg";
+@@ -25807,15 +25816,5 @@
+     githubId = 59917878;
+     name = "Mathias Zhang";
+   };
+-  ztmr = {
+-    name = "Tomas Morstein";
+-    email = "ztmr@users.noreply.github.com";
+-    github = "ztmr";
+-    githubId = 1504424;
+-    keys = [{
+-      longkeyid = "rsa4096/0x135280C2690FCF0F";
+-      fingerprint = "A8C4 D329 0201 B564 7F55  7BC8 1352 80C2 690F CF0F";
+-    }];
+-  };
+ }
+ # Keep the list alphabetically sorted.
