@@ -1,15 +1,27 @@
-From: "jkozak" <jkozak@users.noreply.github.com>
+From: "CameronNemo" <CameronNemo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clarify that nixos-rebuild's --target-host doesn't cause cross compilation
-Date: Mon, 04 Apr 2022 17:26:20 +0000
-Message-ID: <166838.c1087820716@nixpkgs.nixlore.dev>
-In-Reply-To: <166838@nixpkgs.nixlore.dev>
-References: <166838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/envoy: init
+Date: Mon, 04 Apr 2022 17:28:41 +0000
+Message-ID: <166894.rc841980775@nixpkgs.nixlore.dev>
+In-Reply-To: <166894.rc841126788@nixpkgs.nixlore.dev>
+References: <166894@nixpkgs.nixlore.dev> <166894.rc841126788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166838#issuecomment-1087820716
-X-GitHub-Login: jkozak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166894#discussion_r841980775
+X-GitHub-Login: CameronNemo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have raised this on the discourse
+> diff --git a/nixos/modules/services/networking/envoy.nix b/nixos/modules/services/networking/envoy.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +      serviceConfig =
+> +        let
+> +          format = pkgs.formats.json { };
+> +          conf = format.generate "envoy.json" cfg.settings;
+> +          validateConfig = file:
+> +            pkgs.runCommand "validate-envoy-conf" { } ''
+> +              ${pkgs.envoy}/bin/envoy --log-level error --mode validate -c "${file}"
+> +              ln -s "${file}" "$out"
+
+done
