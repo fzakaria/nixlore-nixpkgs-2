@@ -1,15 +1,23 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ograc: init at 0.1.6
-Date: Mon, 04 Apr 2022 20:56:51 +0000
-Message-ID: <166559.merged.1649105811@nixpkgs.nixlore.dev>
-In-Reply-To: <166559@nixpkgs.nixlore.dev>
-References: <166559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Mon, 04 Apr 2022 20:58:13 +0000
+Message-ID: <167016.rc842135159@nixpkgs.nixlore.dev>
+In-Reply-To: <167016.rc841762099@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev> <167016.rc841762099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166559
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r842135159
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4c76aa317eec3cf958a8b5f5f4b2006fd17bd3b.
+> diff --git a/pkgs/applications/science/math/mxnet/default.nix b/pkgs/applications/science/math/mxnet/default.nix
+> @@ -1,9 +1,13 @@
+>  { config, stdenv, lib, fetchurl, fetchpatch, bash, cmake
+>  , opencv3, gtest, blas, gomp, llvmPackages, perl
+> -, cudaSupport ? config.cudaSupport or false, cudatoolkit, nvidia_x11
+> -, cudnnSupport ? cudaSupport, cudnn
+> +, cudaSupport ? config.cudaSupport or false, cudaPackages ? {}, nvidia_x11
+
+Yes, but `cudaPackages` would be part of `all-packages.nix`, wouldn't it?
