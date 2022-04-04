@@ -1,67 +1,82 @@
 From: "Tomas Morstein" <nix@fooboo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] nixos/yottadb: init at version r1.34
-Date: Mon, 04 Apr 2022 18:51:53 +0000
-Message-ID: <167220.patch.cb1cf31bd069@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] yottadb: add a basic test script
+Date: Mon, 04 Apr 2022 18:51:54 +0000
+Message-ID: <167220.patch.f8a43bdf54a3@nixpkgs.nixlore.dev>
 In-Reply-To: <167220@nixpkgs.nixlore.dev>
 References: <167220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167220/commits/cb1cf31bd069ac9a867799a3d3f57efb3bc7b436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167220/commits/f8a43bdf54a319fc2033816a93b45ede08885bf0
 X-GitHub-Login: ztmr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a new YottaDB module to SUID-wrap `gtmsecshr'
-executable. This is required by YDB to operate correctly.
-
-More details to be found in YottaDB's Admin and Ops Guide,
-Appendix C, YottaDB Security Philosophy, gtmsecshr Exception:
-  https://docs.yottadb.com/AdminOpsGuide/securityph.html#id5
-
-YottaDB will require `programs.yottadb.enable` to be `true`
-for most of its functionality.
 ---
- nixos/modules/module-list.nix      |  1 +
- nixos/modules/programs/yottadb.nix | 20 ++++++++++++++++++++
- 2 files changed, 21 insertions(+)
- create mode 100644 nixos/modules/programs/yottadb.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/yottadb.nix   | 44 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 nixos/tests/yottadb.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 7364d8c598db..c300b80a6809 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -344,6 +344,7 @@
-   ./programs/yazi.nix
-   ./programs/ydotool.nix
-   ./programs/yubikey-touch-detector.nix
-+  ./programs/yottadb.nix
-   ./programs/zmap.nix
-   ./programs/zsh/oh-my-zsh.nix
-   ./programs/zsh/zsh-autoenv.nix
-diff --git a/nixos/modules/programs/yottadb.nix b/nixos/modules/programs/yottadb.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 2cbb454391a2..c05dc15b9c8b 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1192,6 +1192,7 @@ in {
+   yabar = handleTest ./yabar.nix {};
+   ydotool = handleTest ./ydotool.nix {};
+   yggdrasil = handleTest ./yggdrasil.nix {};
++  yottadb = handleTest ./yottadb.nix {};
+   your_spotify = handleTest ./your_spotify.nix {};
+   zammad = handleTest ./zammad.nix {};
+   zenohd = handleTest ./zenohd.nix {};
+diff --git a/nixos/tests/yottadb.nix b/nixos/tests/yottadb.nix
 new file mode 100644
-index 000000000000..9869d8c1526d
+index 000000000000..fa96191bb485
 --- /dev/null
-+++ b/nixos/modules/programs/yottadb.nix
-@@ -0,0 +1,20 @@
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
++++ b/nixos/tests/yottadb.nix
+@@ -0,0 +1,44 @@
++import ./make-test-python.nix ({ pkgs, ...} :
 +let
-+  cfg = config.programs.yottadb;
++    ydbTestRtn = pkgs.writeText "ydbTest.m" ''
++      ydbTest
++        D ^%FREECNT
++        N I F I=0:1:100 S ^ydbTest(I)=$J
++        ZHALT $S($G(^ydbTest($R(100)))=$J:0,1:127)
++    '';
++    ydbTestGde = pkgs.writeText "ydbtest.gde" ''
++      C -S DEFAULT -F=/tmp/ydbtest.dat
++      VER
++      SH
++      EX
++    '';
 +in {
-+  options.programs.yottadb = {
-+    enable = mkEnableOption "YottaDB";
++  name = "yottadb";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ ztmr ];
 +  };
 +
-+  config = mkIf cfg.enable {
-+      environment.systemPackages = [ pkgs.yottadb ];
-+      security.wrappers.gtmsecshr = {
-+        setuid = true;
-+        owner = "root";
-+        group = "root";
-+        source = "${pkgs.yottadb}/dist/gtmsecshr.nosuid";
++  nodes = {
++    machine = { pkgs, ... }: {
++      programs.yottadb.enable = true;
++      environment = {
++        systemPackages = [ pkgs.yottadb ];
++        variables = {
++          ydb_routines = "${pkgs.yottadb}/lib/libyottadbutil-utf8.so /tmp/";
++          ydb_gbldir = "/tmp/ydbtest.gld";
++        };
 +      };
++    };
 +  };
-+}
++
++  testScript = ''
++    start_all()
++
++    machine.succeed("gde @${ydbTestGde}")
++    machine.succeed("mupip create")
++    machine.succeed("cp ${ydbTestRtn} /tmp/ydbTest.m")
++    machine.succeed("yottadb -r ^ydbTest")
++
++    machine.shutdown()
++  '';
++})
