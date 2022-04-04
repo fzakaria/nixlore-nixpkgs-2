@@ -1,45 +1,46 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] coqPackages.aac-tactics: 8.13.2, 8.14.1, 8.15.1
-Date: Mon, 04 Apr 2022 09:30:35 +0000
-Message-ID: <167156.patch.ff32bb3cf2f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] coqPackages.relation-algebra: 1.7.6, 1.7.7
+Date: Mon, 04 Apr 2022 09:30:36 +0000
+Message-ID: <167156.patch.bee11786f699@nixpkgs.nixlore.dev>
 In-Reply-To: <167156@nixpkgs.nixlore.dev>
 References: <167156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167156/commits/ff32bb3cf2f084a170adfd504c8b44d187be27e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167156/commits/bee11786f699784403452e66f99a91351ba0e87c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/aac-tactics/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../development/coq-modules/relation-algebra/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/coq-modules/aac-tactics/default.nix b/pkgs/development/coq-modules/aac-tactics/default.nix
-index c67b47f18776..15b2e493b68e 100644
---- a/pkgs/development/coq-modules/aac-tactics/default.nix
-+++ b/pkgs/development/coq-modules/aac-tactics/default.nix
-@@ -6,7 +6,10 @@ mkCoqDerivation {
+diff --git a/pkgs/development/coq-modules/relation-algebra/default.nix b/pkgs/development/coq-modules/relation-algebra/default.nix
+index 01cb7f63b71a..204be2931a50 100644
+--- a/pkgs/development/coq-modules/relation-algebra/default.nix
++++ b/pkgs/development/coq-modules/relation-algebra/default.nix
+@@ -5,8 +5,13 @@ mkCoqDerivation {
+   pname = "relation-algebra";
+   owner = "damien-pous";
  
-   releaseRev = v: "v${v}";
+-  releaseRev = v: "v${v}";
++  releaseRev = v:
++    if versions.isGe "1.7.6" v
++    then "v.${v}"
++    else "v${v}";
  
-+  release."8.15.1".sha256 = "sha256:0k2sl3ns897a5ll11bazgpv4ppgi1vmx4n89v2dnxabm5dglyglp";
-+  release."8.14.1".sha256 = "sha256:1w99jgm7mxwdxnalxhralmhmpwwbd52pbbifq0mx13ixkv6iqm1a";
-   release."8.14.0".sha256 = "04x47ngb95m1h4jw2gl0v79s5im7qimcw7pafc34gkkf51pyhakp";
-+  release."8.13.2".sha256 = "sha256-MAnMc4KzC551JInrRcfKED4nz04FO0GyyyuDVRmnYTa=";
-   release."8.13.0".sha256 = "sha256-MAnMc4KzC551JInrRcfKED4nz04FO0GyyyuDVRmnYTY=";
-   release."8.12.0".sha256 = "sha256-dPNA19kZo/2t3rbyX/R5yfGcaEfMhbm9bo71Uo4ZwoM=";
-   release."8.11.0".sha256 = "sha256-CKKMiJLltIb38u+ZKwfQh/NlxYawkafp+okY34cGCYU=";
-@@ -18,8 +21,9 @@ mkCoqDerivation {
++  release."1.7.7".sha256 = "sha256:1dff3id6nypl2alhk9rcifj3dab0j78dym05blc525lawsmc26l2";
++  release."1.7.6".sha256 = "sha256:02gsj06zcy9zgd0h1ibqspwfiwm36pkkgg9cz37k4bxzcapxcr6w";
+   release."1.7.5".sha256 = "sha256-XdO8agoJmNXPv8Ho+KTlLCB4oRlQsb0w06aM9M16ZBU=";
+   release."1.7.4".sha256 = "sha256-o+v2CIAa2+9tJ/V8DneDTf4k31KMHycgMBLaQ+A4ufM=";
+   release."1.7.3".sha256 = "sha256-4feSNfi7h4Yhwn5L+9KP9K1S7HCPvsvaVWwoQSTFvos=";
+@@ -15,6 +20,8 @@ mkCoqDerivation {
  
    inherit version;
    defaultVersion = with versions; switch coq.coq-version [
--    { case = "8.14"; out = "8.14.0"; }
--    { case = "8.13"; out = "8.13.0"; }
-+    { case = "8.15"; out = "8.15.1"; }
-+    { case = "8.14"; out = "8.14.1"; }
-+    { case = "8.13"; out = "8.13.2"; }
-     { case = "8.12"; out = "8.12.0"; }
-     { case = "8.11"; out = "8.11.0"; }
-     { case = "8.10"; out = "8.10.0"; }
++    { case = isEq "8.15"; out = "1.7.7"; }
++    { case = isEq "8.14"; out = "1.7.6"; }
+     { case = isEq "8.13"; out = "1.7.5"; }
+     { case = isEq "8.12"; out = "1.7.4"; }
+     { case = isEq "8.11"; out = "1.7.3"; }
