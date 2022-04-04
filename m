@@ -1,68 +1,43 @@
-From: "Nicholas Coltharp" <coltharp@pdx.edu>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] quivira: init at 4.1
-Date: Mon, 04 Apr 2022 20:06:12 +0000
-Message-ID: <167228.patch.2c498bff9c96@nixpkgs.nixlore.dev>
-In-Reply-To: <167228@nixpkgs.nixlore.dev>
-References: <167228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive: 2021.20211227 -> 2021-final
+Date: Mon, 04 Apr 2022 20:08:19 +0000
+Message-ID: <167229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167228/commits/2c498bff9c96d8f055f5ecc1a739ba614b2eb6ad
-X-GitHub-Login: nosewings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167229
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/quivira/default.nix | 29 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/data/fonts/quivira/default.nix
+###### Description of changes
 
-diff --git a/pkgs/data/fonts/quivira/default.nix b/pkgs/data/fonts/quivira/default.nix
-new file mode 100644
-index 000000000000..8affc4f6c729
---- /dev/null
-+++ b/pkgs/data/fonts/quivira/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, fetchurl }:
-+let
-+  pname = "quivira";
-+  version = "4.1";
-+in fetchurl {
-+  name = "${pname}-${version}";
-+  url = "http://www.quivira-font.com/files/Quivira.otf";
-+
-+  # Download the source file to a temporary directory so that $out can be a
-+  # directory with the expected structure.
-+  downloadToTemp = true;
-+  # recursiveHash needs to be true because $out is going to be a directory.
-+  recursiveHash = true;
-+  postFetch = ''
-+    install -D $downloadedFile $out/share/fonts/opentype/Quivira.otf
-+  '';
-+
-+  sha256 = "Hhl+0Oc5DDohOpBbEARMunMYCpr6nn4X6RgpQeEksNo=";
-+  meta = {
-+    description = "a free Unicode font in the OpenType format which is supported by every usual office program or printer";
-+    homepage = "http://www.quivira-font.com/";
-+    license = lib.licenses.publicDomain;
-+    maintainers = [ lib.maintainers.nosewings ];
-+    # From the homepage: "If you try to install Quivira on a Mac,
-+    # you will get an error message about the 'post table
-+    # usability'."
-+    platforms = lib.filter (platform: !lib.hasInfix "darwin" platform) lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 886cda6033ce..7daa1305e408 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29998,6 +29998,8 @@ with pkgs;
- 
-   quattrocento-sans = callPackage ../data/fonts/quattrocento-sans { };
- 
-+  quivira = callPackage ../data/fonts/quivira { };
-+
-   raleway = callPackage ../data/fonts/raleway { };
- 
-   recursive = callPackage ../data/fonts/recursive { };
+Update to TeX Live 2021-final.
+
+###### Things done
+
+Not tested properly just yet!
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167229
+base-commit: 8866ccbe1fc5f7105aa7d47831c907fc93758bcb
