@@ -1,43 +1,117 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "Otto Sabart" <seberm@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] whoogle-search: create new package
-Date: Mon, 04 Apr 2022 22:44:50 +0000
-Message-ID: <167249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] whoogle-search: init at 0.8.2
+Date: Mon, 04 Apr 2022 22:44:51 +0000
+Message-ID: <167249.patch.1a6070c96849@nixpkgs.nixlore.dev>
+In-Reply-To: <167249@nixpkgs.nixlore.dev>
+References: <167249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249/commits/1a6070c9684907870d30a3fa94a5ca285848ba97
 X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-A self-hosted, ad-free, privacy-respecting metasearch engine.
-
-- https://github.com/NixOS/nixpkgs/issues/167245
-- https://github.com/benbusby/whoogle-search
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167249
-base-commit: c62fe49d4e9330bd2ef527ce5a7b42e3902e3e3a
+ .../networking/whoogle-search/default.nix     | 78 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/applications/networking/whoogle-search/default.nix
+
+diff --git a/pkgs/applications/networking/whoogle-search/default.nix b/pkgs/applications/networking/whoogle-search/default.nix
+new file mode 100644
+index 000000000000..c94095577f07
+--- /dev/null
++++ b/pkgs/applications/networking/whoogle-search/default.nix
+@@ -0,0 +1,78 @@
++{ lib
++, python3
++, fetchPypi
++, nixosTests
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "whoogle-search";
++  version = "0.8.2";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-r/DrI1xugKU3pxTA/5h2Oo9ubyVngZSVQmswbqOq3uQ=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    setuptools
++    attrs
++    brotli
++    cachelib
++    certifi
++    certifi
++    chardet
++    click
++    idna
++    itsdangerous
++    jinja2
++    markupsafe
++    more-itertools
++    packaging
++    pluggy
++    pycparser
++    pyopenssl
++    pyparsing
++    pysocks
++    python-dateutil
++    soupsieve
++    wcwidth
++    werkzeug
++    python-dotenv
++    beautifulsoup4
++    cssutils
++    cryptography
++    defusedxml
++    flask
++    python-dotenv
++    requests
++    stem
++    waitress
++  ];
++
++  pythonRemoveDeps = [
++    "pytest"
++    "pycodestyle"
++  ];
++
++  postInstall = ''
++    mv $out/${python3.sitePackages}/app/static $out/${python3.sitePackages}/app/static_runtime
++
++    # FIXME: Is it possible to specify dataDir from service configuration here?
++    ln -s /var/lib/whoogle-search/static $out/${python3.sitePackages}/app/static
++  '';
++
++  # Require network
++  doCheck = false;
++
++  passthru.tests = {
++    inherit (nixosTests) whoogle-search;
++  };
++
++  meta = {
++    homepage = "https://github.com/benbusby/whoogle-search";
++    description = "A self-hosted, ad-free, privacy-respecting metasearch engine";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ seberm ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26e76899a0df..6cf6702f8cdc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -40752,6 +40752,8 @@ with pkgs;
+ 
+   wifi-password = callPackage ../os-specific/darwin/wifi-password { };
+ 
++  whoogle-search = callPackage ../applications/networking/whoogle-search { };
++
+   qubes-core-vchan-xen = callPackage ../applications/qubes/qubes-core-vchan-xen { };
+ 
+   coz = callPackage ../development/tools/analysis/coz { };
