@@ -1,57 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Mon, 04 Apr 2022 02:25:13 +0000
-Message-ID: <167016.c1087045476@nixpkgs.nixlore.dev>
-In-Reply-To: <167016@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] prometheus: fix build
+Date: Mon, 04 Apr 2022 02:27:43 +0000
+Message-ID: <166968.c1087046600@nixpkgs.nixlore.dev>
+In-Reply-To: <166968@nixpkgs.nixlore.dev>
+References: <166968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1087045476
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166968#issuecomment-1087046600
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I've found that this is the package set to build on linux:
-```
-nix-build --max-jobs 32 \
--A cudaToolkitPackages_11_6.cuda_cccl \
--A cudaToolkitPackages_11_6.cuda_cudart \
--A cudaToolkitPackages_11_6.cuda_cuobjdump \
--A cudaToolkitPackages_11_6.cuda_cupti \
--A cudaToolkitPackages_11_6.cuda_cuxxfilt \
--A cudaToolkitPackages_11_6.cuda_demo_suite \
--A cudaToolkitPackages_11_6.cuda_documentation \
--A cudaToolkitPackages_11_6.cuda_gdb \
--A cudaToolkitPackages_11_6.cuda_memcheck \
--A cudaToolkitPackages_11_6.cuda_nsight \
--A cudaToolkitPackages_11_6.cuda_nvcc \
--A cudaToolkitPackages_11_6.cuda_nvdisasm \
--A cudaToolkitPackages_11_6.cuda_nvml_dev \
--A cudaToolkitPackages_11_6.cuda_nvprof \
--A cudaToolkitPackages_11_6.cuda_nvprune \
--A cudaToolkitPackages_11_6.cuda_nvrtc \
--A cudaToolkitPackages_11_6.cuda_nvtx \
--A cudaToolkitPackages_11_6.cuda_nvvp \
--A cudaToolkitPackages_11_6.cuda_sanitizer_api \
--A cudaToolkitPackages_11_6.cudatoolkit \
--A cudaToolkitPackages_11_6.cudnn \
--A cudaToolkitPackages_11_6.cutensor \
--A cudaToolkitPackages_11_6.fabricmanager \
--A cudaToolkitPackages_11_6.libcublas \
--A cudaToolkitPackages_11_6.libcufft \
--A cudaToolkitPackages_11_6.libcufile \
--A cudaToolkitPackages_11_6.libcurand \
--A cudaToolkitPackages_11_6.libcusolver \
--A cudaToolkitPackages_11_6.libcusparse \
--A cudaToolkitPackages_11_6.libnpp \
--A cudaToolkitPackages_11_6.libnvidia_nscq \
--A cudaToolkitPackages_11_6.libnvjpeg \
--A cudaToolkitPackages_11_6.magma \
--A cudaToolkitPackages_11_6.nccl \
--A cudaToolkitPackages_11_6.nsight_compute \
--A cudaToolkitPackages_11_6.nsight_systems \
--A cudaToolkitPackages_11_6.nvidia_driver \
--A cudaToolkitPackages_11_6.nvidia_fs
-```
-Other things don't really are windows-only, or just aren't relevant to build.
+@zowoq that does work, but idk if its ok to limit prometheus's builds to just those 2 binaries (probably yes :D). That being said there's definitely a bug in #161985. I've tracked it down and will open up a fix now.
