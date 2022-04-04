@@ -1,17 +1,25 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Mon, 04 Apr 2022 21:15:26 +0000
-Message-ID: <167016.c1088020450@nixpkgs.nixlore.dev>
-In-Reply-To: <167016@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argononed: init at unstable-2022-03-26
+Date: Mon, 04 Apr 2022 21:24:58 +0000
+Message-ID: <166988.rc842152904@nixpkgs.nixlore.dev>
+In-Reply-To: <166988.patch.bfc562ab9ae6@nixpkgs.nixlore.dev>
+References: <166988@nixpkgs.nixlore.dev> <166988.patch.bfc562ab9ae6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1088020450
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166988#discussion_r842152904
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Indeed, most of the libraries don't state they need libcuda. That's really bad. So yes, we need to grep and add to the rpath.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -33282,6 +33282,8 @@ with pkgs;
+>  
+>    ### MISC
+>  
+> +  argononed = callPackage ../misc/drivers/argononed { };
 
-Do you have a sense of how many/which packages these are? I'm curious why they don't all load `libcuda.so` in a consistent way.
+```suggestion
+  argononed = callPackage ../misc/drivers/argononed { };
+```
+This is out of alphabetical order. (`acpilight` comes before `argononed`)
