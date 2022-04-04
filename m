@@ -1,17 +1,21 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elementary-xfce-icon-theme: 0.15.2 -> 0.16
-Date: Mon, 04 Apr 2022 15:42:26 +0000
-Message-ID: <167176.c1087717446@nixpkgs.nixlore.dev>
-In-Reply-To: <167176@nixpkgs.nixlore.dev>
-References: <167176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: patch for CVE-2022-0905, CVE-2022-1058
+Date: Mon, 04 Apr 2022 15:42:50 +0000
+Message-ID: <167142.c1087717846@nixpkgs.nixlore.dev>
+In-Reply-To: <167142@nixpkgs.nixlore.dev>
+References: <167142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167176#issuecomment-1087717446
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167142#issuecomment-1087717846
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NixOS/xfce do you want take over this package? i can not test this updates. They generally should work, but it would be good to see if there are issues.
+I also had it on my radar, but nice that you took care of it @rnhmjoj!
 
-Ok.
+@techknowlogick would you mind checking this as well? I recall you mentioned that applying these patches caused some additional issues.
+
+Anyways, let's run the tests to see if there's something obvious.
+
+@ofborg test gitea
