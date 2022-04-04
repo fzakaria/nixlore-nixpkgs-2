@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alfaview: 8.40.0 -> 8.41.0
-Date: Mon, 04 Apr 2022 06:41:19 +0000
-Message-ID: <167140.patch.6e8cba65481b@nixpkgs.nixlore.dev>
-In-Reply-To: <167140@nixpkgs.nixlore.dev>
-References: <167140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CompressRawZlib: 2.101 -> 2.103
+Date: Mon, 04 Apr 2022 06:48:01 +0000
+Message-ID: <167080.c1087178086@nixpkgs.nixlore.dev>
+In-Reply-To: <167080@nixpkgs.nixlore.dev>
+References: <167080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167140/commits/6e8cba65481b99a1b00f156d074ede74152c48eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167080#issuecomment-1087178086
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/alfaview/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 167080` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/alfaview/default.nix b/pkgs/applications/networking/instant-messengers/alfaview/default.nix
-index ebed984c4d53..a810dbdc3a1f 100644
---- a/pkgs/applications/networking/instant-messengers/alfaview/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/alfaview/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "alfaview";
--  version = "8.40.0";
-+  version = "8.41.0";
- 
-   src = fetchurl {
-     url = "https://production-alfaview-assets.alfaview.com/stable/linux/${pname}_${version}.deb";
--    sha256 = "sha256-meiIDIG7OXxF2aclHA/8FN8aSz5KWJliDbm2p/flD4k=";
-+    sha256 = "sha256-qW+MB71sylKJQycSX6hiBgxAO4MuhnBaPGFjm+6y4vk=";
-   };
- 
-   nativeBuildInputs = [
+  1 package marked as broken and skipped:
+
+- odpdown
+
+  3 packages failed to build:
+
+- hydra-unstable
+- python310Packages.paperwork-backend
+- python310Packages.paperwork-shell
+
+  14 packages built:
+
+- jpsxdec
+- libreoffice (libreoffice-still)
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt
+- libreoffice-unwrapped (libreoffice-still-unwrapped)
+- paperwork
+- perl532Packages.CompressRawZlib
+- perl532Packages.IOCompress (perl532Packages.CompressZlib)
+- perl534Packages.CompressRawZlib
+- perl534Packages.IOCompress (perl534Packages.CompressZlib)
+- python39Packages.paperwork-backend
+- python39Packages.paperwork-shell
+- unoconv
