@@ -1,27 +1,23 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Mon, 04 Apr 2022 00:03:37 +0000
-Message-ID: <167016.rc841298405@nixpkgs.nixlore.dev>
-In-Reply-To: <167016.patch.ab8a7444ba06@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev> <167016.patch.ab8a7444ba06@nixpkgs.nixlore.dev>
+Date: Mon, 04 Apr 2022 00:04:56 +0000
+Message-ID: <167016.r929737029@nixpkgs.nixlore.dev>
+In-Reply-To: <167016@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r841298405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#pullrequestreview-929737029
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4424,6 +4424,21 @@ with pkgs;
-> [...]
-> +  cudaToolkitPackages_11_0 = callPackage ./cuda-packages.nix { cudaVersion = "11.0"; };
-> +  cudaToolkitPackages_11_1 = callPackage ./cuda-packages.nix { cudaVersion = "11.1"; };
-> +  cudaToolkitPackages_11_2 = callPackage ./cuda-packages.nix { cudaVersion = "11.2"; };
-> +  cudaToolkitPackages_11_3 = callPackage ./cuda-packages.nix { cudaVersion = "11.3"; };
-> +  cudaToolkitPackages_11_4 = callPackage ./cuda-packages.nix { cudaVersion = "11.4"; };
-> +  cudaToolkitPackages_11_5 = callPackage ./cuda-packages.nix { cudaVersion = "11.5"; };
-> +  cudaToolkitPackages_11_6 = callPackage ./cuda-packages.nix { cudaVersion = "11.6"; };
-> +  cudaToolkitPackages = cudaToolkitPackages_11_6;
+This is really great stuff @FRidh! Thanks for taking a stab at this! It really is a brave endeavor.
 
-What are people's thoughts on naming this simply `cudaPackages`? AFAIU CUDA Toolkit refers to a specific set of packages that does not include CUDA-X packages like cuDNN, cuTENSOR, etc.
+I mostly have a bunch of questions:
+* Where are the JSON manifests coming from? How do we retrieve these? It would be great if we could also have a script to generate them, or at minimum some documentation as to how to build these for new releases, etc.
+* Is there a reason to not collect all of the disparate packages as they exist today into a new folder structure a la `python-modules`? In other words, derivations are spread out today: cudatoolkit is in one directory, cuDNN is in another, same for cuTENSOR, etc. Could we collect all of those things into a common `cuda-packages` directory?
+* IIUC this abandons the old runfile way of building `cudatoolkit` in favor of the redist tarballs? If so, that's awesome!
+* I haven't tested this out locally yet... What do you see as the major blockers to moving forward with this? 
+
+Ok, I have a million questions but I'll stop here for now!
