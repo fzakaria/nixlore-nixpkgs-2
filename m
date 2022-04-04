@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumDev: 101.0.4951.15 -> 102.0.4972.0
-Date: Mon, 04 Apr 2022 20:00:37 +0000
-Message-ID: <166716.merged.1649102437@nixpkgs.nixlore.dev>
-In-Reply-To: <166716@nixpkgs.nixlore.dev>
-References: <166716@nixpkgs.nixlore.dev>
+Subject: Re: Clarify that nixos-rebuild's --target-host doesn't cause cross compilation
+Date: Mon, 04 Apr 2022 20:30:08 +0000
+Message-ID: <166838.c1087984482@nixpkgs.nixlore.dev>
+In-Reply-To: <166838@nixpkgs.nixlore.dev>
+References: <166838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166716
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166838#issuecomment-1087984482
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6559203eec5e6e4039e23411a505a9172be7d25.
+Oh cool, thank you @sternenseemann! I didn't realize I had the solution :-)
+
+So we are looking at a documentation bug, not at an implemention bug.
+
+@jkozak, it looks like you need to add a `nixpkgs.crossSystem` section similar to my example in the relevant configuration.nix.
