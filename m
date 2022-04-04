@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotdl: 3.9.3 -> 3.9.4
-Date: Mon, 04 Apr 2022 21:29:23 +0000
-Message-ID: <167239.patch.bef8827a6942@nixpkgs.nixlore.dev>
-In-Reply-To: <167239@nixpkgs.nixlore.dev>
-References: <167239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pam_mount: fix unmounting and add module config options
+Date: Mon, 04 Apr 2022 21:30:10 +0000
+Message-ID: <167215.c1088032021@nixpkgs.nixlore.dev>
+In-Reply-To: <167215@nixpkgs.nixlore.dev>
+References: <167215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167239/commits/bef8827a694292775a792b5d6fe69bbcc2225005
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167215#issuecomment-1088032021
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/spotdl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
-index c9270ce58357..e407a5f99070 100644
---- a/pkgs/tools/audio/spotdl/default.nix
-+++ b/pkgs/tools/audio/spotdl/default.nix
-@@ -6,13 +6,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "spotdl";
--  version = "3.9.3";
-+  version = "3.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "spotDL";
-     repo = "spotify-downloader";
-     rev = "v${version}";
--    sha256 = "sha256-sx6UtblpsetKPwhlXB3Kj3OMIOyW9QluzB+YbtQGdYQ=";
-+    sha256 = "sha256-PJ9m+697bdrhHZ80wJvL6V366Vn3tmPfioK1sZAyB/Q=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+This line was in the module before:
+```xml
+           <!-- if activated, requires ofl from hxtools to be present -->
+```
+And i think it only gets added as a dependency when the mount feature is actually enabled, which is not the default? So it might not affect as many users as one might think.
