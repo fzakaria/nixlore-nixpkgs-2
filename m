@@ -1,27 +1,43 @@
-From: "rbreslow" <rbreslow@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dcm2niix: add support for configuring optional compile-time modules
-Date: Mon, 04 Apr 2022 14:43:57 +0000
-Message-ID: <165477.rc841821595@nixpkgs.nixlore.dev>
-In-Reply-To: <165477.rc833582763@nixpkgs.nixlore.dev>
-References: <165477@nixpkgs.nixlore.dev> <165477.rc833582763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next 2022-03-23
+Date: Mon, 04 Apr 2022 14:49:20 +0000
+Message-ID: <165406.c1087653740@nixpkgs.nixlore.dev>
+In-Reply-To: <165406@nixpkgs.nixlore.dev>
+References: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165477#discussion_r841821595
-X-GitHub-Login: rbreslow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406#issuecomment-1087653740
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/dcm2niix/default.nix b/pkgs/applications/science/biology/dcm2niix/default.nix
-> @@ -17,7 +24,23 @@ stdenv.mkDerivation rec {
-> [...]
-> +    ] ++ lib.optional withJpegLs [
-> +      "-DUSE_JPEGLS=ON"
-> +    ] ++ lib.optional withOpenJpeg [
-> +      "-DUSE_OPENJPEG=ON"
-> +      "-DOpenJPEG_DIR=${openjpeg}/lib/${openjpeg.pname}-${lib.versions.majorMinor openjpeg.version}"
-> +    ] ++ lib.optional withSystemZlib [
-> +      "-DZLIB_IMPLEMENTATION=System"
-> +    ];
+> @vcunat, seems like a temp networking issue:
+> 
+> ```
+> machine # error: unable to download 'https://salsa.debian.org/debian/keyutils/raw/4cecffcb8e2a2aa4ef41777ed40e4e4bcfb2e5bf/debian/patches/Make-build-reproducible.patch': Couldn't resolve host name (6)
+> machine # error: builder for '/nix/store/f450ks5xaq790h43nc5r78x69cr4721q-Make-build-reproducible.patch.drv' failed with exit code 1
+> ```
 
-I went with option one.
+It looks to me like the failed DNS resolution is intended, because it is sandboxed. The failure however isn't.
+
+I suspect it could be as simple as adding keyutils to deps, though I can't say why this started failing.
+
+https://github.com/NixOS/nixpkgs/blob/156b3dd93a9b2e785b889a3c7be4df524688fea3/nixos/tests/installer.nix#L306-L308
+
+```patch
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 2cfadf85c93..5fdbfb9623f 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -312,6 +312,7 @@ let
+             desktop-file-utils
+             docbook5
+             docbook_xsl_ns
++            keyutils
+             libxml2.bin
+             libxslt.bin
+             nixos-artwork.wallpapers.simple-dark-gray-bottom
+```
+
+Nope, fails the same.
