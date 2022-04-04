@@ -1,46 +1,62 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "Daniel Thwaites" <danthwaites30@btinternet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] helix: 0.6.0 -> 22.03
-Date: Mon, 04 Apr 2022 10:19:05 +0000
-Message-ID: <167160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] helix: 0.6.0 -> 22.03
+Date: Mon, 04 Apr 2022 10:19:06 +0000
+Message-ID: <167160.patch.5306203f920a@nixpkgs.nixlore.dev>
+In-Reply-To: <167160@nixpkgs.nixlore.dev>
+References: <167160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167160/commits/5306203f920a1ba84bca1def6f222ca68d27433f
 X-GitHub-Login: danth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated Helix to version 22.03. [See the changelog.](https://github.com/helix-editor/helix/blob/master/CHANGELOG.md#2203-2022-03-28)
-
-I've disabled the new tree-sitter grammar system because it tries to download things during the build phase.
-If the compiled grammars were included as part of the older package we may wish to get this enabled again before merging.
-
-(Also added myself as a maintainer for this package.)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167160
-base-commit: 87310397a7eb39966d609583422340b7f102c079
+ pkgs/applications/editors/helix/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/helix/default.nix b/pkgs/applications/editors/helix/default.nix
+index 6cc5714fb83f..78731ab333e1 100644
+--- a/pkgs/applications/editors/helix/default.nix
++++ b/pkgs/applications/editors/helix/default.nix
+@@ -2,17 +2,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "helix";
+-  version = "0.6.0";
++  version = "22.03";
+ 
+   src = fetchFromGitHub {
+     owner = "helix-editor";
+     repo = pname;
+-    rev = "v${version}";
++    rev = version;
+     fetchSubmodules = true;
+-    sha256 = "sha256-d/USOtcPLjdgzN7TBCouBRmoSDH5LZD4R5Qq7lUrWZw=";
++    sha256 = "anUYKgr61QQmdraSYpvFY/2sG5hkN3a2MwplNZMEyfI=";
+   };
+ 
+-  cargoSha256 = "sha256-/EATU7HsGNB35YOBp8sofbPd1nl4d3Ggj1ay3QuHkCI=";
++  cargoSha256 = "zJQ+KvO+6iUIb0eJ+LnMbitxaqTxfqgu7XXj3j0GiX4=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+@@ -24,11 +24,16 @@ rustPlatform.buildRustPackage rec {
+     wrapProgram $out/bin/hx --set HELIX_RUNTIME $out/lib/runtime
+   '';
+ 
++  # This tries to fetch the tree-sitter grammars over the Internet:
++  # https://github.com/helix-editor/helix/blob/f8c83f98859fd618980141eb95e7927dcdf074d7/helix-loader/src/grammar.rs#L140-L185
++  # TODO: Download the grammars through Nix so that they can be enabled.
++  HELIX_DISABLE_AUTO_GRAMMAR_BUILD = true;
++
+   meta = with lib; {
+     description = "A post-modern modal text editor";
+     homepage = "https://helix-editor.com";
+     license = licenses.mpl20;
+     mainProgram = "hx";
+-    maintainers = with maintainers; [ yusdacra ];
++    maintainers = with maintainers; [ danth yusdacra ];
+   };
+ }
