@@ -1,22 +1,21 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling Python `libgpiod` for Raspberry Pi fails
-Date: Mon, 04 Apr 2022 07:36:31 +0000
-Message-ID: <166049.c1087217005@nixpkgs.nixlore.dev>
-In-Reply-To: <166049@nixpkgs.nixlore.dev>
-References: <166049@nixpkgs.nixlore.dev>
+Subject: Re: No users.users.*.hashedPasswordFile option
+Date: Mon, 04 Apr 2022 07:50:20 +0000
+Message-ID: <165858.c1087227828@nixpkgs.nixlore.dev>
+In-Reply-To: <165858@nixpkgs.nixlore.dev>
+References: <165858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166049#issuecomment-1087217005
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165858#issuecomment-1087227828
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Annoyingly, just adding `python3` to nativeBuildInputs doesn't fix this.
+This is a common misunderstanding due to the bad naming of these options:
 
-Looks like the armv6 python is on path somehow..
-```
-configure:19281: checking for a Python interpreter with version >= 3.0
-configure:19299: python -c import sys # split strings by '.' and convert to numeric. Append some zeros # because we need at least 4 digits for the hex conversion. # map returns an iterator in Python 3.0 and a list in 2.x minver = list(map(int, '3.0'.split('.'))) + [0, 0, 0] minverhex = 0 # xrange is not present in Python 3.0 and range returns an iterator for i in list(range(0, 4)): minverhex = (minverhex << 8) + minver[i] sys.exit(sys.hexversion < minverhex)
-./configure: line 19300: /nix/store/ka3chzpwx7xqpqfj1586zlva124xybnr-python3-armv6l-unknown-linux-gnueabihf-3.9.10/bin/python: cannot execute binary file: Exec format error
-```
+- `password` → string of plaintext password
+- `hashedPassword` → string of password hash
+- `passwordFile` → file containing password hash
+
+So, what you want already exists and it's `passwordFile`.
