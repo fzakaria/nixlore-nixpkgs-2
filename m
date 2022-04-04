@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Deduplicate bintools wrapper for multilib support
-Date: Mon, 04 Apr 2022 06:08:48 +0000
-Message-ID: <166947.c1087152972@nixpkgs.nixlore.dev>
-In-Reply-To: <166947@nixpkgs.nixlore.dev>
-References: <166947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Mon, 04 Apr 2022 06:28:47 +0000
+Message-ID: <167016.rc841401424@nixpkgs.nixlore.dev>
+In-Reply-To: <167016.rc841299778@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev> <167016.rc841299778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166947#issuecomment-1087152972
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r841401424
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peperunas I took the thing from your other PR. I used to expose `glibc_multi` but then that got in the way. Kinda surprised it seems to work without it.
+> diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    runHook preInstalHook
+> +    rm LICENSE
+> +    mkdir -p $out
+> +    mv * $out
+> +    runHook postInstallHook
+> +  '';
+> +
+> +  meta = {
+
+we can add a team in maintainers-list.nix
