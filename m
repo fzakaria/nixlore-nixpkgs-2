@@ -1,15 +1,27 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.89.0 -> 0.90.0
-Date: Mon, 04 Apr 2022 16:56:54 +0000
-Message-ID: <166818.c1087792203@nixpkgs.nixlore.dev>
-In-Reply-To: <166818@nixpkgs.nixlore.dev>
-References: <166818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argononed: init at unstable-2022-03-26
+Date: Mon, 04 Apr 2022 16:58:29 +0000
+Message-ID: <166988.rc841957451@nixpkgs.nixlore.dev>
+In-Reply-To: <166988.rc841481480@nixpkgs.nixlore.dev>
+References: <166988@nixpkgs.nixlore.dev> <166988.rc841481480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166818#issuecomment-1087792203
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166988#discussion_r841957451
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @marsam, I think this PR is ready to be merged. Thank you!!
+> diff --git a/pkgs/misc/drivers/argononed/default.nix b/pkgs/misc/drivers/argononed/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "argononed";
+> +  version = "0.3.3";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "DarkElvenAngel";
+> +    repo = pname;
+> +    rev = "d50040115beece36a0259cef2248eff467286207";
+
+My mistake, it seems `master` is pretty much `0.3.x`, I thought it pointed to `0.4.x`. Changing to `unstable`
