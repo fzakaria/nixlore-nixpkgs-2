@@ -1,164 +1,55 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pre-commit: enable tests
-Date: Mon, 04 Apr 2022 02:08:55 +0000
-Message-ID: <167114.patch.f4d6d0dd70df@nixpkgs.nixlore.dev>
-In-Reply-To: <167114@nixpkgs.nixlore.dev>
-References: <167114@nixpkgs.nixlore.dev>
+Subject: pypy3 fails to build, can't find zlib
+Date: Mon, 04 Apr 2022 02:17:12 +0000
+Message-ID: <167115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167114/commits/f4d6d0dd70dfa1e3b9facbd8852494585fac6ace
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167115
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-used arch and openSUSE packages for reference
----
- pkgs/tools/misc/pre-commit/default.nix | 117 ++++++++++++++++++++++---
- 1 file changed, 106 insertions(+), 11 deletions(-)
+Broken after upgrading zlib from 1.2.11 to 1.2.12, because it can't find libz.
+```python
+[translation:info] Error:
+   File "/build/pypy3.8-v7.3.7-src/rpython/translator/goal/translate.py", line 286, in main
+    default_goal='compile')
+   File "/build/pypy3.8-v7.3.7-src/rpython/translator/driver.py", line 575, in from_targetspec
+    spec = target(driver, args)
+   File "pypy/goal/targetpypystandalone.py", line 372, in target
+    return self.get_entry_point(config)
+   File "pypy/goal/targetpypystandalone.py", line 414, in get_entry_point
+    self.space = make_objspace(config)
+   File "/build/pypy3.8-v7.3.7-src/pypy/tool/option.py", line 33, in make_objspace
+    return StdObjSpace(config)
+   File "/build/pypy3.8-v7.3.7-src/pypy/interpreter/baseobjspace.py", line 440, in __init__
+    self.initialize()
+   File "/build/pypy3.8-v7.3.7-src/pypy/objspace/std/objspace.py", line 117, in initialize
+    self.setup_builtin_modules()
+   File "/build/pypy3.8-v7.3.7-src/pypy/interpreter/baseobjspace.py", line 698, in setup_builtin_modules
+    mod.setup_after_space_initialization()
+   File "/build/pypy3.8-v7.3.7-src/pypy/module/zlib/moduledef.py", line 44, in setup_after_space_initialization
+    space.wrap(rzlib.zlibVersion()))
+   File "/build/pypy3.8-v7.3.7-src/rpython/rlib/rzlib.py", line 227, in zlibVersion
+    return rffi.charp2str(_zlibVersion())
+   File "/build/pypy3.8-v7.3.7-src/rpython/rtyper/lltypesystem/rffi.py", line 313, in wrapper
+    res = call_external_function(*real_args)
+   File "<2141-codegen /build/pypy3.8-v7.3.7-src/rpython/rtyper/lltypesystem/rffi.py:211>", line 13, in call_external_function
+    res = funcptr()
+   File "/build/pypy3.8-v7.3.7-src/rpython/rtyper/lltypesystem/lltype.py", line 1390, in __call__
+    return callb(*args)
+   File "/build/pypy3.8-v7.3.7-src/rpython/rtyper/lltypesystem/ll2ctypes.py", line 1323, in __call__
+    cfunc = get_ctypes_callable(self.funcptr, self.calling_conv)
+   File "/build/pypy3.8-v7.3.7-src/rpython/rtyper/lltypesystem/ll2ctypes.py", line 1285, in get_ctypes_callable
+    'cannot find the library %r' % (not_found[0],))
+[translation:ERROR] NotImplementedError: cannot find the library 'z'
+[translation] batch mode, not calling interactive helpers
+builder for '/nix/store/cyxb1b6qpvjy6cc72mcrb3gr071gh54k-pypy3-7.3.7.drv' failed with exit code 1
+```
+Currently on staging-next and release-21.11.
 
-diff --git a/pkgs/tools/misc/pre-commit/default.nix b/pkgs/tools/misc/pre-commit/default.nix
-index 7053c4f1d90d..72f7f66c9e43 100644
---- a/pkgs/tools/misc/pre-commit/default.nix
-+++ b/pkgs/tools/misc/pre-commit/default.nix
-@@ -1,4 +1,13 @@
--{ lib, python3Packages }:
-+{ lib
-+, python3Packages
-+, fetchFromGitHub
-+  # tests
-+, cargo
-+, dotnet-sdk
-+, git
-+, go
-+, nodejs
-+}:
- 
- with python3Packages;
- buildPythonPackage rec {
-@@ -8,10 +17,11 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.6";
- 
--  src = fetchPypi {
--    inherit version;
--    pname = "pre_commit";
--    sha256 = "sha256-XURe4fqHONUGiBxdhPg8Yrtb5rKDjjIgdDNkfo5evhA=";
-+  src = fetchFromGitHub {
-+    owner = "pre-commit";
-+    repo = "pre-commit";
-+    rev = "v${version}";
-+    sha256 = "sha256-d/ukUTjNgpqr6IeDJHDaOXQm0EdsX+vq0sVX7HG3gSE=";
-   };
- 
-   patches = [
-@@ -32,18 +42,103 @@ buildPythonPackage rec {
-     importlib-resources
-   ];
- 
--  # slow and impure
--  doCheck = false;
-+  checkInputs = [
-+    cargo
-+    dotnet-sdk
-+    git
-+    go
-+    nodejs
-+    pytest-env
-+    pytest-xdist
-+    pytestCheckHook
-+    re-assert
-+  ];
-+
-+  doCheck = true;
- 
--  preFixup = ''
--    substituteInPlace $out/${python.sitePackages}/pre_commit/resources/hook-tmpl \
-+  postPatch = ''
-+    substituteInPlace pre_commit/resources/hook-tmpl \
-       --subst-var-by pre-commit $out
--    substituteInPlace $out/${python.sitePackages}/pre_commit/languages/python.py \
-+    substituteInPlace pre_commit/languages/python.py \
-       --subst-var-by virtualenv ${virtualenv}
--    substituteInPlace $out/${python.sitePackages}/pre_commit/languages/node.py \
-+    substituteInPlace pre_commit/languages/node.py \
-       --subst-var-by nodeenv ${nodeenv}
-+
-+    patchShebangs pre_commit/resources/hook-tmpl
-+  '';
-+
-+  pytestFlagsArray = [
-+    "--numprocesses $NIX_BUILD_CORES"
-+    "--forked"
-+  ];
-+
-+  preCheck = ''
-+    export GIT_AUTHOR_NAME=test GIT_COMMITTER_NAME=test \
-+           GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_EMAIL=test@example.com \
-+           VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1 LANG=en_US.UTF-8
-+
-+    git init -b master
-+
-+    export HOME=$(mktemp -d)
-+
-+    python -m venv --system-site-packages venv
-+    source "$PWD/venv/bin/activate"
-+    #$out/bin/pre-commit install
-+    python setup.py develop
-   '';
- 
-+  postCheck = ''
-+    deactivate
-+  '';
-+
-+  disabledTests = [
-+    # ERROR: The install method you used for conda--probably either `pip install conda`
-+    # or `easy_install conda`--is not compatible with using conda as an application.
-+    "test_conda_"
-+    "test_local_conda_"
-+
-+    # /build/pytest-of-nixbld/pytest-0/test_install_ruby_with_version0/rbenv-2.7.2/libexec/rbenv-init:
-+    # /usr/bin/env: bad interpreter: No such file or directory
-+    "ruby"
-+
-+    # network
-+    "test_additional_dependencies_roll_forward"
-+    "test_additional_golang_dependencies_installed"
-+    "test_additional_node_dependencies_installed"
-+    "test_additional_rust_cli_dependencies_installed"
-+    "test_additional_rust_lib_dependencies_installed"
-+    "test_dart_hook"
-+    "test_dotnet_hook"
-+    "test_golang_hook"
-+    "test_golang_hook_still_works_when_gobin_is_set"
-+    "test_installs_without_links_outside_env"
-+    "test_local_dart_additional_dependencies"
-+    "test_local_golang_additional_dependencies"
-+    "test_local_lua_additional_dependencies"
-+    "test_local_perl_additional_dependencies"
-+    "test_local_rust_additional_dependencies"
-+    "test_lua_hook"
-+    "test_perl_hook"
-+    "test_r_hook"
-+    "test_r_inline_hook"
-+    "test_r_local_with_additional_dependencies_hook"
-+    "test_r_with_additional_dependencies_hook"
-+    "test_run_a_node_hook_default_version"
-+    "test_run_versioned_node_hook"
-+
-+    # python2, no explanation needed
-+    "python2"
-+    "test_switch_language_versions_doesnt_clobber"
-+
-+    # docker
-+    "test_run_a_docker_hook"
-+
-+    # i don't know why these fail
-+    "test_install_existing_hooks_no_overwrite"
-+    "test_installed_from_venv"
-+    "test_uninstall_restores_legacy_hooks"
-+  ];
-+
-   pythonImportsCheck = [
-     "pre_commit"
-   ];
+@andersk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/167115
