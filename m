@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] touchegg: 2.0.13 -> 2.0.14
-Date: Mon, 04 Apr 2022 01:55:01 +0000
-Message-ID: <166921.merged.1649037301@nixpkgs.nixlore.dev>
-In-Reply-To: <166921@nixpkgs.nixlore.dev>
-References: <166921@nixpkgs.nixlore.dev>
+Subject: Re: davinci-resolve: package studio version
+Date: Mon, 04 Apr 2022 02:06:59 +0000
+Message-ID: <166902.c1087035527@nixpkgs.nixlore.dev>
+In-Reply-To: <166902@nixpkgs.nixlore.dev>
+References: <166902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166921
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166902#issuecomment-1087035527
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2813891597e024dd98a48cd297436b331ed2929.
+@lukego Appreciate the offer but I have a studio license already 😄 Thanks for the insight/background information too! Just getting started on this
+
+@PAI5REECHO I'm afraid I am unfamiliar with the beta releases for resolve.. Is there a page you can point me to or are we just referring to version `17.4.6` as opposed to `17.4.3`?
