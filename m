@@ -1,47 +1,74 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] github-runner: guard support for Node.js 12
-Date: Mon, 04 Apr 2022 12:19:04 +0000
-Message-ID: <167170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github-runner: guard support for Node.js 12
+Date: Mon, 04 Apr 2022 12:19:05 +0000
+Message-ID: <167170.patch.05d752888ee2@nixpkgs.nixlore.dev>
+In-Reply-To: <167170@nixpkgs.nixlore.dev>
+References: <167170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167170/commits/05d752888ee2c2351ba104df893b8bc8abcafb1e
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 Adds an argument `withNode12` to the derivation which defaults to `false`.
 
 Node.js 12 reaches end-of-life on April 30, 2022. Yet, upstream still
 supports Node.js 12 (with an explicit opt-in through the environment
 variable `ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION`).
-
-#167110
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167170
-base-commit: d990baa309f6c8cc46f07760266e3bdad3fd0301
+ .../github-runner/default.nix                       | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+index f53ebd645d05..fcc6906de507 100644
+--- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+@@ -13,13 +13,16 @@
+ , linkFarmFromDrvs
+ , lttng-ust
+ , makeWrapper
+-, nodejs-12_x
+ , nodejs-16_x
+ , openssl
+ , stdenv
+ , zlib
+ , writeShellApplication
+ , nuget-to-nix
++# Keeping this option until upstream removes support for EoL Node.js 12 entirely
++# Also refer to: https://github.com/actions/runner/pull/1716
++, withNode12 ? false
++, nodejs-12_x
+ }:
+ let
+   nugetSource = linkFarmFromDrvs "nuget-packages" (
+@@ -187,15 +190,17 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
+       # "JavaScript Actions in Alpine containers are only supported on x64 Linux runners. Detected Linux Arm64"
+       "GitHub.Runner.Common.Tests.Worker.StepHostL0.DetermineNodeRuntimeVersionInAlpineContainerAsync"
++    ]
++    ++ lib.optionals (!withNode12) [
++      "GitHub.Runner.Common.Tests.ProcessExtensionL0.SuccessReadProcessEnv"
+     ];
+-
+   checkInputs = [ git ];
+ 
+   checkPhase = ''
+     runHook preCheck
+ 
+     mkdir -p _layout/externals
+-    ln -s ${nodejs-12_x} _layout/externals/node12
++    ${lib.optionalString withNode12 "ln -s ${nodejs-12_x} _layout/externals/node12"}
+     ln -s ${nodejs-16_x} _layout/externals/node16
+ 
+     printf 'Disabled tests:\n%s\n' '${lib.concatMapStringsSep "\n" (x: " - ${x}") disabledTests}'
+@@ -244,7 +249,7 @@ stdenv.mkDerivation rec {
+     # externals/node{12,16}. As opposed to the official releases, we don't
+     # link the Alpine Node flavors.
+     mkdir -p $out/externals
+-    ln -s ${nodejs-12_x} $out/externals/node12
++    ${lib.optionalString withNode12 "ln -s ${nodejs-12_x} $out/externals/node12"}
+     ln -s ${nodejs-16_x} $out/externals/node16
+ 
+     # Install Nodejs scripts called from workflows
