@@ -1,19 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pam_mount: fix unmounting and add module config options
-Date: Mon, 04 Apr 2022 21:30:10 +0000
-Message-ID: <167215.c1088032021@nixpkgs.nixlore.dev>
-In-Reply-To: <167215@nixpkgs.nixlore.dev>
-References: <167215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartdns: 35 -> 36
+Date: Mon, 04 Apr 2022 21:33:40 +0000
+Message-ID: <167078.rc842158200@nixpkgs.nixlore.dev>
+In-Reply-To: <167078.rc841386325@nixpkgs.nixlore.dev>
+References: <167078@nixpkgs.nixlore.dev> <167078.rc841386325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167215#issuecomment-1088032021
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167078#discussion_r842158200
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This line was in the module before:
-```xml
-           <!-- if activated, requires ofl from hxtools to be present -->
-```
-And i think it only gets added as a dependency when the mount feature is actually enabled, which is not the default? So it might not affect as many users as one might think.
+> diff --git a/pkgs/tools/networking/smartdns/default.nix b/pkgs/tools/networking/smartdns/default.nix
+> @@ -1,34 +1,32 @@
+> -{ lib, stdenv, fetchFromGitHub, openssl }:
+> +{ lib, stdenv, fetchFromGitHub, openssl, testVersion, smartdns }:
+
+this would fix it https://github.com/NixOS/nixpkgs/pull/119942
