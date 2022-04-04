@@ -1,17 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Staging next 2022-03-23
-Date: Mon, 04 Apr 2022 16:04:06 +0000
-Message-ID: <165406.c1087739807@nixpkgs.nixlore.dev>
+Date: Mon, 04 Apr 2022 18:26:10 +0000
+Message-ID: <165406.c1087875468@nixpkgs.nixlore.dev>
 In-Reply-To: <165406@nixpkgs.nixlore.dev>
 References: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406#issuecomment-1087739807
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406#issuecomment-1087875468
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] python2.2-pycairo, dependency of gimp, fails to build
+> python2.2-pycairo, dependency of gimp, fails to build
 
-not sure if that should be a blocker. it would probably block the big channels?
+https://github.com/NixOS/nixpkgs/issues/167216
