@@ -1,17 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Mon, 04 Apr 2022 01:17:39 +0000
-Message-ID: <167016.c1087010922@nixpkgs.nixlore.dev>
-In-Reply-To: <167016@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarsnap: fix build on darwin aarch64-darwin
+Date: Mon, 04 Apr 2022 01:32:23 +0000
+Message-ID: <166970.c1087020262@nixpkgs.nixlore.dev>
+In-Reply-To: <166970@nixpkgs.nixlore.dev>
+References: <166970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1087010922
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166970#issuecomment-1087020262
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Ok, so I'm taking a stab at migrating [cuda-samples](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test/cuda/cuda-samples/generic.nix) to use this PR, and I'm not able to locate cuBLAS in the new package set. How do I access that? We should prob add that as well?~
+Result of `nixpkgs-review pr 166970` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm a dumdum it's `libcublas`.
+  2 packages built:
+
+- tarsnap
+- tarsnapper
