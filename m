@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/mtp: init
-Date: Sat, 02 Apr 2022 19:28:46 +0000
-Message-ID: <153470.c1086707578@nixpkgs.nixlore.dev>
-In-Reply-To: <153470@nixpkgs.nixlore.dev>
-References: <153470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .github/workflows/update-terraform-providers.yml: init
+Date: Mon, 04 Apr 2022 03:36:57 +0000
+Message-ID: <153416.c1087075717@nixpkgs.nixlore.dev>
+In-Reply-To: <153416@nixpkgs.nixlore.dev>
+References: <153416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153470#issuecomment-1086707578
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153416#issuecomment-1087075717
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great work!
+~~Automatic update of terraform providers [failed](https://github.com/NixOS/nixpkgs/actions/runs/2087490952).~~
+
+https://github.com/NixOS/nixpkgs/pull/167125
