@@ -1,27 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Mon, 04 Apr 2022 00:50:59 +0000
-Message-ID: <167016.rc841305651@nixpkgs.nixlore.dev>
-In-Reply-To: <167016.rc841295602@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev> <167016.rc841295602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarsnap: fix build on darwin aarch64-darwin
+Date: Mon, 04 Apr 2022 00:59:35 +0000
+Message-ID: <166970.c1087000501@nixpkgs.nixlore.dev>
+In-Reply-To: <166970@nixpkgs.nixlore.dev>
+References: <166970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r841305651
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166970#issuecomment-1087000501
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-> @@ -0,0 +1,142 @@
-> [...]
-> +  cutensor = buildCuTensorPackage rec {
-> +    version = if cudaMajorMinorVersion == "10.1" then "1.2.2.5" else "1.3.1.3";
-> +    inherit (cuTensorVersions.${version}) sha256;
-> +    # This can go into generic.nix
-> +    libPath = "lib/${if cudaMajorVersion == "10" then cudaMajoMinorVersion else cudaMajorVersion}";
-> +  };
-> +
-> +  magma = pkgs.magma.override { inherit cudatoolkit; };
+Result of `nixpkgs-review pr 166970` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Mmm, I suppose. One pro of only including NVIDIA's stuff is "less packages, less maintenance". If we include third-party packages, we may end up having to maintain everyone and their grandmother's package that builds on CUDA!
+  2 packages built:
+
+- tarsnap
+- tarsnapper
