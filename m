@@ -1,43 +1,232 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] paperless-ngx: init at 1.6.0
-Date: Mon, 04 Apr 2022 18:54:40 +0000
-Message-ID: <167221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] paperless-ngx: init at 1.6.0
+Date: Mon, 04 Apr 2022 18:54:41 +0000
+Message-ID: <167221.patch.2c60fcf22061@nixpkgs.nixlore.dev>
+In-Reply-To: <167221@nixpkgs.nixlore.dev>
+References: <167221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167221/commits/2c60fcf22061dc2e44502667224bc3d448dcbabc
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-paperless-ngx is a fork of paperless-ng, which is a fork of paperless. paperless-ngx is owned by an organisation rather than a single individual, and has cut a new release (and is the source of some of the patches included in the paperless-ng build in NixOS)
-
-The `ProcSubset` is removed because it causes it to spew some (possibly non-fatal?) errors on startup.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167221
-base-commit: 856975535f66bd5307353839e11e9ce772d98b8f
+ .../office/paperless-ngx/default.nix          | 193 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 195 insertions(+)
+ create mode 100644 pkgs/applications/office/paperless-ngx/default.nix
+
+diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+new file mode 100644
+index 000000000000..2abf66f1e836
+--- /dev/null
++++ b/pkgs/applications/office/paperless-ngx/default.nix
+@@ -0,0 +1,193 @@
++{ lib
++, fetchurl
++, fetchpatch
++, nixosTests
++, python3
++, ghostscript
++, imagemagick
++, jbig2enc
++, optipng
++, pngquant
++, qpdf
++, tesseract4
++, unpaper
++, liberation_ttf
++}:
++
++let
++  py = python3.override {
++    packageOverrides = self: super: {
++      django = super.django_3;
++
++      # Incompatible with aioredis 2
++      aioredis = super.aioredis.overridePythonAttrs (oldAttrs: rec {
++        version = "1.3.1";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "0fi7jd5hlx8cnv1m97kv9hc4ih4l8v15wzkqwsp73is4n0qazy0m";
++        };
++      });
++    };
++  };
++
++  path = lib.makeBinPath [ ghostscript imagemagick jbig2enc optipng pngquant qpdf tesseract4 unpaper ];
++in
++py.pkgs.pythonPackages.buildPythonApplication rec {
++  pname = "paperless-ngx";
++  version = "1.6.0";
++
++  src = fetchurl {
++    url = "https://github.com/paperless-ngx/paperless-ngx/releases/download/ngx-${version}/${pname}-${version}.tar.xz";
++    sha256 = "07mrxbwahkm00n9nvssd6d13p80w333g84cd38bzp0l34nzim5zl";
++  };
++
++  format = "other";
++
++  # Make bind address configurable
++  postPatch = ''
++    substituteInPlace gunicorn.conf.py --replace "bind = " "# bind = "
++  '';
++
++  propagatedBuildInputs = with py.pkgs.pythonPackages; [
++    aioredis
++    arrow
++    asgiref
++    async-timeout
++    attrs
++    autobahn
++    automat
++    blessed
++    certifi
++    cffi
++    channels-redis
++    channels
++    chardet
++    click
++    coloredlogs
++    concurrent-log-handler
++    constantly
++    cryptography
++    daphne
++    dateparser
++    django-cors-headers
++    django-extensions
++    django-filter
++    django-picklefield
++    django-q
++    django
++    djangorestframework
++    filelock
++    fuzzywuzzy
++    gunicorn
++    h11
++    hiredis
++    httptools
++    humanfriendly
++    hyperlink
++    idna
++    imap-tools
++    img2pdf
++    incremental
++    inotify-simple
++    inotifyrecursive
++    joblib
++    langdetect
++    lxml
++    msgpack
++    numpy
++    ocrmypdf
++    pathvalidate
++    pdfminer
++    pikepdf
++    pillow
++    pluggy
++    portalocker
++    psycopg2
++    pyasn1-modules
++    pyasn1
++    pycparser
++    pyopenssl
++    python-dateutil
++    python-dotenv
++    python-gnupg
++    python-Levenshtein
++    python_magic
++    pytz
++    pyyaml
++    redis
++    regex
++    reportlab
++    requests
++    scikit-learn
++    scipy
++    service-identity
++    six
++    sortedcontainers
++    sqlparse
++    threadpoolctl
++    tika
++    tqdm
++    twisted.extras.tls
++    txaio
++    tzlocal
++    urllib3
++    uvicorn
++    uvloop
++    watchdog
++    watchgod
++    wcwidth
++    websockets
++    whitenoise
++    whoosh
++    zope_interface
++  ];
++
++  installPhase = ''
++    mkdir -p $out/lib
++    cp -r . $out/lib/paperless-ngx
++    chmod +x $out/lib/paperless-ngx/src/manage.py
++    makeWrapper $out/lib/paperless-ngx/src/manage.py $out/bin/paperless-ngx \
++      --prefix PYTHONPATH : "$PYTHONPATH" \
++      --prefix PATH : "${path}"
++    ln -s $out/lib/paperless-ngx $out/lib/paperless-ng
++    ln -s $out/bin/paperless-ngx $out/bin/paperless-ng
++  '';
++
++  checkInputs = with py.pkgs.pythonPackages; [
++    pytest-django
++    pytest-env
++    pytest-sugar
++    pytest-xdist
++    factory_boy
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [ "src" ];
++
++  # The tests require:
++  # - PATH with runtime binaries
++  # - A temporary HOME directory for gnupg
++  # - XDG_DATA_DIRS with test-specific fonts
++  preCheck = ''
++    export PATH="${path}:$PATH"
++    export HOME=$(mktemp -d)
++    export XDG_DATA_DIRS="${liberation_ttf}/share:$XDG_DATA_DIRS"
++
++    # Disable unneeded code coverage test
++    substituteInPlace src/setup.cfg \
++      --replace "--cov --cov-report=html" ""
++  '';
++
++  passthru = {
++    # PYTHONPATH of all dependencies used by the package
++    pythonPath = python3.pkgs.makePythonPath propagatedBuildInputs;
++    inherit path;
++  };
++
++  meta = with lib; {
++    description = "A supercharged version of paperless: scan, index, and archive all of your physical documents";
++    homepage = "https://paperless-ngx.readthedocs.io/en/latest/";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ lukegb ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 65c5b9e133f0..367a8c95fbd8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8857,6 +8857,8 @@ with pkgs;
+ 
+   paperless-ng = callPackage ../applications/office/paperless-ng { };
+ 
++  paperless-ngx = callPackage ../applications/office/paperless-ngx { };
++
+   paperwork = callPackage ../applications/office/paperwork/paperwork-gtk.nix { };
+ 
+   papertrail = callPackage ../tools/text/papertrail { };
