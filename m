@@ -1,17 +1,23 @@
-From: "evanrelf" <evanrelf@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] self-deploy: Prevent infinite reboot loop
-Date: Mon, 04 Apr 2022 22:27:23 +0000
-Message-ID: <167240.r931015047@nixpkgs.nixlore.dev>
-In-Reply-To: <167240@nixpkgs.nixlore.dev>
-References: <167240@nixpkgs.nixlore.dev>
+Subject: whoogle-search
+Date: Mon, 04 Apr 2022 22:33:01 +0000
+Message-ID: <167245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167240#pullrequestreview-931015047
-X-GitHub-Login: evanrelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167245
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+A self-hosted, ad-free, privacy-respecting metasearch engine.
 
-Reviewed-by: evanrelf <evanrelf@users.noreply.github.com>
+**Metadata**
+* homepage URL: https://github.com/benbusby/whoogle-search
+* source URL: https://github.com/benbusby/whoogle-search
+* license: mit
+* platforms: unix, linux, ... maybe more
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/167245
