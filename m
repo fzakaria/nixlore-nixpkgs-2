@@ -1,22 +1,15 @@
-From: "serge-belov" <serge-belov@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add KACST TrueType Arabic fonts
-Date: Mon, 04 Apr 2022 00:17:19 +0000
-Message-ID: <166166.rc841300292@nixpkgs.nixlore.dev>
-In-Reply-To: <166166.rc840275872@nixpkgs.nixlore.dev>
-References: <166166@nixpkgs.nixlore.dev> <166166.rc840275872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: rebase master to staging without pinging people
+Date: Mon, 04 Apr 2022 01:11:29 +0000
+Message-ID: <166472.merged.1649034689@nixpkgs.nixlore.dev>
+In-Reply-To: <166472@nixpkgs.nixlore.dev>
+References: <166472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166166#discussion_r841300292
-X-GitHub-Login: serge-belov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166472
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/kacst/default.nix b/pkgs/data/fonts/kacst/default.nix
-> @@ -0,0 +1,21 @@
-> +{ stdenv, fetchurl, lib }:
-> +
-> +stdenv.mkDerivation {
-> +  name = "kacst-2.01";
-
-Thanks, I'll fix that
+Merged into master as 68041846b32cdc4636c4afcc6d37acbca6679000.
