@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cross-compilation.chapter.md: give examples of all depFooBar cases
-Date: Mon, 04 Apr 2022 20:53:22 +0000
-Message-ID: <166991.rc842131578@nixpkgs.nixlore.dev>
+Date: Mon, 04 Apr 2022 20:55:46 +0000
+Message-ID: <166991.rc842133295@nixpkgs.nixlore.dev>
 In-Reply-To: <166991.rc841844677@nixpkgs.nixlore.dev>
 References: <166991@nixpkgs.nixlore.dev> <166991.rc841844677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166991#discussion_r842131578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166991#discussion_r842133295
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +* `gcc` links against the build platform's `glibc` C library, which is a "build→ *" dependency with a triple of `(foo, foo, *)`.  Since it is a library, not a compiler, it has no "target".
 
-> We could even go into more detail and say `(?, foo, *)` because the build platform doesn't matter. Afterwards, then say it is also `foo` by convention.
+> If you call https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/booter.nix manually, you can in fact do more complicated bootstraps with more than 3 total platforms.
 
-Thanks, I'll include that in the follow-up PR.
-
-Also, would you be offended if I changed `foo`, `bar`, and `baz` to `B`, `H`, and `T` respectively?  The example is already very complicated and I feel like having to remember that "`foo` is the build, `bar` is the host, and `T` is the target" without some kind of mnemonic is an extra burden on the reader.
+Cool, I'm still working my way through the fine details of that and the `{#ssec-stdenv-dependencies}` chapter of the manual.  If I come across any documentation quirks there I'll submit a PR, but if so it will certainly be much smaller than this one.
