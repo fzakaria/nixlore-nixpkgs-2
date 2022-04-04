@@ -1,38 +1,43 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NVIDIA Proprietary driver missing nvidia-bug-report.sh script
-Date: Mon, 04 Apr 2022 18:53:41 +0000
-Message-ID: <167180.c1087900028@nixpkgs.nixlore.dev>
-In-Reply-To: <167180@nixpkgs.nixlore.dev>
-References: <167180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] paperless-ngx: init at 1.6.0
+Date: Mon, 04 Apr 2022 18:54:40 +0000
+Message-ID: <167221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167180#issuecomment-1087900028
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167221
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See `for i in nvidia-cuda-mps-control nvidia-cuda-mps-server nvidia-smi nvidia-debugdump; do` in `pkgs/os-specific/linux/nvidia-x11/builder.sh`.  The expression needs to be updated to include other executables that are now not copied over. 
+###### Description of changes
 
-Actually, look at the last lines
-```sh
-    if [ -n "$bin" ]; then
-        # Install /share files.
-        mkdir -p $bin/share/man/man1
-        cp -p *.1.gz $bin/share/man/man1
-        rm -f $bin/share/man/man1/{nvidia-xconfig,nvidia-settings,nvidia-persistenced}.1.gz
+paperless-ngx is a fork of paperless-ng, which is a fork of paperless. paperless-ngx is owned by an organisation rather than a single individual, and has cut a new release (and is the source of some of the patches included in the paperless-ng build in NixOS)
 
-        # Install the programs.
-        for i in nvidia-cuda-mps-control nvidia-cuda-mps-server nvidia-smi nvidia-debugdump; do
-            if [ -e "$i" ]; then
-                install -Dm755 $i $bin/bin/$i
-                # unmodified binary backup for mounting in containers
-                install -Dm755 $i $bin/origBin/$i
-                patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-                    --set-rpath $out/lib:$libPath $bin/bin/$i
-            fi
-        done
-        # FIXME: needs PATH and other fixes
-        # install -Dm755 nvidia-bug-report.sh $bin/bin/nvidia-bug-report.sh
-    fi
-``
+The `ProcSubset` is removed because it causes it to spew some (possibly non-fatal?) errors on startup.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167221
+base-commit: 856975535f66bd5307353839e11e9ce772d98b8f
