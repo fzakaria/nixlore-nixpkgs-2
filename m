@@ -1,19 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1-systemd: Limit files to the bare necessities
-Date: Mon, 04 Apr 2022 16:32:33 +0000
-Message-ID: <167167.r930660594@nixpkgs.nixlore.dev>
-In-Reply-To: <167167@nixpkgs.nixlore.dev>
-References: <167167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kompose: 1.21.0 -> 1.26.1
+Date: Mon, 04 Apr 2022 16:33:51 +0000
+Message-ID: <167189.c1087771553@nixpkgs.nixlore.dev>
+In-Reply-To: <167189@nixpkgs.nixlore.dev>
+References: <167189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167167#pullrequestreview-930660594
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167189#issuecomment-1087771553
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good already.
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+For others reviewing, the changelog can be found here: https://github.com/kubernetes/kompose/releases/tag/v1.26.1
