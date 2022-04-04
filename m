@@ -1,13 +1,13 @@
-From: "CameronNemo" <CameronNemo@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/envoy: init
-Date: Mon, 04 Apr 2022 18:22:11 +0000
-Message-ID: <166894.rc842022762@nixpkgs.nixlore.dev>
+Date: Mon, 04 Apr 2022 18:23:23 +0000
+Message-ID: <166894.rc842023755@nixpkgs.nixlore.dev>
 In-Reply-To: <166894.rc842012597@nixpkgs.nixlore.dev>
 References: <166894@nixpkgs.nixlore.dev> <166894.rc842012597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166894#discussion_r842022762
-X-GitHub-Login: CameronNemo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166894#discussion_r842023755
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        User = "_envoy";
 > +        Group = "_envoy";
 
-don't we want to explicitly add the underscore?
+not sure why we would to be honest, is there something i'm missing?
