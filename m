@@ -1,22 +1,31 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Mon, 04 Apr 2022 06:51:57 +0000
-Message-ID: <167016.rc841414504@nixpkgs.nixlore.dev>
-In-Reply-To: <167016.rc841295725@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev> <167016.rc841295725@nixpkgs.nixlore.dev>
+Date: Mon, 04 Apr 2022 06:52:56 +0000
+Message-ID: <167016.rc841415082@nixpkgs.nixlore.dev>
+In-Reply-To: <167016.rc841295602@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev> <167016.rc841295602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r841414504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r841415082
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/versions.toml b/pkgs/development/compilers/cudatoolkit/versions.toml
-> @@ -0,0 +1,59 @@
-> +["10.0"]
-> +version = "10.0.130"
-> +url = "https://developer.nvidia.com/compute/cuda/10.0/Prod/local_installers/cuda_10.0.130_410.48_linux"
-> +sha256 = "16p3bv1lwmyqpxil8r951h385sy9asc578afrc7lssa68c71ydcj"
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +  cutensor = buildCuTensorPackage rec {
+> +    version = if cudaMajorMinorVersion == "10.1" then "1.2.2.5" else "1.3.1.3";
+> +    inherit (cuTensorVersions.${version}) sha256;
+> +    # This can go into generic.nix
+> +    libPath = "lib/${if cudaMajorVersion == "10" then cudaMajoMinorVersion else cudaMajorVersion}";
+> +  };
+> +
+> +  magma = pkgs.magma.override { inherit cudatoolkit; };
 
-true, i should not nitpick on these things at this stage... lots of more important things atm!
+Yeah, I vote we drop magma then. 
+
+> In my opinion it should include cuda-only packages.
+
+Does this include CUDA-X packages like cuDNN? Or strictly CUDA Toolkit?
