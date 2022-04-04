@@ -1,31 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Mon, 04 Apr 2022 06:40:57 +0000
-Message-ID: <167016.c1087174076@nixpkgs.nixlore.dev>
-In-Reply-To: <167016@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev>
+Date: Mon, 04 Apr 2022 06:42:13 +0000
+Message-ID: <167016.rc841408872@nixpkgs.nixlore.dev>
+In-Reply-To: <167016.rc841323861@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev> <167016.rc841323861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1087174076
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r841408872
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I mostly have a bunch of questions:
-> 
->     * Where are the JSON manifests coming from? How do we retrieve these? It would be great if we could also have a script to generate them, or at minimum some documentation as to how to build these for new releases, etc.
-> 
->     * Is there a reason to not collect all of the disparate packages as they exist today into a new folder structure a la `python-modules`? In other words, derivations are spread out today: cudatoolkit is in one directory, cuDNN is in another, same for cuTENSOR, etc. Could we collect all of those things into a common `cuda-packages` directory?
-> 
->     * IIUC this abandons the old runfile way of building `cudatoolkit` in favor of the redist tarballs? If so, that's awesome!
-> 
->     * I haven't tested this out locally yet... What do you see as the major blockers to moving forward with this?
-> 
-> 
-> Ok, I have a million questions but I'll stop here for now!
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +      ln -s $out/lib/libcufile.so $out/lib/libcufile.so.0
+> +      addOpenGLRunpath --force-rpath {$out,$lib}/lib/lib*.so
+> +      for program in $out/tools/gdsio; do
+> +        isELF "$program" || continue
+> +        addOpenGLRunpath "$program"
+> +      done
+> +
+> +      # addOpenGLRunpath --force-rpath {$out}/tools/*
 
-- Will add a comment about the manifests. They are fetched from https://developer.download.nvidia.com/compute/cuda/redist/.
-- Yes, files need to be moved. I tried not to break the old expressions hence why I kept them at different places, but yes, as soon as everything here is working, I'll move the expressions together.
-- cudatoolkit is added in two ways, the old classic way, and the new redist way
-- cudnn support for multiple versions needs to be fixed first. When that is done, I need to rename the set to `cudaPackages`, add aliases, and update all references. After that, or in the meanwhile, we can work on fixing the redist packages.
+Ah, yes I see what you mean. After playing around with this code more today, my main concern is figuring out how to get `autoPatchelfHook` to do something somewhat sane with `libcuda.so.1` without resorting to `autoPatchelfIgnoreMissingDeps = true;`. That flag strikes me as too dangerous, as I myself discovered here. I created a discussion on discourse: https://discourse.nixos.org/t/have-autopatchelfhook-ignore-only-some-missing-dependencies/18465?u=samuela.
+
+Some random things off the top of my head:
+* Somehow add a "custom rule" that specifies `libcuda.so.1` to `/run/opengl-driver/lib` in `autoPatchelfHook`. Not sure if autoPatchelf gives us that ability or not.
+* Create a fake package containing a fake `libcuda.so.1`, and then include a second hook that patchelf find-replaces the fake path with `/run/opengl-driver/lib`.
+
+wdyt?
