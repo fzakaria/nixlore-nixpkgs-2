@@ -1,33 +1,61 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Mon, 04 Apr 2022 06:42:13 +0000
-Message-ID: <167016.rc841408872@nixpkgs.nixlore.dev>
-In-Reply-To: <167016.rc841323861@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev> <167016.rc841323861@nixpkgs.nixlore.dev>
+Date: Mon, 04 Apr 2022 06:43:38 +0000
+Message-ID: <167016.c1087175630@nixpkgs.nixlore.dev>
+In-Reply-To: <167016@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r841408872
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1087175630
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-> @@ -0,0 +1,142 @@
-> [...]
-> +      ln -s $out/lib/libcufile.so $out/lib/libcufile.so.0
-> +      addOpenGLRunpath --force-rpath {$out,$lib}/lib/lib*.so
-> +      for program in $out/tools/gdsio; do
-> +        isELF "$program" || continue
-> +        addOpenGLRunpath "$program"
-> +      done
-> +
-> +      # addOpenGLRunpath --force-rpath {$out}/tools/*
+> FWIW I've found that this is the package set to build on linux:
+> 
+> ```
+> nix-build --max-jobs 32 \
+> -A cudaToolkitPackages_11_6.cuda_cccl \
+> -A cudaToolkitPackages_11_6.cuda_cudart \
+> -A cudaToolkitPackages_11_6.cuda_cuobjdump \
+> -A cudaToolkitPackages_11_6.cuda_cupti \
+> -A cudaToolkitPackages_11_6.cuda_cuxxfilt \
+> -A cudaToolkitPackages_11_6.cuda_demo_suite \
+> -A cudaToolkitPackages_11_6.cuda_documentation \
+> -A cudaToolkitPackages_11_6.cuda_gdb \
+> -A cudaToolkitPackages_11_6.cuda_memcheck \
+> -A cudaToolkitPackages_11_6.cuda_nsight \
+> -A cudaToolkitPackages_11_6.cuda_nvcc \
+> -A cudaToolkitPackages_11_6.cuda_nvdisasm \
+> -A cudaToolkitPackages_11_6.cuda_nvml_dev \
+> -A cudaToolkitPackages_11_6.cuda_nvprof \
+> -A cudaToolkitPackages_11_6.cuda_nvprune \
+> -A cudaToolkitPackages_11_6.cuda_nvrtc \
+> -A cudaToolkitPackages_11_6.cuda_nvtx \
+> -A cudaToolkitPackages_11_6.cuda_nvvp \
+> -A cudaToolkitPackages_11_6.cuda_sanitizer_api \
+> -A cudaToolkitPackages_11_6.cudatoolkit \
+> -A cudaToolkitPackages_11_6.cudnn \
+> -A cudaToolkitPackages_11_6.cutensor \
+> -A cudaToolkitPackages_11_6.fabricmanager \
+> -A cudaToolkitPackages_11_6.libcublas \
+> -A cudaToolkitPackages_11_6.libcufft \
+> -A cudaToolkitPackages_11_6.libcufile \
+> -A cudaToolkitPackages_11_6.libcurand \
+> -A cudaToolkitPackages_11_6.libcusolver \
+> -A cudaToolkitPackages_11_6.libcusparse \
+> -A cudaToolkitPackages_11_6.libnpp \
+> -A cudaToolkitPackages_11_6.libnvidia_nscq \
+> -A cudaToolkitPackages_11_6.libnvjpeg \
+> -A cudaToolkitPackages_11_6.magma \
+> -A cudaToolkitPackages_11_6.nccl \
+> -A cudaToolkitPackages_11_6.nsight_compute \
+> -A cudaToolkitPackages_11_6.nsight_systems \
+> -A cudaToolkitPackages_11_6.nvidia_driver \
+> -A cudaToolkitPackages_11_6.nvidia_fs
+> ```
+> 
+> Other things don't really are windows-only, or just aren't relevant to build.
 
-Ah, yes I see what you mean. After playing around with this code more today, my main concern is figuring out how to get `autoPatchelfHook` to do something somewhat sane with `libcuda.so.1` without resorting to `autoPatchelfIgnoreMissingDeps = true;`. That flag strikes me as too dangerous, as I myself discovered here. I created a discussion on discourse: https://discourse.nixos.org/t/have-autopatchelfhook-ignore-only-some-missing-dependencies/18465?u=samuela.
-
-Some random things off the top of my head:
-* Somehow add a "custom rule" that specifies `libcuda.so.1` to `/run/opengl-driver/lib` in `autoPatchelfHook`. Not sure if autoPatchelf gives us that ability or not.
-* Create a fake package containing a fake `libcuda.so.1`, and then include a second hook that patchelf find-replaces the fake path with `/run/opengl-driver/lib`.
-
-wdyt?
+We could add a `release-cuda.nix` in `pkgs/top-level` that is buildable by a Hydra.
