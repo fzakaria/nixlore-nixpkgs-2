@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aioairzone: 0.3.1 -> 0.3.2
-Date: Mon, 04 Apr 2022 02:55:16 +0000
-Message-ID: <167118.patch.ed5fca782abe@nixpkgs.nixlore.dev>
-In-Reply-To: <167118@nixpkgs.nixlore.dev>
-References: <167118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/godns: init
+Date: Mon, 04 Apr 2022 02:58:47 +0000
+Message-ID: <167060.c1087057449@nixpkgs.nixlore.dev>
+In-Reply-To: <167060@nixpkgs.nixlore.dev>
+References: <167060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167118/commits/ed5fca782abe15c82dbab988f59ee3646a64acc1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167060#issuecomment-1087057449
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioairzone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Due to the problem that one godns service can either only works on IPv4 records or only works on IPv6 records, it will be very useful to allow multiple godns services to work at the same time.
 
-diff --git a/pkgs/development/python-modules/aioairzone/default.nix b/pkgs/development/python-modules/aioairzone/default.nix
-index 5983c46b3ab8..b7f415d0cf1f 100644
---- a/pkgs/development/python-modules/aioairzone/default.nix
-+++ b/pkgs/development/python-modules/aioairzone/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioairzone";
--  version = "0.3.1";
-+  version = "0.3.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "Noltari";
-     repo = pname;
-     rev = version;
--    hash = "sha256-iu0pX12GmP5u6G8uY+6FODj732dD6JPxkrpWXw41/6Q=";
-+    hash = "sha256-NDw2vqnOOeFpgvU9//1WIA0hI9zY7TkiquU6DJ70b5E=";
-   };
- 
-   propagatedBuildInputs = [
+The current module is ok because we can use `containers.<name>....` to create multiple containers running godns. But it will be more complex to configure.
+
+Is it better to support multiple godns services directly? Like this <https://github.com/linyinfeng/nixpkgs/commit/668de30ac7a22f24195a868e07b5e5e2e7400855>.
