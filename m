@@ -1,19 +1,17 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "ztmr" <ztmr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pam_mount: fix unmounting and add module config options
-Date: Mon, 04 Apr 2022 21:42:52 +0000
-Message-ID: <167215.r930984443@nixpkgs.nixlore.dev>
-In-Reply-To: <167215@nixpkgs.nixlore.dev>
-References: <167215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] yottadb: init at r2.02, nixos/yottadb: init
+Date: Mon, 04 Apr 2022 21:49:26 +0000
+Message-ID: <167220.c1088045962@nixpkgs.nixlore.dev>
+In-Reply-To: <167220@nixpkgs.nixlore.dev>
+References: <167220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167215#pullrequestreview-930984443
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167220#issuecomment-1088045962
+X-GitHub-Login: ztmr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Had to correct the module. It's been tested in a standalone ISO/QEMU environment just now and all working as expected.
 
-Got it to unmount, the bugfix is lgtm
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+Not doing any more changes on this PR until advised otherwise.
