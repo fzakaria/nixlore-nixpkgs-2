@@ -1,27 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argononed: init at unstable-2022-03-26
-Date: Mon, 04 Apr 2022 21:36:34 +0000
-Message-ID: <166988.rc842159875@nixpkgs.nixlore.dev>
-In-Reply-To: <166988.rc842156791@nixpkgs.nixlore.dev>
-References: <166988@nixpkgs.nixlore.dev> <166988.rc842156791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Mon, 04 Apr 2022 21:43:32 +0000
+Message-ID: <167016.c1088041661@nixpkgs.nixlore.dev>
+In-Reply-To: <167016@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166988#discussion_r842159875
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1088041661
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/argononed/default.nix b/pkgs/misc/drivers/argononed/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    patchShebangs configure
-> +  '';
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  buildInputs = [ dtc ];
-> +
-> +  installPhase = ''
+> Indeed, most of the libraries don't state they need `libcuda`. That's really bad. So yes, we need to grep and add to the rpath.
 
-Better not abuse `postInstall` phase for that. Otherwise people trying to overwrite the package will have some surprises.
+I will cross check, but as mentioned earlier I think even when a grep doesn't reveal a `libcuda.so.1` we might actually need it
