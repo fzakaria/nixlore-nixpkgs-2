@@ -1,27 +1,17 @@
-From: "CameronNemo" <CameronNemo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/envoy: init
-Date: Mon, 04 Apr 2022 19:27:03 +0000
-Message-ID: <166894.rc842070346@nixpkgs.nixlore.dev>
-In-Reply-To: <166894.rc842012597@nixpkgs.nixlore.dev>
-References: <166894@nixpkgs.nixlore.dev> <166894.rc842012597@nixpkgs.nixlore.dev>
+Subject: Re: Clarify that nixos-rebuild's --target-host doesn't cause cross compilation
+Date: Mon, 04 Apr 2022 19:50:05 +0000
+Message-ID: <166838.c1087948605@nixpkgs.nixlore.dev>
+In-Reply-To: <166838@nixpkgs.nixlore.dev>
+References: <166838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166894#discussion_r842070346
-X-GitHub-Login: CameronNemo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166838#issuecomment-1087948605
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/envoy.nix b/nixos/modules/services/networking/envoy.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +      description = "Envoy reverse proxy";
-> +      after = [ "network-online.target" ];
-> +      requires = [ "network-online.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        ExecStart = "${pkgs.envoy}/bin/envoy -c ${validateConfig conf}";
-> +        User = "_envoy";
-> +        Group = "_envoy";
+@iblech's [comment](https://github.com/nixos/nixpkgs/issues/166838#issuecomment-1087716102) has the answer I believe: `--build-host` and `--target-host` just tell `nixos-rebuild` where to run things *without any regard to their `system` architecture*. You need to make sure that your system configuration is cross compiled properly when going from x86_64 to i686.
 
-alright then I removed them... just seems like a lot of distros are doing this (even for dynamic users) and it does not seem like a bad idea.
+When using an `i686` host as the builder you need to make sure that nixpkgs / the system configuration knows it's supposed to be built on `i686` as well.
