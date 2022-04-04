@@ -1,39 +1,79 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.translatepy: 2.2 -> 2.3
-Date: Mon, 04 Apr 2022 10:02:27 +0000
-Message-ID: <167158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.safeio: init at 1.2
+Date: Mon, 04 Apr 2022 10:02:28 +0000
+Message-ID: <167158.patch.34829cd77c0e@nixpkgs.nixlore.dev>
+In-Reply-To: <167158@nixpkgs.nixlore.dev>
+References: <167158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167158/commits/34829cd77c0e069347fab9d35d13f3174fb06956
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167158
-base-commit: 4b0a37b89f847d2affed3e678c753f4e60979595
+ .../python-modules/safeio/default.nix         | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/safeio/default.nix
+
+diff --git a/pkgs/development/python-modules/safeio/default.nix b/pkgs/development/python-modules/safeio/default.nix
+new file mode 100644
+index 000000000000..c4abd22e723a
+--- /dev/null
++++ b/pkgs/development/python-modules/safeio/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, fetchpatch
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "safeio";
++  version = "1.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "Animenosekai";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "koun/XMsXKWNEumR6lrso8u9FInRct8fPUt+2fX2Bvg=";
++  };
++
++  patches = [
++    # Adds setup.py and support files. Will be included in the next release
++    (fetchpatch {
++      url = "https://github.com/Animenosekai/safeIO/commit/36169fd16e316feb3d3f23c52881d3cadb331241.patch";
++      sha256 = "0pk61dv3h79cld0xaial57q56ccl294xcikqwnkr3cqg1646jk4r";
++    })
++  ];
++
++  # Module has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "safeIO" ];
++
++  meta = with lib; {
++    description = "Safely write to files in Python even from multiple threads";
++    homepage = "https://github.com/Animenosekai/safeio";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ emilytrau ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 36fe14cb0b57..f266047d03a2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9013,6 +9013,8 @@ in {
+ 
+   safe = callPackage ../development/python-modules/safe { };
+ 
++  safeio = callPackage ../development/python-modules/safeio { };
++
+   safety = callPackage ../development/python-modules/safety { };
+ 
+   sagemaker = callPackage ../development/python-modules/sagemaker { };
