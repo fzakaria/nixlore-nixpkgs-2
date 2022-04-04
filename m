@@ -1,34 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argononed: init at unstable-2022-03-26
-Date: Mon, 04 Apr 2022 21:31:17 +0000
-Message-ID: <166988.rc842156791@nixpkgs.nixlore.dev>
-In-Reply-To: <166988.patch.bfc562ab9ae6@nixpkgs.nixlore.dev>
-References: <166988@nixpkgs.nixlore.dev> <166988.patch.bfc562ab9ae6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Mon, 04 Apr 2022 21:32:32 +0000
+Message-ID: <167016.c1088033929@nixpkgs.nixlore.dev>
+In-Reply-To: <167016@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166988#discussion_r842156791
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1088033929
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/argononed/default.nix b/pkgs/misc/drivers/argononed/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    patchShebangs configure
-> +  '';
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  buildInputs = [ dtc ];
-> +
-> +  installPhase = ''
-
-When overwriting `installPhase` add the hooks:
-```
-runHook preInstall
-# Code here
-runHook postInstall
-```
-
-I usually add `installShellCompletion` to `postInstall`. [Example](https://github.com/NixOS/nixpkgs/blob/ed6b037a99ed182ca86d24477000210a167b3fcd/pkgs/applications/networking/cluster/argocd/default.nix#L49)
+Guess they've been written in such a way they dynamically check whether the dependency is there, and if not, abort without error. https://stackoverflow.com/questions/3414157/how-to-optionally-depend-on-a-shared-object-with-gcc. I tried a demo, and it did not detect any cuda devices. Then, when I added libcuda to rpath, it detected my gpu and ran the demo.
