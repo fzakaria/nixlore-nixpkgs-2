@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "CameronNemo" <CameronNemo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ograc: init at 0.1.6
-Date: Mon, 04 Apr 2022 19:26:18 +0000
-Message-ID: <166559.c1087929047@nixpkgs.nixlore.dev>
-In-Reply-To: <166559@nixpkgs.nixlore.dev>
-References: <166559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/envoy: init
+Date: Mon, 04 Apr 2022 19:27:03 +0000
+Message-ID: <166894.rc842070346@nixpkgs.nixlore.dev>
+In-Reply-To: <166894.rc842012597@nixpkgs.nixlore.dev>
+References: <166894@nixpkgs.nixlore.dev> <166894.rc842012597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166559#issuecomment-1087929047
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166894#discussion_r842070346
+X-GitHub-Login: CameronNemo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/envoy.nix b/nixos/modules/services/networking/envoy.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +      description = "Envoy reverse proxy";
+> +      after = [ "network-online.target" ];
+> +      requires = [ "network-online.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        ExecStart = "${pkgs.envoy}/bin/envoy -c ${validateConfig conf}";
+> +        User = "_envoy";
+> +        Group = "_envoy";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/803
+alright then I removed them... just seems like a lot of distros are doing this (even for dynamic users) and it does not seem like a bad idea.
