@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] firefox{,-bin}: 98.0.2 -> 99.0; firefox-esr: 91.7.1esr -> 91.8.0esr; rust-cbindgen: 0.20 -> 0.21
-Date: Tue, 05 Apr 2022 11:07:00 +0000
-Message-ID: <167255.c1088571190@nixpkgs.nixlore.dev>
+Date: Tue, 05 Apr 2022 11:11:25 +0000
+Message-ID: <167255.c1088575059@nixpkgs.nixlore.dev>
 In-Reply-To: <167255@nixpkgs.nixlore.dev>
 References: <167255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167255#issuecomment-1088571190
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167255#issuecomment-1088575059
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe I'm being unlucky, but so far I experience significantly worse reliability of various extensions. (I did restart FF in the meantime)
-
-Anything concrete to look out for? It's working fine for me so far.
+I don't know.  After a few restarts of FF I had to revert to 98.x, as it was a usability disaster in my case.  _None_ of my most useful addons were reliable anymore (tab tree, mouse gestures, Vimium for keyboard control, CSS changes via Stylus).
