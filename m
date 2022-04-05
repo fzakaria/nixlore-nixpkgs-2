@@ -1,43 +1,107 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove interfacer
-Date: Tue, 05 Apr 2022 12:12:25 +0000
-Message-ID: <167338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove interfacer
+Date: Tue, 05 Apr 2022 12:12:26 +0000
+Message-ID: <167338.patch.a42f1f6d5754@nixpkgs.nixlore.dev>
+In-Reply-To: <167338@nixpkgs.nixlore.dev>
+References: <167338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167338/commits/a42f1f6d5754f770a21f3b8107d2c2f4cdb3356f
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-It's been officially archived.
-
-Related to #167260.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167338
-base-commit: b28f082e3fc6f7e3dd73531cd35b89a9858d7f80
+ pkgs/development/tools/interfacer/default.nix | 31 -------------------
+ pkgs/development/tools/interfacer/deps.nix    | 29 -----------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 62 deletions(-)
+ delete mode 100644 pkgs/development/tools/interfacer/default.nix
+ delete mode 100644 pkgs/development/tools/interfacer/deps.nix
+
+diff --git a/pkgs/development/tools/interfacer/default.nix b/pkgs/development/tools/interfacer/default.nix
+deleted file mode 100644
+index 4358ee244896..000000000000
+--- a/pkgs/development/tools/interfacer/default.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{ buildGoPackage
+-, lib
+-, fetchFromGitHub
+-}:
+-
+-buildGoPackage rec {
+-  pname = "interfacer-unstable";
+-  version = "2018-08-31";
+-  rev = "c20040233aedb03da82d460eca6130fcd91c629a";
+-
+-  goPackagePath = "mvdan.cc/interfacer";
+-  excludedPackages = "check/testdata";
+-
+-  src = fetchFromGitHub {
+-    inherit rev;
+-
+-    owner = "mvdan";
+-    repo = "interfacer";
+-    sha256 = "0cx4m74mvn200360pmsqxx4z0apk9fcknwwqh8r94zd3jfv4akq2";
+-  };
+-
+-  goDeps = ./deps.nix;
+-
+-  meta = with lib; {
+-    description = "A linter that suggests interface types";
+-    homepage = "https://github.com/mvdan/interfacer";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ kalbasit ];
+-    platforms = platforms.linux ++ platforms.darwin;
+-  };
+-}
+diff --git a/pkgs/development/tools/interfacer/deps.nix b/pkgs/development/tools/interfacer/deps.nix
+deleted file mode 100644
+index 6810950878be..000000000000
+--- a/pkgs/development/tools/interfacer/deps.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-[
+-  {
+-    goPackagePath = "github.com/kisielk/gotool";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/kisielk/gotool";
+-      rev = "80517062f582ea3340cd4baf70e86d539ae7d84d";
+-      sha256 = "14af2pa0ssyp8bp2mvdw184s5wcysk6akil3wzxmr05wwy951iwn";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/tools";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/tools";
+-      rev = "96e9e165b75e735822645eff82850b08c377be36";
+-      sha256 = "1zj9ck5sg9b0pphxybmvxf64hhcap7v7j37fx3v5aknf18crjjdg";
+-    };
+-  }
+-  {
+-    goPackagePath = "mvdan.cc/lint";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/mvdan/lint";
+-      rev = "adc824a0674b99099789b6188a058d485eaf61c0";
+-      sha256 = "17mi2rvkg9kzv1shxcyawzcj4jj3v738d1j82fp4yygx859yvr8r";
+-    };
+-  }
+-]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc149536fbbc..310014c52dd0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24386,8 +24386,6 @@ with pkgs;
+ 
+   hasklig = callPackage ../data/fonts/hasklig {};
+ 
+-  interfacer = callPackage ../development/tools/interfacer { };
+-
+   maligned = callPackage ../development/tools/maligned { };
+ 
+   inter = callPackage ../data/fonts/inter { };
