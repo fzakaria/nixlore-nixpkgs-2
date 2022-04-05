@@ -1,57 +1,92 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 2.0.988 -> 2.0.1034
-Date: Tue, 05 Apr 2022 08:31:58 +0000
-Message-ID: <167305.patch.978b8ebf6cb9@nixpkgs.nixlore.dev>
-In-Reply-To: <167305@nixpkgs.nixlore.dev>
-References: <167305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_7: add patch to fix #163374
+Date: Tue, 05 Apr 2022 08:33:19 +0000
+Message-ID: <167292.c1088422443@nixpkgs.nixlore.dev>
+In-Reply-To: <167292@nixpkgs.nixlore.dev>
+References: <167292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167305/commits/978b8ebf6cb96714d115badd2b8d8d0aba271adb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167292#issuecomment-1088422443
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkov/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 167292` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 8cda4a0b2128..77bf4c5dfb10 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -32,13 +32,13 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.0.988";
-+  version = "2.0.1034";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = version;
--    hash = "sha256-0/SL20N5d/oqWdyvVMZ+pzpPbehrYepaPi8P8SS8DSA=";
-+    hash = "sha256-amSgg/6yYaLKzwkO7dq06zvh4744RyTVhd/tdurHKa4=";
-   };
- 
-   nativeBuildInputs = with py.pkgs; [
-@@ -94,7 +94,8 @@ buildPythonApplication rec {
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "cyclonedx-python-lib>=0.11.0,<1.0.0" "cyclonedx-python-lib>=0.11.0" \
--      --replace "prettytable>=3.0.0" "prettytable"
-+      --replace "prettytable>=3.0.0" "prettytable" \
-+      --replace "pycep-parser==0.3.3" "pycep-parser"
-   '';
- 
-   preCheck = ''
-@@ -114,6 +115,8 @@ buildPythonApplication rec {
-     "test_skipped_check_exists"
-     # AssertionError: 0 not greater than 0
-     "test_skip_mapping_default"
-+    # Test is failing
-+    "test_SQLServerAuditingEnabled"
-   ];
- 
-   disabledTestPaths = [
+  1 package marked as broken and skipped:
+
+- nixui
+
+  3 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+- tests.nixos-functions.nixosTest-test
+
+  64 packages built:
+
+- bundix
+- cabal2nix
+- cached-nix-shell
+- cachix
+- comma
+- common-updater-scripts
+- crate2nix
+- crystal2nix
+- dep2nix
+- dydisnix
+- fusionInventory
+- go2nix
+- haskellPackages.cabal2nix-unstable
+- haskellPackages.cachix
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cnix-expr
+- haskellPackages.hercules-ci-cnix-store
+- haskellPackages.nix-paths
+- haskellPackages.nvfetcher
+- haskellPackages.update-nix-fetchgit
+- hci
+- hercules-ci-agent
+- hubstaff
+- libnixxml
+- lispPackages.quicklisp-to-nix
+- lispPackages.quicklisp-to-nix-system-info
+- nix (nixVersions.nix_2_7 ,nixVersions.stable)
+- nix-bundle
+- nix-direnv
+- nix-du
+- nix-eval-jobs
+- nix-index
+- nix-pin
+- nix-prefetch
+- nix-prefetch-bzr
+- nix-prefetch-cvs
+- nix-prefetch-docker
+- nix-prefetch-git
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-serve
+- nix-simple-deploy
+- nix-template
+- nix-update
+- nix-update-source
+- nixStatic
+- nixos-generators
+- nixos-rebuild
+- nixos-shell
+- nixpkgs-review
+- node2nix
+- nvfetcher
+- prefetch-yarn-deps
+- python310Packages.nix-kernel
+- python39Packages.nix-kernel
+- rnix-lsp
+- terranix
+- tests.trivial-builders.references
+- update-nix-fetchgit
+- vgo2nix
+- vulnix
+- yarn2nix
