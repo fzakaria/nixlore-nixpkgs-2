@@ -1,59 +1,92 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] blender: fix dependencies
-Date: Tue, 05 Apr 2022 01:32:06 +0000
-Message-ID: <167259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cudatoolkit: 10.2 -> 11.4
+Date: Tue, 05 Apr 2022 01:32:07 +0000
+Message-ID: <167259.patch.cf3c392b644b@nixpkgs.nixlore.dev>
+In-Reply-To: <167259@nixpkgs.nixlore.dev>
+References: <167259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167259/commits/cf3c392b644b9ba7ce4ccc0cfc821702d63d905a
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When assessing the state of cuda-enabled packages, we also want to ensure that `blender` builds successfully.
-Blender has been rejecting to build: https://github.com/NixOS/nixpkgs/issues/167068
-...with a [failing dependency](https://hercules-ci.com/accounts/github/SomeoneSerge/derivations/%2Fnix%2Fstore%2F6q4a99a0ww0vzll8q6212xzrsbipp76z-opensubdiv-3.4.4.drv/log?via-job=930fc1c2-1577-48e1-b532-c9252621fe60): `opensubdiv`.
-
-The problems were:
-- [x] `opensubdiv` failing to find CLEW in configurePhase
-- [x] `opensubdiv` building cuda extensions with `arch=compute_30`, that has been removed in cuda 11 (which we want to make the [default](https://github.com/NixOS/nixpkgs/pull/167250#issuecomment-1088139725))
-
-###### Description of changes
-
-- Added CLEW package
-  - I haven't tested OpenCL support and I'm not particularly familiar with it
-  - I noticed that `blender` patches CLEW to look for absolute paths when searching for OpenCL:
-
-    https://github.com/NixOS/nixpkgs/blob/4561be306455a4ed12c5c66408816298d14eb8f9/pkgs/applications/misc/blender/default.nix#L90
-
-  Should I do the same for `clew`-the-package? What should I do for the other platforms?
-  CC @abbradar (I understand you authored the linked code?) @veprbl @cillianderoiste
-- `opensubdiv`: Replaced `compute_30` with `compute_80`
-  - it would be still built with multiple gencodes, would it? CC @NixOS/cuda-maintainers
-  - I'll test blender tomorrow
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux: https://hercules-ci.com/github/SomeoneSerge/nixpkgs-unfree/jobs/175
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+also cudatoolkit_11: 11.5 -> 11.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167259
-base-commit: 4561be306455a4ed12c5c66408816298d14eb8f9
+ .../compilers/cudatoolkit/default.nix          |  2 +-
+ pkgs/top-level/all-packages.nix                |  6 +++---
+ pkgs/top-level/python-packages.nix             | 18 ------------------
+ 3 files changed, 4 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
+index 4fa99f80c8e3..dec0756bdab7 100644
+--- a/pkgs/development/compilers/cudatoolkit/default.nix
++++ b/pkgs/development/compilers/cudatoolkit/default.nix
+@@ -90,5 +90,5 @@ rec {
+   # latest cudnn, nccl, cutensor, etc! It sometimes happens that CUDA versions
+   # are released prior to compatibility with the rest of the ecosystem. And
+   # don't forget to request a review from @NixOS/cuda-maintainers!
+-  cudatoolkit_11 = cudatoolkit_11_5;
++  cudatoolkit_11 = cudatoolkit_11_4; # update to 11.5 or 11.6 when pytorch reaches 1.11
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 94ae4aae9cae..f5aadbb15048 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4629,7 +4629,7 @@ with pkgs;
+     cudatoolkit_11_5
+     cudatoolkit_11_6;
+ 
+-  cudatoolkit = cudatoolkit_10;
++  cudatoolkit = cudatoolkit_11;
+ 
+   cudnnPackages = callPackages ../development/libraries/science/math/cudnn { };
+   inherit (cudnnPackages)
+@@ -4652,7 +4652,7 @@ with pkgs;
+     cudnn_8_3_cudatoolkit_11;
+ 
+   # Make sure to keep this in sync with the `cudatoolkit` version!
+-  cudnn = cudnn_8_3_cudatoolkit_10;
++  cudnn = cudnn_8_3_cudatoolkit_11;
+ 
+   cutensorPackages = callPackages ../development/libraries/science/math/cutensor { };
+   inherit (cutensorPackages)
+@@ -4666,7 +4666,7 @@ with pkgs;
+     cutensor_cudatoolkit_11_3
+     cutensor_cudatoolkit_11_4;
+ 
+-  cutensor = cutensor_cudatoolkit_10;
++  cutensor = cutensor_cudatoolkit_11;
+ 
+   curie = callPackage ../data/fonts/curie { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 01fd6c39c4c7..41199092d9ff 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8378,24 +8378,6 @@ in {
+ 
+   pytorch = callPackage ../development/python-modules/pytorch {
+     cudaSupport = pkgs.config.cudaSupport or false;
+-
+-    # TODO: next time pytorch is updated (to 1.11.0, currently in staging as of
+-    # 2022-03-31), make the following changes:
+-
+-    # -> cudatoolk_11
+-    cudatoolkit = pkgs.cudatoolkit_10;
+-
+-    # -> cudnn_8_3_cudatoolkit_11
+-    cudnn = pkgs.cudnn_8_1_cudatoolkit_10;
+-
+-    # -> cutensor_cudatoolkit_11 (cutensor is a new dependency in v1.11.0)
+-    # cutensor = pkgs.cutensor_cudatoolkit_11;
+-
+-    # -> setting a custom magma should be unnecessary with v1.11.0
+-    magma = pkgs.magma.override { cudatoolkit = pkgs.cudatoolkit_10; };
+-
+-    # -> nccl_cudatoolkit_11
+-    nccl = pkgs.nccl.override { cudatoolkit = pkgs.cudatoolkit_10; };
+   };
+ 
+   pytorch-bin = callPackage ../development/python-modules/pytorch/bin.nix { };
