@@ -1,27 +1,15 @@
-From: "klDen" <klDen@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.36.0 -> 5.37.0
-Date: Tue, 05 Apr 2022 04:59:46 +0000
-Message-ID: <166524.c1088269113@nixpkgs.nixlore.dev>
-In-Reply-To: <166524@nixpkgs.nixlore.dev>
-References: <166524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: rebase master to staging without pinging people
+Date: Tue, 05 Apr 2022 05:18:49 +0000
+Message-ID: <166472.c1088277950@nixpkgs.nixlore.dev>
+In-Reply-To: <166472@nixpkgs.nixlore.dev>
+References: <166472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166524#issuecomment-1088269113
-X-GitHub-Login: klDen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166472#issuecomment-1088277950
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166524` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- signal-desktop
-
-##### Reviewed points
-
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on ARCHITECTURE
-- [x] executables tested on ARCHITECTURE
-- [x] all depending packages build
+The fixup commit wasn't fixed up
