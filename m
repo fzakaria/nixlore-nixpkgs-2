@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dotmap: 1.3.28 -> 1.3.29
-Date: Tue, 05 Apr 2022 17:26:39 +0000
-Message-ID: <167380.patch.3fb14eb31b4f@nixpkgs.nixlore.dev>
-In-Reply-To: <167380@nixpkgs.nixlore.dev>
-References: <167380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: 6.1 -> 6.1.1
+Date: Tue, 05 Apr 2022 17:28:41 +0000
+Message-ID: <167365.merged.1649179721@nixpkgs.nixlore.dev>
+In-Reply-To: <167365@nixpkgs.nixlore.dev>
+References: <167365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167380/commits/3fb14eb31b4f13c59fae2521fdf313764662a7d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167365
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dotmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dotmap/default.nix b/pkgs/development/python-modules/dotmap/default.nix
-index 1378569f3a9c..b0627160e3ee 100644
---- a/pkgs/development/python-modules/dotmap/default.nix
-+++ b/pkgs/development/python-modules/dotmap/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "dotmap";
--  version = "1.3.28";
-+  version = "1.3.29";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-riqDYqtjstyx681zz80aZ6hBizNw4V3NOusInHGlXoI=";
-+    hash = "sha256-5mhR+Ey8RrruucUIt5LxBNM6OBUWbLy5jNOWg6tzxRE=";
-   };
- 
-   checkInputs = [
+Merged into master as bf22e68cd68b98e6b888fb50b63f046d13fd921a.
