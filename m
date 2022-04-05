@@ -1,15 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd-autopilot: 0.3.0 -> 0.3.1
-Date: Tue, 05 Apr 2022 08:01:24 +0000
-Message-ID: <167297.c1088390844@nixpkgs.nixlore.dev>
-In-Reply-To: <167297@nixpkgs.nixlore.dev>
-References: <167297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skopeo: add testNixFromDockerHub to passthru.tests
+Date: Tue, 05 Apr 2022 08:11:32 +0000
+Message-ID: <167286.merged.1649146292@nixpkgs.nixlore.dev>
+In-Reply-To: <167286@nixpkgs.nixlore.dev>
+References: <167286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167297#issuecomment-1088390844
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167286
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TODO: Remove commit and change reference to src.rev per https://github.com/NixOS/nixpkgs/pull/167138#issuecomment-1088323286 comment.
+Merged into master as b7054292f7764d5767e44ccc5368ea898a889f93.
