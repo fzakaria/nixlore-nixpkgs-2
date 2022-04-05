@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] cudatoolkit: 10.2 -> 11.5
-Date: Tue, 05 Apr 2022 21:09:00 +0000
-Message-ID: <167250.c1089352681@nixpkgs.nixlore.dev>
-In-Reply-To: <167250@nixpkgs.nixlore.dev>
-References: <167250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goawk: enable tests
+Date: Tue, 05 Apr 2022 21:09:29 +0000
+Message-ID: <167416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167250#issuecomment-1089352681
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167416
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sounds good, I think it makes sense to merge this one first since it will help us to set `cudaPackages = cudaPackages_11_6` when merging https://github.com/NixOS/nixpkgs/pull/167016.
+goawk: enable tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167416
+base-commit: 6294da8f04d86cc5ceec86726ce405e88d448077
