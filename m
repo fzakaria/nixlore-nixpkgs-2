@@ -1,19 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skaffold: 1.37.0 -> 1.37.1
-Date: Tue, 05 Apr 2022 06:24:47 +0000
-Message-ID: <167070.r931306017@nixpkgs.nixlore.dev>
-In-Reply-To: <167070@nixpkgs.nixlore.dev>
-References: <167070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd-autopilot: 0.3.0 -> 0.3.1
+Date: Tue, 05 Apr 2022 06:29:06 +0000
+Message-ID: <167138.c1088316196@nixpkgs.nixlore.dev>
+In-Reply-To: <167138@nixpkgs.nixlore.dev>
+References: <167138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167070#pullrequestreview-931306017
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167138#issuecomment-1088316196
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+@bryanasdev000 The bot will just keep recreating the PR. Leave it open as a draft.
