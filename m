@@ -1,27 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nethogs: 0.8.6 -> 0.8.7
-Date: Tue, 05 Apr 2022 14:33:38 +0000
-Message-ID: <167199.rc842861622@nixpkgs.nixlore.dev>
-In-Reply-To: <167199.rc842860848@nixpkgs.nixlore.dev>
-References: <167199@nixpkgs.nixlore.dev> <167199.rc842860848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gparted: 1.3.1 -> 1.4.0
+Date: Tue, 05 Apr 2022 14:34:14 +0000
+Message-ID: <167196.c1088787122@nixpkgs.nixlore.dev>
+In-Reply-To: <167196@nixpkgs.nixlore.dev>
+References: <167196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167199#discussion_r842861622
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167196#issuecomment-1088787122
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/nethogs/default.nix b/pkgs/tools/networking/nethogs/default.nix
-> @@ -2,25 +2,15 @@
-> [...]
-> -    sha256 = "0sn1sdp86akwlm4r1vmkxjjl50c0xaisk91bbz57z7kcsaphxna9";
-> +    sha256 = "sha256-aKXM+4CzYH+Lx6gAvmSwggUlyABGpN+duBQk6TZvUIM=";
->    };
->  
-> -  patches = [
-> -    # Pull upstream patch for ncurses-6.3 support:
-> -    #  https://github.com/raboof/nethogs/pull/210
-> -    (fetchpatch {
-
-Good catch
+changelog: https://gparted.org/news.php?item=243
