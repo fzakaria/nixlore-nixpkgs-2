@@ -1,15 +1,27 @@
-From: "hamburger1984" <hamburger1984@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushell: 0.44.0 -> 0.60.0
-Date: Tue, 05 Apr 2022 19:33:38 +0000
-Message-ID: <165473.c1089236996@nixpkgs.nixlore.dev>
-In-Reply-To: <165473@nixpkgs.nixlore.dev>
-References: <165473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Document `_module.args`
+Date: Tue, 05 Apr 2022 19:51:25 +0000
+Message-ID: <165540.rc843203712@nixpkgs.nixlore.dev>
+In-Reply-To: <165540.rc843103779@nixpkgs.nixlore.dev>
+References: <165540@nixpkgs.nixlore.dev> <165540.rc843103779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165473#issuecomment-1089236996
-X-GitHub-Login: hamburger1984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165540#discussion_r843203712
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rust-update was merged to master - rebased this PR on master.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -153,8 +154,91 @@ rec {
+> [...]
+> +               <listitem>
+> +                <para>
+> +                 <varname>lib</varname>: The nixpkgs library.
+> +                </para>
+> +               </listitem>
+> +               <listitem>
+> +                <para>
+> +                 <varname>config</varname>: The results of all options after merging the values from all modules together.
+
+fair enough :rocket:
