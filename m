@@ -1,32 +1,44 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-disk-image: add systemdMinimal to PATH
-Date: Tue, 05 Apr 2022 09:59:15 +0000
-Message-ID: <167315.patch.ed18db011f22@nixpkgs.nixlore.dev>
-In-Reply-To: <167315@nixpkgs.nixlore.dev>
-References: <167315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lib/qemu-common: Opportunistically use KVM
+Date: Tue, 05 Apr 2022 10:00:06 +0000
+Message-ID: <167316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167315/commits/ed18db011f225ffd630fd23de45a60aafddc0404
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167316
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is needed to setup /tmp inside the chroot. which is needed by
-systemd-boot to sucessfully install
----
- nixos/lib/make-disk-image.nix | 1 +
- 1 file changed, 1 insertion(+)
+This will try to use KVM if available and fallback to using TCG if not.
+Useful for nested virtualisation of arm on x86.
 
-diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-index 15302ae82414..e784ec9e6778 100644
---- a/nixos/lib/make-disk-image.nix
-+++ b/nixos/lib/make-disk-image.nix
-@@ -170,6 +170,7 @@ let format' = format; in let
-       config.system.build.nixos-install
-       config.system.build.nixos-enter
-       nix
-+      systemdMinimal
-     ] ++ stdenv.initialPath);
- 
-   # I'm preserving the line below because I'm going to search for it across nixpkgs to consolidate
+###### Description of changes
+
+Try KVM on arm qemu, if it isn't available use TCG
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167316
+base-commit: 3f68060ff03f8b41a0d475a3c56444ef733c239c
