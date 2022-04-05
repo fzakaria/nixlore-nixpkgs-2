@@ -1,17 +1,19 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.amazon-ion: 0.8.0 -> 0.9.1
-Date: Tue, 05 Apr 2022 00:53:30 +0000
-Message-ID: <167121.c1088164272@nixpkgs.nixlore.dev>
-In-Reply-To: <167121@nixpkgs.nixlore.dev>
-References: <167121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_16-bin: 1.6.5 -> 1.6.6
+Date: Tue, 05 Apr 2022 00:56:15 +0000
+Message-ID: <167191.r931107089@nixpkgs.nixlore.dev>
+In-Reply-To: <167191@nixpkgs.nixlore.dev>
+References: <167191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167121#issuecomment-1088164272
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167191#pullrequestreview-931107089
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can verify that this works with a test against a real environment using the the pyqldb library.
+Approved.
 
-Thank you for the assistance.
+Looks good to me.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
