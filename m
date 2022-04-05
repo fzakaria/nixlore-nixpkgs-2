@@ -1,39 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages_4_14.wireguard: 1.0.20210606 -> 1.0.20211208
-Date: Tue, 05 Apr 2022 09:04:53 +0000
-Message-ID: <167310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages_4_14.wireguard: 1.0.20210606 -> 1.0.20211208
+Date: Tue, 05 Apr 2022 09:04:54 +0000
+Message-ID: <167310.patch.ef7be2a3f659@nixpkgs.nixlore.dev>
+In-Reply-To: <167310@nixpkgs.nixlore.dev>
+References: <167310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167310/commits/ef7be2a3f659030c5daaa0edc870d5a8c147e996
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167310
-base-commit: a9628d08a376cb3e57a17a8729ffca2487d55877
+ pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
+index 32389d27369c..f10a44710727 100644
+--- a/pkgs/os-specific/linux/wireguard/default.nix
++++ b/pkgs/os-specific/linux/wireguard/default.nix
+@@ -7,11 +7,11 @@ assert lib.versionOlder kernel.version "5.6";
+ 
+ stdenv.mkDerivation rec {
+   pname = "wireguard";
+-  version = "1.0.20210606";
++  version = "1.0.20211208";
+ 
+   src = fetchzip {
+     url = "https://git.zx2c4.com/wireguard-linux-compat/snapshot/wireguard-linux-compat-${version}.tar.xz";
+-    sha256 = "sha256-ha7x6+41oPRRhuRwEb1ojRWLF1dlEMoJtqXrzRKQ408=";
++    sha256 = "sha256-MHC4ojhRD8IGwTUE8oEew8IVof9hQCC7CPgVQIBfBRQ=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
