@@ -1,44 +1,37 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@speicherleck.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-rebuild, switch-to-configuration: document and protect against cross compilation subtlety
-Date: Tue, 05 Apr 2022 19:47:09 +0000
-Message-ID: <167393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-rebuild: document cross compilation subtlety
+Date: Tue, 05 Apr 2022 19:47:10 +0000
+Message-ID: <167393.patch.66a0358a1533@nixpkgs.nixlore.dev>
+In-Reply-To: <167393@nixpkgs.nixlore.dev>
+References: <167393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167393/commits/66a0358a15337d99e89e31d6c20081b7b74854de
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This should resolve #166838 by
-
-1. documenting the expected behavior better
-2. protecting against accidental misinterpretation in case of a platform mismatch
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167393
-base-commit: 5d916ce0181c6c0c19b74ea621d2489c8baf392c
+ nixos/doc/manual/man-nixos-rebuild.xml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index b2ca9f457a2b..ea96f49fa977 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -548,6 +548,14 @@
+       (<replaceable>user@host</replaceable>). You can also set ssh options by
+       defining the <envar>NIX_SSHOPTS</envar> environment variable.
+      </para>
++
++     <para>
++      Note that <command>nixos-rebuild</command> honors the
++      <literal>nixpkgs.crossSystem</literal> setting of the given configuration
++      but disregards the true architecture of the target host. Hence the
++      <literal>nixpkgs.crossSystem</literal> setting has to match the target
++      platform or else activation will fail.
++     </para>
+     </listitem>
+    </varlistentry>
+ 
