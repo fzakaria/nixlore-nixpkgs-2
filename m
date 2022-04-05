@@ -1,19 +1,221 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] copyDesktopItems: Use bin output
-Date: Sun, 03 Apr 2022 20:26:20 +0000
-Message-ID: <163516.r929717943@nixpkgs.nixlore.dev>
+Date: Tue, 05 Apr 2022 11:27:01 +0000
+Message-ID: <163516.c1088588395@nixpkgs.nixlore.dev>
 In-Reply-To: <163516@nixpkgs.nixlore.dev>
 References: <163516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163516#pullrequestreview-929717943
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163516#issuecomment-1088588395
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 163516` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  2 packages marked as broken and skipped:
 
-Reviewed-by: K900 <K900@users.noreply.github.com>
+- deltachat-desktop
+- pomotroid
+
+  4 packages failed to build:
+
+- ciscoPacketTracer7
+- ciscoPacketTracer8
+- openboard
+- snapdragon-profiler
+
+  189 packages built:
+
+- abuse
+- ace-of-penguins
+- aether
+- agi
+- antimony
+- appflowy
+- azuredatastudio
+- ballerburg
+- basex
+- berry
+- bisq-desktop
+- compcert
+- copyDesktopItems
+- coq (coqPackages.coq ,coq_8_13)
+- coqPackages.Cheerios
+- coqPackages.CoLoR
+- coqPackages.ITree
+- coqPackages.InfSeqExt
+- coqPackages.LibHyps
+- coqPackages.QuickChick
+- coqPackages.StructTact
+- coqPackages.VST
+- coqPackages.Verdi
+- coqPackages.aac-tactics
+- coqPackages.addition-chains
+- coqPackages.autosubst
+- coqPackages.bignums
+- coqPackages.category-theory
+- coqPackages.ceres
+- coqPackages.compcert
+- coqPackages.coq-bits
+- coqPackages.coq-elpi
+- coqPackages.coq-ext-lib
+- coqPackages.coq-record-update
+- coqPackages.coqeal
+- coqPackages.coqhammer
+- coqPackages.coqprime
+- coqPackages.coqtail-math
+- coqPackages.coquelicot
+- coqPackages.corn
+- coqPackages.deriving
+- coqPackages.dpdgraph
+- coqPackages.equations
+- coqPackages.extructures
+- coqPackages.flocq
+- coqPackages.fourcolor
+- coqPackages.gaia
+- coqPackages.gaia-hydras
+- coqPackages.gappalib
+- coqPackages.goedel
+- coqPackages.graph-theory
+- coqPackages.hierarchy-builder
+- coqPackages.hydra-battles
+- coqPackages.interval
+- coqPackages.iris
+- coqPackages.itauto
+- coqPackages.math-classes
+- coqPackages.mathcomp
+- coqPackages.mathcomp-abel
+- coqPackages.mathcomp-algebra
+- coqPackages.mathcomp-analysis
+- coqPackages.mathcomp-bigenough
+- coqPackages.mathcomp-character
+- coqPackages.mathcomp-field
+- coqPackages.mathcomp-fingroup
+- coqPackages.mathcomp-finmap
+- coqPackages.mathcomp-real-closed
+- coqPackages.mathcomp-solvable
+- coqPackages.ssreflect (coqPackages.mathcomp-ssreflect)
+- coqPackages.mathcomp-tarjan
+- coqPackages.mathcomp-word
+- coqPackages.mathcomp-zify
+- coqPackages.metalib
+- coqPackages.multinomials
+- coqPackages.odd-order
+- coqPackages.paco
+- coqPackages.paramcoq
+- coqPackages.parsec
+- coqPackages.pocklington
+- coqPackages.reglang
+- coqPackages.relation-algebra
+- coqPackages.semantics
+- coqPackages.serapi
+- coqPackages.simple-io
+- coqPackages.smpl
+- coqPackages.stdpp
+- coqPackages.tlc
+- coqPackages.topology
+- coqPackages.zorns-lemma
+- coq_8_10
+- coq_8_11
+- coq_8_12
+- coq_8_14
+- coq_8_15
+- coq_8_5
+- coq_8_6
+- coq_8_7
+- coq_8_8
+- coq_8_9
+- cubiomes-viewer
+- dbeaver
+- dhewm3
+- dirdiff
+- dosbox
+- dosbox-staging
+- ecwolf
+- emuflight-configurator
+- fiji
+- fish-fillets-ng
+- framac
+- free42
+- freedroid
+- freeoffice
+- frozen-bubble
+- gaphor
+- gitkraken
+- gkrellm
+- gnujump
+- goattracker
+- goattracker-stereo
+- gprojector
+- gpsprune
+- gzdoom
+- hdfview
+- hdrmerge
+- imagej
+- inav-configurator
+- indigenous-desktop
+- ipe
+- irpf
+- jd-gui
+- jdiskreport
+- jquake
+- keen4
+- key
+- lapce
+- ligo
+- logisim
+- logisim-evolution
+- lsd2dsl
+- mars-mips
+- mikutter
+- mindustry
+- mindustry-wayland
+- minecraft
+- noisetorch
+- oh-my-git
+- open-watcom-v2
+- open-watcom-v2-unwrapped
+- opensupaplex
+- opentabletdriver
+- opentrack
+- osu-lazer
+- pdfstudio
+- pdfstudioviewer
+- premid
+- protege-distribution
+- prusa-slicer
+- pyspread
+- quakespasm
+- rare
+- rott
+- rott-shareware
+- rstudio
+- rstudioWrapper
+- rustdesk
+- satallax
+- schildichat-desktop
+- schildichat-desktop-wayland
+- sdlpop
+- sharedown
+- snapmaker-luban
+- softmaker-office
+- sony-headphones-client
+- starsector
+- stm32cubemx
+- super-slicer (super-slicer-latest)
+- thonny
+- timeline
+- trenchbroom
+- tutanota-desktop
+- unciv
+- unison
+- unvanquished
+- usync
+- vintagestory
+- why3
+- xbill
+- xcolor
+
+the failed builds are because of `requireFile`
