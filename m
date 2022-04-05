@@ -1,40 +1,15 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xxh: 0.8.9 -> 0.8.10
-Date: Tue, 05 Apr 2022 15:17:09 +0000
-Message-ID: <167359.patch.e8e0ad7dfb99@nixpkgs.nixlore.dev>
-In-Reply-To: <167359@nixpkgs.nixlore.dev>
-References: <167359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma: 3.11.0 -> 3.12.0
+Date: Tue, 05 Apr 2022 15:19:21 +0000
+Message-ID: <167353.c1088855681@nixpkgs.nixlore.dev>
+In-Reply-To: <167353@nixpkgs.nixlore.dev>
+References: <167353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167359/commits/e8e0ad7dfb99e923fbc79b2f79dd84ff2ed03a69
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167353#issuecomment-1088855681
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/xxh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/xxh/default.nix b/pkgs/tools/networking/xxh/default.nix
-index 386b8cafbd12..98632f5e2a0f 100644
---- a/pkgs/tools/networking/xxh/default.nix
-+++ b/pkgs/tools/networking/xxh/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonApplication rec{
-   pname = "xxh";
--  version = "0.8.9";
-+  version = "0.8.10";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonApplication rec{
-     owner = pname;
-     repo = pname;
-     rev = version;
--    hash = "sha256-Uo7xFwE9e5MFWDlNWq15kg+4xf/hF4WGUNTpTK+rgVg=";
-+    hash = "sha256-2RMzgIAhM//XReCFBGlTlXn9j4WQiM/k2pLxP2iPUy8=";
-   };
- 
-   propagatedBuildInputs = [
+A note on why such package shouldn't be used standalone could be good as well. We need more documentation on Prisma here. I've struggled a bit with Prisma. And my setup is still far from ideal. (I'm still using a nix-shell that I want to get rid of, eventually.)
