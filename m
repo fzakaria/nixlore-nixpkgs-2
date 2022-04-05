@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audacity: 3.0.2 -> 3.1.3
-Date: Tue, 05 Apr 2022 15:58:30 +0000
-Message-ID: <152273.rc842978586@nixpkgs.nixlore.dev>
-In-Reply-To: <152273.patch.747d2ec39cbe@nixpkgs.nixlore.dev>
-References: <152273@nixpkgs.nixlore.dev> <152273.patch.747d2ec39cbe@nixpkgs.nixlore.dev>
+Date: Tue, 05 Apr 2022 16:13:53 +0000
+Message-ID: <152273.rc843001545@nixpkgs.nixlore.dev>
+In-Reply-To: <152273.rc842978586@nixpkgs.nixlore.dev>
+References: <152273@nixpkgs.nixlore.dev> <152273.rc842978586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152273#discussion_r842978586
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152273#discussion_r843001545
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    #   name = "audacity_xdg_paths.patch";
 > +    # })
 
-This can be removed right?
+done. i assume postpatch will still run if there's no patchPhase explicitly declared?
