@@ -1,15 +1,15 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookstack: 21.12 -> 21.12.5
-Date: Wed, 30 Mar 2022 14:50:56 +0000
-Message-ID: <158771.closed.1648651856@nixpkgs.nixlore.dev>
-In-Reply-To: <158771@nixpkgs.nixlore.dev>
-References: <158771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shellinabox: drop
+Date: Tue, 05 Apr 2022 07:08:43 +0000
+Message-ID: <158726.c1088342382@nixpkgs.nixlore.dev>
+In-Reply-To: <158726@nixpkgs.nixlore.dev>
+References: <158726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158771
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158726#issuecomment-1088342382
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I use shellinabox and now I've been bitten by its removal. Is there an alternative to it? I could not find any.
