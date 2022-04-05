@@ -1,39 +1,110 @@
 From: "Peter Willemsen" <peter@codebuffet.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Added myself as maintainer for packages I post
-Date: Tue, 05 Apr 2022 11:42:52 +0000
-Message-ID: <167333.patch.68b28cf8b984@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] terra-station: init at 1.2.0
+Date: Tue, 05 Apr 2022 11:42:53 +0000
+Message-ID: <167333.patch.c4f763d4e419@nixpkgs.nixlore.dev>
 In-Reply-To: <167333@nixpkgs.nixlore.dev>
 References: <167333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167333/commits/68b28cf8b984ddc323c0627fa4b8255fcfe5c1a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167333/commits/c4f763d4e41978876e72d65bbc1b46bbec624127
 X-GitHub-Login: peterwilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../blockchains/terra-station/default.nix     | 71 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/terra-station/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ef6fdab0efac..8793c5e04681 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9663,6 +9663,16 @@
-     githubId = 29493551;
-     name = "Josh Peters";
-   };
-+  peterwilli = {
-+    email = "peter@codebuffet.co";
-+    github = "peterwilli";
-+    githubId = 1212814;
-+    name = "Peter Willemsen";
-+    keys = [{
-+      longkeyid = "rsa4096/0x5C9DD4BFB96A28F0";
-+      fingerprint = "A37F D403 88E2 D026 B9F6  9617 5C9D D4BF B96A 28F0";
-+    }];
+diff --git a/pkgs/applications/blockchains/terra-station/default.nix b/pkgs/applications/blockchains/terra-station/default.nix
+new file mode 100644
+index 000000000000..7b82f2658a1c
+--- /dev/null
++++ b/pkgs/applications/blockchains/terra-station/default.nix
+@@ -0,0 +1,71 @@
++{ lib, stdenv
++, fetchurl
++, gcc-unwrapped
++, dpkg
++, util-linux
++, bash
++, makeWrapper
++, electron
++}:
++
++let
++  inherit (stdenv.hostPlatform) system;
++
++  throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
++
++  sha256 = {
++    "x86_64-linux" = "139nlr191bsinx6ixpi2glcr03lsnzq7b0438h3245napsnjpx6p";
++  }."${system}" or throwSystem;
++
++  arch = {
++    "x86_64-linux" = "amd64";
++  }."${system}" or throwSystem;
++
++in
++
++stdenv.mkDerivation rec {
++  pname = "terra-station";
++  version = "1.2.0";
++
++  src = fetchurl {
++    url = "https://github.com/terra-money/station-desktop/releases/download/v${version}/Terra.Station_${version}_${arch}.deb";
++    inherit sha256;
 +  };
-   peti = {
-     email = "simons@cryp.to";
-     github = "peti";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  unpackPhase = ''
++    ${dpkg}/bin/dpkg-deb -x $src .
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/${pname}
++
++    cp -a usr/share/* $out/share
++    cp -a "opt/Terra Station/"{locales,resources} $out/share/${pname}
++
++    substituteInPlace $out/share/applications/station-electron.desktop \
++      --replace "/opt/Terra Station/station-electron" ${pname}
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
++      --add-flags $out/share/${pname}/resources/app.asar \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gcc-unwrapped.lib ]}"
++  '';
++
++  meta = with lib; {
++    description = "Terra station is the official wallet of the Terra blockchain.";
++    homepage = "https://docs.terra.money/docs/learn/terra-station/README.html";
++    license = licenses.isc;
++    maintainers = [ maintainers.peterwilli ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc149536fbbc..5a82830efe62 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30768,6 +30768,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  terra-station = callPackage ../applications/blockchains/terra-station { };
++
+   tessera = callPackage ../applications/blockchains/tessera { };
+ 
+   vertcoin  = libsForQt514.callPackage ../applications/blockchains/vertcoin {
