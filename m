@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "graysonhead" <graysonhead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 2.6.2 -> 2.6.3
-Date: Tue, 05 Apr 2022 22:23:45 +0000
-Message-ID: <167102.merged.1649197425@nixpkgs.nixlore.dev>
-In-Reply-To: <167102@nixpkgs.nixlore.dev>
-References: <167102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Package.mergedb: init at 0.1.1
+Date: Tue, 05 Apr 2022 22:32:56 +0000
+Message-ID: <167236.c1089451690@nixpkgs.nixlore.dev>
+In-Reply-To: <167236@nixpkgs.nixlore.dev>
+References: <167236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167102
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167236#issuecomment-1089451690
+X-GitHub-Login: graysonhead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ef566516c365d14f7c1d94783c02a167efa5051.
+@fabaff Thanks for taking a look at this! I believe I've incorporated all of your feedback in my changes.
