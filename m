@@ -1,31 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.recordlinkage: init at 0.14
-Date: Tue, 05 Apr 2022 20:00:33 +0000
-Message-ID: <167081.rc843210508@nixpkgs.nixlore.dev>
-In-Reply-To: <167081.patch.239d8f14ad58@nixpkgs.nixlore.dev>
-References: <167081@nixpkgs.nixlore.dev> <167081.patch.239d8f14ad58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] toipe: init at 0.3.1
+Date: Tue, 05 Apr 2022 20:02:57 +0000
+Message-ID: <167146.rc843212274@nixpkgs.nixlore.dev>
+In-Reply-To: <167146.patch.9de5f9f5bba9@nixpkgs.nixlore.dev>
+References: <167146@nixpkgs.nixlore.dev> <167146.patch.9de5f9f5bba9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167081#discussion_r843210508
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167146#discussion_r843212274
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/recordlinkage/default.nix b/pkgs/development/python-modules/recordlinkage/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/applications/misc/toipe/default.nix b/pkgs/applications/misc/toipe/default.nix
+> @@ -0,0 +1,20 @@
 > [...]
-> +  ];
+> +    inherit pname version;
+> +    sha256 = "sha256-/vO5ABMldw3soh7mscjhN5TAZOcs+iMTaMxcdMmV0Xo=";
+> +  };
 > +
-> +  checkInputs = [ pytest ];
-> +
-> +  pythonImportsCheck = [ "recordlinkage" ];
+> +  cargoSha256 = "sha256-AsRQ8kvDy1cH4/kaFAoU7en3dzDiG1T+O+4r6PKa0hM=";
 > +
 > +  meta = with lib; {
-> +    description = "The Python Record Linkage Toolkit is a library to link records in or between data sources.";
-
-Opinionated changed beside the removal of the period at the end.
+> +    description = "Trusty terminal typing tester";
 
 ```suggestion
-    description = "Library to link records in or between data sources";
+    description = "Trusty terminal typing tester";
 ```
+Is `Trusty` some sort of combination of rust and something else?
