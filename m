@@ -1,43 +1,61 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove mesos-exporter
-Date: Tue, 05 Apr 2022 12:21:41 +0000
-Message-ID: <167340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove mesos-exporter
+Date: Tue, 05 Apr 2022 12:21:42 +0000
+Message-ID: <167340.patch.f31b1f2ca126@nixpkgs.nixlore.dev>
+In-Reply-To: <167340@nixpkgs.nixlore.dev>
+References: <167340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167340/commits/f31b1f2ca12682b88ca91b93bfb58d64b313f032
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-It's been officially archived.
-
-Related to #167260.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167340
-base-commit: b28f082e3fc6f7e3dd73531cd35b89a9858d7f80
+ .../monitoring/prometheus/mesos-exporter.nix  | 23 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 2 files changed, 24 deletions(-)
+ delete mode 100644 pkgs/servers/monitoring/prometheus/mesos-exporter.nix
+
+diff --git a/pkgs/servers/monitoring/prometheus/mesos-exporter.nix b/pkgs/servers/monitoring/prometheus/mesos-exporter.nix
+deleted file mode 100644
+index 289b8f2403d8..000000000000
+--- a/pkgs/servers/monitoring/prometheus/mesos-exporter.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
+-
+-buildGoPackage rec {
+-  pname = "mesos_exporter";
+-  version = "1.1.2";
+-
+-  goPackagePath = "github.com/prometheus/mesos_exporter";
+-
+-  src = fetchFromGitHub {
+-    rev = "v${version}";
+-    owner = "mesos";
+-    repo = "mesos_exporter";
+-    sha256 = "0nvjlpxdhh60wcdw2fdc8h0vn6fxkz0nh7zrx43hjxymvc15ixza";
+-  };
+-
+-  meta = with lib; {
+-    description = "Export Mesos metrics to Prometheus";
+-    homepage = "https://github.com/prometheus/mesos_exporter";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ benley ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc149536fbbc..9baa6a4e28e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22005,7 +22005,6 @@ with pkgs;
+   prometheus-knot-exporter = callPackage ../servers/monitoring/prometheus/knot-exporter.nix { };
+   prometheus-lnd-exporter = callPackage ../servers/monitoring/prometheus/lnd-exporter.nix { };
+   prometheus-mail-exporter = callPackage ../servers/monitoring/prometheus/mail-exporter.nix { };
+-  prometheus-mesos-exporter = callPackage ../servers/monitoring/prometheus/mesos-exporter.nix { };
+   prometheus-mikrotik-exporter = callPackage ../servers/monitoring/prometheus/mikrotik-exporter.nix { };
+   prometheus-minio-exporter = callPackage ../servers/monitoring/prometheus/minio-exporter { };
+   prometheus-modemmanager-exporter = callPackage ../servers/monitoring/prometheus/modemmanager-exporter.nix { };
