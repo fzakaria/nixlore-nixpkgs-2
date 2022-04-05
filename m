@@ -1,15 +1,15 @@
-From: "pschyska" <pschyska@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos tests atop: don't allow unfree packages
-Date: Tue, 05 Apr 2022 13:18:33 +0000
-Message-ID: <167163.c1088694016@nixpkgs.nixlore.dev>
-In-Reply-To: <167163@nixpkgs.nixlore.dev>
-References: <167163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] makeWrapper to nativeBuildInputs
+Date: Tue, 05 Apr 2022 14:26:43 +0000
+Message-ID: <167225.c1088777088@nixpkgs.nixlore.dev>
+In-Reply-To: <167225@nixpkgs.nixlore.dev>
+References: <167225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167163#issuecomment-1088694016
-X-GitHub-Login: pschyska
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167225#issuecomment-1088777088
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me, I wasn't aware of that, sorry. It's just the Nvidia (GPU usage) extension that is affected, which I'm unable to test as I don't have a card by that company.
+@Mindavi nix-lint detects a lot more matches of `makeWrapper` in `buildInputs`, are those cases valid also?
