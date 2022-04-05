@@ -1,29 +1,19 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-stage-1: Softcode bin tools...
-Date: Tue, 05 Apr 2022 10:03:23 +0000
-Message-ID: <167242.rc842602606@nixpkgs.nixlore.dev>
-In-Reply-To: <167242.rc842539630@nixpkgs.nixlore.dev>
-References: <167242@nixpkgs.nixlore.dev> <167242.rc842539630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davinci-resolve.beta: init at 17.4.6
+Date: Tue, 05 Apr 2022 10:14:07 +0000
+Message-ID: <167113.c1088520220@nixpkgs.nixlore.dev>
+In-Reply-To: <167113@nixpkgs.nixlore.dev>
+References: <167113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167242#discussion_r842602606
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167113#issuecomment-1088520220
+X-GitHub-Login: PAI5REECHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-> @@ -342,8 +351,15 @@ in {
-> [...]
->    config = mkIf (config.boot.initrd.enable && cfg.enable) {
->      system.build = { inherit initialRamdisk; };
-> +
-> +    boot.initrd.availableKernelModules = [ "autofs4" ]; # systemd needs this for some features
-> +
->      boot.initrd.systemd = {
->        initrdBin = [pkgs.bash pkgs.coreutils pkgs.kmod cfg.package] ++ config.system.fsPackages;
-> +      extraBin = {
-
-Hmm but the thing is we already have `initrdBin` and are adding more tools to /bin :thinking: 
-
-Maybe we should rename `initrdBin` as well
+I gave the beta package a try:
+```command
+$ nix log /nix/store/r93w6lwgmdlfss593b55g1341zmwjvs5-davinci-resolve-beta-src.zip.drv
+curl: (3) URL using bad/illegal format or missing URL
+```
