@@ -1,21 +1,27 @@
-From: "Garmelon" <Garmelon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails on Raspberry Pi 3 B
-Date: Tue, 05 Apr 2022 20:55:54 +0000
-Message-ID: <167181.c1089336615@nixpkgs.nixlore.dev>
-In-Reply-To: <167181@nixpkgs.nixlore.dev>
-References: <167181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.translatepy: 2.2 -> 2.3
+Date: Tue, 05 Apr 2022 21:07:09 +0000
+Message-ID: <167158.rc843262288@nixpkgs.nixlore.dev>
+In-Reply-To: <167158.patch.34829cd77c0e@nixpkgs.nixlore.dev>
+References: <167158@nixpkgs.nixlore.dev> <167158.patch.34829cd77c0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167181#issuecomment-1089336615
-X-GitHub-Login: Garmelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167158#discussion_r843262288
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has stopped working for me again. Seems to be somewhat nondeterministic.
+> diff --git a/pkgs/development/python-modules/safeio/default.nix b/pkgs/development/python-modules/safeio/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, buildPythonPackage, fetchFromGitHub, fetchpatch }:
 
-When I posted that it might be working again, I followed the steps in my bug report but failed to reproduce the bug. I then edited the config and built a basic system that seemed to work fine.
+One input per line help in the future to keep the diffs better readable.
 
-Because I forgot to configure SSH access, I re-`dd`-d the SD card and tried to reinstall and it stopped working again. It also doesn't work any more with the config from the previous, working install without SSH access.
-
-Maybe we should post a comment on #22014?
+```suggestion
+{ lib
+, buildPythonPackage
+, fetchFromGitHub
+, fetchpatch
+}:
+```
