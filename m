@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] binutils: 2.35.1 -> 2.38
-Date: Tue, 29 Mar 2022 17:17:10 +0000
-Message-ID: <134917.c1082151181@nixpkgs.nixlore.dev>
-In-Reply-To: <134917@nixpkgs.nixlore.dev>
-References: <134917@nixpkgs.nixlore.dev>
+Subject: Re: cryptsetup cannot be built statically
+Date: Tue, 05 Apr 2022 07:28:59 +0000
+Message-ID: <134948.closed.1649143739@nixpkgs.nixlore.dev>
+In-Reply-To: <134948@nixpkgs.nixlore.dev>
+References: <134948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917#issuecomment-1082151181
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134948
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone who helped along the way, it's cooking in staging now :)
+Closed.
