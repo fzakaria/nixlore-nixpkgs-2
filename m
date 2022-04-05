@@ -1,43 +1,72 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove kubecfg
-Date: Tue, 05 Apr 2022 12:07:55 +0000
-Message-ID: <167337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove kubecfg
+Date: Tue, 05 Apr 2022 12:07:56 +0000
+Message-ID: <167337.patch.6d067934ed9b@nixpkgs.nixlore.dev>
+In-Reply-To: <167337@nixpkgs.nixlore.dev>
+References: <167337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167337/commits/6d067934ed9b59dcdd4870f69efdb7e840eb0635
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-It's been officially archived.
-
-Related to #167260.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167337
-base-commit: e2fd6015148c26a7180d68416dc262fb952217a8
+ .../networking/cluster/kubecfg/default.nix    | 33 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 35 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/kubecfg/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/kubecfg/default.nix b/pkgs/applications/networking/cluster/kubecfg/default.nix
+deleted file mode 100644
+index 0169442e1bfe..000000000000
+--- a/pkgs/applications/networking/cluster/kubecfg/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub, installShellFiles }:
+-
+-buildGoPackage rec {
+-  pname = "kubecfg";
+-  version = "0.22.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "bitnami";
+-    repo = "kubecfg";
+-    rev = "v${version}";
+-    sha256 = "sha256-8U/A4F4DboS46ftpuk5fQGT2Y0V+X0y0L3/o4x8qpnY=";
+-  };
+-
+-  goPackagePath = "github.com/bitnami/kubecfg";
+-
+-  ldflags = [ "-s" "-w" "-X main.version=v${version}" ];
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  postInstall = ''
+-    installShellCompletion --cmd kubecfg \
+-      --bash <($out/bin/kubecfg completion --shell=bash) \
+-      --zsh  <($out/bin/kubecfg completion --shell=zsh)
+-  '';
+-
+-  meta = {
+-    description = "A tool for managing Kubernetes resources as code";
+-    homepage = "https://github.com/bitnami/kubecfg";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ benley ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc149536fbbc..074a4061a424 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27118,8 +27118,6 @@ with pkgs;
+ 
+   kubedb-cli = callPackage ../applications/networking/cluster/kubedb-cli { };
+ 
+-  kubecfg = callPackage ../applications/networking/cluster/kubecfg { };
+-
+   kube-score = callPackage ../applications/networking/cluster/kube-score { };
+ 
+   kubectl-evict-pod = callPackage ../applications/networking/cluster/kubectl-evict-pod { };
