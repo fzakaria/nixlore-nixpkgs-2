@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfilezilla: 0.36.0 -> 0.37.0
-Date: Tue, 05 Apr 2022 00:03:15 +0000
-Message-ID: <167253.patch.d2600fb2466e@nixpkgs.nixlore.dev>
-In-Reply-To: <167253@nixpkgs.nixlore.dev>
-References: <167253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11: 495.44 -> 510.60.02
+Date: Tue, 05 Apr 2022 00:03:32 +0000
+Message-ID: <167188.r931078076@nixpkgs.nixlore.dev>
+In-Reply-To: <167188@nixpkgs.nixlore.dev>
+References: <167188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167253/commits/d2600fb2466e4e08d0d7d72d1daf93535738029d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167188#pullrequestreview-931078076
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
-index b02b856442bf..22507faa6fec 100644
---- a/pkgs/development/libraries/libfilezilla/default.nix
-+++ b/pkgs/development/libraries/libfilezilla/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libfilezilla";
--  version = "0.36.0";
-+  version = "0.37.0";
- 
-   src = fetchurl {
-     url = "https://download.filezilla-project.org/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-wCccGO3n+7yCayHJcsLLD/lnRO5aFckdjXTpvDhTqHI=";
-+    sha256 = "sha256-L4WjeCCyHjOMtLMRVHCSJxq0vTPxYgf3B+CFtZkbTNU=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+```
+https://github.com/NixOS/nixpkgs/pull/167188
+
+2 packages marked as broken and skipped:
+linuxKernel.packages.hardkernel_4_14.nvidia_x11 linuxPackages_hardkernel_latest.nvidia_x11
+
+28 packages built:
+bumblebee geekbench gl-gsync-demo gwe linuxKernel.packages.linux_4_14.nvidia_x11 linuxPackages_4_14_hardened.nvidia_x11 linuxKernel.packages.linux_4_19.nvidia_x11 linuxPackages_4_19_hardened.nvidia_x11 linuxKernel.packages.linux_4_9.nvidia_x11 linuxPackages.nvidia_x11 linuxPackages_hardened.nvidia_x11 linuxKernel.packages.linux_5_15.nvidia_x11 linuxPackages_5_15_hardened.nvidia_x11 linuxKernel.packages.linux_5_16.nvidia_x11 linuxPackages_latest.nvidia_x11 linuxKernel.packages.linux_5_4.nvidia_x11 linuxPackages_5_4_hardened.nvidia_x11 linuxPackages_latest-libre.nvidia_x11 linuxPackages-libre.nvidia_x11 linuxPackages_lqx.nvidia_x11 linuxPackages_testing_bcachefs.nvidia_x11 linuxPackages_xanmod.nvidia_x11 linuxPackages_zen.nvidia_x11 mangohud nvfancontrol primus psensor xpraWithNven
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
