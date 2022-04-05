@@ -1,18 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] self-deploy: Prevent infinite reboot loop
-Date: Tue, 05 Apr 2022 08:52:20 +0000
-Message-ID: <167240.c1088440973@nixpkgs.nixlore.dev>
-In-Reply-To: <167240@nixpkgs.nixlore.dev>
-References: <167240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pam_mount: fix unmounting and add module config options
+Date: Tue, 05 Apr 2022 08:52:24 +0000
+Message-ID: <167215.c1088441028@nixpkgs.nixlore.dev>
+In-Reply-To: <167215@nixpkgs.nixlore.dev>
+References: <167215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167240#issuecomment-1088440973
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167215#issuecomment-1088441028
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you add a test?
-
-You can borrow some tricks from the nixops test, like importing `cd-dvd/channel.nix` to supply nixpkgs sources and `allDrvOutputs` to make sure all dependencies are available in the sandbox.
-For git it seems that a local repository should work.
+And now the `<ofl>` node is also conditional. It and the fake-ofl-script are only added when the fake-ofl-script is needed to kill remaining processes after logout.
