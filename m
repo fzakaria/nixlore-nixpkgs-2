@@ -1,35 +1,53 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rustfmt: stop pretending we're on nightly
-Date: Tue, 05 Apr 2022 21:50:23 +0000
-Message-ID: <167431.patch.557f7572d8db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] indradb: fix build
+Date: Tue, 05 Apr 2022 21:50:24 +0000
+Message-ID: <167431.patch.d8710ac534fd@nixpkgs.nixlore.dev>
 In-Reply-To: <167431@nixpkgs.nixlore.dev>
 References: <167431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167431/commits/557f7572d8db3fb5ddddf5099c81725fb779edb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167431/commits/d8710ac534fdb541314534c5ea68e1ddaad8573f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're not, and starting with 1.59 the test behavior actually differs
-based on these env vars.
+Was missing deps and hooks, now it at least compiles
 ---
- pkgs/development/compilers/rust/rustfmt.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/database/indradb/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/rustfmt.nix b/pkgs/development/compilers/rust/rustfmt.nix
-index b3191c242fea..f8ac8bf39df3 100644
---- a/pkgs/development/compilers/rust/rustfmt.nix
-+++ b/pkgs/development/compilers/rust/rustfmt.nix
-@@ -18,8 +18,8 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/development/tools/database/indradb/default.nix b/pkgs/development/tools/database/indradb/default.nix
+index f577963e8f4b..eefb0a32525f 100644
+--- a/pkgs/development/tools/database/indradb/default.nix
++++ b/pkgs/development/tools/database/indradb/default.nix
+@@ -3,6 +3,7 @@
+ , lib
+ , rustPlatform
+ , rustfmt
++, protobuf
+ }:
+ let
+   src = fetchFromGitHub {
+@@ -30,7 +31,9 @@ in
  
-   # As of rustc 1.45.0, these env vars are required to build rustfmt (due to
-   # https://github.com/rust-lang/rust/pull/72001)
--  CFG_RELEASE = "${rustPlatform.rust.rustc.version}-nightly";
--  CFG_RELEASE_CHANNEL = "nightly";
-+  CFG_RELEASE = rustPlatform.rust.rustc.version;
-+  CFG_RELEASE_CHANNEL = "stable";
+     buildAndTestSubdir = "server";
  
-   meta = with lib; {
-     description = "A tool for formatting Rust code according to style guidelines";
+-    nativeBuildInputs = [ rustfmt ];
++    PROTOC = "${protobuf}/bin/protoc";
++
++    nativeBuildInputs = [ rustfmt rustPlatform.bindgenHook ];
+ 
+     # test rely on libindradb and it can't be found
+     # failure at https://github.com/indradb/indradb/blob/master/server/tests/plugins.rs#L63
+@@ -44,7 +47,9 @@ in
+ 
+     cargoSha256 = "sha256-pxan6W/CEsOxv8DbbytEBuIqxWn/C4qT4ze/RnvESOM=";
+ 
+-    nativeBuildInputs = [ rustfmt ];
++    PROTOC = "${protobuf}/bin/protoc";
++
++    nativeBuildInputs = [ rustfmt rustPlatform.bindgenHook ];
+ 
+     buildAndTestSubdir = "client";
+   };
