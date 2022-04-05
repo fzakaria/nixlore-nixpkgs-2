@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autoPatchelfHook: more precise dependency ignorance
-Date: Tue, 05 Apr 2022 21:00:39 +0000
-Message-ID: <167397.c1089342263@nixpkgs.nixlore.dev>
-In-Reply-To: <167397@nixpkgs.nixlore.dev>
-References: <167397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] cudatoolkit: 10.2 -> 11.5
+Date: Tue, 05 Apr 2022 21:01:13 +0000
+Message-ID: <167250.c1089342932@nixpkgs.nixlore.dev>
+In-Reply-To: <167250@nixpkgs.nixlore.dev>
+References: <167250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167397#issuecomment-1089342263
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167250#issuecomment-1089342932
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Will merging this cause us merge conflict headaches with https://github.com/NixOS/nixpkgs/pull/167016?
 
-https://discourse.nixos.org/t/autopatchelfhook-and-libcuda-so-1/18465/8
+I've tried rebasing the redist PR on top of this one: I just had to drop the parameters in the call to pytorch and some minor stuff in mxnet. And a few more changes related to staging merging into master. Waiting for the checks to run. Here's the branch: https://github.com/SomeoneSerge/nixpkgs/tree/cudatoolkit-redist-on-11
