@@ -1,24 +1,15 @@
-From: "FabianGD" <FabianGD@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python39Packages.ipympl: 0.8.7 -> 0.8.8
-Date: Tue, 05 Apr 2022 07:25:49 +0000
-Message-ID: <166979.r931384661@nixpkgs.nixlore.dev>
-In-Reply-To: <166979@nixpkgs.nixlore.dev>
-References: <166979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update.py: updater vim updater
+Date: Tue, 05 Apr 2022 07:33:35 +0000
+Message-ID: <166941.c1088361898@nixpkgs.nixlore.dev>
+In-Reply-To: <166941@nixpkgs.nixlore.dev>
+References: <166941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166979#pullrequestreview-931384661
-X-GitHub-Login: FabianGD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166941#issuecomment-1088361898
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 166979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.ipympl
-- python39Packages.ipympl
-
-Reviewed-by: FabianGD <FabianGD@users.noreply.github.com>
+i am afraid it will bitrot and there doesnt seem to be much interest in reviewing.I dont like it but will merge. From a pure nixpkgs user it shouldn't change anything.
