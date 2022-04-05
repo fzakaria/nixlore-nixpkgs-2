@@ -1,40 +1,74 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-bisect: init at 0.4.1
-Date: Tue, 05 Apr 2022 10:43:26 +0000
-Message-ID: <167326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-bisect: init at 0.4.1
+Date: Tue, 05 Apr 2022 10:43:27 +0000
+Message-ID: <167326.patch.d4899e96eb33@nixpkgs.nixlore.dev>
+In-Reply-To: <167326@nixpkgs.nixlore.dev>
+References: <167326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167326/commits/d4899e96eb336485b0f22e60282b999d5493f854
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Package up https://github.com/timokau/nix-bisect for nicer bisects.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167326
-base-commit: b4bd0ce2fbb1d847c544acdb3f541f09578f1b30
+ .../tools/misc/nix-bisect/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/nix-bisect/default.nix
+
+diff --git a/pkgs/development/tools/misc/nix-bisect/default.nix b/pkgs/development/tools/misc/nix-bisect/default.nix
+new file mode 100644
+index 000000000000..4075fe5ffbba
+--- /dev/null
++++ b/pkgs/development/tools/misc/nix-bisect/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++let
++  pname = "nix-bisect";
++  version = "0.4.1";
++in
++python3.pkgs.buildPythonApplication {
++  inherit pname version;
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "timokau";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-01vj35mMakqKi5zbMIPQ+R8xdkOWbzpnigd3/SU+svw=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    appdirs
++    numpy
++    pexpect
++  ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Bisect nix builds";
++    homepage = "https://github.com/timokau/nix-bisect";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc149536fbbc..e96934cab5e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15526,6 +15526,8 @@ with pkgs;
+     pythonPackages = python3Packages;
+   };
+ 
++  nix-bisect = callPackage ../development/tools/misc/nix-bisect { };
++
+   nix-build-uncached = callPackage ../development/tools/misc/nix-build-uncached { };
+ 
+   nexus = callPackage ../development/tools/repository-managers/nexus {
