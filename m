@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2022-03-31 -> 2022-04-04
-Date: Tue, 05 Apr 2022 14:48:32 +0000
-Message-ID: <167357.patch.446549d48880@nixpkgs.nixlore.dev>
-In-Reply-To: <167357@nixpkgs.nixlore.dev>
-References: <167357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.35.0 -> 3.35.1
+Date: Tue, 05 Apr 2022 14:58:07 +0000
+Message-ID: <167355.merged.1649170687@nixpkgs.nixlore.dev>
+In-Reply-To: <167355@nixpkgs.nixlore.dev>
+References: <167355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167357/commits/446549d48880b62d1bf0d8c4adeb422e3fb4101a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167355
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index 082472b9cd39..1b777d96696b 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -5,15 +5,15 @@
- , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert }:
- 
- stdenv.mkDerivation rec {
--  version = "2022-03-31";
-+  version = "2022-04-04";
-   pname = "oh-my-zsh";
--  rev = "53863e7b3ff0c2e2816e90dab3d870adebdf49c7";
-+  rev = "4d9e5ce9a7d8db3c3aadcae81580a5c3ff5a0e8b";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    sha256 = "TQOGSAzcJfcUNTzUcCI5tTlAKD1JYtH9CiPnfHZaA9E=";
-+    sha256 = "Plg7mr6ZOSzUpq5XMFkebVpCjdtwe237+4sVdtL+kLM=";
-   };
- 
-   installPhase = ''
+Merged into master as 7041bb5e98c0c36a9b47b7f4860fd560d153317b.
