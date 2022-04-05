@@ -1,140 +1,41 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libreoffice-fresh: Fix build with poppler 22.04
-Date: Tue, 05 Apr 2022 16:52:13 +0000
-Message-ID: <167372.patch.ced814af20ce@nixpkgs.nixlore.dev>
-In-Reply-To: <167372@nixpkgs.nixlore.dev>
-References: <167372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apfs: unstable-2021-09-21 -> unstable-2022-02-03
+Date: Tue, 05 Apr 2022 16:54:35 +0000
+Message-ID: <167373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167372/commits/ced814af20ced2b7b17da68f5ee6059781458d45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167373
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../office/libreoffice/default.nix            |   3 +
- .../office/libreoffice/poppler-22-04-0.patch  | 100 ++++++++++++++++++
- 2 files changed, 103 insertions(+)
- create mode 100644 pkgs/applications/office/libreoffice/poppler-22-04-0.patch
+###### Description of changes
+There have been quite a few fixes and improvements: https://github.com/linux-apfs/linux-apfs-rw/compare/362c4e32ab585b9234a26aa3e49f29b605612a31...a0d6a4dca69b6eab3cabaaee4d4284807828a266.
+I think it's time to update again.
 
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index 5ebde5e10dec..a67c9c2a70af 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -90,6 +90,9 @@ in (mkDrv rec {
-       url = "https://github.com/archlinux/svntogit-packages/raw/f82958b9538f86e41b51f1ba7134968d2f3788d1/trunk/poppler-22.03.0.patch";
-       sha256 = "5h4qJmx6Q3Q3dHUlSi8JXBziN2mAswGVWk5aDTLTwls=";
-     })
-+
-+    # Fix build with poppler 22.04
-+    ./poppler-22-04-0.patch
-   ];
- 
-   ### QT/KDE
-diff --git a/pkgs/applications/office/libreoffice/poppler-22-04-0.patch b/pkgs/applications/office/libreoffice/poppler-22-04-0.patch
-new file mode 100644
-index 000000000000..c907bf1680b4
---- /dev/null
-+++ b/pkgs/applications/office/libreoffice/poppler-22-04-0.patch
-@@ -0,0 +1,100 @@
-+Patch from OpenSUSE
-+https://build.opensuse.org/package/view_file/LibreOffice:Factory/libreoffice/poppler-22-04-0.patch?expand=1&rev=45e176f964509ebe3560d0dbf1ec8be9
-+Index: libreoffice-7.3.3.1/sdext/source/pdfimport/xpdfwrapper/pdfioutdev_gpl.cxx
-+===================================================================
-+--- libreoffice-7.3.3.1.orig/sdext/source/pdfimport/xpdfwrapper/pdfioutdev_gpl.cxx
-++++ libreoffice-7.3.3.1/sdext/source/pdfimport/xpdfwrapper/pdfioutdev_gpl.cxx
-+@@ -474,12 +474,21 @@ int PDFOutDev::parseFont( long long nNew
-+     {
-+         // TODO(P3): Unfortunately, need to read stream twice, since
-+         // we must write byte count to stdout before
-++#if POPPLER_CHECK_VERSION(22, 04, 0) // readEmbFontFile signature changed
-++        auto pBuf = gfxFont->readEmbFontFile( m_pDoc->getXRef());
-++        if ( pBuf )
-++        {
-++            aNewFont.isEmbedded = true;
-++            nSize = pBuf->size();
-++        }
-++#else
-+         char* pBuf = gfxFont->readEmbFontFile( m_pDoc->getXRef(), &nSize );
-+         if( pBuf )
-+         {
-+             aNewFont.isEmbedded = true;
-+             gfree(pBuf);
-+         }
-++#endif
-+     }
-+ 
-+     m_aFontMap[ nNewId ] = aNewFont;
-+@@ -492,21 +501,35 @@ void PDFOutDev::writeFontFile( GfxFont*
-+         return;
-+ 
-+     int nSize = 0;
-++#if POPPLER_CHECK_VERSION(22, 04, 0) // readEmbFontFile signature changed
-++    auto pBuf = gfxFont->readEmbFontFile( m_pDoc->getXRef());
-++    if ( !pBuf )
-++        return;
-++    nSize = pBuf->size();
-++#else
-+     char* pBuf = gfxFont->readEmbFontFile( m_pDoc->getXRef(), &nSize );
-+     if( !pBuf )
-+         return;
-++#endif
-+ 
-+     // ---sync point--- see SYNC STREAMS above
-+     fflush(stdout);
-+ 
-++#if POPPLER_CHECK_VERSION(22, 04, 0) // readEmbFontFile signature changed
-++    if( fwrite(pBuf->data(), sizeof(unsigned char), nSize, g_binary_out) != static_cast<size_t>(nSize) )
-++    {
-++#else
-+     if( fwrite(pBuf, sizeof(char), nSize, g_binary_out) != static_cast<size_t>(nSize) )
-+     {
-+         gfree(pBuf);
-++#endif
-+         exit(1); // error
-+     }
-+     // ---sync point--- see SYNC STREAMS above
-+     fflush(g_binary_out);
-++#if !POPPLER_CHECK_VERSION(22, 04, 0) // readEmbFontFile signature changed
-+     gfree(pBuf);
-++#endif
-+ }
-+ 
-+ #if POPPLER_CHECK_VERSION(0, 83, 0)
-+@@ -759,7 +782,11 @@ void PDFOutDev::updateFont(GfxState *sta
-+ {
-+     assert(state);
-+ 
-++#if POPPLER_CHECK_VERSION(22, 04, 0)
-++    std::shared_ptr<GfxFont> gfxFont = state->getFont();
-++#else
-+     GfxFont *gfxFont = state->getFont();
-++#endif
-+     if( !gfxFont )
-+         return;
-+ 
-+@@ -776,7 +803,11 @@ void PDFOutDev::updateFont(GfxState *sta
-+         m_aFontMap.find( fontID );
-+     if( it == m_aFontMap.end() )
-+     {
-++#if POPPLER_CHECK_VERSION(22, 04, 0)
-++        nEmbedSize = parseFont( fontID, gfxFont.get(), state );
-++#else
-+         nEmbedSize = parseFont( fontID, gfxFont, state );
-++#endif
-+         it = m_aFontMap.find( fontID );
-+     }
-+ 
-+@@ -806,7 +837,11 @@ void PDFOutDev::updateFont(GfxState *sta
-+ 
-+     if (nEmbedSize)
-+     {
-++#if POPPLER_CHECK_VERSION(22, 04, 0)
-++        writeFontFile(gfxFont.get());
-++#else
-+         writeFontFile(gfxFont);
-++#endif
-+     }
-+ }
-+ 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167373
+base-commit: 0c4dbb1e9a1bd8a60a02bcde850fa5d8c2cfb3bc
