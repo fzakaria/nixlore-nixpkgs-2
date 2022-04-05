@@ -1,17 +1,27 @@
-From: "marcgalois" <marcgalois@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After zlib 1.2.12 upgrade, rustc spams '-zlib-1.2.12/lib/libz.so.1: no version information available'
-Date: Tue, 05 Apr 2022 19:34:04 +0000
-Message-ID: <166957.c1089237500@nixpkgs.nixlore.dev>
-In-Reply-To: <166957@nixpkgs.nixlore.dev>
-References: <166957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Tue, 05 Apr 2022 19:38:07 +0000
+Message-ID: <167016.rc843193931@nixpkgs.nixlore.dev>
+In-Reply-To: <167016.patch.ab8a7444ba06@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev> <167016.patch.ab8a7444ba06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166957#issuecomment-1089237500
-X-GitHub-Login: marcgalois
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r843193931
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the underlying issue is https://github.com/madler/zlib/issues/617
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4610,59 +4609,24 @@ with pkgs;
+> [...]
+> +  cudaPackages_11_3 = callPackage ./cuda-packages.nix { cudaVersion = "11.3"; };
+> +  cudaPackages_11_4 = callPackage ./cuda-packages.nix { cudaVersion = "11.4"; };
+> +  cudaPackages_11_5 = callPackage ./cuda-packages.nix { cudaVersion = "11.5"; };
+> +  cudaPackages_11_6 = callPackage ./cuda-packages.nix { cudaVersion = "11.6"; };
+> +  cudaPackages_11 = cudaPackages_11_6;
+> +  cudaPackages = cudaPackages_11;
+> +
+> +  # TODO: move to alias
 
-Applying https://github.com/madler/zlib/commit/05796d3d8d5546cf1b4dfe2cd72ab746afae505d as a patch to zlib seems to resolve the problem.
+If no one is using these after this PR, I say we just drop 'em.
