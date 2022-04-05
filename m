@@ -1,41 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CONTRIBUTING.md: encourage linking release notes on updates
-Date: Tue, 05 Apr 2022 02:23:09 +0000
-Message-ID: <167264.patch.cd00cafaaddb@nixpkgs.nixlore.dev>
-In-Reply-To: <167264@nixpkgs.nixlore.dev>
-References: <167264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-code: 6.1.0 -> 6.2.0
+Date: Tue, 05 Apr 2022 02:24:17 +0000
+Message-ID: <167265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167264/commits/cd00cafaaddb06e4b7075e0ca1562dd8610a9e7a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167265
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes it easier for reviewers to look through the changes and is a sane
-default to reference if one exists.
----
- CONTRIBUTING.md | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Description of changes
+https://github.com/elementary/code/releases/tag/6.2.0
 
-diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index 0f8b5faef12d..b90598e67911 100644
---- a/CONTRIBUTING.md
-+++ b/CONTRIBUTING.md
-@@ -20,7 +20,7 @@ Below is a short excerpt of some points in there:
-   ```
-   (pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
- 
--  (Motivation for change. Additional information.)
-+  (Motivation for change. Link to release notes. Additional information.)
-   ```
- 
-   For consistency, there should not be a period at the end of the commit message's summary line (the first line of the commit message).
-@@ -29,6 +29,7 @@ Below is a short excerpt of some points in there:
- 
-   * nginx: init at 2.0.1
-   * firefox: 54.0.1 -> 55.0
-+    https://www.mozilla.org/en-US/firefox/55.0/releasenotes/
-   * nixos/hydra: add bazBaz option
- 
-     Dual baz behavior is needed to do foo.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167265
+base-commit: ef5d2ce251e477252f15c1399ef49783151d20f7
