@@ -1,17 +1,17 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: 8.10 -> 8.20, unstable-2021-05-05 -> 2022-03-14, cleanup, add myself as maintainer
-Date: Tue, 05 Apr 2022 17:33:02 +0000
-Message-ID: <165846.r932274170@nixpkgs.nixlore.dev>
-In-Reply-To: <165846@nixpkgs.nixlore.dev>
-References: <165846@nixpkgs.nixlore.dev>
+Subject: Re: No users.users.*.hashedPasswordFile option
+Date: Tue, 05 Apr 2022 19:49:37 +0000
+Message-ID: <165858.c1089255002@nixpkgs.nixlore.dev>
+In-Reply-To: <165858@nixpkgs.nixlore.dev>
+References: <165858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165846#pullrequestreview-932274170
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165858#issuecomment-1089255002
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Oh wow, indeed. Thanks!
 
-Reviewed-by: tricktron <tricktron@users.noreply.github.com>
+Given that the option is named so confusingly and that its description starts with "The full path to a file that contains the user's password." I think we should keep the issue, pending an option rename and a documentation improvement.
