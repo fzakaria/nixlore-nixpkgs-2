@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: Document `_module.args`
-Date: Tue, 05 Apr 2022 18:32:37 +0000
-Message-ID: <165540.rc843141803@nixpkgs.nixlore.dev>
-In-Reply-To: <165540.rc843103779@nixpkgs.nixlore.dev>
-References: <165540@nixpkgs.nixlore.dev> <165540.rc843103779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next 2022-03-23
+Date: Tue, 05 Apr 2022 18:34:34 +0000
+Message-ID: <165406.merged.1649183674@nixpkgs.nixlore.dev>
+In-Reply-To: <165406@nixpkgs.nixlore.dev>
+References: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165540#discussion_r843141803
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -153,8 +154,91 @@ rec {
-> [...]
-> +               <listitem>
-> +                <para>
-> +                 <varname>lib</varname>: The nixpkgs library.
-> +                </para>
-> +               </listitem>
-> +               <listitem>
-> +                <para>
-> +                 <varname>config</varname>: The results of all options after merging the values from all modules together.
-
-While that is true, it does not indicate where `config` starts or equivalently: what is the result of "all options" and which options are "all".
+Merged into master as b4729bad3d1c1c78dbd47634a1efba388c89dbbb.
