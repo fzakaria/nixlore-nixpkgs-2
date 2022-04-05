@@ -1,15 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: Added nomachine server and rename to nomachine
-Date: Sun, 03 Apr 2022 00:56:31 +0000
-Message-ID: <153072.r929615717@nixpkgs.nixlore.dev>
-In-Reply-To: <153072@nixpkgs.nixlore.dev>
-References: <153072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/users+nixos/lightdm: fixed users starting at 1000, and system users below 1000
+Date: Tue, 05 Apr 2022 11:08:33 +0000
+Message-ID: <153127.r931680677@nixpkgs.nixlore.dev>
+In-Reply-To: <153127@nixpkgs.nixlore.dev>
+References: <153127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153072#pullrequestreview-929615717
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153127#pullrequestreview-931680677
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
