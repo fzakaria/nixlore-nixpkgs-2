@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioguardian: 2022.03.1 -> 2022.03.2
-Date: Tue, 05 Apr 2022 19:52:43 +0000
-Message-ID: <167046.merged.1649188363@nixpkgs.nixlore.dev>
-In-Reply-To: <167046@nixpkgs.nixlore.dev>
-References: <167046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Tue, 05 Apr 2022 19:55:27 +0000
+Message-ID: <167016.r932400957@nixpkgs.nixlore.dev>
+In-Reply-To: <167016@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167046
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#pullrequestreview-932400957
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 187857fe20f6f23d72c73fab4d48e86b7299f130.
+Looking good!
+* I wasn't expecting us to migrate everyone over to use `cudaPackages` in this PR, but I'm not opposed to doing so as long as we can get it merged.
+* I'm a bit confused how cudnn works under this new model. Will `cudaPackages.cudnn_8_3_2` and `cudaPackages.cudnn_8_1_1` exist simultaneously? Will versions incompatible with the parent CUDA version be marked as broken?
+* After this PR is merged, I'm assuming the goal is to migrate everyone onto using the individual redist packages and away from `cudaPackages.cudatoolkit`?
