@@ -1,75 +1,77 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] kube-aws: remove
-Date: Tue, 05 Apr 2022 12:27:28 +0000
-Message-ID: <167341.patch.9e98fe299f7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] kubeless: remove
+Date: Tue, 05 Apr 2022 12:27:29 +0000
+Message-ID: <167341.patch.3212b0aad230@nixpkgs.nixlore.dev>
 In-Reply-To: <167341@nixpkgs.nixlore.dev>
 References: <167341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167341/commits/9e98fe299f7e025223810c5a6da0365738391f38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167341/commits/3212b0aad230cf526c7f4ce6042d0d162d66cebf
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/kube-aws/default.nix | 36 ---------------------
- pkgs/top-level/all-packages.nix             |  2 --
- 2 files changed, 38 deletions(-)
- delete mode 100644 pkgs/development/tools/kube-aws/default.nix
+ .../networking/cluster/kubeless/default.nix   | 38 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 2 files changed, 40 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/kubeless/default.nix
 
-diff --git a/pkgs/development/tools/kube-aws/default.nix b/pkgs/development/tools/kube-aws/default.nix
+diff --git a/pkgs/applications/networking/cluster/kubeless/default.nix b/pkgs/applications/networking/cluster/kubeless/default.nix
 deleted file mode 100644
-index e095755df110..000000000000
---- a/pkgs/development/tools/kube-aws/default.nix
+index 537fb611783e..000000000000
+--- a/pkgs/applications/networking/cluster/kubeless/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, fetchFromGitHub, buildGoPackage }:
--
--with lib;
+@@ -1,38 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub, installShellFiles }:
 -
 -buildGoPackage rec {
--  pname = "kube-aws";
--  version = "0.9.4";
--
--  goPackagePath = "github.com/coreos/kube-aws";
+-  pname = "kubeless";
+-  version = "1.0.7";
 -
 -  src = fetchFromGitHub {
--    owner = "coreos";
--    repo = "kube-aws";
+-    owner = "kubeless";
+-    repo = "kubeless";
 -    rev = "v${version}";
--    sha256 = "11h14fsnflbx76rmpp0fxahbxi2qgcamgyxy9s4rmw83j2m8csxp";
+-    sha256 = "0x2hydywnnlh6arzz71p7gg9yzq5z2y2lppn1jszvkbgh11kkqfr";
 -  };
 -
--  preBuild = ''(
--    cd go/src/${goPackagePath}
--    go generate ./core/controlplane/config
--    go generate ./core/nodepool/config
--    go generate ./core/root/config
--  )'';
+-  goPackagePath = "github.com/kubeless/kubeless";
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  subPackages = [ "cmd/kubeless" ];
 -
 -  ldflags = [
--    "-X github.com/coreos/kube-aws/core/controlplane/cluster.VERSION=v${version}"
+-    "-s" "-w" "-X github.com/kubeless/kubeless/pkg/version.Version=${version}"
 -  ];
 -
--  meta = {
--    description = "Tool for deploying kubernetes on aws using coreos";
+-  postInstall = ''
+-    for shell in bash; do
+-      $out/bin/kubeless completion $shell > kubeless.$shell
+-      installShellCompletion kubeless.$shell
+-    done
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://kubeless.io";
+-    description = "The Kubernetes Native Serverless Framework";
 -    license = licenses.asl20;
--    homepage = "https://github.com/coreos/coreos-kubernetes";
--    maintainers = with maintainers; [offline];
--    platforms = with platforms; unix;
+-    maintainers = with maintainers; [];
+-    platforms = platforms.unix;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 34f194eb03d8..9c9539a3c30f 100644
+index 9c9539a3c30f..6fd53f7c7b0d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15362,8 +15362,6 @@ with pkgs;
+@@ -27140,8 +27140,6 @@ with pkgs;
  
-   krew = callPackage ../development/tools/krew { };
+   kubectl-tree = callPackage ../applications/networking/cluster/kubectl-tree { };
  
--  kube-aws = callPackage ../development/tools/kube-aws { };
+-  kubeless = callPackage ../applications/networking/cluster/kubeless { };
 -
-   kube-hunter = callPackage ../tools/security/kube-hunter { };
+   kubelogin = callPackage ../applications/networking/cluster/kubelogin { };
  
-   kubeaudit = callPackage ../tools/security/kubeaudit { };
+   kubelogin-oidc = callPackage ../applications/networking/cluster/kubelogin-oidc { };
