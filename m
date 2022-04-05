@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] cudatoolkit: 10.2 -> 11.5
-Date: Tue, 05 Apr 2022 22:41:38 +0000
-Message-ID: <167250.c1089460391@nixpkgs.nixlore.dev>
-In-Reply-To: <167250@nixpkgs.nixlore.dev>
-References: <167250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.awscrt: 0.13.7 -> 0.13.8
+Date: Tue, 05 Apr 2022 22:43:50 +0000
+Message-ID: <167307.merged.1649198630@nixpkgs.nixlore.dev>
+In-Reply-To: <167307@nixpkgs.nixlore.dev>
+References: <167307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167250#issuecomment-1089460391
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167307
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, and it seems that adding a new cudnn version is so much easier with the interface that https://github.com/NixOS/nixpkgs/pull/167016 offers :)
+Merged into master as 4bfd31e4e02f488b407176d14cdea3fb610550e4.
