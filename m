@@ -1,39 +1,37 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avro-c: include lzma and snappy dependencies
-Date: Tue, 05 Apr 2022 12:28:01 +0000
-Message-ID: <167342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avro-c: include lzma and snappy dependencies
+Date: Tue, 05 Apr 2022 12:28:02 +0000
+Message-ID: <167342.patch.e6f1de28d43d@nixpkgs.nixlore.dev>
+In-Reply-To: <167342@nixpkgs.nixlore.dev>
+References: <167342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167342/commits/e6f1de28d43d4c33e0ff52a32d7e8bc71e2bdc85
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167342
-base-commit: c4bfcbfbfe06adc4355c5e2a74a712317793d154
+ pkgs/development/libraries/avro-c/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/avro-c/default.nix b/pkgs/development/libraries/avro-c/default.nix
+index 76d5839402cf..e38a748317fb 100644
+--- a/pkgs/development/libraries/avro-c/default.nix
++++ b/pkgs/development/libraries/avro-c/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, cmake, fetchurl, pkg-config, jansson, zlib }:
++{ lib, stdenv, cmake, fetchurl, pkg-config, jansson, lzma, snappy, zlib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "avro-c";
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkg-config cmake ];
+ 
+-  buildInputs = [ jansson zlib ];
++  buildInputs = [ jansson lzma snappy zlib ];
+ 
+   meta = with lib; {
+     description = "A C library which implements parts of the Avro Specification";
