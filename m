@@ -1,34 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] scribusUnstable: Fix build with Poppler 22.04
-Date: Tue, 05 Apr 2022 16:52:10 +0000
-Message-ID: <167372.patch.25f2da0d70d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] inkscape: Fix build with poppler 22.04
+Date: Tue, 05 Apr 2022 16:52:11 +0000
+Message-ID: <167372.patch.556edebe3cec@nixpkgs.nixlore.dev>
 In-Reply-To: <167372@nixpkgs.nixlore.dev>
 References: <167372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167372/commits/25f2da0d70d3d102d989497d5f44902eb9203380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167372/commits/556edebe3cec7ff1f4b131ff8da5478000cdea65
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/scribus/unstable.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/graphics/inkscape/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/office/scribus/unstable.nix b/pkgs/applications/office/scribus/unstable.nix
-index 754c9ba03d4e..d3f706bbf054 100644
---- a/pkgs/applications/office/scribus/unstable.nix
-+++ b/pkgs/applications/office/scribus/unstable.nix
-@@ -84,6 +84,11 @@ mkDerivation rec {
-       url = "https://github.com/scribusproject/scribus/commit/48263954a7dee0be815b00f417ae365ab26cdd85.patch";
-       sha256 = "1WE9kALFw79bQH88NUafXaZ1Y/vJEKTIWxlk5c+opsQ=";
+diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+index 0958676cc99b..06144f41626c 100644
+--- a/pkgs/applications/graphics/inkscape/default.nix
++++ b/pkgs/applications/graphics/inkscape/default.nix
+@@ -79,6 +79,13 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.com/inkscape/inkscape/-/commit/a18c57ffff313fd08bc8a44f6b6bf0b01d7e9b75.patch";
+       sha256 = "UZb8ZTtfA5667uo5ZlVQ5vPowiSgd4ItAJ9U1BOsRQg=";
      })
-+    # For Poppler 22.04
++
++    # Fix build with poppler 22.04
++    # https://gitlab.com/inkscape/inkscape/-/merge_requests/4266
 +    (fetchpatch {
-+      url = "https://github.com/scribusproject/scribus/commit/f2237b8f0b5cf7690e864a22ef7a63a6d769fa36.patch";
-+      sha256 = "FXpLoX/a2Jy3GcfzrUUyVUfEAp5wAy2UfzfVA5lhwJw=";
++      url = "https://gitlab.com/inkscape/inkscape/-/commit/d989cdf1059c78bc3bb6414330242073768d640b.patch";
++      sha256 = "2cJZdunbRgPIwhJgz1dQoQRw3ZYZ2Fp6c3hpVBV2PbE=";
 +    })
    ];
  
-   nativeBuildInputs = [
+   postPatch = ''
