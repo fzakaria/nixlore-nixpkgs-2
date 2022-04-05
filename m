@@ -1,15 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allowing NixOS VM's to be run on macOS
-Date: Sat, 26 Mar 2022 22:49:57 +0000
-Message-ID: <108984.c1079789137@nixpkgs.nixlore.dev>
-In-Reply-To: <108984@nixpkgs.nixlore.dev>
-References: <108984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koules: init at 1.4
+Date: Tue, 05 Apr 2022 14:19:14 +0000
+Message-ID: <108990.c1088764722@nixpkgs.nixlore.dev>
+In-Reply-To: <108990@nixpkgs.nixlore.dev>
+References: <108990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108984#issuecomment-1079789137
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108990#issuecomment-1088764722
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco the feature you’re noting for 7.0 is what was backported to 6.2 via #162243!
+This pull request has undergone review, I just force-pushed a new commit to adapt to the new `categories` syntax for `makeDesktopItem`, and I believe it is fit for merging :-)
