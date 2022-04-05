@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "jonathanfishbein1" <jonathanfishbein1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnupg 2.3.x update broke smartcard (Yubikey) support on Darwin
-Date: Mon, 21 Mar 2022 23:55:27 +0000
-Message-ID: <155629.c1074535831@nixpkgs.nixlore.dev>
-In-Reply-To: <155629@nixpkgs.nixlore.dev>
-References: <155629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector-of-bool.gitflow: init at 1.2.1
+Date: Tue, 05 Apr 2022 20:20:50 +0000
+Message-ID: <155906.c1089291910@nixpkgs.nixlore.dev>
+In-Reply-To: <155906@nixpkgs.nixlore.dev>
+References: <155906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155629#issuecomment-1074535831
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155906#issuecomment-1089291910
+X-GitHub-Login: jonathanfishbein1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: `hardware.gpgSmartcards.enable`.
+what do you think of this PR?
