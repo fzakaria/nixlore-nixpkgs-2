@@ -1,27 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "marcgalois" <marcgalois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Tue, 05 Apr 2022 19:32:38 +0000
-Message-ID: <167016.rc843189726@nixpkgs.nixlore.dev>
-In-Reply-To: <167016.patch.ab8a7444ba06@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev> <167016.patch.ab8a7444ba06@nixpkgs.nixlore.dev>
+Subject: Re: After zlib 1.2.12 upgrade, rustc spams '-zlib-1.2.12/lib/libz.so.1: no version information available'
+Date: Tue, 05 Apr 2022 19:34:04 +0000
+Message-ID: <166957.c1089237500@nixpkgs.nixlore.dev>
+In-Reply-To: <166957@nixpkgs.nixlore.dev>
+References: <166957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r843189726
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166957#issuecomment-1089237500
+X-GitHub-Login: marcgalois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-> @@ -81,12 +89,7 @@ stdenv.mkDerivation {
-> [...]
->      # embarking into unknown and unsupported territory when doing so.
-> -    broken = let cudaVer = lib.getVersion cudatoolkit; in
-> -      !(
-> -        lib.versionAtLeast cudaVer minCudaVersion
-> -        && lib.versionAtLeast maxCudaVersion cudaVer
-> -      );
-> -
-> +    broken = !(elem cudatoolkit.majorMinorVersion supportedCudaVersions);
+It looks like the underlying issue is https://github.com/madler/zlib/issues/617
 
-There are some cuDNN versions that have patch x.y.z constraints instead of simply x.y constraints. How will we handle those?
+Applying https://github.com/madler/zlib/commit/05796d3d8d5546cf1b4dfe2cd72ab746afae505d as a patch to zlib seems to resolve the problem.
