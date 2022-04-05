@@ -1,45 +1,136 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] autoPatchelfHook: more precise dependency ignorance
-Date: Tue, 05 Apr 2022 20:05:49 +0000
-Message-ID: <167397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] autoPatchelfHook: more precise dependency ignorance
+Date: Tue, 05 Apr 2022 20:05:50 +0000
+Message-ID: <167397.patch.a7fc2f6392be@nixpkgs.nixlore.dev>
+In-Reply-To: <167397@nixpkgs.nixlore.dev>
+References: <167397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167397/commits/a7fc2f6392be849f811c0a3f29f559311dc695df
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Allow for more precise control of which dependencies should be ignored by `autoPatchelfHook`. This change is motivated by the needs of https://github.com/NixOS/nixpkgs/pull/167016 and https://discourse.nixos.org/t/autopatchelfhook-and-libcuda-so-1/18465.
-
-tl;dr When working with CUDA packages, it's often the case that we need to `autoPatchelf` libraries that depend on `libcuda.so` which is provided by the nvidia driver in `/run/opengl-driver/lib`. We currently have no way for `autoPatchelfHook` to safely patch such files.
-
-Beyond CUDA-related packages, this change provides derivations safer, more fine-grained control over which dependencies to ignore. Doing so prevents silent failures.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167397
-base-commit: 4ea239aa707b8cc86a1cd6cf745a4727933303ec
+ doc/stdenv/stdenv.chapter.md                  |  2 +-
+ .../setup-hooks/auto-patchelf.py              | 40 +++++++++++--------
+ .../setup-hooks/auto-patchelf.sh              |  9 ++++-
+ 3 files changed, 32 insertions(+), 19 deletions(-)
+
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 7019ae89db74..40f295b178bb 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -1043,7 +1043,7 @@ You can also specify a `runtimeDependencies` variable which lists dependencies t
+ 
+ In certain situations you may want to run the main command (`autoPatchelf`) of the setup hook on a file or a set of directories instead of unconditionally patching all outputs. This can be done by setting the `dontAutoPatchelf` environment variable to a non-empty value.
+ 
+-By default `autoPatchelf` will fail as soon as any ELF file requires a dependency which cannot be resolved via the given build inputs. In some situations you might prefer to just leave missing dependencies unpatched and continue to patch the rest. This can be achieved by setting the `autoPatchelfIgnoreMissingDeps` environment variable to a non-empty value.
++By default `autoPatchelf` will fail as soon as any ELF file requires a dependency which cannot be resolved via the given build inputs. In some situations you might prefer to just leave missing dependencies unpatched and continue to patch the rest. This can be achieved by setting the `autoPatchelfIgnoreMissingDeps` environment variable to a non-empty value. `autoPatchelfIgnoreMissingDeps` can be set to a list like `autoPatchelfIgnoreMissingDeps = [ "libcuda.so.1" "libcudart.so.1" ];` or to simply `[ "*" ]` to ignore all missing dependencies.
+ 
+ The `autoPatchelf` command also recognizes a `--no-recurse` command line flag, which prevents it from recursing into subdirectories.
+ 
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
+index 26fd623e3da0..861d772698d0 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.py
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.py
+@@ -1,23 +1,21 @@
+ #!/usr/bin/env python3
+ 
+-from collections import defaultdict
+-from contextlib import contextmanager
+-from dataclasses import dataclass
+-from elftools.common.exceptions import ELFError # type: ignore
+-from elftools.elf.dynamic import DynamicSection # type: ignore
+-from elftools.elf.elffile import ELFFile # type: ignore
+-from elftools.elf.enums import ENUM_E_TYPE, ENUM_EI_OSABI # type: ignore
+-from itertools import chain
+-from pathlib import Path, PurePath
+-
+-from typing import Tuple, Optional, Iterator, List, DefaultDict, Set
+-
+ import argparse
+ import os
+ import pprint
+ import subprocess
+ import sys
++from collections import defaultdict
++from contextlib import contextmanager
++from dataclasses import dataclass
++from itertools import chain
++from pathlib import Path, PurePath
++from typing import DefaultDict, Iterator, List, Optional, Set, Tuple
+ 
++from elftools.common.exceptions import ELFError  # type: ignore
++from elftools.elf.dynamic import DynamicSection  # type: ignore
++from elftools.elf.elffile import ELFFile  # type: ignore
++from elftools.elf.enums import ENUM_E_TYPE, ENUM_EI_OSABI  # type: ignore
+ 
+ 
+ @contextmanager
+@@ -246,7 +244,7 @@ def auto_patchelf(
+         lib_dirs: List[Path],
+         runtime_deps: List[Path],
+         recursive: bool =True,
+-        ignore_missing: bool =False) -> None:
++        ignore_missing: List[str] = []) -> None:
+ 
+     if not paths_to_patch:
+         sys.exit("No paths to patch, stopping.")
+@@ -264,12 +262,19 @@ def auto_patchelf(
+     missing = [dep for dep in dependencies if not dep.found]
+ 
+     # Print a summary of the missing dependencies at the end
++    print(f"auto-patchelf: {len(missing)} dependencies could not be satisfied")
++    failure = False
+     for dep in missing:
+-        print(f"auto-patchelf could not satisfy dependency {dep.name} wanted by {dep.file}")
++        if dep.name.name in ignore_missing or "*" in ignore_missing:
++            print(f"warn: auto-patchelf ignoring missing {dep.name} wanted by {dep.file}")
++        else:
++            print(f"error: auto-patchelf could not satisfy dependency {dep.name} wanted by {dep.file}")
++            failure = True
+ 
+-    if missing and not ignore_missing:
++    if failure:
+         sys.exit('auto-patchelf failed to find all the required dependencies.\n'
+-                 'Add the missing dependencies to --libs or use --ignore-missing.')
++                 'Add the missing dependencies to --libs or use '
++                 '`--ignore-missing="foo.so.1 bar.so etc.so"`.')
+ 
+ 
+ def main() -> None:
+@@ -280,7 +285,8 @@ def main() -> None:
+                     'libraries in the provided paths.')
+     parser.add_argument(
+         "--ignore-missing",
+-        action="store_true",
++        nargs="*",
++        type=str,
+         help="Do not fail when some dependencies are not found.")
+     parser.add_argument(
+         "--no-recurse",
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+index 9822674196ae..661b8597efea 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+@@ -53,10 +53,17 @@ autoPatchelf() {
+         esac
+     done
+ 
++    if [ "${autoPatchelfIgnoreMissingDeps[*]}" == "1" ]; then
++        echo "autoPatchelf: WARNING: setting 'autoPatchelfIgnoreMissingDeps" \
++             "= true;' is deprecated and will be removed in a future release." \
++             "Use 'autoPatchelfIgnoreMissingDeps = [ \"*\" ];' instead." >&2
++        autoPatchelfIgnoreMissingDeps=( "*" )
++    fi
++
+     local runtimeDependenciesArray=($runtimeDependencies)
+     @pythonInterpreter@ @autoPatchelfScript@                            \
+         ${norecurse:+--no-recurse}                                      \
+-        ${autoPatchelfIgnoreMissingDeps:+--ignore-missing}              \
++        --ignore-missing "${autoPatchelfIgnoreMissingDeps[@]}"          \
+         --paths "$@"                                                    \
+         --libs "${autoPatchelfLibs[@]}"                                 \
+                "${extraAutoPatchelfLibs[@]}"                            \
