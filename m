@@ -1,37 +1,41 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mastodon-init-db.service fails with glibc 2.34
-Date: Tue, 05 Apr 2022 22:22:36 +0000
-Message-ID: <167433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bugdom: Enable on Darwin
+Date: Tue, 05 Apr 2022 22:30:06 +0000
+Message-ID: <167434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167433
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167434
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-When using the Mastodon module on `nixos-unstable-small`, the service `mastodon-init-db.service` started to fail reliably inbetween 1eaa0a12120..b4729bad3d1.
+Fixes required to build on Darwin. Moved to separate PR according to https://github.com/NixOS/nixpkgs/pull/152454#issuecomment-1088604295.
 
-```
-Apr 05 23:45:48 myserver systemd[1]: Starting mastodon-init-db.service...
-Apr 05 23:45:48 myserver mastodon-init-db-start[3873]: /nix/store/234gi4brgmw4ld21d4gi6y9rpcdxf9yy-wrapped-ruby-mastodon-gems-3.5.0/bin/ruby: symbol lookup error: /nix/store/rxjh6jxg7ksisbcxl0cjwcff5iprpdfz-glibc-2.33-123/lib/libpthread.so.0: undefined symbol: __libc_siglongjmp, version GLIBC_PRIVATE
-Apr 05 23:45:48 myserver systemd[1]: mastodon-init-db.service: Main process exited, code=exited, status=127/n/a
-Apr 05 23:45:48 myserver systemd[1]: mastodon-init-db.service: Failed with result 'exit-code'.
-Apr 05 23:45:48 myserver systemd[1]: Failed to start mastodon-init-db.service.
-```
+###### Things done
 
-Unfortunately I have no idea on how to approach this. We don't seem to provide Glibc 2.33, so falling back is no option. I also tested wether we could upgrade to Ruby 3.1.1, but that is not supported by upstream and it is unclear wethet that would help.
-
-### Additional context
-
-I somehow expect 97acaf6d65e869abf7dc9e6825aef4c0e7b98432 to be the culprit here.
-
-### Notify maintainers
-
-Any ideas, @Izorkin?
-@erictapen @happy-river
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/167433
+GitHub: https://github.com/NixOS/nixpkgs/pull/167434
+base-commit: 0ef566516c365d14f7c1d94783c02a167efa5051
