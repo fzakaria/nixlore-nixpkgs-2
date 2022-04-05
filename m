@@ -1,42 +1,39 @@
-From: "peterwilli" <peterwilli@users.noreply.github.com>
+From: "Peter Willemsen" <peter@codebuffet.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terra-station: init at 1.2.0
-Date: Tue, 05 Apr 2022 11:42:51 +0000
-Message-ID: <167333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Added myself as maintainer for packages I post
+Date: Tue, 05 Apr 2022 11:42:52 +0000
+Message-ID: <167333.patch.68b28cf8b984@nixpkgs.nixlore.dev>
+In-Reply-To: <167333@nixpkgs.nixlore.dev>
+References: <167333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167333/commits/68b28cf8b984ddc323c0627fa4b8255fcfe5c1a7
 X-GitHub-Login: peterwilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added the Station wallet of https://terra.money!
-Tested with my own seed, all seems to work so far!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167333
-base-commit: 79e3eace8ea35ccddef8a274dc062700dc544585
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ef6fdab0efac..8793c5e04681 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9663,6 +9663,16 @@
+     githubId = 29493551;
+     name = "Josh Peters";
+   };
++  peterwilli = {
++    email = "peter@codebuffet.co";
++    github = "peterwilli";
++    githubId = 1212814;
++    name = "Peter Willemsen";
++    keys = [{
++      longkeyid = "rsa4096/0x5C9DD4BFB96A28F0";
++      fingerprint = "A37F D403 88E2 D026 B9F6  9617 5C9D D4BF B96A 28F0";
++    }];
++  };
+   peti = {
+     email = "simons@cryp.to";
+     github = "peti";
