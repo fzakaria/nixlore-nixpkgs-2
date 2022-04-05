@@ -1,69 +1,80 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] aws-okta: remove
-Date: Tue, 05 Apr 2022 12:27:22 +0000
-Message-ID: <167341.patch.22cbd2a9220c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] teleconsole: remove
+Date: Tue, 05 Apr 2022 12:27:23 +0000
+Message-ID: <167341.patch.86262a00c595@nixpkgs.nixlore.dev>
 In-Reply-To: <167341@nixpkgs.nixlore.dev>
 References: <167341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167341/commits/22cbd2a9220ccd6cec47f11a7e3e370f02144186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167341/commits/86262a00c59567e17748c2457095fb2ad7ba8a13
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/aws-okta/default.nix | 30 ------------------------
- pkgs/top-level/all-packages.nix          |  2 --
- 2 files changed, 32 deletions(-)
- delete mode 100644 pkgs/tools/security/aws-okta/default.nix
+ pkgs/tools/misc/teleconsole/default.nix | 41 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 2 files changed, 43 deletions(-)
+ delete mode 100644 pkgs/tools/misc/teleconsole/default.nix
 
-diff --git a/pkgs/tools/security/aws-okta/default.nix b/pkgs/tools/security/aws-okta/default.nix
+diff --git a/pkgs/tools/misc/teleconsole/default.nix b/pkgs/tools/misc/teleconsole/default.nix
 deleted file mode 100644
-index 88002fc1ce43..000000000000
---- a/pkgs/tools/security/aws-okta/default.nix
+index 3bf1f5cd34b6..000000000000
+--- a/pkgs/tools/misc/teleconsole/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ buildGoPackage, fetchFromGitHub, libusb1, pkg-config, lib, libiconv }:
+@@ -1,41 +0,0 @@
+-{ lib, stdenv, buildGoPackage, fetchFromGitHub }:
 -
 -buildGoPackage rec {
--  pname = "aws-okta";
--  version = "1.0.11";
+-  pname = "teleconsole";
+-  version = "0.4.0";
 -
--  goPackagePath = "github.com/segmentio/aws-okta";
+-  goPackagePath = "github.com/gravitational/teleconsole";
 -
 -  src = fetchFromGitHub {
--    owner = "segmentio";
--    repo = "aws-okta";
--    rev = "v${version}";
--    sha256 = "sha256-1cprKpIFgM3+lUEHNvda34nJTH4Ch3LtTRq/Dp6QBQ8=";
+-    owner = "gravitational";
+-    repo = "teleconsole";
+-    rev = version;
+-    sha256 = "01552422n0bj1iaaw6pvg9l1qr66r69sdsngxbcdjn1xh3mj74sm";
 -  };
 -
--  tags = [ "release" ];
+-  srcTeleport = fetchFromGitHub {
+-    owner = "gravitational";
+-    repo = "teleport";
+-    rev = "2cb40abd8ea8fb2915304ea4888b5b9f3e5bc223";
+-    sha256 = "1xw3bfnjbj88x465snwwzn4bmpmzmsrq9r0pkj388qwvfrclgnfk";
+-  };
 -
--  ldflags = [ "-X main.Version=${version}" ];
+-  preBuild = ''
+-    cp -r ${srcTeleport} ./go/src/github.com/gravitational/teleport
+-  '';
 -
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ libusb1  libiconv ];
+-  CGO_ENABLED = 1;
 -
 -  meta = with lib; {
--    description = "aws-vault like tool for Okta authentication";
--    license = licenses.mit;
--    maintainers = with maintainers; [imalsogreg Chili-Man];
--    homepage = "https://github.com/segmentio/aws-okta";
--    downloadPage = "https://github.com/segmentio/aws-okta";
+-    homepage = "https://www.teleconsole.com/";
+-    description = "Share your terminal session with people you trust";
+-    license = licenses.asl20;
+-    # Builds for Aarch64 not possible in the current release due to
+-    # incompatibilities further up the dependency chain.
+-    # See:
+-    #  - https://github.com/gravitational/teleport/issues/679
+-    #  - https://github.com/kr/pty/issues/27
+-    broken = stdenv.isAarch64;
+-    maintainers = [ maintainers.kimburgess ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fc149536fbbc..5689f0a47744 100644
+index 5689f0a47744..7fc1f8904828 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1543,8 +1543,6 @@ with pkgs;
+@@ -10429,8 +10429,6 @@ with pkgs;
  
-   aws-nuke = callPackage ../tools/admin/aws-nuke { };
+   teamviewer = libsForQt515.callPackage ../applications/networking/remote/teamviewer { };
  
--  aws-okta = callPackage ../tools/security/aws-okta { };
+-  teleconsole = callPackage ../tools/misc/teleconsole { };
 -
-   aws-rotate-key = callPackage ../tools/admin/aws-rotate-key { };
+   telegraf = callPackage ../servers/monitoring/telegraf { };
  
-   aws-sam-cli = callPackage ../development/tools/aws-sam-cli { };
+   teleport = callPackage ../servers/teleport {};
