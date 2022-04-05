@@ -1,15 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jellyfin: fix hardware acceleration
-Date: Tue, 29 Mar 2022 00:20:30 +0000
-Message-ID: <108224.c1081275603@nixpkgs.nixlore.dev>
-In-Reply-To: <108224@nixpkgs.nixlore.dev>
-References: <108224@nixpkgs.nixlore.dev>
+Subject: Re: Static linking protobuf for gnu64/musl64 fails due to libstdc++.so link attempt
+Date: Tue, 05 Apr 2022 18:34:33 +0000
+Message-ID: <108534.closed.1649183673@nixpkgs.nixlore.dev>
+In-Reply-To: <108534@nixpkgs.nixlore.dev>
+References: <108534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108224#issuecomment-1081275603
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108534
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did https://github.com/NixOS/nixpkgs/pull/163491 and https://github.com/NixOS/nixpkgs/pull/163602 solve this? These changes do not seem to include adding the `video` group.
+Closed.
