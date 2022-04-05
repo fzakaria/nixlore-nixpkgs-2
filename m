@@ -1,77 +1,43 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeless: remove
-Date: Tue, 05 Apr 2022 11:51:40 +0000
-Message-ID: <167334.patch.e5229944d001@nixpkgs.nixlore.dev>
-In-Reply-To: <167334@nixpkgs.nixlore.dev>
-References: <167334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove kube-aws
+Date: Tue, 05 Apr 2022 11:57:31 +0000
+Message-ID: <167335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167334/commits/e5229944d001e5c57f564acea79a7f22b75d2066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167335
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubeless/default.nix   | 38 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 2 files changed, 40 deletions(-)
- delete mode 100644 pkgs/applications/networking/cluster/kubeless/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/kubeless/default.nix b/pkgs/applications/networking/cluster/kubeless/default.nix
-deleted file mode 100644
-index 537fb611783e..000000000000
---- a/pkgs/applications/networking/cluster/kubeless/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{ lib, buildGoPackage, fetchFromGitHub, installShellFiles }:
--
--buildGoPackage rec {
--  pname = "kubeless";
--  version = "1.0.7";
--
--  src = fetchFromGitHub {
--    owner = "kubeless";
--    repo = "kubeless";
--    rev = "v${version}";
--    sha256 = "0x2hydywnnlh6arzz71p7gg9yzq5z2y2lppn1jszvkbgh11kkqfr";
--  };
--
--  goPackagePath = "github.com/kubeless/kubeless";
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  subPackages = [ "cmd/kubeless" ];
--
--  ldflags = [
--    "-s" "-w" "-X github.com/kubeless/kubeless/pkg/version.Version=${version}"
--  ];
--
--  postInstall = ''
--    for shell in bash; do
--      $out/bin/kubeless completion $shell > kubeless.$shell
--      installShellCompletion kubeless.$shell
--    done
--  '';
--
--  meta = with lib; {
--    homepage = "https://kubeless.io";
--    description = "The Kubernetes Native Serverless Framework";
--    license = licenses.asl20;
--    maintainers = with maintainers; [];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fc149536fbbc..60ada2274286 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27153,8 +27153,6 @@ with pkgs;
- 
-   kubectl-tree = callPackage ../applications/networking/cluster/kubectl-tree { };
- 
--  kubeless = callPackage ../applications/networking/cluster/kubeless { };
--
-   kubelogin = callPackage ../applications/networking/cluster/kubelogin { };
- 
-   kubelogin-oidc = callPackage ../applications/networking/cluster/kubelogin-oidc { };
+It's been officially archived.
+
+Related to #167260.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167335
+base-commit: 0c7c76fa9e2f5c7b446c1182c79eabac08588392
