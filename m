@@ -1,40 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.qiskit-ibmq-provider: 0.18.3 -> 0.19.0
-Date: Tue, 05 Apr 2022 11:39:25 +0000
-Message-ID: <167332.patch.fcb0300c2ad8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.qiskit-ibmq-provider: update disable
+Date: Tue, 05 Apr 2022 11:39:26 +0000
+Message-ID: <167332.patch.3668f9c8d254@nixpkgs.nixlore.dev>
 In-Reply-To: <167332@nixpkgs.nixlore.dev>
 References: <167332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167332/commits/fcb0300c2ad8193ca1a3aecffda6ca6c3ac8d4b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167332/commits/3668f9c8d254bcf93e0d6fbf33a9419a7cef321b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-ibmq-provider/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../qiskit-ibmq-provider/default.nix               | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-index 0c8f74cf66dd..efcd27cd9951 100644
+index efcd27cd9951..ccc1c0f5b1ba 100644
 --- a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
 +++ b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-@@ -40,7 +40,7 @@ let
- in
+@@ -41,14 +41,15 @@ in
  buildPythonPackage rec {
    pname = "qiskit-ibmq-provider";
--  version = "0.18.3";
-+  version = "0.19.0";
+   version = "0.19.0";
++  format = "setuptools";
  
-   disabled = pythonOlder "3.6";
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
  
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "Qiskit";
      repo = pname;
      rev = version;
--    sha256 = "1n1w1lnq2xw94hhhn6kdvw8dqlxk5fxwpm8ng31gxbp1s3qgni17";
-+    sha256 = "sha256-ODu8OgGpzlMjRX7ebMu4DXKj6jUyohCq4Hb8aV5eWIU=";
+-    sha256 = "sha256-ODu8OgGpzlMjRX7ebMu4DXKj6jUyohCq4Hb8aV5eWIU=";
++    hash = "sha256-ODu8OgGpzlMjRX7ebMu4DXKj6jUyohCq4Hb8aV5eWIU=";
    };
  
    propagatedBuildInputs = [
+@@ -60,10 +61,6 @@ buildPythonPackage rec {
+     websocket-client
+   ] ++ lib.optionals withVisualization visualizationPackages;
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "websocket-client>=1.0.1" "websocket-client"
+-  '';
+-
+   # Most tests require credentials to run on IBMQ
+   checkInputs = [
+     pytestCheckHook
+@@ -75,7 +72,10 @@ buildPythonPackage rec {
+     websockets
+   ] ++ lib.optionals (!withVisualization) visualizationPackages;
+ 
+-  pythonImportsCheck = [ "qiskit.providers.ibmq" ];
++  pythonImportsCheck = [
++    "qiskit.providers.ibmq"
++  ];
++
+   # These disabled tests require internet connection, aren't skipped elsewhere
+   disabledTests = [
+     "test_old_api_url"
