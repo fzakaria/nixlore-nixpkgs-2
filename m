@@ -1,47 +1,107 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mathematica: Support specifying a version via override
-Date: Tue, 05 Apr 2022 18:14:56 +0000
-Message-ID: <167383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mathematica: Support specifying a version via override
+Date: Tue, 05 Apr 2022 18:14:57 +0000
+Message-ID: <167383.patch.33241a42d2b5@nixpkgs.nixlore.dev>
+In-Reply-To: <167383@nixpkgs.nixlore.dev>
+References: <167383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167383/commits/33241a42d2b548e758ac178a13426abf7cd5685a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I had a download link to mathematica 13.0.0 and not 13.0.1, which made it problematic for me to run the installer. This PR makes it possible for users to specify an exact version, with the (now more exposed) `majorVersion` and the new `minorVersion` arguments to `mathematica.override`. Example:
-```nix
-  mathematica_my = mathematica.override {
-    minorVersion = "0.0";
-  };
-```
-This PR also changes a bit the nix code in `mathematica/l10ns.nix` file because now the `majorVersion` is not inferred if we want the latest, since even the latest major version has to be explicitly used when `import ./l10ns.nix`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add majorVersion and minorVersion arguments to l10ns.nix .
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167383
-base-commit: 0e141f0382685c8ec32a28b84f6edd274ebd0ae9
+ .../science/math/mathematica/11.nix           |  6 ++---
+ .../science/math/mathematica/default.nix      |  4 ++-
+ .../science/math/mathematica/l10ns.nix        | 27 ++++++++++---------
+ 3 files changed, 20 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/applications/science/math/mathematica/11.nix b/pkgs/applications/science/math/mathematica/11.nix
+index f6f0046d2725..76f54d5c82c0 100644
+--- a/pkgs/applications/science/math/mathematica/11.nix
++++ b/pkgs/applications/science/math/mathematica/11.nix
+@@ -19,6 +19,8 @@
+ , libxml2
+ , libuuid
+ , lang ? "en"
++, majorVersion ? "11"
++, minorVersion ? null
+ , libGL
+ , libGLU
+ }:
+@@ -26,9 +28,7 @@
+ let
+   l10n =
+     import ./l10ns.nix {
+-      lib = lib;
+-      inherit requireFile lang;
+-      majorVersion = "11";
++      inherit lib majorVersion minorVersion requireFile lang;
+     };
+ in
+ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
+index d24cff9e86ce..6c34b5a0e30b 100644
+--- a/pkgs/applications/science/math/mathematica/default.nix
++++ b/pkgs/applications/science/math/mathematica/default.nix
+@@ -35,11 +35,13 @@
+ , xorg
+ , zlib
+ , lang ? "en"
++, majorVersion ? "13"
++, minorVersion ? null
+ }:
+ 
+ let
+   l10n = import ./l10ns.nix {
+-    inherit lib requireFile lang;
++    inherit lib requireFile lang majorVersion minorVersion;
+   };
+ in stdenv.mkDerivation {
+   inherit (l10n) version name src;
+diff --git a/pkgs/applications/science/math/mathematica/l10ns.nix b/pkgs/applications/science/math/mathematica/l10ns.nix
+index 60841eaa3ee2..1ac7f0f796e4 100644
+--- a/pkgs/applications/science/math/mathematica/l10ns.nix
++++ b/pkgs/applications/science/math/mathematica/l10ns.nix
+@@ -1,7 +1,8 @@
+ { lib
+ , requireFile
+ , lang
+-, majorVersion ? null
++, majorVersion
++, minorVersion ? null
+ }:
+ 
+ let allVersions = with lib; flip map
+@@ -91,16 +92,16 @@ let allVersions = with lib; flip map
+       inherit sha256;
+     };
+   });
+-minVersion =
+-  with lib;
+-  if majorVersion == null
+-  then elemAt (builtins.splitVersion (elemAt allVersions 0).version) 0
+-  else majorVersion;
+-maxVersion = toString (1 + builtins.fromJSON minVersion);
+ in
+-with lib;
+-findFirst (l: (l.lang == lang
+-               && l.version >= minVersion
+-               && l.version < maxVersion))
+-          (throw "Version ${minVersion} in language ${lang} not supported")
+-          allVersions
++  lib.findFirst (l: (
++    l.lang == lang && (if builtins.isNull minorVersion then
++      (builtins.elemAt (lib.splitVersion l.version) 0) == majorVersion
++    else
++      l.version == "${majorVersion}.${minorVersion}"
++    )
++  )) (throw "Version ${if builtins.isNull minorVersion then
++    majorVersion
++  else
++    "${majorVersion}.${minorVersion}"
++  } in language ${lang} not supported")
++    allVersions
