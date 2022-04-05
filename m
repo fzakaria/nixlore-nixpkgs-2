@@ -1,39 +1,42 @@
 From: "Terje Larsen" <terlar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] curlie: 1.6.7 -> 1.6.9
-Date: Tue, 05 Apr 2022 01:18:17 +0000
-Message-ID: <167258.patch.a440e3ec9148@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] curlie: set and test version
+Date: Tue, 05 Apr 2022 01:18:18 +0000
+Message-ID: <167258.patch.b3af29aa16c8@nixpkgs.nixlore.dev>
 In-Reply-To: <167258@nixpkgs.nixlore.dev>
 References: <167258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167258/commits/a440e3ec9148634d381d00a07dc4fcb48aaf3acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167258/commits/b3af29aa16c88d12bc0f6bfc8bda7600fbd1df7a
 X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/curlie/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/curlie/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/curlie/default.nix b/pkgs/tools/networking/curlie/default.nix
-index 2e6683ef4ea3..dee4b8998be8 100644
+index dee4b8998be8..42660dbf5cc0 100644
 --- a/pkgs/tools/networking/curlie/default.nix
 +++ b/pkgs/tools/networking/curlie/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,4 +1,4 @@
+-{ buildGoModule, fetchFromGitHub, lib }:
++{ buildGoModule, fetchFromGitHub, lib, curlie, testVersion }:
  
  buildGoModule rec {
    pname = "curlie";
--  version = "1.6.7";
-+  version = "1.6.9";
+@@ -15,6 +15,13 @@ buildGoModule rec {
  
--  src= fetchFromGitHub {
-+  src = fetchFromGitHub {
-     owner = "rs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-uWLJWhsqJaLji2JSuVX8Vu929AdozhtAPwsqXdpEt84=";
-+    hash = "sha256-3EKxuEpFm+lp2myMfymYYY9boSXGOF2iAdjtGKnjJK0=";
-   };
+   doCheck = false;
  
-   vendorSha256 = "sha256-tYZtnD7RUurhl8yccXlTIvOxybBJITM+it1ollYJ1OI=";
++  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
++
++  passthru.tests.version = testVersion {
++    package = curlie;
++    command = "curlie version";
++  };
++
+   meta = with lib; {
+     description = "Frontend to curl that adds the ease of use of httpie, without compromising on features and performance";
+     homepage = "https://curlie.io/";
