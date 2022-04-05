@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.graphviz: disable tests on darwin
-Date: Tue, 05 Apr 2022 04:14:30 +0000
-Message-ID: <167251.merged.1649132070@nixpkgs.nixlore.dev>
-In-Reply-To: <167251@nixpkgs.nixlore.dev>
-References: <167251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.8.18 -> 0.8.19
+Date: Tue, 05 Apr 2022 05:20:57 +0000
+Message-ID: <167173.merged.1649136057@nixpkgs.nixlore.dev>
+In-Reply-To: <167173@nixpkgs.nixlore.dev>
+References: <167173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167251
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167173
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee834e2efdc91c935ec0999969e6395fbf819b02.
+Merged into master as 916017997c5b67d4e82045b190775a6afd53299e.
