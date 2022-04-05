@@ -1,27 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audacity: 3.0.2 -> 3.1.3
-Date: Tue, 05 Apr 2022 16:24:47 +0000
-Message-ID: <152273.rc843014424@nixpkgs.nixlore.dev>
-In-Reply-To: <152273.rc842978586@nixpkgs.nixlore.dev>
-References: <152273@nixpkgs.nixlore.dev> <152273.rc842978586@nixpkgs.nixlore.dev>
+Date: Tue, 05 Apr 2022 17:50:02 +0000
+Message-ID: <152273.rc843107745@nixpkgs.nixlore.dev>
+In-Reply-To: <152273.rc842572161@nixpkgs.nixlore.dev>
+References: <152273@nixpkgs.nixlore.dev> <152273.rc842572161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152273#discussion_r843014424
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152273#discussion_r843107745
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-> @@ -74,41 +81,31 @@ let
+> @@ -166,16 +169,31 @@ stdenv.mkDerivation rec {
 > [...]
-> -    ./0001-Use-a-different-approach-to-estimate-the-disk-space-.patch
-> +    # Use XDG dirs by default on Linux https://github.com/audacity/audacity/pull/831
-> +    # Fails https://github.com/audacity/audacity/pull/831#issuecomment-1001248803
-> +    # (fetchpatch {
-> +    #   url = "https://github.com/audacity/audacity/commit/7f8135e112a0e1e8e906abab9339680d1e491441.patch";
-> +    #   sha256 = "0zp2iydd46analda9cfnbmzdkjphz5m7dynrdj5qdnmq6j3px9fw";
-> +    #   name = "audacity_xdg_paths.patch";
-> +    # })
+> +
+>    meta = with lib; {
+>      description = "Sound editor with graphical UI";
+> -    homepage = "https://www.audacityteam.org/";
+> -    license = licenses.gpl2Plus;
+> +    homepage = "https://www.audacityteam.org";
+> +    changelog = "https://github.com/audacity/audacity/releases";
+> +    license = with licenses; [ gpl2Plus gpl3 cc-by-30 ];
 
-Yup, the default patch phase runs `prePatch`, then applies all the `patches`, then `postPatch`
+https://www.audacityteam.org/about/license/ says gpl2 or later. i added a comment.
