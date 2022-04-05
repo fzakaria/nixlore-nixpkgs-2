@@ -1,30 +1,22 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] toipe: init at 0.3.1
-Date: Tue, 05 Apr 2022 20:02:57 +0000
-Message-ID: <167146.rc843212274@nixpkgs.nixlore.dev>
-In-Reply-To: <167146.patch.9de5f9f5bba9@nixpkgs.nixlore.dev>
-References: <167146@nixpkgs.nixlore.dev> <167146.patch.9de5f9f5bba9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Package.mergedb: init at 0.1.1
+Date: Tue, 05 Apr 2022 20:38:55 +0000
+Message-ID: <167236.rc843242806@nixpkgs.nixlore.dev>
+In-Reply-To: <167236.patch.204d20c9ef9a@nixpkgs.nixlore.dev>
+References: <167236@nixpkgs.nixlore.dev> <167236.patch.204d20c9ef9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167146#discussion_r843212274
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167236#discussion_r843242806
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/toipe/default.nix b/pkgs/applications/misc/toipe/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "sha256-/vO5ABMldw3soh7mscjhN5TAZOcs+iMTaMxcdMmV0Xo=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-AsRQ8kvDy1cH4/kaFAoU7en3dzDiG1T+O+4r6PKa0hM=";
-> +
-> +  meta = with lib; {
-> +    description = "Trusty terminal typing tester";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4656,6 +4656,12 @@
+>      githubId = 4656860;
+>      name = "Gaute Ravndal";
+>    };
+> +  graysonhead = {
 
-```suggestion
-    description = "Trusty terminal typing tester";
-```
-Is `Trusty` some sort of combination of rust and something else?
+Could you please move this change to a separate commit in this PR?
