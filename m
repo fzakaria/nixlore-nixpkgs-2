@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audacity: 3.0.2 -> 3.1.3
-Date: Tue, 05 Apr 2022 15:57:34 +0000
-Message-ID: <152273.rc842977290@nixpkgs.nixlore.dev>
-In-Reply-To: <152273.rc842575995@nixpkgs.nixlore.dev>
-References: <152273@nixpkgs.nixlore.dev> <152273.rc842575995@nixpkgs.nixlore.dev>
+Date: Tue, 05 Apr 2022 15:58:30 +0000
+Message-ID: <152273.rc842978586@nixpkgs.nixlore.dev>
+In-Reply-To: <152273.patch.747d2ec39cbe@nixpkgs.nixlore.dev>
+References: <152273@nixpkgs.nixlore.dev> <152273.patch.747d2ec39cbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152273#discussion_r842977290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152273#discussion_r842978586
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-> @@ -166,16 +169,31 @@ stdenv.mkDerivation rec {
+> @@ -74,41 +81,31 @@ let
 > [...]
->  
->    doCheck = false; # Test fails
->  
-> +  # Replace audacity's wrapper, to:
-> +  # - put it in the right place, it shouldn't be in "$out/audacity"
-> +  # - Add the ffmpeg dynamic dependency
-> +  postInstall = lib.optionalString stdenv.isLinux ''
-> +    rm "$out/audacity"
+> -    ./0001-Use-a-different-approach-to-estimate-the-disk-space-.patch
+> +    # Use XDG dirs by default on Linux https://github.com/audacity/audacity/pull/831
+> +    # Fails https://github.com/audacity/audacity/pull/831#issuecomment-1001248803
+> +    # (fetchpatch {
+> +    #   url = "https://github.com/audacity/audacity/commit/7f8135e112a0e1e8e906abab9339680d1e491441.patch";
+> +    #   sha256 = "0zp2iydd46analda9cfnbmzdkjphz5m7dynrdj5qdnmq6j3px9fw";
+> +    #   name = "audacity_xdg_paths.patch";
+> +    # })
 
-There's no setting to not generate that. The script comes from [here](https://github.com/audacity/audacity/blob/master/linux/audacity.sh), it's pretty simple, we just create our own version with the ffmpeg dependency added.
+This can be removed right?
