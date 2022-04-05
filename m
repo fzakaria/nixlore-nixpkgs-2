@@ -1,43 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.google-cloud-secret-manager: disable on older Python releases
-Date: Tue, 05 Apr 2022 12:49:35 +0000
-Message-ID: <167345.patch.f0969c2be934@nixpkgs.nixlore.dev>
-In-Reply-To: <167345@nixpkgs.nixlore.dev>
-References: <167345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark-cli: support cross compile
+Date: Tue, 05 Apr 2022 13:11:03 +0000
+Message-ID: <167267.c1088685695@nixpkgs.nixlore.dev>
+In-Reply-To: <167267@nixpkgs.nixlore.dev>
+References: <167267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167345/commits/f0969c2be9341b2acf59c86f5a22f7812507f231
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167267#issuecomment-1088685695
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-secret-manager/default.nix  | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> how could I test this on my x86 machine if possible ?
 
-diff --git a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-index 7cfc0357108f..76c686c951ad 100644
---- a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-@@ -8,15 +8,19 @@
- , proto-plus
- , pytestCheckHook
- , pytest-asyncio
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-secret-manager";
-   version = "2.10.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-nQfdej2SveO0Qxam57ZRAyTQ0NnGoyb4nx2YFnqtAhI=";
-+    hash = "sha256-nQfdej2SveO0Qxam57ZRAyTQ0NnGoyb4nx2YFnqtAhI=";
-   };
- 
-   propagatedBuildInputs = [
+With `boot.binfmt.emulatedSystems = [ "aarch64-linux" ];` in configuration.nix?
