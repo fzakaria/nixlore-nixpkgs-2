@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/modules: Document `_module.args`
-Date: Tue, 05 Apr 2022 18:01:11 +0000
-Message-ID: <165540.rc843116775@nixpkgs.nixlore.dev>
+Date: Tue, 05 Apr 2022 18:32:37 +0000
+Message-ID: <165540.rc843141803@nixpkgs.nixlore.dev>
 In-Reply-To: <165540.rc843103779@nixpkgs.nixlore.dev>
 References: <165540@nixpkgs.nixlore.dev> <165540.rc843103779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165540#discussion_r843116775
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165540#discussion_r843141803
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                <para>
 > +                 <varname>config</varname>: The results of all options after merging the values from all modules together.
 
-"modules are merged according to the longest common option path prefix"? that covers both configurations (prefix 𝜀) and submodules (nested or not)
+While that is true, it does not indicate where `config` starts or equivalently: what is the result of "all options" and which options are "all".
