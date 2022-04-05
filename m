@@ -1,34 +1,19 @@
-From: "ckie" <git-525ff67@ckie.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] logiops: remove reference to broken reload mechanism
-Date: Tue, 05 Apr 2022 19:05:00 +0000
-Message-ID: <167388.patch.46d9cbe3b9b8@nixpkgs.nixlore.dev>
-In-Reply-To: <167388@nixpkgs.nixlore.dev>
-References: <167388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.bc-python-hcl2: 0.3.33 -> 0.3.37
+Date: Tue, 05 Apr 2022 19:05:01 +0000
+Message-ID: <167384.r932379401@nixpkgs.nixlore.dev>
+In-Reply-To: <167384@nixpkgs.nixlore.dev>
+References: <167384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167388/commits/46d9cbe3b9b8904107d6ca79b0045902d14e4335
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167384#pullrequestreview-932379401
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/drivers/logiops/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/misc/drivers/logiops/default.nix b/pkgs/misc/drivers/logiops/default.nix
-index 71283a406214..8cd5cfa85a40 100644
---- a/pkgs/misc/drivers/logiops/default.nix
-+++ b/pkgs/misc/drivers/logiops/default.nix
-@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake pkg-config ];
-   buildInputs = [ udev libevdev libconfig ];
- 
-+  postInstall = ''
-+    # Remove when upstream fixes their reload mechanism (added on v0.2.3)
-+    sed -ie '/^ExecReload/d' $out/lib/systemd/system/logid.service
-+  '';
-+
-   meta = with lib; {
-     description = "Unofficial userspace driver for HID++ Logitech devices";
-     homepage = "https://github.com/PixlOne/logiops";
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
