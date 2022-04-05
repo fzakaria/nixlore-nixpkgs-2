@@ -1,73 +1,75 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] container-linux-config-transpiler: remove
-Date: Tue, 05 Apr 2022 12:27:27 +0000
-Message-ID: <167341.patch.6fdd912bd63f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] kube-aws: remove
+Date: Tue, 05 Apr 2022 12:27:28 +0000
+Message-ID: <167341.patch.9e98fe299f7e@nixpkgs.nixlore.dev>
 In-Reply-To: <167341@nixpkgs.nixlore.dev>
 References: <167341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167341/commits/6fdd912bd63f676657c696a12ca9a344961b676c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167341/commits/9e98fe299f7e025223810c5a6da0365738391f38
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 34 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 36 deletions(-)
- delete mode 100644 pkgs/development/tools/container-linux-config-transpiler/default.nix
+ pkgs/development/tools/kube-aws/default.nix | 36 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 --
+ 2 files changed, 38 deletions(-)
+ delete mode 100644 pkgs/development/tools/kube-aws/default.nix
 
-diff --git a/pkgs/development/tools/container-linux-config-transpiler/default.nix b/pkgs/development/tools/container-linux-config-transpiler/default.nix
+diff --git a/pkgs/development/tools/kube-aws/default.nix b/pkgs/development/tools/kube-aws/default.nix
 deleted file mode 100644
-index 5b2a7fddeb45..000000000000
---- a/pkgs/development/tools/container-linux-config-transpiler/default.nix
+index e095755df110..000000000000
+--- a/pkgs/development/tools/kube-aws/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
+@@ -1,36 +0,0 @@
 -{ lib, fetchFromGitHub, buildGoPackage }:
 -
 -with lib;
 -
 -buildGoPackage rec {
--  pname = "ct";
--  version = "0.9.0";
+-  pname = "kube-aws";
+-  version = "0.9.4";
 -
--  goPackagePath = "github.com/coreos/container-linux-config-transpiler";
+-  goPackagePath = "github.com/coreos/kube-aws";
 -
 -  src = fetchFromGitHub {
 -    owner = "coreos";
--    repo = "container-linux-config-transpiler";
+-    repo = "kube-aws";
 -    rev = "v${version}";
--    sha256="1w6nvgrl5qp3ci9igflk9dlk3020psv5m4f3p57f3qcx9vrcl4lw";
+-    sha256 = "11h14fsnflbx76rmpp0fxahbxi2qgcamgyxy9s4rmw83j2m8csxp";
 -  };
 -
+-  preBuild = ''(
+-    cd go/src/${goPackagePath}
+-    go generate ./core/controlplane/config
+-    go generate ./core/nodepool/config
+-    go generate ./core/root/config
+-  )'';
+-
 -  ldflags = [
--    "-X ${goPackagePath}/internal/version.Raw=v${version}"
+-    "-X github.com/coreos/kube-aws/core/controlplane/cluster.VERSION=v${version}"
 -  ];
 -
--  postInstall = ''
--    mv $out/bin/{internal,ct}
--    rm $out/bin/tools
--  '';
--
 -  meta = {
--    description = "Convert a Container Linux Config into Ignition";
+-    description = "Tool for deploying kubernetes on aws using coreos";
 -    license = licenses.asl20;
--    homepage = "https://github.com/coreos/container-linux-config-transpiler";
--    maintainers = with maintainers; [elijahcaine];
+-    homepage = "https://github.com/coreos/coreos-kubernetes";
+-    maintainers = with maintainers; [offline];
 -    platforms = with platforms; unix;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0e0c2452a370..34f194eb03d8 100644
+index 34f194eb03d8..9c9539a3c30f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1723,8 +1723,6 @@ with pkgs;
+@@ -15362,8 +15362,6 @@ with pkgs;
  
-   codeql = callPackage ../development/tools/analysis/codeql { };
+   krew = callPackage ../development/tools/krew { };
  
--  container-linux-config-transpiler = callPackage ../development/tools/container-linux-config-transpiler { };
+-  kube-aws = callPackage ../development/tools/kube-aws { };
 -
-   fedora-backgrounds = callPackage ../data/misc/fedora-backgrounds { };
+   kube-hunter = callPackage ../tools/security/kube-hunter { };
  
-   ccextractor = callPackage ../applications/video/ccextractor { };
+   kubeaudit = callPackage ../tools/security/kubeaudit { };
