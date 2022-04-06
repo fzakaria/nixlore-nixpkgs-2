@@ -1,26 +1,19 @@
-From: "willjr" <willjr@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add TrueType font for Lao language
-Date: Wed, 06 Apr 2022 01:12:45 +0000
-Message-ID: <167132.rc843380404@nixpkgs.nixlore.dev>
-In-Reply-To: <167132.patch.0fac08c0b5ab@nixpkgs.nixlore.dev>
-References: <167132@nixpkgs.nixlore.dev> <167132.patch.0fac08c0b5ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosh: fix build on x86_64-linux
+Date: Wed, 06 Apr 2022 01:25:01 +0000
+Message-ID: <167254.c1089622672@nixpkgs.nixlore.dev>
+In-Reply-To: <167254@nixpkgs.nixlore.dev>
+References: <167254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167132#discussion_r843380404
-X-GitHub-Login: willjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167254#issuecomment-1089622672
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/lao/default.nix b/pkgs/data/fonts/lao/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchurl, lib }:
-> +
-> +stdenv.mkDerivation {
+What was the x86_64 build problem? The x86_64 build was cached on cache.nixos.org in the previous commit.
 
-This was missed from the previous suggestion.
-Needed to access the `version` attr.
+I believe this change introduced a regression. `bin/.mosh-wrapped` now has an unpatched shebang line (`#!/usr/bin/env perl`). So it relies implicitly on the `perl` from your PATH and it longer works in a pure nix-shell. For example, this command now fails: `nix-shell --pure -p mosh -I nixpkgs=. --run mosh`.
 
-```suggestion
-stdenv.mkDerivation rec {
-```
+`perl` is not needed in `nativeBuildInputs`. It's a runtime dependency and should be in `buildInputs` instead.
