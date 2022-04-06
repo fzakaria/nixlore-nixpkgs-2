@@ -1,41 +1,31 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pylint: add top-level package
-Date: Wed, 06 Apr 2022 09:26:37 +0000
-Message-ID: <167508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pylint: add top-level package
+Date: Wed, 06 Apr 2022 09:26:38 +0000
+Message-ID: <167508.patch.2c3468deff8a@nixpkgs.nixlore.dev>
+In-Reply-To: <167508@nixpkgs.nixlore.dev>
+References: <167508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167508/commits/2c3468deff8a2220066e6b9c14cdad387616effd
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add top-level package for pylint as installing the Python package results in a command line program
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167508
-base-commit: 797b69439462524efc0ce51c82013dfe05bd0c86
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 227cdccaec1f..19e079e895f5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9256,6 +9256,8 @@ with pkgs;
+ 
+   pyinfra = with python3Packages; toPythonApplication pyinfra;
+ 
++  pylint = with python3Packages; toPythonApplication pylint;
++
+   pympress = callPackage ../applications/office/pympress { };
+ 
+   pyspread = libsForQt5.callPackage ../applications/office/pyspread { };
