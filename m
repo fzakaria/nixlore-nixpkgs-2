@@ -1,32 +1,46 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: prevent using appendToName to have a consistent package name for repology
-Date: Wed, 06 Apr 2022 14:44:50 +0000
-Message-ID: <167545.patch.15dff0f2a8ee@nixpkgs.nixlore.dev>
-In-Reply-To: <167545@nixpkgs.nixlore.dev>
-References: <167545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] certigo: enable tests
+Date: Wed, 06 Apr 2022 14:48:45 +0000
+Message-ID: <167546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167545/commits/15dff0f2a8eeddf6c294046ca93a75787c8f076a
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167546
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+certigo: enable tests
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e69fa48b8fe9..c3b8517903b5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -73,7 +73,8 @@ with pkgs;
-   ### Helper functions.
-   inherit lib config overlays;
- 
--  inherit (lib) lowPrio hiPrio appendToName makeOverridable;
-+  # do not import 'appendToName' to get consistent package-names with the same set of package-parameters: https://github.com/NixOS/nixpkgs/issues/68519
-+  inherit (lib) lowPrio hiPrio makeOverridable;
- 
-   inherit (lib) recurseIntoAttrs;
- 
+```
+@nix { "action": "setPhase", "phase": "checkPhase" }
+running tests
+=== RUN   TestDump
+--- PASS: TestDump (0.00s)
+=== RUN   TestDumpMissingFile
+--- PASS: TestDumpMissingFile (0.00s)
+=== RUN   TestConnect
+--- PASS: TestConnect (0.00s)
+PASS
+ok      github.com/square/certigo/cli   0.007s
+=== RUN   TestPrivateKey
+--- PASS: TestPrivateKey (0.00s)
+=== RUN   TestTrustedCert
+--- PASS: TestTrustedCert (0.00s)
+PASS
+ok      github.com/square/certigo/jceks 0.002s
+=== RUN   TestExtract
+--- PASS: TestExtract (0.00s)
+PASS
+ok      github.com/square/certigo/pkcs7 0.001s
+=== RUN   TestNilPacket
+--- PASS: TestNilPacket (0.00s)
+=== RUN   TestConnReadErr
+--- PASS: TestConnReadErr (0.01s)
+PASS
+ok      github.com/square/certigo/starttls/ldap 0.012s
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167546
+base-commit: 8ffc4aa12ef909ce7a44ebf93ad6cc36231eabdc
