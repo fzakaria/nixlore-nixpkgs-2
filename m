@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.nats-py: 2.0.0 -> 2.1.0
-Date: Wed, 06 Apr 2022 04:02:47 +0000
-Message-ID: <167465.patch.51206ddf64b8@nixpkgs.nixlore.dev>
-In-Reply-To: <167465@nixpkgs.nixlore.dev>
-References: <167465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] signal-desktop: 5.36.0 -> 5.37.0
+Date: Wed, 06 Apr 2022 04:13:45 +0000
+Message-ID: <167466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167465/commits/51206ddf64b8ca582c1ab4c391eb4a48b120bd6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167466
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nats-py/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #166524.
 
-diff --git a/pkgs/development/python-modules/nats-py/default.nix b/pkgs/development/python-modules/nats-py/default.nix
-index f87eb269da7a..3cc92514bd6e 100644
---- a/pkgs/development/python-modules/nats-py/default.nix
-+++ b/pkgs/development/python-modules/nats-py/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "nats-py";
--  version = "2.0.0";
-+  version = "2.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,8 +18,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = "nats.py";
--    rev = "v${version}";
--    hash = "sha256-BraT30J7OIcW2NXAwjcg9PYu+kgf8f1iDjKiN9J6l7Y=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-OwxTcjHB1YLijEtTA+QFjEmihqXsiitIcCtdl/3uipI=";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167466
+base-commit: e2279b00afdb69f72d200ab8bb0a2be19c2414a0
