@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.findpython: 0.1.3 -> 0.1.5
-Date: Wed, 06 Apr 2022 14:38:20 +0000
-Message-ID: <167543.patch.887a2ccdef14@nixpkgs.nixlore.dev>
-In-Reply-To: <167543@nixpkgs.nixlore.dev>
-References: <167543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspellDicts: fix cross compilation
+Date: Wed, 06 Apr 2022 14:40:00 +0000
+Message-ID: <167540.c1090350527@nixpkgs.nixlore.dev>
+In-Reply-To: <167540@nixpkgs.nixlore.dev>
+References: <167540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167543/commits/887a2ccdef1440ec6223fb4ef9eef97008b5f891
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167540#issuecomment-1090350527
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/findpython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 167540` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/findpython/default.nix b/pkgs/development/python-modules/findpython/default.nix
-index ad35f379b906..06fd963cf2f2 100644
---- a/pkgs/development/python-modules/findpython/default.nix
-+++ b/pkgs/development/python-modules/findpython/default.nix
-@@ -15,7 +15,7 @@
- 
- let
-   pname = "findpython";
--  version = "0.1.3";
-+  version = "0.1.5";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -25,7 +25,7 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-tVpBa5/PLShyG/vqHOsqbLZ6APmexLlKdtoix6IAKHA=";
-+    hash = "sha256-AjTmTKIhWhl39O18S2XRVxeDiIzCpKH2qdjkY2h+i8M=";
-   };
- 
-   nativeBuildInputs = [
+  4 packages failed to build:
+
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+
+  25 packages built:
+
+- hunspellDicts.de-at (hunspellDicts.de_AT)
+- hunspellDicts.de-ch (hunspellDicts.de_CH)
+- hunspellDicts.de-de (hunspellDicts.de_DE)
+- hunspellDicts.es-any (hunspellDicts.es_ANY)
+- hunspellDicts.es-ar (hunspellDicts.es_AR)
+- hunspellDicts.es-bo (hunspellDicts.es_BO)
+- hunspellDicts.es-cl (hunspellDicts.es_CL)
+- hunspellDicts.es-co (hunspellDicts.es_CO)
+- hunspellDicts.es-cr (hunspellDicts.es_CR)
+- hunspellDicts.es-cu (hunspellDicts.es_CU)
+- hunspellDicts.es-do (hunspellDicts.es_DO)
+- hunspellDicts.es-ec (hunspellDicts.es_EC)
+- hunspellDicts.es-es (hunspellDicts.es_ES)
+- hunspellDicts.es-gt (hunspellDicts.es_GT)
+- hunspellDicts.es-hn (hunspellDicts.es_HN)
+- hunspellDicts.es-mx (hunspellDicts.es_MX)
+- hunspellDicts.es-ni (hunspellDicts.es_NI)
+- hunspellDicts.es-pa (hunspellDicts.es_PA)
+- hunspellDicts.es-pe (hunspellDicts.es_PE)
+- hunspellDicts.es-pr (hunspellDicts.es_PR)
+- hunspellDicts.es-py (hunspellDicts.es_PY)
+- hunspellDicts.es-sv (hunspellDicts.es_SV)
+- hunspellDicts.es-uy (hunspellDicts.es_UY)
+- hunspellDicts.es-ve (hunspellDicts.es_VE)
+- ibus-engines.typing-booster
