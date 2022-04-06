@@ -1,26 +1,21 @@
 From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] autoPatchelfHook: more precise dependency ignorance
-Date: Wed, 06 Apr 2022 18:44:37 +0000
-Message-ID: <167397.rc844277313@nixpkgs.nixlore.dev>
-In-Reply-To: <167397.patch.a7fc2f6392be@nixpkgs.nixlore.dev>
-References: <167397@nixpkgs.nixlore.dev> <167397.patch.a7fc2f6392be@nixpkgs.nixlore.dev>
+Date: Wed, 06 Apr 2022 18:45:26 +0000
+Message-ID: <167397.r933930976@nixpkgs.nixlore.dev>
+In-Reply-To: <167397@nixpkgs.nixlore.dev>
+References: <167397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167397#discussion_r844277313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167397#pullrequestreview-933930976
 X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
-> @@ -264,10 +262,16 @@ def auto_patchelf(
->      missing = [dep for dep in dependencies if not dep.found]
->  
->      # Print a summary of the missing dependencies at the end
-> +    print(f"auto-patchelf: {len(missing)} dependencies not be satisfied")
-> +    failure = False
->      for dep in missing:
-> -        print(f"auto-patchelf could not satisfy dependency {dep.name} wanted by {dep.file}")
-> +        if dep.name.name in ignore_missing or "*" in ignore_missing:
+Nice new feature, thank you for the implementation!
 
-Since the "*" is not a regex anyway, we may as well use "true" as the catch-all, and keep the old semantics easily. Not very nice from a type viewpoint I will admit :-)
+My major issue here is backward compatibility. Considering it is rather easy to support the old style booleans, I would rather have that implemented in place of a breaking change for code living outside of nixpkgs. (I did exactly the same mistake before, not blaming anyone here, trying to raise awareness instead).
+
+A philosophical questions is: is this the right thing ? If you want to ignore missing dependencies on foo, you most probably want to avoid _finding_ any foo in the first place. I do not have any opinion, so this is just a question to avoid a semantics change later, if it turns out that the latter is the desired feature.
+
+I am all in for this one, especially if you can address the above questions.
