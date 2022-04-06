@@ -1,55 +1,36 @@
 From: "Jay Rovacsek" <jay@rovacsek.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Utilise recommended changes reducing build dependencies and following darwin patterns more closely. Note; this changeset does maintain the symlinking of $out/usr/local/bin in order to resolve an issue with crashing.
-Date: Wed, 06 Apr 2022 07:01:20 +0000
-Message-ID: <167488.patch.b0a396b9bf51@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Apply format/lint with nixfmt
+Date: Wed, 06 Apr 2022 07:01:21 +0000
+Message-ID: <167488.patch.18c178e27cbf@nixpkgs.nixlore.dev>
 In-Reply-To: <167488@nixpkgs.nixlore.dev>
 References: <167488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167488/commits/b0a396b9bf5166304e730d35540fe41b7b833951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167488/commits/18c178e27cbf4575a1e58bd4c2172884efb34415
 X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/dockutil/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/os-specific/darwin/dockutil/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/dockutil/default.nix b/pkgs/os-specific/darwin/dockutil/default.nix
-index 3f52258612d0..141ccd63370b 100644
+index 141ccd63370b..5e4187f07280 100644
 --- a/pkgs/os-specific/darwin/dockutil/default.nix
 +++ b/pkgs/os-specific/darwin/dockutil/default.nix
-@@ -1,5 +1,4 @@
--{ lib, stdenv, fetchurl, xar, cpio, gzip }:
--
-+{ lib, stdenv, fetchurl, libarchive, p7zip }:
- stdenv.mkDerivation rec {
-   pname = "dockutil";
+@@ -4,9 +4,10 @@ stdenv.mkDerivation rec {
    version = "3.0.2";
-@@ -11,19 +10,20 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+-      url    = "https://github.com/kcrawford/dockutil/releases/download/${version}/dockutil-${version}.pkg";
+-      sha256 = "175137ea747e83ed221d60b18b712b256ed31531534cde84f679487d337668fd";
+-    };
++    url =
++      "https://github.com/kcrawford/dockutil/releases/download/${version}/dockutil-${version}.pkg";
++    sha256 = "175137ea747e83ed221d60b18b712b256ed31531534cde84f679487d337668fd";
++  };
  
    dontBuild = true;
  
--  nativeBuildInputs = [ xar cpio gzip ];
-+  nativeBuildInputs = [ libarchive p7zip ];
- 
-   unpackPhase = ''
--    xar -x -f $src
-+    7z x $src
-+    bsdtar -xf Payload~
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/bin
-     mkdir -p $out/usr/local/bin
--    mv ./Payload ./Payload.gz
--    gzip -cd ./Payload.gz | cpio -idm
--    cp ./usr/local/bin/dockutil $out/usr/local/bin
-+    install -Dm755 usr/local/bin/dockutil -t $out/usr/local/bin
-     ln -rs $out/usr/local/bin/dockutil $out/bin/dockutil
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
