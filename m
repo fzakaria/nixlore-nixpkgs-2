@@ -1,41 +1,46 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Run `lib/tests/misc.nix` on ofborg
-Date: Wed, 06 Apr 2022 08:02:04 +0000
-Message-ID: <167493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib/tests/misc.nix: Make storeDir-independent
+Date: Wed, 06 Apr 2022 08:02:05 +0000
+Message-ID: <167493.patch.3c6cef60a780@nixpkgs.nixlore.dev>
+In-Reply-To: <167493@nixpkgs.nixlore.dev>
+References: <167493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167493/commits/3c6cef60a780a5734785158d514f79389fa00f6b
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Run `lib/tests/misc.nix` on ofborg
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+... and runnable without pkgs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167493
-base-commit: b6966d911da89e5a7301aaef8b4f0a44c77e103c
+ lib/tests/misc.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index c7cef2a9059f..fcd5625eadfc 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -189,7 +189,10 @@ runTests {
+     expected = [ "A" "B" ];
+   };
+ 
+-  testSplitStringsDerivation = {
++  testSplitStringsDerivation =
++  if builtins.storeDir != "/nix/store"
++  then { expr = null; expected = null; }
++  else {
+     expr = take 3  (strings.splitString "/" (derivation {
+       name = "name";
+       builder = "builder";
+@@ -219,7 +222,9 @@ runTests {
+             "${builtins.storeDir}/d945ibfx9x185xf04b890y4f9g3cbb63-python-2.7.11";
+       in {
+         storePath = isStorePath goodPath;
+-        storePathDerivation = isStorePath (import ../.. { system = "x86_64-linux"; }).hello;
++        # This should work, but let's keep it lean.
++        # storePathDerivation = isStorePath (import ../.. { system = "x86_64-linux"; }).hello;
++        storePathDerivation = isStorePath (derivation { system = "x86_64-linux"; name = "bogus"; builder = "/nope"; });
+         storePathAppendix = isStorePath
+           "${goodPath}/bin/python";
+         nonAbsolute = isStorePath (concatStrings (tail (stringToCharacters goodPath)));
