@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.fzf-fish: 8.1 -> 8.2
-Date: Tue, 05 Apr 2022 21:19:47 +0000
-Message-ID: <164938.merged.1649193587@nixpkgs.nixlore.dev>
-In-Reply-To: <164938@nixpkgs.nixlore.dev>
-References: <164938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tools/package-management/nix: linker flag for nix>=2.4 targeting static mips64el
+Date: Wed, 06 Apr 2022 08:58:56 +0000
+Message-ID: <164835.c1090026295@nixpkgs.nixlore.dev>
+In-Reply-To: <164835@nixpkgs.nixlore.dev>
+References: <164835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164938
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164835#issuecomment-1090026295
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f013f66c14bf36f12cd4eda428185e4b656fc37b.
+Closed in favor of #167489, which uses Debian's binutils patch, and which will resolve this issue if it comes up for any other packages.
