@@ -1,43 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] python3Packages.zigpy-cc: disable failing tests
-Date: Wed, 06 Apr 2022 17:14:55 +0000
-Message-ID: <167560.patch.655d9c2d3640@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] home-assistant: pin aioairzone==0.2.3
+Date: Wed, 06 Apr 2022 17:14:56 +0000
+Message-ID: <167560.patch.817446361d5a@nixpkgs.nixlore.dev>
 In-Reply-To: <167560@nixpkgs.nixlore.dev>
 References: <167560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167560/commits/655d9c2d36400da1992dc160dffbb8a60eaa0ca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167560/commits/817446361d5ab2e8af84717d975cb1160f093c91
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy-cc/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/zigpy-cc/default.nix b/pkgs/development/python-modules/zigpy-cc/default.nix
-index 79b9d910053a..376b74c266cb 100644
---- a/pkgs/development/python-modules/zigpy-cc/default.nix
-+++ b/pkgs/development/python-modules/zigpy-cc/default.nix
-@@ -25,7 +25,6 @@ buildPythonPackage rec {
-   };
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 1e5a851cb18f..ded617b35f6c 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -58,6 +58,19 @@ let
+       });
+     })
  
-   propagatedBuildInputs = [
--    pyserial
-     pyserial-asyncio
-     zigpy
-   ];
-@@ -36,6 +35,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    "test_incoming_msg"
-+    "test_incoming_msg2"
-+    "test_deser"
-+  ];
++    (self: super: {
++      aioairzone = super.aioairzone.overridePythonAttrs (oldAttrs: rec {
++        version = "0.2.3";
++        src = fetchFromGitHub {
++          owner = "Noltari";
++          repo = "aioairzone";
++          rev = version;
++          hash = "sha256-vy6NqtlWv2El259rC+Nm0gs/rsY+s8xe7Z+wXvT1Ing=";
++        };
++      });
++    })
 +
-   meta = with lib; {
-     description = "A library which communicates with Texas Instruments CC2531 radios for zigpy";
-     homepage = "https://github.com/zigpy/zigpy-cc";
++
+     (self: super: {
+       huawei-lte-api = super.huawei-lte-api.overridePythonAttrs (oldAttrs: rec {
+         version = "1.4.18";
