@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte: 0.64.2 -> 0.66.2
-Date: Sat, 26 Mar 2022 09:34:53 +0000
-Message-ID: <157223.closed.1648287293@nixpkgs.nixlore.dev>
-In-Reply-To: <157223@nixpkgs.nixlore.dev>
-References: <157223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: add uri scheme support to obsidian.desktop file
+Date: Wed, 06 Apr 2022 17:35:39 +0000
+Message-ID: <157333.c1090536357@nixpkgs.nixlore.dev>
+In-Reply-To: <157333@nixpkgs.nixlore.dev>
+References: <157333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157223
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157333#issuecomment-1090536357
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Duplicate of #163701 (which is merged)
