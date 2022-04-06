@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rust: bindgen fixes
-Date: Wed, 06 Apr 2022 08:35:56 +0000
-Message-ID: <167499.rc843664281@nixpkgs.nixlore.dev>
-In-Reply-To: <167499.patch.ddef8a68cb5e@nixpkgs.nixlore.dev>
-References: <167499@nixpkgs.nixlore.dev> <167499.patch.ddef8a68cb5e@nixpkgs.nixlore.dev>
+Date: Wed, 06 Apr 2022 08:37:35 +0000
+Message-ID: <167499.rc843665829@nixpkgs.nixlore.dev>
+In-Reply-To: <167499.rc843664281@nixpkgs.nixlore.dev>
+References: <167499@nixpkgs.nixlore.dev> <167499.rc843664281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167499#discussion_r843664281
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167499#discussion_r843665829
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  pname = "rustfmt";
 > +  pname = if asNightly then "rustfmt-nightly" else "rustfmt";
 
-```suggestion
-  pname = "rustfmt" + lib.optionalString asNightly "-nightly";
-```
-
-?
+No preference either way, but sure.
