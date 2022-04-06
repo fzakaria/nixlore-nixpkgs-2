@@ -1,13 +1,13 @@
-From: "serge-belov" <serge-belov@users.noreply.github.com>
+From: "willjr" <willjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add KACST TrueType Arabic fonts
-Date: Wed, 06 Apr 2022 00:06:55 +0000
-Message-ID: <166166.rc843358597@nixpkgs.nixlore.dev>
-In-Reply-To: <166166.rc842248228@nixpkgs.nixlore.dev>
-References: <166166@nixpkgs.nixlore.dev> <166166.rc842248228@nixpkgs.nixlore.dev>
+Date: Wed, 06 Apr 2022 01:08:14 +0000
+Message-ID: <166166.rc843378888@nixpkgs.nixlore.dev>
+In-Reply-To: <166166.patch.37f9102a1deb@nixpkgs.nixlore.dev>
+References: <166166@nixpkgs.nixlore.dev> <166166.patch.37f9102a1deb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166166#discussion_r843358597
-X-GitHub-Login: serge-belov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166166#discussion_r843378888
+X-GitHub-Login: willjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,10 +17,10 @@ Content-Transfer-Encoding: 8bit
 > +{ stdenv, fetchurl, lib }:
 > +
 > +stdenv.mkDerivation {
-> +  pname = "kacst";
-> +  version = "2.01";
-> +
-> +  src = fetchurl {
-> +    url = "mirror://debian/pool/main/f/fonts-kacst/fonts-kacst_2.01+mry.orig.tar.bz2";
 
-I'll investigate the failed check
+This should fix the `ofborg-eval` error:
+- https://gist.github.com/d9e9aa333422ecd0d134b69d96859663
+
+```suggestion
+stdenv.mkDerivation rec {
+```
