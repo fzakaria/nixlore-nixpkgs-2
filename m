@@ -1,27 +1,17 @@
-From: "Samyak2" <Samyak2@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] toipe: init at 0.3.1
-Date: Wed, 06 Apr 2022 18:28:39 +0000
-Message-ID: <167146.rc844261531@nixpkgs.nixlore.dev>
-In-Reply-To: <167146.rc843212274@nixpkgs.nixlore.dev>
-References: <167146@nixpkgs.nixlore.dev> <167146.rc843212274@nixpkgs.nixlore.dev>
+Date: Wed, 06 Apr 2022 19:59:05 +0000
+Message-ID: <167146.r934059515@nixpkgs.nixlore.dev>
+In-Reply-To: <167146@nixpkgs.nixlore.dev>
+References: <167146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167146#discussion_r844261531
-X-GitHub-Login: Samyak2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167146#pullrequestreview-934059515
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/toipe/default.nix b/pkgs/applications/misc/toipe/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "sha256-/vO5ABMldw3soh7mscjhN5TAZOcs+iMTaMxcdMmV0Xo=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-AsRQ8kvDy1cH4/kaFAoU7en3dzDiG1T+O+4r6PKa0hM=";
-> +
-> +  meta = with lib; {
-> +    description = "Trusty terminal typing tester";
+Approved.
 
-The description can be "A terminal-based typing test app written in Rust" if that better fits with descriptions of packages in nix.
+Reviewed-by: auroraanna <auroraanna@users.noreply.github.com>
