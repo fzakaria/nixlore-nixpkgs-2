@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clair: enable tests
-Date: Wed, 06 Apr 2022 22:04:20 +0000
-Message-ID: <167547.r934196961@nixpkgs.nixlore.dev>
-In-Reply-To: <167547@nixpkgs.nixlore.dev>
-References: <167547@nixpkgs.nixlore.dev>
+Subject: Re: Chromium coredump on wayland screenshare
+Date: Wed, 06 Apr 2022 22:07:29 +0000
+Message-ID: <167526.c1090858287@nixpkgs.nixlore.dev>
+In-Reply-To: <167526@nixpkgs.nixlore.dev>
+References: <167526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167547#pullrequestreview-934196961
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167526#issuecomment-1090858287
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+For me, screenshare works on Chromium v99, and stopped working after update to v100
