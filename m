@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/ethminer: only pull in nvidia_x11 when needed
-Date: Wed, 06 Apr 2022 17:13:42 +0000
-Message-ID: <167211.merged.1649265222@nixpkgs.nixlore.dev>
-In-Reply-To: <167211@nixpkgs.nixlore.dev>
-References: <167211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steampipe: 0.13.3 -> 0.13.4
+Date: Wed, 06 Apr 2022 17:28:19 +0000
+Message-ID: <167098.merged.1649266099@nixpkgs.nixlore.dev>
+In-Reply-To: <167098@nixpkgs.nixlore.dev>
+References: <167098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167211
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167098
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 7cc6478c34772118a7413faeebe646c2ae8e76b5.
+Merged into master as 590eddce3a65724987dd2010b0c61c29a68a3508.
