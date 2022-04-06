@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: enable tests
-Date: Wed, 06 Apr 2022 19:01:18 +0000
-Message-ID: <167403.c1090640997@nixpkgs.nixlore.dev>
-In-Reply-To: <167403@nixpkgs.nixlore.dev>
-References: <167403@nixpkgs.nixlore.dev>
+Subject: Re: mastodon-init-db.service fails with glibc 2.34
+Date: Wed, 06 Apr 2022 19:05:53 +0000
+Message-ID: <167433.c1090650902@nixpkgs.nixlore.dev>
+In-Reply-To: <167433@nixpkgs.nixlore.dev>
+References: <167433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167403#issuecomment-1090640997
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167433#issuecomment-1090650902
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 167403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kube3d
+Needed update system with `sudo nixos-rebuild boot`, then reboot system.
