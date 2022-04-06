@@ -1,15 +1,26 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "serge-belov" <serge-belov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnomeExtensions.system-monitor:_2021-09-07_?= =?utf-8?q?=E2=86=92_2022-02-04?=
-Date: Tue, 05 Apr 2022 22:55:19 +0000
-Message-ID: <166187.merged.1649199319@nixpkgs.nixlore.dev>
-In-Reply-To: <166187@nixpkgs.nixlore.dev>
-References: <166187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add KACST TrueType Arabic fonts
+Date: Wed, 06 Apr 2022 00:06:55 +0000
+Message-ID: <166166.rc843358597@nixpkgs.nixlore.dev>
+In-Reply-To: <166166.rc842248228@nixpkgs.nixlore.dev>
+References: <166166@nixpkgs.nixlore.dev> <166166.rc842248228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166187
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166166#discussion_r843358597
+X-GitHub-Login: serge-belov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b178b904ecf13cfd5cbfe82bc092e0668a0af82b.
+> diff --git a/pkgs/data/fonts/kacst/default.nix b/pkgs/data/fonts/kacst/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, fetchurl, lib }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "kacst";
+> +  version = "2.01";
+> +
+> +  src = fetchurl {
+> +    url = "mirror://debian/pool/main/f/fonts-kacst/fonts-kacst_2.01+mry.orig.tar.bz2";
+
+I'll investigate the failed check
