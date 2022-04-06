@@ -1,15 +1,27 @@
-From: "illiusdope" <illiusdope@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radarr fails to handle Gzip encoded requests
-Date: Wed, 06 Apr 2022 18:42:41 +0000
-Message-ID: <167506.c1090606695@nixpkgs.nixlore.dev>
-In-Reply-To: <167506@nixpkgs.nixlore.dev>
-References: <167506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autoPatchelfHook: more precise dependency ignorance
+Date: Wed, 06 Apr 2022 18:43:07 +0000
+Message-ID: <167397.rc844274593@nixpkgs.nixlore.dev>
+In-Reply-To: <167397.patch.a7fc2f6392be@nixpkgs.nixlore.dev>
+References: <167397@nixpkgs.nixlore.dev> <167397.patch.a7fc2f6392be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167506#issuecomment-1090606695
-X-GitHub-Login: illiusdope
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167397#discussion_r844274593
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Came to report this.  It started after the zlib update for 21.11, however on the unstable channel it works again.  This suggests that some other library hasn't been updated for 21.11 (though I'm struggling to find it because both mono and radarr don't seem to have any recent updates in either branch).
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
+> @@ -264,10 +262,16 @@ def auto_patchelf(
+> [...]
+> +        else:
+> +            print(f"error: auto-patchelf could not satisfy dependency {dep.name} wanted by {dep.file}")
+> +            failure = True
+>  
+> -    if missing and not ignore_missing:
+> +    if failure:
+>          sys.exit('auto-patchelf failed to find all the required dependencies.\n'
+>                   'Add the missing dependencies to --libs or use --ignore-missing.')
+
+nit: maybe expand here on how to use ignore-missing properly ? Most people discover options by trial and error.
