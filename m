@@ -1,27 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autoPatchelfHook: more precise dependency ignorance
-Date: Wed, 06 Apr 2022 19:27:01 +0000
-Message-ID: <167397.rc844318582@nixpkgs.nixlore.dev>
-In-Reply-To: <167397.rc844274593@nixpkgs.nixlore.dev>
-References: <167397@nixpkgs.nixlore.dev> <167397.rc844274593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube3d: enable tests
+Date: Wed, 06 Apr 2022 19:28:51 +0000
+Message-ID: <167403.c1090678079@nixpkgs.nixlore.dev>
+In-Reply-To: <167403@nixpkgs.nixlore.dev>
+References: <167403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167397#discussion_r844318582
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167403#issuecomment-1090678079
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
-> @@ -264,10 +262,16 @@ def auto_patchelf(
-> [...]
-> +        else:
-> +            print(f"error: auto-patchelf could not satisfy dependency {dep.name} wanted by {dep.file}")
-> +            failure = True
->  
-> -    if missing and not ignore_missing:
-> +    if failure:
->          sys.exit('auto-patchelf failed to find all the required dependencies.\n'
->                   'Add the missing dependencies to --libs or use --ignore-missing.')
-
-good idea!
+Actually I'll just subsume this into #166237 so they get merged together
