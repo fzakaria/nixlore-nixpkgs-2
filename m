@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.oslo-log: 4.6.1 -> 4.7.0
-Date: Wed, 06 Apr 2022 08:55:11 +0000
-Message-ID: <167468.r933120763@nixpkgs.nixlore.dev>
-In-Reply-To: <167468@nixpkgs.nixlore.dev>
-References: <167468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rust: bindgen fixes
+Date: Wed, 06 Apr 2022 08:56:18 +0000
+Message-ID: <167499.rc843684018@nixpkgs.nixlore.dev>
+In-Reply-To: <167499.patch.ddef8a68cb5e@nixpkgs.nixlore.dev>
+References: <167499@nixpkgs.nixlore.dev> <167499.patch.ddef8a68cb5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167468#pullrequestreview-933120763
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167499#discussion_r843684018
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #167469
+> diff --git a/pkgs/development/compilers/rust/rustfmt.nix b/pkgs/development/compilers/rust/rustfmt.nix
+> @@ -21,6 +21,8 @@ rustPlatform.buildRustPackage rec {
+>    CFG_RELEASE = rustPlatform.rust.rustc.version;
+>    CFG_RELEASE_CHANNEL = "stable";
+>  
+> +  patches = [ ./rustfmt-fix-self-tests.patch ];
+
+Can we use `fetchpatch` here rather than committing the patch?
