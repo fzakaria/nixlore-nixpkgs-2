@@ -1,43 +1,50 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cassandra_4: init
-Date: Wed, 06 Apr 2022 11:06:56 +0000
-Message-ID: <167515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/cassandra: Refactor: extract version variables
+Date: Wed, 06 Apr 2022 11:06:57 +0000
+Message-ID: <167515.patch.9e9defeb5724@nixpkgs.nixlore.dev>
+In-Reply-To: <167515@nixpkgs.nixlore.dev>
+References: <167515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167515/commits/9e9defeb572455b116685cd0787b576dea954b5d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds experimental cassandra 4 support. I have not tested a 3_11 -> 4 migration.
-
-Closes #167368
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167515
-base-commit: 7c921c58f1b6c7123e6505c8dc40d3d819c36dfa
+ nixos/modules/services/databases/cassandra.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/databases/cassandra.nix b/nixos/modules/services/databases/cassandra.nix
+index b36cac35e7c2..54dd4ab1367d 100644
+--- a/nixos/modules/services/databases/cassandra.nix
++++ b/nixos/modules/services/databases/cassandra.nix
+@@ -18,6 +18,9 @@ let
+ 
+   cfg = config.services.cassandra;
+ 
++  atLeast3 = versionAtLeast cfg.package.version "3";
++  atLeast3_11 = versionAtLeast cfg.package.version "3.11";
++
+   defaultUser = "cassandra";
+ 
+   cassandraConfig = flip recursiveUpdate cfg.extraConfig (
+@@ -38,7 +41,7 @@ let
+           parameters = [{ seeds = concatStringsSep "," cfg.seedAddresses; }];
+         }
+       ];
+-    } // optionalAttrs (versionAtLeast cfg.package.version "3") {
++    } // optionalAttrs atLeast3 {
+       hints_directory = "${cfg.homeDir}/hints";
+     }
+   );
+@@ -434,7 +437,7 @@ in
+     jmxRolesFile = mkOption {
+       type = types.nullOr types.path;
+       default =
+-        if versionAtLeast cfg.package.version "3.11"
++        if atLeast3_11
+         then pkgs.writeText "jmx-roles-file" defaultJmxRolesFile
+         else null;
+       defaultText = literalDocBook ''generated configuration file if version is at least 3.11, otherwise <literal>null</literal>'';
