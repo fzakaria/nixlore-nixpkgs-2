@@ -1,27 +1,17 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang response files break ccache
-Date: Sun, 20 Mar 2022 20:43:13 +0000
-Message-ID: <119779.c1073344943@nixpkgs.nixlore.dev>
-In-Reply-To: <119779@nixpkgs.nixlore.dev>
-References: <119779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
+Date: Wed, 06 Apr 2022 12:48:26 +0000
+Message-ID: <119942.c1090229695@nixpkgs.nixlore.dev>
+In-Reply-To: <119942@nixpkgs.nixlore.dev>
+References: <119942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119779#issuecomment-1073344943
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#issuecomment-1090229695
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've run into this issue as well.
+@edolstra, considering that the complexity of overriding in nixpkgs comes from the number of mechanisms, would you support this addition that has the potential to decrease the number of mechanisms required?
 
-~~Can we perhaps add a [`export NIX_CC_USE_RESPONSE_FILE=0`](https://github.com/NixOS/nixpkgs/blob/166948d4794be5c56c6279bf580ac416b1bcf022/pkgs/build-support/cc-wrapper/cc-wrapper.sh#L204) to the [`ccache-links` wrapper](https://github.com/NixOS/nixpkgs/blob/62b541455d2cef0f43defcf6ce8ce72561797be8/pkgs/development/tools/misc/ccache/default.nix#L89) (gated [on `isClang`](https://github.com/NixOS/nixpkgs/blob/62b541455d2cef0f43defcf6ce8ce72561797be8/pkgs/development/tools/misc/ccache/default.nix#L77), maybe)?~~
-Edit: my bad, that doesn't work; we need the env var to be set before the outer layer of stdenv wrapper machinery runs. By the time we're in the ccache wrapper it's too late.
-
-It's also not clear to me if this is a bug in `ccache` or intended behavior (I was not able to find an issue for it upstream) but it's definitely reproducible:
-```bash
-# Okay:
-nix-shell -p stdenv --run 'bash -c "cc @<(echo --version)"'
-
-# Not okay:
-nix-shell -p ccache --run 'bash -c "ccache cc @<(echo --version)"'
-```
+I know you consider this to be a language level issue, but until we have a new language, we have a community of real users who seem to be overwhelmingly in favor of this capability, judging from the reaction numbers.
