@@ -1,31 +1,15 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clair: enable tests
-Date: Wed, 06 Apr 2022 14:55:42 +0000
-Message-ID: <167547.patch.f51d0956afdb@nixpkgs.nixlore.dev>
-In-Reply-To: <167547@nixpkgs.nixlore.dev>
-References: <167547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreman: enable tests
+Date: Wed, 06 Apr 2022 15:00:11 +0000
+Message-ID: <167538.merged.1649257211@nixpkgs.nixlore.dev>
+In-Reply-To: <167538@nixpkgs.nixlore.dev>
+References: <167538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167547/commits/f51d0956afdb184b8a0ffc5b17dd4d2cc3406fd3
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167538
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/clair/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/tools/admin/clair/default.nix b/pkgs/tools/admin/clair/default.nix
-index 484cbbb82cbd..20929f5d8d5f 100644
---- a/pkgs/tools/admin/clair/default.nix
-+++ b/pkgs/tools/admin/clair/default.nix
-@@ -13,8 +13,6 @@ buildGoModule rec {
- 
-   vendorSha256 = "sha256-C3xnBANsymSgI7l446CjJzEMY1gURGTxDNBBjNjHmaE=";
- 
--  doCheck = false;
--
-   nativeBuildInputs = [ makeWrapper ];
- 
-   postInstall = ''
+Merged into master as 041060b41517ae4823ad7f0268f662aeb7279f5f.
