@@ -1,52 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pycurl: re-enable tests that no longer fail
-Date: Wed, 06 Apr 2022 01:27:16 +0000
-Message-ID: <167456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pycurl: re-enable tests that no longer fail
+Date: Wed, 06 Apr 2022 01:27:17 +0000
+Message-ID: <167456.patch.fcb3926db1a4@nixpkgs.nixlore.dev>
+In-Reply-To: <167456@nixpkgs.nixlore.dev>
+References: <167456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167456/commits/fcb3926db1a4df227630d6945eaabd1838d423aa
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Investigating pycurl because my nixos-rebuild is broken due to pycurl
-test failures while fixes reach a channel
-(currently in staging, see #166335).
-
-While that's already handled (hooray, thanks!), went through the rest of
-the tests we disable.
-
-* These tests all appear to work, so re-enable them.
-* Linked upstream issues make it clear the underlying issues have been
-resolved (since ~July 2021), so this should be safe.
-
-The other tests all still fail, so continue to disable them.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167456
-base-commit: c2ad6ebca3fe0a3e5fd94a0ecc430742393c7f47
+ pkgs/development/python-modules/pycurl/default.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
+index 3b23d8b95b2b..1414649697a0 100644
+--- a/pkgs/development/python-modules/pycurl/default.nix
++++ b/pkgs/development/python-modules/pycurl/default.nix
+@@ -50,16 +50,6 @@ buildPythonPackage rec {
+   '';
+ 
+   disabledTests = [
+-    # libcurl stopped passing the reason phrase from the HTTP status line
+-    # https://github.com/pycurl/pycurl/issues/679
+-    "test_failonerror"
+-    "test_failonerror_status_line_invalid_utf8_python3"
+-    # bottle>=0.12.17 escapes utf8 properly, so these test don't work anymore
+-    # https://github.com/pycurl/pycurl/issues/669
+-    "test_getinfo_content_type_invalid_utf8_python3"
+-    "test_getinfo_cookie_invalid_utf8_python3"
+-    "test_getinfo_raw_content_type_invalid_utf8"
+-    "test_getinfo_raw_cookie_invalid_utf8"
+     # tests that require network access
+     "test_keyfunction"
+     "test_keyfunction_bogus_return"
