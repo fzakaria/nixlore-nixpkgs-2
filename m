@@ -1,41 +1,65 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "Benedikt Tissot" <benedikt.tissot@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tt-rss: option to add email password as file
-Date: Wed, 06 Apr 2022 20:22:55 +0000
-Message-ID: <167580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tt-rss: option to add email password as file
+Date: Wed, 06 Apr 2022 20:22:56 +0000
+Message-ID: <167580.patch.190e78d8fec7@nixpkgs.nixlore.dev>
+In-Reply-To: <167580@nixpkgs.nixlore.dev>
+References: <167580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167580/commits/190e78d8fec76ff24e552464705724b7c02680cd
 X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-option to use a password file, it works as expected (i.e. the environment gets the correct value), but I still seem to be unable to send mails.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167580
-base-commit: 0cfc54bb46aeec10db8a69370919dc06cb2a7f69
+ nixos/modules/services/web-apps/tt-rss.nix | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
+index 9aa38ab25c9a..6fdb6a125412 100644
+--- a/nixos/modules/services/web-apps/tt-rss.nix
++++ b/nixos/modules/services/web-apps/tt-rss.nix
+@@ -24,6 +24,14 @@ let
+       else
+         null
+       ;
++    emailPassword =
++      if (cfg.email.password != null) then
++        "'${(escape ["'" "\\"] cfg.email.password)}'"
++      else if (cfg.email.passwordFile != null) then
++        "file_get_contents('${cfg.email.passwordFile}')"
++      else
++        null
++      ;
+   in pkgs.writeText "config.php" ''
+     <?php
+       putenv('TTRSS_PHP_EXECUTABLE=${pkgs.php}/bin/php');
+@@ -87,7 +95,7 @@ let
+ 
+       putenv('TTRSS_SMTP_SERVER=${cfg.email.server}');
+       putenv('TTRSS_SMTP_LOGIN=${cfg.email.login}');
+-      putenv('TTRSS_SMTP_PASSWORD=${escape ["'" "\\"] cfg.email.password}');
++      putenv('TTRSS_SMTP_PASSWORD=' ${optionalString (emailPassword != null) ". ${emailPassword}"});
+       putenv('TTRSS_SMTP_SECURE=${cfg.email.security}');
+ 
+       putenv('TTRSS_SMTP_FROM_NAME=${escape ["'" "\\"] cfg.email.fromName}');
+@@ -334,8 +342,16 @@ let
+         };
+ 
+         password = mkOption {
+-          type = types.str;
+-          default = "";
++          type = types.nullOr types.str;
++          default = null;
++          description = ''
++            SMTP authentication password used when sending outgoing mail.
++          '';
++        };
++
++        passwordFile = mkOption {
++          type = types.nullOr types.str;
++          default = null;
+           description = ''
+             SMTP authentication password used when sending outgoing mail.
+           '';
