@@ -1,65 +1,84 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pomodoro: init at 0.1.0
-Date: Wed, 06 Apr 2022 19:31:38 +0000
-Message-ID: <167569.patch.40b6251c318d@nixpkgs.nixlore.dev>
-In-Reply-To: <167569@nixpkgs.nixlore.dev>
-References: <167569@nixpkgs.nixlore.dev>
+Subject: keybase,kbfs: Derivation fails on build- fails to produce service script
+Date: Wed, 06 Apr 2022 19:43:52 +0000
+Message-ID: <167570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167569/commits/40b6251c318d301e0110f8fcec111e04b2d6a69e
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167570
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no tag/release on GH, but cargho.toml carries a version number.
----
- pkgs/applications/misc/pomodoro/default.nix | 25 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/misc/pomodoro/default.nix
+### Describe the bug
+Building fails because keybase kbfs derivation cannot produce service script
 
-diff --git a/pkgs/applications/misc/pomodoro/default.nix b/pkgs/applications/misc/pomodoro/default.nix
-new file mode 100644
-index 000000000000..99c9c8ef473e
---- /dev/null
-+++ b/pkgs/applications/misc/pomodoro/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, fetchFromGitHub, rustPlatform }:
-+
-+let
-+  pname = "pomodoro";
-+  version = "0.1.0-git";
-+in
-+rustPlatform.buildRustPackage {
-+  inherit pname;
-+  inherit version;
-+  src = fetchFromGitHub {
-+    owner = "SanderJSA";
-+    repo = pname;
-+    rev = "c833b9551ed0b09e311cdb369cc8226c5b9cac6a";
-+    sha256 = "0x5apv5q0dhjrmjrmfzclsgd3ynyjd68llyk2yad8wa9hpanl3b4";
-+  };
-+
-+  cargoSha256 = "0nwf2f6xywirz70kr5xxly5rbp493idfsv8y7bqgnwrp9y63v2q8";
-+
-+  meta = with lib; {
-+    description = "A simple CLI pomodoro timer using desktop notifications written in Rust";
-+    homepage = "https://github.com/SanderJSA/Pomodoro";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ wamserma ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e69fa48b8fe9..d8e635f1c66a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28555,6 +28555,8 @@ with pkgs;
-     electron = electron_9;
-   };
- 
-+  pomodoro = callPackage ../applications/misc/pomodoro { };
-+
-   pond = callPackage ../applications/networking/instant-messengers/pond { };
- 
-   ponymix = callPackage ../applications/audio/ponymix { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. from a64987375ffc8e9cc093150596c9bee215e4d6f4
+2. in home manager config
+```
+  services = {                                                                                                                                                                                                                    
+    keybase.enable = inputs.sensitive.lib.keybase.enable;                                                                                                                                                                         
+    kbfs = {                                                                                                                                                                                                                      
+      enable = inputs.sensitive.lib.keybase.enable;                                                                                                                                                                               
+      mountPoint = "keybase";                                                                                                                                                                                                     
+    };                                                                                                                                                                                                                            
+  };
+```
+(or see https://github.com/dmadisetti/.dots/blob/main/nix/home/dylan.nix#L64-L70)
+3. sudo nixos-rebuild switch -j auto --flake ".#"
+
+
+last working commit 73ad5f9e147c0d2a2061f1d4bd91e05078dc0b58 (but I can look for something more recent, i didn't see anything obvious that might have broken this since March 14th)
+
+### Expected behavior
+We shouldn't fail! I suppose this could be a home-manager bug- but it looks to me like kbfs is the offender since I can build when I turn this off.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+![2022-04-06_15-12-17](https://user-images.githubusercontent.com/2689338/162052452-4e524ecc-1337-466f-91cd-9d813c7e5b71.png)
+
+
+### Additional context
+The same failure occurred with home-manager on debian
+Derivation
+ build script:
+```bash
+target=$out''\''/kbfs.service'\'''
+mkdir -p "$(dirname "$target")"
+
+if [ -e "$textPath" ]; then
+  mv "$textPath" "$target"
+else
+  echo -n "$text\" > "$target"
+fi
+
+eval "$checkPhase"
+
+(test -n "$executable" && chmod +x "$target") || true
+```
+See derivation attached
+[kbfs.service.drv.txt](https://github.com/NixOS/nixpkgs/files/8429946/kbfs.service.drv.txt)
+
+### Notify maintainers
+Maintainer pings
+cc @Avaq @carlsverre @np @rvolosatovs @Br1ght0ne @kf5grd @kalbasit
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.28, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"nixos-21.11.334821.d887ac7aee9"`
+ - channels(dylan): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/167570
