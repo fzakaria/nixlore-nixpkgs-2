@@ -1,43 +1,68 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-21.11] zlib: fix cross-compilation not producing shared libraries
-Date: Wed, 06 Apr 2022 21:05:59 +0000
-Message-ID: <167587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zlib: fix cross-compilation not producing shared libraries
+Date: Wed, 06 Apr 2022 21:06:00 +0000
+Message-ID: <167587.patch.6dd7b8bfd732@nixpkgs.nixlore.dev>
+In-Reply-To: <167587@nixpkgs.nixlore.dev>
+References: <167587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167587/commits/6dd7b8bfd73265547adb15b2e6ecd6ed912617e3
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backport https://github.com/NixOS/nixpkgs/pull/167395 (cherry-picked as-is).
-
-(building, not expecting any issues though)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Apply patch that already has been applied upstream:
+- https://github.com/madler/zlib/pull/607
+- https://github.com/madler/zlib/commit/05796d3d8d5546cf1b4dfe2cd72ab746afae505d
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167587
-base-commit: d3e899d617ea163af0be0d00c6646774c4184c2a
+ pkgs/development/libraries/zlib/default.nix   |  4 ++++
+ .../zlib/fix-configure-issue-cross.patch      | 24 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/zlib/fix-configure-issue-cross.patch
+
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index 03e5dadebb21..b698138a5a7f 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -40,6 +40,10 @@ stdenv.mkDerivation (rec {
+       --replace 'ARFLAGS="-o"' 'ARFLAGS="-r"'
+   '';
+ 
++  patches = [
++    ./fix-configure-issue-cross.patch
++  ];
++
+   outputs = [ "out" "dev" ]
+     ++ lib.optional splitStaticOutput "static";
+   setOutputFlags = false;
+diff --git a/pkgs/development/libraries/zlib/fix-configure-issue-cross.patch b/pkgs/development/libraries/zlib/fix-configure-issue-cross.patch
+new file mode 100644
+index 000000000000..0136071eabe7
+--- /dev/null
++++ b/pkgs/development/libraries/zlib/fix-configure-issue-cross.patch
+@@ -0,0 +1,24 @@
++From 05796d3d8d5546cf1b4dfe2cd72ab746afae505d Mon Sep 17 00:00:00 2001
++From: Mark Adler <madler@alumni.caltech.edu>
++Date: Mon, 28 Mar 2022 18:34:10 -0700
++Subject: [PATCH] Fix configure issue that discarded provided CC definition.
++
++---
++ configure | 3 +++
++ 1 file changed, 3 insertions(+)
++
++diff --git a/configure b/configure
++index 52ff4a04e..3fa3e8618 100755
++--- a/configure
+++++ b/configure
++@@ -174,7 +174,10 @@ if test -z "$CC"; then
++   else
++     cc=${CROSS_PREFIX}cc
++   fi
+++else
+++  cc=${CC}
++ fi
+++
++ cflags=${CFLAGS-"-O3"}
++ # to force the asm version use: CFLAGS="-O3 -DASMV" ./configure
++ case "$cc" in
