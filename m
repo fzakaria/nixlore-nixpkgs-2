@@ -1,44 +1,69 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kustomize: various
-Date: Wed, 06 Apr 2022 22:58:19 +0000
-Message-ID: <167606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kustomize: various
+Date: Wed, 06 Apr 2022 22:58:20 +0000
+Message-ID: <167606.patch.4fd646ac6de2@nixpkgs.nixlore.dev>
+In-Reply-To: <167606@nixpkgs.nixlore.dev>
+References: <167606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167606/commits/4fd646ac6de287dcd9dba06fdd90ebd7f8b1c65e
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 - install completion
 - use `src.rev` instead of git commit
 - use `modRoot` instead of `sourceRoot`
 - drop redundant `doCheck = true`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167606
-base-commit: d1f7cc85b53d58947360f0217928e6899e7a0911
+ pkgs/development/tools/kustomize/default.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
+index 92cab080aa80..49bf3f35ad87 100644
+--- a/pkgs/development/tools/kustomize/default.nix
++++ b/pkgs/development/tools/kustomize/default.nix
+@@ -1,16 +1,14 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
+ 
+ buildGoModule rec {
+   pname = "kustomize";
+   version = "4.5.4";
+-  # rev is the commit of the tag, mainly for kustomize version command output
+-  rev = "cf3a452ddd6f83945d39d582243b8592ec627ae3";
+ 
+   ldflags = let t = "sigs.k8s.io/kustomize/api/provenance"; in
+     [
+       "-s"
+       "-X ${t}.version=${version}"
+-      "-X ${t}.gitCommit=${rev}"
++      "-X ${t}.gitCommit=${src.rev}"
+     ];
+ 
+   src = fetchFromGitHub {
+@@ -20,13 +18,20 @@ buildGoModule rec {
+     sha256 = "sha256-7Ode+ONgWJRNSbIpvIjhuT+oVvZgJfByFqS/iSUhcXw=";
+   };
+ 
+-  doCheck = true;
+-
+   # avoid finding test and development commands
+-  sourceRoot = "source/kustomize";
++  modRoot = "kustomize";
+ 
+   vendorSha256 = "sha256-beIbeY/+k2NgotGw5zQFkYuqMKlwctoxuToZfiFlCm4=";
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --cmd kustomize \
++      --bash <($out/bin/kustomize completion bash) \
++      --fish <($out/bin/kustomize completion fish) \
++      --zsh <($out/bin/kustomize completion zsh)
++  '';
++
+   meta = with lib; {
+     description = "Customization of kubernetes YAML configurations";
+     longDescription = ''
