@@ -1,15 +1,17 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corerad: 1.1.1 -> 1.1.2
-Date: Wed, 06 Apr 2022 15:40:45 +0000
-Message-ID: <167551.c1090417997@nixpkgs.nixlore.dev>
-In-Reply-To: <167551@nixpkgs.nixlore.dev>
-References: <167551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: prevent using appendToName to have a consistent package name for repology
+Date: Wed, 06 Apr 2022 15:41:06 +0000
+Message-ID: <167545.r933707374@nixpkgs.nixlore.dev>
+In-Reply-To: <167545@nixpkgs.nixlore.dev>
+References: <167545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167551#issuecomment-1090417997
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167545#pullrequestreview-933707374
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test corerad
+Approved.
+
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
