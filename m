@@ -1,17 +1,32 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.qiskit-ibmq-provider: 0.18.3 -> 0.19.0
-Date: Wed, 06 Apr 2022 14:13:01 +0000
-Message-ID: <167332.r933568213@nixpkgs.nixlore.dev>
-In-Reply-To: <167332@nixpkgs.nixlore.dev>
-References: <167332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ctop: enable tests
+Date: Wed, 06 Apr 2022 14:15:15 +0000
+Message-ID: <167539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167332#pullrequestreview-933568213
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167539
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+ctop: enable tests
 
-Not updating b/c needs to be rolled up (from upstream maintainers) into a new version of ``python3Packages.qiskit``
+```
+@nix { "action": "setPhase", "phase": "checkPhase" }
+running tests
+=== RUN   TestSplitEmptyLine
+--- PASS: TestSplitEmptyLine (0.00s)
+=== RUN   TestSplitLineShorterThanLimit
+--- PASS: TestSplitLineShorterThanLimit (0.00s)
+=== RUN   TestSplitLineLongerThanLimit
+--- PASS: TestSplitLineLongerThanLimit (0.00s)
+=== RUN   TestSplitLineSameAsLimit
+--- PASS: TestSplitLineSameAsLimit (0.00s)
+PASS
+ok  	github.com/bcicen/ctop/widgets	0.001s
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167539
+base-commit: 6c79fb0c39a7f9c829e2c697ad03a9d5da4d4f59
