@@ -1,31 +1,17 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreman: enable tests
-Date: Wed, 06 Apr 2022 14:08:53 +0000
-Message-ID: <167538.patch.fd5165825a1b@nixpkgs.nixlore.dev>
-In-Reply-To: <167538@nixpkgs.nixlore.dev>
-References: <167538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.qiskit-ibmq-provider: 0.18.3 -> 0.19.0
+Date: Wed, 06 Apr 2022 14:13:01 +0000
+Message-ID: <167332.r933568213@nixpkgs.nixlore.dev>
+In-Reply-To: <167332@nixpkgs.nixlore.dev>
+References: <167332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167538/commits/fd5165825a1bcaa6e5afb29e3829bd887d70c2e7
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167332#pullrequestreview-933568213
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/goreman/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/tools/system/goreman/default.nix b/pkgs/tools/system/goreman/default.nix
-index 8257e930779d..51d70fbc9333 100644
---- a/pkgs/tools/system/goreman/default.nix
-+++ b/pkgs/tools/system/goreman/default.nix
-@@ -20,8 +20,6 @@ buildGoModule rec {
- 
-   vendorSha256 = "sha256-87aHBRWm5Odv6LeshZty5N31sC+vdSwGlTYhk3BZkPo=";
- 
--  doCheck = false;
--
-   meta = with lib; {
-     description = "foreman clone written in go language";
-     homepage = "https://github.com/mattn/goreman";
+Not updating b/c needs to be rolled up (from upstream maintainers) into a new version of ``python3Packages.qiskit``
