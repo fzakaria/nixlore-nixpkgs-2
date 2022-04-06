@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.srp: 1.0.18 -> 1.0.19
-Date: Wed, 06 Apr 2022 10:46:19 +0000
-Message-ID: <166820.r933273430@nixpkgs.nixlore.dev>
-In-Reply-To: <166820@nixpkgs.nixlore.dev>
-References: <166820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.doc8: 0.10.1 -> 0.11.1
+Date: Wed, 06 Apr 2022 10:47:48 +0000
+Message-ID: <166766.r933275028@nixpkgs.nixlore.dev>
+In-Reply-To: <166766@nixpkgs.nixlore.dev>
+References: <166766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166820#pullrequestreview-933273430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166766#pullrequestreview-933275028
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
