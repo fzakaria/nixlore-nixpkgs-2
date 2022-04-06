@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.tweepy: 4.6.0 -> 4.8.0
-Date: Wed, 06 Apr 2022 09:28:44 +0000
-Message-ID: <167509.patch.955cb0340858@nixpkgs.nixlore.dev>
-In-Reply-To: <167509@nixpkgs.nixlore.dev>
-References: <167509@nixpkgs.nixlore.dev>
+Subject: roogle 0.1.4 doesn't exist anymore
+Date: Wed, 06 Apr 2022 09:29:06 +0000
+Message-ID: <167510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167509/commits/955cb0340858480612efd3f23e86e5db551bd62c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167510
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tweepy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/tweepy/default.nix b/pkgs/development/python-modules/tweepy/default.nix
-index c97fd85a8be4..6b7dbee8fa5a 100644
---- a/pkgs/development/python-modules/tweepy/default.nix
-+++ b/pkgs/development/python-modules/tweepy/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "tweepy";
--  version = "4.6.0";
-+  version = "4.8.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-7ogsocRTMTO5yegyY7BADu9NrHK7zMMbihBu8oF4UlQ=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-RaM2JN2WOHyZY+AxzgQLvhXg6UnevDbSFSR4jFLsYrc=";
-   };
- 
-   propagatedBuildInputs = [
+Neither https://github.com/hkmatsumoto/roogle or https://github.com/roogle-rs/roogle have a tag `1.4.0` :eyes:
+
+hydra seems happy but that's just because it's riding off it's old cached copy that doesn't exist anymore.
+
+I'd raise an issue on the `hkmatsumoto` repo but it doesn't take issues. I'm going to write out some context here and maybe ask on the original `roogle-rs` repo linking here
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. invalidate the cached source
+2. `nix-build -A roogle`
+3. Error
+
+![image](https://user-images.githubusercontent.com/9866621/161943315-26896f44-ac18-446b-8583-bb000d719255.png)
+
+### Notify maintainers
+
+@figsoda
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/167510
