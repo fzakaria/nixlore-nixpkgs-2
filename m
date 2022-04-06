@@ -1,22 +1,27 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "tapayne88" <tapayne88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mate: fix inactive settings and make session work without display managers
-Date: Wed, 06 Apr 2022 16:18:02 +0000
-Message-ID: <166756.rc844139701@nixpkgs.nixlore.dev>
-In-Reply-To: <166756.rc844138045@nixpkgs.nixlore.dev>
-References: <166756@nixpkgs.nixlore.dev> <166756.rc844138045@nixpkgs.nixlore.dev>
+Subject: Re: python39Packages.twisted fails to build on darwin
+Date: Wed, 06 Apr 2022 16:41:17 +0000
+Message-ID: <166912.c1090478802@nixpkgs.nixlore.dev>
+In-Reply-To: <166912@nixpkgs.nixlore.dev>
+References: <166912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166756#discussion_r844139701
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166912#issuecomment-1090478802
+X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-> @@ -42,6 +42,7 @@ let
->      mate-sensors-applet = callPackage ./mate-sensors-applet { };
->      mate-session-manager = callPackage ./mate-session-manager { };
->      mate-settings-daemon = callPackage ./mate-settings-daemon { };
-> +    mate-settings-daemon-wrapped = callPackage ./mate-settings-daemon/wrapped.nix { };
+If it helps I'm also seeing this on darwin
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 21.4.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.5.1`
+ - channels(root): `"nixpkgs"`
+ - channels(tom.payne): `"home-manager-21.11, nixpkgs-21.11pre336782.0a58eebd8ec"`
+ - nixpkgs: `/Users/tom.payne/.nix-defexpr/channels/nixpkgs`
 
-Well, the -wrapped one is double-wrapped adding only mate-control-center that would cause infinite recursion otherwise
+```
