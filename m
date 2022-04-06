@@ -1,12 +1,12 @@
 From: "Samyak2" <Samyak2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] toipe: init at 0.3.1
-Date: Wed, 06 Apr 2022 18:26:38 +0000
-Message-ID: <167146.rc844259153@nixpkgs.nixlore.dev>
+Date: Wed, 06 Apr 2022 18:28:39 +0000
+Message-ID: <167146.rc844261531@nixpkgs.nixlore.dev>
 In-Reply-To: <167146.rc843212274@nixpkgs.nixlore.dev>
 References: <167146@nixpkgs.nixlore.dev> <167146.rc843212274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167146#discussion_r844259153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167146#discussion_r844261531
 X-GitHub-Login: Samyak2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    description = "Trusty terminal typing tester";
 
-I chose "trusty" (in order of importance):
-- to make the sentence an alliteration
-- to signify that it is reliable (whatever that means of a typing test app)
-- because it has "rust" in it
+The description can be "A terminal-based typing test app written in Rust" if that better fits with descriptions of packages in nix.
