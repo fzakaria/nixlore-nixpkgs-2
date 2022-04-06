@@ -1,42 +1,60 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sgx-sdk, sgx-psw: 2.15.1 -> 2.16
-Date: Wed, 06 Apr 2022 19:44:28 +0000
-Message-ID: <167571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sgx-sdk: 2.15.1 -> 2.16
+Date: Wed, 06 Apr 2022 19:44:29 +0000
+Message-ID: <167571.patch.8655b82de750@nixpkgs.nixlore.dev>
+In-Reply-To: <167571@nixpkgs.nixlore.dev>
+References: <167571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167571/commits/8655b82de7507281718f2625a04415295c7fd3ac
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- [Update to version 2.16](https://github.com/intel/linux-sgx/releases/tag/sgx_2.16)
-- Remove various upstreamed patches
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167571
-base-commit: d8d21367180ba7a3d21db6fb04196adfcd0421ab
+ pkgs/os-specific/linux/sgx/sdk/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sgx/sdk/default.nix b/pkgs/os-specific/linux/sgx/sdk/default.nix
+index baa4ad2a3375..977139406fe9 100644
+--- a/pkgs/os-specific/linux/sgx/sdk/default.nix
++++ b/pkgs/os-specific/linux/sgx/sdk/default.nix
+@@ -29,15 +29,15 @@
+ stdenv.mkDerivation rec {
+   pname = "sgx-sdk";
+   # Version as given in se_version.h
+-  version = "2.15.101.1";
++  version = "2.16.100.4";
+   # Version as used in the Git tag
+-  versionTag = "2.15.1";
++  versionTag = "2.16";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "linux-sgx";
+     rev = "sgx_${versionTag}";
+-    hash = "sha256-e11COTR5eDPMB81aPRKatvIkAOeX+OZgnvn2utiv78M=";
++    hash = "sha256-qgXuJJWiqmcU11umCsE3DnlK4VryuTDAsNf53YPw6UY=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -53,18 +53,9 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/intel/linux-sgx/commit/254b58f922a6bd49c308a4f47f05f525305bd760.patch";
+       sha256 = "sha256-sHU++K7NJ+PdITx3y0PwstA9MVh10rj2vrLn01N9F4w=";
+     })
+-    # Commit to add missing sgx_ippcp.h not yet part of this release
+-    (fetchpatch {
+-      name = "add-missing-sgx_ippcp-header.patch";
+-      url = "https://github.com/intel/linux-sgx/commit/51d1087b707a47e18588da7bae23e5f686d44be6.patch";
+-      sha256 = "sha256-RZC14H1oEuGp0zn8CySDPy1KNqP/POqb+KMYoQt2A7M=";
+-    })
+   ];
+ 
+   postPatch = ''
+-    # https://github.com/intel/linux-sgx/pull/730
+-    substituteInPlace buildenv.mk --replace '/bin/cp' 'cp'
+-
+     patchShebangs linux/installer/bin/build-installpkg.sh \
+       linux/installer/common/sdk/createTarball.sh \
+       linux/installer/common/sdk/install.sh
