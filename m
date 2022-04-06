@@ -1,29 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Wed, 06 Apr 2022 10:05:15 +0000
-Message-ID: <167016.rc843750837@nixpkgs.nixlore.dev>
-In-Reply-To: <167016.patch.ab8a7444ba06@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev> <167016.patch.ab8a7444ba06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.srp: 1.0.18 -> 1.0.19
+Date: Wed, 06 Apr 2022 10:46:19 +0000
+Message-ID: <166820.r933273430@nixpkgs.nixlore.dev>
+In-Reply-To: <166820@nixpkgs.nixlore.dev>
+References: <166820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r843750837
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166820#pullrequestreview-933273430
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +, cudaVersion
-> +}:
-> +
-> +with lib;
-> +
-> +let
-> +
-> +  callPackage = final.callPackage;
+Approved.
 
-```diff
--  callPackage = final.callPackage;
-```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
