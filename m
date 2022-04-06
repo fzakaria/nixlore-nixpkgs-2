@@ -1,23 +1,46 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "[21.11] python3Packages.twisted: fix CVE-2022-21712"
-Date: Wed, 06 Apr 2022 17:00:28 +0000
-Message-ID: <167558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "[21.11] python3Packages.twisted: fix CVE-2022-21712"
+Date: Wed, 06 Apr 2022 17:00:29 +0000
+Message-ID: <167558.patch.557ae1d5cb43@nixpkgs.nixlore.dev>
+In-Reply-To: <167558@nixpkgs.nixlore.dev>
+References: <167558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167558/commits/557ae1d5cb43397aa1f89a4f15480f6f641e5a37
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#166354
-
-The patch doesn't get applied in the first place because of the overridden patchPhase on Linux, and the build fails everywhere else.
-
-Will need to reinvestigate how to fix https://github.com/twisted/twisted/security/advisories/GHSA-92x2-jw7w-xvvx.
-
-Fixes: #166912
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167558
-base-commit: 941b4b8f048a383366e24c12022e99c87db09db6
+ pkgs/development/python-modules/twisted/default.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index ffd7cb92f21b..b09ccebde198 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -1,7 +1,6 @@
+ { lib, stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+ , python
+ , zope_interface
+ , incremental
+@@ -26,15 +25,6 @@ buildPythonPackage rec {
+     sha256 = "01lh225d7lfnmfx4f4kxwl3963gjc9yg8jfkn1w769v34ia55mic";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # https://github.com/twisted/twisted/security/advisories/GHSA-92x2-jw7w-xvvx
+-      name = "CVE-2022-21712.patch";
+-      url = "https://github.com/twisted/twisted/commit/af8fe78542a6f2bf2235ccee8158d9c88d31e8e2.patch";
+-      sha256 = "sha256-4destHY7smyXEvk4Z022wItHvTmaTFibrp9ztd4ZaX4=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [ zope_interface incremental automat constantly hyperlink pyhamcrest attrs setuptools typing-extensions ];
+ 
+   passthru.extras.tls = [ pyopenssl service-identity idna ];
