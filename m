@@ -1,63 +1,72 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.19.1 -> 1.20.5
-Date: Wed, 06 Apr 2022 08:40:32 +0000
-Message-ID: <167500.patch.703cea5f4765@nixpkgs.nixlore.dev>
-In-Reply-To: <167500@nixpkgs.nixlore.dev>
-References: <167500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iamy: enable tests
+Date: Wed, 06 Apr 2022 08:42:51 +0000
+Message-ID: <167501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167500/commits/703cea5f4765bca358cb5cbc48fc61e82151ab7d
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167501
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix     |  6 +++---
- pkgs/development/web/deno/librusty_v8.nix | 10 +++++-----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+iamy: enable tests
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index fa2fe98f76cc..1bcb1f4fc60b 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -17,15 +17,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.19.1";
-+  version = "1.20.5";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-BqwiconG5hn5RPV+hlKu6e6+GjZA4Im/dD+no3IduYw=";
-+    sha256 = "sha256-j8aYps70yPH7excYdU99zWbtVsr/ok5cRX2Z6DAW0qU=";
-   };
--  cargoSha256 = "sha256-q/5AezLQgN7WdGsbHoxX5riJMlxw3cTFhVs5OvCeI5U=";
-+  cargoSha256 = "sha256-NIUb9ifA06cPwMU3tY0lWJLcK8a8hjkdu/nlADPxWNg=";
- 
-   # Install completions post-install
-   nativeBuildInputs = [ installShellFiles ];
-diff --git a/pkgs/development/web/deno/librusty_v8.nix b/pkgs/development/web/deno/librusty_v8.nix
-index a1ea206fabdc..d60fdad1b081 100644
---- a/pkgs/development/web/deno/librusty_v8.nix
-+++ b/pkgs/development/web/deno/librusty_v8.nix
-@@ -11,11 +11,11 @@ let
-   };
- in
- fetch_librusty_v8 {
--  version = "0.40.0";
-+  version = "0.41.0";
-   shas = {
--    x86_64-linux = "sha256-VHkopvK6f5lxdFLBywHe0Z+su2g5hgBsLcTxrwFgq0Y=";
--    aarch64-linux = "sha256-awWjziqqUDAl9fcLADUjytLFds1y93y5gZoOtvReL9w=";
--    x86_64-darwin = "sha256-WlRnGiJK3iFgTjNzr25rvmmiPAICPRLaD5hbys7MoJA=";
--    aarch64-darwin = "sha256-zblcAQVwnLQWh85wajg8CalqxycSR+4WGoSC2dnX7jA=";
-+    x86_64-linux = "sha256-f5HWLe1wF6nA+e5SwWd+DwXtYnOrcXI8kLIwdi8scmg=";
-+    aarch64-linux = "sha256-tLCR1CBeM+1vRThsJNtEtKH6iJluxdCfnbCNkQQjNfM=";
-+    x86_64-darwin = "sha256-KVBskUTr1SXL/hm9gnHvGGd3TO3QVESiZy0EYXDwPo0=";
-+    aarch64-darwin = "sha256-KjBO6cgibo98P8n1kiMIT1cJ7Aa6BnQeMku71j4sgZY=";
-   };
- }
+```
+@nix { "action": "setPhase", "phase": "checkPhase" }
+running tests
+=== RUN   TestIsSkippableManagedResource
+=== RUN   TestIsSkippableManagedResource/myalias-123/iam/role/aws-service-role/spot.amazonaws.com/AWSServiceRoleForEC2Spot.yaml
+=== RUN   TestIsSkippableManagedResource/AWSServiceRoleTest
+=== RUN   TestIsSkippableManagedResource/my-example-role-ABCDEFGH1234567
+=== RUN   TestIsSkippableManagedResource/myalias-123/iam/user/foo/billy.blogs.yaml
+=== RUN   TestIsSkippableManagedResource/myalias-123/s3/my-bucket.yaml
+=== RUN   TestIsSkippableManagedResource/myalias-123/iam/instance-profile/example.yaml
+--- PASS: TestIsSkippableManagedResource (0.00s)
+    --- PASS: TestIsSkippableManagedResource/myalias-123/iam/role/aws-service-role/spot.amazonaws.com/AWSServiceRoleForEC2Spot.yaml (0.00s)
+    --- PASS: TestIsSkippableManagedResource/AWSServiceRoleTest (0.00s)
+    --- PASS: TestIsSkippableManagedResource/my-example-role-ABCDEFGH1234567 (0.00s)
+    --- PASS: TestIsSkippableManagedResource/myalias-123/iam/user/foo/billy.blogs.yaml (0.00s)
+    --- PASS: TestIsSkippableManagedResource/myalias-123/s3/my-bucket.yaml (0.00s)
+    --- PASS: TestIsSkippableManagedResource/myalias-123/iam/instance-profile/example.yaml (0.00s)
+=== RUN   TestPolicyIsDetachedFromRoleBeforeUpdate
+2022/04/06 08:41:12 Loading YAML IAM data from /build/source/iamy/testdata/awsdiff/testcase1-local
+2022/04/06 08:41:12 Loading myalias-123/iam/role/testrole.yaml
+2022/04/06 08:41:12 Loading YAML IAM data from /build/source/iamy/testdata/awsdiff/testcase1-remote
+2022/04/06 08:41:12 Loading myalias-123/iam/policy/test.yaml
+2022/04/06 08:41:12 Loading myalias-123/iam/role/testrole.yaml
+--- PASS: TestPolicyIsDetachedFromRoleBeforeUpdate (0.00s)
+=== RUN   TestCfnMangedResources
+=== RUN   TestCfnMangedResources/With_fetched_CFN_resource_lists
+=== RUN   TestCfnMangedResources/With_heuristic_matching
+--- PASS: TestCfnMangedResources (0.00s)
+    --- PASS: TestCfnMangedResources/With_fetched_CFN_resource_lists (0.00s)
+    --- PASS: TestCfnMangedResources/With_heuristic_matching (0.00s)
+=== RUN   TestNewAccountFromString
+--- PASS: TestNewAccountFromString (0.00s)
+=== RUN   TestNewAccountFromStringWithNoAlias
+--- PASS: TestNewAccountFromStringWithNoAlias (0.00s)
+=== RUN   TestRecursivelyNormaliseAwsPolicy
+--- PASS: TestRecursivelyNormaliseAwsPolicy (0.00s)
+=== RUN   TestNewPolicyDocumentFromJson
+--- PASS: TestNewPolicyDocumentFromJson (0.00s)
+=== RUN   TestRoundTrip
+2022/04/06 08:41:12 Loading YAML IAM data from /build/source/iamy/testdata
+2022/04/06 08:41:12 Skipping awsdiff/testcase1-local/myalias-123/iam/role/testrole.yaml
+2022/04/06 08:41:12 Skipping awsdiff/testcase1-remote/myalias-123/iam/policy/test.yaml
+2022/04/06 08:41:12 Skipping awsdiff/testcase1-remote/myalias-123/iam/role/testrole.yaml
+2022/04/06 08:41:12 Loading myalias-123/iam/group/DevOps.yaml
+2022/04/06 08:41:12 Loading myalias-123/iam/policy/TestPolicyAccess.yaml
+2022/04/06 08:41:12 Loading myalias-123/iam/role/ecsInstanceRole.yaml
+2022/04/06 08:41:12 Loading myalias-123/iam/user/foo/billy.blogs.yaml
+2022/04/06 08:41:12 Loading myalias-123/s3/my-bucket.yaml
+Creating tmp dir /build/loaddumpertest1037231014
+2022/04/06 08:41:12 Dumping YAML IAM data to /build/loaddumpertest1037231014
+--- PASS: TestRoundTrip (0.00s)
+PASS
+ok  	github.com/99designs/iamy/iamy	0.005s
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167501
+base-commit: 1d574e00572d708741e4d543fd346593bb2fc360
