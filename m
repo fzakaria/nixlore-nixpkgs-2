@@ -1,13 +1,13 @@
-From: "loicreynier" <loicreynier@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] toipe: init at 0.3.1
-Date: Wed, 06 Apr 2022 13:27:00 +0000
-Message-ID: <167146.rc843949398@nixpkgs.nixlore.dev>
+Date: Wed, 06 Apr 2022 13:45:33 +0000
+Message-ID: <167146.rc843970122@nixpkgs.nixlore.dev>
 In-Reply-To: <167146.rc843212274@nixpkgs.nixlore.dev>
 References: <167146@nixpkgs.nixlore.dev> <167146.rc843212274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167146#discussion_r843949398
-X-GitHub-Login: loicreynier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167146#discussion_r843970122
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    description = "Trusty terminal typing tester";
 
-Not sure, it's just a random adjective with "rust" in it.
+Why didn't you write *written in Rust* then?
