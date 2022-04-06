@@ -1,17 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] toipe: init at 0.3.1
-Date: Wed, 06 Apr 2022 19:59:05 +0000
-Message-ID: <167146.r934059515@nixpkgs.nixlore.dev>
-In-Reply-To: <167146@nixpkgs.nixlore.dev>
-References: <167146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2022-03-07 -> 2022-04-04
+Date: Wed, 06 Apr 2022 20:19:36 +0000
+Message-ID: <167074.c1090739195@nixpkgs.nixlore.dev>
+In-Reply-To: <167074@nixpkgs.nixlore.dev>
+References: <167074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167146#pullrequestreview-934059515
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167074#issuecomment-1090739195
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: auroraanna <auroraanna@users.noreply.github.com>
+Thank you!
