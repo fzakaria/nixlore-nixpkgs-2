@@ -1,41 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-bisect: apply patch to fix nix compat
-Date: Wed, 06 Apr 2022 00:13:49 +0000
-Message-ID: <167448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-bisect: apply patch to fix nix compat
+Date: Wed, 06 Apr 2022 00:13:50 +0000
+Message-ID: <167448.patch.22f857bf4849@nixpkgs.nixlore.dev>
+In-Reply-To: <167448@nixpkgs.nixlore.dev>
+References: <167448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167448/commits/22f857bf484921f02a8bad0eb0ade7169b32e663
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes https://github.com/timokau/nix-bisect/issues/18
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167448
-base-commit: e29253ad9b847873fa8c5d736a45951d67623eef
+ pkgs/development/tools/misc/nix-bisect/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/tools/misc/nix-bisect/default.nix b/pkgs/development/tools/misc/nix-bisect/default.nix
+index 4075fe5ffbba..23efce44cff8 100644
+--- a/pkgs/development/tools/misc/nix-bisect/default.nix
++++ b/pkgs/development/tools/misc/nix-bisect/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, fetchpatch
+ , fetchFromGitHub
+ , python3
+ }:
+@@ -18,6 +19,14 @@ python3.pkgs.buildPythonApplication {
+     hash = "sha256-01vj35mMakqKi5zbMIPQ+R8xdkOWbzpnigd3/SU+svw=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Fixes compatibility with recent nix versions
++      url = "https://github.com/timokau/nix-bisect/commit/01eefe174b740cb90e48b06d67d5582d51786b96.patch";
++      hash = "sha256-Gls/NtHH7LujdEgLbcIRZ12KsJDrasXIMcHeeBVns4A=";
++    })
++  ];
++
+   propagatedBuildInputs = with python3.pkgs; [
+     appdirs
+     numpy
