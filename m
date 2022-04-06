@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: 3.0.3 -> 3.2.0
-Date: Wed, 06 Apr 2022 14:18:53 +0000
-Message-ID: <163863.c1090328136@nixpkgs.nixlore.dev>
-In-Reply-To: <163863@nixpkgs.nixlore.dev>
-References: <163863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.amberelectric: 1.0.3 -> 1.0.4
+Date: Wed, 06 Apr 2022 14:48:07 +0000
+Message-ID: <163652.c1090359477@nixpkgs.nixlore.dev>
+In-Reply-To: <163652@nixpkgs.nixlore.dev>
+References: <163652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163863#issuecomment-1090328136
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163652#issuecomment-1090359477
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@delroth seems like you forgot to update the `src` :no_mouth:
+I have cherry-picked this change into my home-assistant working tree, thank you!
