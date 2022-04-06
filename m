@@ -1,18 +1,19 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 22.05 Feature Freeze
-Date: Wed, 06 Apr 2022 08:04:53 +0000
-Message-ID: <167025.c1089966620@nixpkgs.nixlore.dev>
-In-Reply-To: <167025@nixpkgs.nixlore.dev>
-References: <167025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python39Packages.ipympl: 0.8.7 -> 0.8.8
+Date: Wed, 06 Apr 2022 09:06:34 +0000
+Message-ID: <166979.r933136892@nixpkgs.nixlore.dev>
+In-Reply-To: <166979@nixpkgs.nixlore.dev>
+References: <166979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1089966620
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166979#pullrequestreview-933136892
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"LXQt 1.1.0 will be released in the second half of April."
-https://lxqt-project.org/blog/2022/03/31/lxqt-1.1.0-preview-second-part/
+Approved.
 
-The window for DM changes closes on May 1st.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
