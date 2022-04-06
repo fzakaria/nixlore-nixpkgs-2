@@ -1,15 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] istioctl: maintainers: replace `veehaitch` with `superherointj`
-Date: Wed, 06 Apr 2022 23:23:08 +0000
-Message-ID: <167575.c1090917117@nixpkgs.nixlore.dev>
-In-Reply-To: <167575@nixpkgs.nixlore.dev>
-References: <167575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-initial-setup: 42.0.1 -> 42.1
+Date: Wed, 06 Apr 2022 23:23:51 +0000
+Message-ID: <167597.r934271761@nixpkgs.nixlore.dev>
+In-Reply-To: <167597@nixpkgs.nixlore.dev>
+References: <167597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167575#issuecomment-1090917117
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167597#pullrequestreview-934271761
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add me as well then.
+Approved.
+
+Just translations: https://ftp.gnome.org/pub/GNOME/sources/gnome-initial-setup/42/gnome-initial-setup-42.1.news
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
