@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autoPatchelfHook: more precise dependency ignorance
-Date: Wed, 06 Apr 2022 06:21:05 +0000
-Message-ID: <167397.c1089866158@nixpkgs.nixlore.dev>
-In-Reply-To: <167397@nixpkgs.nixlore.dev>
-References: <167397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goawk: enable tests
+Date: Wed, 06 Apr 2022 06:24:05 +0000
+Message-ID: <167416.c1089868269@nixpkgs.nixlore.dev>
+In-Reply-To: <167416@nixpkgs.nixlore.dev>
+References: <167416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167397#issuecomment-1089866158
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167416#issuecomment-1089868269
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What happens to out-of-tree code now the parameter has changed? Will it still take a boolean, will the build fail, or silently pass?
+Result of `nixpkgs-review pr 167416` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- goawk
