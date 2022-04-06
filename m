@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-identity: 1.8.0 -> 1.9.0
-Date: Wed, 06 Apr 2022 16:44:49 +0000
-Message-ID: <167536.merged.1649263489@nixpkgs.nixlore.dev>
-In-Reply-To: <167536@nixpkgs.nixlore.dev>
-References: <167536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycurl: re-enable tests that no longer fail
+Date: Wed, 06 Apr 2022 16:45:34 +0000
+Message-ID: <167456.c1090482540@nixpkgs.nixlore.dev>
+In-Reply-To: <167456@nixpkgs.nixlore.dev>
+References: <167456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167536
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167456#issuecomment-1090482540
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14e8dd45adcb73a04f22d8cf4212680665329957.
+Great, thanks!
