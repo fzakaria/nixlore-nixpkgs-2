@@ -1,17 +1,15 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectx: enable tests
-Date: Wed, 06 Apr 2022 13:18:52 +0000
-Message-ID: <167496.r933479972@nixpkgs.nixlore.dev>
-In-Reply-To: <167496@nixpkgs.nixlore.dev>
-References: <167496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_4_14.wireguard: 1.0.20210606 -> 1.0.20211208
+Date: Wed, 06 Apr 2022 13:30:47 +0000
+Message-ID: <167310.merged.1649251847@nixpkgs.nixlore.dev>
+In-Reply-To: <167310@nixpkgs.nixlore.dev>
+References: <167310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167496#pullrequestreview-933479972
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167310
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: totoroot <totoroot@users.noreply.github.com>
+Merged into master as 26ab628331ac1c124128b30faa6708014bee4535.
