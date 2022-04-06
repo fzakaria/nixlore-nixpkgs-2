@@ -1,40 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] python3Packages.zigpy: 0.43.0 -> 0.44.1
-Date: Wed, 06 Apr 2022 17:14:47 +0000
-Message-ID: <167560.patch.d365acea6477@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] python3Packages.zha-quirks: 0.0.67 -> 0.0.69
+Date: Wed, 06 Apr 2022 17:14:48 +0000
+Message-ID: <167560.patch.d8902889ff96@nixpkgs.nixlore.dev>
 In-Reply-To: <167560@nixpkgs.nixlore.dev>
 References: <167560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167560/commits/d365acea6477722476e5f97f833bc8a794f59bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167560/commits/d8902889ff9609bb8600d1c662085e800c9592b9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy/default.nix | 4 ++--
+ pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 20d5237f76e8..0a152c3825a1 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 56d2704fcc19..881523b14d25 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -9,13 +9,13 @@
  
  buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.43.0";
-+  version = "0.44.1";
-   format = "setuptools";
+   pname = "zha-quirks";
+-  version = "0.0.67";
++  version = "0.0.69";
  
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "zigpy";
-     repo = "zigpy";
+     repo = "zha-device-handlers";
      rev = version;
--    sha256 = "1740cv99ny6xy7wfpz754h4wj2cm874b8vnddvff90ajk07qgdia";
-+    sha256 = "sha256-7X3uaxzvVMhSucCGA+rZsgt+fJSNjYQkJLpCGyHOIlc=";
+-    sha256 = "sha256-qkXXrwqMEtfafHsXtlyy6HFwuo/8sOZuQ9SvGRJkGtA=";
++    sha256 = "sha256-qPqgla+NFtZ85i+GB0lRRsoNImVghJsJfww7j8yQcFs=";
    };
  
    propagatedBuildInputs = [
