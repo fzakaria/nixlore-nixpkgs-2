@@ -1,36 +1,43 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libmnl: 1.0.4 -> 1.0.5
-Date: Wed, 06 Apr 2022 11:15:28 +0000
-Message-ID: <167516.patch.a85cc14ee716@nixpkgs.nixlore.dev>
-In-Reply-To: <167516@nixpkgs.nixlore.dev>
-References: <167516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_*: don't force gcc8 on aarch64-linux
+Date: Wed, 06 Apr 2022 11:38:30 +0000
+Message-ID: <167517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167516/commits/a85cc14ee716e6022dc9684d86397c023e11269a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167517
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libmnl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+This was originally set in #68029 and has been copied along since, but it's _probably_ not needed anymore.
 
-diff --git a/pkgs/development/libraries/libmnl/default.nix b/pkgs/development/libraries/libmnl/default.nix
-index a8ec4c5f3b95..9a6f6a1d14dc 100644
---- a/pkgs/development/libraries/libmnl/default.nix
-+++ b/pkgs/development/libraries/libmnl/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libmnl";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchurl {
-     url = "https://netfilter.org/projects/libmnl/files/${pname}-${version}.tar.bz2";
--    sha256 = "108zampspaalv44zn0ar9h386dlfixpd149bnxa5hsi8kxlqj7qp";
-+    sha256 = "09851ns07399rbz0y8slrlmnw3fn1nakr8d37pxjn5gkks8rnjr7";
-   };
- 
-   meta = {
+I've run some tests, but would definitely like some other people to verify this.
+
+This should be a no-op on anything that's not aarch64-linux, so IMO could go directly to master, but if anyone disagrees, I'm happy to retarget to staging.
+
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167517
+base-commit: 93a139dac3cadd2949c62966e54f54f4ec1f74fa
