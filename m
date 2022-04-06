@@ -1,44 +1,119 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-appservice-slack: 1.10.0 -> 1.11.0
-Date: Wed, 06 Apr 2022 07:44:54 +0000
-Message-ID: <167490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-appservice-slack: 1.10.0 -> 1.11.0
+Date: Wed, 06 Apr 2022 07:44:55 +0000
+Message-ID: <167490.patch.efcf757b6454@nixpkgs.nixlore.dev>
+In-Reply-To: <167490@nixpkgs.nixlore.dev>
+References: <167490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167490/commits/efcf757b645494653d7fe8bc443111dd98e730fc
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package bump.
-cc @beardhatcode
-
-###### Things done
-
-Deployed this to my server, everything still seems to work.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167490
-base-commit: b6966d911da89e5a7301aaef8b4f0a44c77e103c
+ .../matrix-appservice-slack/default.nix       |  4 ++--
+ .../generate-dependencies.sh                  |  6 ++---
+ .../matrix-appservice-slack/node-packages.nix | 22 +++++++++----------
+ 3 files changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix
+index eb3d82e14d0b..a00d983e91bb 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix
+@@ -3,8 +3,8 @@ let
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "matrix-appservice-slack";
+-    rev = "1.10.0";
+-    sha256 = "WnonduUhhrxCMuXOgLk8voNnn+f6R5CsJ7VKpEmGwzk=";
++    rev = "1.11.0";
++    sha256 = "U1EHL1ZwcpCXA9sjya6ry/3Q+gwdQWPUDFN+wp1qjrg=";
+   };
+ 
+   nodePackages = import ./node-composition.nix {
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/generate-dependencies.sh b/pkgs/servers/matrix-synapse/matrix-appservice-slack/generate-dependencies.sh
+index 2503d6d7ef35..1fceed1c72c1 100755
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/generate-dependencies.sh
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-slack/generate-dependencies.sh
+@@ -1,9 +1,9 @@
+ #!/usr/bin/env nix-shell
+ #! nix-shell -i bash -p nodePackages.node2nix
+ 
+-# Download package.json and package-lock.json from the v1.10.0 release
+-curl https://raw.githubusercontent.com/matrix-org/matrix-appservice-slack/1.10.0/package.json -o package.json
+-curl https://raw.githubusercontent.com/matrix-org/matrix-appservice-slack/1.10.0/package-lock.json -o package-lock.json
++# Download package.json and package-lock.json from the v1.11.0 release
++curl https://raw.githubusercontent.com/matrix-org/matrix-appservice-slack/1.11.0/package.json -o package.json
++curl https://raw.githubusercontent.com/matrix-org/matrix-appservice-slack/1.11.0/package-lock.json -o package-lock.json
+ 
+ node2nix \
+   --nodejs-12 \
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/node-packages.nix b/pkgs/servers/matrix-synapse/matrix-appservice-slack/node-packages.nix
+index dc0bd7b052bf..6bc864cd1089 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/node-packages.nix
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-slack/node-packages.nix
+@@ -762,13 +762,13 @@ let
+         sha512 = "ut5vewkiu8jjGBdqpM44XxjuCjq9LAKeHVmoVfHVzy8eHgxxq8SbAVQNovDA8mVi05kP0Ea/n/UzcSHcTJQfNg==";
+       };
+     };
+-    "axios-0.24.0" = {
++    "axios-0.26.0" = {
+       name = "axios";
+       packageName = "axios";
+-      version = "0.24.0";
++      version = "0.26.0";
+       src = fetchurl {
+-        url = "https://registry.npmjs.org/axios/-/axios-0.24.0.tgz";
+-        sha512 = "Q6cWsys88HoPgAaFAVUb0WpPk0O8iTeisR9IMqy9G8AbO4NlpVknrnQS03zzF9PGAWgO3cgletO3VjV/P7VztA==";
++        url = "https://registry.npmjs.org/axios/-/axios-0.26.0.tgz";
++        sha512 = "lKoGLMYtHvFrPVt3r+RBMp9nh34N0M8zEfCWqdWZx6phynIEhQqAdydpyBAAG211zlhX9Rgu08cOamy6XjE5Og==";
+       };
+     };
+     "balanced-match-1.0.2" = {
+@@ -1959,13 +1959,13 @@ let
+         sha512 = "GRnmB5gPyJpAhTQdSZTSp9uaPSvl09KoYcMQtsB9rQoOmzs9dH6ffeccH+Z+cv6P68Hu5bC6JjRh4Ah/mHSNRw==";
+       };
+     };
+-    "follow-redirects-1.14.4" = {
++    "follow-redirects-1.14.8" = {
+       name = "follow-redirects";
+       packageName = "follow-redirects";
+-      version = "1.14.4";
++      version = "1.14.8";
+       src = fetchurl {
+-        url = "https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.14.4.tgz";
+-        sha512 = "zwGkiSXC1MUJG/qmeIFH2HBJx9u0V46QGUe3YR1fXG8bXQxq7fLj0RjLZQ5nubr9qNJUZrH+xUcwXEoXNpfS+g==";
++        url = "https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.14.8.tgz";
++        sha512 = "1x0S9UVJHsQprFcEC/qnNzBLcIxsjAV905f/UkQxbclCsoTWlacCNOpQa/anodLl2uaEKFhfWOvM2Qg77+15zA==";
+       };
+     };
+     "forever-agent-0.6.1" = {
+@@ -4771,7 +4771,7 @@ let
+   args = {
+     name = "matrix-appservice-slack";
+     packageName = "matrix-appservice-slack";
+-    version = "1.10.0";
++    version = "1.11.0";
+     src = ./.;
+     dependencies = [
+       sources."@alloc/quick-lru-5.2.0"
+@@ -4895,7 +4895,7 @@ let
+       sources."asynckit-0.4.0"
+       sources."aws-sign2-0.7.0"
+       sources."aws4-1.11.0"
+-      sources."axios-0.24.0"
++      sources."axios-0.26.0"
+       sources."balanced-match-1.0.2"
+       sources."base-x-3.0.9"
+       sources."base64-js-1.5.1"
+@@ -5059,7 +5059,7 @@ let
+       sources."flat-cache-3.0.4"
+       sources."flatted-3.1.1"
+       sources."fn.name-1.1.0"
+-      sources."follow-redirects-1.14.4"
++      sources."follow-redirects-1.14.8"
+       sources."forever-agent-0.6.1"
+       sources."form-data-2.5.1"
+       sources."forwarded-0.1.2"
