@@ -1,27 +1,17 @@
-From: "Jonasmadsen" <Jonasmadsen@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Meshcentral agent
-Date: Wed, 06 Apr 2022 12:37:17 +0000
-Message-ID: <167527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_*: don't force gcc8 on aarch64-linux
+Date: Wed, 06 Apr 2022 12:45:02 +0000
+Message-ID: <167517.c1090226621@nixpkgs.nixlore.dev>
+In-Reply-To: <167517@nixpkgs.nixlore.dev>
+References: <167517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167527
-X-GitHub-Login: Jonasmadsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167517#issuecomment-1090226621
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Meshcentral is a remote administration tool similar to teamviewer but self hosted.
-Meshcentral server exists in nixpkgs, but the agent (client) doesn't. It would be very cool to control nixos remotely using meshcentral.
-You could deploy and control a fleet using declarative nixos configurations only with an open source self hosted solution.
+> Are there any plans on removing it before 22.05 or is that infeasible?
 
-
-**Metadata**
-
-* homepage URL: https://www.meshcommander.com/meshcentral2
-* source URL: https://github.com/Ylianst/MeshAgent
-* license: [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
-* platforms: unix, linux, darwin, ... all of them appears to be supported
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/167527
+Maybe, there are a dozen or so packages that still depend on it. IIRC a few of them are non-trivial fixes. I'd be fine with just marking them all as broken and removing 1.16 but that'll likely annoy a few people.
