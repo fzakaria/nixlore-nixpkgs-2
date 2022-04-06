@@ -1,17 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python39Packages.twisted fails to build on darwin
-Date: Wed, 06 Apr 2022 16:11:18 +0000
-Message-ID: <166912.c1090450201@nixpkgs.nixlore.dev>
-In-Reply-To: <166912@nixpkgs.nixlore.dev>
-References: <166912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mate: fix inactive settings and make session work without display managers
+Date: Wed, 06 Apr 2022 16:16:19 +0000
+Message-ID: <166756.rc844138045@nixpkgs.nixlore.dev>
+In-Reply-To: <166756.patch.7ca4bdd62e11@nixpkgs.nixlore.dev>
+References: <166756@nixpkgs.nixlore.dev> <166756.patch.7ca4bdd62e11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166912#issuecomment-1090450201
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166756#discussion_r844138045
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't see how this would be a platform-dependent issue
+> diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
+> @@ -42,6 +42,7 @@ let
+>      mate-sensors-applet = callPackage ./mate-sensors-applet { };
+>      mate-session-manager = callPackage ./mate-session-manager { };
+>      mate-settings-daemon = callPackage ./mate-settings-daemon { };
+> +    mate-settings-daemon-wrapped = callPackage ./mate-settings-daemon/wrapped.nix { };
 
-What platform are you on? Darwin? :smile:
+Why not the more common naming convention of `thing` and `thing-unwrapped`?
