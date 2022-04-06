@@ -1,37 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-setuptools: 57.4.11 -> 57.4.12
-Date: Wed, 06 Apr 2022 13:43:48 +0000
-Message-ID: <167532.patch.5849d92abe72@nixpkgs.nixlore.dev>
-In-Reply-To: <167532@nixpkgs.nixlore.dev>
-References: <167532@nixpkgs.nixlore.dev>
+Subject: `elm-format` fails to build
+Date: Wed, 06 Apr 2022 13:44:01 +0000
+Message-ID: <167533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167532/commits/5849d92abe72e293fb124527c162a527bcbc8cbd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167533
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-setuptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+`elm-format` fails to build on latest `master`
 
-diff --git a/pkgs/development/python-modules/types-setuptools/default.nix b/pkgs/development/python-modules/types-setuptools/default.nix
-index c59baea3c6e3..a628c9a0b1f1 100644
---- a/pkgs/development/python-modules/types-setuptools/default.nix
-+++ b/pkgs/development/python-modules/types-setuptools/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-setuptools";
--  version = "57.4.11";
-+  version = "57.4.12";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Ji90BuDH1wWta7RSa1t2H6UAv5nqt03oWsNZIYfWKTU=";
-+    sha256 = "sha256-QVocIxAaBdoX62a+1dWoZXAuWmn3TGbb8a9kPc6Ukqs=";
-   };
- 
-   # Module doesn't have tests
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Attempt to build `elm-format` on latest `master`
+
+### Expected behavior
+Successful build
+
+### Additional context
+```
+builder for '/nix/store/chv2sni9b6mmz5x82kqyvi4ihh0vsv28-elm-format-test-lib-0.0.0.1.drv' failed with exit code 1; last 10 log lines:
+    $, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:1024:20 in Cabal-3.2.1.0:Distribution.Simple.Configure
+    configureFinalizedPackage, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:477:12 in Cabal-3.2.1.0:Distribution.Simple.Configure
+    configure, called at libraries/Cabal/Cabal/Distribution/Simple.hs:625:20 in Cabal-3.2.1.0:Distribution.Simple
+    confHook, called at libraries/Cabal/Cabal/Distribution/Simple/UserHooks.hs:65:5 in Cabal-3.2.1.0:Distribution.Simple.UserHooks
+    configureAction, called at libraries/Cabal/Cabal/Distribution/Simple.hs:180:19 in Cabal-3.2.1.0:Distribution.Simple
+    defaultMainHelper, called at libraries/Cabal/Cabal/Distribution/Simple.hs:116:27 in Cabal-3.2.1.0:Distribution.Simple
+    defaultMain, called at /nix/store/4mdp8nhyfddh7bllbi7xszz7k9955n79-Setup.hs:2:8 in main:Main
+  Setup: Encountered missing or private dependencies:
+  hspec-golden >=0.1.0.3 && <0.2, tasty-hspec >=1.1.5.1 && <1.2
+cannot build derivation '/nix/store/kg1k8zfq2m8wmai06qd1zyq1wklal5hf-elm-format-0.8.5.drv': 1 dependencies couldn't be built
+```
+See upstream dependency definitions https://github.com/avh4/elm-format/blob/fd1d240f0574879e46b5909377ff6d8a54cbe6be/elm-format-test-lib/elm-format-test-lib.cabal#L41-L45
+
+Interestingly, dependant packages were last updated a long time ago 7d89be36a863 991041b33a18
+
+### Notify maintainers
+
+Not sure who to notify:
+```
+$ rg 'maintainers' pkgs/development/compilers/elm/packages
+pkgs/development/compilers/elm/packages/elm-test-rs.nix
+29:    maintainers = [ maintainers.jpagex ];
+
+pkgs/development/compilers/elm/packages/elm-json.nix
+37:    maintainers = [ maintainers.turbomack ];
+```
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.8-zen1, NixOS, 21.11 (Porcupine), 21.11pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - nixpkgs: `/home/rvolosatovs/src/github.com/rvolosatovs/infrastructure/vendor/nixpkgs/nixos-unstable`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/167533
