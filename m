@@ -1,22 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rust: bindgen fixes
-Date: Wed, 06 Apr 2022 10:03:57 +0000
-Message-ID: <167499.rc843749395@nixpkgs.nixlore.dev>
-In-Reply-To: <167499.rc843684018@nixpkgs.nixlore.dev>
-References: <167499@nixpkgs.nixlore.dev> <167499.rc843684018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 1.6.0 -> 1.7.1
+Date: Wed, 06 Apr 2022 10:05:34 +0000
+Message-ID: <167481.c1090089395@nixpkgs.nixlore.dev>
+In-Reply-To: <167481@nixpkgs.nixlore.dev>
+References: <167481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167499#discussion_r843749395
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167481#issuecomment-1090089395
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustfmt.nix b/pkgs/development/compilers/rust/rustfmt.nix
-> @@ -21,6 +21,8 @@ rustPlatform.buildRustPackage rec {
->    CFG_RELEASE = rustPlatform.rust.rustc.version;
->    CFG_RELEASE_CHANNEL = "stable";
->  
-> +  patches = [ ./rustfmt-fix-self-tests.patch ];
+Result of `nixpkgs-review pr 167481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  1 package built:
+
+- cosign
