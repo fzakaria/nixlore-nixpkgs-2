@@ -1,22 +1,27 @@
 From: "rbreslow" <rbreslow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dcm2niix: add support for configuring optional compile-time modules
-Date: Wed, 06 Apr 2022 19:49:29 +0000
-Message-ID: <165477.c1090708032@nixpkgs.nixlore.dev>
-In-Reply-To: <165477@nixpkgs.nixlore.dev>
-References: <165477@nixpkgs.nixlore.dev>
+Date: Wed, 06 Apr 2022 19:58:10 +0000
+Message-ID: <165477.rc844344085@nixpkgs.nixlore.dev>
+In-Reply-To: <165477.patch.d1c3fea7ecbe@nixpkgs.nixlore.dev>
+References: <165477@nixpkgs.nixlore.dev> <165477.patch.d1c3fea7ecbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165477#issuecomment-1090708032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165477#discussion_r844344085
 X-GitHub-Login: rbreslow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@neurolabusc, thank you for popping into the thread. I added support for your Cloudflare zlib fork in 438489a. 
+> diff --git a/pkgs/applications/science/biology/dcm2niix/default.nix b/pkgs/applications/science/biology/dcm2niix/default.nix
+> @@ -1,10 +1,24 @@
+> [...]
+> +let
+> +  cloudflareZlib = fetchFromGitHub {
+> +    owner = "ningfei";
+> +    repo = "zlib";
+> +    rev = "gcc.amd64";
+> +    sha256 = "sha256-qySFwY0VI2BQLO2XoCZeYshXEDnHh6SmJ3MvcBUROWU=";
+> +  };
+> +in
 
-**Some considerations:**
-
-- The Cloudflare zlib fork only has a `gcc.amd64` branch, so I'm not sure what will happen if someone tries to compile this package with `withCloudflareZlib` on another architecture.
-- I'm not using the yaml-cpp and OpenJPEG sources you defined since there are variants packaged for NixOS. However, it looks like NixOS [provides](https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/pkgs/development/libraries/openjpeg/default.nix) OpenJPEG 2.4.0, as opposed to 2.1.
-
-Let me know what you think 🙂.
+@neurolabusc, we have to fetch these sources outside of CMake because the build environment is isolated from the network. NixOS would consider a network request during the build process "impure."
