@@ -1,51 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] python3Packages.hyperion-py: 0.7.4 -> 0.7.5
-Date: Wed, 06 Apr 2022 17:14:41 +0000
-Message-ID: <167560.patch.6584c787a7fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] python3Packages.plugwise: 0.16.6 -> 0.17.3
+Date: Wed, 06 Apr 2022 17:14:42 +0000
+Message-ID: <167560.patch.7614ad2121d3@nixpkgs.nixlore.dev>
 In-Reply-To: <167560@nixpkgs.nixlore.dev>
 References: <167560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167560/commits/6584c787a7fec8c7603f02b6b996b05c1e2d4bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167560/commits/7614ad2121d3fd993839a68f96385c0e51e71c03
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable on python3.10 as test hangs in socket operation, while other
-tests fail due to unexpected loop argument.
 ---
- pkgs/development/python-modules/hyperion-py/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/plugwise/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hyperion-py/default.nix b/pkgs/development/python-modules/hyperion-py/default.nix
-index 719efb92d1da..7837deea6dba 100644
---- a/pkgs/development/python-modules/hyperion-py/default.nix
-+++ b/pkgs/development/python-modules/hyperion-py/default.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , pytestCheckHook
- , pythonOlder
-+, pythonAtLeast
- , poetry-core
- , pytest-aiohttp
- , pytest-asyncio
-@@ -11,15 +12,15 @@
+diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
+index cc2601e4a227..d5e10f32a192 100644
+--- a/pkgs/development/python-modules/plugwise/default.nix
++++ b/pkgs/development/python-modules/plugwise/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "hyperion-py";
--  version = "0.7.4";
--  disabled = pythonOlder "3.8";
-+  version = "0.7.5";
-+  disabled = pythonOlder "3.8" || pythonAtLeast "3.10";
-   format = "pyproject";
+   pname = "plugwise";
+-  version = "0.16.6";
++  version = "0.17.3";
+   format = "setuptools";
  
    src = fetchFromGitHub {
-     owner = "dermotduffy";
-     repo = pname;
+     owner = pname;
+     repo = "python-plugwise";
      rev = "v${version}";
--    sha256 = "00x12ppmvlxs3qbdxq06wnzakvwm2m39qhmpp27qfpl137b0qqyj";
-+    sha256 = "sha256-arcnpCQsRuiWCrAz/t4TCjTe8DRDtRuzYp8k7nnjGDk=";
+-    sha256 = "sha256-hAYbYsLpiiJYdg9Rx5BjqNA9JTtKGu3DE0SpwOxlTWw=";
++    sha256 = "sha256-1wSVmH7woTR2ebHS5FfWHLqwbY04rxtPx/0A/HY+N8s=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
