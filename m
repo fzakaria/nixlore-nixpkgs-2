@@ -1,49 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonobuoy: 0.56.3 -> 0.56.4
-Date: Wed, 06 Apr 2022 22:28:28 +0000
-Message-ID: <167601.patch.28e49faa631c@nixpkgs.nixlore.dev>
-In-Reply-To: <167601@nixpkgs.nixlore.dev>
-References: <167601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.25.8.5663-e071c3d62 -> 1.25.9.5721-965587f64
+Date: Wed, 06 Apr 2022 22:32:26 +0000
+Message-ID: <167602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167601/commits/28e49faa631c0b85d0f0da4a2bb256d76bc2c8fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167602
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/sonobuoy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/sonobuoy/default.nix b/pkgs/applications/networking/cluster/sonobuoy/default.nix
-index f08f403de282..4b935027d2e2 100644
---- a/pkgs/applications/networking/cluster/sonobuoy/default.nix
-+++ b/pkgs/applications/networking/cluster/sonobuoy/default.nix
-@@ -1,11 +1,11 @@
- { lib, buildGoModule, fetchFromGitHub }:
- 
- # SHA of ${version} for the tool's help output. Unfortunately this is needed in build flags.
--let rev = "1005bee8fff1b8daa30ddbcca717d03384630a71";
-+let rev = "51c79060fc1433233eb43842de564f0f2e47be86";
- in
- buildGoModule rec {
-   pname = "sonobuoy";
--  version = "0.56.3"; # Do not forget to update `rev` above
-+  version = "0.56.4"; # Do not forget to update `rev` above
- 
-   ldflags =
-     let t = "github.com/vmware-tanzu/sonobuoy";
-@@ -20,10 +20,10 @@ buildGoModule rec {
-     owner = "vmware-tanzu";
-     repo = "sonobuoy";
-     rev = "v${version}";
--    sha256 = "sha256-7yN3/bGjcntzMQRbB//fmqvD7me/xKLytfF+mQ1fcfc=";
-+    sha256 = "sha256-6kHqfWDrZL3J5SrZ3JK50Z2Sw8mwM0zrfaKWo22g27A=";
-   };
- 
--  vendorSha256 = "sha256-qKXm39CwrTcXENIMh2BBS3MUlhJvmTTA3UzZNpF0PCc=";
-+  vendorSha256 = "sha256-8n4a1PLUYDU46lVegQoOCmmRSR1XfnjgEGZ+R5f36Ic=";
- 
-   subPackages = [ "." ];
- 
+I'm running this with no issues.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167602
+base-commit: d1f7cc85b53d58947360f0217928e6899e7a0911
