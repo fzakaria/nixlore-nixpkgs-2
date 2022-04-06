@@ -1,38 +1,73 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/20] python3Packages.zha-quirks: 0.0.67 -> 0.0.69
-Date: Wed, 06 Apr 2022 17:14:48 +0000
-Message-ID: <167560.patch.d8902889ff96@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/20] python3Packages.lru-dict: init at 1.1.7
+Date: Wed, 06 Apr 2022 17:14:49 +0000
+Message-ID: <167560.patch.dd986a65f6a2@nixpkgs.nixlore.dev>
 In-Reply-To: <167560@nixpkgs.nixlore.dev>
 References: <167560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167560/commits/d8902889ff9609bb8600d1c662085e800c9592b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167560/commits/dd986a65f6a214f949dc278dd4e1d1266cfc5793
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/lru-dict/default.nix       | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lru-dict/default.nix
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index 56d2704fcc19..881523b14d25 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/lru-dict/default.nix b/pkgs/development/python-modules/lru-dict/default.nix
+new file mode 100644
+index 000000000000..b075ead34297
+--- /dev/null
++++ b/pkgs/development/python-modules/lru-dict/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++}:
++
++let
++  pname = "lru-dict";
++  version = "1.1.7";
++in
++buildPythonPackage {
++  inherit pname version;
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-RbgfZ9dTQdRDOrreeZpH6cQqniKhGFMdy15UmGQDLXw=";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "lru"
++  ];
++
++  meta = with lib; {
++    description = "Fast and memory efficient LRU cache for Python";
++    homepage = "https://github.com/amitdev/lru-dict";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b908f6888290..6ab71fd1e11d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4883,6 +4883,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "0.0.67";
-+  version = "0.0.69";
+   losant-rest = callPackage ../development/python-modules/losant-rest { };
  
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "zha-device-handlers";
-     rev = version;
--    sha256 = "sha256-qkXXrwqMEtfafHsXtlyy6HFwuo/8sOZuQ9SvGRJkGtA=";
-+    sha256 = "sha256-qPqgla+NFtZ85i+GB0lRRsoNImVghJsJfww7j8yQcFs=";
-   };
++  lru-dict = callPackage ../development/python-modules/lru-dict { };
++
+   lsassy = callPackage ../development/python-modules/lsassy { };
  
-   propagatedBuildInputs = [
+   luddite = callPackage ../development/python-modules/luddite { };
