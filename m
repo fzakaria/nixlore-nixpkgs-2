@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.postcss-cli: fix execution of binary
-Date: Wed, 06 Apr 2022 12:21:06 +0000
-Message-ID: <166804.merged.1649247666@nixpkgs.nixlore.dev>
-In-Reply-To: <166804@nixpkgs.nixlore.dev>
-References: <166804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bloop: fix hashes for the v1.4.13
+Date: Wed, 06 Apr 2022 13:31:42 +0000
+Message-ID: <166874.r933500573@nixpkgs.nixlore.dev>
+In-Reply-To: <166874@nixpkgs.nixlore.dev>
+References: <166874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166804
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166874#pullrequestreview-933500573
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93a139dac3cadd2949c62966e54f54f4ec1f74fa.
+Approved.
+
+Compiled and tested on nixos :+1: .
+
+Reviewed-by: Tomahna <Tomahna@users.noreply.github.com>
