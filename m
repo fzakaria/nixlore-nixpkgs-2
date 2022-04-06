@@ -1,40 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] python3Packages.vehicle: 0.3.1 -> 0.4.0
-Date: Wed, 06 Apr 2022 17:14:44 +0000
-Message-ID: <167560.patch.1aa31fa30be8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/20] python3Packages.xknx: 0.19.2 -> 0.20.1
+Date: Wed, 06 Apr 2022 17:14:45 +0000
+Message-ID: <167560.patch.da94409bb5f5@nixpkgs.nixlore.dev>
 In-Reply-To: <167560@nixpkgs.nixlore.dev>
 References: <167560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167560/commits/1aa31fa30be81462bb029c2a522510c96eb20ed3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167560/commits/da94409bb5f5cebf874be402cc20ac6504cb4fc1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vehicle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/xknx/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vehicle/default.nix b/pkgs/development/python-modules/vehicle/default.nix
-index a56cc4ca8b43..7328494a61ff 100644
---- a/pkgs/development/python-modules/vehicle/default.nix
-+++ b/pkgs/development/python-modules/vehicle/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
+index b2bfeea8f7a9..6269c52c664b 100644
+--- a/pkgs/development/python-modules/xknx/default.nix
++++ b/pkgs/development/python-modules/xknx/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, cryptography
+ , netifaces
+ , voluptuous
+ , pyyaml
+@@ -11,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "vehicle";
--  version = "0.3.1";
-+  version = "0.4.0";
-   format = "pyproject";
+   pname = "xknx";
+-  version = "0.19.2";
++  version = "0.20.1";
+   format = "setuptools";
  
    disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "frenck";
-     repo = "python-vehicle";
-     rev = "v${version}";
--    sha256 = "04xcs5bfjd49j870gyyznc8hkaadsa9gm9pz0w9qvzlphnxvv5h4";
-+    sha256 = "sha256-dvSdYrONUEe+bdZ+9nALrOQ6gJwq9e1dLvuq08xP5tQ=";
+@@ -20,13 +21,12 @@ buildPythonPackage rec {
+     owner = "XKNX";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-LJ7MmKCWx+n7caud0pN4+7f9H4XzwuAAn9u86X/FACo=";
++    sha256 = "sha256-7g1uAkBGlNcmfjqGNH2MS+X26Pq1hTKQy9eLJVTqxhA=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
+-    voluptuous
++    cryptography
+     netifaces
+-    pyyaml
+   ];
+ 
+   checkInputs = [
