@@ -1,15 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] z3: init 4.8.15, 4.7.1
-Date: Wed, 06 Apr 2022 10:47:33 +0000
-Message-ID: <165730.merged.1649242053@nixpkgs.nixlore.dev>
-In-Reply-To: <165730@nixpkgs.nixlore.dev>
-References: <165730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.inquirer: 2.9.1 -> 2.9.2
+Date: Wed, 06 Apr 2022 10:55:49 +0000
+Message-ID: <165939.r933283807@nixpkgs.nixlore.dev>
+In-Reply-To: <165939@nixpkgs.nixlore.dev>
+References: <165939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165730
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165939#pullrequestreview-933283807
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c60061edc563d1f8e35ae1353370a0b92795c0c.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
