@@ -1,40 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/20] python3Packages.hangups: 0.4.17 -> 0.4.18
-Date: Wed, 06 Apr 2022 17:14:40 +0000
-Message-ID: <167560.patch.e465efaefaae@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/20] python3Packages.hyperion-py: 0.7.4 -> 0.7.5
+Date: Wed, 06 Apr 2022 17:14:41 +0000
+Message-ID: <167560.patch.6584c787a7fe@nixpkgs.nixlore.dev>
 In-Reply-To: <167560@nixpkgs.nixlore.dev>
 References: <167560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167560/commits/e465efaefaaee225bd08e6a78b36ba7a310339ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167560/commits/6584c787a7fec8c7603f02b6b996b05c1e2d4bca
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Disable on python3.10 as test hangs in socket operation, while other
+tests fail due to unexpected loop argument.
 ---
- pkgs/development/python-modules/hangups/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hyperion-py/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hangups/default.nix b/pkgs/development/python-modules/hangups/default.nix
-index 3b5e0a218b78..18dd31f8af56 100644
---- a/pkgs/development/python-modules/hangups/default.nix
-+++ b/pkgs/development/python-modules/hangups/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/hyperion-py/default.nix b/pkgs/development/python-modules/hyperion-py/default.nix
+index 719efb92d1da..7837deea6dba 100644
+--- a/pkgs/development/python-modules/hyperion-py/default.nix
++++ b/pkgs/development/python-modules/hyperion-py/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , pytestCheckHook
+ , pythonOlder
++, pythonAtLeast
+ , poetry-core
+ , pytest-aiohttp
+ , pytest-asyncio
+@@ -11,15 +12,15 @@
  
  buildPythonPackage rec {
-   pname = "hangups";
--  version = "0.4.17";
-+  version = "0.4.18";
+   pname = "hyperion-py";
+-  version = "0.7.4";
+-  disabled = pythonOlder "3.8";
++  version = "0.7.5";
++  disabled = pythonOlder "3.8" || pythonAtLeast "3.10";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.6";
- 
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "tdryer";
-     repo = "hangups";
+   src = fetchFromGitHub {
+     owner = "dermotduffy";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-8kNWcRAip9LkmazDUVeDjGWhy/TWzT01c959LA5hb1Q=";
-+    hash = "sha256-vq1OrOUPMQtezBFlisP2f/bvvYprDjhOuwUcT8rmIvw=";
+-    sha256 = "00x12ppmvlxs3qbdxq06wnzakvwm2m39qhmpp27qfpl137b0qqyj";
++    sha256 = "sha256-arcnpCQsRuiWCrAz/t4TCjTe8DRDtRuzYp8k7nnjGDk=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
