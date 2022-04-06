@@ -1,83 +1,21 @@
-From: "Stefan Schwarz" <ssz@bitsbeats.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nagstamon: 3.2.1 -> 3.8.0
-Date: Wed, 06 Apr 2022 10:22:43 +0000
-Message-ID: <167512.patch.d997b0ab3537@nixpkgs.nixlore.dev>
-In-Reply-To: <167512@nixpkgs.nixlore.dev>
-References: <167512@nixpkgs.nixlore.dev>
+Subject: Re: Package request for Librewolf (Privacy-oriented Firefox)
+Date: Wed, 06 Apr 2022 10:27:39 +0000
+Message-ID: <167471.c1090108627@nixpkgs.nixlore.dev>
+In-Reply-To: <167471@nixpkgs.nixlore.dev>
+References: <167471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167512/commits/d997b0ab3537afd016d1af9fb756cdb4d77e6083
-X-GitHub-Login: foosinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167471#issuecomment-1090108627
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/nagstamon/default.nix | 46 +++++++++++++++++++--------
- 1 file changed, 33 insertions(+), 13 deletions(-)
+@squalus is right. `librewolf` is already packaged and can be installed from `unstable` or `nixpkgs`.
 
-diff --git a/pkgs/tools/misc/nagstamon/default.nix b/pkgs/tools/misc/nagstamon/default.nix
-index e9f76dbf22d9..cf9b903e3681 100644
---- a/pkgs/tools/misc/nagstamon/default.nix
-+++ b/pkgs/tools/misc/nagstamon/default.nix
-@@ -1,27 +1,47 @@
--{ lib, fetchurl, pythonPackages }:
-+{ lib, fetchFromGitHub, python39Packages, wrapQtAppsHook }:
- 
--pythonPackages.buildPythonApplication rec {
-+let
-   pname = "nagstamon";
--  version = "3.2.1";
-+  version = "v3.8.0";
-+in python39Packages.buildPythonApplication rec {
-+  inherit pname;
-+  inherit version;
- 
--  src = fetchurl {
--    url = "https://nagstamon.ifw-dresden.de/files/stable/Nagstamon-${version}.tar.gz";
--    sha256 = "1048x55g3nlyyggn6a36xmj24w4hv08llg58f4hzc0fwg074cd58";
-+  src = fetchFromGitHub {
-+    owner = "HenriWahl";
-+    repo = "Nagstamon";
-+    rev = "${version}";
-+    sha256 = "0a8aqw44z58pabsgxlvndnmzzvc50wrb4g12yp6zgajn40b2l8pw";
-   };
- 
--  # Test assumes darwin
-   doCheck = false;
- 
--  propagatedBuildInputs = with pythonPackages; [ configparser pyqt5 psutil requests
--     beautifulsoup4 keyring requests-kerberos kerberos lxml ];
-+  nativeBuildInputs = [ wrapQtAppsHook ];
-+  postFixup = ''
-+    wrapQtApp $out/bin/nagstamon.py
-+  '';
-+
-+  propagatedBuildInputs = with python39Packages; [
-+    beautifulsoup4
-+    configparser
-+    dateutil
-+    kerberos
-+    keyring
-+    lxml
-+    psutil
-+    pyqt5_with_qtmultimedia
-+    requests
-+    requests-kerberos
-+    setuptools
-+    xlib
-+  ];
- 
-   meta = with lib; {
-     description = "A status monitor for the desktop";
-     homepage = "https://nagstamon.ifw-dresden.de/";
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ pSub ];
--    # fails to install with:
--    # TypeError: cannot unpack non-iterable bool object
--    broken = true;
-+    maintainers = with maintainers; [ foosinn ];
-+    inherit version;
-   };
- }
-+
+For future reference, if you're [searching for a package using the package search](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=librewolf), please make sure to also check the unstable channel, as packages can be installed from there if they have been added after the last stable release (e.g. 22.05), as is the case for `librewolf`.
+
+For more information on how to add channels take a look at the [official documentation](https://nixos.wiki/wiki/Nix_channels).
+
+I'm going to close this issue but feel free to ping me if any problems arise when installing the package
