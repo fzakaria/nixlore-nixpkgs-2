@@ -1,26 +1,15 @@
-From: "willjr" <willjr@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add KACST TrueType Arabic fonts
-Date: Wed, 06 Apr 2022 01:08:14 +0000
-Message-ID: <166166.rc843378888@nixpkgs.nixlore.dev>
-In-Reply-To: <166166.patch.37f9102a1deb@nixpkgs.nixlore.dev>
-References: <166166@nixpkgs.nixlore.dev> <166166.patch.37f9102a1deb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.pycurl: disable failing tests, add SuperSandro2000 as maintainer
+Date: Wed, 06 Apr 2022 01:21:31 +0000
+Message-ID: <166335.c1089619383@nixpkgs.nixlore.dev>
+In-Reply-To: <166335@nixpkgs.nixlore.dev>
+References: <166335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166166#discussion_r843378888
-X-GitHub-Login: willjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166335#issuecomment-1089619383
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/kacst/default.nix b/pkgs/data/fonts/kacst/default.nix
-> @@ -0,0 +1,22 @@
-> +{ stdenv, fetchurl, lib }:
-> +
-> +stdenv.mkDerivation {
-
-This should fix the `ofborg-eval` error:
-- https://gist.github.com/d9e9aa333422ecd0d134b69d96859663
-
-```suggestion
-stdenv.mkDerivation rec {
-```
+Do we know why these are failing? Should issues be reported upstream?
