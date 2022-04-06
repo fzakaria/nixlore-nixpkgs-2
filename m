@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "welteki" <welteki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pex: 2.1.76 -> 2.1.77
-Date: Wed, 06 Apr 2022 05:02:56 +0000
-Message-ID: <167475.patch.5339c6f0aa28@nixpkgs.nixlore.dev>
-In-Reply-To: <167475@nixpkgs.nixlore.dev>
-References: <167475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.14.3 -> 0.14.4
+Date: Wed, 06 Apr 2022 05:13:12 +0000
+Message-ID: <167424.c1089828260@nixpkgs.nixlore.dev>
+In-Reply-To: <167424@nixpkgs.nixlore.dev>
+References: <167424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167475/commits/5339c6f0aa2893a85a645cc1bf11e6e8bc3964c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167424#issuecomment-1089828260
+X-GitHub-Login: welteki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 167424` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-index 4d6085e6deb3..305f47a17f05 100644
---- a/pkgs/development/python-modules/pex/default.nix
-+++ b/pkgs/development/python-modules/pex/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "pex";
--  version = "2.1.76";
-+  version = "2.1.77";
-   format = "flit";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-a/e0tz67QR7SSYQRt3tJqgCGJLn6oi0+3HMpg8NKRH8=";
-+    hash = "sha256-lvzRb+m3a3DmimzVIroobJaNe2PuMoadb48YwhxCVvA=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- faas-cli
