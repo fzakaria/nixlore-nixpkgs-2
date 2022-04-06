@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextdns: enable tests
-Date: Wed, 06 Apr 2022 01:37:57 +0000
-Message-ID: <167428.merged.1649209077@nixpkgs.nixlore.dev>
-In-Reply-To: <167428@nixpkgs.nixlore.dev>
-References: <167428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-21.11] firefox{,-bin}: 98.0.2 -> 99.0; firefox-esr: 91.7.1esr -> 91.8.0esr; rust-cbindgen: 0.20 -> 0.21
+Date: Wed, 06 Apr 2022 01:41:05 +0000
+Message-ID: <167436.c1089637877@nixpkgs.nixlore.dev>
+In-Reply-To: <167436@nixpkgs.nixlore.dev>
+References: <167436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167428
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167436#issuecomment-1089637877
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 380e50977752ada7b327f56f4593c5eab17bedd1.
+Tested firefox-wayland.
