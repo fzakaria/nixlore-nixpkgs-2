@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-caller: 2.3.2 -> 3.1.0
-Date: Wed, 06 Apr 2022 11:07:25 +0000
-Message-ID: <167439.merged.1649243245@nixpkgs.nixlore.dev>
-In-Reply-To: <167439@nixpkgs.nixlore.dev>
-References: <167439@nixpkgs.nixlore.dev>
+Subject: Re: Cassandra 4.0
+Date: Wed, 06 Apr 2022 11:08:49 +0000
+Message-ID: <167368.c1090143536@nixpkgs.nixlore.dev>
+In-Reply-To: <167368@nixpkgs.nixlore.dev>
+References: <167368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167439
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167368#issuecomment-1090143536
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a1607729bbbf94b8221667c759c7da2503e7e29.
+https://github.com/NixOS/nixpkgs/pull/167515 adds it. It passes the test, but I have not tested a migration. Is that something you could try?
