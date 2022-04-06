@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tools/package-management/nix: linker flag for nix>=2.4 targeting static mips64el
-Date: Wed, 06 Apr 2022 08:58:56 +0000
-Message-ID: <164835.closed.1649235536@nixpkgs.nixlore.dev>
-In-Reply-To: <164835@nixpkgs.nixlore.dev>
-References: <164835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghorg: 1.7.11 -> 1.7.12
+Date: Wed, 06 Apr 2022 20:23:05 +0000
+Message-ID: <164960.merged.1649276585@nixpkgs.nixlore.dev>
+In-Reply-To: <164960@nixpkgs.nixlore.dev>
+References: <164960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164835
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164960
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 2bd4c44257d8da8f96d2f3701b620adcb918f75c.
