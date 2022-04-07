@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] stellar-core: 17.0.0 -> 18.5.0
-Date: Thu, 07 Apr 2022 23:08:03 +0000
-Message-ID: <167749.rc845621952@nixpkgs.nixlore.dev>
-In-Reply-To: <167749.patch.4ed91442a1d8@nixpkgs.nixlore.dev>
-References: <167749@nixpkgs.nixlore.dev> <167749.patch.4ed91442a1d8@nixpkgs.nixlore.dev>
+Date: Thu, 07 Apr 2022 23:11:12 +0000
+Message-ID: <167749.rc845623215@nixpkgs.nixlore.dev>
+In-Reply-To: <167749.rc845621952@nixpkgs.nixlore.dev>
+References: <167749@nixpkgs.nixlore.dev> <167749.rc845621952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167749#discussion_r845621952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167749#discussion_r845623215
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -  nativeBuildInputs = [ automake autoconf git libtool pkg-config ripgrep ];
 > +  nativeBuildInputs = [ automake autoconf git libtool pkg-config ripgrep libunwind ];
 
-this should preferably be
-
 ```suggestion
-  nativeBuildInputs = [ autoreconfHook git pkg-config ripgrep libunwind ];
+  nativeBuildInputs = [ automake autoconf git libtool pkg-config ripgrep ];
 ```
 
-https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/stdenv.chapter.md#autoconf-setup-hook-autoconf
+`libunwind` is a library so it should be in `buildInputs`
