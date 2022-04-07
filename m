@@ -1,15 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] Merge staging-next-21.11 into staging-21.11
-Date: Thu, 07 Apr 2022 06:39:06 +0000
-Message-ID: <167647.patch.ea1b89158e71@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] knot-dns: 3.1.6 -> 3.1.7
+Date: Thu, 07 Apr 2022 06:39:07 +0000
+Message-ID: <167647.patch.50a2ba6b881b@nixpkgs.nixlore.dev>
 In-Reply-To: <167647@nixpkgs.nixlore.dev>
 References: <167647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167647/commits/ea1b89158e715d30cc495d18382c92c6a6328603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167647/commits/50a2ba6b881bfab8d131c21ceb0ef830c520f9d2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ea1b89158e715d30cc495d18382c92c6a6328603 is a merge and has no patch of its own.]
+This version primarily fixes incomplete implementation of
+the Offline KSK signing mode in the IXFR and DDNS processing.
+
+https://gitlab.nic.cz/knot/knot-dns/-/tags/v3.1.7
+(cherry picked from commit 2a5a99c5863d73155040c1492874268375aff658)
+---
+ pkgs/servers/dns/knot-dns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index 80939b8df45d..7367c269ab8d 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "knot-dns";
+-  version = "3.1.6";
++  version = "3.1.7";
+ 
+   src = fetchurl {
+     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
+-    sha256 = "e9ba1305d750dc08fb08687aec7ac55737ca073deaa0b867c884e0c0f2fdb753";
++    sha256 = "ffb6887e238ce4c7df0cc76bb55a5093465275201ac12156a3390782dc49857b";
+   };
+ 
+   outputs = [ "bin" "out" "dev" ];
