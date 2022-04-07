@@ -1,17 +1,20 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stripe-cli: 1.8.4 -> 1.8.8
-Date: Thu, 07 Apr 2022 16:12:19 +0000
-Message-ID: <167586.r935335808@nixpkgs.nixlore.dev>
-In-Reply-To: <167586@nixpkgs.nixlore.dev>
-References: <167586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] matrix-synapse: 1.55.2 -> 1.56.0
+Date: Thu, 07 Apr 2022 16:16:00 +0000
+Message-ID: <167732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167586#pullrequestreview-935335808
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167732
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #167352.
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167732
+base-commit: e73b1ce8fa7bd2745ff8f6cc1dcad82e014c826c
