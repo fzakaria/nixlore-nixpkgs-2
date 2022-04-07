@@ -1,24 +1,48 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "msackman" <msackman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmPackages.elm-format: build using hspec-tasty 1.1.6, hspec-golden 0.1.0.3
-Date: Thu, 07 Apr 2022 16:52:44 +0000
-Message-ID: <167642.c1091979273@nixpkgs.nixlore.dev>
-In-Reply-To: <167642@nixpkgs.nixlore.dev>
-References: <167642@nixpkgs.nixlore.dev>
+Subject: Re: flutter 2.10.1 : non functioning `flutter devices`
+Date: Thu, 07 Apr 2022 16:52:58 +0000
+Message-ID: <167735.c1091979471@nixpkgs.nixlore.dev>
+In-Reply-To: <167735@nixpkgs.nixlore.dev>
+References: <167735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167642#issuecomment-1091979273
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167735#issuecomment-1091979471
+X-GitHub-Login: msackman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One issue here is that we only test elmPackages.elm on the haskell-updates branch. None of the other mentioned packages here. So we will not notice if we break any of them.
+My `shell.nix` looks like this:
+```nix
+{ pkgs ? import <nixpkgs> {}, pkgsUnstable ? import <nixos-unstable> { } }:
 
-I want to add them. From what I gathered so far, these are the Haskell based derivations in `elmPackages`:
+let
+  android-nixpkgs = pkgs.callPackage <android-nixpkgs> { };
 
-* `elm`
-* `elm-format`
-* `elm-instrument`
-* `elmi-to-json`
+  android-sdk = android-nixpkgs.sdk (sdkPkgs: with sdkPkgs; [
+    cmdline-tools-latest
+    build-tools-32-0-0
+    build-tools-31-0-0
+    build-tools-30-0-3
+    platform-tools
+    platforms-android-31
+    platforms-android-30
+    system-images-android-30-default-x86-64
+    emulator
+  ]);
 
-Any others?
+in
+pkgs.mkShell {
+  CHROME_EXECUTABLE = "${pkgs.google-chrome}/bin/google-chrome-stable";
+  FLUTTER_SDK = "${pkgsUnstable.flutter.unwrapped}";
+
+  buildInputs = [
+    pkgsUnstable.android-studio
+    pkgsUnstable.flutter
+    pkgsUnstable.flutter.dart
+    pkgsUnstable.jdk11_headless
+    pkgsUnstable.nodePackages.firebase-tools
+    android-sdk
+  ];
+}
+```
