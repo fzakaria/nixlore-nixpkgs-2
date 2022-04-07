@@ -1,27 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
-Date: Thu, 07 Apr 2022 13:18:14 +0000
-Message-ID: <167016.rc845124982@nixpkgs.nixlore.dev>
-In-Reply-To: <167016.rc843189726@nixpkgs.nixlore.dev>
-References: <167016@nixpkgs.nixlore.dev> <167016.rc843189726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glsl-language-server: init at 0.3.7
+Date: Thu, 07 Apr 2022 13:37:07 +0000
+Message-ID: <166796.c1091749751@nixpkgs.nixlore.dev>
+In-Reply-To: <166796@nixpkgs.nixlore.dev>
+References: <166796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r845124982
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166796#issuecomment-1091749751
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-> @@ -81,12 +89,7 @@ stdenv.mkDerivation {
-> [...]
->      # embarking into unknown and unsupported territory when doing so.
-> -    broken = let cudaVer = lib.getVersion cudatoolkit; in
-> -      !(
-> -        lib.versionAtLeast cudaVer minCudaVersion
-> -        && lib.versionAtLeast maxCudaVersion cudaVer
-> -      );
-> -
-> +    broken = !(elem cudatoolkit.majorMinorVersion supportedCudaVersions);
+I forgot to update the has after removing `fetchFromSubmodules = true;` and now I noticed that the build fails with:
+```
+error: error: builder for '/nix/store/s405w3g4b82r85fc9yfp1i6774xiabfc-glsl-language-server-0.3.7.drv' failed with exit code 1;
+last 10 log lines:
+>   The source directory
+>
+>     /build/source/externals/json
+>
+>   does not contain a CMakeLists.txt file.
+>
+>
+> -- Configuring incomplete, errors occurred!
+> See also "/build/source/build/CMakeFiles/CMakeOutput.log".
+> See also "/build/source/build/CMakeFiles/CMakeError.log".
+For full logs, run 'nix log /nix/store/s405w3g4b82r85fc9yfp1i6774xiabfc-glsl-language-server-0.3.7.drv'.
+```
 
-We can change it all to use x,y,z instead, but then you get a lot of versions in the list probably, at which point ranges or list of ranges may be a better option.
+I'm not yet sure why this happens. I guess this means it was still using the submodule `externals/` somehow.
