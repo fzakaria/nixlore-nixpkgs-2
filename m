@@ -1,15 +1,17 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd: Add onSuccess module option for units
-Date: Thu, 07 Apr 2022 11:24:26 +0000
-Message-ID: <167550.closed.1649330666@nixpkgs.nixlore.dev>
-In-Reply-To: <167550@nixpkgs.nixlore.dev>
-References: <167550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: update all packages
+Date: Thu, 07 Apr 2022 11:28:01 +0000
+Message-ID: <167375.r934907511@nixpkgs.nixlore.dev>
+In-Reply-To: <167375@nixpkgs.nixlore.dev>
+References: <167375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167550
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167375#pullrequestreview-934907511
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
