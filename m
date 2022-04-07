@@ -1,22 +1,25 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update zathura to 0.4.9 and unbreak it.
-Date: Thu, 07 Apr 2022 12:33:21 +0000
-Message-ID: <167700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
+Date: Thu, 07 Apr 2022 12:36:12 +0000
+Message-ID: <167670.rc845081995@nixpkgs.nixlore.dev>
+In-Reply-To: <167670.patch.6db96122047f@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev> <167670.patch.6db96122047f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167700
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r845081995
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Zathura doesn't currently build: https://hydra.nixos.org/build/172313665
+> diff --git a/pkgs/build-support/build-incremental.nix b/pkgs/build-support/build-incremental.nix
+> @@ -0,0 +1,37 @@
+> +{ pkgs }:
+> +rec {
+> +  /* Prepare a derivation for local builds.
+> +    *
+> +    * This function adds an additional outout for a derivation,
 
-Version [0.4.9 ](https://pwmt.org/projects/zathura/changelog/0.4.9/index.html)includes a fix for it.
-
-### Notify maintainers
- @grwlf @globin @TethysSvensson
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/167700
+```suggestion
+    * This function adds an additional output for a derivation,
+```
