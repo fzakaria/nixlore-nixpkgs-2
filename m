@@ -1,31 +1,62 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "dnaq" <dnaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nebula: enable tests
-Date: Thu, 07 Apr 2022 19:35:44 +0000
-Message-ID: <167764.patch.11a41a4889a8@nixpkgs.nixlore.dev>
-In-Reply-To: <167764@nixpkgs.nixlore.dev>
-References: <167764@nixpkgs.nixlore.dev>
+Subject: anki-bin: blank main window
+Date: Thu, 07 Apr 2022 19:37:32 +0000
+Message-ID: <167765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167764/commits/11a41a4889a8c56ef14be3b472ae00942b3f5e3f
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167765
+X-GitHub-Login: dnaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/nebula/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/networking/nebula/default.nix b/pkgs/tools/networking/nebula/default.nix
-index 494fb946ea6e..61cb7bd6382d 100644
---- a/pkgs/tools/networking/nebula/default.nix
-+++ b/pkgs/tools/networking/nebula/default.nix
-@@ -13,8 +13,6 @@ buildGoModule rec {
- 
-   vendorSha256 = "5Yv2t5vdUNCcCo2KAm1xCkRVrt6gIasKHLqH7VVPDuU=";
- 
--  doCheck = false;
--
-   subPackages = [ "cmd/nebula" "cmd/nebula-cert" ];
- 
-   ldflags = [ "-X main.Build=${version}" ];
+After upgrading to the current version of nixpgs (nixos-unstable) anki starts up to a blank main window. According to the documentation (https://docs.ankiweb.net/platform/linux/blank-window.html) that is because of the system glibc having changed to a version not compatible with anki. Their suggested fix is that users move to using the beta package instead.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix-shell -p `anki-bin`
+2. anki
+
+### Expected behavior
+Anki working as usual
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@Atemu 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.1, NixOS, 22.05 (Quokka), 22.05.20220406.b6966d9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0pre20220322_d5d4d98`
+ - channels(root): `""`
+ - channels(user): `""`
+ - nixpkgs: `/nix/store/gyzqxklnmyzl773qpqylnfvhg6gimyad-source`
+output here
+```
+
+Excerpt from flake.lock:
+
+```nix
+"nixpkgs": {
+      "locked": {
+        "lastModified": 1646497237,
+        "narHash": "sha256-Ccpot1h/rV8MgcngDp5OrdmLTMaUTbStZTR5/sI7zW0=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "062a0c5437b68f950b081bbfc8a699d57a4ee026",
+        "type": "github"
+      },
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/167765
