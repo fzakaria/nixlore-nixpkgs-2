@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: fix indexing statuses in elasticsearch
-Date: Thu, 07 Apr 2022 11:33:09 +0000
-Message-ID: <167655.c1091624914@nixpkgs.nixlore.dev>
-In-Reply-To: <167655@nixpkgs.nixlore.dev>
-References: <167655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Add onSuccess module option for units
+Date: Thu, 07 Apr 2022 11:37:20 +0000
+Message-ID: <167692.r934917829@nixpkgs.nixlore.dev>
+In-Reply-To: <167692@nixpkgs.nixlore.dev>
+References: <167692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167655#issuecomment-1091624914
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167692#pullrequestreview-934917829
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test mastodon
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
