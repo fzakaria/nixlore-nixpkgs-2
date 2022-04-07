@@ -1,32 +1,50 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/shellhub-agent: use package internally, avoiding it in PATH
-Date: Thu, 07 Apr 2022 21:43:46 +0000
-Message-ID: <167775.patch.fcb69a858359@nixpkgs.nixlore.dev>
-In-Reply-To: <167775@nixpkgs.nixlore.dev>
-References: <167775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.modules: Allow making _module.args internal
+Date: Thu, 07 Apr 2022 21:43:58 +0000
+Message-ID: <167776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167775/commits/fcb69a858359f7b7fe453c06697f6e4200a4d2d4
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167776
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- nixos/modules/services/networking/shellhub-agent.nix | 2 --
- 1 file changed, 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/shellhub-agent.nix b/nixos/modules/services/networking/shellhub-agent.nix
-index 4ec59754bfb4..57825945d9f7 100644
---- a/nixos/modules/services/networking/shellhub-agent.nix
-+++ b/nixos/modules/services/networking/shellhub-agent.nix
-@@ -95,8 +95,6 @@ in
-         ExecStart = "${cfg.package}/bin/agent";
-       };
-     };
--
--    environment.systemPackages = [ cfg.package ];
-   };
- }
- 
+###### Description of changes
+
+Makes #165540 opt-out.
+
+This allows other module system consumers to disable these docs using option merging.
+
+For instance arion uses asciidoc instead of docbook so that would look awful.
+
+Implementation note:
+
+I figured a dynamic attr would perform better than an `optionalAttrs` call + extra attrset garbage.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167776
+base-commit: 29365a62d6023d86440a4b81d311dc47b9914550
