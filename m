@@ -1,15 +1,27 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "CameronNemo" <CameronNemo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: generate shell completion files during postInstall
-Date: Thu, 07 Apr 2022 14:41:39 +0000
-Message-ID: <166580.c1091826600@nixpkgs.nixlore.dev>
-In-Reply-To: <166580@nixpkgs.nixlore.dev>
-References: <166580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/envoy: init
+Date: Thu, 07 Apr 2022 14:44:16 +0000
+Message-ID: <166894.rc845222884@nixpkgs.nixlore.dev>
+In-Reply-To: <166894.rc843407692@nixpkgs.nixlore.dev>
+References: <166894@nixpkgs.nixlore.dev> <166894.rc843407692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166580#issuecomment-1091826600
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166894#discussion_r845222884
+X-GitHub-Login: CameronNemo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, would merge this if I had the permissions. Good that you hid the completion file generation behind the host == build check!
+> diff --git a/nixos/modules/services/networking/envoy.nix b/nixos/modules/services/networking/envoy.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+> +        CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
+> +        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6 AF_NETLINK AF_XDP";
+> +        SystemCallArchitectures = "native";
+> +        LockPersonality = true;
+> +        RestrictNamespaces = true;
+> +        RestrictRealtime = true;
+> +        PrivateUsers = true;
+
+alright made that change.
