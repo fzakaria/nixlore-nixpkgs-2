@@ -1,46 +1,25 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sage broken in master and unstable
-Date: Thu, 07 Apr 2022 09:59:43 +0000
-Message-ID: <167672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: fix indexing statuses in elasticsearch
+Date: Thu, 07 Apr 2022 10:04:47 +0000
+Message-ID: <167655.rc844955320@nixpkgs.nixlore.dev>
+In-Reply-To: <167655.patch.6e629bf17fbe@nixpkgs.nixlore.dev>
+References: <167655@nixpkgs.nixlore.dev> <167655.patch.6e629bf17fbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167672
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167655#discussion_r844955320
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`sage` does not build
+> diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+> @@ -21,6 +22,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-Ngfs15YKLfSBOKju3BzpZFnenB370jId2G1g9Qy1y5w=";
+>    };
+>  
+> +  patches = [
+> +    # Fix indexing statuses in ElasticSearch
+> +    (fetchpatch {
+> +      url = "https://github.com/mastodon/mastodon/pull/17912.patch";
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build nixpkgs#sage`
-2. `ERROR: No matching distribution found for networkx<2.7,>=2.4`
-
-### Expected behavior
-`sage` should build
-
-### Screenshots
-On hydra: https://hydra.nixos.org/build/172309817/nixlog/1
-
-### Additional context
-culprit is 018a61d48cb3bde374e5ec81b1b7d07f66b10152
-> upgrade may break sage, please test the sage build or ping @timokau on upgrade
-
-### Notify maintainers
-@timokau @omasanori @7c6f434c @collares
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.32, NixOS, 22.05 (Quokka), 22.05.20220405.1eaa0a1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - nixpkgs: `/etc/nix/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/167672
+That PR got merged. Could you pull in https://github.com/mastodon/mastodon/commit/ef196c913c77338be5ebb1e02af2f6225f857080 please?
