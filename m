@@ -1,55 +1,62 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud: use tmpfiles to create group-readable home
-Date: Thu, 07 Apr 2022 19:19:35 +0000
-Message-ID: <167762.patch.0a221b22bde6@nixpkgs.nixlore.dev>
-In-Reply-To: <167762@nixpkgs.nixlore.dev>
-References: <167762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cassowary: enable tests
+Date: Thu, 07 Apr 2022 19:22:00 +0000
+Message-ID: <167763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167762/commits/0a221b22bde65409e0422f53c7e2496e44db4d48
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167763
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-users.users.*.createHome makes home only owner-readable.
-This breaks nginx reading static assets from nextcloud's home,
-after a nixos-rebuild that did not restart nextcloud-setup.
+cassowary: enable tests
 
-Closes #112639
+```
+@nix { "action": "setPhase", "phase": "checkPhase" }
+running tests
+=== RUN   TestBoxPlot
+--- PASS: TestBoxPlot (0.03s)
+=== RUN   TestPutCloudwatchMetrics
+--- PASS: TestPutCloudwatchMetrics (0.00s)
+=== RUN   TestValidURL
+--- PASS: TestValidURL (0.00s)
+=== RUN   TestSplitHeaders
+--- PASS: TestSplitHeaders (0.00s)
+=== RUN   TestTLSScheme
+--- PASS: TestTLSScheme (0.00s)
+=== RUN   TestSuffixes
+--- PASS: TestSuffixes (0.00s)
+=== RUN   TestBins
+--- PASS: TestBins (0.00s)
+=== RUN   TestHistOutput
+--- PASS: TestHistOutput (0.03s)
+=== RUN   TestLoadCoordinate
+--- PASS: TestLoadCoordinate (0.00s)
+=== RUN   TestLoadCoordinateURLPaths
+--- PASS: TestLoadCoordinateURLPaths (0.00s)
+=== RUN   TestCoordinateTLSConfig
+--- PASS: TestCoordinateTLSConfig (0.04s)
+=== RUN   TestPromGwPush
+--- PASS: TestPromGwPush (0.00s)
+=== RUN   TestCalcMean
+--- PASS: TestCalcMean (0.00s)
+=== RUN   TestCalcMedian
+--- PASS: TestCalcMedian (0.00s)
+=== RUN   TestCalcVariance
+--- PASS: TestCalcVariance (0.00s)
+=== RUN   TestCalcStdDev
+--- PASS: TestCalcStdDev (0.00s)
+=== RUN   Test95Percentile
+--- PASS: Test95Percentile (0.00s)
+=== RUN   TestFailedRequests
+--- PASS: TestFailedRequests (0.00s)
+PASS
+ok  	github.com/rogerwelin/cassowary/pkg/client	0.100s
+```
 
-(cherry picked from commit 956dab36a3a8691b851186e9579c7c64dd4aaed5)
+Runned on x86_64-linux.
+
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 0416e6242a3e..a344e32d13e7 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -590,6 +590,8 @@ in {
-         timerConfig.Unit = "nextcloud-cron.service";
-       };
- 
-+      systemd.tmpfiles.rules = ["d ${cfg.home} 0750 nextcloud nextcloud"];
-+
-       systemd.services = {
-         # When upgrading the Nextcloud package, Nextcloud can report errors such as
-         # "The files of the app [all apps in /var/lib/nextcloud/apps] were not replaced correctly"
-@@ -711,8 +713,6 @@ in {
-           before = [ "phpfpm-nextcloud.service" ];
-           path = [ occ ];
-           script = ''
--            chmod og+x ${cfg.home}
--
-             ${optionalString (c.dbpassFile != null) ''
-               if [ ! -r "${c.dbpassFile}" ]; then
-                 echo "dbpassFile ${c.dbpassFile} is not readable by nextcloud:nextcloud! Aborting..."
-@@ -805,7 +805,6 @@ in {
-       users.users.nextcloud = {
-         home = "${cfg.home}";
-         group = "nextcloud";
--        createHome = true;
-         isSystemUser = true;
-       };
-       users.groups.nextcloud.members = [ "nextcloud" config.services.nginx.user ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/167763
+base-commit: 216c78db4d10e85b324acca9ac0d1af7f2df2031
