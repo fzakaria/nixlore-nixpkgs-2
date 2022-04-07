@@ -1,53 +1,38 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] libopenmpt: 0.5.11 -> 0.5.17
-Date: Thu, 07 Apr 2022 06:38:03 +0000
-Message-ID: <167647.patch.8d6a49818336@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.typed-ast: 1.4.3 -> 1.5.0
+Date: Thu, 07 Apr 2022 06:38:04 +0000
+Message-ID: <167647.patch.54c22a8bcea4@nixpkgs.nixlore.dev>
 In-Reply-To: <167647@nixpkgs.nixlore.dev>
 References: <167647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167647/commits/8d6a498183360b44943aff8131e1f3db81d172d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167647/commits/54c22a8bcea48253394c207c404db52980dc0afb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit ce410eb2e2054261b66f27302540c4f196621bc8)
 ---
- pkgs/applications/audio/libopenmpt/default.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/typed-ast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/libopenmpt/default.nix b/pkgs/applications/audio/libopenmpt/default.nix
-index b2b5ebecd7e2..5342424285d4 100644
---- a/pkgs/applications/audio/libopenmpt/default.nix
-+++ b/pkgs/applications/audio/libopenmpt/default.nix
-@@ -1,27 +1,17 @@
--{ config, lib, stdenv, fetchurl, fetchpatch, zlib, pkg-config, mpg123, libogg, libvorbis, portaudio, libsndfile, flac
-+{ config, lib, stdenv, fetchurl, zlib, pkg-config, mpg123, libogg, libvorbis, portaudio, libsndfile, flac
- , usePulseAudio ? config.pulseaudio or stdenv.isLinux, libpulseaudio }:
- 
- stdenv.mkDerivation rec {
-   pname = "libopenmpt";
--  version = "0.5.11";
-+  version = "0.5.17";
- 
-   outputs = [ "out" "lib" "dev" ];
- 
-   src = fetchurl {
-     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
--    sha256 = "1c54lldr2imjzhlhq5lvwhj7d5794xm97cby9pznr5wdjjay0sa4";
-+    sha256 = "1hy7kkxyq5662i2drpwra9q1299n1278bfsg9alwlxlpb4vysbhv";
+diff --git a/pkgs/development/python-modules/typed-ast/default.nix b/pkgs/development/python-modules/typed-ast/default.nix
+index d5c190e1c41f..9c7a3c355320 100644
+--- a/pkgs/development/python-modules/typed-ast/default.nix
++++ b/pkgs/development/python-modules/typed-ast/default.nix
+@@ -1,12 +1,12 @@
+ { buildPythonPackage, fetchFromGitHub, lib, pythonOlder, pytest }:
+ buildPythonPackage rec {
+   pname = "typed-ast";
+-  version = "1.4.3";
++  version = "1.5.0";
+   src = fetchFromGitHub {
+     owner = "python";
+     repo = "typed_ast";
+     rev = version;
+-    sha256 = "16mn9snwik5n2ib65sw2xcaqdm02j8ps21zgjxf8kyy7qnx2mx4w";
++    sha256 = "sha256-z3l5gMG1Jp6EI7SnGn5ABVXVBi+bK///iJBqEWn4d+s=";
    };
- 
--  patches = [
--    # Fix pending upstream inclusion for gcc-12 include headers:
--    #  https://github.com/OpenMPT/openmpt/pull/8
--    (fetchpatch {
--      name = "gcc-12.patch";
--      url = "https://github.com/OpenMPT/openmpt/commit/6e7a43190ef2f9ba0b3efc19b9527261b69ec8f7.patch";
--      sha256 = "081m1rf09bbrlg52aihaajmld5dcnwbp6y7zpyik92mm332r330h";
--    })
--  ];
--
-   enableParallelBuilding = true;
- 
-   nativeBuildInputs = [ pkg-config ];
+   # Only works with Python 3.3 and newer;
+   disabled = pythonOlder "3.3";
