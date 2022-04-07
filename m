@@ -1,31 +1,21 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cassowary: enable tests
-Date: Thu, 07 Apr 2022 19:22:01 +0000
-Message-ID: <167763.patch.362c2473e2f1@nixpkgs.nixlore.dev>
-In-Reply-To: <167763@nixpkgs.nixlore.dev>
-References: <167763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sage: post python-unstable/staging-next merge fixes
+Date: Thu, 07 Apr 2022 19:34:24 +0000
+Message-ID: <167679.r935584318@nixpkgs.nixlore.dev>
+In-Reply-To: <167679@nixpkgs.nixlore.dev>
+References: <167679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167763/commits/362c2473e2f111bc04298b78a87aef237c42be90
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167679#pullrequestreview-935584318
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/cassowary/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/cassowary/default.nix b/pkgs/tools/networking/cassowary/default.nix
-index 6280b923ec0c..4e84b858538c 100644
---- a/pkgs/tools/networking/cassowary/default.nix
-+++ b/pkgs/tools/networking/cassowary/default.nix
-@@ -13,8 +13,6 @@ buildGoModule rec {
- 
-   vendorSha256 = "sha256-hGpiL88x2roFEjJJM4CKyt3k66VK1pEnpOwvhDPDp6M=";
- 
--  doCheck = false;
--
-   ldflags = [ "-s" "-w" "-X main.version=${version}" ];
- 
-   meta = with lib; {
+I agree with the consensus that we should avoid adding Sage as a test dependency here and there, at least for now.
+
+I reviewed the suggested changes and upstream patches. I have no objection. Thank you so much, @collares!
+
+Reviewed-by: omasanori <omasanori@users.noreply.github.com>
