@@ -1,15 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qFlipper: 0.8.2 -> 1.0.1
-Date: Thu, 07 Apr 2022 12:42:20 +0000
-Message-ID: <167596.c1091687425@nixpkgs.nixlore.dev>
-In-Reply-To: <167596@nixpkgs.nixlore.dev>
-References: <167596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2022-04-04 -> 2022-04-06
+Date: Thu, 07 Apr 2022 12:46:19 +0000
+Message-ID: <167622.merged.1649335579@nixpkgs.nixlore.dev>
+In-Reply-To: <167622@nixpkgs.nixlore.dev>
+References: <167622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167596#issuecomment-1091687425
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167622
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ty, @SuperSandro2000
+Merged into master as 4da89993ed353d40fa7515f0cfffadc34ebb683c.
