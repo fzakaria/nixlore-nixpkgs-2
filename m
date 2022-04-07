@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.google-cloud-pubsub: 2.11.0 -> 2.12.0
-Date: Thu, 07 Apr 2022 12:40:46 +0000
-Message-ID: <167659.merged.1649335246@nixpkgs.nixlore.dev>
-In-Reply-To: <167659@nixpkgs.nixlore.dev>
-References: <167659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qFlipper: 0.8.2 -> 1.0.1
+Date: Thu, 07 Apr 2022 12:42:20 +0000
+Message-ID: <167596.c1091687425@nixpkgs.nixlore.dev>
+In-Reply-To: <167596@nixpkgs.nixlore.dev>
+References: <167596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167659
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167596#issuecomment-1091687425
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be52550380cd89745639414409c34f488b670a49.
+ty, @SuperSandro2000
