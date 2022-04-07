@@ -1,15 +1,21 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] openssl_1_0_2: drop
-Date: Mon, 04 Apr 2022 15:15:25 +0000
-Message-ID: <150880.merged.1649085325@nixpkgs.nixlore.dev>
-In-Reply-To: <150880@nixpkgs.nixlore.dev>
-References: <150880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] liquibase: add support for Amazon Redshift
+Date: Thu, 07 Apr 2022 17:54:24 +0000
+Message-ID: <150966.c1092030896@nixpkgs.nixlore.dev>
+In-Reply-To: <150966@nixpkgs.nixlore.dev>
+References: <150966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150880
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150966#issuecomment-1092030896
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e1686df5b2f1610f2f04305be9add78762a9a10.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
