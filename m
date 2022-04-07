@@ -1,65 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nebula: enable tests
-Date: Thu, 07 Apr 2022 19:35:43 +0000
-Message-ID: <167764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nebula: enable tests
+Date: Thu, 07 Apr 2022 19:35:44 +0000
+Message-ID: <167764.patch.11a41a4889a8@nixpkgs.nixlore.dev>
+In-Reply-To: <167764@nixpkgs.nixlore.dev>
+References: <167764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167764/commits/11a41a4889a8c56ef14be3b472ae00942b3f5e3f
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nebula: enable tests
-
-```
-@nix { "action": "setPhase", "phase": "checkPhase" }
-running tests
-?   	github.com/slackhq/nebula/cmd/nebula	[no test files]
-=== RUN   Test_caSummary
---- PASS: Test_caSummary (0.00s)
-=== RUN   Test_caHelp
---- PASS: Test_caHelp (0.00s)
-=== RUN   Test_ca
---- PASS: Test_ca (0.00s)
-=== RUN   Test_keygenSummary
---- PASS: Test_keygenSummary (0.00s)
-=== RUN   Test_keygenHelp
---- PASS: Test_keygenHelp (0.00s)
-=== RUN   Test_keygen
---- PASS: Test_keygen (0.00s)
-=== RUN   Test_help
---- PASS: Test_help (0.00s)
-=== RUN   Test_handleError
---- PASS: Test_handleError (0.00s)
-=== RUN   Test_printSummary
---- PASS: Test_printSummary (0.00s)
-=== RUN   Test_printHelp
---- PASS: Test_printHelp (0.00s)
-=== RUN   Test_printCert
---- PASS: Test_printCert (0.00s)
-=== RUN   Test_signSummary
---- PASS: Test_signSummary (0.00s)
-=== RUN   Test_signHelp
---- PASS: Test_signHelp (0.00s)
-=== RUN   Test_signCert
---- PASS: Test_signCert (0.00s)
-=== RUN   Test_verifySummary
---- PASS: Test_verifySummary (0.00s)
-=== RUN   Test_verifyHelp
---- PASS: Test_verifyHelp (0.00s)
-=== RUN   Test_verify
---- PASS: Test_verify (0.00s)
-PASS
-ok  	github.com/slackhq/nebula/cmd/nebula-cert	0.007s
-```
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167764
-base-commit: 216c78db4d10e85b324acca9ac0d1af7f2df2031
+ pkgs/tools/networking/nebula/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/nebula/default.nix b/pkgs/tools/networking/nebula/default.nix
+index 494fb946ea6e..61cb7bd6382d 100644
+--- a/pkgs/tools/networking/nebula/default.nix
++++ b/pkgs/tools/networking/nebula/default.nix
+@@ -13,8 +13,6 @@ buildGoModule rec {
+ 
+   vendorSha256 = "5Yv2t5vdUNCcCo2KAm1xCkRVrt6gIasKHLqH7VVPDuU=";
+ 
+-  doCheck = false;
+-
+   subPackages = [ "cmd/nebula" "cmd/nebula-cert" ];
+ 
+   ldflags = [ "-X main.Build=${version}" ];
