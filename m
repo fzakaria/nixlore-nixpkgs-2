@@ -1,23 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninja: pipe ninja output through cat in hooks
-Date: Tue, 29 Mar 2022 20:58:53 +0000
-Message-ID: <149810.c1082367125@nixpkgs.nixlore.dev>
-In-Reply-To: <149810@nixpkgs.nixlore.dev>
-References: <149810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2: retain libSDL2main.a
+Date: Thu, 07 Apr 2022 15:56:14 +0000
+Message-ID: <149601.c1091909445@nixpkgs.nixlore.dev>
+In-Reply-To: <149601@nixpkgs.nixlore.dev>
+References: <149601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149810#issuecomment-1082367125
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149601#issuecomment-1091909445
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> stdenv does set -o pipefail so this won't affect builds within nix itself
-
-That would explain why I did not see this failing in normal package builds, thanks.
-
-> only in nix-shell. and that's not even limited to ninja.
-
-It is a bit unfortunate, but understandable that `pipefail` is not set in `nix-shell` because this means that it can sometimes be surprising if you rely on the exitcode of any phase.
-
-But ok, then this does not effect this code after all. Thank you for the investigation.
+is there any update on this? i am asking because i wanted to compile a S2 clone, which uses SDL2 and looks for the 'libSDL2main.a' file vla cmake. `withStatic` can be used as workaround, but it requires me to recompile SDL2 on my machine which is really annoying.
