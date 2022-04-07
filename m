@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nodejs: Fix setup-hook addNodePath quoting
-Date: Thu, 07 Apr 2022 06:21:09 +0000
-Message-ID: <164727.merged.1649312469@nixpkgs.nixlore.dev>
-In-Reply-To: <164727@nixpkgs.nixlore.dev>
-References: <164727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-language-server: 1.2.0 -> 1.3.0
+Date: Thu, 07 Apr 2022 08:25:44 +0000
+Message-ID: <164866.merged.1649319944@nixpkgs.nixlore.dev>
+In-Reply-To: <164866@nixpkgs.nixlore.dev>
+References: <164866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164727
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164866
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as f2fd032362cdc07e2c09041edff883b0bdbf3511.
+Merged into master as d861c9c7e6051649a2a85f6666e1ce9e389302bb.
