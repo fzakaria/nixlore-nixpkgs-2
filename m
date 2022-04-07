@@ -1,15 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.11] libarchive: 3.5.2 -> 3.5.3
-Date: Thu, 07 Apr 2022 06:18:27 +0000
-Message-ID: <166955.c1091121984@nixpkgs.nixlore.dev>
-In-Reply-To: <166955@nixpkgs.nixlore.dev>
-References: <166955@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_n8n:_0.170.0_=E2=86=92_0.171.0?=
+Date: Thu, 07 Apr 2022 08:52:50 +0000
+Message-ID: <167021.merged.1649321570@nixpkgs.nixlore.dev>
+In-Reply-To: <167021@nixpkgs.nixlore.dev>
+References: <167021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166955#issuecomment-1091121984
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167021
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully built `libarchive.passthru.tests` on aarch64-linux.
+Merged into master as 2c6bdafd36837e6422d18837ca1c77159be28a5a.
