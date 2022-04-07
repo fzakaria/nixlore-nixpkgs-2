@@ -1,27 +1,15 @@
-From: "ifd3f" <ifd3f@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxd: Add VMs support
-Date: Thu, 07 Apr 2022 14:49:23 +0000
-Message-ID: <166858.rc845228971@nixpkgs.nixlore.dev>
-In-Reply-To: <166858.rc845007821@nixpkgs.nixlore.dev>
-References: <166858@nixpkgs.nixlore.dev> <166858.rc845007821@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 112: kate-21.08.3: 1 advisory [7.8]
+Date: Thu, 07 Apr 2022 14:50:25 +0000
+Message-ID: <166657.closed.1649343025@nixpkgs.nixlore.dev>
+In-Reply-To: <166657@nixpkgs.nixlore.dev>
+References: <166657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166858#discussion_r845228971
-X-GitHub-Login: ifd3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166657
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/lxd/lxd.nix b/pkgs/tools/admin/lxd/lxd.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    installShellCompletion --bash --name lxd go/src/github.com/lxc/lxd/scripts/bash/lxd-client
-> +  '';
-> +
-> +  nativeBuildInputs = [ installShellFiles pkg-config ];
-> +  buildInputs = [ lxc acl libcap dqlite.dev raft-canonical.dev
-> +                  sqlite-replication udev.dev ];
-
-I haven't, but I could.
+Closed.
