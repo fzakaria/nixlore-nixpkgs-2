@@ -1,31 +1,30 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.scrapy: disable network test
-Date: Thu, 07 Apr 2022 06:38:49 +0000
-Message-ID: <167647.patch.c63832035861@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.ansible-runner: disable test that misses an artifact
+Date: Thu, 07 Apr 2022 06:38:50 +0000
+Message-ID: <167647.patch.59825ffb7b1b@nixpkgs.nixlore.dev>
 In-Reply-To: <167647@nixpkgs.nixlore.dev>
 References: <167647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167647/commits/c638320358611b24595fc8e1032cec139d116ba8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167647/commits/59825ffb7b1ba448328864c02d193eff31d3a6b2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ba0d8511a04e8ace1fc21798beda90552311c0e)
 ---
- pkgs/development/python-modules/scrapy/default.nix | 1 +
+ pkgs/development/python-modules/ansible-runner/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
-index dc05f5579817..1ba09d33c967 100644
---- a/pkgs/development/python-modules/scrapy/default.nix
-+++ b/pkgs/development/python-modules/scrapy/default.nix
-@@ -111,6 +111,7 @@ buildPythonPackage rec {
-     "test_custom_loop_asyncio"
-     "test_custom_loop_asyncio_deferred_signal"
-     "FileFeedStoragePreFeedOptionsTest"  # https://github.com/scrapy/scrapy/issues/5157
-+    "test_timeout_download_from_spider_nodata_rcvd"
-     # Fails with AssertionError
-     "test_peek_fifo"
-     "test_peek_one_element"
+diff --git a/pkgs/development/python-modules/ansible-runner/default.nix b/pkgs/development/python-modules/ansible-runner/default.nix
+index a23f668529d1..56dde54f3457 100644
+--- a/pkgs/development/python-modules/ansible-runner/default.nix
++++ b/pkgs/development/python-modules/ansible-runner/default.nix
+@@ -52,6 +52,7 @@ buildPythonPackage rec {
+     "test_callback_plugin_task_args_leak" # requires internet
+     "test_env_accuracy"
+     "test_large_stdout_blob" # times out on slower hardware
++    "test_prepare_env_defaults" # missing artifact
+   ]
+     # test_process_isolation_settings is currently broken on Darwin Catalina
+     # https://github.com/ansible/ansible-runner/issues/413
