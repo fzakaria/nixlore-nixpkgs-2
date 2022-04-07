@@ -1,63 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.19.1 -> 1.20.4
-Date: Thu, 07 Apr 2022 13:55:45 +0000
-Message-ID: <167715.patch.5237e6f3b74d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.19.1 -> 1.20.4
+Date: Thu, 07 Apr 2022 13:58:51 +0000
+Message-ID: <167715.c1091774759@nixpkgs.nixlore.dev>
 In-Reply-To: <167715@nixpkgs.nixlore.dev>
 References: <167715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167715/commits/5237e6f3b74d9da43bb5e2b0fe306d522cc95e9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167715#issuecomment-1091774759
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix     |  6 +++---
- pkgs/development/web/deno/librusty_v8.nix | 10 +++++-----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+Duplicate of #167500
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index fa2fe98f76cc..6e2e499a8e6f 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -17,15 +17,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.19.1";
-+  version = "1.20.4";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-BqwiconG5hn5RPV+hlKu6e6+GjZA4Im/dD+no3IduYw=";
-+    sha256 = "sha256-GMsmgf0LdbO+4hKWMpDQMsmGfWqG5SvOZR9J5y41TvA=";
-   };
--  cargoSha256 = "sha256-q/5AezLQgN7WdGsbHoxX5riJMlxw3cTFhVs5OvCeI5U=";
-+  cargoSha256 = "sha256-IMorX55OYorzSTXUQOGqoHB2pDVtXT8AGpPCMjjX6aE=";
- 
-   # Install completions post-install
-   nativeBuildInputs = [ installShellFiles ];
-diff --git a/pkgs/development/web/deno/librusty_v8.nix b/pkgs/development/web/deno/librusty_v8.nix
-index a1ea206fabdc..d60fdad1b081 100644
---- a/pkgs/development/web/deno/librusty_v8.nix
-+++ b/pkgs/development/web/deno/librusty_v8.nix
-@@ -11,11 +11,11 @@ let
-   };
- in
- fetch_librusty_v8 {
--  version = "0.40.0";
-+  version = "0.41.0";
-   shas = {
--    x86_64-linux = "sha256-VHkopvK6f5lxdFLBywHe0Z+su2g5hgBsLcTxrwFgq0Y=";
--    aarch64-linux = "sha256-awWjziqqUDAl9fcLADUjytLFds1y93y5gZoOtvReL9w=";
--    x86_64-darwin = "sha256-WlRnGiJK3iFgTjNzr25rvmmiPAICPRLaD5hbys7MoJA=";
--    aarch64-darwin = "sha256-zblcAQVwnLQWh85wajg8CalqxycSR+4WGoSC2dnX7jA=";
-+    x86_64-linux = "sha256-f5HWLe1wF6nA+e5SwWd+DwXtYnOrcXI8kLIwdi8scmg=";
-+    aarch64-linux = "sha256-tLCR1CBeM+1vRThsJNtEtKH6iJluxdCfnbCNkQQjNfM=";
-+    x86_64-darwin = "sha256-KVBskUTr1SXL/hm9gnHvGGd3TO3QVESiZy0EYXDwPo0=";
-+    aarch64-darwin = "sha256-KjBO6cgibo98P8n1kiMIT1cJ7Aa6BnQeMku71j4sgZY=";
-   };
- }
+Can someone mark this as draft until #167500 is merged since r-ryantm keeps making this PR
