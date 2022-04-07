@@ -1,47 +1,40 @@
-From: "matrss" <matrss@users.noreply.github.com>
+From: =?utf-8?q?Matthias_Ri=C3=9Fe?= <matthias.risze@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cdo: 1.9.10 -> 2.0.5 and add eccodes dependency for GRIB files
-Date: Thu, 07 Apr 2022 17:32:52 +0000
-Message-ID: <167743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cdo: 1.9.10 -> 2.0.5
+Date: Thu, 07 Apr 2022 17:32:53 +0000
+Message-ID: <167743.patch.f1ef5784626c@nixpkgs.nixlore.dev>
+In-Reply-To: <167743@nixpkgs.nixlore.dev>
+References: <167743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167743/commits/f1ef5784626c56cff3b6b006d1fd7c4c63079156
 X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Latest changelog: https://code.mpimet.mpg.de/news/521
-
-Some versions are skipped, more changelogs can be found here: https://code.mpimet.mpg.de/projects/cdo/news
-
-The second commit adds eccodes as a dependency because it is needed for GRIB files.
-This makes the package comply with its longDescription, which explicitly mentions GRIB 1/2.
-I am not sure if this should be a separate PR, but it is such a small change that I decided against that.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167743
-base-commit: 2bc410afc423de1fd7ce1d84da9f294eee866b3f
+ pkgs/development/libraries/cdo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/cdo/default.nix b/pkgs/development/libraries/cdo/default.nix
+index d13305d10b9e..6b87aa75e746 100644
+--- a/pkgs/development/libraries/cdo/default.nix
++++ b/pkgs/development/libraries/cdo/default.nix
+@@ -9,14 +9,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cdo";
+-  version = "1.9.10";
++  version = "2.0.5";
+ 
+   # Dependencies
+   buildInputs = [ curl netcdf hdf5 ];
+ 
+   src = fetchurl {
+-    url = "https://code.mpimet.mpg.de/attachments/download/24638/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-zDnIm7tIHXs5RaBsVqhJIEcjX0asNjxPDZgPzN3mZ34=";
++    url = "https://code.mpimet.mpg.de/attachments/download/26823/${pname}-${version}.tar.gz";
++    sha256 = "sha256-7e678cOxofDGQtrmvIx2JODFS6vkYQZNxcfaykpbDc4=";
+   };
+ 
+  # Configure phase
