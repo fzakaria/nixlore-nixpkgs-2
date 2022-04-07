@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Garmelon" <Garmelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harvid: 0.8.3 -> 0.9.0
-Date: Wed, 06 Apr 2022 23:10:33 +0000
-Message-ID: <167222.merged.1649286633@nixpkgs.nixlore.dev>
-In-Reply-To: <167222@nixpkgs.nixlore.dev>
-References: <167222@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild fails on Raspberry Pi 3 B
+Date: Thu, 07 Apr 2022 00:52:21 +0000
+Message-ID: <167181.c1090968653@nixpkgs.nixlore.dev>
+In-Reply-To: <167181@nixpkgs.nixlore.dev>
+References: <167181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167222
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167181#issuecomment-1090968653
+X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcc298accfd63df752cff7f554698a585d26babb.
+Can you also switch to 21.11, upgrade and then rebuild consistently in the new configuration?
+
+At the moment, it seems to me that the segfault triggers randomly (based on the configuration — when it triggers, it won't go away) since the same image both worked and didn't work for me earlier.
