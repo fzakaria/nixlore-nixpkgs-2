@@ -1,41 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxd: Add VMs support
-Date: Thu, 07 Apr 2022 11:08:51 +0000
-Message-ID: <166858.rc845007821@nixpkgs.nixlore.dev>
-In-Reply-To: <166858@nixpkgs.nixlore.dev>
-References: <166858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glsl-language-server: init at 0.3.7
+Date: Thu, 07 Apr 2022 11:33:58 +0000
+Message-ID: <166796.c1091625563@nixpkgs.nixlore.dev>
+In-Reply-To: <166796@nixpkgs.nixlore.dev>
+References: <166796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166858#discussion_r845007821
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166796#issuecomment-1091625563
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/lxd/lxd.nix b/pkgs/tools/admin/lxd/lxd.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    installShellCompletion --bash --name lxd go/src/github.com/lxc/lxd/scripts/bash/lxd-client
-> +  '';
-> +
-> +  nativeBuildInputs = [ installShellFiles pkg-config ];
-> +  buildInputs = [ lxc acl libcap dqlite.dev raft-canonical.dev
-> +                  sqlite-replication udev.dev ];
+With my latest commit I replaced most of the libraries in `externals/` with packages from nixpkgs.
+For `fmt`, `lohmann_json` & `glslang` this only uses the sources (e.g. `fmt.src`) and thus recompiles these libraries.
+I'm not sure how to avoid this, or if it's even feasible. I'm not very familiar with the C ecosystem, including cmake. If anyone has an idea, please share or feel free to create a new PR.
 
-```suggestion
-  nativeBuildInputs = [ installShellFiles pkg-config ];
+Also, I wasn't able to package `mongoose` yet, so that's still using the git submodule for the moment.
 
-  buildInputs = [
-    lxc
-    acl
-    libcap
-    dqlite.dev
-    raft-canonical.dev
-    sqlite-replication
-    udev.dev
-  ];
-```
-
-Did you check if we still need `.dev`?
+I've also tested the language server's functionality now with `neovim` & `nvim-lspconfig`.
