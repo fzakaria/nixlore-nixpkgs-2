@@ -1,18 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium coredump on wayland screenshare
-Date: Thu, 07 Apr 2022 19:46:59 +0000
-Message-ID: <167526.c1092137000@nixpkgs.nixlore.dev>
-In-Reply-To: <167526@nixpkgs.nixlore.dev>
-References: <167526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twisted: Patch HTTP request smuggling issue
+Date: Thu, 07 Apr 2022 20:05:58 +0000
+Message-ID: <167415.r935618632@nixpkgs.nixlore.dev>
+In-Reply-To: <167415@nixpkgs.nixlore.dev>
+References: <167415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167526#issuecomment-1092137000
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167415#pullrequestreview-935618632
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please don't close this issue.
+Changes requested.
 
-Sure, we can leave it open. We should mention it in the other issue though (I just did that) for better visibility.
-Now we need someone with time and motivation to handle this issue (analyzing the issue, searching for upstream issues, etc. and eventually someone needs to submit a fix).
+Note the conditional `patchPhase` means the build only tries to apply this on non-linux, where it appears to not apply due to missing `src/twisted/web/newsfragments` files.
