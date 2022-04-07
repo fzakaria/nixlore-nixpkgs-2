@@ -1,48 +1,17 @@
-From: "msackman" <msackman@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter 2.10.1 : non functioning `flutter devices`
-Date: Thu, 07 Apr 2022 16:52:58 +0000
-Message-ID: <167735.c1091979471@nixpkgs.nixlore.dev>
-In-Reply-To: <167735@nixpkgs.nixlore.dev>
-References: <167735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elmPackages.elm-format: build using hspec-tasty 1.1.6, hspec-golden 0.1.0.3
+Date: Thu, 07 Apr 2022 16:53:24 +0000
+Message-ID: <167642.c1091979785@nixpkgs.nixlore.dev>
+In-Reply-To: <167642@nixpkgs.nixlore.dev>
+References: <167642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167735#issuecomment-1091979471
-X-GitHub-Login: msackman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167642#issuecomment-1091979785
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My `shell.nix` looks like this:
-```nix
-{ pkgs ? import <nixpkgs> {}, pkgsUnstable ? import <nixos-unstable> { } }:
+@maralorn I don't think we should put more burden on haskell maintainers. We can take care of breakages if they occur.
 
-let
-  android-nixpkgs = pkgs.callPackage <android-nixpkgs> { };
-
-  android-sdk = android-nixpkgs.sdk (sdkPkgs: with sdkPkgs; [
-    cmdline-tools-latest
-    build-tools-32-0-0
-    build-tools-31-0-0
-    build-tools-30-0-3
-    platform-tools
-    platforms-android-31
-    platforms-android-30
-    system-images-android-30-default-x86-64
-    emulator
-  ]);
-
-in
-pkgs.mkShell {
-  CHROME_EXECUTABLE = "${pkgs.google-chrome}/bin/google-chrome-stable";
-  FLUTTER_SDK = "${pkgsUnstable.flutter.unwrapped}";
-
-  buildInputs = [
-    pkgsUnstable.android-studio
-    pkgsUnstable.flutter
-    pkgsUnstable.flutter.dart
-    pkgsUnstable.jdk11_headless
-    pkgsUnstable.nodePackages.firebase-tools
-    android-sdk
-  ];
-}
-```
+It also seems changes in this PR are related to fixes to 4 packages in total. Commit message will need to change. Anyway more important question for me is if we should be putting elm specific overrides into Haskell set in first place. We can do all of this in `elmPackages` scope.
