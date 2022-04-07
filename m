@@ -1,45 +1,34 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.hacking: disable only failing tests instead of test group
-Date: Thu, 07 Apr 2022 06:38:43 +0000
-Message-ID: <167647.patch.a9903c6b4b88@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.nilearn: unbreak tests
+Date: Thu, 07 Apr 2022 06:38:44 +0000
+Message-ID: <167647.patch.6749151567c6@nixpkgs.nixlore.dev>
 In-Reply-To: <167647@nixpkgs.nixlore.dev>
 References: <167647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167647/commits/a9903c6b4b88e28290ce9c50ad605bfcb2e7060b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167647/commits/6749151567c654c5261f1a89b5d0f5b51a9c0cdb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b89c8bcc73da156f012ad1438b4add08180818ac)
----
- pkgs/development/python-modules/hacking/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Only recurse into `nilearn/`, not e.g. `examples/`,
+which triggers (non-mocked) data downloads.
 
-diff --git a/pkgs/development/python-modules/hacking/default.nix b/pkgs/development/python-modules/hacking/default.nix
-index 44a7a2deb75b..ad7d4a9def73 100644
---- a/pkgs/development/python-modules/hacking/default.nix
-+++ b/pkgs/development/python-modules/hacking/default.nix
-@@ -20,6 +20,10 @@ buildPythonPackage rec {
-   postPatch = ''
-     substituteInPlace requirements.txt \
-       --replace "flake8<3.9.0,>=3.8.0" "flake8"
-+    substituteInPlace hacking/checks/python23.py \
-+      --replace 'H236: class Foo(object):\n    __metaclass__ = \' 'Okay: class Foo(object):\n    __metaclass__ = \'
-+    substituteInPlace hacking/checks/except_checks.py \
-+      --replace 'H201: except:' 'Okay: except:'
-   '';
+(cherry picked from commit fa83ed462a9bb38939d2676403e5cdfa1438d193)
+---
+ pkgs/development/python-modules/nilearn/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
+index 41f84dbb6679..c79ea52f558c 100644
+--- a/pkgs/development/python-modules/nilearn/default.nix
++++ b/pkgs/development/python-modules/nilearn/default.nix
+@@ -12,6 +12,7 @@ buildPythonPackage rec {
  
-   nativeBuildInputs = [ pbr ];
-@@ -35,9 +39,7 @@ buildPythonPackage rec {
-   ];
+   checkInputs = [ pytestCheckHook ];
+   disabledTests = [ "test_clean_confounds" ];  # https://github.com/nilearn/nilearn/issues/2608
++  pytestFlagsArray = [ "nilearn" ];
  
-   checkPhase = ''
--    stestr run -e <(echo "
--      hacking.tests.test_doctest.HackingTestCase.test_flake8
--    ")
-+    stestr run
-   '';
- 
-   pythonImportsCheck = [ "hacking" ];
+   propagatedBuildInputs = [
+     joblib
