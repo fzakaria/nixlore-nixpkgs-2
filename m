@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos-unstable_blocked_on_evaluation_error_=E2=80=9Cerror:_?= =?utf-8?q?unexpected_EOF_reading_a_line=E2=80=9D?=
-Date: Thu, 07 Apr 2022 09:12:56 +0000
-Message-ID: <162317.closed.1649322776@nixpkgs.nixlore.dev>
-In-Reply-To: <162317@nixpkgs.nixlore.dev>
-References: <162317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] python3Packages.hydra: exclude failing Python versions
+Date: Thu, 07 Apr 2022 09:21:59 +0000
+Message-ID: <162234.c1091411373@nixpkgs.nixlore.dev>
+In-Reply-To: <162234@nixpkgs.nixlore.dev>
+References: <162234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162317
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162234#issuecomment-1091411373
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ok, "fixed" for 3.7 and 3.8 on x86_64 and aarch64, disable for unsupported 3.10.
