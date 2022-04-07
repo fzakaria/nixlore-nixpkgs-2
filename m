@@ -1,41 +1,69 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faustlive: 2.5.5 -> 2.5.8
-Date: Thu, 07 Apr 2022 17:42:03 +0000
-Message-ID: <167747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faustlive: 2.5.5 -> 2.5.8
+Date: Thu, 07 Apr 2022 17:42:04 +0000
+Message-ID: <167747.patch.14631945b2c3@nixpkgs.nixlore.dev>
+In-Reply-To: <167747@nixpkgs.nixlore.dev>
+References: <167747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167747/commits/14631945b2c3e3dc791dc5bc0f93f5773841debd
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tested with https://github.com/NixOS/nixpkgs/pull/167746, might depend on it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167747
-base-commit: 5b53eb91e8023d9906ef4296a78b95133c4644fd
+ pkgs/applications/audio/faust/faustlive.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/audio/faust/faustlive.nix b/pkgs/applications/audio/faust/faustlive.nix
+index 46d63c84314b..38d3bafdea6a 100644
+--- a/pkgs/applications/audio/faust/faustlive.nix
++++ b/pkgs/applications/audio/faust/faustlive.nix
+@@ -1,37 +1,34 @@
+ { lib, stdenv, fetchFromGitHub
+ , llvm_10, qt5, qrencode, libmicrohttpd, libjack2, alsa-lib, faust, curl
+-, bc, coreutils, which, libsndfile, pkg-config, libxcb
++, bc, coreutils, which, libsndfile, flac, libogg, libvorbis, libopus, pkg-config, libxcb, cmake, gnutls, libtasn1, p11-kit
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "faustlive";
+-  version = "2.5.5";
++  version = "2.5.8";
+   src = fetchFromGitHub {
+     owner = "grame-cncm";
+     repo = "faustlive";
+     rev = version;
+-    sha256 = "0qbn05nq170ckycwalkk5fppklc4g457mapr7p7ryrhc1hwzffm9";
++    sha256 = "sha256-dt5YlvaCZ6JiNGPwVXPrKzVGWxnhdyP4lnKgck7ZSF8=";
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ pkg-config qt5.wrapQtAppsHook ];
++  nativeBuildInputs = [ pkg-config qt5.wrapQtAppsHook cmake ];
+ 
+   buildInputs = [
+     llvm_10 qt5.qtbase qrencode libmicrohttpd libjack2 alsa-lib faust curl
+-    bc coreutils which libsndfile libxcb
++    bc coreutils which libsndfile flac libogg libvorbis libopus libxcb gnutls libtasn1 p11-kit
+   ];
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
+-  postPatch = "cd Build";
+-
+-  installPhase = ''
+-    install -d "$out/bin"
+-    install -d "$out/share/applications"
+-    install FaustLive/FaustLive "$out/bin"
+-    install rsrc/FaustLive.desktop "$out/share/applications"
++  postInstall = ''
++    wrapProgram $out/bin/FaustLive --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libmicrohttpd libsndfile faust llvm_10 ]}"
+   '';
+ 
++  postPatch = "cd Build";
++
+   meta = with lib; {
+     description = "A standalone just-in-time Faust compiler";
+     longDescription = ''
