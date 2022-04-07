@@ -1,43 +1,62 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scala-cli: 0.1.2 -> 0.1.3
-Date: Thu, 07 Apr 2022 11:14:03 +0000
-Message-ID: <167689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scala-cli: 0.1.2 -> 0.1.3
+Date: Thu, 07 Apr 2022 11:14:04 +0000
+Message-ID: <167689.patch.eed1123ed1d1@nixpkgs.nixlore.dev>
+In-Reply-To: <167689@nixpkgs.nixlore.dev>
+References: <167689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167689/commits/eed1123ed1d174cb57cbcf2e6485b22d9e514ded
 X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/VirtusLab/scala-cli/releases/tag/v0.1.3
-
-https://github.com/VirtusLab/scala-cli/compare/v0.1.2...v0.1.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167689
-base-commit: b1a8ce20dd88b9d10cf4e6568252054785a60b17
+ .../tools/build-managers/scala-cli/default.nix      | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
+index c045944b7737..81859bcb7995 100644
+--- a/pkgs/development/tools/build-managers/scala-cli/default.nix
++++ b/pkgs/development/tools/build-managers/scala-cli/default.nix
+@@ -1,22 +1,23 @@
+ { stdenv, coreutils, lib, installShellFiles, zlib, autoPatchelfHook, fetchurl }:
+ 
+ let
+-  version = "0.1.2";
++  version = "0.1.3";
+   assets = {
+     x86_64-darwin = {
+       asset = "scala-cli-x86_64-apple-darwin.gz";
+-      sha256 = "10453af2kz10k9vmcgdwpk10z36cnblnj6l09wkqngxwx9vxbf9q";
++      sha256 = "UlDF2Eaaet62zZV0z6XOZvg/YeB//AXPDni8h3Wc6rw=";
+     };
+     x86_64-linux = {
+       asset = "scala-cli-x86_64-pc-linux.gz";
+-      sha256 = "0720c4s717hcssp4b3x295rhgac4ifjr95zn45bm1n70jr3xqzyj";
++      sha256 = "086fi7ma4j9xy6gs0k7i06ql8ranjkjlrir2860q74kinfisk79a";
+     };
+   };
+ in
+ stdenv.mkDerivation {
+   pname = "scala-cli";
+   inherit version;
+-  nativeBuildInputs = [ autoPatchelfHook installShellFiles ];
++  nativeBuildInputs = [ installShellFiles ]
++    ++ lib.optional stdenv.isLinux autoPatchelfHook;
+   buildInputs = [ coreutils zlib stdenv.cc.cc ];
+   src =
+     let
+@@ -42,9 +43,9 @@ stdenv.mkDerivation {
+   # We need to call autopatchelf before generating completions
+   dontAutoPatchelf = true;
+ 
+-  postFixup = ''
++  postFixup = lib.optionalString stdenv.isLinux ''
+     autoPatchelf $out
+-
++  '' + ''
+     # hack to ensure the completion function looks right
+     # as $0 is used to generate the compdef directive
+     PATH="$out/bin:$PATH"
