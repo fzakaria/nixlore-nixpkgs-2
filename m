@@ -1,51 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.myjwt: disable on older Python releases
+Subject: [PATCH 1/1] python310Packages.pre-commit-hooks: 4.1.0 -> 4.2.0
 Date: Thu, 07 Apr 2022 17:00:07 +0000
-Message-ID: <167738.patch.e54fe8f21743@nixpkgs.nixlore.dev>
-In-Reply-To: <167738@nixpkgs.nixlore.dev>
-References: <167738@nixpkgs.nixlore.dev>
+Message-ID: <167739.patch.982e21f69eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <167739@nixpkgs.nixlore.dev>
+References: <167739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167738/commits/e54fe8f21743808ae71cd52f8cd471019b4b3046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167739/commits/982e21f69eb9542d91eb53d02b0d4caf3bdd9018
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/myjwt/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../development/python-modules/pre-commit-hooks/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/myjwt/default.nix b/pkgs/development/python-modules/myjwt/default.nix
-index ca3e4fa1cb48..3c21c2c8106f 100644
---- a/pkgs/development/python-modules/myjwt/default.nix
-+++ b/pkgs/development/python-modules/myjwt/default.nix
-@@ -10,6 +10,7 @@
- , pyperclip
- , pytest-mock
- , pytestCheckHook
-+, pythonOlder
- , questionary
- , requests
- , requests-mock
-@@ -18,6 +19,9 @@
+diff --git a/pkgs/development/python-modules/pre-commit-hooks/default.nix b/pkgs/development/python-modules/pre-commit-hooks/default.nix
+index eae35b5bac6d..db598b368c5b 100644
+--- a/pkgs/development/python-modules/pre-commit-hooks/default.nix
++++ b/pkgs/development/python-modules/pre-commit-hooks/default.nix
+@@ -11,7 +11,7 @@
+ 
  buildPythonPackage rec {
-   pname = "myjwt";
-   version = "1.6.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+   pname = "pre-commit-hooks";
+-  version = "4.1.0";
++  version = "4.2.0";
+   format = "setuptools";
  
+   disabled = pythonOlder "3.6";
+@@ -19,8 +19,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "mBouamama";
-@@ -48,7 +52,9 @@ buildPythonPackage rec {
-     sed -i -e "s/==[0-9.]*//" requirements.txt
-   '';
+     owner = "pre-commit";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-nxJp7LkCUkJj77RCeWedBusue3x0lZYatSidbueZqfo=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-jSu4LutEgpeAbCgSHgk6VXQKLZo00T3TrQVZxsNU1co=";
+   };
  
--  pythonImportsCheck = [ "myjwt" ];
-+  pythonImportsCheck = [
-+    "myjwt"
-+  ];
- 
-   meta = with lib; {
-     description = "CLI tool for testing vulnerabilities of JSON Web Tokens (JWT)";
+   propagatedBuildInputs = [
