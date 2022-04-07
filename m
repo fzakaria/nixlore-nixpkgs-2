@@ -1,33 +1,29 @@
-From: "Raymen Scholten" <raymenscholten@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Move libunwind to buildInputs
-Date: Thu, 07 Apr 2022 18:04:54 +0000
-Message-ID: <167749.patch.4ed91442a1d8@nixpkgs.nixlore.dev>
-In-Reply-To: <167749@nixpkgs.nixlore.dev>
-References: <167749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findomain: 7.2.0 -> 8.0.0
+Date: Thu, 07 Apr 2022 18:05:49 +0000
+Message-ID: <167737.r935489837@nixpkgs.nixlore.dev>
+In-Reply-To: <167737@nixpkgs.nixlore.dev>
+References: <167737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167749/commits/4ed91442a1d81cf051bb76440a0daf10aad42bfc
-X-GitHub-Login: raymens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167737#pullrequestreview-935489837
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/stellar-core/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/blockchains/stellar-core/default.nix b/pkgs/applications/blockchains/stellar-core/default.nix
-index 10cc5622566e..f89ad0eb7800 100644
---- a/pkgs/applications/blockchains/stellar-core/default.nix
-+++ b/pkgs/applications/blockchains/stellar-core/default.nix
-@@ -13,7 +13,9 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ automake autoconf git libtool pkg-config ripgrep libunwind ];
-+  nativeBuildInputs = [ automake autoconf git libtool pkg-config ripgrep ];
-+
-+  buildInputs = [ libunwind ];
- 
-   propagatedBuildInputs = [ bison flex postgresql ];
- 
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/167737#issuecomment-1092050498)
+- [ ] all depending packages build
+- [x] tested on x86_64
+```bash
+..ew/pr-167737]$ ./results/findomain/bin/findomain 
+Findomain 8.0.0
+Eduard Tolosa <edu4rdshl@protonmail.com>
+The fastest and cross-platform subdomain enumerator, do not waste your time.
+[...]
+```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
