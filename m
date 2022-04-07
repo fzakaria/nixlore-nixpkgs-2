@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: electron,google-chrome: Ozone/Wayland is broken
-Date: Thu, 07 Apr 2022 05:33:19 +0000
-Message-ID: <158175.c1091098428@nixpkgs.nixlore.dev>
-In-Reply-To: <158175@nixpkgs.nixlore.dev>
-References: <158175@nixpkgs.nixlore.dev>
+Subject: Re: Update ventoy to 1.0.65
+Date: Thu, 07 Apr 2022 16:50:07 +0000
+Message-ID: <158264.closed.1649350207@nixpkgs.nixlore.dev>
+In-Reply-To: <158264@nixpkgs.nixlore.dev>
+References: <158264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158175#issuecomment-1091098428
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158264
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we can't patch the official release with our own electron?
+Closed.
