@@ -1,42 +1,41 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.robomachine: fix by using pyparsing_2
-Date: Thu, 07 Apr 2022 10:28:46 +0000
-Message-ID: <167678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages: add pyparsing_2
+Date: Thu, 07 Apr 2022 10:28:47 +0000
+Message-ID: <167678.patch.b53fe9589f13@nixpkgs.nixlore.dev>
+In-Reply-To: <167678@nixpkgs.nixlore.dev>
+References: <167678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167678/commits/b53fe9589f1325c4f95d2c02556bbfdab87d6cd2
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-RoboMachine tests broke, this fixes it by using pyparsing_2 intead of default pyparsing (3.x).
-
-Upstream issue: https://github.com/mkorpela/RoboMachine/issues/28
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Needed for RoboMachine
+(https://github.com/mkorpela/RoboMachine/issues/28).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167678
-base-commit: e348744098e2269bb802c7b7d772854daf79bba0
+ pkgs/top-level/python-packages.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c4e8713119fd..aeeccc0f08c9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7465,6 +7465,16 @@ in {
+ 
+   pyparsing = callPackage ../development/python-modules/pyparsing { };
+ 
++  pyparsing_2 = self.pyparsing.overridePythonAttrs (old: rec {
++    version = "2.4.7";
++    src = pkgs.fetchFromGitHub {
++      owner = "pyparsing";
++      repo = "pyparsing";
++      rev = "pyparsing_${version}";
++      sha256 = "14pfy80q2flgzjcx8jkracvnxxnr59kjzp3kdm5nh232gk1v6g6h";
++    };
++  });
++
+   pyparted = callPackage ../development/python-modules/pyparted { };
+ 
+   pypass = callPackage ../development/python-modules/pypass { };
