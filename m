@@ -1,42 +1,19 @@
-From: "tim-tx" <tim-tx@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dendrite: 0.7.0 -> 0.8.1
-Date: Thu, 07 Apr 2022 15:58:38 +0000
-Message-ID: <167731.patch.71075041d49d@nixpkgs.nixlore.dev>
-In-Reply-To: <167731@nixpkgs.nixlore.dev>
-References: <167731@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.gnome-nettool:_3.8.1_=E2=86=92_42.0?=
+Date: Thu, 07 Apr 2022 16:00:19 +0000
+Message-ID: <167725.c1091913328@nixpkgs.nixlore.dev>
+In-Reply-To: <167725@nixpkgs.nixlore.dev>
+References: <167725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167731/commits/71075041d49d763d3d405f0555382f6e68b18109
-X-GitHub-Login: tim-tx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167725#issuecomment-1091913328
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dendrite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 167725` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
-index c17c301421fd..82c6d4ba3e6e 100644
---- a/pkgs/servers/dendrite/default.nix
-+++ b/pkgs/servers/dendrite/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "matrix-dendrite";
--  version = "0.7.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "dendrite";
-     rev = "v${version}";
--    sha256 = "sha256-R0xGsngNk8osBh3vRUeYxmEgbbNa+wKOihRjOU40D48=";
-+    sha256 = "sha256-cEqedl6iVt/HZEh1zeEcqby8gfJEcqIDEQnPewyErMI=";
-   };
- 
--  vendorSha256 = "sha256-0Y/RVRWZ0osU/kEcf+Y8TH8K2rmxFmQSqMMNHoRIugo=";
-+  vendorSha256 = "sha256-nQx+PyjRvECeIerZ9jq7YMTSS8LfohY7NgK8DklREQQ=";
- 
-   passthru.tests = {
-     inherit (nixosTests) dendrite;
+  1 package built:
+
+- gnome.gnome-nettool
