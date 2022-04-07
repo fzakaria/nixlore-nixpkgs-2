@@ -1,40 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gzip: 1.11 -> 1.12
-Date: Thu, 07 Apr 2022 22:39:40 +0000
-Message-ID: <167784.patch.c4d4de89ddac@nixpkgs.nixlore.dev>
-In-Reply-To: <167784@nixpkgs.nixlore.dev>
-References: <167784@nixpkgs.nixlore.dev>
+Subject: Re: qtbase no longer builds on x86_64-darwin with zlib 1.2.12
+Date: Thu, 07 Apr 2022 22:41:24 +0000
+Message-ID: <167708.c1092275350@nixpkgs.nixlore.dev>
+In-Reply-To: <167708@nixpkgs.nixlore.dev>
+References: <167708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167784/commits/c4d4de89ddac3e11f4c0e4b3c9f6bd074796cbb3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167708#issuecomment-1092275350
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://savannah.gnu.org/forum/forum.php?forum_id=10157
-https://git.savannah.gnu.org/cgit/gzip.git/commit/?id=dc9740df61e575e8c3148b7bd3c147a81ea00c7c
+> Is it possible to use nixos-unstable with home-manager in a non nixOS distro? If it is, I had no idea.
 
-Fixes: CVE-2022-1271
----
- pkgs/tools/compression/gzip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
-index 8bec5b481c90..bd28ca63e80a 100644
---- a/pkgs/tools/compression/gzip/default.nix
-+++ b/pkgs/tools/compression/gzip/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gzip";
--  version = "1.11";
-+  version = "1.12";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gzip/${pname}-${version}.tar.xz";
--    sha256 = "01vrly90rvc98af6rcmrb3gwv1l6pylasvsdka23dffwizb9b6lv";
-+    sha256 = "sha256-zl4D5Rn2N+H4FAEazjXE+HszwLur7sNbr1+9NHnpGVY=";
-   };
- 
-   outputs = [ "out" "man" "info" ];
+I use `nixos-unstable` (along with `nixos-21.11`) on macOS, so presumably yes. The branch isn’t NixOS-specific. It’s just what criteria are used to advance the branch (so sometimes things are broken on Darwin IME).
