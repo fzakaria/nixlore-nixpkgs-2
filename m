@@ -1,38 +1,94 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dex-oidc: 2.31.0 -> 2.31.1
-Date: Thu, 07 Apr 2022 14:06:47 +0000
-Message-ID: <167716.patch.021be8c614be@nixpkgs.nixlore.dev>
-In-Reply-To: <167716@nixpkgs.nixlore.dev>
-References: <167716@nixpkgs.nixlore.dev>
+Subject: golint package doesn't build
+Date: Thu, 07 Apr 2022 14:14:09 +0000
+Message-ID: <167717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167716/commits/021be8c614be53579959081d0e214292449d4fd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167717
+X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The `golint` package from `nixos-unstable` doesn't build
 
-diff --git a/pkgs/servers/dex/default.nix b/pkgs/servers/dex/default.nix
-index c93f7316301b..92cf4cd66588 100644
---- a/pkgs/servers/dex/default.nix
-+++ b/pkgs/servers/dex/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dex";
--  version = "2.31.0";
-+  version = "2.31.1";
- 
-   src = fetchFromGitHub {
-     owner = "dexidp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-tr7rs2ymHpMEtNwvLhgEzp94wO/k/oY814NS0N4ONsg=";
-+    sha256 = "sha256-4BmZpN3k1qDYLdkXm4AX73bX5hBiyLv0nVKYVwD/HCM=";
-   };
- 
-   vendorSha256 = "sha256-l+/qjYokg5zHAFkKxtkdX49HqVW6kfz7OHqs6SRKDYg=";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-env -iA nixos.golint` for instance
+2. 
+```console
+% nix-env -iA nixos.golint
+installing 'lint-20201208-83fdc39'
+this derivation will be built:
+  /nix/store/dsz5l71bnidizizf1isqrs8xcnz4fcwv-lint-20201208-83fdc39.drv
+building '/nix/store/dsz5l71bnidizizf1isqrs8xcnz4fcwv-lint-20201208-83fdc39.drv'...
+unpacking sources
+unpacking source archive /nix/store/3w2lkbbqj11364g84y72pgy6svcp7dzg-lint-83fdc39
+source root is lint-83fdc39
+patching sources
+configuring
+building
+Building subPackage .
+golang.org/x/tools/go/ast/astutil
+golang.org/x/tools/go/internal/gcimporter
+golang.org/x/tools/go/gcexportdata
+golang.org/x/lint
+Building subPackage ./golint
+golang.org/x/lint/golint
+running tests
+=== RUN   TestAll
+--- PASS: TestAll (0.14s)
+=== RUN   TestLine
+--- PASS: TestLine (0.00s)
+=== RUN   TestLintName
+--- PASS: TestLintName (0.00s)
+=== RUN   TestExportedType
+--- PASS: TestExportedType (0.00s)
+=== RUN   TestIsGenerated
+--- PASS: TestIsGenerated (0.00s)
+PASS
+ok      golang.org/x/lint       0.149s
+found packages pkg (4.go) and foo (blank-import-lib.go) in /build/lint-83fdc39/testdata
+testdata/errorf-custom.go:9:2: cannot find package "." in:
+        /build/lint-83fdc39/vendor/github.com/pkg/errors
+error: builder for '/nix/store/dsz5l71bnidizizf1isqrs8xcnz4fcwv-lint-20201208-83fdc39.drv' failed with exit code 1;
+       last 10 log lines:
+       > --- PASS: TestLintName (0.00s)
+       > === RUN   TestExportedType
+       > --- PASS: TestExportedType (0.00s)
+       > === RUN   TestIsGenerated
+       > --- PASS: TestIsGenerated (0.00s)
+       > PASS
+       > ok   golang.org/x/lint       0.149s
+       > found packages pkg (4.go) and foo (blank-import-lib.go) in /build/lint-83fdc39/testdata
+       > testdata/errorf-custom.go:9:2: cannot find package "." in:
+       >    /build/lint-83fdc39/vendor/github.com/pkg/errors
+       For full logs, run 'nix log /nix/store/dsz5l71bnidizizf1isqrs8xcnz4fcwv-lint-20201208-83fdc39.drv'.
+```
+
+### Expected behavior
+package builds
+
+### Additional context
+Happens also when installed as a dependency of some other packages via Home Manager.
+
+### Notify maintainers
+@jhillyerd 
+@tomberek
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.1, NixOS, 22.05 (Quokka), 22.05pre367572.b6966d911da`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(miky): `"home-manager, nixos"`
+ - channels(root): `"nixos, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/167717
