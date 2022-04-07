@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadowsocks-rust: 1.13.5 -> 1.14.2
-Date: Thu, 07 Apr 2022 06:14:02 +0000
-Message-ID: <167566.merged.1649312042@nixpkgs.nixlore.dev>
-In-Reply-To: <167566@nixpkgs.nixlore.dev>
-References: <167566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-21.11] zlib: fix cross-compilation not producing shared libraries
+Date: Thu, 07 Apr 2022 06:14:10 +0000
+Message-ID: <167587.c1091119445@nixpkgs.nixlore.dev>
+In-Reply-To: <167587@nixpkgs.nixlore.dev>
+References: <167587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167566
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167587#issuecomment-1091119445
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 695ce46c3556b2500eda1aadf8abfe5ecb4d5deb.
+Closing in favor of automatically created backport pr
