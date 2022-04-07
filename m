@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] docs: expand explanation of patchShebangs hook
-Date: Thu, 07 Apr 2022 15:09:29 +0000
-Message-ID: <121015.rc845251916@nixpkgs.nixlore.dev>
-In-Reply-To: <121015.patch.b7b86c4f548d@nixpkgs.nixlore.dev>
-References: <121015@nixpkgs.nixlore.dev> <121015.patch.b7b86c4f548d@nixpkgs.nixlore.dev>
+Date: Thu, 07 Apr 2022 23:23:23 +0000
+Message-ID: <121015.rc845627767@nixpkgs.nixlore.dev>
+In-Reply-To: <121015.rc845251916@nixpkgs.nixlore.dev>
+References: <121015@nixpkgs.nixlore.dev> <121015.rc845251916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121015#discussion_r845251916
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121015#discussion_r845627767
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +::: note
 
-Is that an mdbook extension?
+No, it is pandoc syntax, see https://nixos.org/manual/nixpkgs/stable/#ssec-contributing-markup-admonitions
