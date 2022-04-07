@@ -1,37 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.google-cloud-pubsub: 2.11.0 -> 2.12.0
-Date: Thu, 07 Apr 2022 07:58:04 +0000
-Message-ID: <167659.patch.af8eb674fea8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.google-cloud-pubsub: disable on older Python releases
+Date: Thu, 07 Apr 2022 07:58:05 +0000
+Message-ID: <167659.patch.149c8c992919@nixpkgs.nixlore.dev>
 In-Reply-To: <167659@nixpkgs.nixlore.dev>
 References: <167659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167659/commits/af8eb674fea8bf3eadc180ed215012140f03d0ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167659/commits/149c8c992919f0e8a798c1d281dc7f2fb6952e61
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-pubsub/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/google-cloud-pubsub/default.nix       | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-pubsub/default.nix b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-index 5f9fdb2833d2..e0274378a5bc 100644
+index e0274378a5bc..9ba7f9145e30 100644
 --- a/pkgs/development/python-modules/google-cloud-pubsub/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-@@ -14,12 +14,12 @@
+@@ -10,6 +10,7 @@
+ , mock
+ , proto-plus
+ , pytest-asyncio
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "google-cloud-pubsub";
--  version = "2.11.0";
-+  version = "2.12.0";
+@@ -17,9 +18,11 @@ buildPythonPackage rec {
+   version = "2.12.0";
    format = "setuptools";
  
++  disabled = pythonOlder "3.6";
++
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-btPJ2X+I0f8C3YDB9bZwPv7HWnqsq9koWsT+CyK1AgM=";
-+    sha256 = "sha256-5RoIpyVm/y2+6pN4mJPWHbVUwxH6yWI/vIuCVNJU2aw=";
+-    sha256 = "sha256-5RoIpyVm/y2+6pN4mJPWHbVUwxH6yWI/vIuCVNJU2aw=";
++    hash = "sha256-5RoIpyVm/y2+6pN4mJPWHbVUwxH6yWI/vIuCVNJU2aw=";
    };
  
    propagatedBuildInputs = [
+@@ -47,7 +50,9 @@ buildPythonPackage rec {
+     "tests/unit/pubsub_v1"
+   ];
+ 
+-  pythonImportsCheck = [ "google.cloud.pubsub" ];
++  pythonImportsCheck = [
++    "google.cloud.pubsub"
++  ];
+ 
+   meta = with lib; {
+     description = "Google Cloud Pub/Sub API client library";
