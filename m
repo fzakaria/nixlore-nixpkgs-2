@@ -1,69 +1,94 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python3Packages.py3rijndael: init at 0.3.3
-Date: Thu, 07 Apr 2022 03:25:24 +0000
-Message-ID: <167630.patch.7e2881905c9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python3Packages.samsungtvws: enable tests, split off extras
+Date: Thu, 07 Apr 2022 03:25:25 +0000
+Message-ID: <167630.patch.7b12ac7d5813@nixpkgs.nixlore.dev>
 In-Reply-To: <167630@nixpkgs.nixlore.dev>
 References: <167630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167630/commits/7e2881905c9c7af1e7a9f73fbebfc154370b9f5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167630/commits/7b12ac7d5813513c658770e2ca1d3d57662369f1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py3rijndael/default.nix    | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/py3rijndael/default.nix
+ .../python-modules/samsungtvws/default.nix    | 51 +++++++++++++++----
+ 1 file changed, 42 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py3rijndael/default.nix b/pkgs/development/python-modules/py3rijndael/default.nix
-new file mode 100644
-index 000000000000..be098df6a6a8
---- /dev/null
-+++ b/pkgs/development/python-modules/py3rijndael/default.nix
-@@ -0,0 +1,30 @@
+diff --git a/pkgs/development/python-modules/samsungtvws/default.nix b/pkgs/development/python-modules/samsungtvws/default.nix
+index 05dc36947650..383841caffa4 100644
+--- a/pkgs/development/python-modules/samsungtvws/default.nix
++++ b/pkgs/development/python-modules/samsungtvws/default.nix
+@@ -1,29 +1,62 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy27
+-, aiohttp
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, isPy27
++
++# propagates:
+ , requests
+ , websocket-client
++
++# extras: async
++, aiohttp
+ , websockets
++
++# extras: encrypted
++, cryptography
++, py3rijndael
++
++# tests
++, aioresponses
++, pytest-asyncio
 +, pytestCheckHook
-+}:
-+
-+let
-+  pname = "py3rijndael";
-+  version = "0.3.3";
-+in
-+buildPythonPackage {
-+  inherit pname version;
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "samsungtvws";
+   version = "2.5.0";
 +  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-tmVaPr/zoQVA6u0EnoeI7qOsk9a3GzpqwrACJLvs6ag=";
+   disabled = isPy27;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-AFCN1b80GZ24g3oWe1qqc72yWQy4+/sorL8zwOYM7vo=";
++  src = fetchFromGitHub {
++    owner = "xchwarze";
++    repo = "samsung-tv-ws-api";
++    rev = "v${version}";
++    hash = "sha256-AimG5tyTRBETpivC2BwCuoR4o7y98YT6u5sogJlcmoo=";
+   };
+ 
+   propagatedBuildInputs = [
+-    aiohttp
+     requests
+     websocket-client
+-    websockets
+   ];
+ 
+-  # no tests
+-  doCheck = false;
++  passthru.extras-require = {
++    async = [
++      aiohttp
++      websockets
++    ];
++    encrypted = [
++      cryptography
++      py3rijndael
++    ];
 +  };
 +
 +  checkInputs = [
++    aioresponses
++    pytest-asyncio
 +    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    description = "Rijndael algorithm library";
-+    homepage = "https://github.com/meyt/py3rijndael";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b675f9355377..176f61539985 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6679,6 +6679,8 @@ in {
++  ]
++  ++ passthru.extras-require.async
++  ++ passthru.extras-require.encrypted;
  
-   py3exiv2 = callPackage ../development/python-modules/py3exiv2 { };
+   pythonImportsCheck = [ "samsungtvws" ];
  
-+  py3rijndael = callPackage ../development/python-modules/py3rijndael { };
-+
-   py3status = callPackage ../development/python-modules/py3status { };
- 
-   py3to2 = callPackage ../development/python-modules/3to2 { };
