@@ -1,17 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysma: 0.6.10 -> 0.6.11
-Date: Thu, 07 Apr 2022 04:43:49 +0000
-Message-ID: <167559.r934476595@nixpkgs.nixlore.dev>
-In-Reply-To: <167559@nixpkgs.nixlore.dev>
-References: <167559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simgear: 2020.3.12 -> 2020.3.13
+Date: Thu, 07 Apr 2022 05:06:58 +0000
+Message-ID: <167567.merged.1649308018@nixpkgs.nixlore.dev>
+In-Reply-To: <167567@nixpkgs.nixlore.dev>
+References: <167567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167559#pullrequestreview-934476595
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167567
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Merged into master as 3fe4fe90a6f411a677c566cd030eea4b0359f8ef.
