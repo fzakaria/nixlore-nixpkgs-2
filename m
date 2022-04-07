@@ -1,27 +1,27 @@
-From: "CameronNemo" <CameronNemo@users.noreply.github.com>
+From: "ifd3f" <ifd3f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/envoy: init
-Date: Thu, 07 Apr 2022 14:44:16 +0000
-Message-ID: <166894.rc845222884@nixpkgs.nixlore.dev>
-In-Reply-To: <166894.rc843407692@nixpkgs.nixlore.dev>
-References: <166894@nixpkgs.nixlore.dev> <166894.rc843407692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxd: Add VMs support
+Date: Thu, 07 Apr 2022 14:49:23 +0000
+Message-ID: <166858.rc845228971@nixpkgs.nixlore.dev>
+In-Reply-To: <166858.rc845007821@nixpkgs.nixlore.dev>
+References: <166858@nixpkgs.nixlore.dev> <166858.rc845007821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166894#discussion_r845222884
-X-GitHub-Login: CameronNemo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166858#discussion_r845228971
+X-GitHub-Login: ifd3f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/envoy.nix b/nixos/modules/services/networking/envoy.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/pkgs/tools/admin/lxd/lxd.nix b/pkgs/tools/admin/lxd/lxd.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
-> +        CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
-> +        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6 AF_NETLINK AF_XDP";
-> +        SystemCallArchitectures = "native";
-> +        LockPersonality = true;
-> +        RestrictNamespaces = true;
-> +        RestrictRealtime = true;
-> +        PrivateUsers = true;
+> +
+> +  postInstall = ''
+> +    installShellCompletion --bash --name lxd go/src/github.com/lxc/lxd/scripts/bash/lxd-client
+> +  '';
+> +
+> +  nativeBuildInputs = [ installShellFiles pkg-config ];
+> +  buildInputs = [ lxc acl libcap dqlite.dev raft-canonical.dev
+> +                  sqlite-replication udev.dev ];
 
-alright made that change.
+I haven't, but I could.
