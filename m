@@ -1,90 +1,19 @@
-From: =?utf-8?q?Matthias_Ri=C3=9Fe?= <matthias.risze@t-online.de>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] getoptions: init at 3.3.0
-Date: Thu, 07 Apr 2022 16:32:29 +0000
-Message-ID: <167734.patch.e824dfe5011c@nixpkgs.nixlore.dev>
-In-Reply-To: <167734@nixpkgs.nixlore.dev>
-References: <167734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elmPackages.elm-format: build using hspec-tasty 1.1.6, hspec-golden 0.1.0.3
+Date: Thu, 07 Apr 2022 16:33:28 +0000
+Message-ID: <167642.c1091962183@nixpkgs.nixlore.dev>
+In-Reply-To: <167642@nixpkgs.nixlore.dev>
+References: <167642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167734/commits/e824dfe5011ceaf60f5ce765bac5e58b3a712198
-X-GitHub-Login: matrss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167642#issuecomment-1091962183
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix        |  6 +++++
- pkgs/tools/misc/getoptions/default.nix | 33 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 3 files changed, 41 insertions(+)
- create mode 100644 pkgs/tools/misc/getoptions/default.nix
+I am honestly questioning if it’s worth it to jump through so many hoops just to get the tests of one package working. I probably would have suggested simply disabling the checks.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d0d012856d65..e69a722b1325 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7758,6 +7758,12 @@
-     githubId = 1711539;
-     name = "matklad";
-   };
-+  matrss = {
-+    name = "Matthias Riße";
-+    email = "matthias.risze@t-online.de";
-+    github = "matrss";
-+    githubId = 9308656;
-+  };
-   matt-snider = {
-     email = "matt.snider@protonmail.com";
-     github = "matt-snider";
-diff --git a/pkgs/tools/misc/getoptions/default.nix b/pkgs/tools/misc/getoptions/default.nix
-new file mode 100644
-index 000000000000..364cf2aca822
---- /dev/null
-+++ b/pkgs/tools/misc/getoptions/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, stdenvNoCC, fetchFromGitHub, shellcheck, shellspec, busybox-sandbox-shell, ksh, mksh, yash, zsh }:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "getoptions";
-+  version = "3.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ko1nksm";
-+    repo = "getoptions";
-+    rev = "v${version}";
-+    hash = "sha256-kUQ0dPjPr/A/btgFQu13ZLklnI284Ij74hCYbGgzF3A=";
-+  };
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  doCheck = true;
-+
-+  checkInputs = [ shellcheck shellspec busybox-sandbox-shell ksh mksh yash zsh ];
-+
-+  preCheck = ''
-+    sed -i '/shellspec -s posh/d' Makefile
-+  '';
-+
-+  checkTarget = "check testall";
-+
-+  meta = with lib; {
-+    description = "An elegant option/argument parser for shell scripts (full support for bash and all POSIX shells)";
-+    homepage = "https://github.com/ko1nksm/getoptions";
-+    license = licenses.cc0;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ matrss ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2d640c6b1ac2..ffa9ad464d6e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5818,6 +5818,8 @@ with pkgs;
- 
-   getopt = callPackage ../tools/misc/getopt { };
- 
-+  getoptions = callPackage ../tools/misc/getoptions { };
-+
-   gexiv2 = callPackage ../development/libraries/gexiv2 { };
- 
-   gftp = callPackage ../applications/networking/ftp/gftp {
+Otherwise I’d say this is probably okay. A comment in the yaml file for which version of elm-format this is for, would be helpful to know when the override is obsolete or a comment at the usage side with a reminder to remove the extrapackage once it’s unneeded again.
+
+One issue here is that we only test elmPackages.elm on the haskell-updates branch. None of the other mentioned packages here. So we will not notice if we break any of them.
