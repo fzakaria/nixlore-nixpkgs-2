@@ -1,37 +1,25 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civetweb: enable IPv6
-Date: Thu, 07 Apr 2022 18:21:14 +0000
-Message-ID: <167751.patch.0d5da6a3ad41@nixpkgs.nixlore.dev>
-In-Reply-To: <167751@nixpkgs.nixlore.dev>
-References: <167751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sage: post python-unstable/staging-next merge fixes
+Date: Thu, 07 Apr 2022 18:21:42 +0000
+Message-ID: <167679.rc845444515@nixpkgs.nixlore.dev>
+In-Reply-To: <167679.rc845391262@nixpkgs.nixlore.dev>
+References: <167679@nixpkgs.nixlore.dev> <167679.rc845391262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167751/commits/0d5da6a3ad41ed5987b290e24431e1c7db1ebb5f
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167679#discussion_r845444515
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's disabled by default...
+> diff --git a/pkgs/development/python-modules/networkx/default.nix b/pkgs/development/python-modules/networkx/default.nix
+> @@ -23,6 +24,10 @@ buildPythonPackage rec {
+>      pytest
+>    '';
+>  
+> +  passthru.tests = {
+> +    inherit sage;
 
-This is necessary for prometheus-cpp to use IPv6 addresses (e.g.
-`[::]:9999`).
----
- pkgs/development/libraries/civetweb/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> It's OK if Sage breaks every once in a while, such is life for a project of this size. The only thing I would really like is to get a notification when a Hydra build fails in a branch, since breakage in `staging-next` is easy to miss.
 
-diff --git a/pkgs/development/libraries/civetweb/default.nix b/pkgs/development/libraries/civetweb/default.nix
-index bf737972612b..3222702f5a1a 100644
---- a/pkgs/development/libraries/civetweb/default.nix
-+++ b/pkgs/development/libraries/civetweb/default.nix
-@@ -30,8 +30,9 @@ stdenv.mkDerivation rec {
-   '';
- 
-   cmakeFlags = [
--    "-DCIVETWEB_ENABLE_CXX=ON"
-     "-DBUILD_SHARED_LIBS=ON"
-+    "-DCIVETWEB_ENABLE_CXX=ON"
-+    "-DCIVETWEB_ENABLE_IPV6=ON"
- 
-     # The civetweb unit tests rely on downloading their fork of libcheck.
-     "-DCIVETWEB_BUILD_TESTING=OFF"
+Understandable, but that is a whole other issue to fix.
