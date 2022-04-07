@@ -1,20 +1,38 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 22.05 Feature Freeze
-Date: Thu, 07 Apr 2022 20:44:37 +0000
-Message-ID: <167025.c1092184257@nixpkgs.nixlore.dev>
-In-Reply-To: <167025@nixpkgs.nixlore.dev>
-References: <167025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Thu, 07 Apr 2022 21:10:30 +0000
+Message-ID: <167016.c1092202752@nixpkgs.nixlore.dev>
+In-Reply-To: <167016@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1092184257
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1092202752
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd really like to get #158175 fixed, but I'm not sure how feasible that is
+https://hercules-ci.com/github/SomeoneSerge/nixpkgs-unfree/jobs/225 - the rebuld with cuda 11.5 - has finished.
+I'm still unsure what's wrong with `torchvision` 🤔
 
-The upstream fix was released, for all programs bundling their own version of electron I guess we'll have to wait until new versions get released containing the corresponding electron versions.
-[The fix](https://github.com/electron/electron/pull/33499) is in `electron_17`: [17.3.1](https://github.com/electron/electron/releases/tag/v17.3.1)
-`electron_18`: [18.0.1](https://github.com/electron/electron/releases/tag/v18.0.1)
-but not backported to `electron_16` yet.
+~~...maybe a hotfix could be to set this environment variable: https://github.com/pytorch/pytorch/blob/8bf8b64b540f53fd78eaaa643605bf6759effbb8/torch/utils/cpp_extension.py#L1654
+But it's better we figure out what exactly we've broken~~ EDIT: that variable seems to be being set in `preBuild`, but to an empty list. That list must be coming from the pytorch expression
+
+EDIT2:
+```nix
+let
+  cfg = { config.allowUnfree = true; config.cudaSupport = true; };
+  stable = import <nixpkgs> cfg;
+  master = import ./. cfg;
+in {
+  stableList = stable.python3Packages.pytorch.cudaArchList;
+  masterList = master.python3Packages.pytorch.cudaArchList;
+}
+```
+```bash
+nix-repl> archlists.masterList
+[ ]
+
+nix-repl> archlists.stableList
+[ "3.5" "5.0" "5.2" "6.0" "6.1" "7.0" "7.0+PTX" "7.5" "7.5+PTX" ]
+```
