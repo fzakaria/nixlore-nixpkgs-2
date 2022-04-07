@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: update all packages
-Date: Thu, 07 Apr 2022 11:28:01 +0000
-Message-ID: <167375.r934907511@nixpkgs.nixlore.dev>
-In-Reply-To: <167375@nixpkgs.nixlore.dev>
-References: <167375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] cudatoolkit: 10.2 -> 11.5
+Date: Thu, 07 Apr 2022 11:36:56 +0000
+Message-ID: <167250.c1091628694@nixpkgs.nixlore.dev>
+In-Reply-To: <167250@nixpkgs.nixlore.dev>
+References: <167250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167375#pullrequestreview-934907511
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167250#issuecomment-1091628694
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+All builds (except one, with an old overlay) complete: https://hercules-ci.com/github/SomeoneSerge/nixpkgs-unfree/jobs/201
