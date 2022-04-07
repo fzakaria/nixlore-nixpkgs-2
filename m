@@ -1,27 +1,17 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] koules: init at 1.4
-Date: Thu, 07 Apr 2022 07:04:43 +0000
-Message-ID: <108990.rc844785466@nixpkgs.nixlore.dev>
-In-Reply-To: <108990.rc844575007@nixpkgs.nixlore.dev>
-References: <108990@nixpkgs.nixlore.dev> <108990.rc844575007@nixpkgs.nixlore.dev>
+Date: Thu, 07 Apr 2022 23:57:11 +0000
+Message-ID: <108990.c1092311365@nixpkgs.nixlore.dev>
+In-Reply-To: <108990@nixpkgs.nixlore.dev>
+References: <108990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108990#discussion_r844785466
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108990#issuecomment-1092311365
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/koules/default.nix b/pkgs/games/koules/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    exec = "xkoules";
-> +    icon = "koules";
-> +    comment = "Push your enemies away, but stay away from obstacles";
-> +    categories = [ "Game" "ArcadeGame" ];
-> +  }) ];
-> +
-> +  nativeBuildInputs = [ imake gccmakedep installShellFiles copyDesktopItems ];
-> +  buildInputs = [ libX11 libXext ];
+> The answer is that because else the make phase fails (as alluded to in the comment of the build description). I wanted to keep the edits to the Makefile minimal, fixing the Makefile in this regard would also have been an option. Is it okay how it's done currently? :-)
 
-Fixed in new force-push :-)
+Okay for now. The comment explains it well enough.
