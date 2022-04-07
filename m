@@ -1,17 +1,20 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warpd: init at 1.0.2-beta
-Date: Thu, 07 Apr 2022 19:55:29 +0000
-Message-ID: <166584.c1092144280@nixpkgs.nixlore.dev>
-In-Reply-To: <166584@nixpkgs.nixlore.dev>
-References: <166584@nixpkgs.nixlore.dev>
+Subject: Re: 22.05 Feature Freeze
+Date: Thu, 07 Apr 2022 20:44:37 +0000
+Message-ID: <167025.c1092184257@nixpkgs.nixlore.dev>
+In-Reply-To: <167025@nixpkgs.nixlore.dev>
+References: <167025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166584#issuecomment-1092144280
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1092184257
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your work! I just tested this, compilation works fine. I'm not familiar with warpd and <Alt>+<Shift>+<x> didn't work for me, but I also have an unusual setup (no desktop manager, xmonad as window manager). From the GitHub repository, I got the impression that there is a manpage. Is that right? If so, it would be nice if we could install it as well. There is `installManPage` for that.
+> I'd really like to get #158175 fixed, but I'm not sure how feasible that is
 
-Otherwise, LGTM, would merge this (after the two minor fixes) if I had the permissions. :-)
+The upstream fix was released, for all programs bundling their own version of electron I guess we'll have to wait until new versions get released containing the corresponding electron versions.
+[The fix](https://github.com/electron/electron/pull/33499) is in `electron_17`: [17.3.1](https://github.com/electron/electron/releases/tag/v17.3.1)
+`electron_18`: [18.0.1](https://github.com/electron/electron/releases/tag/v18.0.1)
+but not backported to `electron_16` yet.
