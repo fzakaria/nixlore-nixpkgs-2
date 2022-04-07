@@ -1,42 +1,38 @@
-From: "raymens" <raymens@users.noreply.github.com>
+From: "Raymen Scholten" <raymenscholten@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stellar-core: 17.0.0 -> 18.5.0
-Date: Thu, 07 Apr 2022 18:04:51 +0000
-Message-ID: <167749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] stellar-core: 17.0.0 -> 18.5.0
+Date: Thu, 07 Apr 2022 18:04:52 +0000
+Message-ID: <167749.patch.2a4778fae3de@nixpkgs.nixlore.dev>
+In-Reply-To: <167749@nixpkgs.nixlore.dev>
+References: <167749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167749/commits/2a4778fae3dee52f02ef23e359013208ad99ca07
 X-GitHub-Login: raymens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update stellar-core to latest version (see https://github.com/stellar/stellar-core/releases/tag/v18.5.0).
-Made as a replacement of https://github.com/NixOS/nixpkgs/pull/159781 due to that version being both unable to build with glibc >= 2.34 and it no longer being the latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167749
-base-commit: e82ec0a2ead5c4553d328aae881e4405bd156573
+ pkgs/applications/blockchains/stellar-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/stellar-core/default.nix b/pkgs/applications/blockchains/stellar-core/default.nix
+index 6ecc4e241cb4..b689ddd4f4db 100644
+--- a/pkgs/applications/blockchains/stellar-core/default.nix
++++ b/pkgs/applications/blockchains/stellar-core/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "stellar-core";
+-  version = "17.0.0";
++  version = "18.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "stellar";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1ngl8yjqb8xzhdwzlxzzxf14q2hgwy2ysb17sn5380rrn0jswin1";
++    sha256 = "sha256-wEi22R4zb8d5CJV5eWb776Yob8B6Ok4FrbYI0SGM0H8=";
+     fetchSubmodules = true;
+   };
+ 
