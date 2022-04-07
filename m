@@ -1,39 +1,53 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atlantis: 0.16.1 -> 0.19.2
-Date: Thu, 07 Apr 2022 06:02:21 +0000
-Message-ID: <167639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atlantis: 0.16.1 -> 0.19.2
+Date: Thu, 07 Apr 2022 06:02:22 +0000
+Message-ID: <167639.patch.5fd49e35ccc4@nixpkgs.nixlore.dev>
+In-Reply-To: <167639@nixpkgs.nixlore.dev>
+References: <167639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167639/commits/5fd49e35ccc4061f37ce3c65a7a0312584044768
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Bryan A. S <bryanasdev000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167639
-base-commit: cd001748be2f06d7bac20e7c525f54adf04b8073
+ .../networking/cluster/atlantis/default.nix         | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/atlantis/default.nix b/pkgs/applications/networking/cluster/atlantis/default.nix
+index dcb6b823667e..55807caa5afb 100644
+--- a/pkgs/applications/networking/cluster/atlantis/default.nix
++++ b/pkgs/applications/networking/cluster/atlantis/default.nix
+@@ -2,21 +2,24 @@
+ 
+ buildGoModule rec {
+   pname = "atlantis";
+-  version = "0.16.1";
++  version = "0.19.2";
+ 
+   src = fetchFromGitHub {
+     owner = "runatlantis";
+     repo = "atlantis";
+     rev = "v${version}";
+-    sha256 = "sha256-D549pInoK8ispgcn8LYdix19Hp7wO6w2/d2Y1L/9Px8=";
++    sha256 = "sha256-cd2dhrqJl/VRhOYB1g9OpOnPV92EQm8f3rRGZGVN+IY=";
+   };
+ 
+-  vendorSha256 = null;
+-
+-  doCheck = false;
++  vendorSha256 = "sha256-ux+Hw/TjeiY9VYhIQxaltZGk5CkxAab8R7kAsTaMUGc=";
+ 
+   subPackages = [ "." ];
+ 
++  doInstallCheck = true;
++  installCheckPhase = ''
++    $out/bin/atlantis version | grep ${version} > /dev/null
++  '';
++
+   meta = with lib; {
+     homepage = "https://github.com/runatlantis/atlantis";
+     description = "Terraform Pull Request Automation";
