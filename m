@@ -1,31 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stellar-core: 17.0.0 -> 18.5.0
-Date: Thu, 07 Apr 2022 23:11:12 +0000
-Message-ID: <167749.rc845623215@nixpkgs.nixlore.dev>
-In-Reply-To: <167749.rc845621952@nixpkgs.nixlore.dev>
-References: <167749@nixpkgs.nixlore.dev> <167749.rc845621952@nixpkgs.nixlore.dev>
+Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
+Date: Thu, 07 Apr 2022 23:13:07 +0000
+Message-ID: <167785.c1092291940@nixpkgs.nixlore.dev>
+In-Reply-To: <167785@nixpkgs.nixlore.dev>
+References: <167785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167749#discussion_r845623215
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1092291940
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/stellar-core/default.nix b/pkgs/applications/blockchains/stellar-core/default.nix
-> @@ -1,22 +1,24 @@
-> [...]
->      rev = "v${version}";
-> -    sha256 = "1ngl8yjqb8xzhdwzlxzzxf14q2hgwy2ysb17sn5380rrn0jswin1";
-> +    sha256 = "sha256-wEi22R4zb8d5CJV5eWb776Yob8B6Ok4FrbYI0SGM0H8=";
->      fetchSubmodules = true;
->    };
->  
-> -  nativeBuildInputs = [ automake autoconf git libtool pkg-config ripgrep ];
-> +  nativeBuildInputs = [ automake autoconf git libtool pkg-config ripgrep libunwind ];
+~This can be worked-around by exporting `MOZ_DISABLE_CONTENT_SANDBOX=1`.~
 
-```suggestion
-  nativeBuildInputs = [ automake autoconf git libtool pkg-config ripgrep ];
-```
+Don't do the above, it was only meant as a north star for looking into this further. See the following comment for real workarounds:
 
-`libunwind` is a library so it should be in `buildInputs`
+https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1094133760
