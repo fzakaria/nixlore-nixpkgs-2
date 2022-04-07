@@ -1,41 +1,51 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gcc: upgrade aarch64-linux default from 9 to 11
-Date: Thu, 07 Apr 2022 15:21:41 +0000
-Message-ID: <167726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gcc: upgrade aarch64-linux default from 9 to 11
+Date: Thu, 07 Apr 2022 15:21:42 +0000
+Message-ID: <167726.patch.61c8348d804e@nixpkgs.nixlore.dev>
+In-Reply-To: <167726@nixpkgs.nixlore.dev>
+References: <167726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167726/commits/61c8348d804e98e535127742cec9d6bad8fccf34
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Closes  #108305
-
-This isn't my expertise, so idk if this is how and where this should be implemented. Also, this should _probably_ be conditional, the way fedora does. Which is why the `if` is there, but I don't know the best place to put this conditional…
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167726
-base-commit: f58fea6249f0a31e3787dd4be539b917adfdfb7f
+ pkgs/development/compilers/gcc/builder.sh | 9 +++++++++
+ pkgs/top-level/all-packages.nix           | 1 -
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+index c73e9e0c1075..4a17cf7ae56f 100644
+--- a/pkgs/development/compilers/gcc/builder.sh
++++ b/pkgs/development/compilers/gcc/builder.sh
+@@ -213,6 +213,15 @@ postInstall() {
+     moveToOutput "${targetConfig+$targetConfig/}lib/lib*.dll.a" "${!outputLib}"
+     moveToOutput "share/gcc-*/python" "${!outputLib}"
+ 
++    # based on https://src.fedoraproject.org/rpms/gcc/blob/95507e8b681b5013b87bbbcb0514dd27941e648a/f/gcc.spec#_1293
++    # if [ ! -z $REPLACE_LINKER_SCRIPT ]; then
++        rm -f "${!outputLib}/lib/libgcc_s.so"
++        echo '/* GNU ld script
++Use the shared library, but some functions are only in
++the static library, so try that secondarily.  */
++GROUP ( libgcc_s.so.1 libgcc.a )' > "${!outputLib}/lib/libgcc_s.so"
++    # fi
++
+     if [ -z "$enableShared" ]; then
+         moveToOutput "${targetConfig+$targetConfig/}lib/lib*.a" "${!outputLib}"
+     fi
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0a21471af8a3..4da61c4691fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13632,7 +13632,6 @@ with pkgs;
+   inherit (let
+       num =
+         if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then 6
+-        else if (stdenv.targetPlatform.isAarch64 && stdenv.isLinux) then 9
+         else 11;
+       numS = toString num;
+     in {
