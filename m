@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amass: 3.19.0 -> 3.19.1
-Date: Thu, 07 Apr 2022 14:18:11 +0000
-Message-ID: <167648.merged.1649341091@nixpkgs.nixlore.dev>
-In-Reply-To: <167648@nixpkgs.nixlore.dev>
-References: <167648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.azure-eventgrid: 4.7.1 -> 4.8.0
+Date: Thu, 07 Apr 2022 14:18:36 +0000
+Message-ID: <167644.merged.1649341116@nixpkgs.nixlore.dev>
+In-Reply-To: <167644@nixpkgs.nixlore.dev>
+References: <167644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167644
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c44ef0145ece8f137ecb9d8d75bc13b4e9bd685.
+Merged into master as 81ffa8fd1954187d0abd61e873cfa9beee766180.
