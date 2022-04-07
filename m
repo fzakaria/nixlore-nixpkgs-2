@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.77 -> 1.1.91
-Date: Wed, 06 Apr 2022 20:13:58 +0000
-Message-ID: <165756.merged.1649276038@nixpkgs.nixlore.dev>
-In-Reply-To: <165756@nixpkgs.nixlore.dev>
-References: <165756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.caqti: 1.5.1 -> 1.7.0
+Date: Thu, 07 Apr 2022 08:15:40 +0000
+Message-ID: <165614.c1091273452@nixpkgs.nixlore.dev>
+In-Reply-To: <165614@nixpkgs.nixlore.dev>
+References: <165614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165756
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165614#issuecomment-1091273452
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0885a45f2847ae19d5bf3928101b6e6894cd23e.
+This broke `caqti-driver-sqlite3` with OCaml < 4.08. Can someone please set a proper `minimalOCamlVersion` to this library (and check that no other breakage happened).
