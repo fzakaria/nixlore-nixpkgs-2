@@ -1,41 +1,72 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "Aaron L. Zeng" <me@bcc32.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocamlPackages.bap: 2.2.0 -> 2.4.0
-Date: Thu, 07 Apr 2022 00:37:16 +0000
-Message-ID: <167615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.frontc: 3.4.1 -> 4.1.0
+Date: Thu, 07 Apr 2022 00:37:17 +0000
+Message-ID: <167615.patch.3324a97157c5@nixpkgs.nixlore.dev>
+In-Reply-To: <167615@nixpkgs.nixlore.dev>
+References: <167615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167615/commits/3324a97157c502132cda63d91526999aa5f22482
 X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade bap and its dependency FrontC.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167615
-base-commit: c18683f350c7b995d12ee4aa0003311d46a5ea93
+ .../ocaml-modules/frontc/default.nix          | 33 +++++--------------
+ 1 file changed, 8 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/frontc/default.nix b/pkgs/development/ocaml-modules/frontc/default.nix
+index c05422497ee7..c4ec0908fb0d 100644
+--- a/pkgs/development/ocaml-modules/frontc/default.nix
++++ b/pkgs/development/ocaml-modules/frontc/default.nix
+@@ -1,26 +1,19 @@
+-{ stdenv, lib, fetchurl, fetchpatch, fetchFromGitHub, ocaml, findlib }:
++{ lib, buildDunePackage, fetchFromGitHub, ocaml, menhir }:
+ 
+-let
+-  meta_file = fetchurl {
+-    url = "https://raw.githubusercontent.com/ocaml/opam-repository/3c191ae9356ca7b3b628f2707cfcb863db42480f/packages/FrontC/FrontC.3.4.1/files/META";
+-    sha256 = "0s2wsinycldk8y5p09xd0hsgbhckhy7bkghzl63bph6mwv64kq2d";
+-  };
+-in
+-
+-stdenv.mkDerivation rec {
+-  pname = "ocaml${ocaml.version}-FrontC";
+-  version = "3.4.1";
++buildDunePackage rec {
++  pname = "FrontC";
++  version = "4.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "BinaryAnalysisPlatform";
+     repo = "FrontC";
+-    rev = "V_${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "1dq5nks0c9gsbr1m8k39m1bniawr5hqcy1r8x5px7naa95ch06ak";
++    rev = "v${version}";
++    sha256 = "1mi1vh4qgscnb470qwidccaqd068j1bqlz6pf6wddk21paliwnqb";
+   };
+ 
+-  nativeBuildInputs = [ ocaml findlib ];
++  minimalOCamlVersion = "4.08";
+ 
+-  strictDeps = true;
++  nativeBuildInputs = [ menhir ];
+ 
+   meta = with lib; {
+     inherit (src.meta) homepage;
+@@ -29,14 +22,4 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21;
+     maintainers = [ maintainers.maurer ];
+   };
+-
+-  patches = [ (fetchpatch {
+-      url = "https://raw.githubusercontent.com/ocaml/opam-repository/3c191ae9356ca7b3b628f2707cfcb863db42480f/packages/FrontC/FrontC.3.4.1/files/opam.patch";
+-      sha256 = "0v4f6740jbj1kxg1y03dzfa3x3gsrhv06wpzdj30gl4ki5fvj4hs";
+-    })
+-  ];
+-
+-  makeFlags = [ "PREFIX=$(out)" "OCAML_SITE=$(OCAMLFIND_DESTDIR)" ];
+-
+-  postInstall = "cp ${meta_file} $OCAMLFIND_DESTDIR/FrontC/META";
+ }
