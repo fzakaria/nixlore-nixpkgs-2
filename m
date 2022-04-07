@@ -1,37 +1,27 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.55.2 -> 1.56.0
-Date: Thu, 07 Apr 2022 16:16:01 +0000
-Message-ID: <167732.patch.6d4b6189e88e@nixpkgs.nixlore.dev>
-In-Reply-To: <167732@nixpkgs.nixlore.dev>
-References: <167732@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.gnome-nettool:_3.8.1_=E2=86=92_42.0?=
+Date: Thu, 07 Apr 2022 16:18:15 +0000
+Message-ID: <167725.rc845338460@nixpkgs.nixlore.dev>
+In-Reply-To: <167725.rc845268359@nixpkgs.nixlore.dev>
+References: <167725@nixpkgs.nixlore.dev> <167725.rc845268359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167732/commits/6d4b6189e88e9d0792e105b7b0667e8fc7d3722b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167725#discussion_r845338460
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 55f2b8834e9e2e083850f19d7672e267c3c627c5)
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/gnome/apps/gnome-nettool/default.nix b/pkgs/desktops/gnome/apps/gnome-nettool/default.nix
+> @@ -1,36 +1,71 @@
+> [...]
+> -    gtk3 wrapGAppsHook libgtop intltool itstool libxml2
+> -    gnome.adwaita-icon-theme
+> +    glib
+> +    gtk3
+> +    libgtop
+>    ];
+>  
+> -  propagatedUserEnvPkgs = [ nmap inetutils ];
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index ffe76b25b191..30d45a89b134 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -11,11 +11,11 @@ in
- with python3.pkgs;
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.55.2";
-+  version = "1.56.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-MCdwatNo4cDAaq9a3UFwSLJzT1ZxhoYqPOu/a957D2Y=";
-+    sha256 = "sha256-MWMCGgsWJqIO4xefIHxp/mtR7yxLrJOfTsb2hxlGeiY=";
-   };
- 
-   buildInputs = [ openssl ];
+I can still see the 6 commands in inetutils.
