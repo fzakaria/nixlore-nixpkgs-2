@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtbase no longer builds on x86_64-darwin with zlib 1.2.12
-Date: Thu, 07 Apr 2022 22:41:24 +0000
-Message-ID: <167708.c1092275350@nixpkgs.nixlore.dev>
-In-Reply-To: <167708@nixpkgs.nixlore.dev>
-References: <167708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsprune: 21.1 -> 21.2
+Date: Thu, 07 Apr 2022 22:53:25 +0000
+Message-ID: <167772.merged.1649372005@nixpkgs.nixlore.dev>
+In-Reply-To: <167772@nixpkgs.nixlore.dev>
+References: <167772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167708#issuecomment-1092275350
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167772
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it possible to use nixos-unstable with home-manager in a non nixOS distro? If it is, I had no idea.
-
-I use `nixos-unstable` (along with `nixos-21.11`) on macOS, so presumably yes. The branch isn’t NixOS-specific. It’s just what criteria are used to advance the branch (so sometimes things are broken on Darwin IME).
+Merged into master as eb499e5ab6872620751b98d90490e10551dc74be.
