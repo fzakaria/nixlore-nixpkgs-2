@@ -1,38 +1,17 @@
-From: "Han Verstraete" <welteki@pm.me>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arkade: 0.8.20 -> 0.8.22
-Date: Thu, 07 Apr 2022 07:01:40 +0000
-Message-ID: <167652.patch.7d80a83005c9@nixpkgs.nixlore.dev>
-In-Reply-To: <167652@nixpkgs.nixlore.dev>
-References: <167652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elmPackages.elm-format: build using hspec-tasty 1.1.6, hspec-golden 0.1.0.3
+Date: Thu, 07 Apr 2022 07:07:05 +0000
+Message-ID: <167642.c1091155926@nixpkgs.nixlore.dev>
+In-Reply-To: <167642@nixpkgs.nixlore.dev>
+References: <167642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167652/commits/7d80a83005c95aff02839dd822b79e72ba7d2673
-X-GitHub-Login: welteki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167642#issuecomment-1091155926
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/arkade/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks @aforemny.
 
-diff --git a/pkgs/applications/networking/cluster/arkade/default.nix b/pkgs/applications/networking/cluster/arkade/default.nix
-index 57a56e20c2e5..e1524270fabd 100644
---- a/pkgs/applications/networking/cluster/arkade/default.nix
-+++ b/pkgs/applications/networking/cluster/arkade/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "arkade";
--  version = "0.8.20";
-+  version = "0.8.22";
- 
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     rev = version;
--    sha256 = "sha256-DIXvsYYckNlxFzeJqk3TYRQIAtafAfylyDc/a20kl+0=";
-+    sha256 = "sha256-mn/UX2xNMthCtXYFUXqiiPnMltwO2Hk/qveudEYAOZ0=";
-   };
- 
-   CGO_ENABLED = 0;
+@maralorn are you ok with us adding these extra versions o flibs to Haskell package set or should we do these only in our override?
