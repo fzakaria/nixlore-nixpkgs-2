@@ -1,32 +1,36 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.xdist: disable flakey test
-Date: Thu, 07 Apr 2022 06:38:05 +0000
-Message-ID: <167647.patch.0323abde5069@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.mypy: relax typed_ast constraint
+Date: Thu, 07 Apr 2022 06:38:06 +0000
+Message-ID: <167647.patch.351ffe8621f8@nixpkgs.nixlore.dev>
 In-Reply-To: <167647@nixpkgs.nixlore.dev>
 References: <167647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167647/commits/0323abde5069a158d6bdc0492467711a2753b20d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167647/commits/351ffe8621f8bedbd166d3906586358f8b98d244
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5d63bf250ebb8c860bced7d9c9b6954946f91f07)
+(cherry picked from commit 8088701061742cee560435419e3e996b5c7bf8ea)
 ---
- pkgs/development/python-modules/pytest-xdist/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/mypy/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
-index b8f4814e533f..f71522a40dc6 100644
---- a/pkgs/development/python-modules/pytest-xdist/default.nix
-+++ b/pkgs/development/python-modules/pytest-xdist/default.nix
-@@ -36,6 +36,8 @@ buildPythonPackage rec {
-     "test_rsync_report"
-     "test_init_rsync_roots"
-     "test_rsyncignore"
-+    # flakey
-+    "test_internal_errors_propagate_to_controller"
-   ];
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index dbbcb30ffcec..edc3e3bfdf62 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -12,6 +12,12 @@ buildPythonPackage rec {
+     sha256 = "069i9qnfanp7dn8df1vspnqb0flvsszzn22v00vj08nzlnd061yd";
+   };
  
-   meta = with lib; {
++  # remove pin with mypy>=0.920
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "typed_ast >= 1.4.0, < 1.5.0" "typed_ast >= 1.4.0, < 2"
++  '';
++
+   propagatedBuildInputs = [ typed-ast psutil mypy-extensions typing-extensions ];
+ 
+   # Tests not included in pip package.
