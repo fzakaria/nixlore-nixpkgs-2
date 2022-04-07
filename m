@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twisted: Patch HTTP request smuggling issue
-Date: Thu, 07 Apr 2022 20:11:19 +0000
-Message-ID: <167415.c1092157414@nixpkgs.nixlore.dev>
-In-Reply-To: <167415@nixpkgs.nixlore.dev>
-References: <167415@nixpkgs.nixlore.dev>
+Subject: Re: Chromium coredump on wayland screenshare
+Date: Thu, 07 Apr 2022 20:14:58 +0000
+Message-ID: <167526.c1092160412@nixpkgs.nixlore.dev>
+In-Reply-To: <167526@nixpkgs.nixlore.dev>
+References: <167526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167415#issuecomment-1092157414
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167526#issuecomment-1092160412
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I noticed this as well in #167558. Too tired to look into what we do with release-21.11 right now.
+@d4g Since this is NixOS and we have the boon of input-reproducibility and a binary cache, could you post:
+
+* the nixpkgs commit you are on
+* the nix store path of your chromium binary
+
+This will make it even easier for others to reproduce.
+
+You may also be able to get the stack trace with GDB using `gdb --args chromium`, use `run`, make the segfault happen, and use `backtrace` in GDB.
