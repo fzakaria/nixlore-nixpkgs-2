@@ -1,15 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparrow: init at 1.6.4
-Date: Thu, 07 Apr 2022 15:28:31 +0000
-Message-ID: <167727.c1091879951@nixpkgs.nixlore.dev>
-In-Reply-To: <167727@nixpkgs.nixlore.dev>
-References: <167727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] tailscale: 1.22.1 -> 1.22.2
+Date: Thu, 07 Apr 2022 15:28:58 +0000
+Message-ID: <167706.merged.1649345338@nixpkgs.nixlore.dev>
+In-Reply-To: <167706@nixpkgs.nixlore.dev>
+References: <167706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167727#issuecomment-1091879951
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167706
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @_1000101 for your interest in creating this package. I hope you don't mind being a maintainer with me.
+Merged into release-21.11 as 87d0fabaec89a661d5b4f50577e209647f7d2cc0.
