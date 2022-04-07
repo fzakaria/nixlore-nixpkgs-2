@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 0.1.2 -> 0.1.3
-Date: Thu, 07 Apr 2022 18:24:39 +0000
-Message-ID: <167689.c1092067681@nixpkgs.nixlore.dev>
-In-Reply-To: <167689@nixpkgs.nixlore.dev>
-References: <167689@nixpkgs.nixlore.dev>
+Subject: Re: Python sysconfig gets confused with various pythons on shell, breaking some installs
+Date: Thu, 07 Apr 2022 18:25:47 +0000
+Message-ID: <167695.c1092068691@nixpkgs.nixlore.dev>
+In-Reply-To: <167695@nixpkgs.nixlore.dev>
+References: <167695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167689#issuecomment-1092067681
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167695#issuecomment-1092068691
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turboMaCk please 🙏
+`nix-shell` gives a development environment which is similar to a build environment and therefore sets environment variables. Using multiple interpreters in a build is not supported. You really should not be using `nix-shell` in this way.
