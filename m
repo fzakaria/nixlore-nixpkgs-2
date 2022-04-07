@@ -1,28 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypoint: 0.7.2 -> 0.8.1
-Date: Thu, 07 Apr 2022 21:13:29 +0000
-Message-ID: <167736.r935683765@nixpkgs.nixlore.dev>
-In-Reply-To: <167736@nixpkgs.nixlore.dev>
-References: <167736@nixpkgs.nixlore.dev>
+Subject: Re: qtbase no longer builds on x86_64-darwin with zlib 1.2.12
+Date: Thu, 07 Apr 2022 21:18:30 +0000
+Message-ID: <167708.c1092208577@nixpkgs.nixlore.dev>
+In-Reply-To: <167708@nixpkgs.nixlore.dev>
+References: <167708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167736#pullrequestreview-935683765
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167708#issuecomment-1092208577
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+From the perspective of a person without any Apple devices, testing darwin stuff is quite hard, even though @OfBorg builds work nowadays, at least for small rebuilds.  Some people get even annoyed by having to deal with darwin-specific issues, and I have sympathy for that.
 
-LGTM
-```
-❯ nixpkgs-review pr 167736
-...
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/167736
-
-1 package built:
-waypoint
-```
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+The zlib update in particular fixes quite a severe security problem.  I certainly would not want to delay that on Linux (or even on Darwins) because of this qtbase regression.
