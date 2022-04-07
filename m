@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interactsh: 1.0.1 -> 1.0.2
-Date: Thu, 07 Apr 2022 11:35:21 +0000
-Message-ID: <165084.merged.1649331321@nixpkgs.nixlore.dev>
-In-Reply-To: <165084@nixpkgs.nixlore.dev>
-References: <165084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Document `_module.args`
+Date: Thu, 07 Apr 2022 21:44:42 +0000
+Message-ID: <165540.c1092237013@nixpkgs.nixlore.dev>
+In-Reply-To: <165540@nixpkgs.nixlore.dev>
+References: <165540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165084
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165540#issuecomment-1092237013
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b62271654054f29a9931879b10efe6491ac845d7.
+Making this opt-out in #167776 so arion doesn't have to deal with docbook in its asciidoc.
