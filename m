@@ -1,53 +1,32 @@
-From: "Gaelan Steele" <gbs@canishe.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glibc: stop using bootstrap libgcc_s
-Date: Thu, 07 Apr 2022 15:21:43 +0000
-Message-ID: <167726.patch.f88a3020f126@nixpkgs.nixlore.dev>
-In-Reply-To: <167726@nixpkgs.nixlore.dev>
-References: <167726@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.gnome-nettool:_3.8.1_=E2=86=92_42.0?=
+Date: Thu, 07 Apr 2022 15:24:47 +0000
+Message-ID: <167725.rc845268359@nixpkgs.nixlore.dev>
+In-Reply-To: <167725.patch.57739be66c7a@nixpkgs.nixlore.dev>
+References: <167725@nixpkgs.nixlore.dev> <167725.patch.57739be66c7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167726/commits/f88a3020f12648a3380443065a930644749c9ba7
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167725#discussion_r845268359
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's try this again. See
-https://github.com/NixOS/nixpkgs/issues/36947 and
-https://github.com/NixOS/nixpkgs/pull/36948
-for history
----
- pkgs/development/libraries/glibc/default.nix | 20 --------------------
- 1 file changed, 20 deletions(-)
+> diff --git a/pkgs/desktops/gnome/apps/gnome-nettool/default.nix b/pkgs/desktops/gnome/apps/gnome-nettool/default.nix
+> @@ -1,36 +1,71 @@
+> [...]
+> -    gtk3 wrapGAppsHook libgtop intltool itstool libxml2
+> -    gnome.adwaita-icon-theme
+> +    glib
+> +    gtk3
+> +    libgtop
+>    ];
+>  
+> -  propagatedUserEnvPkgs = [ nmap inetutils ];
 
-diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-index 791ac47536f9..a35287c9f2e3 100644
---- a/pkgs/development/libraries/glibc/default.nix
-+++ b/pkgs/development/libraries/glibc/default.nix
-@@ -63,26 +63,6 @@ callPackage ./common.nix { inherit stdenv; } {
-         ])
-       ]);
- 
--    # When building glibc from bootstrap-tools, we need libgcc_s at RPATH for
--    # any program we run, because the gcc will have been placed at a new
--    # store path than that determined when built (as a source for the
--    # bootstrap-tools tarball)
--    # Building from a proper gcc staying in the path where it was installed,
--    # libgcc_s will now be at {gcc}/lib, and gcc's libgcc will be found without
--    # any special hack.
--    # TODO: remove this hack. Things that rely on this hack today:
--    # - dejagnu: during linux bootstrap tcl SIGSEGVs
--    # - clang-wrapper in cross-compilation
--    # Last attempt: https://github.com/NixOS/nixpkgs/pull/36948
--    preInstall = ''
--      if [ -f ${stdenv.cc.cc}/lib/libgcc_s.so.1 ]; then
--          mkdir -p $out/lib
--          cp ${stdenv.cc.cc}/lib/libgcc_s.so.1 $out/lib/libgcc_s.so.1
--          # the .so It used to be a symlink, but now it is a script
--          cp -a ${stdenv.cc.cc}/lib/libgcc_s.so $out/lib/libgcc_s.so
--      fi
--    '';
--
-     postInstall = (if stdenv.hostPlatform == stdenv.buildPlatform then ''
-       echo SUPPORTED-LOCALES=C.UTF-8/UTF-8 > ../glibc-2*/localedata/SUPPORTED
-       make -j''${NIX_BUILD_CORES:-1} localedata/install-locales
+nmap and inetutils still seem to be used in the source code:
+
+https://gitlab.gnome.org/GNOME/gnome-nettool/-/blob/5748c0fa632c9caad9e46377ca1aa330dec4b757/src/scan.c#L77
+https://gitlab.gnome.org/GNOME/gnome-nettool/-/blob/5748c0fa632c9caad9e46377ca1aa330dec4b757/src/traceroute.c#L97
+
+Maybe add them to PATH via a wrapper?
