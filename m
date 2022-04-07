@@ -1,15 +1,15 @@
-From: "klDen" <klDen@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.37.0 -> 5.38.0
-Date: Thu, 07 Apr 2022 22:02:56 +0000
-Message-ID: <167777.c1092251805@nixpkgs.nixlore.dev>
-In-Reply-To: <167777@nixpkgs.nixlore.dev>
-References: <167777@nixpkgs.nixlore.dev>
+Subject: Re: qtbase no longer builds on x86_64-darwin with zlib 1.2.12
+Date: Thu, 07 Apr 2022 22:03:40 +0000
+Message-ID: <167708.c1092252256@nixpkgs.nixlore.dev>
+In-Reply-To: <167708@nixpkgs.nixlore.dev>
+References: <167708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167777#issuecomment-1092251805
-X-GitHub-Login: klDen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167708#issuecomment-1092252256
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`/nix/store/HASH-signal-desktop-5.38.0/bin/signal-desktop --enable-features=UseOzonePlatform --ozone-platform=wayland` works on Wayland/sway.
+I don't think there can be anything preventing it.  Though I don't really know home-manager in particular.
