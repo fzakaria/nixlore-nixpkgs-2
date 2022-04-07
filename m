@@ -1,40 +1,37 @@
 From: =?utf-8?q?Matthias_Ri=C3=9Fe?= <matthias.risze@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cdo: 1.9.10 -> 2.0.5
-Date: Thu, 07 Apr 2022 17:32:53 +0000
-Message-ID: <167743.patch.f1ef5784626c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cdo: add eccodes dependency for GRIB files
+Date: Thu, 07 Apr 2022 17:32:54 +0000
+Message-ID: <167743.patch.669f3e512ba0@nixpkgs.nixlore.dev>
 In-Reply-To: <167743@nixpkgs.nixlore.dev>
 References: <167743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167743/commits/f1ef5784626c56cff3b6b006d1fd7c4c63079156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167743/commits/669f3e512ba05b4e011b640a13500766fa13cc3f
 X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cdo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/cdo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/cdo/default.nix b/pkgs/development/libraries/cdo/default.nix
-index d13305d10b9e..6b87aa75e746 100644
+index 6b87aa75e746..9cff8c72e7e3 100644
 --- a/pkgs/development/libraries/cdo/default.nix
 +++ b/pkgs/development/libraries/cdo/default.nix
-@@ -9,14 +9,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cdo";
--  version = "1.9.10";
-+  version = "2.0.5";
- 
-   # Dependencies
-   buildInputs = [ curl netcdf hdf5 ];
- 
-   src = fetchurl {
--    url = "https://code.mpimet.mpg.de/attachments/download/24638/${pname}-${version}.tar.gz";
--    sha256 = "sha256-zDnIm7tIHXs5RaBsVqhJIEcjX0asNjxPDZgPzN3mZ34=";
-+    url = "https://code.mpimet.mpg.de/attachments/download/26823/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-7e678cOxofDGQtrmvIx2JODFS6vkYQZNxcfaykpbDc4=";
-   };
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, curl, hdf5, netcdf
++{ lib, stdenv, fetchurl, curl, hdf5, netcdf, eccodes
+ , # build, install and link to a CDI library [default=no]
+   enable_cdi_lib ? false
+ , # build a completely statically linked CDO binary
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
  
   # Configure phase
+  configureFlags = [
+-   "--with-netcdf=${netcdf}" "--with-hdf5=${hdf5}"]
++   "--with-netcdf=${netcdf}" "--with-hdf5=${hdf5}" "--with-eccodes=${eccodes}" ]
+    ++ lib.optional (enable_cdi_lib) "--enable-cdi-lib"
+    ++ lib.optional (enable_all_static) "--enable-all-static"
+    ++ lib.optional (enable_cxx) "--enable-cxx";
