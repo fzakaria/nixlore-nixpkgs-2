@@ -1,18 +1,20 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] mastodon: fix indexing statuses in elasticsearch
-Date: Thu, 07 Apr 2022 12:51:58 +0000
-Message-ID: <167699.c1091697616@nixpkgs.nixlore.dev>
-In-Reply-To: <167699@nixpkgs.nixlore.dev>
-References: <167699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.sushi: 41.1 -> 41.2
+Date: Thu, 07 Apr 2022 12:58:26 +0000
+Message-ID: <167600.r935021836@nixpkgs.nixlore.dev>
+In-Reply-To: <167600@nixpkgs.nixlore.dev>
+References: <167600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167699#issuecomment-1091697616
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167600#pullrequestreview-935021836
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error in step-ca:
-```
-ca # [   84.768635] step-ca[944]: 2022/04/07 12:26:28 net/http/server.go:3118: http: TLS handshake error from [::1]:42090: EOF
-```
+Approved.
+
+The change is the same as 41.1 but avoided the Gjs 'static' syntax
+https://gitlab.gnome.org/GNOME/sushi/-/issues/81
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
