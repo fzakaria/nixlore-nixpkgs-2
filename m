@@ -1,17 +1,17 @@
-From: "cryo28" <cryo28@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update rtl88x2bu driver repository
-Date: Fri, 01 Apr 2022 02:07:48 +0000
-Message-ID: <147053.c1085330687@nixpkgs.nixlore.dev>
-In-Reply-To: <147053@nixpkgs.nixlore.dev>
-References: <147053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bikeshed: init at 3.3.2 & its dependencies
+Date: Thu, 07 Apr 2022 13:23:11 +0000
+Message-ID: <147036.c1091732451@nixpkgs.nixlore.dev>
+In-Reply-To: <147036@nixpkgs.nixlore.dev>
+References: <147036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147053#issuecomment-1085330687
-X-GitHub-Login: cryo28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036#issuecomment-1091732451
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that after this change the driver no longer builds for aarch64 for all available kernel versions: 5.15, 5.16, 5.17 aarch64 builds fail
+I rebased the PR on top of master and made some small changes here and there (updating some versions, fixing a bit of formatting, cleaned up the commit history).
 
-cc @Ralith
+I tested the binary again, it works well, I'll merge this after CI passes
