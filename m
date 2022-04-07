@@ -1,94 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.statmake: relax cattrs constaint
-Date: Thu, 07 Apr 2022 17:21:12 +0000
-Message-ID: <167740.patch.007a21f46760@nixpkgs.nixlore.dev>
-In-Reply-To: <167740@nixpkgs.nixlore.dev>
-References: <167740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xgboost: fix cmake for cuda>=11.4
+Date: Thu, 07 Apr 2022 17:23:45 +0000
+Message-ID: <167741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167740/commits/007a21f467601824e43e93945f889df836e63216
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167741
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable failing tests
-- add pythonImportsCheck
-- update inputs
----
- .../python-modules/statmake/default.nix       | 31 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/statmake/default.nix b/pkgs/development/python-modules/statmake/default.nix
-index 7de42d5bc945..13187285db31 100644
---- a/pkgs/development/python-modules/statmake/default.nix
-+++ b/pkgs/development/python-modules/statmake/default.nix
-@@ -1,12 +1,14 @@
- { lib
--, buildPythonPackage
--, fetchFromGitHub
--, poetry-core
- , attrs
-+, buildPythonPackage
- , cattrs
-+, fetchFromGitHub
- , fonttools
- , fs
-+, importlib-metadata
-+, poetry-core
- , pytestCheckHook
-+, pythonOlder
- , ufo2ft
- , ufoLib2
- }:
-@@ -14,14 +16,15 @@
- buildPythonPackage rec {
-   pname = "statmake";
-   version = "0.4.1";
--
-   format = "pyproject";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "daltonmaag";
--    repo = "statmake";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "OXhoQAD4LEh80iRUZE2z8sCtWJDv/bSo0bwHbOOPVE0=";
-+    sha256 = "sha256-OXhoQAD4LEh80iRUZE2z8sCtWJDv/bSo0bwHbOOPVE0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -34,6 +37,8 @@ buildPythonPackage rec {
-     fonttools
-     # required by fonttools[ufo]
-     fs
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
-   ];
- 
-   checkInputs = [
-@@ -46,9 +51,21 @@ buildPythonPackage rec {
-     # https://github.com/daltonmaag/statmake/pull/41
-     substituteInPlace pyproject.toml \
-       --replace 'requires = ["poetry>=1.0.0"]' 'requires = ["poetry-core"]' \
--      --replace 'build-backend = "poetry.masonry.api"' 'build-backend = "poetry.core.masonry.api"'
-+      --replace 'build-backend = "poetry.masonry.api"' 'build-backend = "poetry.core.masonry.api"' \
-+      --replace 'cattrs = "^1.1"' 'cattrs = ">= 1.1"'
-   '';
- 
-+  disabledTests = [
-+    # cattrs.errors.IterableValidationError: While structuring typing.List[statmake.classes.Axis]
-+    # https://github.com/daltonmaag/statmake/issues/42
-+    "test_load_stylespace_broken_range"
-+    "test_load_stylespace_broken_multilingual_no_en"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "statmake"
-+  ];
-+
-   meta = with lib; {
-     description = "Applies STAT information from a Stylespace to a variable font";
-     homepage = "https://github.com/daltonmaag/statmake";
+Fixes [cmake configure error](https://hercules-ci.com/accounts/github/SomeoneSerge/derivations/%2Fnix%2Fstore%2F87l72vpbkaxh1zixmrzd56lw4a6j9m80-xgboost-1.5.2.drv/log?via-job=ab473808-fd27-43d3-aa86-1e82235718e0) observed when building with cuda >= 11.4
+
+Part of https://github.com/NixOS/nixpkgs/issues/167068
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167741
+base-commit: edf80030dcc38f0b07db93b9dd6fc6a3d37950fd
