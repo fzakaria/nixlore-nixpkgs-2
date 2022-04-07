@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.generators: add toINIWithGlobalSection
-Date: Wed, 06 Apr 2022 17:02:36 +0000
-Message-ID: <164088.merged.1649264556@nixpkgs.nixlore.dev>
-In-Reply-To: <164088@nixpkgs.nixlore.dev>
-References: <164088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.92.2 -> 0.95.0
+Date: Thu, 07 Apr 2022 03:19:40 +0000
+Message-ID: <164538.closed.1649301580@nixpkgs.nixlore.dev>
+In-Reply-To: <164538@nixpkgs.nixlore.dev>
+References: <164538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164088
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164538
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 180173a1c461eab9c04d50080374dcbbffcef712.
+Closed without merging.
