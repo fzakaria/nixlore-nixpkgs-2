@@ -1,43 +1,64 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Pantheon updates 2022-04-07
-Date: Thu, 07 Apr 2022 12:16:43 +0000
-Message-ID: <167698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pantheon.gala: 6.3.0 -> 6.3.1
+Date: Thu, 07 Apr 2022 12:16:44 +0000
+Message-ID: <167698.patch.53b09d379151@nixpkgs.nixlore.dev>
+In-Reply-To: <167698@nixpkgs.nixlore.dev>
+References: <167698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167698/commits/53b09d37915148d2ecd5445b0805aeadc88046ec
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~**3b27254b41ca122f4fd4848e7a1446dd71b1eeec is for test purpose only.**~~ I dropped that.
-
-###### Description of changes
-
-https://releases.elementary.io/ (previous update at #167617)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167698
-base-commit: 234bc946485babfed3252162836d4e980b43797d
+ .../pantheon/desktop/gala/default.nix         | 19 ++++---------------
+ 1 file changed, 4 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
+index 75447adf4a26..0cab4d2e08f5 100644
+--- a/pkgs/desktops/pantheon/desktop/gala/default.nix
++++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , nix-update-script
+ , pkg-config
+ , meson
+@@ -26,29 +25,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gala";
+-  version = "6.3.0";
++  version = "6.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-f/WDm9/+lXgplg9tGpct4f+1cOhKgdypwiDRBhewRGw=";
++    sha256 = "sha256-7RZt6gA3wyp1cxIWBYFK+fYFSZDbjHcwYa2snOmDw1Y=";
+   };
+ 
+   patches = [
++    # We look for plugins in `/run/current-system/sw/lib/` because
++    # there are multiple plugin providers (e.g. gala and wingpanel).
+     ./plugins-dir.patch
+-    # Session crashes when switching windows with Alt+Tab
+-    # https://github.com/elementary/gala/issues/1312
+-    (fetchpatch {
+-      url = "https://github.com/elementary/gala/commit/cc83db8fe398feae9f3e4caa8352b65f0c8c96d4.patch";
+-      sha256 = "sha256-CPO3EHIzqHAV6ZLHngivCdsD8je8CK/NHznfxSEkhzc=";
+-    })
+-    # WindowSwitcher: Clear indicator background
+-    # https://github.com/elementary/gala/pull/1318
+-    (fetchpatch {
+-      url = "https://github.com/elementary/gala/commit/cce53acffecba795b6cc48916d4621a47996d2c9.patch";
+-      sha256 = "sha256-5aTZE6poo4sQMTLfk9Nhw4G4BW8i9dvpWktizRIS58Q=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
