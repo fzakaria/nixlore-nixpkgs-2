@@ -1,25 +1,25 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: fix indexing statuses in elasticsearch
-Date: Thu, 07 Apr 2022 10:04:47 +0000
-Message-ID: <167655.rc844955320@nixpkgs.nixlore.dev>
-In-Reply-To: <167655.patch.6e629bf17fbe@nixpkgs.nixlore.dev>
-References: <167655@nixpkgs.nixlore.dev> <167655.patch.6e629bf17fbe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pantheon updates 2022-04-06
+Date: Thu, 07 Apr 2022 10:08:54 +0000
+Message-ID: <167617.c1091484578@nixpkgs.nixlore.dev>
+In-Reply-To: <167617@nixpkgs.nixlore.dev>
+References: <167617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167655#discussion_r844955320
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167617#issuecomment-1091484578
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
-> @@ -21,6 +22,14 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-Ngfs15YKLfSBOKju3BzpZFnenB370jId2G1g9Qy1y5w=";
->    };
->  
-> +  patches = [
-> +    # Fix indexing statuses in ElasticSearch
-> +    (fetchpatch {
-> +      url = "https://github.com/mastodon/mastodon/pull/17912.patch";
+Result of `nixpkgs-review pr 167617` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That PR got merged. Could you pull in https://github.com/mastodon/mastodon/commit/ef196c913c77338be5ebb1e02af2f6225f857080 please?
+  7 packages built:
+
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-plug-sound
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
