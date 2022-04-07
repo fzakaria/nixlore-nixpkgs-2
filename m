@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/envoy: init
-Date: Thu, 07 Apr 2022 16:23:12 +0000
-Message-ID: <166894.merged.1649348592@nixpkgs.nixlore.dev>
-In-Reply-To: <166894@nixpkgs.nixlore.dev>
-References: <166894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Thu, 07 Apr 2022 16:28:59 +0000
+Message-ID: <167016.c1091957892@nixpkgs.nixlore.dev>
+In-Reply-To: <167016@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166894
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1091957892
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3838b7e07e8a79ece6cb249eb4bf0a2bfd6d388a.
+Waiting for tests https://hercules-ci.com/github/SomeoneSerge/nixpkgs-unfree/jobs/221.
