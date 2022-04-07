@@ -1,110 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coq propagate ocamlBuildInputs
-Date: Thu, 07 Apr 2022 17:31:03 +0000
-Message-ID: <161977.c1092011309@nixpkgs.nixlore.dev>
+Date: Thu, 07 Apr 2022 20:11:05 +0000
+Message-ID: <161977.c1092157246@nixpkgs.nixlore.dev>
 In-Reply-To: <161977@nixpkgs.nixlore.dev>
 References: <161977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161977#issuecomment-1092011309
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161977#issuecomment-1092157246
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161977` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> * coq_8_9
 
-  3 packages marked as broken and skipped:
-
-- coqPackages.interval
-- coq_8_5
-- coq_8_6
-
-  7 packages failed to build:
-
-- coqPackages.coqtail-math
-- coq_8_10
-- coq_8_7
-- coq_8_8
-- coq_8_9
-- framac
-- why3
-
-  76 packages built:
-
-- coq (coqPackages.coq ,coq_8_13)
-- coqPackages.Cheerios
-- coqPackages.CoLoR
-- coqPackages.ITree
-- coqPackages.InfSeqExt
-- coqPackages.LibHyps
-- coqPackages.QuickChick
-- coqPackages.StructTact
-- coqPackages.Verdi
-- coqPackages.aac-tactics
-- coqPackages.addition-chains
-- coqPackages.autosubst
-- coqPackages.bignums
-- coqPackages.category-theory
-- coqPackages.ceres
-- coqPackages.coq-bits
-- coqPackages.coq-elpi
-- coqPackages.coq-ext-lib
-- coqPackages.coq-record-update
-- coqPackages.coqeal
-- coqPackages.coqhammer
-- coqPackages.coqprime
-- coqPackages.coquelicot
-- coqPackages.corn
-- coqPackages.deriving
-- coqPackages.dpdgraph
-- coqPackages.equations
-- coqPackages.extructures
-- coqPackages.flocq
-- coqPackages.fourcolor
-- coqPackages.gaia
-- coqPackages.gaia-hydras
-- coqPackages.gappalib
-- coqPackages.goedel
-- coqPackages.graph-theory
-- coqPackages.hierarchy-builder
-- coqPackages.hydra-battles
-- coqPackages.iris
-- coqPackages.itauto
-- coqPackages.math-classes
-- coqPackages.mathcomp
-- coqPackages.mathcomp-abel
-- coqPackages.mathcomp-algebra
-- coqPackages.mathcomp-analysis
-- coqPackages.mathcomp-bigenough
-- coqPackages.mathcomp-character
-- coqPackages.mathcomp-field
-- coqPackages.mathcomp-fingroup
-- coqPackages.mathcomp-finmap
-- coqPackages.mathcomp-real-closed
-- coqPackages.mathcomp-solvable
-- coqPackages.mathcomp-ssreflect
-- coqPackages.mathcomp-tarjan
-- coqPackages.mathcomp-word
-- coqPackages.mathcomp-zify
-- coqPackages.metalib
-- coqPackages.multinomials
-- coqPackages.odd-order
-- coqPackages.paco
-- coqPackages.paramcoq
-- coqPackages.parsec
-- coqPackages.pocklington
-- coqPackages.reglang
-- coqPackages.relation-algebra
-- coqPackages.semantics
-- coqPackages.serapi
-- coqPackages.simple-io
-- coqPackages.smpl
-- coqPackages.stdpp
-- coqPackages.tlc
-- coqPackages.topology
-- coqPackages.zorns-lemma
-- coq_8_11
-- coq_8_12
-- coq_8_14
-- coq_8_15
+I did not expect that... can I see the logs? (it works just fine on x86_64)
