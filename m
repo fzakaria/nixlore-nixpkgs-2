@@ -1,39 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.west: 0.12.0 -> 0.13.0
-Date: Thu, 07 Apr 2022 05:56:15 +0000
-Message-ID: <167638.patch.8c2fcae93274@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.west: disable on older Python releases
+Date: Thu, 07 Apr 2022 05:56:16 +0000
+Message-ID: <167638.patch.43095fdb77a8@nixpkgs.nixlore.dev>
 In-Reply-To: <167638@nixpkgs.nixlore.dev>
 References: <167638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167638/commits/8c2fcae9327415a6b4905b89ca60831e8531d6b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167638/commits/43095fdb77a82981054742e2943e719aac16ac5f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/west/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/west/default.nix           | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/west/default.nix b/pkgs/development/python-modules/west/default.nix
-index 1f9aad67f19d..3876900d0a3e 100644
+index 3876900d0a3e..df7d37929263 100644
 --- a/pkgs/development/python-modules/west/default.nix
 +++ b/pkgs/development/python-modules/west/default.nix
-@@ -3,14 +3,14 @@
+@@ -1,16 +1,24 @@
+-{ lib, fetchPypi, buildPythonPackage, isPy3k
+-, colorama, configobj, packaging, pyyaml, pykwalify
++{ lib
++, buildPythonPackage
++, colorama
++, configobj
++, fetchPypi
++, packaging
++, pykwalify
++, pythonOlder
++, pyyaml
  }:
  
  buildPythonPackage rec {
--  version = "0.12.0";
-+  version = "0.13.0";
+-  version = "0.13.0";
    pname = "west";
++  version = "0.13.0";
++  format = "setuptools";
  
-   disabled = !isPy3k;
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d7ce0d719fd218fee5983442fe93a33a21a6be6a736915a7ffbe75369714e9ce";
-+    sha256 = "sha256-jlOmeIM6NfgYykjhgs7KpnAXFMbT/lpbT/bBaJ2CGY4=";
+-    sha256 = "sha256-jlOmeIM6NfgYykjhgs7KpnAXFMbT/lpbT/bBaJ2CGY4=";
++    hash = "sha256-jlOmeIM6NfgYykjhgs7KpnAXFMbT/lpbT/bBaJ2CGY4=";
    };
  
    propagatedBuildInputs = [
+@@ -24,12 +32,12 @@ buildPythonPackage rec {
+   # pypi package does not include tests (and for good reason):
+   # tests run under 'tox' and have west try to git clone repos (not sandboxable)
+   doCheck = false;
++
+   pythonImportsCheck = [
+     "west"
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/zephyrproject-rtos/west";
+     description = "Zephyr RTOS meta tool";
+     longDescription = ''
+       West lets you manage multiple Git repositories under a single directory using a single file,
+@@ -47,6 +55,7 @@ buildPythonPackage rec {
+       For more details, see Multiple Repository Management in the west documentation
+       (https://docs.zephyrproject.org/latest/guides/west/repo-tool.html).
+     '';
++    homepage = "https://github.com/zephyrproject-rtos/west";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ siriobalmelli ];
+   };
