@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: fix compiler detection
-Date: Fri, 08 Apr 2022 09:19:54 +0000
-Message-ID: <167808.c1092640866@nixpkgs.nixlore.dev>
-In-Reply-To: <167808@nixpkgs.nixlore.dev>
-References: <167808@nixpkgs.nixlore.dev>
+Subject: Re: elfutils no longer cross-compiles (target: aarch64-linux, buildHost: x86_64-linux)
+Date: Fri, 08 Apr 2022 09:24:22 +0000
+Message-ID: <167831.c1092645891@nixpkgs.nixlore.dev>
+In-Reply-To: <167831@nixpkgs.nixlore.dev>
+References: <167831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167808#issuecomment-1092640866
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167831#issuecomment-1092645891
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I went through staging since it's a stdenv rebuild. I think we'll just have to go through the normal flow here? Maybe it could be optionally enabled for darwin and cross for now, but that's still a lot of rebuilds for darwin, so I don't see that helping a lot
+Maybe fixed in #167395?
