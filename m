@@ -1,45 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.zimports: propagate tomli
-Date: Fri, 08 Apr 2022 01:32:20 +0000
-Message-ID: <167801.patch.689781a0692e@nixpkgs.nixlore.dev>
-In-Reply-To: <167801@nixpkgs.nixlore.dev>
-References: <167801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] home-assistant: handle packages with extra requirements
+Date: Fri, 08 Apr 2022 01:34:24 +0000
+Message-ID: <167630.rc845672318@nixpkgs.nixlore.dev>
+In-Reply-To: <167630.patch.7d4be895ad48@nixpkgs.nixlore.dev>
+References: <167630@nixpkgs.nixlore.dev> <167630.patch.7d4be895ad48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167801/commits/689781a0692e8f00769bac599524b410709da89c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167630#discussion_r845672318
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zimports/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/samsungctl/default.nix b/pkgs/development/python-modules/samsungctl/default.nix
+> @@ -11,12 +15,17 @@ buildPythonPackage rec {
+> [...]
+> +      websocket-client
+> +    ];
+> +    # interactive_ui requires curses package
+> +  };
+>  
+>    # no tests
+> -  doCheck = false;
+> +  doCheck = true;
 
-diff --git a/pkgs/development/python-modules/zimports/default.nix b/pkgs/development/python-modules/zimports/default.nix
-index d4c6c6b7e474..dc9a61892405 100644
---- a/pkgs/development/python-modules/zimports/default.nix
-+++ b/pkgs/development/python-modules/zimports/default.nix
-@@ -4,8 +4,9 @@
- , buildPythonPackage
- , flake8-import-order
- , pyflakes
--, mock
-+, tomli
- , setuptools
-+, mock
- }:
- 
- buildPythonPackage rec {
-@@ -22,9 +23,10 @@ buildPythonPackage rec {
-   disabled = !isPy3k;
- 
-   propagatedBuildInputs = [
--    pyflakes
-     flake8-import-order
-+    pyflakes
-     setuptools
-+    tomli
-   ];
- 
-   checkInputs = [
+`checkPhase` should be specified or `pytestCheckHook` added to `checkInputs`
+no need to specify `doCheck = true`
