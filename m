@@ -1,33 +1,25 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symfony-cli: Rename `symfony-cli` in `symfony`.
-Date: Fri, 08 Apr 2022 08:28:29 +0000
-Message-ID: <167837.patch.9e63303ba226@nixpkgs.nixlore.dev>
-In-Reply-To: <167837@nixpkgs.nixlore.dev>
-References: <167837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: provide path to UEFI firmware
+Date: Fri, 08 Apr 2022 08:30:32 +0000
+Message-ID: <167836.c1092597653@nixpkgs.nixlore.dev>
+In-Reply-To: <167836@nixpkgs.nixlore.dev>
+References: <167836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167837/commits/9e63303ba22697e143835960771e461350499389
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167836#issuecomment-1092597653
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/symfony-cli/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> I'm very strongly against carrying a permanent patch.
 
-diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-index be288d1e1c74..7444470d890c 100644
---- a/pkgs/development/tools/symfony-cli/default.nix
-+++ b/pkgs/development/tools/symfony-cli/default.nix
-@@ -12,6 +12,10 @@ buildGoModule rec {
-     sha256 = "sha256-xYNq5hnkk6OIsnDHhN/vh1LNuP7isTNgtTY2WUwC8x4=";
-   };
- 
-+  postInstall = ''
-+    mv $out/bin/symfony-cli $out/bin/symfony
-+  '';
-+
-   # Tests requires network access
-   doCheck = false;
- 
+What alternative do you propose?
+
+ - I don't think writing a wrapper which sets `--extra-uefi-search-paths` is more maintainable (because the flag needs to be set conditionally only for the commands that expect it)
+ - We can't override the list with ldflags and `-X` during build, as that only works for strings, not lists.
+ - Hardcoding the path is similar to a `substituteInPlace` (of which we have plenty in nixpkgs), but safer to not silently regress.
+
+> It's also bloating the package closure unnecessarily.
+
+`talosctl cluster create` with `--provisioner qemu` isn't really usable without this patch. The UEFI firmware is 8MB. Considering `talosctl` itself is 94.8M, I'd say these 8M can be tolerated.
