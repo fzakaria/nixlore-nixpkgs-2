@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] owncloud-client: 2.10.0.6519 -> 2.10.1.7187
-Date: Fri, 08 Apr 2022 18:00:57 +0000
-Message-ID: <167906.patch.e5e8f993a265@nixpkgs.nixlore.dev>
-In-Reply-To: <167906@nixpkgs.nixlore.dev>
-References: <167906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-rr: 0.1.3 -> 0.2.0
+Date: Fri, 08 Apr 2022 18:02:37 +0000
+Message-ID: <167898.rc846364851@nixpkgs.nixlore.dev>
+In-Reply-To: <167898.rc846359692@nixpkgs.nixlore.dev>
+References: <167898@nixpkgs.nixlore.dev> <167898.rc846359692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167906/commits/e5e8f993a26580fd44c21758cf6e5126fcec49d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167898#discussion_r846364851
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/owncloud-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/rust/cargo-rr/default.nix b/pkgs/development/tools/rust/cargo-rr/default.nix
+> @@ -1,29 +1,29 @@
+> [...]
+> -    rev = version;
+> -    sha256 = "01m8fdz9as2fxnzs9csvbc76qxzbb98a66dh7w4a5q855v38g0zy";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-lQS+bp1u79iO8WGrkZSFEuonr1eYjxIQYhUvM/kBao4";
+>    };
+>  
+> -  cargoSha256 = "0fjs76n6bbbv83s213h2dgsszgxy4hbjsclyk9m81b3bfbmmb9sa";
+> +  cargoSha256 = "sha256-EkF4BRoV5rR+u5Vo+JlwsnpSpcR600oKbYZU9teg1P0=";
 
-diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
-index 006310e912b2..992058bdb305 100644
---- a/pkgs/applications/networking/owncloud-client/default.nix
-+++ b/pkgs/applications/networking/owncloud-client/default.nix
-@@ -2,11 +2,11 @@
- 
- mkDerivation rec {
-   pname = "owncloud-client";
--  version = "2.10.0.6519";
-+  version = "2.10.1.7187";
- 
-   src = fetchurl {
-     url = "https://download.owncloud.com/desktop/ownCloud/stable/${version}/source/ownCloud-${version}.tar.xz";
--    sha256 = "sha256-HDH8s/VPeOAbkyrfE7hbhePhtWcx1IUdlhDCnodomh8=";
-+    sha256 = "sha256-SNabKv5z7viDI3XDQ2mWjEgFKAGSR5K9sI3Tu5eZbwU=";
-   };
- 
-   nativeBuildInputs = [ pkg-config cmake extra-cmake-modules ];
+I fixed it; dunno how it worked before.
