@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfsprogs: 5.14.2 -> 5.15.0
-Date: Fri, 08 Apr 2022 16:00:26 +0000
-Message-ID: <167713.merged.1649433626@nixpkgs.nixlore.dev>
-In-Reply-To: <167713@nixpkgs.nixlore.dev>
-References: <167713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
+Date: Fri, 08 Apr 2022 16:18:20 +0000
+Message-ID: <167670.c1093056572@nixpkgs.nixlore.dev>
+In-Reply-To: <167670@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167713
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#issuecomment-1093056572
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8be8cc6a7bc5fe95c102e34fcf51475485126cf3.
+> You can not handle it that way, because there is no possibility to detect an earlier build automaticly, as nix is lacking the corresponding Support.
+
+Ok sorry for the noise. Now i get how it works.
