@@ -1,23 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] nixos/setup-etc.pl: Cleanup setup-etc.pl
-Date: Fri, 08 Apr 2022 13:45:36 +0000
-Message-ID: <167863.r936401912@nixpkgs.nixlore.dev>
-In-Reply-To: <167863@nixpkgs.nixlore.dev>
-References: <167863@nixpkgs.nixlore.dev>
+Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
+Date: Fri, 08 Apr 2022 13:50:38 +0000
+Message-ID: <167785.c1092881390@nixpkgs.nixlore.dev>
+In-Reply-To: <167785@nixpkgs.nixlore.dev>
+References: <167785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#pullrequestreview-936401912
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1092881390
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> This can be worked-around by exporting `MOZ_DISABLE_CONTENT_SANDBOX=1`.
 
-Hi there!
-
-I've had a look and added some suggestions and comments to the code
-
-In general:
-- Have a look at libraries like `File::Spec` that will help with handling paths correctly, avoiding unnecessary slashes, with for instance `my $path = File::Spec->catfile( $foo, "bar",  $file );` rather than `my $path = "$foo/bar/$file";`
-- And `File::Slurp` that has nice functions for reading and writing directories and files, and will fatal on errors by default.
+How secure/safe is it?
