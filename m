@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curlie: 1.6.7 -> 1.6.9
-Date: Fri, 08 Apr 2022 12:09:25 +0000
-Message-ID: <167258.rc846046775@nixpkgs.nixlore.dev>
-In-Reply-To: <167258.rc845647609@nixpkgs.nixlore.dev>
-References: <167258@nixpkgs.nixlore.dev> <167258.rc845647609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.19.1 -> 1.20.5
+Date: Fri, 08 Apr 2022 12:26:45 +0000
+Message-ID: <167500.c1092807584@nixpkgs.nixlore.dev>
+In-Reply-To: <167500@nixpkgs.nixlore.dev>
+References: <167500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167258#discussion_r846046775
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167500#issuecomment-1092807584
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curlie/default.nix b/pkgs/tools/networking/curlie/default.nix
-> @@ -1,20 +1,29 @@
-> [...]
->    };
->  
->    vendorSha256 = "sha256-tYZtnD7RUurhl8yccXlTIvOxybBJITM+it1ollYJ1OI=";
->  
->    doCheck = false;
->  
-> +  ldflags = [
-> +    "-X main.version=${version}"
+Result of `nixpkgs-review pr 167500` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-no
+  1 package built:
+
+- deno
