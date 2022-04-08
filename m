@@ -1,12 +1,12 @@
-From: "Shaw Vrana" <shaw@vranix.com>
+From: "svrana" <svrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.go-nvim: init at 2021-12-07
-Date: Fri, 08 Apr 2022 21:54:18 +0000
-Message-ID: <167930.patch.39614e99084a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.nvim-tabline: init at 2022-03-25
+Date: Fri, 08 Apr 2022 21:54:19 +0000
+Message-ID: <167930.patch.ab9663248900@nixpkgs.nixlore.dev>
 In-Reply-To: <167930@nixpkgs.nixlore.dev>
 References: <167930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167930/commits/39614e99084a422f26e0a46db44d6f66127ec40e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167930/commits/ab9663248900e692766cebdb79174f0a915e56ab
 X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,57 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
  .../editors/vim/plugins/vim-plugin-names             |  1 +
- 3 files changed, 17 insertions(+)
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 5c8e898c0299..cba02d8a6e8e 100644
+index cba02d8a6e8e..48f7902740b2 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -2758,6 +2758,18 @@ final: prev:
-     meta.homepage = "https://github.com/ellisonleao/glow.nvim/";
+@@ -5110,6 +5110,18 @@ final: prev:
+     meta.homepage = "https://github.com/nvim-pack/nvim-spectre/";
    };
  
-+  go-nvim = buildVimPluginFrom2Nix {
-+    pname = "go.nvim";
-+    version = "2022-04-07";
++  nvim-tabline = buildVimPluginFrom2Nix {
++    pname = "nvim-tabline";
++    version = "2022-03-25";
 +    src = fetchFromGitHub {
-+      owner = "ray-x";
-+      repo = "go.nvim";
-+      rev = "63d81679d06bff33e3f24bca76f513cadac2f64c";
-+      sha256 = "1pyad6036wvgjhk08gq5fqm4wr254pwxmn4b8630fxw55jxmpybf";
++      owner = "seblj";
++      repo = "nvim-tabline";
++      rev = "4f432666230aa743a360b1c6ee415f87407d1d6a";
++      sha256 = "0f9j3hlygh1z294qhwy8n7h7pn3k3s3sq8dmyzcyli188mh6dxvw";
 +    };
-+    meta.homepage = "https://github.com/ray-x/go.nvim/";
++    meta.homepage = "https://github.com/seblj/nvim-tabline/";
 +  };
 +
-   goimpl-nvim = buildVimPluginFrom2Nix {
-     pname = "goimpl.nvim";
-     version = "2021-12-07";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 8b55c1706939..66bf044daf10 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -306,6 +306,10 @@ self: super: {
-     '';
-   };
- 
-+  go-nvim = super.go-nvim.overrideAttrs (old: {
-+    # Makefile that runs tests I wasn't able to get working.
-+    prePatch = "rm Makefile";
-+  });
-   ghcid = super.ghcid.overrideAttrs (old: {
-     configurePhase = "cd plugins/nvim";
-   });
+   nvim-terminal-lua = buildVimPluginFrom2Nix {
+     pname = "nvim-terminal.lua";
+     version = "2019-10-17";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index b1c6181d3b61..90622db06c31 100644
+index 90622db06c31..d826ac65cd64 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -230,6 +230,7 @@ https://github.com/lewis6991/gitsigns.nvim/,,
- https://github.com/gregsexton/gitv/,,
- https://github.com/gleam-lang/gleam.vim/,,
- https://github.com/ellisonleao/glow.nvim/,,
-+https://github.com/ray-x/go.nvim/,HEAD,
- https://github.com/edolphin-ydf/goimpl.nvim/,HEAD,
- https://github.com/roman/golden-ratio/,,
- https://github.com/buoto/gotests-vim/,,
+@@ -430,6 +430,7 @@ https://github.com/gennaro-tedesco/nvim-peekup/,,
+ https://github.com/dstein64/nvim-scrollview/,,
+ https://github.com/ishan9299/nvim-solarized-lua/,,
+ https://github.com/nvim-pack/nvim-spectre/,,
++https://github.com/seblj/nvim-tabline/,HEAD,
+ https://github.com/norcalli/nvim-terminal.lua/,,
+ https://github.com/kyazdani42/nvim-tree.lua/,,
+ https://github.com/nvim-treesitter/nvim-treesitter/,,
