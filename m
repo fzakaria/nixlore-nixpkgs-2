@@ -1,15 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dendrite: add an option loadCredential
-Date: Fri, 08 Apr 2022 10:16:31 +0000
-Message-ID: <164135.c1092705859@nixpkgs.nixlore.dev>
-In-Reply-To: <164135@nixpkgs.nixlore.dev>
-References: <164135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfetch: init at unstable-2022-03-24
+Date: Fri, 08 Apr 2022 13:31:52 +0000
+Message-ID: <164132.rc846115232@nixpkgs.nixlore.dev>
+In-Reply-To: <164132.rc842709053@nixpkgs.nixlore.dev>
+References: <164132@nixpkgs.nixlore.dev> <164132.rc842709053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164135#issuecomment-1092705859
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164132#discussion_r846115232
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. Changes have been made.
+> diff --git a/pkgs/tools/networking/ipfetch/default.nix b/pkgs/tools/networking/ipfetch/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    rev = "fc295bfda4f9fea6eee9f6f3f2dabc26b6f25be4";
+> +    sha256 = "sha256-YKQ9pRBj2hgPg2ShCqWGxzHs/n7kNhKRNyElRDwHDBU=";
+> +  };
+> +
+> +  strictDeps = true;
+> +  buildInputs = [ bash wget ];
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  patchPhase = ''
+
+Yes, please open another PR. It works as long as you don't use patches.
