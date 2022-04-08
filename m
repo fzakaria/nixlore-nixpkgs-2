@@ -1,32 +1,34 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] nixos/setup-etc.pl: Cleanup setup-etc.pl
-Date: Fri, 08 Apr 2022 13:08:03 +0000
-Message-ID: <167863.rc846093844@nixpkgs.nixlore.dev>
-In-Reply-To: <167863.patch.5559cf76265d@nixpkgs.nixlore.dev>
-References: <167863@nixpkgs.nixlore.dev> <167863.patch.5559cf76265d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curlie: enable tests
+Date: Fri, 08 Apr 2022 13:08:15 +0000
+Message-ID: <167870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#discussion_r846093844
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167870
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/setup-etc.pl b/nixos/modules/system/etc/setup-etc.pl
-> @@ -1,52 +1,64 @@
-> [...]
-> -            unless (isStatic("$path/$name")) {
-> +            if ($name eq "." || $name eq "..") {
-> +                next;
-> +            }
-> +            if (not (is_static("$path/$name"))) {
->                  return 0;
->              }
->          }
+* curlie: enable tests
 
-- Avoid `return 0` as it is true in list context.
+Related: #167258
 
-~Note: The same logic could be implemented as:~ But this is slower as it doesnt break out on first hit
-```perl
-return if grep { not is_static("$path/$_") } @names;
+@terlar review and either approve or close this PR.
+
 ```
+@nix { "action": "setPhase", "phase": "checkPhase" }
+running tests
+=== RUN   TestParse
+--- PASS: TestParse (0.00s)
+=== RUN   TestParsePost
+--- PASS: TestParsePost (0.00s)
+=== RUN   TestParseHead
+--- PASS: TestParseHead (0.00s)
+PASS
+ok  	github.com/rs/curlie/args	0.001s
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167870
+base-commit: 24dddc18c7b6cb05aa6304ec1b7ddad679201ff4
