@@ -1,17 +1,26 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] config.allowAliases: Define as option
-Date: Fri, 08 Apr 2022 11:01:12 +0000
-Message-ID: <166792.c1092742313@nixpkgs.nixlore.dev>
-In-Reply-To: <166792@nixpkgs.nixlore.dev>
-References: <166792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Fri, 08 Apr 2022 11:32:46 +0000
+Message-ID: <167016.rc846019820@nixpkgs.nixlore.dev>
+In-Reply-To: <167016.rc845594448@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev> <167016.rc845594448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166792#issuecomment-1092742313
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#discussion_r846019820
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/eval/1753299#tabs-removed
+> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+> @@ -1,9 +1,9 @@
+>  { stdenv, lib, fetchFromGitHub, fetchpatch, buildPythonPackage, python,
+> -  cudaSupport ? false, cudatoolkit, cudnn, nccl, magma,
+> +  cudaSupport ? false, cudaPackages, magma,
+>    mklDnnSupport ? true, useSystemNccl ? true,
+>    MPISupport ? false, mpi,
+>    buildDocs ? false,
+> -  cudaArchList ? null,
+> +  cudaArchList ? [],
 
-Seems this broke `terraform-full`?
+Appears to be a `Maybe List`
