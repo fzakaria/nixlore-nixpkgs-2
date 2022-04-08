@@ -1,26 +1,39 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.0.9 -> 11.0.10
-Date: Fri, 08 Apr 2022 21:38:29 +0000
-Message-ID: <167921.r936997947@nixpkgs.nixlore.dev>
-In-Reply-To: <167921@nixpkgs.nixlore.dev>
-References: <167921@nixpkgs.nixlore.dev>
+Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
+Date: Fri, 08 Apr 2022 21:48:46 +0000
+Message-ID: <167785.c1093389289@nixpkgs.nixlore.dev>
+In-Reply-To: <167785@nixpkgs.nixlore.dev>
+References: <167785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167921#pullrequestreview-936997947
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1093389289
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I configured my system with
 
-Result of `nixpkgs-review pr 167921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```nix
+{
+  system.replaceRuntimeDependencies = [{
+    original = pkgs.glibc;
+    replacement = pkgs.glibc.overrideAttrs (old: {
+      patches = old.patches ++ [
+        (pkgs.fetchpatch {
+          url = "https://patchwork.sourceware.org/project/glibc/patch/20220314175316.3239120-2-sam@gentoo.org/raw/";
+          hash = "sha256-YNqBMiNQW78cPu740P01iefAM4EQU9YwRAAmfh9Mfp0=";
+        })
+      ];
+    });
+  }];
+}
+```
 
-  1 package built:
+and wrapped all packages in my user environment with a similar application of `replaceDependency`. (It would probably have been sufficient to wrap only Firefox, but I wanted to do a complete test.)
 
-- tor-browser-bundle-bin
+I get one console warning from Firefox:
 
-LGTM
-![image](https://user-images.githubusercontent.com/15657735/162535529-9b29b887-4a4a-4c8a-99d7-b964c83b0d6a.png)
+`(/nix/store/50g6xfhppripm74h198kbmnapgs6f31a-firefox-bin-99.0/usr/lib/firefox-bin-99.0/firefox-bin:321213): GLib-WARNING **: 14:38:39.981: getpwuid_r(): failed due to: Permission denied.`
 
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+but it’s working fine.
