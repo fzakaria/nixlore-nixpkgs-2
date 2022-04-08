@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nm-tray: 0.4.3 -> 0.5.0
-Date: Fri, 08 Apr 2022 14:27:29 +0000
-Message-ID: <167884.patch.55cfd2ef5358@nixpkgs.nixlore.dev>
-In-Reply-To: <167884@nixpkgs.nixlore.dev>
-References: <167884@nixpkgs.nixlore.dev>
+Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
+Date: Fri, 08 Apr 2022 14:27:57 +0000
+Message-ID: <167785.c1092922278@nixpkgs.nixlore.dev>
+In-Reply-To: <167785@nixpkgs.nixlore.dev>
+References: <167785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167884/commits/55cfd2ef53583e60e8f337a93ae1db9b1a3d7ca3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1092922278
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/networkmanager/tray.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > This can be worked-around by exporting `MOZ_DISABLE_CONTENT_SANDBOX=1`.
+> 
+> How secure/safe is it?
 
-diff --git a/pkgs/tools/networking/networkmanager/tray.nix b/pkgs/tools/networking/networkmanager/tray.nix
-index ea9ff73b4e33..69b1e3023b04 100644
---- a/pkgs/tools/networking/networkmanager/tray.nix
-+++ b/pkgs/tools/networking/networkmanager/tray.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "nm-tray";
--  version = "0.4.3";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "palinek";
-     repo = pname;
-     rev = version;
--    sha256 = "08c86kd613wlvw9571q7a3lb7g6skyyasjw6h1g543rbl4jn2c2v";
-+    sha256 = "sha256-JTH1cmkgdW2aRWMYPRvOAvCJz0ClCIpjUtcWcqJQGSU=";
-   };
- 
-   postPatch = ''
+As far as I understand it disables all defense-in-dept (I think mozilla even considers it not a serious vulnerability to get code execution there). I think mozilla considers a sandbox escape the dangerous thing and this disables the sandbox. So this is probably really stupid. Reverting to a working commit is probably marginally better (maybe you can even cherry pick the Firefox update in top of it as that doesn't seem to the issue)
