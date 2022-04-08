@@ -1,12 +1,12 @@
 From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kvmtool: init at 2021-12-14
-Date: Fri, 08 Apr 2022 16:34:40 +0000
-Message-ID: <167618.rc846303397@nixpkgs.nixlore.dev>
-In-Reply-To: <167618.rc846011254@nixpkgs.nixlore.dev>
-References: <167618@nixpkgs.nixlore.dev> <167618.rc846011254@nixpkgs.nixlore.dev>
+Date: Fri, 08 Apr 2022 16:40:15 +0000
+Message-ID: <167618.rc846307258@nixpkgs.nixlore.dev>
+In-Reply-To: <167618.rc846012098@nixpkgs.nixlore.dev>
+References: <167618@nixpkgs.nixlore.dev> <167618.rc846012098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167618#discussion_r846303397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167618#discussion_r846307258
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,10 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/virtualization/kvmtool/default.nix b/pkgs/applications/virtualization/kvmtool/default.nix
 > @@ -0,0 +1,29 @@
-> [...]
+> +{ stdenv, fetchgit, fetchurl, lib }:
 > +
-> +  enableParallelBuilding = true;
-> +  makeFlags = [ "prefix=${placeholder "out"}" ];
-> +
-> +  meta = with lib; {
-> +    description = "A lightweight tool for hosting KVM guests";
-> +    homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git/tree/README";
-> +    license = licenses.gpl2;
+> +stdenv.mkDerivation {
+> +  pname = "kvmtool";
+> +  version = "2021-12-14";
 
-`gpl2Only`
-
-Thanks!
+Ok
