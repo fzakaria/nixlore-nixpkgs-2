@@ -1,27 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: add uutils-coreutils stdenv
-Date: Mon, 31 Jan 2022 13:19:45 +0000
-Message-ID: <116274.rc795661685@nixpkgs.nixlore.dev>
-In-Reply-To: <116274.patch.bace9f322af4@nixpkgs.nixlore.dev>
-References: <116274@nixpkgs.nixlore.dev> <116274.patch.bace9f322af4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] bepasty: 0.5.0 -> 1.0.0
+Date: Fri, 08 Apr 2022 19:25:43 +0000
+Message-ID: <116429.c1093278466@nixpkgs.nixlore.dev>
+In-Reply-To: <116429@nixpkgs.nixlore.dev>
+References: <116429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116274#discussion_r795661685
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116429#issuecomment-1093278466
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -179,6 +179,19 @@ let
-> [...]
-> +        })
-> +      ] ++ overlays;
-> +      # due to the increased size of the stdenv we need to cheat a bit
-> +      crossSystem = stdenv.hostPlatform // {
-> +        useUutilsCoreutils = true;
-> +        config = "${stdenv.hostPlatform.linuxArch}-pc-linux-gnu";
-> +      };
-> +    } else throw "Musl libc only supports Linux systems.";
-
-Nit: copy&paste "Musl".
+So what's up here?
