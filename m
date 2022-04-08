@@ -1,50 +1,64 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: More robust handling of kodi webserver assets
-Date: Fri, 08 Apr 2022 11:06:57 +0000
-Message-ID: <163966.r936285741@nixpkgs.nixlore.dev>
-In-Reply-To: <163966@nixpkgs.nixlore.dev>
-References: <163966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-tss: 3.0.3 -> 3.2.0
+Date: Fri, 08 Apr 2022 23:19:45 +0000
+Message-ID: <163863.c1093466227@nixpkgs.nixlore.dev>
+In-Reply-To: <163863@nixpkgs.nixlore.dev>
+References: <163863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163966#pullrequestreview-936285741
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163863#issuecomment-1093466227
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+```diff
+commit 2991c4b57cb7af31ef5aea46e02b2c75acd65cfe
+Author: Pierre Bourdon <delroth@gmail.com>
+Date:   Sat Mar 12 17:12:33 2022 +0100
 
-I tested this for a bit and can confirm that the web interface works fine. The only bug I found was that I could not stream video (the "Local" way of playing from the web interface), but this is the same as before. Might be because I'm using an SFTP source. Weird thing is that it infinitely loads for kodi, and displays an error for kodi-wayland :smile:.
+    tpm2-tss: 3.0.3 -> 3.2.0
 
-Anyways, great stuff, thanks for spending time on this!
-
----
-
-Result of `nixpkgs-review pr 163966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  22 packages built:
-
-- kodi (kodiPackages.kodi)
-- kodi-gbm
-- kodi-wayland
-- kodiPackages.a4ksubtitles
-- kodiPackages.archive_tool
-- kodiPackages.iagl
-- kodiPackages.inputstream-adaptive
-- kodiPackages.inputstream-ffmpegdirect
-- kodiPackages.inputstream-rtmp
-- kodiPackages.joystick
-- kodiPackages.kodi-platform
-- kodiPackages.libretro
-- kodiPackages.libretro-genplus
-- kodiPackages.libretro-mgba
-- kodiPackages.libretro-snes9x
-- kodiPackages.netflix
-- kodiPackages.pvr-hdhomerun
-- kodiPackages.pvr-hts
-- kodiPackages.pvr-iptvsimple
-- kodiPackages.steam-controller
-- kodiPackages.vfs-libarchive
-- kodiPackages.vfs-sftp
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index 5ab4ff3b413..caf00dcca77 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -2,6 +2,7 @@
+ , autoreconfHook, autoconf-archive, pkg-config, doxygen, perl
+ , openssl, json_c, curl, libgcrypt
+ , cmocka, uthash, ibm-sw-tpm2, iproute2, procps, which
++, shadow
+ }:
+ let
+   # Avoid a circular dependency on Linux systems (systemd depends on tpm2-tss,
+@@ -14,17 +15,18 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "tpm2-tss";
+-  version = "3.0.3";
++  version = "3.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tpm2-software";
+     repo = pname;
+     rev = version;
+-    sha256 = "106yhsjwjadxsl9dqxywg287mdwsksman02hdalhav18vcnvnlpj";
++    sha256 = "1jijxnvjcsgz5yw4i9fj7ycdnnz90r3l0zicpwinswrw47ac3yy5";
+   };
+ 
+   nativeBuildInputs = [
+     autoreconfHook autoconf-archive pkg-config doxygen perl
++    shadow
+   ];
+ 
+   # cmocka is checked / used(?) in the configure script
+@@ -85,6 +87,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/tpm2-software/tpm2-tss";
+     license = licenses.bsd2;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ delroth ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+```
+something like this would be my suggestion
