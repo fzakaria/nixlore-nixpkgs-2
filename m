@@ -1,17 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] python3.pkgs.twisted: 21.7.0 -> 22.2.0
-Date: Fri, 08 Apr 2022 02:02:38 +0000
-Message-ID: <165706.c1092368240@nixpkgs.nixlore.dev>
-In-Reply-To: <165706@nixpkgs.nixlore.dev>
-References: <165706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dragon-drop: remove duplicate package
+Date: Fri, 08 Apr 2022 09:16:24 +0000
+Message-ID: <165932.rc845912986@nixpkgs.nixlore.dev>
+In-Reply-To: <165932.rc835889398@nixpkgs.nixlore.dev>
+References: <165932@nixpkgs.nixlore.dev> <165932.rc835889398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165706#issuecomment-1092368240
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165932#discussion_r845912986
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did a quick eval of `release-python.nix` and found no regressions.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2982,9 +2982,7 @@ with pkgs;
+>  
+>    dpic = callPackage ../tools/graphics/dpic { };
+>  
+> -  dragon-drop = callPackage ../tools/X11/dragon-drop {
+> -    gtk = gtk3;
+> -  };
+> +  dragon-drop = throw "'dragon-drop' has been renamed to/replaced by 'xdragon'"; # Converted to throw 2022-03-27;
 
-https://shells.darmstadt.ccc.de/~hexa/106.html
+I also think throwing maybe a better option in this case.
