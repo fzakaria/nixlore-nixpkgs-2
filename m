@@ -1,33 +1,50 @@
-From: "byrongibson" <byrongibson@users.noreply.github.com>
+From: "td5038" <td5038@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: Reticulum, a cryptography-based WAN protocol
-Date: Fri, 08 Apr 2022 02:19:59 +0000
-Message-ID: <167805@nixpkgs.nixlore.dev>
+Subject: plasma-workspaces won't evaluate: shows up as missing
+Date: Fri, 08 Apr 2022 02:33:56 +0000
+Message-ID: <167806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167805
-X-GitHub-Login: byrongibson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167806
+X-GitHub-Login: td5038
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+### Describe the bug
+plasma-workspaces is not getting evaluated during a rebuild of NixOS.
 
-Reticulum is the cryptography-based networking stack for wide-area networks built on readily available hardware. It can operate even with very high latency and extremely low bandwidth. 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use a complete KDE Plasma
+2. Implement the ksysguard alias workaround
+3. Wait, and watch nixos-rebuild fail
 
-Reticulum allows you to build wide-area networks with off-the-shelf tools, and offers end-to-end encryption and connectivity, initiator anonymity, autoconfiguring cryptographically backed multi-hop transport, efficient addressing, unforgeable delivery acknowledgements and more.
+### Expected behavior
+I expected to have a new NixOS configuration
 
-Reticulum is a complete networking stack, and does not need IP or higher layers, although it is easy to use IP (with TCP or UDP) as the underlying carrier for Reticulum. It is therefore trivial to tunnel Reticulum over the Internet or private IP networks.
+### Screenshots
+If applicable, add screenshots to help explain your problem.
 
-Having no dependencies on traditional networking stacks free up overhead that has been utilised to implement a networking stack built directly on cryptographic principles, allowing resilience and stable functionality in open and trustless networks.
+### Additional context
+Add any other context about the problem here.
 
-No kernel modules or drivers are required. Reticulum runs completely in userland, and can run on practically any system that runs Python 3.
+### Notify maintainers
 
-**Metadata**
+@ttuegel @nyanloutre
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.10.108, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.336824.ccb90fb9e11"`
+ - channels(zjcadmin): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-* homepage URL:  https://github.com/markqvist/Reticulum
-* source URL:  https://github.com/markqvist/Reticulum
-* license: mit
-* platforms: unix, linux, darwin
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/167805
+GitHub: https://github.com/NixOS/nixpkgs/issues/167806
