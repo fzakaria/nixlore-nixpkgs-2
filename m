@@ -1,27 +1,17 @@
-From: "sephalon" <sephalon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicost: init at 1.1.15
-Date: Fri, 08 Apr 2022 15:02:20 +0000
-Message-ID: <165666.rc846209161@nixpkgs.nixlore.dev>
-In-Reply-To: <165666.rc846106463@nixpkgs.nixlore.dev>
-References: <165666@nixpkgs.nixlore.dev> <165666.rc846106463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openconnect: Add NixOS module for declarative OpenConnect VPNs
+Date: Fri, 08 Apr 2022 17:29:53 +0000
+Message-ID: <165883.c1093116621@nixpkgs.nixlore.dev>
+In-Reply-To: <165883@nixpkgs.nixlore.dev>
+References: <165883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165666#discussion_r846209161
-X-GitHub-Login: sephalon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165883#issuecomment-1093116621
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicost/default.nix b/pkgs/applications/science/electronics/kicost/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    tqdm
-> +    requests
-> +    validators
-> +    wxPython_4_1
-> +    colorama
-> +  ];
-> +
-> +  doCheck = true;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done
+https://discourse.nixos.org/t/vpn-slice-in-nixos-wants-write-access-to-etc-hosts/18540/3
