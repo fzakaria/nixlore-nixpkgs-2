@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "cyber-murmel" <cyber-murmel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: 8.10 -> 8.20, unstable-2021-05-05 -> 2022-03-14, cleanup, add myself as maintainer
-Date: Fri, 08 Apr 2022 10:04:12 +0000
-Message-ID: <165846.merged.1649412252@nixpkgs.nixlore.dev>
-In-Reply-To: <165846@nixpkgs.nixlore.dev>
-References: <165846@nixpkgs.nixlore.dev>
+Subject: Re: Cross compiling Python `libgpiod` for Raspberry Pi fails
+Date: Fri, 08 Apr 2022 13:12:21 +0000
+Message-ID: <166049.c1092845245@nixpkgs.nixlore.dev>
+In-Reply-To: <166049@nixpkgs.nixlore.dev>
+References: <166049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165846
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166049#issuecomment-1092845245
+X-GitHub-Login: cyber-murmel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3efc361ec311d85e749fe0da754956c05fbbb051.
+@expipiplus1 well it somehow fixed it for me :confused: 
+
+edit: ah, but the python module still isn't available...
