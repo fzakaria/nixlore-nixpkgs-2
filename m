@@ -1,19 +1,17 @@
-From: "raymens" <raymens@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stellar-core: 17.0.0 -> 18.5.0
-Date: Fri, 08 Apr 2022 08:53:36 +0000
-Message-ID: <167749.c1092617225@nixpkgs.nixlore.dev>
-In-Reply-To: <167749@nixpkgs.nixlore.dev>
-References: <167749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.myjwt: 1.5.0 -> 1.6.0
+Date: Fri, 08 Apr 2022 08:54:03 +0000
+Message-ID: <167738.r936128986@nixpkgs.nixlore.dev>
+In-Reply-To: <167738@nixpkgs.nixlore.dev>
+References: <167738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167749#issuecomment-1092617225
-X-GitHub-Login: raymens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167738#pullrequestreview-936128986
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 167749` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- stellar-core
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
