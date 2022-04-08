@@ -1,41 +1,55 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wiki-js: add update script, 2.5.276 -> 2.5.277
-Date: Fri, 08 Apr 2022 21:17:37 +0000
-Message-ID: <167924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wiki-js: add update script
+Date: Fri, 08 Apr 2022 21:17:38 +0000
+Message-ID: <167924.patch.2e2aed71002a@nixpkgs.nixlore.dev>
+In-Reply-To: <167924@nixpkgs.nixlore.dev>
+References: <167924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167924/commits/2e2aed71002ade3bc5291faea27470cbb43be204
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ChangeLog: https://github.com/requarks/wiki/releases/tag/v2.5.277
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167924
-base-commit: 31d887cd15767e35a15952245ae8fb888a73c202
+ pkgs/servers/web-apps/wiki-js/default.nix |  5 ++++-
+ pkgs/servers/web-apps/wiki-js/update.sh   | 13 +++++++++++++
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+ create mode 100755 pkgs/servers/web-apps/wiki-js/update.sh
+
+diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
+index f4e7775c400f..0d70a6b0f73c 100644
+--- a/pkgs/servers/web-apps/wiki-js/default.nix
++++ b/pkgs/servers/web-apps/wiki-js/default.nix
+@@ -21,7 +21,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  passthru.tests = { inherit (nixosTests) wiki-js; };
++  passthru = {
++    tests = { inherit (nixosTests) wiki-js; };
++    updateScript = ./update.sh;
++  };
+ 
+   meta = with lib; {
+     homepage = "https://js.wiki/";
+diff --git a/pkgs/servers/web-apps/wiki-js/update.sh b/pkgs/servers/web-apps/wiki-js/update.sh
+new file mode 100755
+index 000000000000..63015800e691
+--- /dev/null
++++ b/pkgs/servers/web-apps/wiki-js/update.sh
+@@ -0,0 +1,13 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl common-updater-scripts
++
++oldVersion="$(nix-instantiate --eval -E "with import ./. {}; lib.getVersion wiki-js" | tr -d '"')"
++latestTag="$(git ls-remote --tags --sort="v:refname" https://github.com/Requarks/wiki.git | tail -1 | awk '{ print $2 }' | sed -E "s,^refs/tags/v(.*)$,\1,")"
++
++targetVersion="${1:-$latestTag}"
++if [ ! "${oldVersion}" = "${targetVersion}" ]; then
++  update-source-version wiki-js "${targetVersion}"
++  nix-build -A wiki-js
++else
++  echo "wiki-js is already up-to-date"
++fi
