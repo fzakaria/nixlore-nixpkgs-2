@@ -1,27 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jax: 0.3.4 -> 0.3.5
-Date: Fri, 08 Apr 2022 20:20:21 +0000
-Message-ID: <167819.rc846450716@nixpkgs.nixlore.dev>
-In-Reply-To: <167819.rc846450258@nixpkgs.nixlore.dev>
-References: <167819@nixpkgs.nixlore.dev> <167819.rc846450258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feroxbuster: 2.6.1 -> 2.6.2
+Date: Fri, 08 Apr 2022 20:20:29 +0000
+Message-ID: <167851.merged.1649449229@nixpkgs.nixlore.dev>
+In-Reply-To: <167851@nixpkgs.nixlore.dev>
+References: <167851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167819#discussion_r846450716
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167851
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
-> @@ -19,16 +19,16 @@ let
-> [...]
->    disabled = pythonOlder "3.7";
->  
->    src = fetchFromGitHub {
->      owner = "google";
->      repo = pname;
-> -    rev = "jax-v${version}";
-> -    sha256 = "sha256-RZqSJP2vtt8U6nmftV2VzfkMGkkk3100QqsjI7PpQbc=";
-> +    rev = "refs/tags/jax-v${version}";
-
-cc @ryantm
+Merged into master as 4d064c616204f0776b9eb96cfc4c9ed3687f7b33.
