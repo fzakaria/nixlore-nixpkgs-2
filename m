@@ -1,44 +1,84 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghcHEAD: 9.3.20211111 -> 9.3.20220406
-Date: Fri, 08 Apr 2022 13:33:35 +0000
-Message-ID: <167877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghcHEAD: 9.3.20211111 -> 9.3.20220406
+Date: Fri, 08 Apr 2022 13:33:36 +0000
+Message-ID: <167877.patch.4eeab0f0ab8d@nixpkgs.nixlore.dev>
+In-Reply-To: <167877@nixpkgs.nixlore.dev>
+References: <167877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167877/commits/4eeab0f0ab8db80a572d1fd223a3c004af5d5b2e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Resolves #167710.
-
-* [x] Update GHC HEAD
-* [ ] Fix `jailbreak-cabal` compilation
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167877
-base-commit: 7954a245e70238e08078baef7ff6459a67e229c3
+ pkgs/development/compilers/ghc/head.nix                  | 6 +++---
+ .../haskell-modules/configuration-ghc-head.nix           | 9 +++++----
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 07ea6bda2458..a2afb7400c20 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -42,7 +42,7 @@
+   # platform). Static libs are always built.
+   enableShared ? !stdenv.targetPlatform.isWindows && !stdenv.targetPlatform.useiOSPrebuilt
+ 
+-, version ? "9.3.20211111"
++, version ? "9.3.20220406"
+ , # What flavour to build. An empty string indicates no
+   # specific flavour and falls back to ghc default values.
+   ghcFlavour ? lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
+@@ -186,8 +186,8 @@ stdenv.mkDerivation (rec {
+ 
+   src = fetchgit {
+     url = "https://gitlab.haskell.org/ghc/ghc.git/";
+-    rev = "cc635da167fdec2dead0603b0026cb841f0aa645";
+-    sha256 = "1lj76l546zriwkcn2r7i5a4j35bx9fh5iggwfz2xvhh8aq8j2i46";
++    rev = "c44432db254d2fc960d7864e080cb50e65dfa7c6";
++    sha256 = "0xagijcfcw3a19s6dmh6z7085lvkrakys3lcby4ncq1v0syh507h";
+   };
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-head.nix b/pkgs/development/haskell-modules/configuration-ghc-head.nix
+index 9c7895d4fe6d..bc65e209911e 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-head.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-head.nix
+@@ -17,23 +17,25 @@ self: super: {
+ 
+   llvmPackages = pkgs.lib.dontRecurseIntoAttrs self.ghc.llvmPackages;
+ 
+-  # Disable GHC 8.7.x core libraries.
++  # Disable GHC core libraries.
+   array = null;
+   base = null;
+   binary = null;
+   bytestring = null;
+   Cabal = null;
++  Cabal-syntax = null;
+   containers = null;
+   deepseq = null;
+   directory = null;
++  exceptions = null;
+   filepath = null;
++  ghc-bignum = null;
+   ghc-boot = null;
+   ghc-boot-th = null;
+-  ghc-bignum = null;
+   ghc-compact = null;
+   ghc-heap = null;
+-  ghci = null;
+   ghc-prim = null;
++  ghci = null;
+   haskeline = null;
+   hpc = null;
+   integer-gmp = null;
+@@ -51,7 +53,6 @@ self: super: {
+   transformers = null;
+   unix = null;
+   xhtml = null;
+-  exceptions = null;
+ 
+   # https://github.com/tibbe/unordered-containers/issues/214
+   unordered-containers = dontCheck super.unordered-containers;
