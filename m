@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.zenity: 3.41.0 -> 3.42.0
-Date: Fri, 08 Apr 2022 08:56:50 +0000
-Message-ID: <167093.r936132824@nixpkgs.nixlore.dev>
-In-Reply-To: <167093@nixpkgs.nixlore.dev>
-References: <167093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nethogs: 0.8.6 -> 0.8.7
+Date: Fri, 08 Apr 2022 08:57:12 +0000
+Message-ID: <167199.c1092620605@nixpkgs.nixlore.dev>
+In-Reply-To: <167199@nixpkgs.nixlore.dev>
+References: <167199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167093#pullrequestreview-936132824
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167199#issuecomment-1092620605
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Ah this was done in https://github.com/NixOS/nixpkgs/pull/167409.
