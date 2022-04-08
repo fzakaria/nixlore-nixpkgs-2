@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] symfony-cli: Rename `symfony-cli` in `symfony`.
-Date: Fri, 08 Apr 2022 10:07:16 +0000
-Message-ID: <167837.rc845958695@nixpkgs.nixlore.dev>
+Date: Fri, 08 Apr 2022 10:07:39 +0000
+Message-ID: <167837.rc845958983@nixpkgs.nixlore.dev>
 In-Reply-To: <167837.rc845957809@nixpkgs.nixlore.dev>
 References: <167837@nixpkgs.nixlore.dev> <167837.rc845957809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167837#discussion_r845958695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167837#discussion_r845958983
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    runHook preInstall
 
-Done.
+Out of curiosity, why they are no required?
