@@ -1,41 +1,59 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neomutt: 20211029 -> 20220408
-Date: Fri, 08 Apr 2022 11:17:17 +0000
-Message-ID: <167855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neomutt: 20211029 -> 20220408
+Date: Fri, 08 Apr 2022 11:17:18 +0000
+Message-ID: <167855.patch.a814f4266455@nixpkgs.nixlore.dev>
+In-Reply-To: <167855@nixpkgs.nixlore.dev>
+References: <167855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167855/commits/a814f4266455c574fa4d67c7b7060ee45aebbcd9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Release Notes](https://github.com/neomutt/neomutt/releases/tag/20220408)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167855
-base-commit: 234bc946485babfed3252162836d4e980b43797d
+ .../networking/mailreaders/neomutt/default.nix     | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+index 6d5ab96b4edc..ac7e1969c505 100644
+--- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+@@ -1,18 +1,17 @@
+ { lib, stdenv, fetchFromGitHub, gettext, makeWrapper, tcl, which
+ , ncurses, perl , cyrus_sasl, gss, gpgme, libkrb5, libidn, libxml2, notmuch, openssl
+ , lmdb, libxslt, docbook_xsl, docbook_xml_dtd_42, w3m, mailcap, sqlite, zlib
+-, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "20211029";
++  version = "20220408";
+   pname = "neomutt";
+ 
+   src = fetchFromGitHub {
+     owner  = "neomutt";
+     repo   = "neomutt";
+     rev    = version;
+-    sha256 = "sha256-haPDZorAfKuIEMiBCXJRMALAYnurQyjmCSOnj9IsoKk=";
++    sha256 = "1aziffkjxbflw1narih0dr8ghl142knsb5z14fjb7n5ya9xpgp05";
+   };
+ 
+   buildInputs = [
+@@ -25,15 +24,6 @@ stdenv.mkDerivation rec {
+     docbook_xsl docbook_xml_dtd_42 gettext libxml2 libxslt.bin makeWrapper tcl which zlib w3m
+   ];
+ 
+-  patches = [
+-    # Remove on next update, see
+-    # https://github.com/NixOS/nixpkgs/pull/143641#issuecomment-954991746 for context.
+-    (fetchpatch {
+-      url = "https://github.com/neomutt/neomutt/commit/4242a31313e0b600693215c01047bbda8a6dd25a.patch";
+-      sha256 = "sha256-fcuNeBkPjqln5QA9VFcfXCQD/VrUoSEMSxQ//Xj+yxY=";
+-    })
+-  ];
+-
+   enableParallelBuilding = true;
+ 
+   postPatch = ''
