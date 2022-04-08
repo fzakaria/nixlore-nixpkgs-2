@@ -1,62 +1,68 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] openstack-config: enable tty1
-Date: Fri, 08 Apr 2022 17:22:09 +0000
-Message-ID: <167902.patch.0a086bf7bf88@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] openstack-image-zfs: build a single-image ZFS root
+Date: Fri, 08 Apr 2022 17:22:10 +0000
+Message-ID: <167902.patch.9e3dab7d2e2f@nixpkgs.nixlore.dev>
 In-Reply-To: <167902@nixpkgs.nixlore.dev>
 References: <167902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167902/commits/0a086bf7bf88d617f0cb126f8119e9e57b77af45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167902/commits/9e3dab7d2e2f7e08baa65dfec78e27343608bdbd
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to be the "default" console for openstack, but my evidence is experience on just one provider.
 ---
- nixos/modules/virtualisation/openstack-config.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../scripts/openstack/openstack-image-zfs.nix   | 17 +----------------
+ 1 file changed, 1 insertion(+), 16 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/openstack-config.nix b/nixos/modules/virtualisation/openstack-config.nix
-index 0b392cca68e1..c5c832fb8105 100644
---- a/nixos/modules/virtualisation/openstack-config.nix
-+++ b/nixos/modules/virtualisation/openstack-config.nix
-@@ -13,7 +13,10 @@ in
-     ../profiles/qemu-guest.nix
- 
-     # Note: While we do use the headless profile, we also explicitly
--    # turn on the serial console on ttyS0 below.
-+    # turn on the serial console on tty1 below.
-+    # Note that I could not find any documentation indicating tty1 was
-+    # the correct choice. I picked tty1 because that is what one
-+    # particular host was using.
-     ../profiles/headless.nix
- 
-     # The Openstack Metadata service exposes data on an EC2 API also.
-@@ -36,13 +39,13 @@ in
+diff --git a/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix b/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
+index 714b24a9e046..b18b3265283f 100644
+--- a/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
++++ b/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
+@@ -48,15 +48,7 @@ in
+       };
      };
  
-     boot.growPartition = true;
--    boot.kernelParams = [ "console=ttyS0" ];
-+    boot.kernelParams = [ "console=tty1" ];
-     boot.loader.grub.device = if (!cfg.efi) then "/dev/vda" else "nodev";
-     boot.loader.grub.efiSupport = cfg.efi;
-     boot.loader.grub.efiInstallAsRemovable = cfg.efi;
-     boot.loader.timeout = 1;
-     boot.loader.grub.extraConfig = ''
--      serial --unit=0 --speed=115200 --word=8 --parity=no --stop=1
-+      serial --unit=1 --speed=115200 --word=8 --parity=no --stop=1
-       terminal_output console serial
-       terminal_input console serial
-     '';
-@@ -59,8 +62,8 @@ in
+-    system.build.openstackImage' = import ../../../lib/make-disk-image.nix {
+-      inherit lib config copyChannel;
+-      additionalSpace = "1024M";
+-      pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
+-      format = "qcow2";
+-
+-    };
+-
+-    system.build.openstackImage = import ../../../lib/make-zfs-image.nix {
++    system.build.openstackImage = import ../../../lib/make-single-disk-zfs-image.nix {
+       inherit lib config;
+       inherit (cfg) contents format name;
+       pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
+@@ -84,28 +76,21 @@ in
+          extension=''${rootDiskImage##*.}
+          friendlyName=$out/${cfg.name}
+          rootDisk="$friendlyName.root.$extension"
+-         bootDisk="$friendlyName.boot.$extension"
+          mv "$rootDiskImage" "$rootDisk"
+-         mv "$bootDiskImage" "$bootDisk"
  
-     users.users.root.initialPassword = "foobar";
+          mkdir -p $out/nix-support
+-         echo "file ${cfg.format} $bootDisk" >> $out/nix-support/hydra-build-products
+          echo "file ${cfg.format} $rootDisk" >> $out/nix-support/hydra-build-products
  
--    # Enable the serial console on ttyS0
--    systemd.services."serial-getty@ttyS0".enable = true;
-+    # Enable the serial console on tty1
-+    systemd.services."serial-getty@tty1".enable = true;
- 
-     # Force getting the hostname from Openstack metadata.
-     networking.hostName = mkDefault "";
+         ${pkgs.jq}/bin/jq -n \
+           --arg system_label ${lib.escapeShellArg config.system.nixos.label} \
+           --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
+           --arg root_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
+-          --arg boot_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$bootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
+           --arg boot_mode "${imageBootMode}" \
+           --arg root "$rootDisk" \
+-          --arg boot "$bootDisk" \
+          '{}
+            | .label = $system_label
+            | .boot_mode = $boot_mode
+            | .system = $system
+-           | .disks.boot.logical_bytes = $boot_logical_bytes
+-           | .disks.boot.file = $boot
+            | .disks.root.logical_bytes = $root_logical_bytes
+            | .disks.root.file = $root
+            ' > $out/nix-support/image-info.json
