@@ -1,17 +1,19 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: Remove upstream-deprecated alertManagerTimeout
-Date: Fri, 08 Apr 2022 16:26:15 +0000
-Message-ID: <162777.r936704256@nixpkgs.nixlore.dev>
-In-Reply-To: <162777@nixpkgs.nixlore.dev>
-References: <162777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kamid: init at 0.1
+Date: Fri, 08 Apr 2022 16:28:05 +0000
+Message-ID: <162739.c1093065560@nixpkgs.nixlore.dev>
+In-Reply-To: <162739@nixpkgs.nixlore.dev>
+References: <162739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162777#pullrequestreview-936704256
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162739#issuecomment-1093065560
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 162739` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: cheriimoya <cheriimoya@users.noreply.github.com>
+  1 package built:
+
+- kamid
