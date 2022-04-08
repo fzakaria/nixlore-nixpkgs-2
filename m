@@ -1,17 +1,25 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
-Date: Fri, 08 Apr 2022 16:18:20 +0000
-Message-ID: <167670.c1093056572@nixpkgs.nixlore.dev>
-In-Reply-To: <167670@nixpkgs.nixlore.dev>
-References: <167670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-rr: 0.1.3 -> 0.2.0
+Date: Fri, 08 Apr 2022 16:20:30 +0000
+Message-ID: <167898.rc846292928@nixpkgs.nixlore.dev>
+In-Reply-To: <167898.patch.84865c071a7d@nixpkgs.nixlore.dev>
+References: <167898@nixpkgs.nixlore.dev> <167898.patch.84865c071a7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#issuecomment-1093056572
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167898#discussion_r846292928
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can not handle it that way, because there is no possibility to detect an earlier build automaticly, as nix is lacking the corresponding Support.
+> diff --git a/pkgs/development/tools/rust/cargo-rr/default.nix b/pkgs/development/tools/rust/cargo-rr/default.nix
+> @@ -9,16 +9,16 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "cargo-rr";
+> -  version = "0.1.3";
+> +  version = "v0.2.0";
 
-Ok sorry for the noise. Now i get how it works.
+```suggestion
+  version = "0.2.0";
+```
