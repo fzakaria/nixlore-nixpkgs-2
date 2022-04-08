@@ -1,15 +1,17 @@
-From: "NULLx76" <NULLx76@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radarr fails to handle Gzip encoded requests
-Date: Fri, 08 Apr 2022 10:14:24 +0000
-Message-ID: <167506.c1092703960@nixpkgs.nixlore.dev>
-In-Reply-To: <167506@nixpkgs.nixlore.dev>
-References: <167506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qtile: fixes
+Date: Fri, 08 Apr 2022 11:16:53 +0000
+Message-ID: <167381.c1092755036@nixpkgs.nixlore.dev>
+In-Reply-To: <167381@nixpkgs.nixlore.dev>
+References: <167381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167506#issuecomment-1092703960
-X-GitHub-Login: NULLx76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167381#issuecomment-1092755036
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that @GoogleBot42's fix works for me as well
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/using-qtile-changes-python-environment/18472/3
