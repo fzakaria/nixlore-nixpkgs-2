@@ -1,43 +1,73 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "Matt Layher" <mdlayher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corerad, gopls: set buildGo118Module in top-level
-Date: Fri, 08 Apr 2022 14:16:00 +0000
-Message-ID: <167881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corerad, gopls: set buildGo118Module in top-level
+Date: Fri, 08 Apr 2022 14:16:01 +0000
+Message-ID: <167881.patch.6f43a406c96b@nixpkgs.nixlore.dev>
+In-Reply-To: <167881@nixpkgs.nixlore.dev>
+References: <167881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167881/commits/6f43a406c96bf26e93d40bfaba0a7487c75c5196
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matt Layher <mdlayher@gmail.com>
-
-###### Description of changes
-
-Address review feedback from @SuperSandro2000, and apply the same to gopls.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167881
-base-commit: f35d4e3c73eaecfa5d1eabdcfd14d8047b440a15
+ pkgs/development/tools/gopls/default.nix  | 4 ++--
+ pkgs/tools/networking/corerad/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix           | 8 ++++++--
+ 3 files changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/gopls/default.nix b/pkgs/development/tools/gopls/default.nix
+index 069cd2b37fe3..8d533d359df5 100644
+--- a/pkgs/development/tools/gopls/default.nix
++++ b/pkgs/development/tools/gopls/default.nix
+@@ -1,6 +1,6 @@
+-{ lib, buildGo118Module, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+-buildGo118Module rec {
++buildGoModule rec {
+   pname = "gopls";
+   version = "0.8.1";
+ 
+diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
+index 80082a223e57..360cc96b707b 100644
+--- a/pkgs/tools/networking/corerad/default.nix
++++ b/pkgs/tools/networking/corerad/default.nix
+@@ -1,6 +1,6 @@
+-{ lib, buildGo118Module, fetchFromGitHub, nixosTests }:
++{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
+ 
+-buildGo118Module rec {
++buildGoModule rec {
+   pname = "corerad";
+   version = "1.1.2";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e56fc859a8e..8ed200d19255 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22457,7 +22457,9 @@ with pkgs;
+ 
+   coredns = callPackage ../servers/dns/coredns { };
+ 
+-  corerad = callPackage ../tools/networking/corerad { };
++  corerad = callPackage ../tools/networking/corerad {
++    buildGoModule = buildGo118Module;
++  };
+ 
+   cpufrequtils = callPackage ../os-specific/linux/cpufrequtils { };
+ 
+@@ -23074,7 +23076,9 @@ with pkgs;
+ 
+   go-langserver = callPackage ../development/tools/go-langserver { };
+ 
+-  gopls = callPackage ../development/tools/gopls { };
++  gopls = callPackage ../development/tools/gopls {
++    buildGoModule = buildGo118Module;
++  };
+ 
+   gops = callPackage ../development/tools/gops { };
+ 
