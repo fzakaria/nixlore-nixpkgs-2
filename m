@@ -1,17 +1,15 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dockutil 2.0.5 -> 3.0.2
-Date: Fri, 08 Apr 2022 22:19:45 +0000
-Message-ID: <167488.c1093412182@nixpkgs.nixlore.dev>
-In-Reply-To: <167488@nixpkgs.nixlore.dev>
-References: <167488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk-frdp: unstable-2021-10-28 -> unstable-2022-04-07, gnome-connections: 42.0 -> 42.1.1
+Date: Fri, 08 Apr 2022 22:24:55 +0000
+Message-ID: <167329.merged.1649456695@nixpkgs.nixlore.dev>
+In-Reply-To: <167329@nixpkgs.nixlore.dev>
+References: <167329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167488#issuecomment-1093412182
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167329
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is some wrong formatting/indentation, beside that this looks good to me.
-
-Thanks @tboerger, I've applied a format utilising nixfmt; changes as per: https://github.com/NixOS/nixpkgs/pull/167488/commits/18c178e27cbf4575a1e58bd4c2172884efb34415 - this didn't make too much change so let me know if there's any specific format/lint issues you'd like addressed :+1:
+Merged into master as c93cfbfdad6e676ffce02491b7ca0c9f6ce5d4e2.
