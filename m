@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claws-mail: 4.0.0 -> 4.1.0
-Date: Fri, 08 Apr 2022 22:57:16 +0000
-Message-ID: <167054.c1093446200@nixpkgs.nixlore.dev>
-In-Reply-To: <167054@nixpkgs.nixlore.dev>
-References: <167054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tahoe: support all storage config with a freeform module
+Date: Fri, 08 Apr 2022 23:32:52 +0000
+Message-ID: <166601.c1093477598@nixpkgs.nixlore.dev>
+In-Reply-To: <166601@nixpkgs.nixlore.dev>
+References: <166601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167054#issuecomment-1093446200
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166601#issuecomment-1093477598
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, I just thought we'll merge this, since it's just an update and ran fine. Thanks for taking care of the plugin.
+Please factor out the rename into a separate commit. GitHub won't properly show me the diff otherwise, making review harder.
