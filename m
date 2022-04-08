@@ -1,15 +1,15 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Starship prompt failing to build on MacOs
-Date: Fri, 08 Apr 2022 09:22:29 +0000
-Message-ID: <160876.c1092643532@nixpkgs.nixlore.dev>
-In-Reply-To: <160876@nixpkgs.nixlore.dev>
-References: <160876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seatd: honor systemdSupport attr
+Date: Fri, 08 Apr 2022 13:26:44 +0000
+Message-ID: <160967.merged.1649424404@nixpkgs.nixlore.dev>
+In-Reply-To: <160967@nixpkgs.nixlore.dev>
+References: <160967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160876#issuecomment-1092643532
-X-GitHub-Login: Sciencentistguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160967
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`notify-rust` is actually an unused dependency of starship (afaict). Removing it allows it to build on macOS.
+Merged into master as 10636e54bf88166cbfb493ee09bd5fdb7f5a9e61.
