@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfsec: 1.15.4 -> 1.18.0
-Date: Fri, 08 Apr 2022 20:20:14 +0000
-Message-ID: <167842.merged.1649449214@nixpkgs.nixlore.dev>
-In-Reply-To: <167842@nixpkgs.nixlore.dev>
-References: <167842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jax: 0.3.4 -> 0.3.5
+Date: Fri, 08 Apr 2022 20:20:21 +0000
+Message-ID: <167819.rc846450716@nixpkgs.nixlore.dev>
+In-Reply-To: <167819.rc846450258@nixpkgs.nixlore.dev>
+References: <167819@nixpkgs.nixlore.dev> <167819.rc846450258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167842
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167819#discussion_r846450716
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27f7c5cbc70c2881f0b1d5fe09de0a403b4995f2.
+> diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+> @@ -19,16 +19,16 @@ let
+> [...]
+>    disabled = pythonOlder "3.7";
+>  
+>    src = fetchFromGitHub {
+>      owner = "google";
+>      repo = pname;
+> -    rev = "jax-v${version}";
+> -    sha256 = "sha256-RZqSJP2vtt8U6nmftV2VzfkMGkkk3100QqsjI7PpQbc=";
+> +    rev = "refs/tags/jax-v${version}";
+
+cc @ryantm
