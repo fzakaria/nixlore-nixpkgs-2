@@ -1,15 +1,27 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brmodelo: init at 3.31
-Date: Fri, 08 Apr 2022 14:47:53 +0000
-Message-ID: <167729.c1092941218@nixpkgs.nixlore.dev>
-In-Reply-To: <167729@nixpkgs.nixlore.dev>
-References: <167729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] home-assistant: handle packages with extra requirements
+Date: Fri, 08 Apr 2022 14:50:08 +0000
+Message-ID: <167630.rc846192007@nixpkgs.nixlore.dev>
+In-Reply-To: <167630.rc845672318@nixpkgs.nixlore.dev>
+References: <167630@nixpkgs.nixlore.dev> <167630.rc845672318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167729#issuecomment-1092941218
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167630#discussion_r846192007
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 oopsie done thanks!
+> diff --git a/pkgs/development/python-modules/samsungctl/default.nix b/pkgs/development/python-modules/samsungctl/default.nix
+> @@ -11,12 +15,17 @@ buildPythonPackage rec {
+> [...]
+> +      websocket-client
+> +    ];
+> +    # interactive_ui requires curses package
+> +  };
+>  
+>    # no tests
+> -  doCheck = false;
+> +  doCheck = true;
+
+Spot on.
