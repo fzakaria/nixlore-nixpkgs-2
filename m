@@ -1,31 +1,15 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networkd: doc activation of systemd.networkd
-Date: Fri, 08 Apr 2022 13:10:13 +0000
-Message-ID: <167871.patch.2ae17515e08d@nixpkgs.nixlore.dev>
-In-Reply-To: <167871@nixpkgs.nixlore.dev>
-References: <167871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: 0.4.15 -> 0.4.17
+Date: Fri, 08 Apr 2022 13:16:40 +0000
+Message-ID: <167841.c1092849319@nixpkgs.nixlore.dev>
+In-Reply-To: <167841@nixpkgs.nixlore.dev>
+References: <167841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167871/commits/2ae17515e08dd815b8c8cfa5df38893c4ae1ff66
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167841#issuecomment-1092849319
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/networkd.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 28abf820ec09..5f40ee9c08dc 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -928,6 +928,8 @@ let
-       type = types.bool;
-       description = lib.mdDoc ''
-         Whether to manage network configuration using {command}`systemd-network`.
-+
-+        This also enables {option}`systemd.networkd.enable`.
-       '';
-     };
- 
+@ofborg build nix
