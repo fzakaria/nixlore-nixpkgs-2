@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.25.2 -> 0.25.3
-Date: Fri, 08 Apr 2022 05:46:40 +0000
-Message-ID: <167535.merged.1649396800@nixpkgs.nixlore.dev>
-In-Reply-To: <167535@nixpkgs.nixlore.dev>
-References: <167535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rust: bindgen fixes
+Date: Fri, 08 Apr 2022 05:56:57 +0000
+Message-ID: <167499.c1092468002@nixpkgs.nixlore.dev>
+In-Reply-To: <167499@nixpkgs.nixlore.dev>
+References: <167499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167535
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167499#issuecomment-1092468002
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 360451b10587d85d1284313781af54119cb65f0d.
+Yeah, that's fine. Bindgen will try to reformat the generated code with the user's Rustfmt, but we don't care, since there's no user.
