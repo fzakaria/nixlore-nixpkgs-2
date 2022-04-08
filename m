@@ -1,12 +1,12 @@
 From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kvmtool: init at 2021-12-14
-Date: Fri, 08 Apr 2022 16:33:39 +0000
-Message-ID: <167618.rc846302629@nixpkgs.nixlore.dev>
-In-Reply-To: <167618.rc846011216@nixpkgs.nixlore.dev>
-References: <167618@nixpkgs.nixlore.dev> <167618.rc846011216@nixpkgs.nixlore.dev>
+Date: Fri, 08 Apr 2022 16:34:40 +0000
+Message-ID: <167618.rc846303397@nixpkgs.nixlore.dev>
+In-Reply-To: <167618.rc846011254@nixpkgs.nixlore.dev>
+References: <167618@nixpkgs.nixlore.dev> <167618.rc846011254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167618#discussion_r846302629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167618#discussion_r846303397
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,29 @@
 > [...]
 > +
-> +stdenv.mkDerivation {
-> +  pname = "kvmtool";
-> +  version = "2021-12-14";
+> +  enableParallelBuilding = true;
+> +  makeFlags = [ "prefix=${placeholder "out"}" ];
 > +
-> +  src = fetchgit {
-> +    url = "https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git";
-> +    rev = "cdd7d8cc0109bb8e2a0a04c5fe904b5ad4f07a80";
+> +  meta = with lib; {
+> +    description = "A lightweight tool for hosting KVM guests";
+> +    homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git/tree/README";
+> +    license = licenses.gpl2;
 
-Right, there are newer commits! I was looking at https://github.com/kvmtool/kvmtool which hasn't synced up yet.
+`gpl2Only`
+
+Thanks!
