@@ -1,29 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicost: init at 1.1.15
-Date: Fri, 08 Apr 2022 13:22:20 +0000
-Message-ID: <165666.rc846106463@nixpkgs.nixlore.dev>
-In-Reply-To: <165666.patch.4fe96125c92f@nixpkgs.nixlore.dev>
-References: <165666@nixpkgs.nixlore.dev> <165666.patch.4fe96125c92f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unigine-valley: add desktop icon and change libGL to libglvnd
+Date: Fri, 08 Apr 2022 14:46:04 +0000
+Message-ID: <165743.rc846186643@nixpkgs.nixlore.dev>
+In-Reply-To: <165743.patch.b7642726f983@nixpkgs.nixlore.dev>
+References: <165743@nixpkgs.nixlore.dev> <165743.patch.b7642726f983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165666#discussion_r846106463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165743#discussion_r846186643
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicost/default.nix b/pkgs/applications/science/electronics/kicost/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/applications/graphics/unigine-valley/default.nix b/pkgs/applications/graphics/unigine-valley/default.nix
+> @@ -1,115 +1,130 @@
 > [...]
-> +    tqdm
-> +    requests
-> +    validators
-> +    wxPython_4_1
-> +    colorama
-> +  ];
+> +    runHook preUnpack
+> +    cp $src extractor.run
+> +    chmod +x extractor.run
+> +    ./extractor.run --target $sourceRoot
+> +    runHook postUnpack
+> +  '';
 > +
-> +  doCheck = true;
+> +  patchPhase = ''
 
 ```suggestion
+  postPatch = ''
 ```
-that is the default
+otherwise patches is broken.
