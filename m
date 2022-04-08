@@ -1,39 +1,67 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgcli: 3.3.1 -> 3.4.1
-Date: Fri, 08 Apr 2022 14:26:36 +0000
-Message-ID: <167883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgcli: 3.3.1 -> 3.4.1
+Date: Fri, 08 Apr 2022 14:26:37 +0000
+Message-ID: <167883.patch.22aa50baf4d7@nixpkgs.nixlore.dev>
+In-Reply-To: <167883@nixpkgs.nixlore.dev>
+References: <167883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167883/commits/22aa50baf4d7d057239453981a9529fcca7eb475
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167883
-base-commit: f35d4e3c73eaecfa5d1eabdcfd14d8047b440a15
+ pkgs/development/tools/database/pgcli/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/database/pgcli/default.nix b/pkgs/development/tools/database/pgcli/default.nix
+index e8f053679c32..40c204812887 100644
+--- a/pkgs/development/tools/database/pgcli/default.nix
++++ b/pkgs/development/tools/database/pgcli/default.nix
+@@ -5,7 +5,6 @@
+ , cli-helpers
+ , click
+ , configobj
+-, humanize
+ , prompt-toolkit
+ , psycopg2
+ , pygments
+@@ -15,25 +14,23 @@
+ , keyring
+ , pendulum
+ , pytestCheckHook
++, sshtunnel
+ , mock
+ }:
+ 
+ buildPythonApplication rec {
+   pname = "pgcli";
+-  version = "3.3.1";
+-
+-  disabled = !isPy3k;
++  version = "3.4.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-/MyeVcpopK0Ih6z6KZGvs7ivk/PM6a2iSeatiYeZM6E=";
++    sha256 = "sha256-8DkwGH4n1g32WMqKBPtgHsXXR2xzXysVQsat7Fysj+I=";
+   };
+ 
+   propagatedBuildInputs = [
+     cli-helpers
+     click
+     configobj
+-    humanize
+     prompt-toolkit
+     psycopg2
+     pygments
+@@ -42,6 +39,7 @@ buildPythonApplication rec {
+     setproctitle
+     keyring
+     pendulum
++    sshtunnel
+   ];
+ 
+   checkInputs = [ pytestCheckHook mock ];
