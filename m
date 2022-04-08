@@ -1,15 +1,21 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openocd: fix segfault caused by libusb incompatibility
-Date: Fri, 08 Apr 2022 23:01:29 +0000
-Message-ID: <167844.merged.1649458889@nixpkgs.nixlore.dev>
-In-Reply-To: <167844@nixpkgs.nixlore.dev>
-References: <167844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claws-mail: add keyword_warner-plugin
+Date: Fri, 08 Apr 2022 23:03:11 +0000
+Message-ID: <167929.r937033150@nixpkgs.nixlore.dev>
+In-Reply-To: <167929@nixpkgs.nixlore.dev>
+References: <167929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167929#pullrequestreview-937033150
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e23a0b384d5ba8baa66497385bb2ebbd43f097e.
+Approved.
+
+diff LGTM, would wait for ofborg and (maybe) test tomorrow or the day after
+
+feel free to go ahead and merge though, if you want to
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
