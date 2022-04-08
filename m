@@ -1,25 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.modules: Allow making _module.args internal
-Date: Fri, 08 Apr 2022 18:33:01 +0000
-Message-ID: <167776.rc846384364@nixpkgs.nixlore.dev>
-In-Reply-To: <167776.patch.14aa201b658f@nixpkgs.nixlore.dev>
-References: <167776@nixpkgs.nixlore.dev> <167776.patch.14aa201b658f@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon with amdgpu-pro driver: xorg fails to start
+Date: Fri, 08 Apr 2022 18:33:03 +0000
+Message-ID: <167909.c1093187914@nixpkgs.nixlore.dev>
+In-Reply-To: <167909@nixpkgs.nixlore.dev>
+References: <167909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167776#discussion_r846384364
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167909#issuecomment-1093187914
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -156,7 +156,10 @@ rec {
->              type = types.lazyAttrsOf types.raw;
->              # Only render documentation once at the root of the option tree,
->              # not for all individual submodules.
-> -            internal = prefix != [];
-> +            # Allow other mkOption decls to make this internal regardless.
-> +            ${if prefix == []
-> +              then null # unset; default is true
+>AMDGPU(0): [drm] Failed to open DRM device for pci:0000:03:00.0: No such file or directory
 
-I'm pretty sure the default is `false`? How does this even still get rendered with that?
+https://gist.github.com/davidak/fc9fcbc2b23c0b67a678443b79f30ded#file-amdgpu-pro-xorg-pantheon-crash-txt-L74
+
+When i'm booted into NixOS stable i can confirm it is the right PCI BusID.
+
+```
+[root@gaming:~]# lspci
+...
+03:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Navi 23 [Radeon RX 6600/6600 XT/6600M] (rev c1)
+```
+
+So it's not the issue that is does not find the GPU or use the wrong (i have only 1, not even integrated).
