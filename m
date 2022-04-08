@@ -1,43 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lf: 26 -> 27
-Date: Fri, 08 Apr 2022 02:49:20 +0000
-Message-ID: <167807.patch.01dbdc394763@nixpkgs.nixlore.dev>
-In-Reply-To: <167807@nixpkgs.nixlore.dev>
-References: <167807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zlib: fix compiler detection
+Date: Fri, 08 Apr 2022 02:54:52 +0000
+Message-ID: <167808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167807/commits/01dbdc394763a18bc8eb8aaab47880c7fb63b346
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167808
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gokcehan/lf/releases/tag/r27
----
- pkgs/tools/misc/lf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This causes a regression on Darwin that resulted in the library having
+the `.so` extension instead of the correct `.dylib`
+extension. Downstream builds like qtbase then can't find zlib.
 
-diff --git a/pkgs/tools/misc/lf/default.nix b/pkgs/tools/misc/lf/default.nix
-index 73010f8d944e..dd267e7ce4d0 100644
---- a/pkgs/tools/misc/lf/default.nix
-+++ b/pkgs/tools/misc/lf/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "lf";
--  version = "26";
-+  version = "27";
- 
-   src = fetchFromGitHub {
-     owner = "gokcehan";
-     repo = "lf";
-     rev = "r${version}";
--    sha256 = "0a2kybaajpmhlq708fsdyyab388lkmz17gfn0qcv352i2d4lli0s";
-+    hash = "sha256-CrtVw3HhrC+D3c4ltHX8FSQnDvBpQJ890oJHoD6qPt4=";
-   };
- 
--  vendorSha256 = "sha256-ujQh4aE++K/fn3PJqkAbTtwRyJPSI9TJQ1DvwLF9etU=";
-+  vendorSha256 = "sha256-evkQT624EGj6MUwx3/ajdIbUMYjA1QyOnIQFtTLt0Yo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+###### Description of changes
+
+Fix for channel blocking #167708
+
+This is going to be a lot of building. Sending this to `staging` will keep the channels blocked for a long time, so it's directed at `master`. The bug is present whenever `CC` is set, which in nixpkgs it always is, so it should apply to all platforms. _Somehow_ `zlib` is working on linux, so it could be conditional to skip some builds. Is it worth it?
+
+###### Things done
+
+- Built on platform(s) (`zlib` only)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167808
+base-commit: 1ebc1944ed5726c871f9af43ad7fae42e673cf4f
