@@ -1,10 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 16 to 17
-Date: Fri, 08 Apr 2022 07:27:42 +0000
-Message-ID: <167832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build(deps): bump cachix/install-nix-action from 16 to 17
+Date: Fri, 08 Apr 2022 07:27:43 +0000
+Message-ID: <167832.patch.cbadc52fa896@nixpkgs.nixlore.dev>
+In-Reply-To: <167832@nixpkgs.nixlore.dev>
+References: <167832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167832/commits/cbadc52fa896a350a8a2485734328d28a3ba45f0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,31 +24,90 @@ updated-dependencies:
 ...
 
 Signed-off-by: dependabot[bot] <support@github.com>
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167832
-base-commit: 273843c4ab991d3d786ba0e555bbe461fae2e6bf
+ .github/workflows/basic-eval.yml                 | 2 +-
+ .github/workflows/editorconfig.yml               | 2 +-
+ .github/workflows/manual-nixos.yml               | 2 +-
+ .github/workflows/manual-nixpkgs.yml             | 2 +-
+ .github/workflows/nixos-manual.yml               | 2 +-
+ .github/workflows/update-terraform-providers.yml | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/.github/workflows/basic-eval.yml b/.github/workflows/basic-eval.yml
+index 41f751fd061f..9a196923cf4a 100644
+--- a/.github/workflows/basic-eval.yml
++++ b/.github/workflows/basic-eval.yml
+@@ -16,7 +16,7 @@ jobs:
+     # we don't limit this action to only NixOS repo since the checks are cheap and useful developer feedback
+     steps:
+     - uses: actions/checkout@v3
+-    - uses: cachix/install-nix-action@v16
++    - uses: cachix/install-nix-action@v17
+     - uses: cachix/cachix-action@v10
+       with:
+         # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
+diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
+index de49e55ef2a7..5b57614e1107 100644
+--- a/.github/workflows/editorconfig.yml
++++ b/.github/workflows/editorconfig.yml
+@@ -28,7 +28,7 @@ jobs:
+       with:
+         # pull_request_target checks out the base branch by default
+         ref: refs/pull/${{ github.event.pull_request.number }}/merge
+-    - uses: cachix/install-nix-action@v16
++    - uses: cachix/install-nix-action@v17
+       with:
+         # nixpkgs commit is pinned so that it doesn't break
+         # editorconfig-checker 2.4.0
+diff --git a/.github/workflows/manual-nixos.yml b/.github/workflows/manual-nixos.yml
+index 61a8a217651d..64829a191369 100644
+--- a/.github/workflows/manual-nixos.yml
++++ b/.github/workflows/manual-nixos.yml
+@@ -18,7 +18,7 @@ jobs:
+         with:
+           # pull_request_target checks out the base branch by default
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+-      - uses: cachix/install-nix-action@v16
++      - uses: cachix/install-nix-action@v17
+         with:
+           # explicitly enable sandbox
+           extra_nix_config: sandbox = true
+diff --git a/.github/workflows/manual-nixpkgs.yml b/.github/workflows/manual-nixpkgs.yml
+index 70d9aab69828..2aebeeeea2ab 100644
+--- a/.github/workflows/manual-nixpkgs.yml
++++ b/.github/workflows/manual-nixpkgs.yml
+@@ -18,7 +18,7 @@ jobs:
+         with:
+           # pull_request_target checks out the base branch by default
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+-      - uses: cachix/install-nix-action@v16
++      - uses: cachix/install-nix-action@v17
+         with:
+           # explicitly enable sandbox
+           extra_nix_config: sandbox = true
+diff --git a/.github/workflows/nixos-manual.yml b/.github/workflows/nixos-manual.yml
+index bd70f228d462..a77b90260424 100644
+--- a/.github/workflows/nixos-manual.yml
++++ b/.github/workflows/nixos-manual.yml
+@@ -19,7 +19,7 @@ jobs:
+       with:
+         # pull_request_target checks out the base branch by default
+         ref: refs/pull/${{ github.event.pull_request.number }}/merge
+-    - uses: cachix/install-nix-action@v16
++    - uses: cachix/install-nix-action@v17
+     - name: Check DocBook files generated from Markdown are consistent
+       run: |
+         nixos/doc/manual/md-to-db.sh
+diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
+index 0c775cb6e402..13b08bed2bb4 100644
+--- a/.github/workflows/update-terraform-providers.yml
++++ b/.github/workflows/update-terraform-providers.yml
+@@ -11,7 +11,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v3
+-      - uses: cachix/install-nix-action@v16
++      - uses: cachix/install-nix-action@v17
+       - name: setup
+         id: setup
+         run: |
