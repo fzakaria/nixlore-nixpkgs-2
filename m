@@ -1,36 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: aeson 1.5 tracking issue
-Date: Fri, 08 Apr 2022 11:32:25 +0000
-Message-ID: <167859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-theme: 20220223 -> 20220405
+Date: Fri, 08 Apr 2022 11:34:03 +0000
+Message-ID: <167658.r936312412@nixpkgs.nixlore.dev>
+In-Reply-To: <167658@nixpkgs.nixlore.dev>
+References: <167658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167859
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167658#pullrequestreview-936312412
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are still building some packages with `aeson` 1.5 which is a slight annoyance, so let's make a list and migrate them to 2.0 one by one!
+Approved.
 
-Packages still using `aeson` 1.5:
-
-* [x] `niv`
-* [x] `nix-linter`
-* [x] `vaultenv`
-* [x] `stack`
-* [x] `descriptive`
-* [x] `mattermost-api`, `matterhorn`
-* [x] `elmPackages`
-* [x] `spago`, `bower-json`
-* [x] `ghcjs`
-
-Packages that are failing because they don't support `aeson` 2.0 (but also haven't been overridden to use 1.5):
-
-* [x] `ghcjs` #166553
-* [x] `jl`
-* [x] `hasura-graphql-engine` (because of `haskellPackages.graphql-parser`)
-
-cc @NixOS/haskell
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/167859
+Reviewed-by: romildo <romildo@users.noreply.github.com>
