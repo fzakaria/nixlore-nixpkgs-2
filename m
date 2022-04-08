@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "messemar" <messemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pysigma: 0.4.5 -> 0.5.0
-Date: Fri, 08 Apr 2022 09:11:09 +0000
-Message-ID: <167840.patch.460ade40a5df@nixpkgs.nixlore.dev>
-In-Reply-To: <167840@nixpkgs.nixlore.dev>
-References: <167840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
+Date: Fri, 08 Apr 2022 09:19:45 +0000
+Message-ID: <167670.c1092640746@nixpkgs.nixlore.dev>
+In-Reply-To: <167670@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167840/commits/460ade40a5dff23c5f50970b8f101dab6e40e66d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#issuecomment-1092640746
+X-GitHub-Login: messemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysigma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Intriguing!
+> 
+> Some thoughts:
+> 
+>     * buildOut: "out" is a little redundant
+> 
+>     * the intermediate files are more likely not to be reproducible than normal outputs
+> 
+>     * most of all: Please write tests
 
-diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
-index 1c7cd8ee299d..815334cdc7b5 100644
---- a/pkgs/development/python-modules/pysigma/default.nix
-+++ b/pkgs/development/python-modules/pysigma/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysigma";
--  version = "0.4.5";
-+  version = "0.5.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -19,8 +19,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "pySigma";
--    rev = "v${version}";
--    hash = "sha256-jZPimSkJ6qTs0kEMVhP9Gnxu0jxA0cmgdn5++CevgIM=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-HGF8Tu28ksIfaCKAbnJv6sDmoQrDDjteVLxbJN1HH3U=";
-   };
- 
-   nativeBuildInputs = [
+Thanks for your input.
+
+I have changed the names and added a test. Let me know If there is more to do for testing.
+
+To your second concern: 
+I guess the intermediate files should be as reproducible as normal outputs, as they depends on the input and the compiler, also.
+But I can not guarantee that they will be reproducible at any time.
+I run the same derivation several times, and the derivation would not be rebuilt if nothing in the source tree changes.
