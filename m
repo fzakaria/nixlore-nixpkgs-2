@@ -1,19 +1,19 @@
 From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: buildRustCrate does not support features with spaces
-Date: Fri, 08 Apr 2022 03:35:03 +0000
-Message-ID: <90605.c1092409045@nixpkgs.nixlore.dev>
+Date: Fri, 08 Apr 2022 04:01:22 +0000
+Message-ID: <90605.c1092418079@nixpkgs.nixlore.dev>
 In-Reply-To: <90605@nixpkgs.nixlore.dev>
 References: <90605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90605#issuecomment-1092409045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90605#issuecomment-1092418079
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of today/yesterday (Rust 1.60), this is a bigger problem because many features now look like `dep:foo/bar` and the colon breaks this code: 
+> If a crate provides a feature with a space and it is enabled, the feature is incorrectly passed to the rustc command. Moreover CARGO_FEATURE_* is not set correctly.
 
-https://github.com/NixOS/nixpkgs/blob/2e2b664a8f686d7bed0aed80c15170ecad2c95ed/pkgs/build-support/rust/build-rust-crate/configure-crate.nix#L179
+In cargo code there's an `envify` function that it uses to set `CARGO_FEATURE_*`. All this function does is replace `-` with `_` which is something we do already in nixpkgs.
 
-Some issue as with a space really, need some sanitisation of feature names before they are exported as env vars.
+Is a feature with a space in it a valid name to start with, according to cargo?
