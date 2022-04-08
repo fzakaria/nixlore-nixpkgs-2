@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "f-koehler" <f-koehler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-esr-91-unwrapped: 91.7.1esr -> 91.8.0esr
-Date: Fri, 08 Apr 2022 11:39:44 +0000
-Message-ID: <167317.closed.1649417984@nixpkgs.nixlore.dev>
-In-Reply-To: <167317@nixpkgs.nixlore.dev>
-References: <167317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: Add restricted_nameservers option to configure SplitDNS.
+Date: Fri, 08 Apr 2022 11:39:49 +0000
+Message-ID: <167513.c1092772280@nixpkgs.nixlore.dev>
+In-Reply-To: <167513@nixpkgs.nixlore.dev>
+References: <167513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167317
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167513#issuecomment-1092772280
+X-GitHub-Login: f-koehler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@kradalby Does this seem ok to you?
