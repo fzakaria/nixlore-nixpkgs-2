@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.wasabi: 0.9.0 -> 0.9.1
-Date: Fri, 08 Apr 2022 09:55:40 +0000
-Message-ID: <166532.r936210549@nixpkgs.nixlore.dev>
-In-Reply-To: <166532@nixpkgs.nixlore.dev>
-References: <166532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove obsolete kernel version checks
+Date: Fri, 08 Apr 2022 09:56:09 +0000
+Message-ID: <166455.merged.1649411769@nixpkgs.nixlore.dev>
+In-Reply-To: <166455@nixpkgs.nixlore.dev>
+References: <166455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166532#pullrequestreview-936210549
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166455
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as ae8e8aaee7f17df2b3ca552ec4dc2a339248858c.
