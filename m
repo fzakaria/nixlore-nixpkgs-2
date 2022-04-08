@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chaoflow" <chaoflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curlie: 1.6.7 -> 1.6.9
-Date: Fri, 08 Apr 2022 00:18:27 +0000
-Message-ID: <167258.rc845647609@nixpkgs.nixlore.dev>
-In-Reply-To: <167258.patch.b3af29aa16c8@nixpkgs.nixlore.dev>
-References: <167258@nixpkgs.nixlore.dev> <167258.patch.b3af29aa16c8@nixpkgs.nixlore.dev>
+Subject: Re: Chromium coredump on wayland screenshare
+Date: Fri, 08 Apr 2022 00:19:55 +0000
+Message-ID: <167526.c1092321699@nixpkgs.nixlore.dev>
+In-Reply-To: <167526@nixpkgs.nixlore.dev>
+References: <167526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167258#discussion_r845647609
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167526#issuecomment-1092321699
+X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curlie/default.nix b/pkgs/tools/networking/curlie/default.nix
-> @@ -1,20 +1,29 @@
-> [...]
->    };
->  
->    vendorSha256 = "sha256-tYZtnD7RUurhl8yccXlTIvOxybBJITM+it1ollYJ1OI=";
->  
->    doCheck = false;
->  
-> +  ldflags = [
-> +    "-X main.version=${version}"
+Regarding gdb: ``"/run/current-system/sw/bin/chromium": not in executable format: file format not recognized``
 
-```suggestion
-    "-s" "-w" "-X main.version=${version}"
-```
+How do I get gdb on the actual executable but keep the env vars of the shell script wrapper?
