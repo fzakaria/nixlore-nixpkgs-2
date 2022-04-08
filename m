@@ -1,25 +1,32 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openmoji has started taking forever to build.
-Date: Fri, 08 Apr 2022 13:05:00 +0000
-Message-ID: <167869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] nixos/setup-etc.pl: Cleanup setup-etc.pl
+Date: Fri, 08 Apr 2022 13:08:03 +0000
+Message-ID: <167863.rc846093844@nixpkgs.nixlore.dev>
+In-Reply-To: <167863.patch.5559cf76265d@nixpkgs.nixlore.dev>
+References: <167863@nixpkgs.nixlore.dev> <167863.patch.5559cf76265d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167869
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#discussion_r846093844
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/nixos/modules/system/etc/setup-etc.pl b/nixos/modules/system/etc/setup-etc.pl
+> @@ -1,52 +1,64 @@
+> [...]
+> -            unless (isStatic("$path/$name")) {
+> +            if ($name eq "." || $name eq "..") {
+> +                next;
+> +            }
+> +            if (not (is_static("$path/$name"))) {
+>                  return 0;
+>              }
+>          }
 
-openmoji-color and openmoji-black now both take >12h to build. They are timing out on hydra https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.openmoji-color.x86_64-linux.
+- Avoid `return 0` as it is true in list context.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix-build -A openmoji-color
-
-### Notify maintainers
-@fgaz
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/167869
+~Note: The same logic could be implemented as:~ But this is slower as it doesnt break out on first hit
+```perl
+return if grep { not is_static("$path/$_") } @names;
+```
