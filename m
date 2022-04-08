@@ -1,46 +1,43 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pantheon with amdgpu-pro driver: xorg fails to start
-Date: Fri, 08 Apr 2022 18:20:31 +0000
-Message-ID: <167909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-branchless: 0.3.10 -> 0.3.12
+Date: Fri, 08 Apr 2022 18:20:51 +0000
+Message-ID: <167910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167909
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167910
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `services.xserver.desktopManager.pantheon.enable = true;`
-2. `services.xserver.videoDrivers = [ "amdgpu-pro" ];`
-3. Fatal server error
+New upstream release:
+https://github.com/arxanas/git-branchless/releases/tag/v0.3.11
+https://github.com/arxanas/git-branchless/releases/tag/v0.3.12
 
-Full Xorg log: https://gist.github.com/davidak/fc9fcbc2b23c0b67a678443b79f30ded
+###### Things done
 
-### Expected behavior
-Same as with amdgpu driver.
-
-### Screenshots
-
-![signal-2022-04-08-205904](https://user-images.githubusercontent.com/91113/163630778-a970629e-018e-4b44-a9e5-e376d3c89ab7.jpeg)
-
-### Additional context
-It works perfectly with amdgpu driver.
-
-### Notify maintainers
-
-@corngood asked for log in https://github.com/NixOS/nixpkgs/pull/151019#issuecomment-1001810016.
-
-Can you have a look?
-
-### Metadata
-
-Build from unstable: 22.05pre367572.b6966d911da
-
-Still reproducible with 22.05pre369524.5181d5945ed
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/167909
+GitHub: https://github.com/NixOS/nixpkgs/pull/167910
+base-commit: 5ad3c9f80bf95e1ccf366a7c0f3aee98b2862671
