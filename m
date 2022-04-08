@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfetch: init at unstable-2022-03-24
-Date: Fri, 08 Apr 2022 13:31:52 +0000
-Message-ID: <164132.rc846115232@nixpkgs.nixlore.dev>
-In-Reply-To: <164132.rc842709053@nixpkgs.nixlore.dev>
-References: <164132@nixpkgs.nixlore.dev> <164132.rc842709053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dendrite: add an option loadCredential
+Date: Fri, 08 Apr 2022 14:30:04 +0000
+Message-ID: <164135.rc846171350@nixpkgs.nixlore.dev>
+In-Reply-To: <164135.rc845665891@nixpkgs.nixlore.dev>
+References: <164135@nixpkgs.nixlore.dev> <164135.rc845665891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164132#discussion_r846115232
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164135#discussion_r846171350
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ipfetch/default.nix b/pkgs/tools/networking/ipfetch/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    rev = "fc295bfda4f9fea6eee9f6f3f2dabc26b6f25be4";
-> +    sha256 = "sha256-YKQ9pRBj2hgPg2ShCqWGxzHs/n7kNhKRNyElRDwHDBU=";
-> +  };
-> +
-> +  strictDeps = true;
-> +  buildInputs = [ bash wget ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  patchPhase = ''
+> diff --git a/nixos/modules/services/misc/dendrite.nix b/nixos/modules/services/misc/dendrite.nix
+> @@ -89,7 +103,7 @@ in
+>            };
+>            private_key = lib.mkOption {
+>              type = lib.types.path;
+> -            example = "${workingDir}/matrix_key.pem";
+> +            example = "/$CREDENTIALS_DIRECTORY/private_key";
 
-Yes, please open another PR. It works as long as you don't use patches.
+Then make it a path or a string starting with `$CREDENTIALS_DIRECTORY`
