@@ -1,17 +1,19 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "dramaturg" <dramaturg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
-Date: Fri, 08 Apr 2022 07:31:25 +0000
-Message-ID: <167785.c1092543308@nixpkgs.nixlore.dev>
-In-Reply-To: <167785@nixpkgs.nixlore.dev>
-References: <167785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.52.0 -> 1.52.1
+Date: Fri, 08 Apr 2022 07:39:07 +0000
+Message-ID: <167753.r936036976@nixpkgs.nixlore.dev>
+In-Reply-To: <167753@nixpkgs.nixlore.dev>
+References: <167753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1092543308
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167753#pullrequestreview-936036976
+X-GitHub-Login: dramaturg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Compiling glib without FAM does the trick
+Approved.
 
-@neirenoir what's the easiest way to do that on NixOS?
+builds and runs fine
+
+Reviewed-by: dramaturg <dramaturg@users.noreply.github.com>
