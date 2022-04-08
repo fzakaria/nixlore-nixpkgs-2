@@ -1,166 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfsprogs: 5.14.2 -> 5.15.0
-Date: Fri, 08 Apr 2022 13:30:29 +0000
-Message-ID: <167713.c1092862811@nixpkgs.nixlore.dev>
-In-Reply-To: <167713@nixpkgs.nixlore.dev>
-References: <167713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] driftctl: 0.26.0 -> 0.27.0
+Date: Fri, 08 Apr 2022 13:30:57 +0000
+Message-ID: <167873.c1092863268@nixpkgs.nixlore.dev>
+In-Reply-To: <167873@nixpkgs.nixlore.dev>
+References: <167873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167713#issuecomment-1092862811
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167873#issuecomment-1092863268
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 167713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 167873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  1 package built:
 
-- gnome.gnome-documents
-- xmonad_log_applet
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  139 packages built:
-
-- CuboCore.coreaction
-- CuboCore.corearchiver
-- CuboCore.corefm
-- CuboCore.coregarage
-- CuboCore.corehunt
-- CuboCore.coreimage
-- CuboCore.coreinfo
-- CuboCore.corekeyboard
-- CuboCore.corepad
-- CuboCore.corepaint
-- CuboCore.corepdf
-- CuboCore.corepins
-- CuboCore.corerenamer
-- CuboCore.coreshot
-- CuboCore.corestats
-- CuboCore.corestuff
-- CuboCore.coreterminal
-- CuboCore.coretime
-- CuboCore.coretoppings
-- CuboCore.coreuniverse
-- CuboCore.libcsys
-- adapta-gtk-theme
-- almanah
-- bubblemail
-- calls
-- cantata
-- ceph
-- ceph-client
-- ceph-csi
-- charliecloud
-- chatty
-- chrome-gnome-shell
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-control-center
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- cinnamon.nemo
-- clementine
-- clementineUnfree
-- docker
-- docker-gc
-- dropbox-cli
-- eiciel
-- elementary-planner
-- empathy
-- enlightenment.enlightenment
-- eos-installer
-- evolution
-- evolution-data-server
-- evolution-ews
-- evolutionWithPlugins
-- exaile
-- feedreader
-- fn-cli
-- folks
-- gfbgraph
-- glusterfs
-- gnome-console
-- gnome-multi-writer
-- gnome-online-accounts
-- gnome-photos
-- gnome-recipes
-- gnome.cheese
-- gnome.file-roller
-- gnome.geary
-- gnome.gnome-applets
-- gnome.gnome-books
-- gnome.gnome-boxes
-- gnome.gnome-calendar
-- gnome.gnome-contacts
-- gnome.gnome-control-center
-- gnome.gnome-disk-utility
-- gnome.gnome-flashback
-- gnome.gnome-initial-setup
-- gnome.gnome-maps
-- gnome.gnome-music
-- gnome.gnome-notes
-- gnome.gnome-online-miners
-- gnome.gnome-panel
-- gnome.gnome-session
-- gnome.gnome-shell
-- gnome.gnome-terminal
-- gnome.gnome-todo
-- gnome.gnome-tweaks
-- gnome.gnome-user-share
-- gnome.gvfs
-- gnome.nautilus
-- gnome.nautilus-python
-- gnome.totem
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- gnomeExtensions.system-monitor
-- grilo-plugins
-- gvfs
-- libceph
-- libgdata
-- libxfs
-- libzapojit
-- mailnagWithPlugins
-- mate.mate-utils
-- monitor
-- nautilus-open-any-terminal
-- nfs-ganesha
-- nvidia-docker
-- out-of-tree
-- pantheon.elementary-calendar
-- pantheon.elementary-greeter
-- pantheon.elementary-mail
-- pantheon.elementary-session-settings
-- pantheon.elementary-tasks
-- pantheon.file-roller-contract
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-with-indicators
-- partition-manager
-- phosh
-- pipework
-- psensor
-- python310Packages.jupyter-repo2docker
-- python39Packages.jupyter-repo2docker
-- qemu_full
-- rabbitvcs
-- rapid-photo-downloader
-- samba4Full
-- shotwell
-- spaceFM
-- tracker-miners
-- udiskie
-- udisks
-- usermount
-- vifm-full
-- vimix-gtk-themes
-- whitesur-gtk-theme
-- xfsdump
-- xfsprogs
-- xfstests
+- driftctl
