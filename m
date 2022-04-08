@@ -1,134 +1,70 @@
-From: "barinov274" <barinov274@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unigine-tropics: init at 1.3
-Date: Fri, 08 Apr 2022 10:50:20 +0000
-Message-ID: <167849.patch.e5ca3bbc0a21@nixpkgs.nixlore.dev>
-In-Reply-To: <167849@nixpkgs.nixlore.dev>
-References: <167849@nixpkgs.nixlore.dev>
+Subject: libvirt: unable to use Cloud Hypervisor
+Date: Fri, 08 Apr 2022 10:51:24 +0000
+Message-ID: <167850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167849/commits/e5ca3bbc0a2116528f2a58c2bffb8bbb151aa1cf
-X-GitHub-Login: barinov274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167850
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/unigine-tropics/default.nix      | 95 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/applications/graphics/unigine-tropics/default.nix
+Checking the build logs of libvirt, it seems Cloud Hypervisor support is enabled:
 
-diff --git a/pkgs/applications/graphics/unigine-tropics/default.nix b/pkgs/applications/graphics/unigine-tropics/default.nix
-new file mode 100644
-index 000000000000..1057c2fa6cad
---- /dev/null
-+++ b/pkgs/applications/graphics/unigine-tropics/default.nix
-@@ -0,0 +1,95 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, makeWrapper
-+, autoPatchelfHook
-+, libX11
-+, libXext
-+, libXrandr
-+, libXinerama
-+, libglvnd
-+, openal
-+, glibc
-+, makeDesktopItem
-+, copyDesktopItems
-+, imagemagick
-+}:
-+let
-+  version = "1.3";
-+in
-+stdenv.mkDerivation {
-+  pname = "unigine-tropics";
-+  inherit version;
-+
-+  src = fetchurl {
-+    url = "http://m12-assets.unigine.com/d/Unigine_Tropics-${version}.run";
-+    sha256 = "0icasdp46fjnic7gk83pknjx0gpap9j202dm0llcfg5zin5kbq7x";
-+  };
-+
-+  libPath = lib.makeLibraryPath [
-+    libglvnd
-+    openal
-+    glibc
-+  ];
-+
-+  installPhase = ''
-+    bash $src --target $name
-+
-+    install -D -m 0755 $name/bin/libUnigine_x86.so $out/lib/unigine/tropics/bin/libUnigine_x86.so
-+    install -D -m 0755 $name/bin/Tropics $out/lib/unigine/tropics/bin/Tropics
-+    install -D -m 0755 $name/1024x768_windowed.sh $out/bin/Tropics
-+
-+    cp -R $name/data $out/lib/unigine/tropics
-+
-+    wrapProgram $out/bin/Tropics \
-+      --prefix LD_LIBRARY_PATH : $libPath:$out/lib/unigine/tropics/bin \
-+      --run "cd $out/lib/unigine/tropics"
-+
-+    convert -size 256x256 xc:Transparent -fill gradient:'dodgerblue-white' -stroke Transparent -draw "roundrectangle 0,0 256,256 50,50"  $name/icon.png
-+    convert $name/icon.png -fill white -stroke white -draw "polygon  69.2564,84.1261 117.9,84.1261 117.9,206.56 138.1,206.56 138.1,84.1261 186.744,84.1261 186.744,65.9877 69.2564,65.9877 69.2564,84.1261" $name/icon.png
-+
-+    for RES in 16 24 32 48 64 128 256
-+    do
-+        mkdir -p $out/share/icons/hicolor/"$RES"x"$RES"/apps
-+        convert $name/icon.png -resize "$RES"x"$RES" $out/share/icons/hicolor/"$RES"x"$RES"/apps/Tropics.png
-+    done
-+    convert $name/icon.png -resize 128x128 $out/share/icons/Tropics.png
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "Tropics";
-+      exec = "Tropics";
-+      genericName = "A GPU Stress test tool from the UNIGINE";
-+      icon = "Tropics";
-+      desktopName = "Tropics Benchmark";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeWrapper
-+    imagemagick
-+    copyDesktopItems
-+  ];
-+
-+  buildInputs = [
-+    stdenv.cc.cc
-+    libX11
-+    libXext
-+    libXrandr
-+    libXinerama
-+  ];
-+
-+  dontUnpack = true;
-+
-+  meta = {
-+    description = "The Unigine Heaven GPU benchmarking tool";
-+    homepage = "https://benchmark.unigine.com/tropics";
-+    license = lib.licenses.unfree;
-+    maintainers = [ lib.maintainers.BarinovMaxim ];
-+    platforms = [ "x86_64-linux" "i686-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93670a15f35a..7062b1f09d0a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29677,6 +29677,8 @@ with pkgs;
- 
-   unigine-heaven = callPackage ../applications/graphics/unigine-heaven { };
- 
-+  unigine-tropics = pkgsi686Linux.callPackage ../applications/graphics/unigine-tropics { };
-+
-   unigine-superposition = libsForQt5.callPackage ../applications/graphics/unigine-superposition { };
- 
-   unipicker = callPackage ../applications/misc/unipicker { };
+```
+libvirt 8.1.0
+
+  Drivers
+    QEMU                : YES
+    OpenVZ              : YES
+    VMware              : YES
+    VBox                : YES
+    libxl               : NO
+    LXC                 : YES
+    Cloud-Hypervisor    : YES
+    ESX                 : YES
+    Hyper-V             : NO
+    vz                  : NO
+    Bhyve               : NO
+    Test                : YES
+    Remote              : YES
+    Network             : YES
+    Libvirtd            : YES
+    Interface           : YES
+```
+
+The outputs contain the necessary systemd unit files (`virtchd{,-admin,-ro}.socket`, `virtchd.service`).
+
+The three socket files all are supposed to activate `virtchd.service`. However, that one doesn't seem to start up correctly, as it says "Initialization of mandatory cloud-hypervisor state driver skipped".
+
+```
+× virtchd.service - Virtualization Cloud-Hypervisor daemon
+     Loaded: loaded (/etc/systemd/system/virtchd.service; linked; vendor preset: enabled)
+    Drop-In: /run/systemd/system/virtchd.service.d
+             └─override.conf
+     Active: failed (Result: start-limit-hit) since Fri 2022-04-08 10:43:21 UTC; 6min ago
+TriggeredBy: × virtchd.socket
+             × virtchd-admin.socket
+             × virtchd-ro.socket
+       Docs: man:virtchd(8)
+             https://libvirt.org
+    Process: 3484224 ExecStart=/nix/store/556nkxhk15r8fm1m4gfw6mb4qq6a59nn-libvirt-8.1.0/sbin/virtchd $VIRTCHD_ARGS (code=exited, status=0/SUCCESS)
+   Main PID: 3484224 (code=exited, status=0/SUCCESS)
+         IP: 0B in, 0B out
+        CPU: 21ms
+
+Apr 08 10:43:21 box systemd[1]: Starting Virtualization Cloud-Hypervisor daemon...
+Apr 08 10:43:21 box systemd[1]: Started Virtualization Cloud-Hypervisor daemon.
+Apr 08 10:43:21 box virtchd[3484224]: libvirt version: 8.1.0
+Apr 08 10:43:21 box virtchd[3484224]: hostname: box
+Apr 08 10:43:21 box virtchd[3484224]: Initialization of mandatory cloud-hypervisor state driver skipped
+Apr 08 10:43:21 box virtchd[3484224]: Driver state initialization failed
+Apr 08 10:43:21 box systemd[1]: virtchd.service: Deactivated successfully.
+Apr 08 10:43:21 box systemd[1]: virtchd.service: Start request repeated too quickly.
+Apr 08 10:43:21 box systemd[1]: virtchd.service: Failed with result 'start-limit-hit'.
+Apr 08 10:43:21 box systemd[1]: Failed to start Virtualization Cloud-Hypervisor daemon.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/167850
