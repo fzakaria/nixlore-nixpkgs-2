@@ -1,43 +1,41 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] claws-mail: add keyword_warner-plugin
-Date: Fri, 08 Apr 2022 21:49:44 +0000
-Message-ID: <167929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] claws-mail: add keyword_warner-plugin
+Date: Fri, 08 Apr 2022 21:49:45 +0000
+Message-ID: <167929.patch.dbc24adde7f6@nixpkgs.nixlore.dev>
+In-Reply-To: <167929@nixpkgs.nixlore.dev>
+References: <167929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167929/commits/dbc24adde7f6631c1f17804cd32487c47075d3ba
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This plugin was newly introduced after Claws-Mail's release 4.1.0.
 
 https://git.claws-mail.org/?p=claws.git;a=blob_plain;f=RELEASE_NOTES;hb=4.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167929
-base-commit: c52f8f2f5dd3f8641828edaefaab89a140e076d1
+ pkgs/applications/networking/mailreaders/claws-mail/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+index af1099cbcf3e..93160a6e7b5e 100644
+--- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
++++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+@@ -33,6 +33,7 @@
+ , enablePluginDillo ? true
+ , enablePluginFancy ? true, libsoup, webkitgtk
+ , enablePluginFetchInfo ? true
++, enablePluginKeywordWarner ? true
+ , enablePluginLibravatar ? enablePluginRavatar
+ , enablePluginLitehtmlViewer ? true, gumbo
+ , enablePluginMailmbox ? true
+@@ -70,6 +71,7 @@ let
+     { flags = [ "enchant" ]; enabled = enableEnchant; deps = [ enchant ]; }
+     { flags = [ "fancy-plugin" ]; enabled = enablePluginFancy; deps = [ libsoup webkitgtk ]; }
+     { flags = [ "fetchinfo-plugin" ]; enabled = enablePluginFetchInfo; }
++    { flags = [ "keyword_warner-plugin" ]; enabled = enablePluginKeywordWarner; }
+     { flags = [ "gnutls" ]; enabled = enableGnuTLS; deps = [ gnutls ]; }
+     { flags = [ "ldap" ]; enabled = enableLdap; deps = [ openldap ]; }
+     { flags = [ "libetpan" ]; enabled = enableLibetpan; deps = [ libetpan ]; }
