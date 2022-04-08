@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.19.1 -> 1.20.5
-Date: Fri, 08 Apr 2022 12:26:45 +0000
-Message-ID: <167500.c1092807584@nixpkgs.nixlore.dev>
-In-Reply-To: <167500@nixpkgs.nixlore.dev>
-References: <167500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delve: Switch to buildGoModule
+Date: Fri, 08 Apr 2022 12:44:13 +0000
+Message-ID: <167269.c1092821109@nixpkgs.nixlore.dev>
+In-Reply-To: <167269@nixpkgs.nixlore.dev>
+References: <167269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167500#issuecomment-1092807584
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167269#issuecomment-1092821109
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 167500` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- deno
+Rebase done.
