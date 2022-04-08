@@ -1,15 +1,19 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
-Date: Fri, 08 Apr 2022 11:07:39 +0000
-Message-ID: <167785.c1092747278@nixpkgs.nixlore.dev>
-In-Reply-To: <167785@nixpkgs.nixlore.dev>
-References: <167785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfsec: 1.15.4 -> 1.18.0
+Date: Fri, 08 Apr 2022 11:08:04 +0000
+Message-ID: <167842.c1092747619@nixpkgs.nixlore.dev>
+In-Reply-To: <167842@nixpkgs.nixlore.dev>
+References: <167842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1092747278
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167842#issuecomment-1092747619
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, sice FF99 I also had tabs crashing, but I did not notice that my extensions did not load.
+Result of `nixpkgs-review pr 167842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tfsec
