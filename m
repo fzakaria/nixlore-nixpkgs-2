@@ -1,12 +1,12 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/tahoe: support all storage config with a freeform module
-Date: Fri, 08 Apr 2022 19:12:49 +0000
-Message-ID: <166601.rc846411964@nixpkgs.nixlore.dev>
+Date: Fri, 08 Apr 2022 19:12:55 +0000
+Message-ID: <166601.rc846412002@nixpkgs.nixlore.dev>
 In-Reply-To: <166601.patch.4de4bc48dbcc@nixpkgs.nixlore.dev>
 References: <166601@nixpkgs.nixlore.dev> <166601.patch.4de4bc48dbcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166601#discussion_r846411964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166601#discussion_r846412002
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,11 +17,11 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +      '';
 > +    };
-> +    client.introducer = mkOption {
+> +    client.helper = mkOption {
 > +      type = types.nullOr types.str;
 > +      description = ''
-> +        The furl for a Tahoe introducer node.
+> +        The furl for a Tahoe helper node.
 > +
 > +        Like all furls, keep this safe and don't share it.
 
-is it a problem that this string will end up world readable in the nix store?
+same as above
