@@ -1,30 +1,27 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio: 27.2.2 -> 27.2.4
-Date: Fri, 08 Apr 2022 05:49:35 +0000
-Message-ID: <167824.c1092464771@nixpkgs.nixlore.dev>
-In-Reply-To: <167824@nixpkgs.nixlore.dev>
-References: <167824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cloudflare: 2.9.9 -> 2.9.10
+Date: Fri, 08 Apr 2022 05:49:37 +0000
+Message-ID: <167798.r935930069@nixpkgs.nixlore.dev>
+In-Reply-To: <167798@nixpkgs.nixlore.dev>
+References: <167798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167824#issuecomment-1092464771
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167798#pullrequestreview-935930069
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 167824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+LGTM
 
-- obs-studio-plugins.obs-ndi
+Result of nixpkgs-review pr 167798 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
 
-  8 packages built:
+- certbot-full
+- python310Packages.certbot-dns-cloudflare
+- python310Packages.cloudflare
+- python39Packages.certbot-dns-cloudflare
+- python39Packages.cloudflare
 
-- obs-studio
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-nvfbc
-- obs-studio-plugins.obs-websocket
-- obs-studio-plugins.wlrobs
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
