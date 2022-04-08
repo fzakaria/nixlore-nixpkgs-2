@@ -1,67 +1,29 @@
 From: "Max Hausch" <max.hausch@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/27] nixos/setup-etc: Add more texts to warnings
-Date: Fri, 08 Apr 2022 12:26:25 +0000
-Message-ID: <167863.patch.effae55c98c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/27] nixos/setup-etc: Use write_file instead of open
+Date: Fri, 08 Apr 2022 12:26:26 +0000
+Message-ID: <167863.patch.d2c8c99bf249@nixpkgs.nixlore.dev>
 In-Reply-To: <167863@nixpkgs.nixlore.dev>
 References: <167863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863/commits/effae55c98c0a68c558c5e9607502d3b2c210bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863/commits/d2c8c99bf2498a16eff04e96c0e1e3df3a1de618
 X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/etc/setup-etc.pl | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ nixos/modules/system/etc/setup-etc.pl | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/nixos/modules/system/etc/setup-etc.pl b/nixos/modules/system/etc/setup-etc.pl
-index 4a209b741cd1..0f8f01e2b7b1 100644
+index 0f8f01e2b7b1..c0e467c0337e 100644
 --- a/nixos/modules/system/etc/setup-etc.pl
 +++ b/nixos/modules/system/etc/setup-etc.pl
-@@ -134,11 +134,11 @@ sub make_symlinks {
-     if (-e "$path_to_file.mode") {
-         chomp(my $mode = read_file("$path_to_file.mode"));
-         if ($mode eq "direct-symlink") {
--            atomic_symlink(readlink("$static/$fn"), $target) or warn("could not create symlink $target");
-+            atomic_symlink(readlink("$static/$fn"), $target) or warn("Failed to symlink `$target`");
-         } else {
-             my $uid = read_file("$path_to_file.uid", { chomp => 1 });
-             my $gid = read_file("$path_to_file.gid", { chomp => 1 });
--            copy("$static/$fn", "$target.tmp") or warn;
-+            copy("$static/$fn", "$target.tmp") or warn("Copy failed: $!");
- 
-             # uid could either be an uid or an username, this gets the uid
-             if ($uid !~ /^\+/) {
-@@ -148,16 +148,16 @@ sub make_symlinks {
-                 $gid = getgrnam($gid);
-             }
- 
--            chown(int($uid), int($gid), "$target.tmp") or warn;
--            chmod(oct($mode), "$target.tmp") or warn;
-+            chown(int($uid), int($gid), "$target.tmp") or warn("Chowning `$target` failed");
-+            chmod(oct($mode), "$target.tmp") or warn("Chmod of `$target` failed");
-             unless (rename("$target.tmp", $target)) {
--                warn("could not create target $target");
-+                warn("Moving of `$target` failed");
-                 unlink("$target.tmp");
-             }
-         }
-         push(@copied, $fn);
--    } elsif (-l "$path_to_file") {
--        atomic_symlink("$static/$fn", $target) or warn("could not create symlink $target");
-+    } elsif (-l $path_to_file) {
-+        atomic_symlink("$static/$fn", $target) or warn("Atomic symlink failed for `$target`");
-     }
- 
-     return;
-@@ -172,7 +172,7 @@ foreach my $fn (@old_copied) {
-     if (!defined $created{$fn}) {
-         $fn = "/etc/$fn";
-         warn("removing obsolete file ‘$fn’...\n");
--        unlink($fn);
-+        unlink($fn) or warn("Couldn't remove $fn");
-     }
- }
- 
+@@ -183,5 +183,4 @@ write_file("/etc/.clean", { atomic => 1 }, map({ "$_\n" } sort @copied));
+ # Create /etc/NIXOS tag if not exists.
+ # When /etc is not on a persistent filesystem, it will be wiped after reboot,
+ # so we need to check and re-create it during activation.
+-open(my $TAG, ">>", "/etc/NIXOS") or die("Couldn't create /etc/NIXOS");
+-close($TAG) or die ("Couldn't close /etc/NIXOS");
++write_file("/etc/NIXOS", { append => 1 }) or die("Couldn't create /etc/NIXOS");
