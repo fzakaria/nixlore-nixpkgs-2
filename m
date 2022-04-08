@@ -1,55 +1,48 @@
-From: "Anna Gillert" <anna.gillert@cyberus-technology.de>
+From: "tljuniper" <48209000+tljuniper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/test-driver: fix missing shellopts in `execute`
-Date: Fri, 08 Apr 2022 08:32:41 +0000
-Message-ID: <167838.patch.f7e89a59da9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/manual: Clarify execute exit status
+Date: Fri, 08 Apr 2022 08:32:42 +0000
+Message-ID: <167838.patch.ed945aeb6e42@nixpkgs.nixlore.dev>
 In-Reply-To: <167838@nixpkgs.nixlore.dev>
 References: <167838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167838/commits/f7e89a59da9f4531c21df0736b5fdfeba19d7c77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167838/commits/ed945aeb6e4278a3f1b3f137665ad47b79f525c9
 X-GitHub-Login: tljuniper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this fix, setting the shellopts in `machine.execute` is
-inconsitent.  When no timeout is used, shellopts `set -euo pipefail` are
-applied to the command as expected. When a timeout is specified, the
-shellopts are not applied to the command itself (which is called inside
-a `sh -c` that doesn't inherit the shellopts) but rather to the
-`timeout` command, leading to the following full command:
-
-```bash
-(set -euo pipefail; timeout 900 sh -c 'cmd') | (base64 --wrap 0; echo)\n
-```
-
-With this fix, this is the command we get:
-
-```bash
-timeout 900 sh -c 'set -euo pipefail; false | true') | (base64 --wrap 0; echo)\n
-```
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
 ---
- nixos/lib/test-driver/test_driver/machine.py | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ nixos/doc/manual/development/writing-nixos-tests.section.md   | 2 +-
+ .../from_md/development/writing-nixos-tests.section.xml       | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
-index f3e615fe5bf9..ed2aceb96581 100644
---- a/nixos/lib/test-driver/test_driver/machine.py
-+++ b/nixos/lib/test-driver/test_driver/machine.py
-@@ -526,10 +526,14 @@ class Machine:
-         self.run_callbacks()
-         self.connect()
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+index 4a7fdd413978..e5ee1cb01ff1 100644
+--- a/nixos/doc/manual/development/writing-nixos-tests.section.md
++++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
+@@ -166,7 +166,7 @@ The following methods are available on machine objects:
+         command as a whole will fail.
  
-+        # Always run command with shell opts
-+        command = f"set -euo pipefail; {command}"
-+
-         if timeout is not None:
--            command = "timeout {} sh -c {}".format(timeout, shlex.quote(command))
-+            command = f"timeout {timeout} sh -c {shlex.quote(command)}"
-+
-+        out_command = f"({command}) | (base64 --wrap 0; echo)\n"
+     -   For pipelines, the last non-zero exit status will be returned
+-        (if there is one, zero will be returned otherwise).
++        (if there is one; otherwise zero will be returned).
  
--        out_command = f"( set -euo pipefail; {command} ) | (base64 --wrap 0; echo)\n"
-         assert self.shell
-         self.shell.send(out_command.encode())
+     -   Dereferencing unset variables fails the command.
  
+diff --git a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
+index 6a6e2c755edf..7ce3e4cb2906 100644
+--- a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
++++ b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
+@@ -291,8 +291,8 @@ start_all()
+             <listitem>
+               <para>
+                 For pipelines, the last non-zero exit status will be
+-                returned (if there is one, zero will be returned
+-                otherwise).
++                returned (if there is one; otherwise zero will be
++                returned).
+               </para>
+             </listitem>
+             <listitem>
