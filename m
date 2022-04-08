@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: handle packages with extra requirements
-Date: Fri, 08 Apr 2022 14:50:08 +0000
-Message-ID: <167630.rc846192007@nixpkgs.nixlore.dev>
-In-Reply-To: <167630.rc845672318@nixpkgs.nixlore.dev>
-References: <167630@nixpkgs.nixlore.dev> <167630.rc845672318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.332.1 -> 2.332.2
+Date: Fri, 08 Apr 2022 14:52:00 +0000
+Message-ID: <167609.c1092949577@nixpkgs.nixlore.dev>
+In-Reply-To: <167609@nixpkgs.nixlore.dev>
+References: <167609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167630#discussion_r846192007
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167609#issuecomment-1092949577
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/samsungctl/default.nix b/pkgs/development/python-modules/samsungctl/default.nix
-> @@ -11,12 +15,17 @@ buildPythonPackage rec {
-> [...]
-> +      websocket-client
-> +    ];
-> +    # interactive_ui requires curses package
-> +  };
->  
->    # no tests
-> -  doCheck = false;
-> +  doCheck = true;
+Result of `nixpkgs-review pr 167609` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Spot on.
+  1 package built:
+
+- jenkins
