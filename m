@@ -1,112 +1,93 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] update-systemd-resolved: inject PATH to avoid wrapping
-Date: Fri, 08 Apr 2022 03:49:05 +0000
-Message-ID: <167815.patch.8c6199adcc15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openvpn: use update-systemd-resolved instead of vendoring it
+Date: Fri, 08 Apr 2022 03:49:06 +0000
+Message-ID: <167815.patch.5f4065952950@nixpkgs.nixlore.dev>
 In-Reply-To: <167815@nixpkgs.nixlore.dev>
 References: <167815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167815/commits/8c6199adcc15463284eaca8a4718a749b44fb3ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167815/commits/5f4065952950322700a9e8fd45cc0a4b19833517
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openvpn/update-systemd-resolved.nix       | 34 ++++++++++++-------
- .../openvpn/update-systemd-resolved.patch     | 26 ++++++++++++++
- 2 files changed, 47 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/tools/networking/openvpn/update-systemd-resolved.patch
+ pkgs/tools/networking/openvpn/default.nix | 29 ++++++++++-------------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/tools/networking/openvpn/update-systemd-resolved.nix b/pkgs/tools/networking/openvpn/update-systemd-resolved.nix
-index 5a34d5a7ffe7..1b514eae02f0 100644
---- a/pkgs/tools/networking/openvpn/update-systemd-resolved.nix
-+++ b/pkgs/tools/networking/openvpn/update-systemd-resolved.nix
-@@ -1,34 +1,42 @@
--{ lib, stdenv, fetchFromGitHub
--, makeWrapper
--, iproute2, systemd, coreutils, util-linux }:
+diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
+index 9200bc3f30e8..71a14b169ac1 100644
+--- a/pkgs/tools/networking/openvpn/default.nix
++++ b/pkgs/tools/networking/openvpn/default.nix
+@@ -1,26 +1,21 @@
+-{ lib, stdenv
 +{ lib
 +, stdenv
-+, fetchFromGitHub
-+, iproute2
-+, runtimeShell
-+, systemd
-+, coreutils
-+, util-linux
-+}:
+ , fetchurl
+ , pkg-config
+-, makeWrapper
+-, runtimeShell
+ , iproute2
+ , lzo
+ , openssl
+ , pam
+ , useSystemd ? stdenv.isLinux
+ , systemd
++, update-systemd-resolved
+ , util-linux
+ , pkcs11Support ? false
+ , pkcs11helper
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "update-systemd-resolved";
-+  # when updating this, check if additional binaries need injecting into PATH
-   version = "1.3.0";
+-with lib;
+ let
+-  # Check if the script needs to have other binaries wrapped when changing this.
+-  update-resolved = fetchurl {
+-    url = "https://raw.githubusercontent.com/jonathanio/update-systemd-resolved/v1.3.0/update-systemd-resolved";
+-    sha256 = "021qzv1k0zxgv1rmyfpqj3zlzqr28xa7zff1n7vrbjk36ijylpsc";
+-  };
++  inherit (lib) versionOlder optional optionals optionalString;
  
-   src = fetchFromGitHub {
-     owner = "jonathanio";
-     repo = "update-systemd-resolved";
-     rev = "v${version}";
--    sha256 = "19zhbpyms57yb70hi0ws5sbkpk2yqp9nnix3f86r36h1g93m70lm";
-+    hash = "sha256-lYJTR3oBmpENcqNHa9PFXsw7ly6agwjBWf4UXf1d8Kc=";
-   };
+   generic = { version, sha256 }:
+     let
+@@ -36,7 +31,7 @@ let
+           inherit sha256;
+         };
  
--  nativeBuildInputs = [ makeWrapper ];
--
--  buildFlags = [
--    "PREFIX=${placeholder "out"}/libexec/openvpn"
-+  # set SCRIPT_NAME in case we are wrapped and inject PATH
-+  patches = [
-+    ./update-systemd-resolved.patch
-   ];
+-        nativeBuildInputs = [ makeWrapper pkg-config ];
++        nativeBuildInputs = [ pkg-config ];
  
--  installPhase = ''
--    wrapProgram $out/libexec/openvpn/update-systemd-resolved \
--      --prefix PATH : ${lib.makeBinPath [ iproute2 systemd coreutils util-linux ]}
-+  PREFIX = "${placeholder "out"}/libexec/openvpn";
-+
-+  postInstall = ''
-+    substituteInPlace ${PREFIX}/update-systemd-resolved \
-+      --subst-var-by PATH ${lib.makeBinPath [ coreutils iproute2 runtimeShell systemd util-linux ]}
-   '';
+         buildInputs = [ lzo openssl ]
+           ++ optional stdenv.isLinux pam
+@@ -52,15 +47,15 @@ let
+         ++ optional pkcs11Support "--enable-pkcs11"
+         ++ optional stdenv.isDarwin "--disable-plugin-auth-pam";
  
-   meta = with lib; {
-     description = "Helper script for OpenVPN to directly update the DNS settings of a link through systemd-resolved via DBus";
-     homepage = "https://github.com/jonathanio/update-systemd-resolved";
-+    license = licenses.gpl3Only;
-     maintainers = with maintainers; [ eadwu ];
--    license = licenses.gpl3;
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/tools/networking/openvpn/update-systemd-resolved.patch b/pkgs/tools/networking/openvpn/update-systemd-resolved.patch
-new file mode 100644
-index 000000000000..e03c476e5090
---- /dev/null
-+++ b/pkgs/tools/networking/openvpn/update-systemd-resolved.patch
-@@ -0,0 +1,26 @@
-+diff --git a/Makefile b/Makefile
-+index 524b6b7..8a880f1 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -9,7 +9,6 @@ all: install info
-+ 
-+ install:
-+ 	@install -Dm750 $(SRC) $(DEST)
-+-	@install -Dm644 $(SRC).conf $(DEST).conf
-+ 
-+ info:
-+ 	@printf 'Successfully installed %s to %s.\n' $(SRC) $(DEST)
-+diff --git a/update-systemd-resolved b/update-systemd-resolved
-+index 1452e1a..39641cb 100755
-+--- a/update-systemd-resolved
-++++ b/update-systemd-resolved
-+@@ -29,7 +29,8 @@
-+ DBUS_DEST="org.freedesktop.resolve1"
-+ DBUS_NODE="/org/freedesktop/resolve1"
-+ 
-+-SCRIPT_NAME="${BASH_SOURCE[0]##*/}"
-++PATH="@PATH@"
-++SCRIPT_NAME="update-systemd-resolved"
-+ 
-+ log() {
-+   logger -s -t "$SCRIPT_NAME" "$@"
++        # We used to vendor the update-systemd-resolved script inside libexec,
++        # but a separate package was made, that uses libexec/openvpn. Copy it
++        # into libexec in case any consumers expect it to be there even though
++        # they should use the update-systemd-resolved package instead.
+         postInstall = ''
+           mkdir -p $out/share/doc/openvpn/examples
+-          cp -r sample/sample-config-files/ $out/share/doc/openvpn/examples
+-          cp -r sample/sample-keys/ $out/share/doc/openvpn/examples
+-          cp -r sample/sample-scripts/ $out/share/doc/openvpn/examples
++          cp -r sample/sample-{config-files,keys,scripts}/ $out/share/doc/openvpn/examples
+         '' + optionalString useSystemd ''
+-          install -Dm555 ${update-resolved} $out/libexec/update-systemd-resolved
+-          wrapProgram $out/libexec/update-systemd-resolved \
+-            --prefix PATH : ${makeBinPath [ runtimeShell iproute2 systemd util-linux ]}
++          install -Dm555 -t $out/libexec ${update-systemd-resolved}/libexec/openvpn/*
+         '';
+ 
+         enableParallelBuilding = true;
+@@ -69,7 +64,7 @@ let
+           description = "A robust and highly flexible tunneling application";
+           downloadPage = "https://openvpn.net/community-downloads/";
+           homepage = "https://openvpn.net/";
+-          license = licenses.gpl2;
++          license = licenses.gpl2Only;
+           maintainers = with maintainers; [ viric peterhoeg ];
+           platforms = platforms.unix;
+         };
