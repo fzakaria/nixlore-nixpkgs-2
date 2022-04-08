@@ -1,25 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dragon-drop: remove duplicate package
-Date: Fri, 08 Apr 2022 09:16:24 +0000
-Message-ID: <165932.rc845912986@nixpkgs.nixlore.dev>
-In-Reply-To: <165932.rc835889398@nixpkgs.nixlore.dev>
-References: <165932@nixpkgs.nixlore.dev> <165932.rc835889398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] callaudiod: 0.1.3 -> 0.1.4
+Date: Fri, 08 Apr 2022 09:17:05 +0000
+Message-ID: <165829.r936157042@nixpkgs.nixlore.dev>
+In-Reply-To: <165829@nixpkgs.nixlore.dev>
+References: <165829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165932#discussion_r845912986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165829#pullrequestreview-936157042
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2982,9 +2982,7 @@ with pkgs;
->  
->    dpic = callPackage ../tools/graphics/dpic { };
->  
-> -  dragon-drop = callPackage ../tools/X11/dragon-drop {
-> -    gtk = gtk3;
-> -  };
-> +  dragon-drop = throw "'dragon-drop' has been renamed to/replaced by 'xdragon'"; # Converted to throw 2022-03-27;
+Approved.
 
-I also think throwing maybe a better option in this case.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
