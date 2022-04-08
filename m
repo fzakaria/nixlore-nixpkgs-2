@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.slicerator: 1.0.0 -> 1.1.0
-Date: Fri, 08 Apr 2022 11:09:34 +0000
-Message-ID: <167802.merged.1649416174@nixpkgs.nixlore.dev>
-In-Reply-To: <167802@nixpkgs.nixlore.dev>
-References: <167802@nixpkgs.nixlore.dev>
+Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
+Date: Fri, 08 Apr 2022 11:10:18 +0000
+Message-ID: <167785.c1092749224@nixpkgs.nixlore.dev>
+In-Reply-To: <167785@nixpkgs.nixlore.dev>
+References: <167785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167802
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1092749224
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 234bc946485babfed3252162836d4e980b43797d.
+I could reliably crash a tab by trying to open a PDF and most of my extensions were broken. Both issues are fixed by disabling the content sandbox.
