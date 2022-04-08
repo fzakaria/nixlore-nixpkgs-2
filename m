@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetype: 2.11.1 -> 2.12.0
-Date: Fri, 08 Apr 2022 08:59:00 +0000
-Message-ID: <166846.r936135628@nixpkgs.nixlore.dev>
-In-Reply-To: <166846@nixpkgs.nixlore.dev>
-References: <166846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] languagetool: 5.6 -> 5.7
+Date: Fri, 08 Apr 2022 08:59:41 +0000
+Message-ID: <166896.r936136535@nixpkgs.nixlore.dev>
+In-Reply-To: <166896@nixpkgs.nixlore.dev>
+References: <166896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166846#pullrequestreview-936135628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166896#pullrequestreview-936136535
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
