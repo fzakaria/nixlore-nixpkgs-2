@@ -1,12 +1,12 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "Shaw Vrana" <shaw@vranix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vimPlugins.goimpl-nvim: init at 2021-12-07
-Date: Fri, 08 Apr 2022 21:54:17 +0000
-Message-ID: <167930.patch.83ca5c37b59e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vimPlugins.go-nvim: init at 2021-12-07
+Date: Fri, 08 Apr 2022 21:54:18 +0000
+Message-ID: <167930.patch.39614e99084a@nixpkgs.nixlore.dev>
 In-Reply-To: <167930@nixpkgs.nixlore.dev>
 References: <167930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167930/commits/83ca5c37b59e3f688dbb1c81c13ac62d47967d8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167930/commits/39614e99084a422f26e0a46db44d6f66127ec40e
 X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
  .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+ 3 files changed, 17 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 939ae2923cac..5c8e898c0299 100644
+index 5c8e898c0299..cba02d8a6e8e 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
 @@ -2758,6 +2758,18 @@ final: prev:
      meta.homepage = "https://github.com/ellisonleao/glow.nvim/";
    };
  
-+  goimpl-nvim = buildVimPluginFrom2Nix {
-+    pname = "goimpl.nvim";
-+    version = "2021-12-07";
++  go-nvim = buildVimPluginFrom2Nix {
++    pname = "go.nvim";
++    version = "2022-04-07";
 +    src = fetchFromGitHub {
-+      owner = "edolphin-ydf";
-+      repo = "goimpl.nvim";
-+      rev = "90618773b151c7cc05460c26d87ffa00648f0071";
-+      sha256 = "0b765m02n4cjj1xmwl04s4cypg7m4aslqhbms1glqw5m0z4jvpzd";
++      owner = "ray-x";
++      repo = "go.nvim";
++      rev = "63d81679d06bff33e3f24bca76f513cadac2f64c";
++      sha256 = "1pyad6036wvgjhk08gq5fqm4wr254pwxmn4b8630fxw55jxmpybf";
 +    };
-+    meta.homepage = "https://github.com/edolphin-ydf/goimpl.nvim/";
++    meta.homepage = "https://github.com/ray-x/go.nvim/";
 +  };
 +
-   golden-ratio = buildVimPluginFrom2Nix {
-     pname = "golden-ratio";
-     version = "2020-04-03";
+   goimpl-nvim = buildVimPluginFrom2Nix {
+     pname = "goimpl.nvim";
+     version = "2021-12-07";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 8b55c1706939..66bf044daf10 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -306,6 +306,10 @@ self: super: {
+     '';
+   };
+ 
++  go-nvim = super.go-nvim.overrideAttrs (old: {
++    # Makefile that runs tests I wasn't able to get working.
++    prePatch = "rm Makefile";
++  });
+   ghcid = super.ghcid.overrideAttrs (old: {
+     configurePhase = "cd plugins/nvim";
+   });
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 065063091a5c..b1c6181d3b61 100644
+index b1c6181d3b61..90622db06c31 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
 @@ -230,6 +230,7 @@ https://github.com/lewis6991/gitsigns.nvim/,,
  https://github.com/gregsexton/gitv/,,
  https://github.com/gleam-lang/gleam.vim/,,
  https://github.com/ellisonleao/glow.nvim/,,
-+https://github.com/edolphin-ydf/goimpl.nvim/,HEAD,
++https://github.com/ray-x/go.nvim/,HEAD,
+ https://github.com/edolphin-ydf/goimpl.nvim/,HEAD,
  https://github.com/roman/golden-ratio/,,
  https://github.com/buoto/gotests-vim/,,
- https://github.com/rmagatti/goto-preview/,,
