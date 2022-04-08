@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gzip: 1.11 -> 1.12
-Date: Fri, 08 Apr 2022 00:00:05 +0000
-Message-ID: <167784.c1092312648@nixpkgs.nixlore.dev>
-In-Reply-To: <167784@nixpkgs.nixlore.dev>
-References: <167784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 0.1.2 -> 0.1.3
+Date: Fri, 08 Apr 2022 00:00:55 +0000
+Message-ID: <167689.rc845641590@nixpkgs.nixlore.dev>
+In-Reply-To: <167689.rc845451452@nixpkgs.nixlore.dev>
+References: <167689@nixpkgs.nixlore.dev> <167689.rc845451452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167784#issuecomment-1092312648
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167689#discussion_r845641590
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
+> @@ -42,9 +43,9 @@ stdenv.mkDerivation {
+>    # We need to call autopatchelf before generating completions
+>    dontAutoPatchelf = true;
+>  
+> -  postFixup = ''
+> +   postFixup = lib.optionalString stdenv.isLinux ''
+
+it probably is, fixing
