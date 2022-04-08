@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feroxbuster: 2.6.1 -> 2.6.2
-Date: Fri, 08 Apr 2022 20:20:29 +0000
-Message-ID: <167851.merged.1649449229@nixpkgs.nixlore.dev>
-In-Reply-To: <167851@nixpkgs.nixlore.dev>
-References: <167851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.autograd: 1.3 -> 1.4
+Date: Fri, 08 Apr 2022 20:21:44 +0000
+Message-ID: <167908.r936925526@nixpkgs.nixlore.dev>
+In-Reply-To: <167908@nixpkgs.nixlore.dev>
+References: <167908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167908#pullrequestreview-936925526
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d064c616204f0776b9eb96cfc4c9ed3687f7b33.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
