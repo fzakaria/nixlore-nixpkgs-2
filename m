@@ -1,33 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samhug" <samhug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php74Extensions.xdebug: 3.1.3 -> 3.1.4
-Date: Fri, 08 Apr 2022 21:27:29 +0000
-Message-ID: <167925.patch.1ba13633adf6@nixpkgs.nixlore.dev>
-In-Reply-To: <167925@nixpkgs.nixlore.dev>
-References: <167925@nixpkgs.nixlore.dev>
+Subject: QEMU VM broken if hostname contains a hyphen
+Date: Fri, 08 Apr 2022 21:30:07 +0000
+Message-ID: <167926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167925/commits/1ba13633adf68378034d73ea732b0244bfbde66d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167926
+X-GitHub-Login: samhug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/xdebug/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+QEMU VMs using the `nixos/modules/virtualisation/qemu-vm.nix` profile that have a `-` in their hostname were broken by #165583
 
-diff --git a/pkgs/development/php-packages/xdebug/default.nix b/pkgs/development/php-packages/xdebug/default.nix
-index ba582dbb757b..3d896a4dc490 100644
---- a/pkgs/development/php-packages/xdebug/default.nix
-+++ b/pkgs/development/php-packages/xdebug/default.nix
-@@ -3,8 +3,8 @@
- buildPecl {
-   pname = "xdebug";
- 
--  version = "3.1.3";
--  sha256 = "sha256-N9CmcBlV9bNAbGwye3cCvXwhRi5lbztMziSgUlgBPU4=";
-+  version = "3.1.4";
-+  sha256 = "sha256-QZWSb59sToAv90m7LKhaxQY2cZpy5TieNy4171I1Bfk=";
- 
-   doCheck = true;
-   checkTarget = "test";
+### Steps To Reproduce
+```nix
+# ./demo-broken.nix
+{ pkgs, lib, config, ... }:
+
+{
+    imports = [ <nixpkgs/nixos/modules/virtualisation/qemu-vm.nix> ];
+    networking.hostName = "demo-broken";
+}
+```
+```bash
+$ nix-build '<nixpkgs/nixos>' -A vm --arg configuration ./demo-broken.nix
+...
+
+$ ./result/bin/run-demo-broken-vm
+qemu: could not open kernel file 'broken:-/nix/store/v0m14kksyvan47ff4w4rpbkqbhjpwnx5-nixos-system-demo-broken-22.05pre-git/kernel': No such file or directory
+```
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.32, NixOS, 22.05 (Quokka), 22.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(shug): `"nixos-19.09-19.09.2437.c4799f080ba, nixos-19.03-19.03.173691.34c7eb7545d"`
+ - channels(root): `"nixos-21.11pre330171.92204897f3d"`
+ - nixpkgs: `/run/current-system/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/167926
