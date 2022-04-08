@@ -1,23 +1,15 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openocd: fix segfault caused by libusb incompatibility
-Date: Fri, 08 Apr 2022 10:51:27 +0000
-Message-ID: <167844.rc845990642@nixpkgs.nixlore.dev>
-In-Reply-To: <167844.rc845983487@nixpkgs.nixlore.dev>
-References: <167844@nixpkgs.nixlore.dev> <167844.rc845983487@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: unable to use Cloud Hypervisor
+Date: Fri, 08 Apr 2022 10:52:12 +0000
+Message-ID: <167850.c1092734856@nixpkgs.nixlore.dev>
+In-Reply-To: <167850@nixpkgs.nixlore.dev>
+References: <167850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167844#discussion_r845990642
-X-GitHub-Login: eliasnaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167850#issuecomment-1092734856
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/openocd/default.nix b/pkgs/development/embedded/openocd/default.nix
-> @@ -21,6 +22,14 @@ stdenv.mkDerivation rec {
->    buildInputs = [ hidapi libftdi1 libusb1 ]
->      ++ lib.optional stdenv.isLinux libgpiod;
->  
-> +  patches = [
-> +    (fetchpatch
-
-Sure, done.
+cc @lovesegfault
