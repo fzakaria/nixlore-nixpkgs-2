@@ -1,15 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audacity: 3.0.2 -> 3.1.3
-Date: Wed, 06 Apr 2022 11:50:32 +0000
-Message-ID: <152273.merged.1649245832@nixpkgs.nixlore.dev>
-In-Reply-To: <152273@nixpkgs.nixlore.dev>
-References: <152273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: 1.16 -> 2.0
+Date: Fri, 08 Apr 2022 13:14:03 +0000
+Message-ID: <152163.c1092846847@nixpkgs.nixlore.dev>
+In-Reply-To: <152163@nixpkgs.nixlore.dev>
+References: <152163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152273
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152163#issuecomment-1092846847
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d29bef5cc1b9079b4b5ea6a0feb1a89c7994d50a.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 152163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- ncdu_2
