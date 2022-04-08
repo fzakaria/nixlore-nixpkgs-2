@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.gradient: 1.10.0 -> 1.11.0
-Date: Fri, 08 Apr 2022 23:19:01 +0000
-Message-ID: <167938.patch.aefc117a59d1@nixpkgs.nixlore.dev>
-In-Reply-To: <167938@nixpkgs.nixlore.dev>
-References: <167938@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.gnome-nettool:_3.8.1_=E2=86=92_42.0?=
+Date: Fri, 08 Apr 2022 23:26:18 +0000
+Message-ID: <167725.merged.1649460378@nixpkgs.nixlore.dev>
+In-Reply-To: <167725@nixpkgs.nixlore.dev>
+References: <167725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167938/commits/aefc117a59d13760e85063e8cffce5e0ae993c6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167725
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gradient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gradient/default.nix b/pkgs/development/python-modules/gradient/default.nix
-index 8daa95c53b86..fa70e62a6fd7 100644
---- a/pkgs/development/python-modules/gradient/default.nix
-+++ b/pkgs/development/python-modules/gradient/default.nix
-@@ -23,12 +23,12 @@
- 
- buildPythonPackage rec {
-   pname = "gradient";
--  version = "1.10.0";
-+  version = "1.11.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-wLdxU+PSREmTlX51scazmTC+U/mE95sSpfaUgHb8/Oc=";
-+    hash = "sha256-IfScVoXFq6XPwUQdkcN87zOmuFY7kapbTkthxHqMAFU=";
-   };
- 
-   postPatch = ''
+Merged into master as 16e5a1a19ea32f18426e554da4eb5b4e00ae1aff.
