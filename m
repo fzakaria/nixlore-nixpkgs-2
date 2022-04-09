@@ -1,89 +1,54 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskell: don't lose packageOverrides for native-bignum
-Date: Sat, 09 Apr 2022 02:08:14 +0000
-Message-ID: <167956.patch.49d146101a2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskell: remove override of integer-gmp
+Date: Sat, 09 Apr 2022 02:08:15 +0000
+Message-ID: <167956.patch.1be5cae549b0@nixpkgs.nixlore.dev>
 In-Reply-To: <167956@nixpkgs.nixlore.dev>
 References: <167956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167956/commits/49d146101a2a131a86d1a257cb3a3753d8637773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167956/commits/1be5cae549b0f8a85915062450808ce58939bac1
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It appears that integer-gmp is already set to null for all compilers,
+so there is no need to explicitly set it to null in the integer-simple
+and native-bignum package sets.
 ---
- pkgs/top-level/haskell-packages.nix | 60 ++++++++++++++++++-----------
- 1 file changed, 37 insertions(+), 23 deletions(-)
+ pkgs/top-level/haskell-packages.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index d12542915c7b..9e77eecaed4b 100644
+index 9e77eecaed4b..c040e8c722ac 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -245,29 +245,43 @@ in {
+@@ -259,10 +259,7 @@ in {
+             overrides =
+               pkgs.lib.composeExtensions
+                 (oldAttrs.overrides or (_: _: {}))
+-                (_: _: {
+-                  integer-simple = null;
+-                  integer-gmp = null;
+-                });
++                (_: _: { integer-simple = null; });
+           })
+         );
  
-     # The integer-simple attribute set contains package sets for all the GHC compilers
-     # using integer-simple instead of integer-gmp.
--    integer-simple = let
--      integerSimpleGhcNames = pkgs.lib.filter
--        (name: ! builtins.elem name integerSimpleExcludes)
--        (pkgs.lib.attrNames packages);
--    in pkgs.lib.genAttrs integerSimpleGhcNames (name: packages.${name}.override {
--      ghc = bh.compiler.integer-simple.${name};
--      buildHaskellPackages = bh.packages.integer-simple.${name};
--      overrides = _self : _super : {
--        integer-simple = null;
--        integer-gmp = null;
--      };
--    });
-+    integer-simple =
-+      let
-+        integerSimpleGhcNames = pkgs.lib.filter
-+          (name: ! builtins.elem name integerSimpleExcludes)
-+          (pkgs.lib.attrNames packages);
-+      in
-+      pkgs.lib.genAttrs integerSimpleGhcNames
-+        (name:
-+          packages.${name}.override (oldAttrs: {
-+            ghc = bh.compiler.integer-simple.${name};
-+            buildHaskellPackages = bh.packages.integer-simple.${name};
-+            overrides =
-+              pkgs.lib.composeExtensions
-+                (oldAttrs.overrides or (_: _: {}))
-+                (_: _: {
-+                  integer-simple = null;
-+                  integer-gmp = null;
-+                });
-+          })
-+        );
- 
--    native-bignum = let
--      nativeBignumGhcNames = pkgs.lib.filter
--        (name: builtins.elem name nativeBignumIncludes)
--        (pkgs.lib.attrNames compiler);
--    in pkgs.lib.genAttrs nativeBignumGhcNames (name: packages.${name}.override {
--      ghc = bh.compiler.native-bignum.${name};
--      buildHaskellPackages = bh.packages.native-bignum.${name};
--      overrides = _self : _super : {
--        integer-gmp = null;
--      };
--    });
-+    native-bignum =
-+      let
-+        nativeBignumGhcNames = pkgs.lib.filter
-+          (name: builtins.elem name nativeBignumIncludes)
-+          (pkgs.lib.attrNames compiler);
-+      in
-+      pkgs.lib.genAttrs nativeBignumGhcNames
-+        (name:
-+          packages.${name}.override (oldAttrs: {
-+            ghc = bh.compiler.native-bignum.${name};
-+            buildHaskellPackages = bh.packages.native-bignum.${name};
-+            overrides =
-+              pkgs.lib.composeExtensions
-+                (oldAttrs.overrides or (_: _: {}))
-+                (_: _: { integer-gmp = null; });
-+          })
-+        );
+@@ -274,14 +271,10 @@ in {
+       in
+       pkgs.lib.genAttrs nativeBignumGhcNames
+         (name:
+-          packages.${name}.override (oldAttrs: {
++          packages.${name}.override {
+             ghc = bh.compiler.native-bignum.${name};
+             buildHaskellPackages = bh.packages.native-bignum.${name};
+-            overrides =
+-              pkgs.lib.composeExtensions
+-                (oldAttrs.overrides or (_: _: {}))
+-                (_: _: { integer-gmp = null; });
+-          })
++          }
+         );
    };
  }
