@@ -1,85 +1,91 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Package.asdf-transform-schemas: init at 0.2.2
-Date: Sat, 09 Apr 2022 20:51:42 +0000
-Message-ID: <168048.patch.ae3b36d8053b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.asdf: 2.10.1 -> 2.11.0
+Date: Sat, 09 Apr 2022 20:51:43 +0000
+Message-ID: <168048.patch.9dba703fbd4c@nixpkgs.nixlore.dev>
 In-Reply-To: <168048@nixpkgs.nixlore.dev>
 References: <168048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168048/commits/ae3b36d8053bbb581cd5220c3f3440cbb532ab5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168048/commits/9dba703fbd4c74f5712cb4a6114b51b079fe75c6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../asdf-transform-schemas/default.nix        | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/asdf-transform-schemas/default.nix
+ .../python-modules/asdf/default.nix           | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asdf-transform-schemas/default.nix b/pkgs/development/python-modules/asdf-transform-schemas/default.nix
-new file mode 100644
-index 000000000000..8333e25f01aa
---- /dev/null
-+++ b/pkgs/development/python-modules/asdf-transform-schemas/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
+diff --git a/pkgs/development/python-modules/asdf/default.nix b/pkgs/development/python-modules/asdf/default.nix
+index 122020c271f9..5087884074d8 100644
+--- a/pkgs/development/python-modules/asdf/default.nix
++++ b/pkgs/development/python-modules/asdf/default.nix
+@@ -1,10 +1,13 @@
+ { lib
 +, asdf-standard
-+, buildPythonPackage
-+, fetchPypi
-+, importlib-resources
-+, pythonOlder
-+, setuptools-scm
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "asdf-transform-schemas";
-+  version = "0.2.2";
-+  format = "pyproject";
-+
++, asdf-transform-schemas
+ , astropy
+ , buildPythonPackage
+ , fetchPypi
+ , importlib-resources
+ , jmespath
+ , jsonschema
++, lz4
+ , numpy
+ , packaging
+ , pytest-astropy
+@@ -17,18 +20,23 @@
+ 
+ buildPythonPackage rec {
+   pname = "asdf";
+-  version = "2.10.1";
+-  disabled = pythonOlder "3.6";
++  version = "2.11.0";
+   format = "pyproject";
+ 
 +  disabled = pythonOlder "3.7";
 +
-+  src = fetchPypi {
-+    pname = "asdf_transform_schemas";
-+    inherit version;
-+    hash = "sha256-9xqTCe0+vQmxk3roV8lM7JKIeHBEDrPphou77XJlaxU=";
-+  };
-+
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-9+Vp8ps3I5Oe/sgWTrLtcnS91ICwsoPXWDPw9Z0QhAk=";
++    hash = "sha256-FEWXGSkneduhO9+YlzrZvpJHUsI7TeagVLwBdMEIRvw=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
 +  nativeBuildInputs = [
 +    setuptools-scm
 +  ];
-+
-+  propagatedBuildInputs = [
+ 
+   propagatedBuildInputs = [
 +    asdf-standard
-+  ] ++ lib.optionals (pythonOlder "3.9") [
-+    importlib-resources
-+  ];
-+
-+  # Circular dependency on asdf
-+  doCheck = false;
-+
++    asdf-transform-schemas
+     jmespath
+     jsonschema
+     numpy
+@@ -40,8 +48,9 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    pytest-astropy
+     astropy
++    lz4
++    pytest-astropy
+     pytestCheckHook
+   ];
+ 
+@@ -49,11 +58,13 @@ buildPythonPackage rec {
+     export PY_IGNORE_IMPORTMISMATCH=1
+   '';
+ 
+-  pythonImportsCheck = [ "asdf" ];
 +  pythonImportsCheck = [
-+    "asdf_transform_schemas"
++    "asdf"
 +  ];
-+
-+  meta = with lib; {
-+    description = "ASDF schemas for validating transform tags";
-+    homepage = "https://github.com/asdf-format/asdf-transform-schemas";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e101349d8c97..20a85ea1f1d1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -645,6 +645,8 @@ in {
  
-   asdf-standard = callPackage ../development/python-modules/asdf-standard { };
- 
-+  asdf-transform-schemas = callPackage ../development/python-modules/asdf-transform-schemas { };
-+
-   ase = callPackage ../development/python-modules/ase { };
- 
-   asgi-csrf = callPackage ../development/python-modules/asgi-csrf { };
+   meta = with lib; {
+     description = "Python tools to handle ASDF files";
+-    homepage = "https://github.com/spacetelescope/asdf";
++    homepage = "https://github.com/asdf-format/asdf";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ costrouc ];
+   };
