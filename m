@@ -1,81 +1,39 @@
-From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.astroquery: fix build and restore tests
-Date: Sat, 09 Apr 2022 14:50:43 +0000
-Message-ID: <168006.patch.9b227257e9de@nixpkgs.nixlore.dev>
-In-Reply-To: <168006@nixpkgs.nixlore.dev>
-References: <168006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reflex: 0.2.0 -> 0.3.1
+Date: Sat, 09 Apr 2022 14:57:27 +0000
+Message-ID: <168007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168006/commits/9b227257e9de7d8ce04954ab556e64ee8218ce9c
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168007
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/astroquery/default.nix     | 34 +++++++++++++++----
- 1 file changed, 28 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/astroquery/default.nix b/pkgs/development/python-modules/astroquery/default.nix
-index 8853b1e9e08d..a022c80b16b9 100644
---- a/pkgs/development/python-modules/astroquery/default.nix
-+++ b/pkgs/development/python-modules/astroquery/default.nix
-@@ -6,8 +6,12 @@
- , keyring
- , beautifulsoup4
- , html5lib
-+, matplotlib
-+, pillow
- , pytest
- , pytest-astropy
-+, pytestCheckHook
-+, pyvo
- , astropy-helpers
- , isPy3k
- }:
-@@ -24,21 +28,39 @@ buildPythonPackage rec {
- 
-   disabled = !isPy3k;
- 
--  propagatedBuildInputs = [ astropy requests keyring beautifulsoup4 html5lib ];
-+  propagatedBuildInputs = [
-+    astropy
-+    requests
-+    keyring
-+    beautifulsoup4
-+    html5lib
-+    pyvo
-+  ];
- 
-   nativeBuildInputs = [ astropy-helpers ];
- 
--  # Tests disabled until pytest-astropy has been updated to include pytest-astropy-header
--  doCheck = false;
--  checkInputs = [ pytest pytest-astropy ];
-+  # Disable automatic update of the astropy-helper module
-+  postPatch = ''
-+    substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
-+  '';
-+
-+  checkInputs = [
-+    matplotlib
-+    pillow
-+    pytest
-+    pytest-astropy
-+    pytestCheckHook
-+  ];
- 
-   # Tests must be run in the build directory. The tests create files
-   # in $HOME/.astropy so we need to set HOME to $TMPDIR.
--  checkPhase = ''
-+  preCheck = ''
-+    export HOME=$TMPDIR
-     cd build/lib
--    HOME=$TMPDIR pytest
-   '';
- 
-+  pythonImportsCheck = [ "astroquery" ];
-+
-   meta = with pkgs.lib; {
-     description = "Functions and classes to access online data resources";
-     homepage = "https://astroquery.readthedocs.io/";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168007
+base-commit: 7bbf0f0ec9acb2c2f55f2c223a4cffbd16913997
