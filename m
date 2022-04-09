@@ -1,42 +1,58 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leveldb: fix static building
-Date: Sat, 09 Apr 2022 02:25:23 +0000
-Message-ID: <167958.patch.76492d0c26aa@nixpkgs.nixlore.dev>
-In-Reply-To: <167958@nixpkgs.nixlore.dev>
-References: <167958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell: don't lose packageOverrides for native-bignum and integer-simple
+Date: Sat, 09 Apr 2022 02:29:02 +0000
+Message-ID: <167956.c1093601395@nixpkgs.nixlore.dev>
+In-Reply-To: <167956@nixpkgs.nixlore.dev>
+References: <167956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167958/commits/76492d0c26aa6a2f22dd34557f060b40cc01dc4d
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167956#issuecomment-1093601395
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. The Makefile is long gone and the patch in not needed anymore.
+Here is a file that can be used to test this change:
 
-2. For some reason LEVELDB_BUILD_BENCHMARKS=OFF is necessary
-   when building statically. (Note: this has always been of
-   for the shared build)
----
- pkgs/development/libraries/leveldb/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+`test.nix`:
 
-diff --git a/pkgs/development/libraries/leveldb/default.nix b/pkgs/development/libraries/leveldb/default.nix
-index c29a32327278..a6f75413c91e 100644
---- a/pkgs/development/libraries/leveldb/default.nix
-+++ b/pkgs/development/libraries/leveldb/default.nix
-@@ -38,13 +38,9 @@ stdenv.mkDerivation rec {
-     "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
-     "-DCMAKE_SKIP_BUILD_RPATH=OFF"
-     "-DLEVELDB_BUILD_TESTS=OFF"
-+    "-DLEVELDB_BUILD_BENCHMARKS=OFF"
-   ];
- 
--  postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
--    # remove shared objects from "all" target
--    sed -i '/^all:/ s/$(SHARED_LIBS) $(SHARED_PROGRAMS)//' Makefile
--  '';
--
-   postInstall = ''
-     substituteInPlace "$out"/lib/cmake/leveldb/leveldbTargets.cmake \
-       --replace 'INTERFACE_INCLUDE_DIRECTORIES "''${_IMPORT_PREFIX}/include"' 'INTERFACE_INCLUDE_DIRECTORIES "'$dev'"'
+```nix
+let
+
+  nixpkgs-src = /some/path/to/your/nixpkgs/repo;
+
+  my-overlay = final: prev: {
+    haskell = prev.haskell // {
+      packageOverrides =
+        final.lib.composeExtensions
+          (prev.haskell.packageOverrides or (_: _: {}))
+          (hfinal: hprev: {
+            my-new-package = hfinal.conduit;
+          });
+    };
+  };
+
+  pkgs = import nixpkgs-src { overlays = [my-overlay]; };
+in
+pkgs.haskell.packages.native-bignum.ghc902.my-new-package
+```
+
+If you build this with the change from this PR, it successfully builds `conduit` through the `my-new-package` attribute:
+
+```console
+$ nix-build test.nix
+...
+/nix/store/hcd5c14hcx0dw76cbk9xhnbyf0xs9181-conduit-1.3.4.2
+```
+
+However, if you're not using this PR, then you get an error about the `my-new-package` attribute not being able to be found (for instance, with commit d68508397445283e):
+
+```console
+$ nix-build test.nix
+error: attribute 'my-new-package' missing
+
+       at /home/illabout/temp/what012.nix:21:1:
+
+           21| pkgs.pkgsStatic.haskellPackages.my-new-package
+             | ^
+```
