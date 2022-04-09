@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 2.5.4 -> 2.5.5
-Date: Sat, 09 Apr 2022 15:59:11 +0000
-Message-ID: <164437.merged.1649519951@nixpkgs.nixlore.dev>
-In-Reply-To: <164437@nixpkgs.nixlore.dev>
-References: <164437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] starship: 1.3.0 -> 1.5.4
+Date: Sat, 09 Apr 2022 16:01:15 +0000
+Message-ID: <164345.c1094074578@nixpkgs.nixlore.dev>
+In-Reply-To: <164345@nixpkgs.nixlore.dev>
+References: <164345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164437
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164345#issuecomment-1094074578
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8b890a875f3f71768c8bb0d027e5e8f2c55f92a.
+alright, having a go at it here https://github.com/NixOS/nixpkgs/pull/168014
