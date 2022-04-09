@@ -1,43 +1,66 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] invocieplane: Add patches for CVE-2021-29024, CVE-2021-29023
-Date: Sat, 09 Apr 2022 13:34:53 +0000
-Message-ID: <167996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] invocieplane: Add patches for CVE-2021-29024, CVE-2021-29023
+Date: Sat, 09 Apr 2022 13:34:54 +0000
+Message-ID: <167996.patch.faabc383b912@nixpkgs.nixlore.dev>
+In-Reply-To: <167996@nixpkgs.nixlore.dev>
+References: <167996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167996/commits/faabc383b912709134f12ded2df419a986ddc59d
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR add upstream patches for CVE-2021-29024 and CVE-2021-29023 as mentioned [here](https://github.com/NixOS/nixpkgs/issues/166655).
-
-[CVE-2021-29023](https://github.com/InvoicePlane/InvoicePlane/pull/767) isn't fixed upstream yet but I'll include it as soon as it got fixed.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167996
-base-commit: ae07156fc3cf644e01b6f6b446bf859fedcc3c16
+ .../servers/web-apps/invoiceplane/default.nix | 33 ++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/web-apps/invoiceplane/default.nix b/pkgs/servers/web-apps/invoiceplane/default.nix
+index 6c9ffd44b9d7..fa79997fbd01 100644
+--- a/pkgs/servers/web-apps/invoiceplane/default.nix
++++ b/pkgs/servers/web-apps/invoiceplane/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, writeText, unzip, nixosTests }:
++{ lib, stdenv, fetchurl, writeText, unzip, nixosTests, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "invoiceplane";
+@@ -9,6 +9,37 @@ stdenv.mkDerivation rec {
+     sha256 = "137g0xps4kb3j7f5gz84ql18iggbya6d9dnrfp05g2qcbbp8kqad";
+   };
+ 
++  patches = [
++
++    # Fix CVE-2021-29024, unauthenticated directory listing
++    # Should be included in a later release > 1.5.11
++    # https://github.com/NixOS/nixpkgs/issues/166655
++    # https://github.com/InvoicePlane/InvoicePlane/pull/754
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/InvoicePlane/InvoicePlane/pull/754.patch";
++      sha256 = "sha256-EHXw7Zqli/nA3tPIrhxpt8ueXvDtshz0XRzZT78sdQk=";
++    })
++
++    # Fix CVE-2021-29023, password reset rate-limiting
++    # Should be included in a later release > 1.5.11
++    # https://github.com/NixOS/nixpkgs/issues/166655
++    # https://github.com/InvoicePlane/InvoicePlane/pull/739
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/InvoicePlane/InvoicePlane/pull/739.patch";
++      sha256 = "sha256-6ksJjW6awr3lZsDRxa22pCcRGBVBYyV8+TbhOp6HBq0=";
++    })
++
++    # Fix CVE-2021-29022, full path disclosure
++    # Should be included in a later release > 1.5.11
++    # https://github.com/NixOS/nixpkgs/issues/166655
++    # https://github.com/InvoicePlane/InvoicePlane/pull/767
++    #(fetchpatch {
++    #  url = "https://patch-diff.githubusercontent.com/raw/InvoicePlane/InvoicePlane/pull/767.patch";
++    #  sha256 = "sha256-rSWDH8KeHSRWLyQEa7RSwv+8+ja9etTz+6Q9XThuwUo=";
++    #})
++
++  ];
++
+   nativeBuildInputs = [ unzip ];
+ 
+   sourceRoot = ".";
