@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vkraven" <vkraven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.34.6_=E2=86=92_2.36.0?=
-Date: Fri, 08 Apr 2022 20:50:43 +0000
-Message-ID: <166298.c1093353413@nixpkgs.nixlore.dev>
-In-Reply-To: <166298@nixpkgs.nixlore.dev>
-References: <166298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.pycurl: disable failing tests, add SuperSandro2000 as maintainer
+Date: Sat, 09 Apr 2022 00:20:36 +0000
+Message-ID: <166335.c1093514311@nixpkgs.nixlore.dev>
+In-Reply-To: <166335@nixpkgs.nixlore.dev>
+References: <166335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166298#issuecomment-1093353413
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166335#issuecomment-1093514311
+X-GitHub-Login: vkraven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #167920 for `release-21.11`.
+> ... Workaround is to disable services.printing, or to pull in this patch manually.
+
+When you say "pull in this patch manually" for a dependency of `system-config-printer`, do you mean to 1) clone `nixpkgs`, 2) patch it there, and then 3) point `nix-channel` to this local copy as `<nixpkgs>`?
+
+Sorry for the newbie question, still getting familiar with Nix here. `system.replaceRuntimeDependencies` didn't seem to do it for me.
