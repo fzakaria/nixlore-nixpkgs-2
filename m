@@ -1,40 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ghapi: 0.1.19 -> 0.1.20
-Date: Sat, 09 Apr 2022 19:38:48 +0000
-Message-ID: <168037.patch.c92de4744196@nixpkgs.nixlore.dev>
-In-Reply-To: <168037@nixpkgs.nixlore.dev>
-References: <168037@nixpkgs.nixlore.dev>
+Subject: Re: openmoji has started taking forever to build.
+Date: Sat, 09 Apr 2022 19:41:14 +0000
+Message-ID: <167869.c1094113540@nixpkgs.nixlore.dev>
+In-Reply-To: <167869@nixpkgs.nixlore.dev>
+References: <167869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168037/commits/c92de4744196b390d2cf11e5d631f37cffa0ae96
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167869#issuecomment-1094113540
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ghapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I did a better bisection and got 69da642a5a9bb433138ba1b13c8d56fb5bb6ec05 (https://github.com/NixOS/nixpkgs/pull/163439) which is much more helpful.  I saw that PR but thought it seemed too old. I guess I forgot how long a staging cycle can take.
 
-diff --git a/pkgs/development/python-modules/ghapi/default.nix b/pkgs/development/python-modules/ghapi/default.nix
-index 428215eeee59..3c648b4a4560 100644
---- a/pkgs/development/python-modules/ghapi/default.nix
-+++ b/pkgs/development/python-modules/ghapi/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "ghapi";
--  version = "0.1.19";
-+  version = "0.1.20";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "fastai";
-     repo = "ghapi";
-     rev = version;
--    sha256 = "sha256-UV2cfotRad9jg/X3pOysKJyMi4/XKt24kf6F4aw4vcI=";
-+    sha256 = "sha256-Pry+qCHCt+c+uwkLaoTVUY1KblESj6kcNtMfGwK1rfk=";
-   };
- 
-   propagatedBuildInputs = [
+cc @evils @jtojnar @erictapen 
+
+I don't know what the best approach here is. Report the bug upstream to fontforge or openmoji? There are a lot of warnings and errors in the build so I suspect that it may be an openmoji problem and fontforge was doing its best before and working but now is failing?
+
+The command I used for reference was:
+
+```
+git bisect run zsh -c 'set -x; nix build -f . openmoji-color --max-silent-time 600 |& tee /tmp/out; [[ $pipestatus[1] == 0 ]] && exit 0; grep -- "-openmoji-.*timed out after .* seconds of silence" /tmp/out && exit 1; exit 125'
+```
