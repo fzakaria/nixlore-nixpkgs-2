@@ -1,41 +1,48 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] credhub-cli: 2.9.1 -> 2.9.3
-Date: Sat, 09 Apr 2022 12:54:46 +0000
-Message-ID: <167992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] credhub-cli: 2.9.1 -> 2.9.3
+Date: Sat, 09 Apr 2022 12:54:47 +0000
+Message-ID: <167992.patch.38f3573664a4@nixpkgs.nixlore.dev>
+In-Reply-To: <167992@nixpkgs.nixlore.dev>
+References: <167992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167992/commits/38f3573664a46300a60b60c39b456637e6104b60
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Standard bump.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167992
-base-commit: 0e46be9abb0b909b18434ea026030f11b242b118
+ pkgs/tools/admin/credhub-cli/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/admin/credhub-cli/default.nix b/pkgs/tools/admin/credhub-cli/default.nix
+index 844b65e0f6c3..841e63cae4ca 100644
+--- a/pkgs/tools/admin/credhub-cli/default.nix
++++ b/pkgs/tools/admin/credhub-cli/default.nix
+@@ -2,23 +2,15 @@
+ 
+ buildGoModule rec {
+   pname = "credhub-cli";
+-  version = "2.9.1";
++  version = "2.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudfoundry-incubator";
+     repo = "credhub-cli";
+     rev = version;
+-    sha256 = "sha256-2+KOf6VQ1jTXfFE+Ptd3iiOEhvENU0XUclQ+e85DpUo=";
++    sha256 = "1wjj14gx2phpbxs1433k3jkkc0isx5mzbm62rpvxbfd8a7f6n1l5";
+   };
+ 
+-  patches = [
+-    # Fix test with Go 1.15
+-    (fetchpatch {
+-        url = "https://github.com/cloudfoundry-incubator/credhub-cli/commit/4bd1accd513dc5e163e155c4b428878ca0bcedbc.patch";
+-        sha256 = "180n3q3d19aw02q7xsn7dxck18jgndz5garj2mb056cwa7mmhw0j";
+-    })
+-  ];
+-
+   # these tests require network access that we're not going to give them
+   postPatch = ''
+     rm commands/api_test.go
