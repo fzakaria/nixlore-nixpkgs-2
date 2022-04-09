@@ -1,24 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2: build kmsdrm video driver on Linux
-Date: Sat, 09 Apr 2022 11:36:53 +0000
-Message-ID: <166556.rc846621133@nixpkgs.nixlore.dev>
-In-Reply-To: <166556.rc846620347@nixpkgs.nixlore.dev>
-References: <166556@nixpkgs.nixlore.dev> <166556.rc846620347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Sat, 09 Apr 2022 11:51:22 +0000
+Message-ID: <167016.c1093953843@nixpkgs.nixlore.dev>
+In-Reply-To: <167016@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166556#discussion_r846621133
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1093953843
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-> @@ -92,7 +95,8 @@ stdenv.mkDerivation rec {
->      ++ optional pulseaudioSupport libpulseaudio
->      ++ optional udevSupport udev
->      ++ optionals waylandSupport [ wayland wayland-protocols libxkbcommon ]
-> -    ++ optionals x11Support [ libICE libXi libXScrnSaver libXcursor libXinerama libXext libXrandr libXxf86vm ];
-> +    ++ optionals x11Support [ libICE libXi libXScrnSaver libXcursor libXinerama libXext libXrandr libXxf86vm ]
-> +    ++ optionals drmSupport [ libdrm mesa ];
+Seems like some old style references were missed, `xgboost` fails to evaluate with `allowAliases = false` now.
 
-Also re: people not using Mesa, I _think_ this might work with Mesa 22 and latest Nvidia stuff, but I don't have any hardware to test on.
+Edit: #167985.
