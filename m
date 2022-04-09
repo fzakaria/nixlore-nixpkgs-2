@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wiki-js: add update script, 2.5.276 -> 2.5.277
-Date: Sat, 09 Apr 2022 09:40:18 +0000
-Message-ID: <167924.merged.1649497218@nixpkgs.nixlore.dev>
-In-Reply-To: <167924@nixpkgs.nixlore.dev>
-References: <167924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] wiki-js: add update script, 2.5.276 -> 2.5.277
+Date: Sat, 09 Apr 2022 09:45:01 +0000
+Message-ID: <167975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167924
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167975
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd364d268852561223a5ada15caad669fd72800e.
+Bot-based backport to `release-21.11`, triggered by a label in #167924.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167975
+base-commit: c86185d20d708013caf97a6adaa8dc6d72313c75
