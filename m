@@ -1,25 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ptime: 0.8.5 -> 0.8.6
-Date: Sat, 09 Apr 2022 20:42:00 +0000
-Message-ID: <168028.c1094121316@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 20:42:18 +0000
+Message-ID: <168028.merged.1649536938@nixpkgs.nixlore.dev>
 In-Reply-To: <168028@nixpkgs.nixlore.dev>
 References: <168028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168028#issuecomment-1094121316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168028
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- comby
-- dune-release
-- jackline
-- ligo
-- ocaml-crunch
-- soupault
-- stog
+Merged into master as bf274fb214ca55025dade2d6d7e1ee59882b6452.
