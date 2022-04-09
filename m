@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] SDL2: build kmsdrm video driver on Linux
-Date: Sat, 09 Apr 2022 12:12:33 +0000
-Message-ID: <166556.rc846624390@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 12:24:35 +0000
+Message-ID: <166556.rc846625543@nixpkgs.nixlore.dev>
 In-Reply-To: <166556.rc846620347@nixpkgs.nixlore.dev>
 References: <166556@nixpkgs.nixlore.dev> <166556.rc846620347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166556#discussion_r846624390
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166556#discussion_r846625543
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ optionals x11Support [ libICE libXi libXScrnSaver libXcursor libXinerama libXext libXrandr libXxf86vm ]
 > +    ++ optionals drmSupport [ libdrm mesa ];
 
-560744/1024 = 547.6 and `du` added some rounding (allocation overhead).
-```
-$ nix path-info -S ./result
-/nix/store/pyksj4gj6bjdsgfq3slfl28pa00h92vl-SDL2-2.0.20   545081840  = 519.8 MiB
-```
+OK, that seems to line up with what I'm seeing. Either way, the difference is under a megabyte, so probably nothing to worry about.
