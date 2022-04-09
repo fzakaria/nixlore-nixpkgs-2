@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lrzip: 0.650 -> 0.651
-Date: Sat, 09 Apr 2022 18:32:51 +0000
-Message-ID: <167834.c1094103086@nixpkgs.nixlore.dev>
-In-Reply-To: <167834@nixpkgs.nixlore.dev>
-References: <167834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.332.1 -> 2.332.2
+Date: Sat, 09 Apr 2022 18:32:58 +0000
+Message-ID: <167609.c1094103096@nixpkgs.nixlore.dev>
+In-Reply-To: <167609@nixpkgs.nixlore.dev>
+References: <167609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167834#issuecomment-1094103086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167609#issuecomment-1094103096
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
