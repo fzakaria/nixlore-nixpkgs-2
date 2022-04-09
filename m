@@ -1,15 +1,27 @@
-From: "ghishadow" <ghishadow@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
-Date: Sat, 09 Apr 2022 21:27:46 +0000
-Message-ID: <167785.c1094126894@nixpkgs.nixlore.dev>
-In-Reply-To: <167785@nixpkgs.nixlore.dev>
-References: <167785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jax: 0.3.4 -> 0.3.5
+Date: Sat, 09 Apr 2022 21:28:48 +0000
+Message-ID: <167819.rc846682381@nixpkgs.nixlore.dev>
+In-Reply-To: <167819.rc846450258@nixpkgs.nixlore.dev>
+References: <167819@nixpkgs.nixlore.dev> <167819.rc846450258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1094126894
-X-GitHub-Login: ghishadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167819#discussion_r846682381
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched to flatpak Firefox as a workaround as `MOZ_DISABLE_CONTENT_SANDBOX=1` was reseting firefox profile data
+> diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+> @@ -19,16 +19,16 @@ let
+> [...]
+>    disabled = pythonOlder "3.7";
+>  
+>    src = fetchFromGitHub {
+>      owner = "google";
+>      repo = pname;
+> -    rev = "jax-v${version}";
+> -    sha256 = "sha256-RZqSJP2vtt8U6nmftV2VzfkMGkkk3100QqsjI7PpQbc=";
+> +    rev = "refs/tags/jax-v${version}";
+
+@samuela I don't know, it's just doing whatever the updateScript wanted, lets ask @jonringer
