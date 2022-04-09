@@ -1,15 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] matrix-synapse: 1.55.2 -> 1.56.0
-Date: Sat, 09 Apr 2022 11:36:42 +0000
-Message-ID: <167732.merged.1649504202@nixpkgs.nixlore.dev>
-In-Reply-To: <167732@nixpkgs.nixlore.dev>
-References: <167732@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.pycurl` building failed
+Date: Sat, 09 Apr 2022 11:38:30 +0000
+Message-ID: <167971.c1093945286@nixpkgs.nixlore.dev>
+In-Reply-To: <167971@nixpkgs.nixlore.dev>
+References: <167971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167732
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167971#issuecomment-1093945286
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 27b0c3988745d1b18607744badaf2add79c8bcea.
+No not yet.
+https://patch-diff.githubusercontent.com/raw/curl/curl/pull/8560.patch
+is probably the patch file (generated from https://github.com/curl/curl/pull/8560) you are looking for. Adding this to `curl` should fix the issue. 
+I don't have time right now, so if you want to create the PR, I'd be happy :smile:
