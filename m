@@ -1,42 +1,35 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bcachefs: 2022-03 -> 2022-04
-Date: Sat, 09 Apr 2022 07:39:22 +0000
-Message-ID: <167968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_testing_bcachefs: unstable-2022-03-21 -> unstable-2022-04-08
+Date: Sat, 09 Apr 2022 07:39:23 +0000
+Message-ID: <167968.patch.3bc830267e9f@nixpkgs.nixlore.dev>
+In-Reply-To: <167968@nixpkgs.nixlore.dev>
+References: <167968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167968/commits/3bc830267e9f6dd7255958baed9a973d03c794ba
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Various fixes.
-If you are having trouble installing from a USB drive, use ``keyctl link @u @s`` before ``bcachefs unlock /dev/sdX`` and ensure you are not using bcachefs on the unstable channel if you are on stable. There seems to be some incompatibility in systemd between the two channels, and using bcachefs from the unstable channel seems to pull whatever is causing that.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167968
-base-commit: be2156a1e74b0bdac73bb0e62a4ae40bc60caa9b
+ pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index e86f6fced569..327da3e0f344 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -1,9 +1,9 @@
+ { lib
+ , fetchpatch
+ , kernel
+-, date ? "2022-03-21"
+-, commit ? "c38b7167aa5f3b1b91dcc93ade57f30e95064590"
+-, diffHash ? "04lgwnng7p2rlz9sxn74n22750kh524xwfws3agqs12pcrvfsm0j"
++, date ? "2022-04-08"
++, commit ? "6ddf061e68560a2bb263b126af7e894a6c1afb5f"
++, diffHash ? "1nkrr1cxavw0rqxlyiz7pf9igvqay0d5kk7194v9ph3fcp9rz5kc"
+ , kernelPatches # must always be defined in bcachefs' all-packages.nix entry because it's also a top-level attribute supplied by callPackage
+ , argsOverride ? {}
+ , ...
