@@ -1,17 +1,27 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sip: ./fix-manylinux-version.patch powerpc64le->ppc64le
-Date: Sat, 09 Apr 2022 21:39:11 +0000
-Message-ID: <168053.c1094128312@nixpkgs.nixlore.dev>
-In-Reply-To: <168053@nixpkgs.nixlore.dev>
-References: <168053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomodoro: init at 0.1.0
+Date: Sat, 09 Apr 2022 21:43:12 +0000
+Message-ID: <167569.rc846683558@nixpkgs.nixlore.dev>
+In-Reply-To: <167569.patch.40b6251c318d@nixpkgs.nixlore.dev>
+References: <167569@nixpkgs.nixlore.dev> <167569.patch.40b6251c318d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168053#issuecomment-1094128312
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167569#discussion_r846683558
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record, I grabbed the list of tags and supported versions from [PEP 600](https://peps.python.org/pep-0600/), which does not mention powerpc64le at all. I found [an issue](https://github.com/pypa/manylinux/issues/687) which suggests that ppc64le vs. powerpc64le depends on what the distro decides. I'm not sure if the community has come to a consensus on if powerpc64le is a valid tag or not for the Python wheel specifically. A comment there suggests that the valid wheels should in fact be called powerpc64le and ppc64le be deprecated.
+> diff --git a/pkgs/applications/misc/pomodoro/default.nix b/pkgs/applications/misc/pomodoro/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  cargoSha256 = "0nwf2f6xywirz70kr5xxly5rbp493idfsv8y7bqgnwrp9y63v2q8";
+> +
+> +  postPatch = ''
+> +    substituteInPlace src/main.rs --replace \
+> +      'Usage pomodoro work_duration pause_duration' \
+> +      'Usage: pomodoro work_duration_minutes pause_duration_minutes'
+> +  '';
 
-In any case, does a replacement for ppc64 -> powerpc64 also need to be created?
+If you don't agree with the source code fix it in the source repo not here.
