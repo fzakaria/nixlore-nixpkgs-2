@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: patch for CVE-2022-0905, CVE-2022-1058
-Date: Sat, 09 Apr 2022 16:30:56 +0000
-Message-ID: <167142.c1094079859@nixpkgs.nixlore.dev>
-In-Reply-To: <167142@nixpkgs.nixlore.dev>
-References: <167142@nixpkgs.nixlore.dev>
+Subject: Re: pypy3 fails to build, can't find zlib
+Date: Sat, 09 Apr 2022 17:30:47 +0000
+Message-ID: <167115.c1094090842@nixpkgs.nixlore.dev>
+In-Reply-To: <167115@nixpkgs.nixlore.dev>
+References: <167115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167142#issuecomment-1094079859
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167115#issuecomment-1094090842
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should merge this as is: more patches can be added later and at least two vulnerabilities are done.
+Overriding zlib fed to pypy37 with the patch from #167395 definitely lets the build succeed and the resulting executable runs
