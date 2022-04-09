@@ -1,54 +1,29 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "TristanCacqueray" <TristanCacqueray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskell: remove override of integer-gmp
-Date: Sat, 09 Apr 2022 02:08:15 +0000
-Message-ID: <167956.patch.1be5cae549b0@nixpkgs.nixlore.dev>
-In-Reply-To: <167956@nixpkgs.nixlore.dev>
-References: <167956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: unbreak bloodhound
+Date: Sat, 09 Apr 2022 02:09:14 +0000
+Message-ID: <167957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167956/commits/1be5cae549b0f8a85915062450808ce58939bac1
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167957
+X-GitHub-Login: TristanCacqueray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that integer-gmp is already set to null for all compilers,
-so there is no need to explicitly set it to null in the integer-simple
-and native-bignum package sets.
----
- pkgs/top-level/haskell-packages.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 9e77eecaed4b..c040e8c722ac 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -259,10 +259,7 @@ in {
-             overrides =
-               pkgs.lib.composeExtensions
-                 (oldAttrs.overrides or (_: _: {}))
--                (_: _: {
--                  integer-simple = null;
--                  integer-gmp = null;
--                });
-+                (_: _: { integer-simple = null; });
-           })
-         );
- 
-@@ -274,14 +271,10 @@ in {
-       in
-       pkgs.lib.genAttrs nativeBignumGhcNames
-         (name:
--          packages.${name}.override (oldAttrs: {
-+          packages.${name}.override {
-             ghc = bh.compiler.native-bignum.${name};
-             buildHaskellPackages = bh.packages.native-bignum.${name};
--            overrides =
--              pkgs.lib.composeExtensions
--                (oldAttrs.overrides or (_: _: {}))
--                (_: _: { integer-gmp = null; });
--          })
-+          }
-         );
-   };
- }
+Unbreak bloodhound as it seems to build.
+
+###### Things done
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/167957
+base-commit: 5b8e4d9de77c3abc342ae07fe7ffb325786cc818
