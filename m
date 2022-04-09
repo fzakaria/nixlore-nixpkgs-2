@@ -1,16 +1,15 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.pycurl` building failed
-Date: Sat, 09 Apr 2022 11:36:37 +0000
-Message-ID: <167971.c1093944072@nixpkgs.nixlore.dev>
-In-Reply-To: <167971@nixpkgs.nixlore.dev>
-References: <167971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] matrix-synapse: 1.55.2 -> 1.56.0
+Date: Sat, 09 Apr 2022 11:36:42 +0000
+Message-ID: <167732.merged.1649504202@nixpkgs.nixlore.dev>
+In-Reply-To: <167732@nixpkgs.nixlore.dev>
+References: <167732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167971#issuecomment-1093944072
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167732
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm kinda new to nix and I would be happy making a PR with the patch :)
-If you haven't already started
+Merged into release-21.11 as 27b0c3988745d1b18607744badaf2add79c8bcea.
