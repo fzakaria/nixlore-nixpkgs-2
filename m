@@ -1,41 +1,89 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell: don't lose packageOverrides for native-bignum and integer-simple
-Date: Sat, 09 Apr 2022 02:08:13 +0000
-Message-ID: <167956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell: don't lose packageOverrides for native-bignum
+Date: Sat, 09 Apr 2022 02:08:14 +0000
+Message-ID: <167956.patch.49d146101a2a@nixpkgs.nixlore.dev>
+In-Reply-To: <167956@nixpkgs.nixlore.dev>
+References: <167956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167956/commits/49d146101a2a131a86d1a257cb3a3753d8637773
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This updates `haskell.packages.{native-bignum,integer-simple}.*` so that the new haskell packages added to `packageOverrides` are kept in the native-bignum and integer-simple package sets.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167956
-base-commit: 9c6f6ed0bfc7b88588b614b871aada4aa364e2ca
+ pkgs/top-level/haskell-packages.nix | 60 ++++++++++++++++++-----------
+ 1 file changed, 37 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index d12542915c7b..9e77eecaed4b 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -245,29 +245,43 @@ in {
+ 
+     # The integer-simple attribute set contains package sets for all the GHC compilers
+     # using integer-simple instead of integer-gmp.
+-    integer-simple = let
+-      integerSimpleGhcNames = pkgs.lib.filter
+-        (name: ! builtins.elem name integerSimpleExcludes)
+-        (pkgs.lib.attrNames packages);
+-    in pkgs.lib.genAttrs integerSimpleGhcNames (name: packages.${name}.override {
+-      ghc = bh.compiler.integer-simple.${name};
+-      buildHaskellPackages = bh.packages.integer-simple.${name};
+-      overrides = _self : _super : {
+-        integer-simple = null;
+-        integer-gmp = null;
+-      };
+-    });
++    integer-simple =
++      let
++        integerSimpleGhcNames = pkgs.lib.filter
++          (name: ! builtins.elem name integerSimpleExcludes)
++          (pkgs.lib.attrNames packages);
++      in
++      pkgs.lib.genAttrs integerSimpleGhcNames
++        (name:
++          packages.${name}.override (oldAttrs: {
++            ghc = bh.compiler.integer-simple.${name};
++            buildHaskellPackages = bh.packages.integer-simple.${name};
++            overrides =
++              pkgs.lib.composeExtensions
++                (oldAttrs.overrides or (_: _: {}))
++                (_: _: {
++                  integer-simple = null;
++                  integer-gmp = null;
++                });
++          })
++        );
+ 
+-    native-bignum = let
+-      nativeBignumGhcNames = pkgs.lib.filter
+-        (name: builtins.elem name nativeBignumIncludes)
+-        (pkgs.lib.attrNames compiler);
+-    in pkgs.lib.genAttrs nativeBignumGhcNames (name: packages.${name}.override {
+-      ghc = bh.compiler.native-bignum.${name};
+-      buildHaskellPackages = bh.packages.native-bignum.${name};
+-      overrides = _self : _super : {
+-        integer-gmp = null;
+-      };
+-    });
++    native-bignum =
++      let
++        nativeBignumGhcNames = pkgs.lib.filter
++          (name: builtins.elem name nativeBignumIncludes)
++          (pkgs.lib.attrNames compiler);
++      in
++      pkgs.lib.genAttrs nativeBignumGhcNames
++        (name:
++          packages.${name}.override (oldAttrs: {
++            ghc = bh.compiler.native-bignum.${name};
++            buildHaskellPackages = bh.packages.native-bignum.${name};
++            overrides =
++              pkgs.lib.composeExtensions
++                (oldAttrs.overrides or (_: _: {}))
++                (_: _: { integer-gmp = null; });
++          })
++        );
+   };
+ }
