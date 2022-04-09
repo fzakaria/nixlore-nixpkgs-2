@@ -1,19 +1,15 @@
-From: "vkraven" <vkraven@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.pycurl: disable failing tests, add SuperSandro2000 as maintainer
-Date: Sat, 09 Apr 2022 00:20:36 +0000
-Message-ID: <166335.c1093514311@nixpkgs.nixlore.dev>
-In-Reply-To: <166335@nixpkgs.nixlore.dev>
-References: <166335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adapt semantics of autopatchelfHook for single files
+Date: Sat, 09 Apr 2022 07:08:55 +0000
+Message-ID: <166118.r937085042@nixpkgs.nixlore.dev>
+In-Reply-To: <166118@nixpkgs.nixlore.dev>
+References: <166118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166335#issuecomment-1093514311
-X-GitHub-Login: vkraven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166118#pullrequestreview-937085042
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ... Workaround is to disable services.printing, or to pull in this patch manually.
-
-When you say "pull in this patch manually" for a dependency of `system-config-printer`, do you mean to 1) clone `nixpkgs`, 2) patch it there, and then 3) point `nix-channel` to this local copy as `<nixpkgs>`?
-
-Sorry for the newbie question, still getting familiar with Nix here. `system.replaceRuntimeDependencies` didn't seem to do it for me.
+I think the change is good, however, I would put a comment there describing why this is needed as, at least to me, it isn't directly apparent when reading the code. Something like "returning the path itself is needed in case it's a file instead of a folder".
