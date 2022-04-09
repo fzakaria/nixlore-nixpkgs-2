@@ -1,20 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mastodon: 3.5.0 -> 3.5.1
-Date: Sat, 09 Apr 2022 07:14:35 +0000
-Message-ID: <167945.rc846587007@nixpkgs.nixlore.dev>
-In-Reply-To: <167945.patch.c12c72a135e6@nixpkgs.nixlore.dev>
-References: <167945@nixpkgs.nixlore.dev> <167945.patch.c12c72a135e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: update ldflags
+Date: Sat, 09 Apr 2022 07:18:50 +0000
+Message-ID: <167960.rc846592656@nixpkgs.nixlore.dev>
+In-Reply-To: <167960.rc846585162@nixpkgs.nixlore.dev>
+References: <167960@nixpkgs.nixlore.dev> <167960.rc846585162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167945#discussion_r846587007
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167960#discussion_r846592656
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
-> @@ -22,14 +21,6 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-Ngfs15YKLfSBOKju3BzpZFnenB370jId2G1g9Qy1y5w=";
+> diff --git a/pkgs/applications/networking/cluster/talosctl/default.nix b/pkgs/applications/networking/cluster/talosctl/default.nix
+> @@ -26,16 +26,20 @@ buildGoModule rec {
+> [...]
+> +      "-X ${imagesPkgs}.Username=siderolabs" # USERNAME
+>        "-X ${imagesPkgs}.Registry=ghcr.io" # REGISTRY
+>        "-X ${mgmtHelpersPkg}.ArtifactsPath=_out" # ARTIFACTS
+> +      "-s"
+> +      "-w"
+>      ];
+>  
+> +  CGO_ENABLED = 0;
 
-This also needs to be updated.
-https://github.com/NixOS/nixpkgs/pull/167946/commits/08e700c531fd31b3a96e61a31e7b0c3af5ff3ad2 - Can you add this commit?
+Yeah but IIRC something changed with cgo recently, some upstreams have been re-enabling it so I'll leave it unset for now.
