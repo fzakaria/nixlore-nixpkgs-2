@@ -1,15 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] bcachefs: 2022-03 -> 2022-04
-Date: Sat, 09 Apr 2022 16:12:35 +0000
-Message-ID: <168002.merged.1649520755@nixpkgs.nixlore.dev>
-In-Reply-To: <168002@nixpkgs.nixlore.dev>
-References: <168002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] nixos/setup-etc.pl: Cleanup setup-etc.pl
+Date: Sat, 09 Apr 2022 16:15:35 +0000
+Message-ID: <167863.rc846653083@nixpkgs.nixlore.dev>
+In-Reply-To: <167863.rc846110146@nixpkgs.nixlore.dev>
+References: <167863@nixpkgs.nixlore.dev> <167863.rc846110146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168002
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#discussion_r846653083
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 5c9771cd1b7e320e47e6575803d4959d171fc413.
+> diff --git a/nixos/modules/system/etc/setup-etc.pl b/nixos/modules/system/etc/setup-etc.pl
+> @@ -55,28 +61,31 @@ sub isStatic {
+> [...]
+> +    if (-l $filename) {
+> +        my $target = readlink($filename);
+> +        if (substr($target, 0, length($static)) eq $static) {
+> +            my $x = $static . substr($File::Find::name, length("/etc/"));
+> +            # Check if symlink is still present in new etc
+> +            if (not (-l $x)) {
+> +                print(STDERR "removing obsolete symlink ‘$File::Find::name’...\n");
+> +                unlink("$_");
+
+fixed it also in other places
