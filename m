@@ -1,12 +1,12 @@
 From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: Update dependencies, zlib and dotnet runtime
-Date: Sat, 09 Apr 2022 04:14:28 +0000
-Message-ID: <167916.r937073625@nixpkgs.nixlore.dev>
-In-Reply-To: <167916@nixpkgs.nixlore.dev>
-References: <167916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: Update dependencies, zlib and dotnet runtime
+Date: Sat, 09 Apr 2022 04:14:48 +0000
+Message-ID: <167917.r937073647@nixpkgs.nixlore.dev>
+In-Reply-To: <167917@nixpkgs.nixlore.dev>
+References: <167917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167916#pullrequestreview-937073625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167917#pullrequestreview-937073647
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
