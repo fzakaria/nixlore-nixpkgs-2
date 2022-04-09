@@ -1,16 +1,19 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: patch certificate CN verification
-Date: Sat, 09 Apr 2022 17:52:22 +0000
-Message-ID: <167993.c1094095290@nixpkgs.nixlore.dev>
-In-Reply-To: <167993@nixpkgs.nixlore.dev>
-References: <167993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] witness: 0.1.6 -> 0.1.7
+Date: Sat, 09 Apr 2022 17:53:56 +0000
+Message-ID: <168022.c1094095608@nixpkgs.nixlore.dev>
+In-Reply-To: <168022@nixpkgs.nixlore.dev>
+References: <168022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167993#issuecomment-1094095290
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168022#issuecomment-1094095608
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I read a little bit about `staging` and `staging-next` but I'm still not sure I fully grasped the consequences of choosing one over the other..
-Anyway, for now, I changed this PR to target `staging`.
+Result of `nixpkgs-review pr 168022` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- witness
