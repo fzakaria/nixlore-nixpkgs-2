@@ -1,15 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.pycurl` building failed
-Date: Sat, 09 Apr 2022 12:03:50 +0000
-Message-ID: <167971.c1093962314@nixpkgs.nixlore.dev>
-In-Reply-To: <167971@nixpkgs.nixlore.dev>
-References: <167971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glog: 0.5.0 -> 0.6.0
+Date: Sat, 09 Apr 2022 12:05:17 +0000
+Message-ID: <167937.merged.1649505917@nixpkgs.nixlore.dev>
+In-Reply-To: <167937@nixpkgs.nixlore.dev>
+References: <167937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167971#issuecomment-1093962314
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167937
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah. We shouldn't disable these tests. They detected a regression in curl and this is why we have them, isn't it?
+Merged into staging as 192fa624192c8169fef3392288a8edb8c98a6e63.
