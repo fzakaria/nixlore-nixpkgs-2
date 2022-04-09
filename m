@@ -1,55 +1,43 @@
-From: "P. R. d. O" <d.ol.rod@tutanota.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.asn1crypto: 1.4.0 -> 1.5.1
-Date: Sat, 09 Apr 2022 18:19:36 +0000
-Message-ID: <168024.patch.6951c5b6d990@nixpkgs.nixlore.dev>
-In-Reply-To: <168024@nixpkgs.nixlore.dev>
-References: <168024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librewolf: 98.0.2-1 -> 99.0-1
+Date: Sat, 09 Apr 2022 18:19:42 +0000
+Message-ID: <168025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168024/commits/6951c5b6d990fb381fd030864bdd4bef1b8ece6b
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168025
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/asn1crypto/default.nix     | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/asn1crypto/default.nix b/pkgs/development/python-modules/asn1crypto/default.nix
-index 989b974c64a6..0c071c4206b0 100644
---- a/pkgs/development/python-modules/asn1crypto/default.nix
-+++ b/pkgs/development/python-modules/asn1crypto/default.nix
-@@ -1,19 +1,25 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "asn1crypto";
--  version = "1.4.0";
-+  version = "1.5.1";
-+  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "f4f6e119474e58e04a2b1af817eb585b4fd72bdd89b998624712b5c99be7641c";
-+  # Pulling from Github to run tests
-+  src = fetchFromGitHub {
-+    owner = "wbond";
-+    repo = "asn1crypto";
-+    rev = version;
-+    sha256 = "sha256-M8vASxhaJPgkiTrAckxz7gk/QHkrFlNz7fFbnLEBT+M=";
-   };
- 
--  # No tests included
--  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = {
-     description = "Fast ASN.1 parser and serializer with definitions for private keys, public keys, certificates, CRL, OCSP, CMS, PKCS#3, PKCS#7, PKCS#8, PKCS#12, PKCS#5, X.509 and TSP";
+Updates Librewolf to 99.0.1.
+
+Tested basic web browsing functionality on NixOS x86_64.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168025
+base-commit: 918a14988814948fc60ae69c830a00f72a91dbf4
