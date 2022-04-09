@@ -1,19 +1,47 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: unbreak bloodhound
-Date: Sat, 09 Apr 2022 03:32:36 +0000
-Message-ID: <167957.c1093641510@nixpkgs.nixlore.dev>
-In-Reply-To: <167957@nixpkgs.nixlore.dev>
-References: <167957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pantheon updates 2022-04-07
+Date: Sat, 09 Apr 2022 03:37:16 +0000
+Message-ID: <167698.c1093644316@nixpkgs.nixlore.dev>
+In-Reply-To: <167698@nixpkgs.nixlore.dev>
+References: <167698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167957#issuecomment-1093641510
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167698#issuecomment-1093644316
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome!
+Result of `nixpkgs-review pr 167698` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Seem that a dependency, `quickcheck-arbitrary-template` is still broken (requiring a template haskell version too old). (For our default ghc version of 9.0)
+  29 packages built:
 
-This is the upstream issue: https://github.com/plow-technologies/quickcheck-arbitrary-template/issues/10
+- monitor
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-notifications
+- pantheon.elementary-session-settings
+- pantheon.gala
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-notifications
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- wingpanel-indicator-ayatana
