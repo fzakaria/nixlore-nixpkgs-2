@@ -1,54 +1,23 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: logseq 0.6.5 error with auto git commit
-Date: Sat, 09 Apr 2022 07:27:53 +0000
-Message-ID: <167967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: Fix segfault in getpwuid when stat fails
+Date: Sat, 09 Apr 2022 07:29:35 +0000
+Message-ID: <167932.c1093774440@nixpkgs.nixlore.dev>
+In-Reply-To: <167932@nixpkgs.nixlore.dev>
+References: <167932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167967
-X-GitHub-Login: Eliot00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167932#issuecomment-1093774440
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+So I've done some GDB-fueled digging, and I _think_ what's happening here is:
 
-Enabled logseq's Git auto commit feature, it show an error:
-```log
-/nix/store/yynafzpallyyx5rc5cy3a8gkxm54v22x-logseq-0.6.5/share/logseq/resources/app/node_modules/dugite/git/bin/git: /nix/store/ilfqlmd6npxh3zaszdj7dj7zy6w96gmi-zlib-1.2.12/lib/libz.so.1: no version information available (required by /nix/store/yynafzpallyyx5rc5cy3a8gkxm54v22x-logseq-0.6.5/share/logseq/resources/app/node_modules/dugite/git/bin/git)
+- Firefox sandboxes the content process hard enough that it can't access some NSS database files
+- NSS fails to initialize correctly and leaves a null pointer in some global static
+- something later attempts to read from said static and crashes
 
-If you don't want to see those errors or don't need git, you can disable the "Git auto commit" feature on Settings > Version control.
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
+Upstream seems to agree as well: https://bugzilla.mozilla.org/show_bug.cgi?id=1763848
 
-### Expected behavior
-
-no error
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.32, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixos"`
- - channels(elliot): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/167967
+I am not at all a glibc expert, but the patch does look reasonable, and it was discussed on the glibc mailing list with no major objections to the logic itself, so LGTM.
