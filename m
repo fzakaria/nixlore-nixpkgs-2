@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] robin-map: 1.0.0 -> 1.0.1
-Date: Sat, 09 Apr 2022 16:11:27 +0000
-Message-ID: <168016.patch.76177a7ec69a@nixpkgs.nixlore.dev>
-In-Reply-To: <168016@nixpkgs.nixlore.dev>
-References: <168016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] bcachefs: 2022-03 -> 2022-04
+Date: Sat, 09 Apr 2022 16:12:18 +0000
+Message-ID: <168002.r937155313@nixpkgs.nixlore.dev>
+In-Reply-To: <168002@nixpkgs.nixlore.dev>
+References: <168002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168016/commits/76177a7ec69a0e92b9d0d1868b380257014e3fc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168002#pullrequestreview-937155313
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/robin-map/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/robin-map/default.nix b/pkgs/development/libraries/robin-map/default.nix
-index 4ab48c484426..229714723cdf 100644
---- a/pkgs/development/libraries/robin-map/default.nix
-+++ b/pkgs/development/libraries/robin-map/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "robin-map";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "Tessil";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-h59khOUg7vzw64EAMT/uzTKHzx2M9q+pc2BhfGQiY3Q=";
-+    sha256 = "sha256-4OW7PHow+O7R4t5+6iPV3E+1+6XPhqxrL1LQZitmCzQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Builds, tests successful
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
