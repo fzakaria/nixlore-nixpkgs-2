@@ -1,29 +1,31 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linkedin-matrix: init at 0.5.1
-Date: Sat, 09 Apr 2022 07:51:21 +0000
-Message-ID: <134816.rc846596651@nixpkgs.nixlore.dev>
-In-Reply-To: <134816.patch.0bf9f386055b@nixpkgs.nixlore.dev>
-References: <134816@nixpkgs.nixlore.dev> <134816.patch.0bf9f386055b@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 07:53:32 +0000
+Message-ID: <134816.rc846596826@nixpkgs.nixlore.dev>
+In-Reply-To: <134816.patch.211a7b0039d2@nixpkgs.nixlore.dev>
+References: <134816@nixpkgs.nixlore.dev> <134816.patch.211a7b0039d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134816#discussion_r846596651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134816#discussion_r846596826
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/linkedin-messaging/default.nix b/pkgs/development/python-modules/linkedin-messaging/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/servers/linkedin-matrix/default.nix b/pkgs/servers/linkedin-matrix/default.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +  checkInputs = [ pytestCheckHook ];
-> +
-> +  pythonImportsCheck = [ "linkedin_messaging" ];
+> +  pythonImportsCheck = [ "linkedin_matrix" ];
 > +
 > +  meta = with lib; {
-> +    description = "An unofficial API for interacting with LinkedIn Messaging.";
-> +    homepage = "https://github.com/sumnerevans/linkedin-messaging-api";
+> +    description = "A LinkedIn Messaging <-> Matrix bridge.";
+> +    homepage = "https://gitlab.com/beeper/linkedin";
 > +    license = licenses.asl20;
+> +    maintainers = [ maintainers.sumnerevans ];
+> +  };
 
 ```suggestion
-    license = with licenses; [ licenses.asl20 ];
+    license = with licenses; [ asl20 ];
+    maintainers = with maintainers; [ sumnerevans ];
+  };
 ```
