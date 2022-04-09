@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: Fix segfault in getpwuid when stat fails
-Date: Sat, 09 Apr 2022 00:25:58 +0000
-Message-ID: <167932.c1093518201@nixpkgs.nixlore.dev>
-In-Reply-To: <167932@nixpkgs.nixlore.dev>
-References: <167932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: Add libiconv for tests on x86_64-darwin
+Date: Sat, 09 Apr 2022 00:33:59 +0000
+Message-ID: <167879.merged.1649464439@nixpkgs.nixlore.dev>
+In-Reply-To: <167879@nixpkgs.nixlore.dev>
+References: <167879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167932#issuecomment-1093518201
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167879
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not going to review this, I'm not familiar with glibc changes.
+Merged into master as 846a3b02fe7e5e6379a06e8557c186b52ecb2733.
