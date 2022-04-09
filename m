@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] SDL2: build kmsdrm video driver on Linux
-Date: Sat, 09 Apr 2022 12:05:20 +0000
-Message-ID: <166556.rc846623636@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 12:07:09 +0000
+Message-ID: <166556.rc846623774@nixpkgs.nixlore.dev>
 In-Reply-To: <166556.rc846620347@nixpkgs.nixlore.dev>
 References: <166556@nixpkgs.nixlore.dev> <166556.rc846620347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166556#discussion_r846623636
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166556#discussion_r846623774
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ optionals x11Support [ libICE libXi libXScrnSaver libXcursor libXinerama libXext libXrandr libXxf86vm ]
 > +    ++ optionals drmSupport [ libdrm mesa ];
 
-Is this on staging?
+I checked that on master with this commit cherry-picked.
