@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.0.9 -> 11.0.10
-Date: Sat, 09 Apr 2022 21:30:36 +0000
-Message-ID: <167921.c1094127287@nixpkgs.nixlore.dev>
-In-Reply-To: <167921@nixpkgs.nixlore.dev>
-References: <167921@nixpkgs.nixlore.dev>
+Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
+Date: Sat, 09 Apr 2022 21:32:55 +0000
+Message-ID: <167785.c1094127613@nixpkgs.nixlore.dev>
+In-Reply-To: <167785@nixpkgs.nixlore.dev>
+References: <167785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167921#issuecomment-1094127287
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1094127613
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #168056 for `release-21.11`.
+I think what @KenMacD describes in https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1094071798 it the best solution for now.
+
+It was also mentioned on the mozbz to which the link I can't find anymore.
