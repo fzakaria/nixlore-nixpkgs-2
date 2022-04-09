@@ -1,52 +1,72 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starship: 1.3.0 -> 1.5.4
-Date: Sat, 09 Apr 2022 16:00:51 +0000
-Message-ID: <168014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starship: 1.3.0 -> 1.5.4
+Date: Sat, 09 Apr 2022 16:00:52 +0000
+Message-ID: <168014.patch.c4ab1e50e55f@nixpkgs.nixlore.dev>
+In-Reply-To: <168014@nixpkgs.nixlore.dev>
+References: <168014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168014/commits/c4ab1e50e55fa08481bdee62ddad6cf253363cab
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-not sure why semver changed so much, it doesn't look like there were a lot of changes
-https://github.com/starship/starship/releases
-
-It looks like the build is failing on darwin_x86_64 with a weird error
-```
- = note: Undefined symbols for architecture x86_64:
-            "_OBJC_CLASS_$_NSImage", referenced from:
-                objc-class-ref in libmac_notification_sys-b1268c23b4664fa0.rlib(notify.o)
-            "_LSCopyApplicationURLsForBundleIdentifier", referenced from:
-                _setApplication in libmac_notification_sys-b1268c23b4664fa0.rlib(notify.o)
-          ld: symbol(s) not found for architecture x86_64
-          clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168014
-base-commit: 72861e1902535a0426ef5715c6e4bb34f2caa933
+ pkgs/tools/misc/starship/default.nix | 9 +++++----
+ pkgs/top-level/all-packages.nix      | 2 +-
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
+index a27674290d67..b595cf102946 100644
+--- a/pkgs/tools/misc/starship/default.nix
++++ b/pkgs/tools/misc/starship/default.nix
+@@ -9,22 +9,23 @@
+ , nixosTests
+ , Security
+ , Foundation
++, Cocoa
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "starship";
+-  version = "1.3.0";
++  version = "1.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "starship";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-mqUE4JzNBhvtDpT2LM23eHX8q93wtPqA+/zr/PxEDiE=";
++    sha256 = "sha256-nLzqfSRmA+D310MDvX+g8nNsoaiSixG+j+g87CPzYMs=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles pkg-config ];
+ 
+-  buildInputs = [ libgit2 ] ++ lib.optionals stdenv.isDarwin [ libiconv Security Foundation ];
++  buildInputs = [ libgit2 ] ++ lib.optionals stdenv.isDarwin [ libiconv Security Foundation Cocoa ];
+ 
+   postInstall = ''
+     for shell in bash fish zsh; do
+@@ -33,7 +34,7 @@ rustPlatform.buildRustPackage rec {
+     done
+   '';
+ 
+-  cargoSha256 = "sha256-hQNDiayVT4UgbxcxdXssi/evPvwgyvG/UOFyEHj7jpo=";
++  cargoSha256 = "sha256-FXzAvO11NIr6dxF2OeV5XJWHG2kgZiASuBnoC6mSps8=";
+ 
+   preCheck = ''
+     HOME=$TMPDIR
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 07f167514fd9..5b61bad01172 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24302,7 +24302,7 @@ with pkgs;
+   stdmanpages = callPackage ../data/documentation/std-man-pages { };
+ 
+   starship = callPackage ../tools/misc/starship {
+-    inherit (darwin.apple_sdk.frameworks) Security Foundation;
++    inherit (darwin.apple_sdk.frameworks) Security Foundation Cocoa;
+   };
+ 
+   stig = callPackage ../applications/networking/p2p/stig { };
