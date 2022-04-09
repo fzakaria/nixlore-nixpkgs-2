@@ -1,24 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octave: 6.4.0 -> 7.1.0
-Date: Sat, 09 Apr 2022 19:12:30 +0000
-Message-ID: <167900.rc846670946@nixpkgs.nixlore.dev>
-In-Reply-To: <167900.rc846670105@nixpkgs.nixlore.dev>
-References: <167900@nixpkgs.nixlore.dev> <167900.rc846670105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.21.0 -> 1.21.1
+Date: Sat, 09 Apr 2022 19:17:21 +0000
+Message-ID: <168026.merged.1649531841@nixpkgs.nixlore.dev>
+In-Reply-To: <168026@nixpkgs.nixlore.dev>
+References: <168026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167900#discussion_r846670946
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168026
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13963,11 +13963,6 @@ with pkgs;
->      python = python3;
->      mkDerivation = stdenv.mkDerivation;
->    };
-> -  octave-jit = callPackage ../development/interpreters/octave {
-
-> Please add an alias in `pkgs/top-level/aliases.nix` throwing an error.
-
-I was thinking about it, but in this case, `octave-jit` was marked as broken ever since it was introduced so I don't think it's ought an alias since there is no chance anyone ever used this derivation.
+Merged into master as d6a504cbff84c5cc9fbd6cf9fdcf202fb059c910.
