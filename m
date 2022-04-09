@@ -1,23 +1,23 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/github-runner: systemd service hardening
-Date: Sat, 09 Apr 2022 21:14:58 +0000
-Message-ID: <163030.c1094125380@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 21:18:31 +0000
+Message-ID: <163030.r937178314@nixpkgs.nixlore.dev>
 In-Reply-To: <163030@nixpkgs.nixlore.dev>
 References: <163030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163030#issuecomment-1094125380
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163030#pullrequestreview-937178314
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:sweat_smile: that makes a lot more sense, thanks for clearing that up!
+Approved.
 
-I ran a job and it downloaded the docker image and executed it as expected.  I had to add this to my nix config, but this was also needed before my changes.
+I also have that in my configuration. Thanks for confirming.
 
-```nix
-{
-    systemd.services.github-runner.serviceConfig.SupplementaryGroups = [ "docker" ];
-}
-```
+LGTM 👍
+
+@Mic92 you're good with a merge now, right?
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
