@@ -1,117 +1,41 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] bcachefs: 2022-03 -> 2022-04
-Date: Sat, 09 Apr 2022 15:07:31 +0000
-Message-ID: <168002.c1094062818@nixpkgs.nixlore.dev>
-In-Reply-To: <168002@nixpkgs.nixlore.dev>
-References: <168002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [21.11] mastodon: 3.5.0 -> 3.5.1
+Date: Sat, 09 Apr 2022 15:09:02 +0000
+Message-ID: <168010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168002#issuecomment-1094062818
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168010
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168002` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  17 packages marked as broken and skipped:
+Backport of https://github.com/NixOS/nixpkgs/pull/167945
 
-- linuxKernel.packages.linux_testing_bcachefs.anbox
-- linuxKernel.packages.linux_testing_bcachefs.ena
-- linuxKernel.packages.linux_testing_bcachefs.evdi
-- linuxKernel.packages.linux_testing_bcachefs.ixgbevf
-- linuxKernel.packages.linux_testing_bcachefs.kvmfr
-- linuxKernel.packages.linux_testing_bcachefs.mxu11x0
-- linuxKernel.packages.linux_testing_bcachefs.ndiswrapper
-- linuxKernel.packages.linux_testing_bcachefs.openafs_1_9
-- linuxKernel.packages.linux_testing_bcachefs.phc-intel
-- linuxKernel.packages.linux_testing_bcachefs.r8125
-- linuxKernel.packages.linux_testing_bcachefs.rtl8188eus-aircrack
-- linuxKernel.packages.linux_testing_bcachefs.rtl8723bs
-- linuxKernel.packages.linux_testing_bcachefs.rtl8812au
-- linuxKernel.packages.linux_testing_bcachefs.rtlwifi_new
-- linuxKernel.packages.linux_testing_bcachefs.sch_cake
-- linuxKernel.packages.linux_testing_bcachefs.tbs
-- linuxKernel.packages.linux_testing_bcachefs.xmm7360-pci
+###### Things done
 
-  5 packages failed to build:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- linuxKernel.packages.linux_testing_bcachefs.amdgpu-pro
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy340
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy390
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_testing_bcachefs.openafs
-
-  71 packages built:
-
-- bcachefs-tools
-- linuxKernel.kernels.linux_testing_bcachefs
-- linuxKernel.packages.linux_testing_bcachefs.acpi_call
-- linuxKernel.packages.linux_testing_bcachefs.akvcam
-- linuxKernel.packages.linux_testing_bcachefs.apfs
-- linuxKernel.packages.linux_testing_bcachefs.asus-wmi-sensors
-- linuxKernel.packages.linux_testing_bcachefs.batman_adv
-- linuxKernel.packages.linux_testing_bcachefs.bbswitch
-- linuxKernel.packages.linux_testing_bcachefs.bcc
-- linuxKernel.packages.linux_testing_bcachefs.bpftrace
-- linuxKernel.packages.linux_testing_bcachefs.broadcom_sta
-- linuxKernel.packages.linux_testing_bcachefs.can-isotp
-- linuxKernel.packages.linux_testing_bcachefs.chipsec
-- linuxKernel.packages.linux_testing_bcachefs.cpupower
-- linuxKernel.packages.linux_testing_bcachefs.cryptodev
-- linuxKernel.packages.linux_testing_bcachefs.ddcci-driver
-- linuxKernel.packages.linux_testing_bcachefs.digimend
-- linuxKernel.packages.linux_testing_bcachefs.dpdk-kmods
-- linuxKernel.packages.linux_testing_bcachefs.facetimehd
-- linuxKernel.packages.linux_testing_bcachefs.fwts-efi-runtime
-- linuxKernel.packages.linux_testing_bcachefs.gcadapter-oc-kmod
-- linuxKernel.packages.linux_testing_bcachefs.hid-nintendo
-- linuxKernel.packages.linux_testing_bcachefs.hyperv-daemons
-- linuxKernel.packages.linux_testing_bcachefs.intel-speed-select
-- linuxKernel.packages.linux_testing_bcachefs.isgx
-- linuxKernel.packages.linux_testing_bcachefs.it87
-- linuxKernel.packages.linux_testing_bcachefs.jool
-- linuxKernel.packages.linux_testing_bcachefs.lttng-modules
-- linuxKernel.packages.linux_testing_bcachefs.mba6x_bl
-- linuxKernel.packages.linux_testing_bcachefs.mbp2018-bridge-drv
-- linuxKernel.packages.linux_testing_bcachefs.mwprocapture
-- linuxKernel.packages.linux_testing_bcachefs.netatop
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_beta
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470
-- linuxKernel.packages.linux_testing_bcachefs.nvidiabl
-- linuxKernel.packages.linux_testing_bcachefs.oci-seccomp-bpf-hook
-- linuxKernel.packages.linux_testing_bcachefs.openrazer
-- linuxKernel.packages.linux_testing_bcachefs.perf
-- linuxKernel.packages.linux_testing_bcachefs.ply
-- linuxKernel.packages.linux_testing_bcachefs.r8168
-- linuxKernel.packages.linux_testing_bcachefs.rr-zen_workaround
-- linuxKernel.packages.linux_testing_bcachefs.rtl8192eu
-- linuxKernel.packages.linux_testing_bcachefs.rtl8814au
-- linuxKernel.packages.linux_testing_bcachefs.rtl8821au
-- linuxKernel.packages.linux_testing_bcachefs.rtl8821ce
-- linuxKernel.packages.linux_testing_bcachefs.rtl8821cu
-- linuxKernel.packages.linux_testing_bcachefs.rtl88x2bu
-- linuxKernel.packages.linux_testing_bcachefs.rtl88xxau-aircrack
-- linuxKernel.packages.linux_testing_bcachefs.rtw89
-- linuxKernel.packages.linux_testing_bcachefs.sysdig
-- linuxKernel.packages.linux_testing_bcachefs.system76
-- linuxKernel.packages.linux_testing_bcachefs.system76-acpi
-- linuxKernel.packages.linux_testing_bcachefs.system76-io
-- linuxKernel.packages.linux_testing_bcachefs.systemtap
-- linuxKernel.packages.linux_testing_bcachefs.tmon
-- linuxKernel.packages.linux_testing_bcachefs.tp_smapi
-- linuxKernel.packages.linux_testing_bcachefs.turbostat
-- linuxKernel.packages.linux_testing_bcachefs.tuxedo-keyboard
-- linuxKernel.packages.linux_testing_bcachefs.usbip
-- linuxKernel.packages.linux_testing_bcachefs.v4l2loopback
-- linuxKernel.packages.linux_testing_bcachefs.v86d
-- linuxKernel.packages.linux_testing_bcachefs.veikk-linux-driver
-- linuxKernel.packages.linux_testing_bcachefs.vendor-reset
-- linuxKernel.packages.linux_testing_bcachefs.vhba
-- linuxKernel.packages.linux_testing_bcachefs.virtualbox
-- linuxKernel.packages.linux_testing_bcachefs.virtualboxGuestAdditions
-- linuxKernel.packages.linux_testing_bcachefs.x86_energy_perf_policy
-- linuxKernel.packages.linux_testing_bcachefs.xpadneo
-- linuxKernel.packages.linux_testing_bcachefs.zenpower
-- linuxKernel.packages.linux_testing_bcachefs.zfs (linuxKernel.packages.linux_testing_bcachefs.zfsUnstable)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168010
+base-commit: 27b0c3988745d1b18607744badaf2add79c8bcea
