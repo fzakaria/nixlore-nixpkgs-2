@@ -1,38 +1,51 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wiki-js: 2.5.276 -> 2.5.277
-Date: Sat, 09 Apr 2022 09:45:03 +0000
-Message-ID: <167975.patch.931860e07412@nixpkgs.nixlore.dev>
-In-Reply-To: <167975@nixpkgs.nixlore.dev>
-References: <167975@nixpkgs.nixlore.dev>
+Subject: GNOME Terminal unable to open custom URI scheme links
+Date: Sat, 09 Apr 2022 09:45:25 +0000
+Message-ID: <167976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167975/commits/931860e074124e7d2f8a394395cf990222c09730
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167976
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/requarks/wiki/releases/tag/v2.5.277
-(cherry picked from commit dfc0ddaa871f470e5643947256ca60d751cda502)
----
- pkgs/servers/web-apps/wiki-js/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-index 0d70a6b0f73c..c0f94b1bca77 100644
---- a/pkgs/servers/web-apps/wiki-js/default.nix
-+++ b/pkgs/servers/web-apps/wiki-js/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wiki-js";
--  version = "2.5.276";
-+  version = "2.5.277";
- 
-   src = fetchurl {
-     url = "https://github.com/Requarks/wiki/releases/download/v${version}/${pname}.tar.gz";
--    sha256 = "sha256-ulx3/yj5wxmHsep0+93xpy6VeQJkMXRjGd/xx2F1zII=";
-+    sha256 = "sha256-YLw0DR4dbPfNY56lNybEQFXFEVPZ99sQkwDl6gtz40E=";
-   };
- 
-   sourceRoot = ".";
+I want to handle `editor://` URIs as used by various PHP tools. However, when I click an OSC-8 link in GNOME Terminal, I get an error message: “The specified location is not supported.”
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. Set up the following desktop file:
+
+```sh
+mkdir -p ~/.local/share/applications
+echo "[Desktop Entry]
+Name=Open Foo link
+Exec=xterm -e sh -c 'echo $@; sleep 10m' sh %U
+Terminal=false
+NoDisplay=true
+Type=Application
+MimeType=x-scheme-handler/foo;" > ~/.local/share/applications/openfoo.desktop
+```
+2. Make sure to add `x-scheme-handler/foo=openfoo.desktop` to `[Default Applications]` section of `~/.config/mimeapps.list`
+3. Run `printf '\e]8;;foo://example.com\e\\This is a link\e]8;;\e\\\n'` in the Terminal
+4. Click on the produced link
+
+I get an error message “The specified location is not supported.”
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/705123/162565515-ea0baf54-38c9-4e72-8710-6aec70871740.png)
+
+### Expected behavior
+`xterm` should start.
+
+### Additional context
+
+- I am using GNOME Shell (Xorg session) on unstable (b6966d911da89e5a7301aaef8b4f0a44c77e103c) and fish shell.
+- The link does work if I run it using `gio open foo://example.com` in the Terminal
+- The error message seems to come from [gvfs](https://gitlab.gnome.org/GNOME/gvfs/-/blob/9203fad575515fba715fcfc0cc8b08d01ef11737/daemon/mount.c#L832).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/167976
