@@ -1,105 +1,117 @@
-From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.idea-ultimate: Patch remote-dev-server
-Date: Sat, 09 Apr 2022 15:06:45 +0000
-Message-ID: <168009.patch.3999ee31aaee@nixpkgs.nixlore.dev>
-In-Reply-To: <168009@nixpkgs.nixlore.dev>
-References: <168009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] bcachefs: 2022-03 -> 2022-04
+Date: Sat, 09 Apr 2022 15:07:31 +0000
+Message-ID: <168002.c1094062818@nixpkgs.nixlore.dev>
+In-Reply-To: <168002@nixpkgs.nixlore.dev>
+References: <168002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168009/commits/3999ee31aaee02188c7937579993ddfffa63d9c7
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168002#issuecomment-1094062818
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jetbrains/default.nix             | 12 ++++-
- .../idea-ultimate-remote-dev-server.patch     | 49 +++++++++++++++++++
- 2 files changed, 59 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/editors/jetbrains/patches/idea-ultimate-remote-dev-server.patch
+Result of `nixpkgs-review pr 168002` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 86eb399dd44a..8540aa377bf1 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -303,7 +303,7 @@ in
-     update-channel = "IntelliJ IDEA RELEASE";
-   };
- 
--  idea-ultimate = buildIdea rec {
-+  idea-ultimate = (buildIdea rec {
-     pname = "idea-ultimate";
-     product = "IntelliJ IDEA";
-     version = products.idea-ultimate.version;
-@@ -315,7 +315,15 @@ in
-     };
-     wmClass = "jetbrains-idea";
-     update-channel = "IntelliJ IDEA RELEASE";
--  };
-+  }).overrideAttrs (attrs: {
-+    patches = (attrs.patches or []) ++ optionals (stdenv.isLinux) [
-+      ./patches/idea-ultimate-remote-dev-server.patch
-+    ];
-+    postPatch = (attrs.postPatch or "") + optionalString (stdenv.isLinux) ''
-+      # NOTE: Assumes that the passed JDK is the JBR. How to validate?
-+      ln -s ${jdk} jbr
-+    '';
-+  });
- 
-   mps = buildMps rec {
-     pname = "mps";
-diff --git a/pkgs/applications/editors/jetbrains/patches/idea-ultimate-remote-dev-server.patch b/pkgs/applications/editors/jetbrains/patches/idea-ultimate-remote-dev-server.patch
-new file mode 100644
-index 000000000000..1c24efc515ee
---- /dev/null
-+++ b/pkgs/applications/editors/jetbrains/patches/idea-ultimate-remote-dev-server.patch
-@@ -0,0 +1,49 @@
-+--- idea-ultimate/plugins/remote-dev-server/bin/launcher.sh	2022-04-09 16:18:47.016261219 +0200
-++++ idea-ultimate/plugins/remote-dev-server/bin/launcher.sh	2022-04-09 16:22:02.368749316 +0200
-+@@ -219,35 +219,6 @@
-+ mkdir -p "$IJ_HOST_CONFIG_DIR" || (echo "Failed to create $IJ_HOST_CONFIG_DIR" 1>&2; exit 1)
-+ mkdir -p "$IJ_HOST_SYSTEM_DIR" || (echo "Failed to create $IJ_HOST_SYSTEM_DIR" 1>&2; exit 1)
-+ 
-+-# -------------------------------------------------------------------------------------
-+-# Patch JBR to make self-contained JVM (requires nothing from host system except glibc)
-+-# -------------------------------------------------------------------------------------
-+-
-+-SELFCONTAINED_LIBS="$REMOTE_DEV_SERVER_DIR/selfcontained/lib"
-+-if [ ! -d "$SELFCONTAINED_LIBS" ]; then
-+-  echo "ERROR! Unable to locate libraries for self-contained idea distribution. Directory not found: '$SELFCONTAINED_LIBS'." 1>&2
-+-  exit 1
-+-fi
-+-
-+-TEMP_JBR="$IJ_HOST_SYSTEM_DIR/pid.$$.temp.jbr"
-+-rm -rf "$TEMP_JBR"
-+-cp -r --symbolic-link "$IDE_HOME/jbr" "$TEMP_JBR"
-+-
-+-export "${IDE_PRODUCT_UC}_JDK"="$TEMP_JBR"
-+-
-+-patch_bin_file() {
-+-  file="$1"
-+-  mv "$file" "$file.bin"
-+-  cat >"$file" <<EOT
-+-#!/bin/sh
-+-exec /lib64/ld-linux-x86-64.so.2 --library-path "$SELFCONTAINED_LIBS" "${file}.bin" "\$@"
-+-EOT
-+-  chmod 755 "$file"
-+-}
-+-
-+-find -L "$TEMP_JBR/bin" -type f -executable | while IFS= read -r line; do patch_bin_file "$line"; done
-+-find -L "$TEMP_JBR/lib" -type f -executable | while IFS= read -r line; do patch_bin_file "$line"; done
-+-
-+ # -----------------------------
-+ # Display project trust warning
-+ # -----------------------------
-+@@ -314,10 +285,6 @@
-+ # Replace only default Xmx since users may modify vmoptions file to e.g. make -Xmx even bigger
-+ sed -i "s/$IDE_DEFAULT_XMX/-Xmx2048m/g" "$TEMP_VM_OPTIONS"
-+ 
-+-# Since TEMP_JBR is built on symlinks, java tries to resolve it and calculates java.home incorrectly
-+-# Make sure java.home points to our patched JBR
-+-echo "-Djava.home=$TEMP_JBR" >>"$TEMP_VM_OPTIONS"
-+-
-+ export "${IDE_PRODUCT_UC}_VM_OPTIONS"="${TEMP_VM_OPTIONS}"
-+ 
-+ if [ "${REMOTE_DEV_SERVER_JCEF_ENABLED:-}" = "1" ] || [ "${REMOTE_DEV_SERVER_JCEF_ENABLED:-}" = "true" ]; then
+  17 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_testing_bcachefs.anbox
+- linuxKernel.packages.linux_testing_bcachefs.ena
+- linuxKernel.packages.linux_testing_bcachefs.evdi
+- linuxKernel.packages.linux_testing_bcachefs.ixgbevf
+- linuxKernel.packages.linux_testing_bcachefs.kvmfr
+- linuxKernel.packages.linux_testing_bcachefs.mxu11x0
+- linuxKernel.packages.linux_testing_bcachefs.ndiswrapper
+- linuxKernel.packages.linux_testing_bcachefs.openafs_1_9
+- linuxKernel.packages.linux_testing_bcachefs.phc-intel
+- linuxKernel.packages.linux_testing_bcachefs.r8125
+- linuxKernel.packages.linux_testing_bcachefs.rtl8188eus-aircrack
+- linuxKernel.packages.linux_testing_bcachefs.rtl8723bs
+- linuxKernel.packages.linux_testing_bcachefs.rtl8812au
+- linuxKernel.packages.linux_testing_bcachefs.rtlwifi_new
+- linuxKernel.packages.linux_testing_bcachefs.sch_cake
+- linuxKernel.packages.linux_testing_bcachefs.tbs
+- linuxKernel.packages.linux_testing_bcachefs.xmm7360-pci
+
+  5 packages failed to build:
+
+- linuxKernel.packages.linux_testing_bcachefs.amdgpu-pro
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy340
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy390
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_testing_bcachefs.openafs
+
+  71 packages built:
+
+- bcachefs-tools
+- linuxKernel.kernels.linux_testing_bcachefs
+- linuxKernel.packages.linux_testing_bcachefs.acpi_call
+- linuxKernel.packages.linux_testing_bcachefs.akvcam
+- linuxKernel.packages.linux_testing_bcachefs.apfs
+- linuxKernel.packages.linux_testing_bcachefs.asus-wmi-sensors
+- linuxKernel.packages.linux_testing_bcachefs.batman_adv
+- linuxKernel.packages.linux_testing_bcachefs.bbswitch
+- linuxKernel.packages.linux_testing_bcachefs.bcc
+- linuxKernel.packages.linux_testing_bcachefs.bpftrace
+- linuxKernel.packages.linux_testing_bcachefs.broadcom_sta
+- linuxKernel.packages.linux_testing_bcachefs.can-isotp
+- linuxKernel.packages.linux_testing_bcachefs.chipsec
+- linuxKernel.packages.linux_testing_bcachefs.cpupower
+- linuxKernel.packages.linux_testing_bcachefs.cryptodev
+- linuxKernel.packages.linux_testing_bcachefs.ddcci-driver
+- linuxKernel.packages.linux_testing_bcachefs.digimend
+- linuxKernel.packages.linux_testing_bcachefs.dpdk-kmods
+- linuxKernel.packages.linux_testing_bcachefs.facetimehd
+- linuxKernel.packages.linux_testing_bcachefs.fwts-efi-runtime
+- linuxKernel.packages.linux_testing_bcachefs.gcadapter-oc-kmod
+- linuxKernel.packages.linux_testing_bcachefs.hid-nintendo
+- linuxKernel.packages.linux_testing_bcachefs.hyperv-daemons
+- linuxKernel.packages.linux_testing_bcachefs.intel-speed-select
+- linuxKernel.packages.linux_testing_bcachefs.isgx
+- linuxKernel.packages.linux_testing_bcachefs.it87
+- linuxKernel.packages.linux_testing_bcachefs.jool
+- linuxKernel.packages.linux_testing_bcachefs.lttng-modules
+- linuxKernel.packages.linux_testing_bcachefs.mba6x_bl
+- linuxKernel.packages.linux_testing_bcachefs.mbp2018-bridge-drv
+- linuxKernel.packages.linux_testing_bcachefs.mwprocapture
+- linuxKernel.packages.linux_testing_bcachefs.netatop
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_beta
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470
+- linuxKernel.packages.linux_testing_bcachefs.nvidiabl
+- linuxKernel.packages.linux_testing_bcachefs.oci-seccomp-bpf-hook
+- linuxKernel.packages.linux_testing_bcachefs.openrazer
+- linuxKernel.packages.linux_testing_bcachefs.perf
+- linuxKernel.packages.linux_testing_bcachefs.ply
+- linuxKernel.packages.linux_testing_bcachefs.r8168
+- linuxKernel.packages.linux_testing_bcachefs.rr-zen_workaround
+- linuxKernel.packages.linux_testing_bcachefs.rtl8192eu
+- linuxKernel.packages.linux_testing_bcachefs.rtl8814au
+- linuxKernel.packages.linux_testing_bcachefs.rtl8821au
+- linuxKernel.packages.linux_testing_bcachefs.rtl8821ce
+- linuxKernel.packages.linux_testing_bcachefs.rtl8821cu
+- linuxKernel.packages.linux_testing_bcachefs.rtl88x2bu
+- linuxKernel.packages.linux_testing_bcachefs.rtl88xxau-aircrack
+- linuxKernel.packages.linux_testing_bcachefs.rtw89
+- linuxKernel.packages.linux_testing_bcachefs.sysdig
+- linuxKernel.packages.linux_testing_bcachefs.system76
+- linuxKernel.packages.linux_testing_bcachefs.system76-acpi
+- linuxKernel.packages.linux_testing_bcachefs.system76-io
+- linuxKernel.packages.linux_testing_bcachefs.systemtap
+- linuxKernel.packages.linux_testing_bcachefs.tmon
+- linuxKernel.packages.linux_testing_bcachefs.tp_smapi
+- linuxKernel.packages.linux_testing_bcachefs.turbostat
+- linuxKernel.packages.linux_testing_bcachefs.tuxedo-keyboard
+- linuxKernel.packages.linux_testing_bcachefs.usbip
+- linuxKernel.packages.linux_testing_bcachefs.v4l2loopback
+- linuxKernel.packages.linux_testing_bcachefs.v86d
+- linuxKernel.packages.linux_testing_bcachefs.veikk-linux-driver
+- linuxKernel.packages.linux_testing_bcachefs.vendor-reset
+- linuxKernel.packages.linux_testing_bcachefs.vhba
+- linuxKernel.packages.linux_testing_bcachefs.virtualbox
+- linuxKernel.packages.linux_testing_bcachefs.virtualboxGuestAdditions
+- linuxKernel.packages.linux_testing_bcachefs.x86_energy_perf_policy
+- linuxKernel.packages.linux_testing_bcachefs.xpadneo
+- linuxKernel.packages.linux_testing_bcachefs.zenpower
+- linuxKernel.packages.linux_testing_bcachefs.zfs (linuxKernel.packages.linux_testing_bcachefs.zfsUnstable)
