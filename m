@@ -1,13 +1,13 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] SDL2: build kmsdrm video driver on Linux
-Date: Sat, 09 Apr 2022 11:28:31 +0000
-Message-ID: <166556.rc846620347@nixpkgs.nixlore.dev>
-In-Reply-To: <166556.patch.cfae672307ea@nixpkgs.nixlore.dev>
-References: <166556@nixpkgs.nixlore.dev> <166556.patch.cfae672307ea@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 11:34:57 +0000
+Message-ID: <166556.rc846620969@nixpkgs.nixlore.dev>
+In-Reply-To: <166556.rc846620347@nixpkgs.nixlore.dev>
+References: <166556@nixpkgs.nixlore.dev> <166556.rc846620347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166556#discussion_r846620347
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166556#discussion_r846620969
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ optionals x11Support [ libICE libXi libXScrnSaver libXcursor libXinerama libXext libXrandr libXxf86vm ]
 > +    ++ optionals drmSupport [ libdrm mesa ];
 
-Doesn't this make the closure a lot bigger? And does it matter for people not using mesa?
+Not really - SDL2 is currently 519.8M on unstable-small, and 520.3M with this change.
