@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickemu: 2.2.7 -> 3.11
-Date: Wed, 06 Apr 2022 18:55:19 +0000
-Message-ID: <149409.c1090629503@nixpkgs.nixlore.dev>
-In-Reply-To: <149409@nixpkgs.nixlore.dev>
-References: <149409@nixpkgs.nixlore.dev>
+Subject: Re: Packing Request: grcov
+Date: Sat, 09 Apr 2022 21:46:54 +0000
+Message-ID: <149209.c1094129224@nixpkgs.nixlore.dev>
+In-Reply-To: <149209@nixpkgs.nixlore.dev>
+References: <149209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149409#issuecomment-1090629503
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149209#issuecomment-1094129224
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/quickemu-complaining-about-no-efi-firmware/18487/2
+This has been mergeed into nixpkgs
