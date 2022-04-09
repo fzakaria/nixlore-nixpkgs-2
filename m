@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LEXUGE" <LEXUGE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.11]_webkitgtk:_2.34.6_?= =?utf-8?q?=E2=86=92_2.36.0?=
-Date: Sat, 09 Apr 2022 22:05:05 +0000
-Message-ID: <167920.merged.1649541905@nixpkgs.nixlore.dev>
-In-Reply-To: <167920@nixpkgs.nixlore.dev>
-References: <167920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartdns: 36 -> 36.1
+Date: Sat, 09 Apr 2022 22:05:54 +0000
+Message-ID: <168043.r937180722@nixpkgs.nixlore.dev>
+In-Reply-To: <168043@nixpkgs.nixlore.dev>
+References: <168043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167920
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168043#pullrequestreview-937180722
+X-GitHub-Login: LEXUGE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as db81927829becddb57db2b3b3e34301ed4af8d0a.
+Approved.
+
+LGTM
+
+Reviewed-by: LEXUGE <LEXUGE@users.noreply.github.com>
