@@ -1,19 +1,30 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upwork: 5.6.10.1 -> 5.6.10.7
-Date: Sat, 09 Apr 2022 16:26:26 +0000
-Message-ID: <166881.r937156444@nixpkgs.nixlore.dev>
-In-Reply-To: <166881@nixpkgs.nixlore.dev>
-References: <166881@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 17:12:39 +0000
+Message-ID: <166881.rc846659376@nixpkgs.nixlore.dev>
+In-Reply-To: <166881.patch.922028139c33@nixpkgs.nixlore.dev>
+References: <166881@nixpkgs.nixlore.dev> <166881.patch.922028139c33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166881#pullrequestreview-937156444
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166881#discussion_r846659376
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/upwork/default.nix b/pkgs/applications/misc/upwork/default.nix
+> @@ -39,13 +39,22 @@ stdenv.mkDerivation rec {
+> [...]
+>      mv usr $out
+>      mv opt $out
+> +
+> +    # Now it requires these versions of libssl and libcrypto. Fix based on Spotify pkg.
+> +    # https://github.com/NixOS/nixpkgs/blob/efea022d6fe0da84aa6613d4ddeafb80de713457/pkgs/applications/audio/spotify/default.nix#L129
+> +    mkdir -p $out/lib/upwork
+> +    ln -s ${openssl.out}/lib/libssl.so $out/lib/upwork/libssl.so.1.0.0
+> +    ln -s ${openssl.out}/lib/libcrypto.so $out/lib/upwork/libcrypto.so.1.0.0
 
-Builds and runs for me.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+```suggestion
+    ln -s ${lib.getLib openssl}/lib/libssl.so $out/lib/upwork/libssl.so.1.0.0
+    ln -s ${lib.getLib openssl}/lib/libcrypto.so $out/lib/upwork/libcrypto.so.1.0.0
+```
