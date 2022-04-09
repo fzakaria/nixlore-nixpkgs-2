@@ -1,83 +1,29 @@
 From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python310Packages.asn1crypto: 1.4.0 -> 1.5.1
-Date: Sat, 09 Apr 2022 23:27:12 +0000
-Message-ID: <168024.c1094140704@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 23:36:02 +0000
+Message-ID: <168024.c1094141463@nixpkgs.nixlore.dev>
 In-Reply-To: <168024@nixpkgs.nixlore.dev>
 References: <168024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168024#issuecomment-1094140704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168024#issuecomment-1094141463
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168024` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Here is the summary of failures from `testing.postgresql`, the only package failing:
 
-  1 package failed to build:
+```
+=========================== short test summary info ============================
+FAILED tests/test_postgresql.py::TestPostgresql::test_skipIfNotFound_found - ...
+FAILED tests/test_postgresql.py::TestPostgresql::test_skipIfNotFound_notfound
+FAILED tests/test_postgresql.py::TestPostgresql::test_skipIfNotInstalled_found
+FAILED tests/test_postgresql.py::TestPostgresql::test_skipIfNotInstalled_notfound
+FAILED tests/test_postgresql.py::TestPostgresql::test_skipIfNotInstalled_with_args_found
+FAILED tests/test_postgresql.py::TestPostgresql::test_skipIfNotInstalled_with_args_notfound
+```
 
-- python310Packages.testing-postgresql
+In summary, all of them are `AttributeError: module 'collections' has no attribute 'Callable'`. This seems to be related with the lack of compatibility with Python 3.10, which makes sense as `testing-postgresql` hasn't been updated since 2017.
 
-  61 packages built:
-
-- apkleaks
-- certipy
-- datadog-agent
-- datadog-process-agent
-- diffoscope
-- dvc
-- dvc-with-remotes
-- etesync-dav
-- fdroidserver
-- home-assistant-component-tests.asuswrt
-- ledger-autosync
-- python310Packages.aioasuswrt
-- python310Packages.aiosmb
-- python310Packages.androguard
-- python310Packages.asn1crypto
-- python310Packages.asyncssh
-- python310Packages.asysocks
-- python310Packages.certvalidator
-- python310Packages.etesync
-- python310Packages.gplaycli
-- python310Packages.lsassy
-- python310Packages.minikerberos
-- python310Packages.msldap
-- python310Packages.oscrypto
-- python310Packages.pg8000
-- python310Packages.push-receiver
-- python310Packages.pyaxmlparser
-- python310Packages.pypykatz
-- python310Packages.python-pkcs11
-- python310Packages.scmrepo
-- python310Packages.scramp
-- python310Packages.signify
-- python310Packages.snowflake-connector-python
-- python310Packages.snowflake-sqlalchemy
-- python310Packages.winsspi
-- python39Packages.aioasuswrt
-- python39Packages.aiosmb
-- python39Packages.androguard
-- python39Packages.asn1crypto
-- python39Packages.asyncssh
-- python39Packages.asysocks
-- python39Packages.certvalidator
-- python39Packages.etesync
-- python39Packages.gplaycli
-- python39Packages.lsassy
-- python39Packages.minikerberos
-- python39Packages.msldap
-- python39Packages.oscrypto
-- python39Packages.pg8000
-- python39Packages.push-receiver
-- python39Packages.pyaxmlparser
-- python39Packages.pypykatz
-- python39Packages.python-pkcs11
-- python39Packages.scmrepo
-- python39Packages.scramp
-- python39Packages.signify
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
-- python39Packages.testing-postgresql
-- python39Packages.winsspi
-- quark-engine
+Indeed, if I build `testing-postgresql` on version 3.9 from master, it builds fine, but on version 3.10 it fails completely because of the tests.
