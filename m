@@ -1,15 +1,15 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.pycurl` building failed
-Date: Sat, 09 Apr 2022 12:08:37 +0000
-Message-ID: <167971.c1093965494@nixpkgs.nixlore.dev>
-In-Reply-To: <167971@nixpkgs.nixlore.dev>
-References: <167971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mastodon: 3.5.0 -> 3.5.1
+Date: Sat, 09 Apr 2022 12:09:06 +0000
+Message-ID: <167945.c1093965818@nixpkgs.nixlore.dev>
+In-Reply-To: <167945@nixpkgs.nixlore.dev>
+References: <167945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167971#issuecomment-1093965494
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167945#issuecomment-1093965818
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, I'm going ahead with the PR with the proper patch.
+@GrahamcOfBorg test mastodon
