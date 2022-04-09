@@ -1,27 +1,21 @@
-From: "cyber-murmel" <cyber-murmel@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-libgpiod: add python3 to nativeBuildInputs; add to PYTHONPATH; resolves #166049
-Date: Sat, 09 Apr 2022 15:41:13 +0000
-Message-ID: <167867.rc846649581@nixpkgs.nixlore.dev>
-In-Reply-To: <167867.rc846635425@nixpkgs.nixlore.dev>
-References: <167867@nixpkgs.nixlore.dev> <167867.rc846635425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib: add callLocklessFlake
+Date: Sat, 09 Apr 2022 15:42:02 +0000
+Message-ID: <167947.r937151378@nixpkgs.nixlore.dev>
+In-Reply-To: <167947@nixpkgs.nixlore.dev>
+References: <167947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167867#discussion_r846649581
-X-GitHub-Login: cyber-murmel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167947#pullrequestreview-937151378
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgpiod/default.nix b/pkgs/development/libraries/libgpiod/default.nix
-> @@ -22,14 +22,19 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    configureFlags = [
->      "--enable-tools=${if enable-tools then "yes" else "no"}"
->      "--enable-bindings-cxx"
->      "--prefix=${placeholder "out"}"
->    ] ++ lib.optional enablePython "--enable-bindings-python";
->  
-> +  postInstall = lib.optional enablePython ''
+Seems useful.
 
-I updated the PR. `python3Packages.gpiod` now is more like `python3Packages.sigrok`
+Some thoughts in the file comments +
+
+- please move this to a new `lib/flakes.nix` file. Trivial is the worst name. Might as well call it utils ;)
+- add one or two tests in `lib/tests`
+- format the new file with `nixpkgs-fmt`
