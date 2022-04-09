@@ -1,19 +1,15 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swaysome: init at 1.1.2
-Date: Sat, 09 Apr 2022 10:32:44 +0000
-Message-ID: <163056.c1093875075@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 10:33:15 +0000
+Message-ID: <163056.merged.1649500395@nixpkgs.nixlore.dev>
 In-Reply-To: <163056@nixpkgs.nixlore.dev>
 References: <163056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163056#issuecomment-1093875075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163056
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163056` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- swaysome
+Merged into master as cca0d6f44651ef5b686fc9a06eee54b50488be00.
