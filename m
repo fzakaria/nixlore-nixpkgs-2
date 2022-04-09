@@ -1,16 +1,16 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechat-otr: Fix build and knownVulnerabilities
-Date: Sat, 09 Apr 2022 12:20:27 +0000
-Message-ID: <167987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechat-otr: Fix build and knownVulnerabilities
+Date: Sat, 09 Apr 2022 12:20:28 +0000
+Message-ID: <167987.patch.22419c93cd3a@nixpkgs.nixlore.dev>
+In-Reply-To: <167987@nixpkgs.nixlore.dev>
+References: <167987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167987/commits/22419c93cd3a2290a6d53b70201a702847e47275
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 First, this closes #167972 by explicitly disabling Python tests for the
 backported pycrypto library. Those tests were written for Python 2 only.
@@ -28,29 +28,31 @@ be made obvious, that its code base is old and unmaintained.
 [0] https://github.com/mmb/weechat-otr/releases/tag/v1.9.2
 [1] https://salsa.debian.org/sramacher/python-crypto/-/tags/debian%2F2.6.1-13.1
 [2] https://www.pycrypto.org/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167987
-base-commit: 96e6101d8625ee044384342ef89b1415b9eca8d7
+ .../networking/irc/weechat/scripts/weechat-otr/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/networking/irc/weechat/scripts/weechat-otr/default.nix b/pkgs/applications/networking/irc/weechat/scripts/weechat-otr/default.nix
+index 987271e4ffa2..fd5f376ad263 100644
+--- a/pkgs/applications/networking/irc/weechat/scripts/weechat-otr/default.nix
++++ b/pkgs/applications/networking/irc/weechat/scripts/weechat-otr/default.nix
+@@ -24,6 +24,9 @@ let
+ 
+     buildInputs = [ gmp ];
+ 
++    # Tests are relying on old Python 2 modules.
++    doCheck = false;
++
+     preConfigure = ''
+       sed -i 's,/usr/include,/no-such-dir,' configure
+       sed -i "s!,'/usr/include/'!!" setup.py
+@@ -66,5 +69,9 @@ in stdenv.mkDerivation rec {
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ oxzi ];
+     description = "WeeChat script for Off-the-Record messaging";
++    knownVulnerabilities = [
++      "There is no upstream release since 2018-03."
++      "Utilizes deprecated and vulnerable pycrypto library with Debian patches from 2020-04."
++    ];
+   };
+ }
