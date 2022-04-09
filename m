@@ -1,78 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.lxmf: init at 0.1.4
-Date: Sat, 09 Apr 2022 14:08:51 +0000
-Message-ID: <168001.patch.bed3a732cb08@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.nomadnet: init at 0.1.7
+Date: Sat, 09 Apr 2022 14:08:52 +0000
+Message-ID: <168001.patch.5d89f265661a@nixpkgs.nixlore.dev>
 In-Reply-To: <168001@nixpkgs.nixlore.dev>
 References: <168001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168001/commits/bed3a732cb086389793d959633b6df2dbd641abe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168001/commits/5d89f265661a113235d30bd16bb8e87e0126d108
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lxmf/default.nix           | 39 +++++++++++++++++++
+ .../python-modules/nomadnet/default.nix       | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/lxmf/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nomadnet/default.nix
 
-diff --git a/pkgs/development/python-modules/lxmf/default.nix b/pkgs/development/python-modules/lxmf/default.nix
+diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
 new file mode 100644
-index 000000000000..9650c5d89572
+index 000000000000..4505c33a696b
 --- /dev/null
-+++ b/pkgs/development/python-modules/lxmf/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/nomadnet/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
 +, rns
++, fetchFromGitHub
++, lxmf
++, urwid
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lxmf";
-+  version = "0.1.4";
++  pname = "nomadnet";
++  version = "0.1.7";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "markqvist";
-+    repo = "lxmf";
++    repo = "NomadNet";
 +    rev = version;
-+    hash = "sha256-kWawKlEAnn/uNjM2TT2aVW2V4M0+S/1Ysrw/muJhC0s=";
++    hash = "sha256-WJpcV6+cnK1525lbYvkWqrGasioph72nuoNV4oWxVK0=";
 +  };
 +
 +  propagatedBuildInputs = [
 +    rns
++    lxmf
++    urwid
 +  ];
 +
 +  # Module has no tests
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "LXMF"
++    "nomadnet"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Lightweight Extensible Message Format for Reticulum";
-+    homepage = "https://github.com/markqvist/lxmf";
-+    license = licenses.mit;
++    description = "Off-grid, resilient mesh communication";
++    homepage = "https://github.com/markqvist/NomadNet";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b4a718f56034..712a85b2f7d1 100644
+index 712a85b2f7d1..95448b8a2a06 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4894,6 +4894,8 @@ in {
+@@ -5413,6 +5413,8 @@ in {
  
-   lupupy = callPackage ../development/python-modules/lupupy { };
+   nanoleaf = callPackage ../development/python-modules/nanoleaf { };
  
-+  lxmf= callPackage ../development/python-modules/lxmf { };
++  nomadnet = callPackage ../development/python-modules/nomadnet { };
 +
-   lxml = callPackage ../development/python-modules/lxml {
-     inherit (pkgs) libxml2 libxslt zlib;
+   nanomsg-python = callPackage ../development/python-modules/nanomsg-python {
+     inherit (pkgs) nanomsg;
    };
