@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gremlinpython: 3.5.1 -> 3.6.0
-Date: Sat, 09 Apr 2022 20:46:53 +0000
-Message-ID: <168017.r937176516@nixpkgs.nixlore.dev>
-In-Reply-To: <168017@nixpkgs.nixlore.dev>
-References: <168017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doit: 0.34.2 -> 0.35.0
+Date: Sat, 09 Apr 2022 20:46:54 +0000
+Message-ID: <167899.merged.1649537214@nixpkgs.nixlore.dev>
+In-Reply-To: <167899@nixpkgs.nixlore.dev>
+References: <167899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168017#pullrequestreview-937176516
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167899
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as fba78459dd8f166bb6efa3c760bc4d13b673ff4a.
