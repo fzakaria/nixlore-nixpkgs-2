@@ -1,39 +1,50 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reflex: 0.2.0 -> 0.3.1
-Date: Sat, 09 Apr 2022 14:57:27 +0000
-Message-ID: <168007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reflex: 0.2.0 -> 0.3.1
+Date: Sat, 09 Apr 2022 14:57:28 +0000
+Message-ID: <168007.patch.1d241a70b51a@nixpkgs.nixlore.dev>
+In-Reply-To: <168007@nixpkgs.nixlore.dev>
+References: <168007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168007/commits/1d241a70b51ae122a30a93dbb619a7679e43b7ae
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168007
-base-commit: 7bbf0f0ec9acb2c2f55f2c223a4cffbd16913997
+ pkgs/development/tools/reflex/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/reflex/default.nix b/pkgs/development/tools/reflex/default.nix
+index 86576869a975..c437d93f1013 100644
+--- a/pkgs/development/tools/reflex/default.nix
++++ b/pkgs/development/tools/reflex/default.nix
+@@ -1,19 +1,20 @@
+-{ lib, fetchFromGitHub, buildGoPackage }:
++{ lib, fetchFromGitHub, buildGoModule }:
+ 
+-
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "reflex";
+-  version = "0.2.0";
+-
+-  goPackagePath = "github.com/cespare/reflex";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cespare";
+     repo = "reflex";
+     rev = "v${version}";
+-    sha256 = "0ccwjmf8rjh03hpbmfiy70ai9dhgvb5vp7albffq0cmv2sl69dqr";
++    sha256 = "sha256-/2qVm2xpSFVspA16rkiIw/qckxzXQp/1EGOl0f9KljY=";
+   };
+ 
++  vendorSha256 = "sha256-JCtVYDHbhH2i7tGNK1jvgHCjU6gMMkNhQ2ZnlTeqtmA=";
++
++  ldflags = [ "-s" "-w" ];
++
+   meta = with lib; {
+     description = "A small tool to watch a directory and rerun a command when certain files change";
+     homepage = "https://github.com/cespare/reflex";
