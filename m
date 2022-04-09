@@ -1,25 +1,23 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaru-theme: 22.04.3.1 -> unstable-2022-04-07
-Date: Sat, 09 Apr 2022 12:07:11 +0000
-Message-ID: <167693.rc846623778@nixpkgs.nixlore.dev>
-In-Reply-To: <167693.patch.510dfffd7567@nixpkgs.nixlore.dev>
-References: <167693@nixpkgs.nixlore.dev> <167693.patch.510dfffd7567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wstunnel: fix build
+Date: Sat, 09 Apr 2022 12:08:00 +0000
+Message-ID: <167973.rc846623844@nixpkgs.nixlore.dev>
+In-Reply-To: <167973.rc846615113@nixpkgs.nixlore.dev>
+References: <167973@nixpkgs.nixlore.dev> <167973.rc846615113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167693#discussion_r846623778
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167973#discussion_r846623844
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/yaru/default.nix b/pkgs/data/themes/yaru/default.nix
-> @@ -16,21 +16,18 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "yaru";
-> -  version = "22.04.3.1";
-> +  version = "unstable-04-07-2022"; # 22.04.3.1 is broken
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -296550,7 +296549,7 @@ self: {
+>         platforms = [
+>           "aarch64-darwin" "i686-linux" "x86_64-darwin" "x86_64-linux"
+>         ];
+> -     }) {inherit (pkgs) xgboost;};
+> +     }) {xgboost = null;};
 
-```suggestion
-  version = "unstable-2022-07-04"; # 22.04.3.1 is broken
-```
+Done.
