@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next: 21.11 iteration 9 - 2022-04-07
-Date: Sat, 09 Apr 2022 17:35:36 +0000
-Message-ID: <167647.c1094091958@nixpkgs.nixlore.dev>
-In-Reply-To: <167647@nixpkgs.nixlore.dev>
-References: <167647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-tss: 3.0.3 -> 3.2.0
+Date: Sat, 09 Apr 2022 17:36:32 +0000
+Message-ID: <167940.merged.1649525792@nixpkgs.nixlore.dev>
+In-Reply-To: <167940@nixpkgs.nixlore.dev>
+References: <167940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167647#issuecomment-1094091958
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167940
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] python 3.10 regressed on x86_64-darwin: https://hydra.nixos.org/build/172746473  Though hopefully on 21.11 I don't expect it to be important yet.
+Merged into staging as 816c1c3aa6ae68dbcd170e15e8d23a489e8a64fa.
