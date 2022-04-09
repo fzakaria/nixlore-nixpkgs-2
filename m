@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] routinator: 0.11.0 -> 0.11.1
-Date: Sat, 09 Apr 2022 17:34:24 +0000
-Message-ID: <167998.merged.1649525664@nixpkgs.nixlore.dev>
-In-Reply-To: <167998@nixpkgs.nixlore.dev>
-References: <167998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next: 21.11 iteration 9 - 2022-04-07
+Date: Sat, 09 Apr 2022 17:35:36 +0000
+Message-ID: <167647.c1094091958@nixpkgs.nixlore.dev>
+In-Reply-To: <167647@nixpkgs.nixlore.dev>
+References: <167647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167998
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167647#issuecomment-1094091958
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 296cfb21298aef8de97ed9d54ce37e658ef92ec4.
+- [ ] python 3.10 regressed on x86_64-darwin: https://hydra.nixos.org/build/172746473  Though hopefully on 21.11 I don't expect it to be important yet.
