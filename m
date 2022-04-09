@@ -1,43 +1,147 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kotatogram-desktop-with-webkit: init
-Date: Sat, 09 Apr 2022 21:54:44 +0000
-Message-ID: <168059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kotatogram-desktop-with-webkit: init
+Date: Sat, 09 Apr 2022 21:54:45 +0000
+Message-ID: <168059.patch.dc508e7f5af0@nixpkgs.nixlore.dev>
+In-Reply-To: <168059@nixpkgs.nixlore.dev>
+References: <168059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168059/commits/dc508e7f5af09a01abdb41cdf580cd151ade72f2
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This allows to get maximum from the dlopen-based code and install webkit dependency only when needed and without rebuilds
 
 Tested with https://t.me/ShopBot
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168059
-base-commit: c8a60fed9af4c87d1a4404ad70eb51f75b851300
+ .../telegram/kotatogram-desktop/default.nix   | 21 -----------------
+ .../kotatogram-desktop/with-webkit.nix        | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 25 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/with-webkit.nix
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+index ce5dc0e266e6..f46a918d3c61 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+@@ -7,7 +7,6 @@
+ , ninja
+ , clang
+ , python3
+-, wrapGAppsHook
+ , wrapQtAppsHook
+ , removeReferencesTo
+ , extra-cmake-modules
+@@ -27,7 +26,6 @@
+ , tl-expected
+ , hunspell
+ , glibmm
+-, webkitgtk
+ , jemalloc
+ , rnnoise
+ , abseil-cpp
+@@ -65,7 +63,6 @@
+ , IOSurface
+ , Metal
+ , MetalKit
+-, withWebKit ? false
+ }:
+ 
+ with lib;
+@@ -113,9 +110,6 @@ stdenv.mkDerivation rec {
+       --replace '"libasound.so.2"' '"${alsa-lib}/lib/libasound.so.2"'
+     substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioPulse.cpp \
+       --replace '"libpulse.so.0"' '"${libpulseaudio}/lib/libpulse.so.0"'
+-  '' + optionalString (stdenv.isLinux && withWebKit) ''
+-    substituteInPlace Telegram/lib_webview/webview/platform/linux/webview_linux_webkit_gtk.cpp \
+-      --replace '"libwebkit2gtk-4.0.so.37"' '"${webkitgtk}/lib/libwebkit2gtk-4.0.so.37"'
+   '' + optionalString stdenv.isDarwin ''
+     substituteInPlace Telegram/CMakeLists.txt \
+       --replace 'COMMAND iconutil' 'COMMAND png2icns' \
+@@ -124,10 +118,6 @@ stdenv.mkDerivation rec {
+       --replace "\''${appicon_path}" "\''${appicon_path}/icon_16x16.png \''${appicon_path}/icon_32x32.png \''${appicon_path}/icon_128x128.png \''${appicon_path}/icon_256x256.png \''${appicon_path}/icon_512x512.png"
+   '';
+ 
+-  # We want to run wrapProgram manually (with additional parameters)
+-  dontWrapGApps = stdenv.isLinux;
+-  dontWrapQtApps = stdenv.isLinux && withWebKit;
+-
+   nativeBuildInputs = [
+     pkg-config
+     cmake
+@@ -139,8 +129,6 @@ stdenv.mkDerivation rec {
+     # to build bundled libdispatch
+     clang
+     extra-cmake-modules
+-  ] ++ optionals (stdenv.isLinux && withWebKit) [
+-    wrapGAppsHook
+   ];
+ 
+   buildInputs = [
+@@ -166,8 +154,6 @@ stdenv.mkDerivation rec {
+     glibmm
+     jemalloc
+     wayland
+-  ] ++ optionals (stdenv.isLinux && withWebKit) [
+-    webkitgtk
+   ] ++ optionals stdenv.isDarwin [
+     Cocoa
+     CoreFoundation
+@@ -225,13 +211,6 @@ stdenv.mkDerivation rec {
+     remove-references-to -t ${tg_owt.dev} $out/bin/$binName
+   '';
+ 
+-  postFixup = optionalString (stdenv.isLinux && withWebKit) ''
+-    # We also use gappsWrapperArgs from wrapGAppsHook.
+-    wrapProgram $out/bin/kotatogram-desktop \
+-      "''${gappsWrapperArgs[@]}" \
+-      "''${qtWrapperArgs[@]}"
+-  '';
+-
+   passthru = {
+     inherit tg_owt;
+   };
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/with-webkit.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/with-webkit.nix
+new file mode 100644
+index 000000000000..435268cdf623
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/with-webkit.nix
+@@ -0,0 +1,23 @@
++{ stdenv, lib, kotatogram-desktop, glib-networking, webkitgtk, makeWrapper }:
++
++with lib;
++
++stdenv.mkDerivation {
++  pname = "${kotatogram-desktop.pname}-with-webkit";
++  version = kotatogram-desktop.version;
++  nativeBuildInputs = [ makeWrapper ];
++  dontUnpack = true;
++  installPhase = ''
++    mkdir -p $out
++    cp -r ${kotatogram-desktop}/share $out
++  '';
++  postFixup = ''
++    mkdir -p $out/bin
++    makeWrapper ${kotatogram-desktop}/bin/kotatogram-desktop $out/bin/kotatogram-desktop \
++      --prefix GIO_EXTRA_MODULES : ${glib-networking}/lib/gio/modules \
++      --prefix LD_LIBRARY_PATH : ${makeLibraryPath [ webkitgtk ]}
++  '';
++  meta = kotatogram-desktop.meta // {
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b746e502f249..78aeb1257eca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27058,6 +27058,8 @@ with pkgs;
+     abseil-cpp = abseil-cpp_202111;
+   };
+ 
++  kotatogram-desktop-with-webkit = callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop/with-webkit.nix {};
++
+   kpt = callPackage ../applications/networking/cluster/kpt { };
+ 
+   krane = callPackage ../applications/networking/cluster/krane { };
