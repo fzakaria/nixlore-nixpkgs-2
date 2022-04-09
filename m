@@ -1,58 +1,56 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskell: don't lose packageOverrides for native-bignum and integer-simple
-Date: Sat, 09 Apr 2022 02:29:02 +0000
-Message-ID: <167956.c1093601395@nixpkgs.nixlore.dev>
-In-Reply-To: <167956@nixpkgs.nixlore.dev>
-References: <167956@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 02:35:03 +0000
+Message-ID: <167956.rc846563610@nixpkgs.nixlore.dev>
+In-Reply-To: <167956.patch.1be5cae549b0@nixpkgs.nixlore.dev>
+References: <167956@nixpkgs.nixlore.dev> <167956.patch.1be5cae549b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167956#issuecomment-1093601395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167956#discussion_r846563610
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is a file that can be used to test this change:
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -245,29 +245,43 @@ in {
+> [...]
+> +            ghc = bh.compiler.native-bignum.${name};
+> +            buildHaskellPackages = bh.packages.native-bignum.${name};
+> +            overrides =
+> +              pkgs.lib.composeExtensions
+> +                (oldAttrs.overrides or (_: _: {}))
+> +                (_: _: { integer-gmp = null; });
+> +          })
+> +        );
 
-`test.nix`:
+I refactored this to make it a little easier to see exactly what is going on.
+
+The only non-whitespace change is going from
 
 ```nix
-let
-
-  nixpkgs-src = /some/path/to/your/nixpkgs/repo;
-
-  my-overlay = final: prev: {
-    haskell = prev.haskell // {
-      packageOverrides =
-        final.lib.composeExtensions
-          (prev.haskell.packageOverrides or (_: _: {}))
-          (hfinal: hprev: {
-            my-new-package = hfinal.conduit;
-          });
-    };
-  };
-
-  pkgs = import nixpkgs-src { overlays = [my-overlay]; };
-in
-pkgs.haskell.packages.native-bignum.ghc902.my-new-package
+      overrides = _self : _super : {
+        integer-gmp = null;
+      };
 ```
 
-If you build this with the change from this PR, it successfully builds `conduit` through the `my-new-package` attribute:
+to
 
-```console
-$ nix-build test.nix
-...
-/nix/store/hcd5c14hcx0dw76cbk9xhnbyf0xs9181-conduit-1.3.4.2
+```nix
+            overrides =
+              pkgs.lib.composeExtensions
+                (oldAttrs.overrides or (_: _: {}))
+                (_: _: { integer-gmp = null; });
 ```
 
-However, if you're not using this PR, then you get an error about the `my-new-package` attribute not being able to be found (for instance, with commit d68508397445283e):
+With this change, we make sure to keep any old overrides.
 
-```console
-$ nix-build test.nix
-error: attribute 'my-new-package' missing
+This is important because `package.${name}` is going to refer to one of the Haskell package sets.  For instance:
 
-       at /home/illabout/temp/what012.nix:21:1:
+https://github.com/NixOS/nixpkgs/blob/af5b994d79e53709463ba4ff036f4ac50ebd3951/pkgs/top-level/haskell-packages.nix#L222-L226
 
-           21| pkgs.pkgsStatic.haskellPackages.my-new-package
-             | ^
-```
+You can see that this is defined with `callPackage`, which is defined in that same file:
+
+https://github.com/NixOS/nixpkgs/blob/af5b994d79e53709463ba4ff036f4ac50ebd3951/pkgs/top-level/haskell-packages.nix#L31-L34
+
+`callPackage` specifically defines `overrides` as `packageOverrides`.  The change in this PR makes sure not to lose this.
