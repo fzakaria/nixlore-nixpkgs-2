@@ -1,21 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: Fix segfault in getpwuid when stat fails
-Date: Sat, 09 Apr 2022 06:32:24 +0000
-Message-ID: <167932.r937082611@nixpkgs.nixlore.dev>
-In-Reply-To: <167932@nixpkgs.nixlore.dev>
-References: <167932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pex: 2.1.77 -> 2.1.78
+Date: Sat, 09 Apr 2022 06:33:38 +0000
+Message-ID: <167962.r937082697@nixpkgs.nixlore.dev>
+In-Reply-To: <167962@nixpkgs.nixlore.dev>
+References: <167962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167932#pullrequestreview-937082611
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167962#pullrequestreview-937082697
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The patch is very simple, and it looks good to me in context of the changed function.  (But I lack _real_ understanding of the surrounding code.)
+Change looks good to me.
 
-I'm a bit worried by lack of reaction upstream for months, as far as I can tell, but I still think we should merge (before the next staging iteration starts).
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
