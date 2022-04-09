@@ -1,44 +1,69 @@
-From: "raymens" <raymens@users.noreply.github.com>
+From: "Raymen Scholten" <raymenscholten@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stellar-horizon: init at 2.16.0
-Date: Sat, 09 Apr 2022 12:35:16 +0000
-Message-ID: <167989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] stellar-horizon: init at 2.16.0
+Date: Sat, 09 Apr 2022 12:35:17 +0000
+Message-ID: <167989.patch.42953213e7c4@nixpkgs.nixlore.dev>
+In-Reply-To: <167989@nixpkgs.nixlore.dev>
+References: <167989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167989/commits/42953213e7c4e269d0b7deaa84fdc50889d410b9
 X-GitHub-Login: raymens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add Stellar Horizon as a package. A client facing API for the Stellar (blockchain) ecosystem.
-It's a complementary package to the already available stellar-core package.
-
-Release notes available at: https://github.com/stellar/go/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167989
-base-commit: 980bd6d83e2d4028f0fea35346fbe8d4ced32fa0
+ .../blockchains/stellar-horizon/default.nix   | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/stellar-horizon/default.nix
+
+diff --git a/pkgs/applications/blockchains/stellar-horizon/default.nix b/pkgs/applications/blockchains/stellar-horizon/default.nix
+new file mode 100644
+index 000000000000..4e0810a9c2cc
+--- /dev/null
++++ b/pkgs/applications/blockchains/stellar-horizon/default.nix
+@@ -0,0 +1,44 @@
++#with import <nixpkgs> {};
++
++{ lib, stdenv, buildGoModule, fetchFromGitHub }:
++
++let
++  # A list of binaries to put into separate outputs
++  bins = [
++    "horizon"
++  ];
++
++in buildGoModule rec {
++  pname = "stellar-horizon";
++  version = "2.16.0";
++
++  src = fetchFromGitHub {
++    owner = "stellar";
++    repo = "go";
++    rev = "horizon-v${version}";
++    sha256 = "sha256-5Q2H+z+1JoDeoMTyczJfLul4k/wyB1mv/Q3tICdMaE8=";
++  };
++
++  vendorSha256 = "sha256-Vrfc4nrUjoP2xOXZW1QBBktAQdD1ksCN6Ye86l+Y9Uo=";
++  proxyVendor = true;
++
++  outputs = [ "out" ] ++ bins;
++
++  # Move binaries to separate outputs and symlink them back to $out
++  postInstall = lib.concatStringsSep "\n" (
++    builtins.map (bin: "mkdir -p \$${bin}/bin && mv $out/bin/${bin} \$${bin}/bin/ && ln -s \$${bin}/bin/${bin} $out/bin/") bins
++  );
++
++  ldflags = [ "-X github.com/stellar/go/support/app.version=${version}" ];
++
++  subPackages = [
++    "services/horizon"
++  ];
++
++  meta = with lib; {
++    homepage = "https://stellar.org/";
++    description = "Client facing API server for the Stellar ecosystem.";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ];
++  };
++}
