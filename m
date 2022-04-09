@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: fix cross compilation
-Date: Fri, 08 Apr 2022 21:28:31 +0000
-Message-ID: <165074.merged.1649453311@nixpkgs.nixlore.dev>
-In-Reply-To: <165074@nixpkgs.nixlore.dev>
-References: <165074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] discourse: 2.9.0.beta1 -> 2.9.0.beta3
+Date: Sat, 09 Apr 2022 09:27:16 +0000
+Message-ID: <165481.c1093836999@nixpkgs.nixlore.dev>
+In-Reply-To: <165481@nixpkgs.nixlore.dev>
+References: <165481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165074
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165481#issuecomment-1093836999
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0e1d918c06f3a65340f4c31f6f43a7c8d3194f1b.
+I'll merge this on Monday unless someone objects.
