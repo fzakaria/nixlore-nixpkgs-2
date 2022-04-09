@@ -1,27 +1,33 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jax: 0.3.4 -> 0.3.5
-Date: Sat, 09 Apr 2022 21:28:48 +0000
-Message-ID: <167819.rc846682381@nixpkgs.nixlore.dev>
-In-Reply-To: <167819.rc846450258@nixpkgs.nixlore.dev>
-References: <167819@nixpkgs.nixlore.dev> <167819.rc846450258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] nixos/setup-etc.pl: Cleanup setup-etc.pl
+Date: Sat, 09 Apr 2022 21:28:54 +0000
+Message-ID: <167863.rc846682384@nixpkgs.nixlore.dev>
+In-Reply-To: <167863.rc846126833@nixpkgs.nixlore.dev>
+References: <167863@nixpkgs.nixlore.dev> <167863.rc846126833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167819#discussion_r846682381
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#discussion_r846682384
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
-> @@ -19,16 +19,16 @@ let
+> diff --git a/nixos/modules/system/etc/setup-etc.pl b/nixos/modules/system/etc/setup-etc.pl
+> @@ -1,52 +1,58 @@
 > [...]
->    disabled = pythonOlder "3.7";
 >  
->    src = fetchFromGitHub {
->      owner = "google";
->      repo = pname;
-> -    rev = "jax-v${version}";
-> -    sha256 = "sha256-RZqSJP2vtt8U6nmftV2VzfkMGkkk3100QqsjI7PpQbc=";
-> +    rev = "refs/tags/jax-v${version}";
+>  # Returns 1 if the argument points to the files in /etc/static.  That
+>  # means either argument is a symlink to a file in /etc/static or a
+>  # directory with all children being static.
+> -sub isStatic {
+> -    my $path = shift;
+> +sub is_static {
+> +    my $path = @_;
 
-@samuela I don't know, it's just doing whatever the updateScript wanted, lets ask @jonringer
+Yes to both :) I'm good with using signatures or not.
+
+The signature feature has been stable since 5.24, seems unlikely to change, and is widely used. I wouldn't hesitate using it in production code :-) 
+
+- https://github.com/Perl/perl5/issues/18537 
+
+Using `use experimental qw(signatures);` instead will mute the warning btw.
