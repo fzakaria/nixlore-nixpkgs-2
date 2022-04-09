@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] cudatoolkit: 10.2 -> 11.5
-Date: Sat, 09 Apr 2022 21:24:41 +0000
-Message-ID: <167250.rc846682049@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 21:39:51 +0000
+Message-ID: <167250.rc846683273@nixpkgs.nixlore.dev>
 In-Reply-To: <167250.rc842273193@nixpkgs.nixlore.dev>
 References: <167250@nixpkgs.nixlore.dev> <167250.rc842273193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167250#discussion_r846682049
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167250#discussion_r846683273
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >      homepage = "https://gitlab.com/kalilinux/packages/truecrack";
 > +    broken = cudaSupport;
 
-Just saw this. Thanks for the information. Sorry for not responding earlier. Currently, I'm no longer using NixOS full time, nor am I using Truecrack, so I'm afraid I'm not willing to fix it. I believe building without cuda support works, right? If so, I don't see much of a reason to worry. If someone was using cuda support, I imagine someone would have created an issue.
+👍🏻 @ethancedwards8  No problem, I'm only trying to keep track of what works and what doesn't in nixpkgs when it comes to acceleation.
+
+You also can remove yourself from the maintainer list for the package to stop receiving notifications about it
