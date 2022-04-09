@@ -1,17 +1,19 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LLVM 10,11,12,13,14: add enableZ3 argument
-Date: Thu, 07 Apr 2022 11:35:20 +0000
-Message-ID: <163314.c1091627010@nixpkgs.nixlore.dev>
-In-Reply-To: <163314@nixpkgs.nixlore.dev>
-References: <163314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaysome: init at 1.1.2
+Date: Sat, 09 Apr 2022 10:32:44 +0000
+Message-ID: <163056.c1093875075@nixpkgs.nixlore.dev>
+In-Reply-To: <163056@nixpkgs.nixlore.dev>
+References: <163056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163314#issuecomment-1091627010
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163056#issuecomment-1093875075
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314, done that and I added a TODO to remind us to take care of the edge case later.
+Result of `nixpkgs-review pr 163056` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Let me know if there's anything else I should do and thank you and @symphorien  for the review :-)
+  1 package built:
+
+- swaysome
