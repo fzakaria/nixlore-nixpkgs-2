@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] grpc: override abseil to use same std=c++14 version
-Date: Fri, 08 Apr 2022 23:31:23 +0000
-Message-ID: <167129.c1093476491@nixpkgs.nixlore.dev>
-In-Reply-To: <167129@nixpkgs.nixlore.dev>
-References: <167129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-boxes: fix typelib path
+Date: Sat, 09 Apr 2022 01:43:07 +0000
+Message-ID: <167127.merged.1649468587@nixpkgs.nixlore.dev>
+In-Reply-To: <167127@nixpkgs.nixlore.dev>
+References: <167127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167129#issuecomment-1093476491
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167127
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could NOT find ZLIB (missing: ZLIB_LIBRARY) (found version "1.2.12")
-
-Possibly another zlib cross issue? cc @Mindavi
+Merged into master as f0f33b0cdcb839644f0cc271b8ce2538996e8c32.
