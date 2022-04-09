@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-tools.synadm: 0.33.1 -> 0.34
-Date: Sat, 09 Apr 2022 23:22:33 +0000
-Message-ID: <168066.merged.1649546553@nixpkgs.nixlore.dev>
-In-Reply-To: <168066@nixpkgs.nixlore.dev>
-References: <168066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apsw: 3.37.0-r1 -> 3.38.1-r1
+Date: Sat, 09 Apr 2022 23:25:05 +0000
+Message-ID: <168071.c1094140516@nixpkgs.nixlore.dev>
+In-Reply-To: <168071@nixpkgs.nixlore.dev>
+References: <168071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168066
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168071#issuecomment-1094140516
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 797fdd3859263cf6564d98c466ce8c46be52d87b.
+All of the failures also occur on `master` except `vorta`, which... builds on this branch on my Intel NixOS laptop but fails on this branch on my Arch AMD desktop. Doesn't appear to be related, though.
