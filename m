@@ -1,41 +1,61 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wstunnel: fix build
-Date: Sat, 09 Apr 2022 09:27:06 +0000
-Message-ID: <167973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wstunnel: fix build
+Date: Sat, 09 Apr 2022 09:27:07 +0000
+Message-ID: <167973.patch.5dadb0d98b87@nixpkgs.nixlore.dev>
+In-Reply-To: <167973@nixpkgs.nixlore.dev>
+References: <167973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167973/commits/5dadb0d98b87d903f9c4eecd0b37a34e6c00561e
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The wstunnel package failed to build after the GHC 9.0.2 upgrade #160733.  This PR applies the patch from https://github.com/erebe/wstunnel/pull/107, unbreaks wstunnel, and adds myself as a maintainer.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/167973
-base-commit: 2e8714c5fce5eda820dbc542afbf5a7e3f026aa2
+ pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml  | 1 -
+ .../haskell-modules/configuration-hackage2nix/main.yaml    | 2 ++
+ 3 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 6c9f7499ce33..22bfcf0c8517 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2593,4 +2593,11 @@ self: super: {
+     aeson = self.aeson_1_5_6_0;
+   });
+ 
++  # Support network >= 3.1.2
++  # https://github.com/erebe/wstunnel/pull/107
++  wstunnel = appendPatch (fetchpatch {
++    url = "https://github.com/erebe/wstunnel/pull/107/commits/47c1f62bdec1dbe77088d9e3ceb6d872f922ce34.patch";
++    sha256 = "sha256-fW5bVbAGQxU/gd9zqgVNclwKraBtUjkKDek7L0c4+O0=";
++  }) super.wstunnel;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 31a401ac8cc3..7e21b7e07621 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5595,7 +5595,6 @@ broken-packages:
+   - wsdl
+   - wsedit
+   - wsjtx-udp
+-  - wstunnel
+   - wtk
+   - wumpus-core
+   - wxdirect
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index bdd8a6e71ade..ecdae328277c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -233,6 +233,8 @@ package-maintainers:
+     - total
+     - turtle
+     - typed-spreadsheet
++  gebner:
++    - wstunnel
+   gridaphobe:
+     - located-base
+   jb55:
