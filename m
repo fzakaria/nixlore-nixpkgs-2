@@ -1,26 +1,27 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: refactor update script
-Date: Sat, 09 Apr 2022 22:46:11 +0000
-Message-ID: <167768.c1094136581@nixpkgs.nixlore.dev>
-In-Reply-To: <167768@nixpkgs.nixlore.dev>
-References: <167768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos: shellhub-agent: support more options
+Date: Sat, 09 Apr 2022 22:51:37 +0000
+Message-ID: <167775.rc846688440@nixpkgs.nixlore.dev>
+In-Reply-To: <167775.patch.fcb69a858359@nixpkgs.nixlore.dev>
+References: <167775@nixpkgs.nixlore.dev> <167775.patch.fcb69a858359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167768#issuecomment-1094136581
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167775#discussion_r846688440
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed a lot of duplicate versions printed while I was updating that extensions.json locally, because it didn't contain any extensions for gnome-shell 42, and since each download took about a second for me it was a bit infuriating, so I changed it.
+> diff --git a/nixos/modules/services/networking/shellhub-agent.nix b/nixos/modules/services/networking/shellhub-agent.nix
+> @@ -1,31 +1,39 @@
+> [...]
+>      services.shellhub-agent = {
+>  
+> -      enable = mkOption {
+> -        type = types.bool;
+> -        default = false;
+> +      enable = mkEnableOption ''
+> +        Whether to enable the ShellHub Agent daemon, which allows
+> +        secure remote logins.
 
-I didn't have any numbers to answer your question @piegamesde , so I wrote this handy script which uses the extensions.json as input and counts duplicates in shell_version_map by the version field:
-
-https://gist.github.com/tu-maurice/3d84f3f64981f4a2ce8f2007873710ea
-
-It shows this for my updated local version of the extensions.json
-
-`1833 downloads of which 899 were unwarrented.`
-
-So my answer is: about half.
-(Tbh I expected about 20-30%)
+`mkEnableOption` already adds the "Whether to enable" prefix: https://github.com/NixOS/nixpkgs/blob/master/lib/options.nix#L97.
