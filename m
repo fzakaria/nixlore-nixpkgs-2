@@ -1,22 +1,20 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
-Date: Sat, 09 Apr 2022 22:18:17 +0000
-Message-ID: <167785.c1094133314@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 22:21:23 +0000
+Message-ID: <167785.c1094133760@nixpkgs.nixlore.dev>
 In-Reply-To: <167785@nixpkgs.nixlore.dev>
 References: <167785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1094133314
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1094133760
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The reason this works is because the stable channel uses glibc 2.33, so a good workaround indeed.
+> This can be worked-around by exporting `MOZ_DISABLE_CONTENT_SANDBOX=1`.
 
-.
+Don't roll with this. Please look for one of the two other recommended workarounds instead.
 
-
-> How secure/safe is it?
-
-Yeah, particularly I had security-concerns/questions like @dit7ya when I discovered it.
+- https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1094071798
+- https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1094131737
