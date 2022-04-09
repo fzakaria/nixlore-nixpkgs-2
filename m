@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upwork: 5.6.10.1 -> 5.6.10.7
-Date: Sat, 09 Apr 2022 17:12:39 +0000
-Message-ID: <166881.rc846659376@nixpkgs.nixlore.dev>
-In-Reply-To: <166881.patch.922028139c33@nixpkgs.nixlore.dev>
-References: <166881@nixpkgs.nixlore.dev> <166881.patch.922028139c33@nixpkgs.nixlore.dev>
+Date: Sat, 09 Apr 2022 17:15:12 +0000
+Message-ID: <166881.rc846659602@nixpkgs.nixlore.dev>
+In-Reply-To: <166881.rc846659376@nixpkgs.nixlore.dev>
+References: <166881@nixpkgs.nixlore.dev> <166881.rc846659376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166881#discussion_r846659376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166881#discussion_r846659602
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    ln -s ${openssl.out}/lib/libssl.so $out/lib/upwork/libssl.so.1.0.0
 > +    ln -s ${openssl.out}/lib/libcrypto.so $out/lib/upwork/libcrypto.so.1.0.0
 
-```suggestion
-    ln -s ${lib.getLib openssl}/lib/libssl.so $out/lib/upwork/libssl.so.1.0.0
-    ln -s ${lib.getLib openssl}/lib/libcrypto.so $out/lib/upwork/libcrypto.so.1.0.0
-```
+FYI, the result is exactly the same (`openssl` doesn't seem to have a `lib` output). But in the future if someone implements a `lib` output, this will make it future proof.
+
+`getLib` will try `lib` first, than `out` and finally the default output.
