@@ -1,42 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httpx: 1.2.0 -> 1.2.1
-Date: Sat, 09 Apr 2022 19:21:37 +0000
-Message-ID: <168032.patch.26846a348e53@nixpkgs.nixlore.dev>
-In-Reply-To: <168032@nixpkgs.nixlore.dev>
-References: <168032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octave: 6.4.0 -> 7.1.0
+Date: Sat, 09 Apr 2022 19:25:55 +0000
+Message-ID: <167900.rc846672051@nixpkgs.nixlore.dev>
+In-Reply-To: <167900.rc846670105@nixpkgs.nixlore.dev>
+References: <167900@nixpkgs.nixlore.dev> <167900.rc846670105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168032/commits/26846a348e53fde832072344adda423818c0bdda
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167900#discussion_r846672051
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/httpx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13963,11 +13963,6 @@ with pkgs;
+>      python = python3;
+>      mkDerivation = stdenv.mkDerivation;
+>    };
+> -  octave-jit = callPackage ../development/interpreters/octave {
 
-diff --git a/pkgs/tools/security/httpx/default.nix b/pkgs/tools/security/httpx/default.nix
-index 0d87780cee49..ae36d76c562c 100644
---- a/pkgs/tools/security/httpx/default.nix
-+++ b/pkgs/tools/security/httpx/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "httpx";
--  version = "1.2.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "httpx";
-     rev = "v${version}";
--    sha256 = "sha256-zNK/OBDo6cL0uZHosulusdOviYZMD2TCusE+0Mn330g=";
-+    sha256 = "sha256-yp0mLHpBS23MUVOla7y3Rb2esM5J+Q8mZy1+mgdUtXo=";
-   };
- 
--  vendorSha256 = "sha256-a6Tpz4jPQbtiWt6OyDKy+xbRx6EBwADyqTkvBnyusdQ=";
-+  vendorSha256 = "sha256-udEfjTdRcyjeUWb1d5gRBmoC0H0tl2+oSS7ac+ff5ew=";
- 
-   meta = with lib; {
-     description = "Fast and multi-purpose HTTP toolkit";
+I think the alias is still nice. It will at least document that we tried to have the JIT at some point.
