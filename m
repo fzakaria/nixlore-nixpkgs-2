@@ -1,38 +1,89 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/39] haskellPackages: update stackage and hackage
-Date: Sat, 09 Apr 2022 20:57:53 +0000
-Message-ID: <168049@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/39] haskell: don't lose packageOverrides for native-bignum
+Date: Sat, 09 Apr 2022 20:57:54 +0000
+Message-ID: <168049.patch.49d146101a2a@nixpkgs.nixlore.dev>
+In-Reply-To: <168049@nixpkgs.nixlore.dev>
+References: <168049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168049/commits/49d146101a2a131a86d1a257cb3a3753d8637773
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
-
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
 ---
+ pkgs/top-level/haskell-packages.nix | 60 ++++++++++++++++++-----------
+ 1 file changed, 37 insertions(+), 23 deletions(-)
 
-This is the follow-up to #167612. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/168049
-base-commit: 4c344da29a5b46caadb87df1d194082a190e1199
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index d12542915c7b..9e77eecaed4b 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -245,29 +245,43 @@ in {
+ 
+     # The integer-simple attribute set contains package sets for all the GHC compilers
+     # using integer-simple instead of integer-gmp.
+-    integer-simple = let
+-      integerSimpleGhcNames = pkgs.lib.filter
+-        (name: ! builtins.elem name integerSimpleExcludes)
+-        (pkgs.lib.attrNames packages);
+-    in pkgs.lib.genAttrs integerSimpleGhcNames (name: packages.${name}.override {
+-      ghc = bh.compiler.integer-simple.${name};
+-      buildHaskellPackages = bh.packages.integer-simple.${name};
+-      overrides = _self : _super : {
+-        integer-simple = null;
+-        integer-gmp = null;
+-      };
+-    });
++    integer-simple =
++      let
++        integerSimpleGhcNames = pkgs.lib.filter
++          (name: ! builtins.elem name integerSimpleExcludes)
++          (pkgs.lib.attrNames packages);
++      in
++      pkgs.lib.genAttrs integerSimpleGhcNames
++        (name:
++          packages.${name}.override (oldAttrs: {
++            ghc = bh.compiler.integer-simple.${name};
++            buildHaskellPackages = bh.packages.integer-simple.${name};
++            overrides =
++              pkgs.lib.composeExtensions
++                (oldAttrs.overrides or (_: _: {}))
++                (_: _: {
++                  integer-simple = null;
++                  integer-gmp = null;
++                });
++          })
++        );
+ 
+-    native-bignum = let
+-      nativeBignumGhcNames = pkgs.lib.filter
+-        (name: builtins.elem name nativeBignumIncludes)
+-        (pkgs.lib.attrNames compiler);
+-    in pkgs.lib.genAttrs nativeBignumGhcNames (name: packages.${name}.override {
+-      ghc = bh.compiler.native-bignum.${name};
+-      buildHaskellPackages = bh.packages.native-bignum.${name};
+-      overrides = _self : _super : {
+-        integer-gmp = null;
+-      };
+-    });
++    native-bignum =
++      let
++        nativeBignumGhcNames = pkgs.lib.filter
++          (name: builtins.elem name nativeBignumIncludes)
++          (pkgs.lib.attrNames compiler);
++      in
++      pkgs.lib.genAttrs nativeBignumGhcNames
++        (name:
++          packages.${name}.override (oldAttrs: {
++            ghc = bh.compiler.native-bignum.${name};
++            buildHaskellPackages = bh.packages.native-bignum.${name};
++            overrides =
++              pkgs.lib.composeExtensions
++                (oldAttrs.overrides or (_: _: {}))
++                (_: _: { integer-gmp = null; });
++          })
++        );
+   };
+ }
