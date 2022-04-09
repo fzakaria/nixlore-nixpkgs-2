@@ -1,23 +1,32 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wstunnel: fix build
-Date: Sat, 09 Apr 2022 11:28:56 +0000
-Message-ID: <167973.rc846620368@nixpkgs.nixlore.dev>
-In-Reply-To: <167973.rc846615113@nixpkgs.nixlore.dev>
-References: <167973@nixpkgs.nixlore.dev> <167973.rc846615113@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.pycurl` building failed
+Date: Sat, 09 Apr 2022 11:30:38 +0000
+Message-ID: <167971.c1093940261@nixpkgs.nixlore.dev>
+In-Reply-To: <167971@nixpkgs.nixlore.dev>
+References: <167971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167973#discussion_r846620368
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167971#issuecomment-1093940261
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -296550,7 +296549,7 @@ self: {
->         platforms = [
->           "aarch64-darwin" "i686-linux" "x86_64-darwin" "x86_64-linux"
->         ];
-> -     }) {inherit (pkgs) xgboost;};
-> +     }) {xgboost = null;};
+After bisecting the error, I get this commit to be responsible:
+```
+a4bb1d210d0d5f58feea1872321f56a7b186793a is the first bad commit
+commit a4bb1d210d0d5f58feea1872321f56a7b186793a
+Author: R. Ryantm <ryantm-bot@ryantm.com>
+Date:   Tue Mar 8 08:10:18 2022 +0000
 
-According to git bisect, the regression happened in 1d63f89caaf140ac33f1796dc0aaeb20f4ac4e55 which was PR  #167016.
+    curl: 7.81.0 -> 7.82.0
+
+ pkgs/tools/networking/curl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+bisect run success
+```
+my bisecting commands:
+```
+git bisect start b6966d bcd5c8
+git bisect run nix build .#python39Packages.pycurl
+```
