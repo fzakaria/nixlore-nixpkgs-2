@@ -1,33 +1,26 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] nixos/setup-etc.pl: Cleanup setup-etc.pl
-Date: Sat, 09 Apr 2022 21:28:54 +0000
-Message-ID: <167863.rc846682384@nixpkgs.nixlore.dev>
-In-Reply-To: <167863.rc846126833@nixpkgs.nixlore.dev>
-References: <167863@nixpkgs.nixlore.dev> <167863.rc846126833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.asdf: 2.10.1 -> 2.11.0
+Date: Sat, 09 Apr 2022 21:29:53 +0000
+Message-ID: <168048.c1094127198@nixpkgs.nixlore.dev>
+In-Reply-To: <168048@nixpkgs.nixlore.dev>
+References: <168048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#discussion_r846682384
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168048#issuecomment-1094127198
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/setup-etc.pl b/nixos/modules/system/etc/setup-etc.pl
-> @@ -1,52 +1,58 @@
-> [...]
->  
->  # Returns 1 if the argument points to the files in /etc/static.  That
->  # means either argument is a symlink to a file in /etc/static or a
->  # directory with all children being static.
-> -sub isStatic {
-> -    my $path = shift;
-> +sub is_static {
-> +    my $path = @_;
+Result of `nixpkgs-review pr 168048` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes to both :) I'm good with using signatures or not.
+  8 packages built:
 
-The signature feature has been stable since 5.24, seems unlikely to change, and is widely used. I wouldn't hesitate using it in production code :-) 
-
-- https://github.com/Perl/perl5/issues/18537 
-
-Using `use experimental qw(signatures);` instead will mute the warning btw.
+- python310Packages.asdf
+- python310Packages.asdf-standard
+- python310Packages.asdf-transform-schemas
+- python310Packages.sunpy
+- python39Packages.asdf
+- python39Packages.asdf-standard
+- python39Packages.asdf-transform-schemas
+- python39Packages.sunpy
