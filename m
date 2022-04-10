@@ -1,27 +1,15 @@
-From: "Huy-Ngo" <Huy-Ngo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.bamboo: 0.7.0 -> 0.7.7
-Date: Sun, 10 Apr 2022 08:29:32 +0000
-Message-ID: <167901.rc846739784@nixpkgs.nixlore.dev>
-In-Reply-To: <167901.rc846599455@nixpkgs.nixlore.dev>
-References: <167901@nixpkgs.nixlore.dev> <167901.rc846599455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starboard: 0.14.1 -> 0.15.1
+Date: Sun, 10 Apr 2022 08:58:25 +0000
+Message-ID: <168051.c1094223005@nixpkgs.nixlore.dev>
+In-Reply-To: <168051@nixpkgs.nixlore.dev>
+References: <168051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167901#discussion_r846739784
-X-GitHub-Login: Huy-Ngo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168051#issuecomment-1094223005
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-> @@ -11,16 +12,18 @@
-> [...]
->      rev = "v${version}";
-> -    sha256 = "sha256-WKNDrm8PSU/F8MzpVsJ9oUkbolCxrwbjOZYYNiFr5Qs=";
-> +    sha256 = "1qdkimq4n9bxqjlnd00dggvx09cf4wqwk0kpgj01jd0i6ahggns1";
->    };
->  
->    nativeBuildInputs = [
-> +    glib
-> +    gtk3
-
-Yea, I just moved them there
+Duplicate of #166570 and behind
