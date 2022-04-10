@@ -1,29 +1,18 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/users-group: Add 'homeMode' option.
-Date: Sun, 10 Apr 2022 23:28:18 +0000
-Message-ID: <168168.rc846864013@nixpkgs.nixlore.dev>
-In-Reply-To: <168168.rc846831243@nixpkgs.nixlore.dev>
-References: <168168@nixpkgs.nixlore.dev> <168168.rc846831243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: fix hash mismatch for cuda=10.1 cudnn=7.6.5
+Date: Sun, 10 Apr 2022 23:33:13 +0000
+Message-ID: <168189.c1094410059@nixpkgs.nixlore.dev>
+In-Reply-To: <168189@nixpkgs.nixlore.dev>
+References: <168189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168168#discussion_r846864013
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168189#issuecomment-1094410059
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -139,6 +139,12 @@ let
->          description = "The user's home directory.";
->        };
->  
-> +      homeMode = mkOption {
-> +        type = types.int;
-> +        default = 448;
-> +        description = "The user's home directory mode in numeric format. See chmod(1). Note that chmod's standard octets syntax has to be converted to base 10.  For example the octal number 700 has to be specified as 448.";
+> Huh weird, do you know if upstream changed the file or was this just broken to begin with?
 
-:+1: , a string with some validation might cause less confusion than using decimal, which is unusual for file permissions.
-
-`security.wrappers` pretty much uses "anything chmod can take" - either alphabetical description, or octal (as a string).
-
-https://github.com/NixOS/nixpkgs/blob/715dc137b08213aabbbe0965b78ab938e5d8d3b7/nixos/modules/security/wrappers/default.nix#L12-L20
+Don't know yet. It's not impossible that the hash slipped through in the redist PR.
+I remember seeing some errors regarding old cudnn + cuda 10.1 in hercules before that I never checked
