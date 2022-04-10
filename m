@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Huy-Ngo" <Huy-Ngo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leveldb: fix static building
-Date: Sun, 10 Apr 2022 08:19:25 +0000
-Message-ID: <167958.merged.1649578765@nixpkgs.nixlore.dev>
-In-Reply-To: <167958@nixpkgs.nixlore.dev>
-References: <167958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-engines.bamboo: 0.7.0 -> 0.7.7
+Date: Sun, 10 Apr 2022 08:29:32 +0000
+Message-ID: <167901.rc846739784@nixpkgs.nixlore.dev>
+In-Reply-To: <167901.rc846599455@nixpkgs.nixlore.dev>
+References: <167901@nixpkgs.nixlore.dev> <167901.rc846599455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167958
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167901#discussion_r846739784
+X-GitHub-Login: Huy-Ngo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d4b753a1bcb22fa6ef8351cb03c8c9735641ba2.
+> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
+> @@ -11,16 +12,18 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "sha256-WKNDrm8PSU/F8MzpVsJ9oUkbolCxrwbjOZYYNiFr5Qs=";
+> +    sha256 = "1qdkimq4n9bxqjlnd00dggvx09cf4wqwk0kpgj01jd0i6ahggns1";
+>    };
+>  
+>    nativeBuildInputs = [
+> +    glib
+> +    gtk3
+
+Yea, I just moved them there
