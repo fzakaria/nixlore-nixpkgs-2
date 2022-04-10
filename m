@@ -1,47 +1,27 @@
-From: "Pawel Kruszewski" <kruszewsky@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timeular: 3.9.1 -> 4.7.1
-Date: Sun, 10 Apr 2022 08:11:47 +0000
-Message-ID: <168107.patch.2f99b71368ce@nixpkgs.nixlore.dev>
-In-Reply-To: <168107@nixpkgs.nixlore.dev>
-References: <168107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add espeakup and pyttsx3 packages
+Date: Sun, 10 Apr 2022 08:14:48 +0000
+Message-ID: <168089.rc846736185@nixpkgs.nixlore.dev>
+In-Reply-To: <168089.rc846728329@nixpkgs.nixlore.dev>
+References: <168089@nixpkgs.nixlore.dev> <168089.rc846728329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168107/commits/2f99b71368ce0cb24c1f38a136c24f3de12b34f9
-X-GitHub-Login: ktor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168089#discussion_r846736185
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/timeular/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyttsx3/default.nix b/pkgs/development/python-modules/pyttsx3/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "a585b6d8cffc19bd92db1e0ccbd8aa9c6528dd2baa5a47045d6fed542a44aa19";
+> +    format = "wheel";
+> +    dist = "py3";
+> +    python = "py3";
+> +  };
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/applications/office/timeular/default.nix b/pkgs/applications/office/timeular/default.nix
-index 477ae48b5f4b..50298247d5a5 100644
---- a/pkgs/applications/office/timeular/default.nix
-+++ b/pkgs/applications/office/timeular/default.nix
-@@ -7,13 +7,13 @@
- }:
- 
- let
--  version = "3.9.1";
-+  version = "4.7.1";
-   pname = "timeular";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://s3.amazonaws.com/timeular-desktop-packages/linux/production/Timeular-${version}.AppImage";
--    sha256 = "103hy443p697jdkz6li8s1n6kg1r55jmiw2vbjz12kskf7njg4y4";
-+    sha256 = "sha256:0k8ywbdb41imq10ya9y27zks67a6drjb1h0hn8ycd7a6z6703rjz";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
-@@ -35,7 +35,7 @@ in appimageTools.wrapType2 rec {
-     install -m 444 -D ${appimageContents}/timeular.desktop $out/share/applications/timeular.desktop
-     install -m 444 -D ${appimageContents}/timeular.png $out/share/icons/hicolor/512x512/apps/timeular.png
-     substituteInPlace $out/share/applications/timeular.desktop \
--      --replace 'Exec=AppRun' 'Exec=${pname}'
-+      --replace "Exec=AppRun --no-sandbox %U" "Exec=$out/bin/${pname}"
-   '';
- 
-   meta = with lib; {
+Actually, looks like the comment about `doCheck = false` is still missing.
