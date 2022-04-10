@@ -1,48 +1,50 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/48] perl: use pkgs.zlib instead of bundled zlib
-Date: Sun, 10 Apr 2022 13:37:08 +0000
-Message-ID: <168140.patch.836d4062517b@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/48] python39Packages.twisted: don't overwrite patchPhase, ...
+Date: Sun, 10 Apr 2022 13:37:09 +0000
+Message-ID: <168140.patch.25b43e170f32@nixpkgs.nixlore.dev>
 In-Reply-To: <168140@nixpkgs.nixlore.dev>
 References: <168140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168140/commits/836d4062517b8c44e6cd506c52f8f205040dd3e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168140/commits/25b43e170f32c4fbbc45a434f5a677aec3a8d3a8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1adf502779a0 from PR #167084)
----
- pkgs/development/interpreters/perl/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+...fix path to tests, update homepage away from their tract
 
-diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index f29e61d1105b..81099b967452 100644
---- a/pkgs/development/interpreters/perl/default.nix
-+++ b/pkgs/development/interpreters/perl/default.nix
-@@ -1,6 +1,7 @@
- { config, lib, stdenv, fetchurl, fetchpatch, fetchFromGitHub, pkgs, buildPackages
- , callPackage
- , enableThreading ? true, coreutils, makeWrapper
-+, zlib
- }:
+(cherry picked from commit a8b0e20bc36855504 from PR #165414)
+---
+ pkgs/development/python-modules/twisted/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index 4641e4af4046..e78d06eb7bac 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
  
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -115,6 +116,16 @@ let
-         cf_by="nixpkgs"
-         cf_time="$(date -d "@$SOURCE_DATE_EPOCH")"
-         EOF
-+
-+        # Compress::Raw::Zlib should use our zlib package instead of the one
-+        # included with the distribution
-+        cat > ./cpan/Compress-Raw-Zlib/config.in <<EOF
-+        BUILD_ZLIB   = False
-+        INCLUDE      = ${zlib.dev}/include
-+        LIB          = ${zlib.out}/lib
-+        OLD_ZLIB     = False
-+        GZIP_OS_CODE = AUTO_DETECT
-+        EOF
-       '' + optionalString stdenv.isDarwin ''
-         substituteInPlace hints/darwin.sh --replace "env MACOSX_DEPLOYMENT_TARGET=10.3" ""
-       '' + optionalString (!enableThreading) ''
+   # Patch t.p._inotify to point to libc. Without this,
+   # twisted.python.runtime.platform.supportsINotify() == False
+-  patchPhase = lib.optionalString stdenv.isLinux ''
++  postPatch = lib.optionalString stdenv.isLinux ''
+     substituteInPlace src/twisted/python/_inotify.py --replace \
+       "ctypes.util.find_library(\"c\")" "'${stdenv.glibc.out}/lib/libc.so.6'"
+   '';
+@@ -45,13 +45,13 @@ buildPythonPackage rec {
+   '';
+ 
+   checkPhase = ''
+-    ${python.interpreter} -m unittest discover -s twisted/test
++    ${python.interpreter} -m unittest discover -s src/twisted/test
+   '';
+   # Tests require network
+   doCheck = false;
+ 
+   meta = with lib; {
+-    homepage = "https://twistedmatrix.com/";
++    homepage = "https://github.com/twisted/twisted";
+     description = "Twisted, an event-driven networking engine written in Python";
+     longDescription = ''
+       Twisted is an event-driven networking engine written in Python
