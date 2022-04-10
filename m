@@ -1,15 +1,15 @@
-From: "jonathanfishbein1" <jonathanfishbein1@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector-of-bool.gitflow: init at 1.2.1
-Date: Tue, 05 Apr 2022 20:20:50 +0000
-Message-ID: <155906.c1089291910@nixpkgs.nixlore.dev>
-In-Reply-To: <155906@nixpkgs.nixlore.dev>
-References: <155906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport 21.11] Cachix Agent
+Date: Sun, 10 Apr 2022 12:24:13 +0000
+Message-ID: <155853.merged.1649593453@nixpkgs.nixlore.dev>
+In-Reply-To: <155853@nixpkgs.nixlore.dev>
+References: <155853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155906#issuecomment-1089291910
-X-GitHub-Login: jonathanfishbein1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155853
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what do you think of this PR?
+Merged into release-21.11 as f08d5bd38e5cd0590b636018c5afb1f247ab9230.
