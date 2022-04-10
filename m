@@ -1,41 +1,68 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] audible-cli: Init at 0.1.3
-Date: Sun, 10 Apr 2022 10:58:26 +0000
-Message-ID: <168124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.audible: init at 0.8.1
+Date: Sun, 10 Apr 2022 10:58:27 +0000
+Message-ID: <168124.patch.41ce59ddb9f8@nixpkgs.nixlore.dev>
+In-Reply-To: <168124@nixpkgs.nixlore.dev>
+References: <168124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168124/commits/41ce59ddb9f851a2028a4bfa8a7659291f636ba1
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added the audible package and the audible-cli as new packages
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168124
-base-commit: ddfb78791c95019d3d102d9dcb2631112ca7661f
+ .../python-modules/audible/default.nix        | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/audible/default.nix
+
+diff --git a/pkgs/development/python-modules/audible/default.nix b/pkgs/development/python-modules/audible/default.nix
+new file mode 100644
+index 000000000000..987859fbcdd6
+--- /dev/null
++++ b/pkgs/development/python-modules/audible/default.nix
+@@ -0,0 +1,29 @@
++{ lib, fetchFromGitHub, buildPythonPackage, beautifulsoup4, httpx, pbkdf2, pillow, pyaes, rsa }:
++
++buildPythonPackage rec {
++  pname = "audible";
++  version = "0.8.1";
++
++  src = fetchFromGitHub {
++    owner = "mkb79";
++    repo = "Audible";
++    rev = "v${version}";
++    sha256 = "0fsb5av4s7fvpn0iryl8jj3lwffwlxgbwj46l3fidy0l58nq3b1d";
++  };
++
++  propagatedBuildInputs = [ beautifulsoup4 httpx pbkdf2 pillow pyaes rsa ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace 'httpx>=0.20.*,<=0.22.*' 'httpx'
++  '';
++
++  pythonImportsCheck = [ "audible"];
++
++  meta = with lib; {
++    description = "A(Sync) Interface for internal Audible API written in pure Python";
++    license = licenses.agpl3;
++    homepage = "https://github.com/mkb79/Audible";
++    maintainers = with maintainers; [ jvanbruegge ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b675f9355377..f2ed747664fb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -755,6 +755,8 @@ in {
+ 
+   aubio = callPackage ../development/python-modules/aubio { };
+ 
++  audible = callPackage ../development/python-modules/audible { };
++
+   audio-metadata = callPackage ../development/python-modules/audio-metadata { };
+ 
+   audioread = callPackage ../development/python-modules/audioread { };
