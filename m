@@ -1,31 +1,21 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] curl: patch certificate CN verification
-Date: Sun, 10 Apr 2022 07:06:20 +0000
-Message-ID: <167993.r937215733@nixpkgs.nixlore.dev>
+Date: Sun, 10 Apr 2022 07:10:03 +0000
+Message-ID: <167993.c1094201022@nixpkgs.nixlore.dev>
 In-Reply-To: <167993@nixpkgs.nixlore.dev>
 References: <167993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167993#pullrequestreview-937215733
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167993#issuecomment-1094201022
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I read a little bit about `staging` and `staging-next` but I'm still not sure I fully grasped the consequences of choosing one over the other.. Anyway, for now, I changed this PR to target `staging`.
 
-LGTM.
+Perfect. Targeting `staging` is the right branch for fixes which will cause mass-rebuilds (as seen by the labels...More than 5000 rebuilds for linux alone). 
 
-I've tested `nix build 'github:NixOS/nixpkgs/pull/167993/head#python3Packages.pycurl'`.
+I tested the fix with `nix build github:NixOS/nixpkgs/pull/167993/head#python3Packages.pycurl` as well :+1: 
 
-Couldn't completely test
-```bash
-cd my/clone/of/nixpkgs
-git switch nixos-unstable
-git pull --ff-only
-git cherry-pick 0fad2b34c4e1454ce83ec1486725771273c7c0dc
-sudo nixos-rebuild --upgrade boot -I 'nixpkgs=.'
-```
-yet, as it would (as expected) re-build everything and the kitchen sink locally.
-
-Reviewed-by: das-g <das-g@users.noreply.github.com>
+@SuperSandro2000 I think it can be merged
