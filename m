@@ -1,46 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] release-haskell.nix: build boot ghcjs on Hydra
-Date: Sun, 10 Apr 2022 23:38:41 +0000
-Message-ID: <168195.patch.7ad0327b599c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghcjs: fix build with aeson 2.0
+Date: Sun, 10 Apr 2022 23:38:55 +0000
+Message-ID: <168195.c1094410945@nixpkgs.nixlore.dev>
 In-Reply-To: <168195@nixpkgs.nixlore.dev>
 References: <168195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168195/commits/7ad0327b599c653cd8eecdae6dcb1eb2ceccc29e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168195#issuecomment-1094410945
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By telling Hydra where to look explicitly, it can be instrumented
-to build the boot ghcjs which is only about 300MB. This saves at
-least some time compiling for users and will also provide some
-eval CI automatically.
----
- pkgs/top-level/release-haskell.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 4eb8d040a7da..720b4e7fc330 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -129,7 +129,18 @@ let
-   jobs = recursiveUpdateMany [
-     (mapTestOn {
-       haskellPackages = packagePlatforms pkgs.haskellPackages;
--      haskell.compiler = packagePlatforms pkgs.haskell.compiler;
-+      haskell.compiler = packagePlatforms pkgs.haskell.compiler // (lib.genAttrs [
-+        "ghcjs"
-+        "ghcjs810"
-+      ] (ghcjsName: {
-+        # We can't build ghcjs itself, since it exceeds 3GB (Hydra's output limit) due
-+        # to the size of its bundled libs. We can however save users a bit of compile
-+        # time by building the bootstrap ghcjs on Hydra. For this reason, we overwrite
-+        # the ghcjs attributes in haskell.compiler with a reference to the bootstrap
-+        # ghcjs attribute in their bootstrap package set (exposed via passthru) which
-+        # would otherwise be ignored by Hydra.
-+        bootGhcjs = (packagePlatforms pkgs.haskell.compiler.${ghcjsName}.passthru).bootGhcjs;
-+      }));
- 
-       tests.haskell = packagePlatforms pkgs.tests.haskell;
- 
+@ofborg build haskell.compiler.ghcjs.bootPkgs.ghcjs
