@@ -1,23 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runner: systemd service hardening
-Date: Sat, 09 Apr 2022 21:18:31 +0000
-Message-ID: <163030.r937178314@nixpkgs.nixlore.dev>
-In-Reply-To: <163030@nixpkgs.nixlore.dev>
-References: <163030@nixpkgs.nixlore.dev>
+Subject: Re: Package duplicates xdragon and dragon-drop
+Date: Sun, 10 Apr 2022 09:24:46 +0000
+Message-ID: <162874.closed.1649582686@nixpkgs.nixlore.dev>
+In-Reply-To: <162874@nixpkgs.nixlore.dev>
+References: <162874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163030#pullrequestreview-937178314
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162874
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I also have that in my configuration. Thanks for confirming.
-
-LGTM 👍
-
-@Mic92 you're good with a merge now, right?
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Closed.
