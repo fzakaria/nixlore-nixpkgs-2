@@ -1,39 +1,61 @@
-From: "rgrinberg" <rgrinberg@users.noreply.github.com>
+From: "Rudi Grinberg" <me@rgrinberg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dune-release: 1.5.2 -> 1.6.1
-Date: Sun, 10 Apr 2022 20:05:41 +0000
-Message-ID: <168179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dune-release: 1.5.2 -> 1.6.1
+Date: Sun, 10 Apr 2022 20:05:42 +0000
+Message-ID: <168179.patch.d056df5a6ec4@nixpkgs.nixlore.dev>
+In-Reply-To: <168179@nixpkgs.nixlore.dev>
+References: <168179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168179/commits/d056df5a6ec448215950292a0b8e0ad9c2311dfb
 X-GitHub-Login: rgrinberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168179
-base-commit: 5e16852e537a3212828b3ad8968583a29b062a12
+ .../tools/ocaml/dune-release/default.nix        | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/dune-release/default.nix b/pkgs/development/tools/ocaml/dune-release/default.nix
+index 32ff517178cb..4bcf20e39107 100644
+--- a/pkgs/development/tools/ocaml/dune-release/default.nix
++++ b/pkgs/development/tools/ocaml/dune-release/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildDunePackage, fetchurl, makeWrapper, fetchpatch
++{ lib, buildDunePackage, fetchurl, makeWrapper
+ , curly, fmt, bos, cmdliner, re, rresult, logs, fpath
+ , odoc, opam-format, opam-core, opam-state, yojson, astring
+ , opam, git, findlib, mercurial, bzip2, gnutar, coreutils
+@@ -10,13 +10,13 @@
+ let runtimeInputs = [ opam findlib git mercurial bzip2 gnutar coreutils ];
+ in buildDunePackage rec {
+   pname = "dune-release";
+-  version = "1.5.2";
++  version = "1.6.1";
+ 
+-  minimumOCamlVersion = "4.06";
++  minimumOCamlVersion = "4.08";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocamllabs/${pname}/releases/download/${version}/${pname}-${version}.tbz";
+-    sha256 = "1r6bz1zz1al5y762ws3w98d8bnyi5ipffajgczixacmbrxvp3zgx";
++    sha256 = "sha256-KvYuy0sGzjzVpYiwoI8QXOvrHY31j8ZwNhePFUTOt2M=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -27,15 +27,6 @@ in buildDunePackage rec {
+ 
+   useDune2 = true;
+ 
+-  patches = [
+-    # add missing git config calls to avoid failing due to the lack of a global git config
+-    (fetchpatch {
+-      name = "tests-missing-git-config.patch";
+-      url = "https://github.com/ocamllabs/dune-release/commit/87e7ffe2a9c574620d4e2fc0d79eed8772eab973.patch";
+-      sha256 = "0wrzcpzr54dwrdjdc75mijh78xk4bmsmqs1pci06fb2nf03vbd2k";
+-    })
+-  ];
+-
+   postPatch = ''
+     # remove check for curl in PATH, since curly is patched
+     # to have a fixed path to the binary in nix store
