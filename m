@@ -1,15 +1,22 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/6]_[staging]_linux.stdenv:_gcc=5F10_=E2=86=92_gcc?= =?utf-8?q?=5F11?=
-Date: Sat, 09 Apr 2022 22:29:21 +0000
-Message-ID: <165732.c1094134588@nixpkgs.nixlore.dev>
-In-Reply-To: <165732@nixpkgs.nixlore.dev>
-References: <165732@nixpkgs.nixlore.dev>
+Date: Sun, 10 Apr 2022 08:01:57 +0000
+Message-ID: <165732.rc846734690@nixpkgs.nixlore.dev>
+In-Reply-To: <165732.rc846602319@nixpkgs.nixlore.dev>
+References: <165732@nixpkgs.nixlore.dev> <165732.rc846602319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165732#issuecomment-1094134588
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165732#discussion_r846734690
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After this change we should also update https://github.com/NixOS/nixpkgs/blob/1d63f89caaf140ac33f1796dc0aaeb20f4ac4e55/pkgs/development/compilers/cudatoolkit/versions.toml#L43-L59. cc @NixOS/cuda-maintainers
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12137,6 +12138,7 @@ with pkgs;
+>        num =
+>          if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then 6
+>          else if (stdenv.targetPlatform.isAarch64 && stdenv.isDarwin) then 11
+> +        else if (stdenv.targetPlatform.isx86_64 && stdenv.isLinux) then 11
+
+Hmm, I'll probably leave it this way now and maybe come back once it reaches master.
