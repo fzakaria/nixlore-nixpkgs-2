@@ -1,35 +1,44 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "ethindp" <ethindp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: have powerpc64le use "ppc64le" to follow PEP600
-Date: Sun, 10 Apr 2022 03:18:11 +0000
-Message-ID: <168083.c1094166560@nixpkgs.nixlore.dev>
-In-Reply-To: <168083@nixpkgs.nixlore.dev>
-References: <168083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add espeakup and pyttsx3 packages
+Date: Sun, 10 Apr 2022 03:33:21 +0000
+Message-ID: <168089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168083#issuecomment-1094166560
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168089
+X-GitHub-Login: ethindp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the problem that leads to that error building PyQt5 and stops you from using qutebrowser is that sip generates a wheel name for PyQt5 that pip does not believe is correct. The ultimate problem on PowerPC seems to be that in some situations the architecture is called `ppc64le` and on others it's called `powerpc64le`.
+###### Description of changes
 
-> That's why I checked the behavior on Debian, which is definitely the distribution with the best support for ppc64le. **Debian puts ppc64le in the wheel name.**
+This PR adds two packages:
 
-What do NixOS and Debian (and Fedora, if you can test it easily) print for `python3 -c 'import sysconfig; print(sysconfig.get_config_var("EXT_SUFFIX"), sysconfig.get_platform())'`? That's what Python itself believes its architecture to be, not what pip labels the wheels it will accept. The issue is that those two things are different on NixOS.
+* espeakup: espeakup is a console-based screen reader that bridges the espeak-ng package and the speakup Linux kernel modules, which implement the actual screen reading functionality. The screen reader is minimal: it resides as a kernel module (speakup_soft, or any number of other speech synthesis modules) and, through the module you choose to load, communicates with the given speech synthesis engine. espeakup connects to speakup to provide software-based speech synthesis functionality.
+* pyttsx3: see https://github.com/nateshmbhat/pyttsx3
 
-> They'll probably look at me strangely and ask what this weird "nix" stuff is all about and tell me to just run `./configure` without any options or environment variables, like everybody else does.
+###### Things done
 
-I understand the sentiment, but I'm pretty sure this will give you a Python which calls the architecture `powerpc64le` (and will say such when running the command above). The [manylinux bug report](https://github.com/pypa/manylinux/issues/687#issuecomment-665645798) agrees that `ppc64le` is nonstandard and not intended by the Python developers.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It turns out further in that thread that CentOS/RHEL/Fedora patches their Python to call the architecture `ppc64le` for whatever reason, that this made it into the manylinux wheel names (which are based on the CentOS "ABI") by accident in PEP 600 and its predecessors, and that they regret this mistake and wish to change it back to `powerpc64le` in the future (at least that's how I interpret it). I don't think that change has happened yet, but if it's not too much headache it might be good to test that command I gave you on the Fedora versions mentioned in that comment.
-
-That issue is also where I would post a comment to ask for upstream's opinion, and what the planned future names are for both the architecture as returned by `sysconfig.get_platform()` and as defined in the wheel name, and if the PEP will be updated accordingly. Your patch proposes to change the architecture Python reports itself as to `ppc64le` on NixOS, which disagrees with the Python developers' intent and I think is moving in the wrong direction, although I admit it will cause it to match the wheel name and fix the issue.
-
-> Unfortunately PyQt5 has needed a manylinux wheel since February: #163589
-
-The reason this issue originally occurred on aarch64 is that sip was updated past 5.2.0, which started to build manylinux wheels by default, with an invalid name. However, sip has an option to turn this off. Manylinux wheels are pretty useless with NixOS because a) they refer to libraries by paths only present on a NixOS system, instead of generic paths that would be on many distros, and b) you can't actually do anything with them anyway, they only exist for a few seconds between the package build completing and the wheel being installed in the next phase.
-
-Therefore, I propose that the ultimate solution is to patch sip to not build manylinux wheels by default (or perhaps to forbid building them entirely), and instead build a wheel for the specific system on which it will be installed like it did before, thus sidestepping this problem of the architecture name entirely. It's not clear to me if this works properly under cross-compilation, or if cross-compilation even works properly now (I suspect not).
-
-I can look into creating this patch myself (and will be sure to test it on aarch64 if you create it), but it should be easy for you to check if simply patching `self.manylinux` to `False` [here](https://riverbankcomputing.com/hg/sip/file/tip/sipbuild/project.py#l342) fixes the build. I didn't originally patch sip this way because a) the way it names manylinux wheels was clearly broken and b) I hadn't thought this far through the implications of using manylinux wheels on NixOS. But if they are causing us this much headache and won't be useful in the future, maybe it's good to just avoid them.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168089
+base-commit: 1468e8f52d5de4f35a5563ab6fac1b09613bb508
