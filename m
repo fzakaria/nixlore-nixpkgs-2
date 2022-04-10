@@ -1,15 +1,17 @@
-From: "rembo10" <rembo10@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roundcubePlugins.carddav: v3.0.3 -> v4.3.0
-Date: Sun, 10 Apr 2022 14:10:19 +0000
-Message-ID: <162559.c1094283315@nixpkgs.nixlore.dev>
-In-Reply-To: <162559@nixpkgs.nixlore.dev>
-References: <162559@nixpkgs.nixlore.dev>
+Subject: Re: boost: needsUserConfig setting not compatible with enableStatic on Darwin
+Date: Sun, 10 Apr 2022 19:03:47 +0000
+Message-ID: <162699.c1094349253@nixpkgs.nixlore.dev>
+In-Reply-To: <162699@nixpkgs.nixlore.dev>
+References: <162699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162559#issuecomment-1094283315
-X-GitHub-Login: rembo10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162699#issuecomment-1094349253
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe because it's like a subpackage or something? Is there something i need to do on my end?
+> @kfiz Yes, PR's are welcome
+
+done. #168165
