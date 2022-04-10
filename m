@@ -1,27 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicost: init at 1.1.15
-Date: Sun, 10 Apr 2022 19:20:36 +0000
-Message-ID: <165666.rc846830083@nixpkgs.nixlore.dev>
-In-Reply-To: <165666.patch.4fe96125c92f@nixpkgs.nixlore.dev>
-References: <165666@nixpkgs.nixlore.dev> <165666.patch.4fe96125c92f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcodeAmd, microcodeIntel: fix reproducibility
+Date: Sun, 10 Apr 2022 20:56:50 +0000
+Message-ID: <165895.c1094367806@nixpkgs.nixlore.dev>
+In-Reply-To: <165895@nixpkgs.nixlore.dev>
+References: <165895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165666#discussion_r846830083
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165895#issuecomment-1094367806
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicost/default.nix b/pkgs/applications/science/electronics/kicost/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    XlsxWriter
-> +    tqdm
-> +    requests
-> +    validators
-> +    wxPython_4_1
-> +    colorama
-> +  ];
-> +
+This is the diffoscope output for microcodeAmd before and after this commit:
+```
+--- before/amd-ucode.img
++++ after/amd-ucode.img
+├── file list
+│ @@ -1 +1 @@
+│ --rw-r--r--   1        0        0    47350 2022-03-19 20:39:45.000000 kernel/x86/microcode/AuthenticAMD.bin
+│ +-rw-r--r--   0        0        0    47350 1970-01-01 00:00:01.000000 kernel/x86/microcode/AuthenticAMD.bin
+├── kernel/x86/microcode/AuthenticAMD.bin
+│ @@ -1,2960 +1,2960 @@
+│ -00000000: 444d 4100 0000 0000 4000 0000 200f 6000  DMA.....@... .`.
+[...]
+```
 
-Please try to run the tests https://github.com/hildogjr/KiCost/tree/master/tests
+And microcodeIntel:
+```
+--- before-2/intel-ucode.img
++++ after-2/intel-ucode.img
+├── file list
+│ @@ -1 +1 @@
+│ --rw-r--r--   1        0        0  4669440 2022-03-19 23:09:23.000000 kernel/x86/microcode/GenuineIntel.bin
+│ +-rw-r--r--   0        0        0  4669440 1970-01-01 00:00:01.000000 kernel/x86/microcode/GenuineIntel.bin
+```
+
+cc: @Artturin
