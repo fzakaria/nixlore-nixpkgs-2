@@ -1,35 +1,32 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tests/emacs-daemon: fix failure for unset $DISPLAY
-Date: Sun, 10 Apr 2022 00:21:38 +0000
-Message-ID: <168076.patch.67565c3af898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: 27.2 -> 28.1
+Date: Sun, 10 Apr 2022 00:28:11 +0000
+Message-ID: <168076.c1094148129@nixpkgs.nixlore.dev>
 In-Reply-To: <168076@nixpkgs.nixlore.dev>
 References: <168076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168076/commits/67565c3af8982a4ccfe9d2ffbf9ca48116cc87eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168076#issuecomment-1094148129
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-axelf4 figured[1] out a workaround for fixing a failure due to an unset
-$DISPLAY variable.
+I took a liberty enabling nativecomp by default and deleting (possibly) an unused patch file. 
 
-[1] https://github.com/NixOS/nixpkgs/pull/168076#issuecomment-1098083299
----
- nixos/tests/emacs-daemon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I did not build and test all of the 44 packages that depend on the `emacs` package. I also didn't manage to make `emacs-daemon` test to succeed: it errors out with something like this
+```
+vm-test-run-emacs-daemon> (finished: waiting for success: systemctl --user status emacs.service | grep 'Active: active', in 3.30 seconds)
+vm-test-run-emacs-daemon> machine: must succeed: emacsclient --create-frame $EDITOR >&2 &
+vm-test-run-emacs-daemon> (finished: must succeed: emacsclient --create-frame $EDITOR >&2 &, in 0.02 seconds)
+vm-test-run-emacs-daemon> machine: waiting for emacseditor to appear on screen
+vm-test-run-emacs-daemon> machine: sending monitor command: screendump /build/tmp9p0v4guu/ppm
+vm-test-run-emacs-daemon> machine: waiting for monitor prompt
+vm-test-run-emacs-daemon> (finished: waiting for monitor prompt, in 0.00 seconds)
+vm-test-run-emacs-daemon> (finished: sending monitor command: screendump /build/tmp9p0v4guu/ppm, in 0.00 seconds)
+vm-test-run-emacs-daemon> machine # Waiting for Emacs...
+vm-test-run-emacs-daemon> machine # *ERROR*: Unknown terminal type
+```
+and then just cycles infinitely. Executing the binary and doing some trivial tasks works just fine.
 
-diff --git a/nixos/tests/emacs-daemon.nix b/nixos/tests/emacs-daemon.nix
-index d53031a67f62..310e93e19b0b 100644
---- a/nixos/tests/emacs-daemon.nix
-+++ b/nixos/tests/emacs-daemon.nix
-@@ -33,7 +33,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-       )
- 
-       # connects to the daemon
--      machine.succeed("emacsclient --create-frame $EDITOR >&2 &")
-+      machine.succeed("emacsclient --no-wait --frame-parameters='((display . \"'\"$DISPLAY\"'\"))' --create-frame $EDITOR >&2")
- 
-       # checks that Emacs shows the edited filename
-       machine.wait_for_text("emacseditor")
+Any help would be appreciated.
