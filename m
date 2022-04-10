@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "mofrim" <mofrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cwltool: 3.1.20220221074232 -> 3.1.20220224085855
-Date: Sun, 10 Apr 2022 12:37:54 +0000
-Message-ID: <162300.merged.1649594274@nixpkgs.nixlore.dev>
-In-Reply-To: <162300@nixpkgs.nixlore.dev>
-References: <162300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python updates 2022-03-02
+Date: Sun, 10 Apr 2022 14:51:49 +0000
+Message-ID: <162538.c1094290703@nixpkgs.nixlore.dev>
+In-Reply-To: <162538@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162300
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#issuecomment-1094290703
+X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 973fa1917ce097a6a00169a3a94fac801d318a89.
+hello! after upgrading `python3Packages.ipympl` to v0.8.8 with this merge build of this package fails because it lacks `matplotlib` as buildinput. i already opened a pr (#168148) to this.
