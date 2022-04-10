@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "johanjanssens" <johanjanssens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grocy: 3.2.0 -> 3.3.0
-Date: Sun, 10 Apr 2022 21:42:38 +0000
-Message-ID: <168190.patch.668010302bfb@nixpkgs.nixlore.dev>
-In-Reply-To: <168190@nixpkgs.nixlore.dev>
-References: <168190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.openswoole: init at 4.11.1
+Date: Sun, 10 Apr 2022 21:56:49 +0000
+Message-ID: <168149.rc846848386@nixpkgs.nixlore.dev>
+In-Reply-To: <168149.rc846800159@nixpkgs.nixlore.dev>
+References: <168149@nixpkgs.nixlore.dev> <168149.rc846800159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168190/commits/668010302bfb8bf7dc28da69efaca305b3035dcf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168149#discussion_r846848386
+X-GitHub-Login: johanjanssens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/grocy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/php-packages/openswoole b/pkgs/development/php-packages/openswoole
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Coroutine-based concurrency library and high performance programmatic server for PHP";
+> +    longDescription = "Open Swoole allows you to build high-performance, async multi-tasking webservices and applications using an easy to use Coroutine API.\nOpen Swoole is a complete async solution that has built-in support for async programming via coroutines.\nIt offers a range of multi-threaded I/O modules (HTTP Server, WebSockets, TaskWorkers, Process Pools) out of the box and support for popular PHP clients like PDO for MySQL, and CURL.\nYou can use the sync or async, Coroutine API to write whole applications or create thousands of light weight Coroutines within one Linux process.";
+> +    homepage = "https://www.openswoole.com/";
+> +    license = licenses.asl20;
+> +    maintainers = teams.php.members;
+> +    changelog = "https://pecl.php.net/package/openswoole/${version}";
 
-diff --git a/pkgs/servers/grocy/default.nix b/pkgs/servers/grocy/default.nix
-index bcdd3c97c2a0..059f325adaa2 100644
---- a/pkgs/servers/grocy/default.nix
-+++ b/pkgs/servers/grocy/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "grocy";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   src = fetchurl {
-     url = "https://github.com/grocy/grocy/releases/download/v${version}/grocy_${version}.zip";
--    sha256 = "sha256-UPawutm5MllPYdru+Rpk8UYfHDNcrNYaq4qMbZksouI=";
-+    sha256 = "sha256-y0l0V+cTIfZYtyV8l6kdFW9UzJWb7eQMEocaPo7TLbg=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+Sorry about that, should be done now.
