@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sioyek: init at 1.1.0
-Date: Sun, 10 Apr 2022 11:30:31 +0000
-Message-ID: <167023.rc846764351@nixpkgs.nixlore.dev>
-In-Reply-To: <167023.patch.e420804ed7e2@nixpkgs.nixlore.dev>
-References: <167023@nixpkgs.nixlore.dev> <167023.patch.e420804ed7e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enigma: 1.30-alpha -> 1.30
+Date: Sun, 10 Apr 2022 11:33:52 +0000
+Message-ID: <166951.merged.1649590432@nixpkgs.nixlore.dev>
+In-Reply-To: <166951@nixpkgs.nixlore.dev>
+References: <166951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167023#discussion_r846764351
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166951
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/sioyek/default.nix b/pkgs/applications/misc/sioyek/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  nativeBuildInputs = [ installShellFiles wrapQtAppsHook qmake ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace pdf_viewer_build_config.pro \
-> +      --replace "-lmupdf-threads" "-lfreetype -lgumbo -ljbig2dec -lopenjp2 -ljpeg"
-> +    substituteInPlace pdf_viewer/main.cpp \
-> +      --replace "/usr/share/sioyek" "$out/share" \
-> +      --replace "/etc/sioyek" "$out/etc"
-
-For other reviewers: sioyek apparently also looks at /etc/xdg so this does not prevent global configuration.
+Merged into staging as 5be8702e8b3f445cfe662d39d40b5488a8fc0a30.
