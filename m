@@ -1,15 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 112: bluez-5.62: 1 advisory [8.8]
-Date: Sun, 10 Apr 2022 18:25:42 +0000
-Message-ID: <166619.closed.1649615142@nixpkgs.nixlore.dev>
-In-Reply-To: <166619@nixpkgs.nixlore.dev>
-References: <166619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wolfram-engine: init at 13.0.1
+Date: Sun, 10 Apr 2022 19:18:19 +0000
+Message-ID: <166909.rc846829828@nixpkgs.nixlore.dev>
+In-Reply-To: <166909.rc842759626@nixpkgs.nixlore.dev>
+References: <166909@nixpkgs.nixlore.dev> <166909.rc842759626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166619
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166909#discussion_r846829828
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/science/math/wolfram-engine/notebook.nix b/pkgs/applications/science/math/wolfram-engine/notebook.nix
+> @@ -0,0 +1,9 @@
+> +{ lib, stdenv, writeScriptBin, jupyter, wolfram-for-jupyter-kernel }:
+> +
+> +let
+> +  wolfram-jupyter = jupyter.override { definitions = { wolfram = wolfram-for-jupyter-kernel.definition; }; };
+> +in
+> +  writeScriptBin "wolfram-notebook" ''
+> +    #! ${stdenv.shell}
+
+My bad, we want to use `bashInteractive`.
