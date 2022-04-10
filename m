@@ -1,44 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/systems/inspect.nix: add isPower64
-Date: Sun, 10 Apr 2022 08:56:35 +0000
-Message-ID: <168111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/systems/inspect.nix: add isPower64
+Date: Sun, 10 Apr 2022 08:56:36 +0000
+Message-ID: <168111.patch.81afd541f99a@nixpkgs.nixlore.dev>
+In-Reply-To: <168111@nixpkgs.nixlore.dev>
+References: <168111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168111/commits/81afd541f99a6d1c9aea2ddbad642f8df0db1c18
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This commit adds an `isPower64` predicate to the two existing
+predicates for this architecture (`isPower` and `isPowerPC`).
 
-This commit adds an `isPower64` predicate to the two existing predicates for this architecture (`isPower` and `isPowerPC`).
-
-Note that `isPowerPC` matches only 32-bit machines (see also #168113), whereas `isPower` matches both 64-bit and 32-bit machines.  Prior to this commit there was no single `isXXX` predicate for `powerpc64`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [X] powerpc64le-linux
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note that `isPowerPC` matches only 32-bit machines, whereas `isPower`
+matches both 64-bit and 32-bit machines.  Prior to this commit there
+was no single `isXXX` predicate for `powerpc64le`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168111
-base-commit: 6d4b753a1bcb22fa6ef8351cb03c8c9735641ba2
+ lib/systems/inspect.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index 89cac575c67d..0ebaeba7bd89 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -13,6 +13,7 @@ rec {
+     isx86_64       = { cpu = { family = "x86"; bits = 64; }; };
+     isPowerPC      = { cpu = cpuTypes.powerpc; };
+     isPower        = { cpu = { family = "power"; }; };
++    isPower64      = { cpu = { family = "power"; bits = 64; }; };
+     isx86          = { cpu = { family = "x86"; }; };
+     isAarch32      = { cpu = { family = "arm"; bits = 32; }; };
+     isAarch64      = { cpu = { family = "arm"; bits = 64; }; };
