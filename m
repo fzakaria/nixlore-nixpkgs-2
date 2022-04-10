@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add espeakup and pyttsx3 packages
-Date: Sun, 10 Apr 2022 07:01:30 +0000
-Message-ID: <168089.rc846726326@nixpkgs.nixlore.dev>
+Date: Sun, 10 Apr 2022 07:04:24 +0000
+Message-ID: <168089.rc846726675@nixpkgs.nixlore.dev>
 In-Reply-To: <168089.patch.70a72c0c4980@nixpkgs.nixlore.dev>
 References: <168089@nixpkgs.nixlore.dev> <168089.patch.70a72c0c4980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168089#discussion_r846726326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168089#discussion_r846726675
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/accessibility/espeakup/default.nix b/pkgs/applications/accessibility/espeakup/default.nix
 > @@ -0,0 +1,27 @@
 > [...]
-> +    repo = "espeakup";
-> +    rev = "569e9f5b0edbf427c5b877912ac4f016efd6a492";
-> +    sha256 = "sha256:0lmjwafvfxy07zn18v3dzjwwpnid2xffgvy2dzlwkbns8gb60ds2";
-> +  };
 > +
-> +  PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/system";
+> +  nativeBuildInputs = [ meson ninja pkg-config cmake ];
 > +
-> +  nativeBuildInputs = [ meson ninja pkg-config cmake alsaLib systemd ];
+> +  buildInputs = [ espeak-ng alsaLib systemd ];
+> +
+> +  mesonFlags = [ "-Dman=disabled" ];
+> +
+> +  meta = with lib; {
 
-`alsaLib` is an alias of `alsa-lib` so this will not build with `nixpkgs.config.allowAliases = false;`.
+Missing `meta.platforms` – unlike `python3.pkgs.buildPythonPackage`, `stdenv.mkDerivation` does not set it by default.
