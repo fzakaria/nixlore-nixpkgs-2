@@ -1,17 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kvmtool: init at 2021-12-14
-Date: Sun, 10 Apr 2022 18:22:51 +0000
-Message-ID: <167618.c1094341413@nixpkgs.nixlore.dev>
-In-Reply-To: <167618@nixpkgs.nixlore.dev>
-References: <167618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaru-theme: 22.04.3.1 -> unstable-2022-04-07
+Date: Sun, 10 Apr 2022 18:24:06 +0000
+Message-ID: <167693.merged.1649615046@nixpkgs.nixlore.dev>
+In-Reply-To: <167693@nixpkgs.nixlore.dev>
+References: <167693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167618#issuecomment-1094341413
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167693
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for your thorough attention!
-
-Resolved.
+Merged into master as 2aba5d30805183215704d168085c6c2c34eeaf0b.
