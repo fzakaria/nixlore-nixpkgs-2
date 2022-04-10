@@ -1,32 +1,15 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages: fix hash mismatch
-Date: Sun, 10 Apr 2022 21:36:31 +0000
-Message-ID: <168189.patch.711bd6955c5c@nixpkgs.nixlore.dev>
-In-Reply-To: <168189@nixpkgs.nixlore.dev>
-References: <168189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/strings: optimise hasInfix function
+Date: Sun, 10 Apr 2022 21:38:03 +0000
+Message-ID: <168175.c1094375396@nixpkgs.nixlore.dev>
+In-Reply-To: <168175@nixpkgs.nixlore.dev>
+References: <168175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168189/commits/711bd6955c5c68b4c58e874f92e78652e81ba37f
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168175#issuecomment-1094375396
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... for cuda=10.1 cudnn=7.6.5
----
- pkgs/development/libraries/science/math/cudnn/extension.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/science/math/cudnn/extension.nix b/pkgs/development/libraries/science/math/cudnn/extension.nix
-index 263310f3d7c4..172935fc9794 100644
---- a/pkgs/development/libraries/science/math/cudnn/extension.nix
-+++ b/pkgs/development/libraries/science/math/cudnn/extension.nix
-@@ -49,7 +49,7 @@ final: prev: let
-       rec {
-         fileVersion = "10.1";
-         fullVersion = "7.6.5.32";
--        hash = "sha256-YAJn8squ0v1Y6yFLpmnY6jXzlqfRm5SCLms2+fcIjCA=";
-+        hash = "sha256-fq7IA5osMKsLx1jTA1iHZ2k972v0myJIWiwAvy4TbLM=";
-         url = "${urlPrefix}/v${majorMinorPatch fullVersion}/cudnn-${cudatoolkit.majorVersion}-linux-x64-v${fullVersion}.tgz";
-         supportedCudaVersions = [ "10.1" ];
-       }
+`hasInfix` isn't called with very many different infixes in nixpkgs. might it make sense to use regexes instead of plucking strings apart over and over again?
