@@ -1,26 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Make stage 1 systemd options visible
-Date: Sun, 10 Apr 2022 17:58:20 +0000
-Message-ID: <168161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apache-beam: 2.36.0 -> 2.37.0
+Date: Sun, 10 Apr 2022 18:05:11 +0000
+Message-ID: <168057.c1094338418@nixpkgs.nixlore.dev>
+In-Reply-To: <168057@nixpkgs.nixlore.dev>
+References: <168057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168161
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168057#issuecomment-1094338418
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue to track where we have options that are currently invisible because the initrd is not stable yet:
-- [ ] nixos/modules/services/hardware/udev.nix
-- [ ] nixos/modules/system/boot/systemd/initrd.nix
-- [ ] nixos/modules/tasks/swraid.nix
-- [ ] nixos/modules/tasks/lvm.nix
-
-Warnings to emit:
-
-- [ ] hibernation needs to be explicitly enabled
-- [ ] LVM2 needs to be explicitly enabled
-- [ ] swraid needs to be explicitly enabled
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/168161
+I'll go ahead and merge tomorrow unless anyone objects
