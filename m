@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.astroquery: 0.4.5 -> 0.4.6
-Date: Sun, 10 Apr 2022 02:17:00 +0000
-Message-ID: <168085.patch.2ba10610273a@nixpkgs.nixlore.dev>
-In-Reply-To: <168085@nixpkgs.nixlore.dev>
-References: <168085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtbase: use more than one core to build `qmake`
+Date: Sun, 10 Apr 2022 02:22:39 +0000
+Message-ID: <168086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168085/commits/2ba10610273a4163dbc506eceb4b60c3045f71ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168086
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/astroquery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/astroquery/default.nix b/pkgs/development/python-modules/astroquery/default.nix
-index a022c80b16b9..6c1d39a82b01 100644
---- a/pkgs/development/python-modules/astroquery/default.nix
-+++ b/pkgs/development/python-modules/astroquery/default.nix
-@@ -18,12 +18,12 @@
- 
- buildPythonPackage rec {
-   pname = "astroquery";
--  version = "0.4.5";
-+  version = "0.4.6";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "20002f84b61fb11ceeae408a4cd23b379490e174054ec777f946df8a3f06be1b";
-+    sha256 = "sha256-MHylVMtzSgypoi+G9e/+fkE6+ROuZeFXiXLYR7H+E+4=";
-   };
- 
-   disabled = !isPy3k;
+The qtbase package's `configurePhase` builds the `qmake` tool.  In the current nixpkgs expression it does this single-threadedly, by invoking `make` without a `-j` flag.
+
+Let's thread `NIX_BUILD_CORES` through to `./configure`'s invocation of `make` via the `MAKEFLAGS` variable.
+
+On high-core-count machines the build of `qtbase` is *much* faster with this commit.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux (done)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [X] powerpc64el-linux (done)
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168086
+base-commit: 4b80acb94c8a5d34cb4b450e1679f885699a6c6e
