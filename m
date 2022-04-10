@@ -1,38 +1,15 @@
-From: "Ferdinand Bachmann" <theferdi265@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wl-mirror: 0.9.2 -> 0.10.0
-Date: Sun, 10 Apr 2022 19:55:38 +0000
-Message-ID: <168178.patch.e728cfe252ad@nixpkgs.nixlore.dev>
-In-Reply-To: <168178@nixpkgs.nixlore.dev>
-References: <168178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chamber: 2.10.8 -> 2.10.9
+Date: Sun, 10 Apr 2022 19:57:21 +0000
+Message-ID: <168128.merged.1649620641@nixpkgs.nixlore.dev>
+In-Reply-To: <168128@nixpkgs.nixlore.dev>
+References: <168128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168178/commits/e728cfe252ad1b1a9e4c03f8a33338a3a9fd3c3d
-X-GitHub-Login: Ferdi265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168128
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/wl-mirror/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/wayland/wl-mirror/default.nix b/pkgs/tools/wayland/wl-mirror/default.nix
-index 02c63c55a764..c1d674898297 100644
---- a/pkgs/tools/wayland/wl-mirror/default.nix
-+++ b/pkgs/tools/wayland/wl-mirror/default.nix
-@@ -26,13 +26,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "wl-mirror";
--  version = "0.9.2";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "Ferdi265";
-     repo = "wl-mirror";
-     rev = "v${version}";
--    hash = "sha256-W/8DApyd7KtrOrP7Qj6oPKXxLrVzHDuIMOdg+k5ngr4=";
-+    hash = "sha256-ygzSLbzn4P/BdYbqUDduUGwSbRHeU/OBYOX2uznVy1g=";
-   };
- 
-   patchPhase = ''
+Merged into master as 12ae1fb3af13ba23609c4933d1edd8004a8b856a.
