@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyinfra: 1.7.2 -> 2.0
-Date: Sun, 10 Apr 2022 06:16:03 +0000
-Message-ID: <168099.patch.f1e1a11ae3e2@nixpkgs.nixlore.dev>
-In-Reply-To: <168099@nixpkgs.nixlore.dev>
-References: <168099@nixpkgs.nixlore.dev>
+Subject: Package Request: obs-vkcapture
+Date: Sun, 10 Apr 2022 06:20:24 +0000
+Message-ID: <168100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168099/commits/f1e1a11ae3e28b4da4bd253e8c9d857a01fb987c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168100
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyinfra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
-index fed8628ea2da..dc25d162445f 100644
---- a/pkgs/development/python-modules/pyinfra/default.nix
-+++ b/pkgs/development/python-modules/pyinfra/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyinfra";
--  version = "1.7.2";
-+  version = "2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-qA65l0+E5jVdPghjcX2YiVtdhHRxt4ey28xOedgwHaM=";
-+    sha256 = "sha256-rzVirU697wGehCIc/WwE6Rg9AaYYELXfoe10GMRFHgw=";
-   };
- 
-   propagatedBuildInputs = [
+Vulkan/OpenGL plugin for OBS.
+
+**Metadata**
+
+* homepage URL: https://github.com/nowrep/obs-vkcapture
+* source URL: https://github.com/nowrep/obs-vkcapture
+* license: gpl2
+* platforms: linux
+
+@jb55 @MP2E  @V 
+
+I quickly threw together this:
+
+```nix
+{ config, lib, pkgs, stdenv, fetchFromGitHub, vulkan-headers, ... }:
+let info = lib.importJSON ./version.json;
+in
+  with pkgs;
+  stdenv.mkDerivation {
+    pname = "obs-vkcapture";
+    name = "obs-vkcapture";
+    src = fetchFromGitHub {inherit (info) owner repo rev sha256;};
+
+    nativeBuildInputs = [ cmake gcc vulkan-headers libGL obs-studio vulkan-loader pkg-config];
+  }
+```
+
+
+Edit: Took me a we while to get it working locally,
+
+looks like upstream mentions some issues with 32bit games:
+
+https://github.com/nowrep/obs-vkcapture/issues/36
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168100
