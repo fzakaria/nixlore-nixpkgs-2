@@ -1,41 +1,114 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/users-group: Add 'homeMode' option.
-Date: Sun, 10 Apr 2022 19:15:34 +0000
-Message-ID: <168168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/users-group: Add 'homeMode' option.
+Date: Sun, 10 Apr 2022 19:15:35 +0000
+Message-ID: <168168.patch.9fc01af1cc8f@nixpkgs.nixlore.dev>
+In-Reply-To: <168168@nixpkgs.nixlore.dev>
+References: <168168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168168/commits/9fc01af1cc8f9ffe40bf87b96cbafd1810856ea7
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add `users.users.<name>.homeMode` to specify the permissions of the home directory.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168168
-base-commit: 497a37dcea7feb9f2c44835c0265c69f628f3732
+ nixos/modules/config/update-users-groups.pl |  2 +-
+ nixos/modules/config/users-groups.nix       |  9 ++++++-
+ nixos/tests/all-tests.nix                   |  1 +
+ nixos/tests/user-home-mode.nix              | 27 +++++++++++++++++++++
+ 4 files changed, 37 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/tests/user-home-mode.nix
+
+diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
+index 26ce561013b6..6ceb668a595e 100644
+--- a/nixos/modules/config/update-users-groups.pl
++++ b/nixos/modules/config/update-users-groups.pl
+@@ -226,7 +226,7 @@ foreach my $u (@{$spec->{users}}) {
+     if ($u->{createHome}) {
+         make_path($u->{home}, { mode => 0700 }) if ! -e $u->{home} and ! $is_dry;
+         chown $u->{uid}, $u->{gid}, $u->{home};
+-        chmod 0700, $u->{home};
++        chmod oct($u->{homeMode}), $u->{home};
+     }
+ 
+     if (defined $u->{passwordFile}) {
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index b0f96c754fa5..e9ce9d5e4118 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -139,6 +139,12 @@ let
+         description = "The user's home directory.";
+       };
+ 
++      homeMode = mkOption {
++        type = types.strMatching "[0-7]{1,5}";
++        default = "700";
++        description = "The user's home directory mode in numeric format. See chmod(1).";
++      };
++
+       cryptHomeLuks = mkOption {
+         type = with types; nullOr str;
+         default = null;
+@@ -319,6 +325,7 @@ let
+           group = mkDefault "users";
+           createHome = mkDefault true;
+           home = mkDefault "/home/${config.name}";
++          homeMode = mkDefault "700";
+           useDefaultShell = mkDefault true;
+           isSystemUser = mkDefault false;
+         })
+@@ -430,7 +437,7 @@ let
+     inherit (cfg) mutableUsers;
+     users = mapAttrsToList (_: u:
+       { inherit (u)
+-          name uid group description home createHome isSystemUser
++          name uid group description home homeMode createHome isSystemUser
+           password passwordFile hashedPassword
+           autoSubUidGidRange subUidRanges subGidRanges
+           initialPassword initialHashedPassword;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ffccb6b44660..9e206bfcc640 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -556,6 +556,7 @@ in
+   upnp = handleTest ./upnp.nix {};
+   usbguard = handleTest ./usbguard.nix {};
+   user-activation-scripts = handleTest ./user-activation-scripts.nix {};
++  user-home-mode = handleTest ./user-home-mode.nix {};
+   uwsgi = handleTest ./uwsgi.nix {};
+   v2ray = handleTest ./v2ray.nix {};
+   vault = handleTest ./vault.nix {};
+diff --git a/nixos/tests/user-home-mode.nix b/nixos/tests/user-home-mode.nix
+new file mode 100644
+index 000000000000..1366d102a99b
+--- /dev/null
++++ b/nixos/tests/user-home-mode.nix
+@@ -0,0 +1,27 @@
++import ./make-test-python.nix ({ lib, ... }: {
++  name = "user-home-mode";
++  meta = with lib.maintainers; { maintainers = [ fbeffa ]; };
++
++  nodes.machine = {
++    users.users.alice = {
++      initialPassword = "pass1";
++      isNormalUser = true;
++    };
++    users.users.bob = {
++      initialPassword = "pass2";
++      isNormalUser = true;
++      homeMode = "750";
++    };
++  };
++
++  testScript = ''
++    machine.wait_for_unit("multi-user.target")
++    machine.wait_for_unit("getty@tty1.service")
++    machine.wait_until_tty_matches(1, "login: ")
++    machine.send_chars("alice\n")
++    machine.wait_until_tty_matches(1, "Password: ")
++    machine.send_chars("pass1\n")
++    machine.succeed('[ "$(stat -c %a /home/alice)" == "700" ]')
++    machine.succeed('[ "$(stat -c %a /home/bob)" == "750" ]')
++  '';
++})
