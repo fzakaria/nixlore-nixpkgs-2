@@ -1,47 +1,92 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xfce4: option to disable xfce4-screensaver
-Date: Sun, 10 Apr 2022 23:42:23 +0000
-Message-ID: <168196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xfce: option to disable xfce4-screensaver
+Date: Sun, 10 Apr 2022 23:42:24 +0000
+Message-ID: <168196.patch.e76aa74c2824@nixpkgs.nixlore.dev>
+In-Reply-To: <168196@nixpkgs.nixlore.dev>
+References: <168196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168196/commits/e76aa74c2824cf0a66a463b67b9b93a2c0cfc046
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
-
-###### Description of changes
-#165873 introduced the xfce4 integrated screensaver/locker but if you use the daemons inside an i3wm session, for example, it can be useful to disable this screensaver to use something like i3lock-colors.
-
-This PR adds the ability to disable the XFCE integrated screensaver/locker.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-- [ ] Disable automatically the option if options like `xss-lock` are enabled
-
-Closes #168188
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168196
-base-commit: 3a1ad97bbe28535dece0b120fa6980a9a51a49f8
+ .../manual/from_md/release-notes/rl-2205.section.xml  |  5 ++++-
+ nixos/doc/manual/release-notes/rl-2205.section.md     |  2 +-
+ nixos/modules/services/x11/desktop-managers/xfce.nix  | 11 ++++++++---
+ 3 files changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index ceb9ca53716e..0f03c754bdf8 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -1880,7 +1880,10 @@
+         <para>
+           <literal>services.xserver.desktopManager.xfce</literal> now
+           includes Xfce’s screen locker,
+-          <literal>xfce4-screensaver</literal>.
++          <literal>xfce4-screensaver</literal> that is enabled by
++          default. You can disable it by setting
++          <literal>false</literal> to
++          <link linkend="opt-services.xserver.desktopManager.xfce.enableScreensaver">services.xserver.desktopManager.xfce.enableScreensaver</link>.
+         </para>
+       </listitem>
+       <listitem>
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index ff628d007250..d75c5e15b34a 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -642,7 +642,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+ - xfsprogs was update to version 5.15, which enables inobtcount and bigtime by default on filesystem creation. Support for these features was added in kernel 5.10 and deemed stable in kernel 5.15.
+   If you want to be able to mount XFS filesystems created with this release of xfsprogs on kernel releases older than 5.10, you need to format them with `mkfs.xfs -m bigtime=0 -m inobtcount=0`.
+ 
+-- `services.xserver.desktopManager.xfce` now includes Xfce's screen locker, `xfce4-screensaver`.
++- `services.xserver.desktopManager.xfce` now includes Xfce's screen locker, `xfce4-screensaver` that is enabled by default. You can disable it by setting `false` to [services.xserver.desktopManager.xfce.enableScreensaver](#opt-services.xserver.desktopManager.xfce.enableScreensaver).
+ 
+ - The `hadoop` package has added support for `aarch64-linux` and `aarch64-darwin` as of 3.3.1 ([#158613](https://github.com/NixOS/nixpkgs/pull/158613)).
+ 
+diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
+index 0bb5c1268cac..88b21e59aaa6 100644
+--- a/nixos/modules/services/x11/desktop-managers/xfce.nix
++++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
+@@ -66,6 +66,12 @@ in
+         default = true;
+         description = "Enable the XFWM (default) window manager.";
+       };
++
++      enableScreensaver = mkOption {
++        type = types.bool;
++        default = true;
++        description = "Enable the XFCE screensaver.";
++      };
+     };
+   };
+ 
+@@ -99,7 +105,6 @@ in
+       ristretto
+       xfce4-appfinder
+       xfce4-notifyd
+-      xfce4-screensaver
+       xfce4-screenshooter
+       xfce4-session
+       xfce4-settings
+@@ -123,7 +128,7 @@ in
+       ] ++ optionals (!cfg.noDesktop) [
+         xfce4-panel
+         xfdesktop
+-      ];
++      ] ++ optional cfg.enableScreensaver xfce4-screensaver;
+ 
+     environment.pathsToLink = [
+       "/share/xfce4"
+@@ -169,6 +174,6 @@ in
+       xfce4-notifyd
+     ];
+ 
+-    security.pam.services.xfce4-screensaver.unixAuth = true;
++    security.pam.services.xfce4-screensaver.unixAuth = cfg.enableScreensaver;
+   };
+ }
