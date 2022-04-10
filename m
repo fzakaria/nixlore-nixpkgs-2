@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: add patches for multiple CVEs
-Date: Sun, 10 Apr 2022 12:46:42 +0000
-Message-ID: <165872.c1094266023@nixpkgs.nixlore.dev>
-In-Reply-To: <165872@nixpkgs.nixlore.dev>
-References: <165872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicost: init at 1.1.15
+Date: Sun, 10 Apr 2022 19:20:36 +0000
+Message-ID: <165666.rc846830083@nixpkgs.nixlore.dev>
+In-Reply-To: <165666.patch.4fe96125c92f@nixpkgs.nixlore.dev>
+References: <165666@nixpkgs.nixlore.dev> <165666.patch.4fe96125c92f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165872#issuecomment-1094266023
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165666#discussion_r846830083
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #168133 for `staging-21.11`.
+> diff --git a/pkgs/applications/science/electronics/kicost/default.nix b/pkgs/applications/science/electronics/kicost/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    XlsxWriter
+> +    tqdm
+> +    requests
+> +    validators
+> +    wxPython_4_1
+> +    colorama
+> +  ];
+> +
+
+Please try to run the tests https://github.com/hildogjr/KiCost/tree/master/tests
