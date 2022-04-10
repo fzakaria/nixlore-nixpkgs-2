@@ -1,49 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: update voluptuous override
-Date: Sun, 10 Apr 2022 19:22:22 +0000
-Message-ID: <168170.patch.113bdc14621d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: fix vilfo-api-client override
+Date: Sun, 10 Apr 2022 19:22:23 +0000
+Message-ID: <168170.patch.60bb331d0b8f@nixpkgs.nixlore.dev>
 In-Reply-To: <168170@nixpkgs.nixlore.dev>
 References: <168170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168170/commits/113bdc14621df0ce6ecbefb27511242a0ac61b67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168170/commits/60bb331d0b8f4fcd99cf3f008966dfc5f635bf7c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index ded617b35f6c..dd0f81f2b8d3 100644
+index dd0f81f2b8d3..5ba20c2a1c1f 100644
 --- a/pkgs/servers/home-assistant/default.nix
 +++ b/pkgs/servers/home-assistant/default.nix
-@@ -30,7 +30,6 @@ let
-   defaultOverrides = [
-     # Override the version of some packages pinned in Home Assistant's setup.py and requirements_all.txt
-     (mkOverride "python-slugify" "4.0.1" "sha256-aaUXdm4AwSaOW7/A0BCgqFCN4LGNMK1aH/NX+K5yQnA=")
--    (mkOverride "voluptuous" "0.12.2" "sha256-TbGsUHnbkkmCDUnIkctGYKb4yuNQSRIQq850H6v1ZRM=")
- 
-     # pytest-aiohttp>0.3.0 breaks home-assistant tests
-     (self: super: {
-@@ -139,6 +138,18 @@ let
+@@ -69,7 +69,6 @@ let
        });
      })
  
-+    (self: super: {
-+      voluptuous = super.voluptuous.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.12.2";
-+        src = fetchFromGitHub {
-+          owner = "alecthomas";
-+          repo = "voluptuous";
-+          rev = version;
-+          sha256 = "sha256-wtMsBiesPe34596yGHwUWOqDm6R5T1yuQZ3ChUCxdLA=";
-+        };
-+      });
-+    })
-+
-     # home-assistant-frontend does not exist in python3.pkgs
+-
      (self: super: {
-       home-assistant-frontend = self.callPackage ./frontend.nix { };
+       huawei-lte-api = super.huawei-lte-api.overridePythonAttrs (oldAttrs: rec {
+         version = "1.4.18";
+@@ -119,7 +118,7 @@ let
+         src = fetchFromGitHub {
+           owner = "ManneW";
+           repo = "vilfo-api-client-python";
+-          rev = "v$version}";
++          rev = "v${version}";
+           sha256 = "1gy5gpsg99rcm1cc3m30232za00r9i46sp74zpd12p3vzz1wyyqf";
+         };
+       });
