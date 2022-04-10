@@ -1,15 +1,15 @@
-From: "mofrim" <mofrim@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python updates 2022-03-02
-Date: Sun, 10 Apr 2022 14:51:49 +0000
-Message-ID: <162538.c1094290703@nixpkgs.nixlore.dev>
-In-Reply-To: <162538@nixpkgs.nixlore.dev>
-References: <162538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update mt-st to verision 1.4
+Date: Sun, 10 Apr 2022 15:06:48 +0000
+Message-ID: <162253.c1094293442@nixpkgs.nixlore.dev>
+In-Reply-To: <162253@nixpkgs.nixlore.dev>
+References: <162253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#issuecomment-1094290703
-X-GitHub-Login: mofrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162253#issuecomment-1094293442
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello! after upgrading `python3Packages.ipympl` to v0.8.8 with this merge build of this package fails because it lacks `matplotlib` as buildinput. i already opened a pr (#168148) to this.
+commit/pr should say `mt-st: 1.3 -> 2.4`
