@@ -1,18 +1,82 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openmoji has started taking forever to build.
-Date: Sun, 10 Apr 2022 00:18:46 +0000
-Message-ID: <167869.c1094147035@nixpkgs.nixlore.dev>
-In-Reply-To: <167869@nixpkgs.nixlore.dev>
-References: <167869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.asn1crypto: 1.4.0 -> 1.5.1
+Date: Sun, 10 Apr 2022 00:41:53 +0000
+Message-ID: <168024.c1094149417@nixpkgs.nixlore.dev>
+In-Reply-To: <168024@nixpkgs.nixlore.dev>
+References: <168024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167869#issuecomment-1094147035
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168024#issuecomment-1094149417
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried diffing the logs but they are basically completely different once `scfbuild` starts. In case they are helpful to anyone here are the builds before and after that commit. (The after obviously cuts off after the "infinite loop").
+Result of `nixpkgs-review pr 168024` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[before.log](https://github.com/NixOS/nixpkgs/files/8457969/before.log)
-[after.log](https://github.com/NixOS/nixpkgs/files/8457970/after.log)
+  64 packages built:
+
+- apkleaks
+- certipy
+- datadog-agent
+- datadog-process-agent
+- diffoscope
+- dvc
+- dvc-with-remotes
+- etesync-dav
+- fdroidserver
+- home-assistant-component-tests.asuswrt
+- ledger-autosync
+- python310Packages.aioasuswrt
+- python310Packages.aiosmb
+- python310Packages.androguard
+- python310Packages.asn1crypto
+- python310Packages.asyncssh
+- python310Packages.asysocks
+- python310Packages.certvalidator
+- python310Packages.etesync
+- python310Packages.gplaycli
+- python310Packages.lsassy
+- python310Packages.minikerberos
+- python310Packages.msldap
+- python310Packages.oscrypto
+- python310Packages.pg8000
+- python310Packages.push-receiver
+- python310Packages.pyaxmlparser
+- python310Packages.pypykatz
+- python310Packages.python-pkcs11
+- python310Packages.scmrepo
+- python310Packages.scramp
+- python310Packages.signify
+- python310Packages.snowflake-connector-python
+- python310Packages.snowflake-sqlalchemy
+- python310Packages.testing-common-database
+- python310Packages.testing-postgresql
+- python310Packages.winsspi
+- python39Packages.aioasuswrt
+- python39Packages.aiosmb
+- python39Packages.androguard
+- python39Packages.asn1crypto
+- python39Packages.asyncssh
+- python39Packages.asysocks
+- python39Packages.certvalidator
+- python39Packages.etesync
+- python39Packages.gplaycli
+- python39Packages.lsassy
+- python39Packages.minikerberos
+- python39Packages.msldap
+- python39Packages.oscrypto
+- python39Packages.pg8000
+- python39Packages.push-receiver
+- python39Packages.pyaxmlparser
+- python39Packages.pypykatz
+- python39Packages.python-pkcs11
+- python39Packages.scmrepo
+- python39Packages.scramp
+- python39Packages.signify
+- python39Packages.snowflake-connector-python
+- python39Packages.snowflake-sqlalchemy
+- python39Packages.testing-common-database
+- python39Packages.testing-postgresql
+- python39Packages.winsspi
+- quark-engine
