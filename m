@@ -1,33 +1,15 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix SUNDIALS for macOS M1
-Date: Sun, 10 Apr 2022 06:38:16 +0000
-Message-ID: <166093.c1094195047@nixpkgs.nixlore.dev>
-In-Reply-To: <166093@nixpkgs.nixlore.dev>
-References: <166093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dhcp: 4.4.2-P1 -> 4.4.3 and make client & relay support optional
+Date: Sun, 10 Apr 2022 10:05:29 +0000
+Message-ID: <166456.merged.1649585129@nixpkgs.nixlore.dev>
+In-Reply-To: <166456@nixpkgs.nixlore.dev>
+References: <166456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166093#issuecomment-1094195047
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166456
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166093` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- librsb
-- octave-jit
-
-  1 package failed to build:
-
-- octaveFull
-
-  6 packages built:
-
-- gama
-- minc_widgets
-- octave
-- python310Packages.scikits-odes
-- python39Packages.scikits-odes
-- sundials
+Merged into master as df7337ebb4be987e10635d81485e06f6d2843946.
