@@ -1,43 +1,37 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport 21.11] bluez: 5.62 -> 5.63
-Date: Sun, 10 Apr 2022 16:12:45 +0000
-Message-ID: <168152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez: 5.62 -> 5.63
+Date: Sun, 10 Apr 2022 16:12:46 +0000
+Message-ID: <168152.patch.32d600709a26@nixpkgs.nixlore.dev>
+In-Reply-To: <168152@nixpkgs.nixlore.dev>
+References: <168152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168152/commits/32d600709a266d864fce71b1aceb2a96f3236afc
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backport of  #158482 to fix [CVE-2022-0204](https://nvd.nist.gov/vuln/detail/CVE-2022-0204)
-
-- #166619
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit d0a84bf142896aa5bccec1f27e48f79e27eb3c54)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168152
-base-commit: 9a144814ac4c8539fc99aece33f1c6390c6f8c25
+ pkgs/os-specific/linux/bluez/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+index 2c05a4aa271e..6b20f7766a60 100644
+--- a/pkgs/os-specific/linux/bluez/default.nix
++++ b/pkgs/os-specific/linux/bluez/default.nix
+@@ -21,11 +21,11 @@
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "bluez";
+-  version = "5.62";
++  version = "5.63";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/bluetooth/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-OAkKW3UOF/wI0+UheO2NMlTF9L0sSIMNXBlVuI47wMI=";
++    sha256 = "sha256-k0nhHoFguz1yCDXScSUNinQk02kPUonm22/gfMZsbXY=";
+   };
+ 
+   buildInputs = [
