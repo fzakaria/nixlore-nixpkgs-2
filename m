@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmrig: 6.16.4 -> 6.17.0
-Date: Sun, 10 Apr 2022 05:30:04 +0000
-Message-ID: <168097.patch.60a7272e64c9@nixpkgs.nixlore.dev>
-In-Reply-To: <168097@nixpkgs.nixlore.dev>
-References: <168097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: have powerpc64le use "ppc64le" to follow PEP600
+Date: Sun, 10 Apr 2022 05:31:32 +0000
+Message-ID: <168083.rc846716156@nixpkgs.nixlore.dev>
+In-Reply-To: <168083.patch.7e09e20009fc@nixpkgs.nixlore.dev>
+References: <168083@nixpkgs.nixlore.dev> <168083.patch.7e09e20009fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168097/commits/60a7272e64c90bf1e959a1cf94d9bac0222b76d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168083#discussion_r846716156
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xmrig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -145,7 +145,19 @@ let
+> [...]
+> +      cpu = {
+> +        # According to PEP600, Python's name for the Power PC
+> +        # architecture is "ppc", not "powerpc".  Without the Rosetta
+> +        # Stone below, the PEP600 requirement that "${ARCH} matches
+> +        # the return value from distutils.util.get_platform()" fails.
+> +        # https://peps.python.org/pep-0600/
+> +        powerpc = "ppc";
+> +        powerpcle = "ppc";
 
-diff --git a/pkgs/applications/misc/xmrig/default.nix b/pkgs/applications/misc/xmrig/default.nix
-index e40a0d7e5ade..b771bd7e6212 100644
---- a/pkgs/applications/misc/xmrig/default.nix
-+++ b/pkgs/applications/misc/xmrig/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xmrig";
--  version = "6.16.4";
-+  version = "6.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "xmrig";
-     repo = "xmrig";
-     rev = "v${version}";
--    sha256 = "sha256-hfdKhTUGoVN4DIURO+e3MOSpsL6GWxOV3LItd0nA51Y=";
-+    sha256 = "sha256-K8mN3Wzlay2Qgoo70mu3Bh4lXUXNDpXYt17aNnwWkIc=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Logically I would expect this to be `ppcle`?
