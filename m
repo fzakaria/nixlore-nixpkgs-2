@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-21.11] libtiff: add patches for multiple CVEs
-Date: Sun, 10 Apr 2022 22:57:35 +0000
-Message-ID: <168133.c1094401381@nixpkgs.nixlore.dev>
-In-Reply-To: <168133@nixpkgs.nixlore.dev>
-References: <168133@nixpkgs.nixlore.dev>
+Subject: Regression on master: a 'i686-linux' with features {} is required to build ..., but I am a 'x86_64-linux'
+Date: Sun, 10 Apr 2022 23:07:01 +0000
+Message-ID: <168192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168133#issuecomment-1094401381
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168192
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked #162110 on top of this to aid testing.
+Some packages fail to build on master with an obscure error like:
+
+```
+error: a 'i686-linux' with features {} is required to build '/nix/store/3vkazf8pw0bgaxqa2a9l2rhpa1f7xlwc-libva-minimal-1.8.3.drv', but I am a 'x86_64-linux' with features {benchmark, big-parallel, kvm, nixos-test}
+```
+
+Namely:
+
+1. `a2ps`
+2. `libva-minimal`
+
+Could you give me any hint what should I look at?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168192
