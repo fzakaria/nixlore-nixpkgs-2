@@ -1,23 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ztmr" <ztmr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/stage-1-systemd: Handover between the systemds directly
-Date: Sun, 10 Apr 2022 00:07:41 +0000
-Message-ID: <167168.rc846693776@nixpkgs.nixlore.dev>
-In-Reply-To: <167168.patch.3df2691e6b55@nixpkgs.nixlore.dev>
-References: <167168@nixpkgs.nixlore.dev> <167168.patch.3df2691e6b55@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] yottadb: init at r2.02, nixos/yottadb: init
+Date: Sun, 10 Apr 2022 16:46:41 +0000
+Message-ID: <167220.rc846806246@nixpkgs.nixlore.dev>
+In-Reply-To: <167220.rc846037411@nixpkgs.nixlore.dev>
+References: <167220@nixpkgs.nixlore.dev> <167220.rc846037411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167168#discussion_r846693776
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167220#discussion_r846806246
+X-GitHub-Login: ztmr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-> @@ -367,7 +368,7 @@ in {
->  
->          "/etc/systemd/system.conf".text = ''
->            [Manager]
-> -          DefaultEnvironment=PATH=/bin:/sbin
-> +          DefaultEnvironment=PATH=/bin:/sbin ${optionalString (isBool cfg.emergencyAccess && cfg.emergencyAccess) "SYSTEMD_SULOGIN_FORCE=1"}
+> diff --git a/pkgs/development/yottadb/default.nix b/pkgs/development/yottadb/default.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +  pname = "yottadb";
+> +  version = "r1.34";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "YottaDB";
+> +    repo = "DB/YDB";
+> +    rev = "${version}";
+> +    leaveDotGit = true;
 
-Does this cause stage 2 init to have this environment variable set as well?
+It does not -- git metadata is used to generate version information at build time.
