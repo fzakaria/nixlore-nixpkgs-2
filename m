@@ -1,54 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golint: disable broken tests, normalize version
-Date: Sun, 10 Apr 2022 01:15:18 +0000
-Message-ID: <168081.patch.16e2105e13df@nixpkgs.nixlore.dev>
-In-Reply-To: <168081@nixpkgs.nixlore.dev>
-References: <168081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] (WIP) galaxy-buds-client: init at 4.4.1
+Date: Sun, 10 Apr 2022 01:30:10 +0000
+Message-ID: <168082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168081/commits/16e2105e13df27b93cb7245e40c1898b07e43a10
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168082
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/golint/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+###### Description of changes
+Well, at least it compiles successfully, but I have no idea how to get ``GalaxyBudsClient`` to actually run, dotnet stuff goes waaay over my head.
+So, cc anyone who knows how this works.
 
-diff --git a/pkgs/development/tools/golint/default.nix b/pkgs/development/tools/golint/default.nix
-index aa6ce6c7cda5..4a835067ac81 100644
---- a/pkgs/development/tools/golint/default.nix
-+++ b/pkgs/development/tools/golint/default.nix
-@@ -1,22 +1,27 @@
- { lib, buildGoModule, fetchgit }:
- 
- buildGoModule rec {
--  pname = "lint";
--  version = "20201208-${lib.strings.substring 0 7 rev}";
--  rev = "83fdc39ff7b56453e3793356bcff3070b9b96445";
-+  pname = "golint";
-+  version = "unstable-2020-12-08";
- 
-   # we must allow references to the original `go` package, as golint uses
-   # compiler go/build package to load the packages it's linting.
-   allowGoReference = true;
- 
-   src = fetchgit {
--    inherit rev;
-     url = "https://go.googlesource.com/lint";
-+    rev = "83fdc39ff7b56453e3793356bcff3070b9b96445";
-     sha256 = "sha256-g4Z9PREOxGoN7n/XhutawsITBznJlbz6StXeDYvOQ1c=";
-   };
- 
-   vendorSha256 = "sha256-dPadFoymYu2Uw2AXZfbaBfxsN8IWMuK1TrcknHco3Bo=";
- 
-+  # tests no longer work:
-+  # found packages pkg (4.go) and foo (blank-import-lib.go) in /build/lint-6edffad/testdata
-+  # testdata/errorf-custom.go:9:2: cannot find package "." in:
-+  #         /build/lint-6edffad/vendor/github.com/pkg/errors
-+  doCheck = false;
-+
-   meta = with lib; {
-     homepage = "https://golang.org";
-     description = "Linter for Go source code";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168082
+base-commit: b375d71b1abdf99427cb1faa2c26598e7ae3517a
