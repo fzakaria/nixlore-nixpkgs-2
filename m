@@ -1,33 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moltenvk: 1.1.8 -> 1.1.9
-Date: Sun, 10 Apr 2022 13:40:47 +0000
-Message-ID: <168138.c1094277399@nixpkgs.nixlore.dev>
-In-Reply-To: <168138@nixpkgs.nixlore.dev>
-References: <168138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] staging-next 2022-04-10
+Date: Sun, 10 Apr 2022 13:40:48 +0000
+Message-ID: <168140.c1094277401@nixpkgs.nixlore.dev>
+In-Reply-To: <168140@nixpkgs.nixlore.dev>
+References: <168140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168138#issuecomment-1094277399
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168140#issuecomment-1094277401
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I somehow chose the changes by hand, selecting all corresponding PRs with "security" label and then passing through all the merges in `master..staging` and picking some more.  You can suggest changes to that as well, though we surely don't want to slow this iteration down too much.
 
-  1 package marked as broken and skipped:
-
-- lapce
-
-  6 packages failed to build:
-
-- google-amber
-- libplacebo
-- realesrgan-ncnn-vulkan
-- wgpu-utils
-- wine64Packages.staging
-- wine64Packages.stagingFull
-
-  2 packages built:
-
-- ncnn
-- vulkan-loader
+The powerdns commit got left in `staging-next` by accident; it was intended for the previous iteration but got merged too late.  It could come directly to `master` now, but... now I didn't have sufficient motivation to act on it.
