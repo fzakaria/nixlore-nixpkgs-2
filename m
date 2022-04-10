@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2022-03-31 -> 2022-04-08
-Date: Sun, 10 Apr 2022 20:36:55 +0000
-Message-ID: <168183.patch.47a88c845ac6@nixpkgs.nixlore.dev>
-In-Reply-To: <168183@nixpkgs.nixlore.dev>
-References: <168183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromiumBeta: 101.0.4951.15 -> 101.0.4951.26
+Date: Sun, 10 Apr 2022 20:38:18 +0000
+Message-ID: <168176.merged.1649623098@nixpkgs.nixlore.dev>
+In-Reply-To: <168176@nixpkgs.nixlore.dev>
+References: <168176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168183/commits/47a88c845ac6cd40beb84119d7c7a06ce685a075
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168176
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index cfb1490e3c7f..2a39c61121a0 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2022-03-31";
-+  version = "2022-04-08";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-T7vPDbB330Uv276+oGnEYK1xGpJCMzzZiQXx4uW1kc4=";
-+    sha256 = "sha256-yZ/4ULiNekedF0wUwowq5wcen52NbIsbSzINhKuStzo=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Merged into master as d3dd7c459e6da3869a5c85f5bf513c4d301f4699.
