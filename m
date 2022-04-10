@@ -1,72 +1,65 @@
-From: "astrojhgu" <astrojhgu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: builder ... failed to produce output path for output 'out' when building sytemd service
-Date: Sun, 10 Apr 2022 08:56:47 +0000
-Message-ID: <168112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/systems/inspect.nix: replace isPowerPC with isPower32BigEndian
+Date: Sun, 10 Apr 2022 09:04:24 +0000
+Message-ID: <168113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168112
-X-GitHub-Login: astrojhgu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168113
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
-Failed to run `home-manager switch` after a recent update of unstable channel.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Write the `~/.config/nixpkgs/home.nix` as
-```nix
-{ config, pkgs, lib, ... }:
-{
-  services.syncthing.enable = true;
-}
+Very confusingly, the `isPowerPC` predicate in `lib/systems/inspect.nix` does *not* match `powerpc64le`!
+
+This is because `isPowerPC` is defined as
+
 ```
-2. run `sudo nix-channel --update` (use the unstable channel already)
-3. run `home-manager switch`
-4. the command fails
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-`home-manager switch` should succeed
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-```bash
-$> home-manager switch
-these 5 derivations will be built:
-  /nix/store/f6iwzrkq6rg09dsikacgbsx3d0vbzv7p-syncthing.service.drv
-  /nix/store/s5ifpdjzvgjgk0ar45ji25qmqa2d7p5k-home-manager-files.drv
-  /nix/store/xg49zr9ajsp78sv0ca58b3q8zzxkhg2v-home-manager-path.drv
-  /nix/store/xhlbc1ps2bdsp0bv1n0km42z1587si2y-activation-script.drv
-  /nix/store/rxj2kqdhwppkmym8rk0qgfpyzrs82d2x-home-manager-generation.drv
-building '/nix/store/xg49zr9ajsp78sv0ca58b3q8zzxkhg2v-home-manager-path.drv'...
-building '/nix/store/f6iwzrkq6rg09dsikacgbsx3d0vbzv7p-syncthing.service.drv'...
-error: builder for '/nix/store/f6iwzrkq6rg09dsikacgbsx3d0vbzv7p-syncthing.service.drv' failed to produce output path for output 'out' at '/nix/store/f6iwzrkq6rg09dsikacgbsx3d0vbzv7p-syncthing.service.drv.chroot/nix/store/nl2j77idmwyph3v6mnlz3niqjb9dnajd-syncthing.service'
-error: 1 dependencies of derivation '/nix/store/s5ifpdjzvgjgk0ar45ji25qmqa2d7p5k-home-manager-files.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/rxj2kqdhwppkmym8rk0qgfpyzrs82d2x-home-manager-generation.drv' failed to build
+  isPowerPC      = { cpu = cpuTypes.powerpc; };
 ```
-### Additional context
-Add any other context about the problem here.
-Running `nix-build --verbose /nix/store/f6iwzrkq6rg09dsikacgbsx3d0vbzv7p-syncthing.service.drv` also fails and give the same error message.
 
-### Notify maintainers
+Where `cpuTypes.powerpc` is:
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- sudo nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.32, NixOS, 22.05 (Quokka), 22.05pre366144.bc4b9eef3ce`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixos"`
- - channels(user): `"nixos-21.11"` #<- yes I have different channels for the mult-user and pre-user config. I think this is not the reason of this error
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
+  { bits = 32; significantByte = bigEndian; family = "power"; };
+```
+
+This means that the `isPowerPC` predicate actually only matches the subset of machines marketed under this name which happen to be 32-bit and running in big-endian mode.
+
+This seems like a sharp edge that people could easily cut themselves on.  In fact, that has already happened: in `linux/kernel/common-config.nix` there is a test which will always
+fail:
+
+```
+   (stdenv.hostPlatform.isPowerPC && stdenv.hostPlatform.is64bit) ||
+```
+
+Let's rename the predicate to `isPower32BigEndian` since that's what it really checks.  This predicate is used in only three places: ghc, linux/kernel, and nixos's `iso-image.nix`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [X] powerpc64le-linux
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/168112
+GitHub: https://github.com/NixOS/nixpkgs/pull/168113
+base-commit: 92ef35201bfefa64ab13a0425d6a59faf405343c
