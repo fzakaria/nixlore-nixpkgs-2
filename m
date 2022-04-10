@@ -1,27 +1,36 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add espeakup and pyttsx3 packages
-Date: Sun, 10 Apr 2022 07:17:37 +0000
-Message-ID: <168089.rc846728854@nixpkgs.nixlore.dev>
-In-Reply-To: <168089.patch.7f18336a7b96@nixpkgs.nixlore.dev>
-References: <168089@nixpkgs.nixlore.dev> <168089.patch.7f18336a7b96@nixpkgs.nixlore.dev>
+Subject: Switch ronn to a maintained fork
+Date: Sun, 10 Apr 2022 07:28:37 +0000
+Message-ID: <168103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168089#discussion_r846728854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168103
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyttsx3/default.nix b/pkgs/development/python-modules/pyttsx3/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    dist = "py3";
-> +    python = "py3";
-> +  };
-> +
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "Text to Speech (TTS) library for Python 2 and 3. Works without internet connection or delay. Supports multiple TTS engines, including Sapi5, nsss, and espeak.";
+The [original ronn](https://github.com/rtomayko/ronn) has long been unmaintained. There is [a fork](https://github.com/apjanke/ronn-ng) that introduces new command-line arguments, that are already being used in the wild (e.g. #168089). We might want to switch our package to that fork like [Alpine and Debian already did](https://repology.org/project/ronn/versions).
 
-This is probably too unweildly, I would use something like “Text to Speech library for Python”. Or “Offline Text To Speech synthesis for Python”, which they use on their GitHub. We can always put the rest into `longDescription`.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: ronn
+
+current version: 0.7.3
+desired version: 0.9.0
+
+###### Notify maintainers
+
+maintainers: @nicknovitski @zimbatm
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168103
