@@ -1,15 +1,29 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yaru-theme fails to build
-Date: Sun, 10 Apr 2022 18:24:07 +0000
-Message-ID: <167685.closed.1649615047@nixpkgs.nixlore.dev>
-In-Reply-To: <167685@nixpkgs.nixlore.dev>
-References: <167685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unigine-tropics: init at 1.3
+Date: Sun, 10 Apr 2022 19:00:06 +0000
+Message-ID: <167849.rc846827716@nixpkgs.nixlore.dev>
+In-Reply-To: <167849.patch.e5ca3bbc0a21@nixpkgs.nixlore.dev>
+References: <167849@nixpkgs.nixlore.dev> <167849.patch.e5ca3bbc0a21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167685
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167849#discussion_r846827716
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/graphics/unigine-tropics/default.nix b/pkgs/applications/graphics/unigine-tropics/default.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    exec = "Tropics";
+> +    genericName = "A GPU Stress test tool from the UNIGINE";
+> +    icon = "Tropics";
+> +    desktopName = "Tropics Benchmark";
+> +  };
+> +in
+> +stdenv.mkDerivation
+> +{
+
+```suggestion
+stdenv.mkDerivation {
+```
