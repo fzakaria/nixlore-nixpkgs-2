@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-crt-cpp: 0.17.16 -> 0.17.23
-Date: Sun, 10 Apr 2022 09:27:00 +0000
-Message-ID: <168114.patch.e520389d129c@nixpkgs.nixlore.dev>
-In-Reply-To: <168114@nixpkgs.nixlore.dev>
-References: <168114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: have powerpc64le use "ppc64le" to follow PEP600
+Date: Sun, 10 Apr 2022 09:30:04 +0000
+Message-ID: <168083.rc846747947@nixpkgs.nixlore.dev>
+In-Reply-To: <168083.rc846716156@nixpkgs.nixlore.dev>
+References: <168083@nixpkgs.nixlore.dev> <168083.rc846716156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168114/commits/e520389d129ce8744ddeca382c1f950bab92a5df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168083#discussion_r846747947
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-crt-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -145,7 +145,19 @@ let
+> [...]
+> +      cpu = {
+> +        # According to PEP600, Python's name for the Power PC
+> +        # architecture is "ppc", not "powerpc".  Without the Rosetta
+> +        # Stone below, the PEP600 requirement that "${ARCH} matches
+> +        # the return value from distutils.util.get_platform()" fails.
+> +        # https://peps.python.org/pep-0600/
+> +        powerpc = "ppc";
+> +        powerpcle = "ppc";
 
-diff --git a/pkgs/development/libraries/aws-crt-cpp/default.nix b/pkgs/development/libraries/aws-crt-cpp/default.nix
-index 391ecc26fb86..d8d8b3f4bf36 100644
---- a/pkgs/development/libraries/aws-crt-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-crt-cpp/default.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-crt-cpp";
--  version = "0.17.16";
-+  version = "0.17.23";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     owner = "awslabs";
-     repo = "aws-crt-cpp";
-     rev = "v${version}";
--    sha256 = "sha256-RNcx/Enm1bd/NZOcNosNnYsT9Ot7AMQU7wsg+moT16c=";
-+    sha256 = "sha256-rXEFyyqlNYPwBb3V6tE77Ic/9snwhlhJkXgKnG3aMec=";
-   };
- 
-   patches = [
+Yes indeed, how embarrassing.  I've pushed the fix.
