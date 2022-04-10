@@ -1,40 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/48] gzip: 1.11 -> 1.12
-Date: Sun, 10 Apr 2022 13:36:53 +0000
-Message-ID: <168140.patch.c4d4de89ddac@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/48] Merge master into staging-next
+Date: Sun, 10 Apr 2022 13:36:54 +0000
+Message-ID: <168140.patch.290f13d197a4@nixpkgs.nixlore.dev>
 In-Reply-To: <168140@nixpkgs.nixlore.dev>
 References: <168140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168140/commits/c4d4de89ddac3e11f4c0e4b3c9f6bd074796cbb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168140/commits/290f13d197a478d8bf1bde897361b0c6c0ef7a08
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://savannah.gnu.org/forum/forum.php?forum_id=10157
-https://git.savannah.gnu.org/cgit/gzip.git/commit/?id=dc9740df61e575e8c3148b7bd3c147a81ea00c7c
-
-Fixes: CVE-2022-1271
----
- pkgs/tools/compression/gzip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
-index 8bec5b481c90..bd28ca63e80a 100644
---- a/pkgs/tools/compression/gzip/default.nix
-+++ b/pkgs/tools/compression/gzip/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gzip";
--  version = "1.11";
-+  version = "1.12";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gzip/${pname}-${version}.tar.xz";
--    sha256 = "01vrly90rvc98af6rcmrb3gwv1l6pylasvsdka23dffwizb9b6lv";
-+    sha256 = "sha256-zl4D5Rn2N+H4FAEazjXE+HszwLur7sNbr1+9NHnpGVY=";
-   };
- 
-   outputs = [ "out" "man" "info" ];
+[nixlore: commit 290f13d197a478d8bf1bde897361b0c6c0ef7a08 is a merge and has no patch of its own.]
