@@ -1,41 +1,25 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytibber: 0.22.1 -> 0.22.3
-Date: Sun, 10 Apr 2022 19:30:14 +0000
-Message-ID: <168172.patch.9cd12eecb508@nixpkgs.nixlore.dev>
-In-Reply-To: <168172@nixpkgs.nixlore.dev>
-References: <168172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/users-group: Add 'homeMode' option.
+Date: Sun, 10 Apr 2022 19:31:27 +0000
+Message-ID: <168168.rc846831243@nixpkgs.nixlore.dev>
+In-Reply-To: <168168.patch.311aa6d05d57@nixpkgs.nixlore.dev>
+References: <168168@nixpkgs.nixlore.dev> <168168.patch.311aa6d05d57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168172/commits/9cd12eecb5087e058c6509642525dae9968a16bb
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168168#discussion_r846831243
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Danielhiversen/pyTibber/releases/tag/0.22.3
----
- pkgs/development/python-modules/pytibber/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -139,6 +139,12 @@ let
+>          description = "The user's home directory.";
+>        };
+>  
+> +      homeMode = mkOption {
+> +        type = types.int;
+> +        default = 448;
+> +        description = "The user's home directory mode in numeric format. See chmod(1). Note that chmod's standard octets syntax has to be converted to base 10.  For example the octal number 700 has to be specified as 448.";
 
-diff --git a/pkgs/development/python-modules/pytibber/default.nix b/pkgs/development/python-modules/pytibber/default.nix
-index e2c788f1b3eb..3b2d924695ac 100644
---- a/pkgs/development/python-modules/pytibber/default.nix
-+++ b/pkgs/development/python-modules/pytibber/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytibber";
--  version = "0.22.1";
-+  version = "0.22.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "pyTibber";
-     rev = version;
--    hash = "sha256-kzKY9ixsAkfee5En0IzYl5izeXq3xY/8bc5Kz/qkE7U=";
-+    hash = "sha256-tM8Uu/TpP5a7y+ePFko0bMoZJWG2efYA861Ez8dPeFY=";
-   };
- 
-   propagatedBuildInputs = [
+Just a suggestion. But for convenience, wouldnt it be nice to be able to also specify the mode in octal for easy debugging? Perhaps another option could be made which takes the mode as a string and autofills this one. (again, just a suggestion)
