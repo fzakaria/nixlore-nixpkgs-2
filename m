@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add espeakup and pyttsx3 packages
-Date: Sun, 10 Apr 2022 07:07:57 +0000
-Message-ID: <168089.rc846727013@nixpkgs.nixlore.dev>
-In-Reply-To: <168089.patch.70a72c0c4980@nixpkgs.nixlore.dev>
-References: <168089@nixpkgs.nixlore.dev> <168089.patch.70a72c0c4980@nixpkgs.nixlore.dev>
+Date: Sun, 10 Apr 2022 07:08:44 +0000
+Message-ID: <168089.rc846727192@nixpkgs.nixlore.dev>
+In-Reply-To: <168089.patch.7f18336a7b96@nixpkgs.nixlore.dev>
+References: <168089@nixpkgs.nixlore.dev> <168089.patch.7f18336a7b96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168089#discussion_r846727013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168089#discussion_r846727192
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/accessibility/espeakup/default.nix b/pkgs/applications/accessibility/espeakup/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/python-modules/pyttsx3/default.nix b/pkgs/development/python-modules/pyttsx3/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "espeakup";
-> +  version = "0.90";
-> +  src = fetchFromGitHub {
-> +    owner = "linux-speakup";
-> +    repo = "espeakup";
-> +    rev = "569e9f5b0edbf427c5b877912ac4f016efd6a492";
-> +    sha256 = "sha256:0lmjwafvfxy07zn18v3dzjwwpnid2xffgvy2dzlwkbns8gb60ds2";
+> +python3Packages.buildPythonPackage rec {
+> +  pname = "pyttsx3";
+> +  version = "2.90";
+> +  format = "wheel";
+> +  src = python3Packages.fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "a585b6d8cffc19bd92db1e0ccbd8aa9c6528dd2baa5a47045d6fed542a44aa19";
+> +    format = "wheel";
 
-No need to double the sha256 here.
+You can use `inherit format;` here to avoid repetition.
