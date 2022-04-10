@@ -1,43 +1,99 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moltenvk: 1.1.8 -> 1.1.9
-Date: Sun, 10 Apr 2022 13:34:27 +0000
-Message-ID: <168138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moltenvk: 1.1.8 -> 1.1.9
+Date: Sun, 10 Apr 2022 13:34:28 +0000
+Message-ID: <168138.patch.683e87e2ebb2@nixpkgs.nixlore.dev>
+In-Reply-To: <168138@nixpkgs.nixlore.dev>
+References: <168138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168138/commits/683e87e2ebb23bc873b7f6bbd3a4419341d06181
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update MoltenVK to 1.1.9.
-
-* Changelog: https://github.com/KhronosGroup/MoltenVK/releases/tag/v1.1.9
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168138
-base-commit: 62745b65f4684a4772bd70fdfa09669a9c6af874
+ pkgs/os-specific/darwin/moltenvk/default.nix | 30 ++++++++------------
+ 1 file changed, 12 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/moltenvk/default.nix b/pkgs/os-specific/darwin/moltenvk/default.nix
+index dc7f3f58fd3a..b2bc7e376b5e 100644
+--- a/pkgs/os-specific/darwin/moltenvk/default.nix
++++ b/pkgs/os-specific/darwin/moltenvk/default.nix
+@@ -29,7 +29,7 @@ let
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "MoltenVK";
+-  version = "1.1.8";
++  version = "1.1.9";
+ 
+   buildInputs = [
+     AppKit
+@@ -51,8 +51,8 @@ stdenvNoCC.mkDerivation rec {
+       src = fetchFromGitHub {
+         owner = "KhronosGroup";
+         repo = "glslang";
+-        rev = "90d4bd05cd77ef5782a6779a0fe3d084440dc80d";
+-        hash = "sha256-Q0sk4bPj/skPat1n4GJyuXAlZqpfEn4Td8Bm2IBNUqE=";
++        rev = "9bb8cfffb0eed010e07132282c41d73064a7a609";
++        hash = "sha256-YLn/Mxuk6mXPGtBBgfwky5Nl1TCAW6i2g+AZLzqVz+A=";
+       };
+     })).override {
+       inherit (passthru) spirv-headers spirv-tools;
+@@ -64,27 +64,24 @@ stdenvNoCC.mkDerivation rec {
+       src = fetchFromGitHub {
+         owner = "KhronosGroup";
+         repo = "SPIRV-Cross";
+-        rev = "131278458ea8eebe6a6e9c476fbcf71278726e1a";
+-        hash = "sha256-LrRYDFGv3Zxfy4qRNLwM2OOa8jbcq0ttPxDamCH21xU=";
++        rev = "0d4ce028bf8b8a94d325dc1e1c20446153ba19c4";
++        hash = "sha256-OluTxOEfDIGMdrXhvIifjpMgZBvyh9ofLKxKt0dX5ZU=";
+       };
+     });
+     spirv-headers = spirv-headers.overrideAttrs (_: {
+       src = fetchFromGitHub {
+         owner = "KhronosGroup";
+         repo = "spirv-headers";
+-        rev = "b42ba6d92faf6b4938e6f22ddd186dbdacc98d78";
+-        hash = "sha256-ks9JCj5rj+Xu++7z5RiHDkU3/sFXhcScw8dATfB/ot0";
++        rev = "4995a2f2723c401eb0ea3e10c81298906bf1422b";
++        hash = "sha256-LkIrTFWYvZffLVJJW3152um5LTEsMJEDEsIhBAdhBlk=";
+       };
+     });
+     spirv-tools = (spirv-tools.overrideAttrs (old: {
+       src = fetchFromGitHub {
+         owner = "KhronosGroup";
+         repo = "spirv-tools";
+-        rev = "45dd184c790d6bfc78a5a74a10c37e888b1823fa";
+-        hash = "sha256-DSqZlwfNTbN4fyIrVBKltm5U2U4GthW3L+Ksw4lSVG8=";
+-      };
+-      meta = old.meta // {
+-        platforms = old.meta.platforms ++ lib.platforms.darwin;
++        rev = "eed5c76a57bb965f2e1b56d1dc40b50910b5ec1d";
++        hash = "sha256-2Mr3HbhRslLpRfwHascl7e/UoPijhrij9Bjg3aCiqBM=";
+       };
+     })).override {
+       inherit (passthru) spirv-headers;
+@@ -93,11 +90,8 @@ stdenvNoCC.mkDerivation rec {
+       src = fetchFromGitHub {
+         owner = "KhronosGroup";
+         repo = "Vulkan-Headers";
+-        rev = "1dace16d8044758d32736eb59802d171970e9448";
+-        hash = "sha256-C6YgxWcinI3QumcWmoJaiTAf0u6jSDc8sCIarn2t04k";
+-      };
+-      meta = old.meta // {
+-        platforms = old.meta.platforms ++ lib.platforms.darwin;
++        rev = "76f00ef6cbb1886eb1162d1fa39bee8b51e22ee8";
++        hash = "sha256-FqrcFHsUS8e4ZgZpxVc8nNZWdNltniFmMjyyWVoNc7w=";
+       };
+     });
+   };
+@@ -106,7 +100,7 @@ stdenvNoCC.mkDerivation rec {
+     owner = "KhronosGroup";
+     repo = "MoltenVK";
+     rev = "v${version}";
+-    hash = "sha256-IfTBtA2fM7YN4qaSDUTfsiCXzn+omSV6oroL1ivKiVA=";
++    hash = "sha256-5ie1IGzZqaYbciFnrBJ1/9V0LEuz7JsEOFXXkG3hJzg=";
+   };
+ 
+   patches = [
