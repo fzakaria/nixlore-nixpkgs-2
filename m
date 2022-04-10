@@ -1,41 +1,55 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Xserver exclude packages
-Date: Sun, 10 Apr 2022 23:12:10 +0000
-Message-ID: <168194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/xserver: add excludePackages option
+Date: Sun, 10 Apr 2022 23:12:11 +0000
+Message-ID: <168194.patch.28e936ba64c0@nixpkgs.nixlore.dev>
+In-Reply-To: <168194@nixpkgs.nixlore.dev>
+References: <168194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168194/commits/28e936ba64c015caa1ce1be21ea7c790898ce336
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/167233#issuecomment-1094358447
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+to remove packages environment.systemPackages
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168194
-base-commit: 74f33d9a4a30d29a799843a19228cf66cbcbd67b
+ nixos/modules/services/x11/xserver.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index 0c50d82b23be..2e760e2773d0 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -181,6 +181,13 @@ in
+         '';
+       };
+ 
++      excludePackages = mkOption {
++        default = [];
++        example = literalExpression "[ pkgs.xterm ]";
++        type = types.listOf types.package;
++        description = "Which X11 packages to exclude from the default environment";
++      };
++
+       exportConfiguration = mkOption {
+         type = types.bool;
+         default = false;
+@@ -655,7 +662,7 @@ in
+           ${cfgPath}.source = xorg.xf86inputevdev.out + "/share" + cfgPath;
+         });
+ 
+-    environment.systemPackages =
++    environment.systemPackages = pkgs.gnome.removePackagesByName
+       [ xorg.xorgserver.out
+         xorg.xrandr
+         xorg.xrdb
+@@ -671,7 +678,7 @@ in
+         pkgs.xdg-utils
+         xorg.xf86inputevdev.out # get evdev.4 man page
+         pkgs.nixos-icons # needed for gnome and pantheon about dialog, nixos-manual and maybe more
+-      ]
++      ] config.services.xserver.excludePackages
+       ++ optional (elem "virtualbox" cfg.videoDrivers) xorg.xrefresh;
+ 
+     environment.pathsToLink = [ "/share/X11" ];
