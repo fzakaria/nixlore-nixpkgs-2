@@ -1,41 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/48] audit: fix build for linux-headers-5.17
-Date: Sun, 10 Apr 2022 13:36:40 +0000
-Message-ID: <168140.patch.8cdcda6c9760@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/48] mesa: Fix cross-compilation
+Date: Sun, 10 Apr 2022 13:36:41 +0000
+Message-ID: <168140.patch.3ddd9479c9fb@nixpkgs.nixlore.dev>
 In-Reply-To: <168140@nixpkgs.nixlore.dev>
 References: <168140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168140/commits/8cdcda6c9760e2e6a1a5aa14585645b3d200c0ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168140/commits/3ddd9479c9fb102ea36a5b5f8be6153d1c2908ed
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails as:
-
-    audit_wrap.c:5010:15: error: invalid use of flexible array member
-     5010 |     arg1->buf = (char [])(char *)memcpy(malloc((size)*sizeof(char)), (const char *)(arg2), sizeof(char)*(size));
-          |               ^
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
- pkgs/os-specific/linux/audit/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/mesa/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
-index e9762f44dcdc..6d14a3293fca 100644
---- a/pkgs/os-specific/linux/audit/default.nix
-+++ b/pkgs/os-specific/linux/audit/default.nix
-@@ -69,6 +69,13 @@ stdenv.mkDerivation rec {
-       sha256 = "0qjq41ridyamajz9v9nyplgq7f8nn3fxw375s9sa5a0igsrx9pm0";
-       excludes = [ "ChangeLog" ];
-     })
-+    # Fix pending upstream inclusion for linux-headers-5.17 support:
-+    #  https://github.com/linux-audit/audit-userspace/pull/253
-+    (fetchpatch {
-+      name = "ignore-flexible-array.patch";
-+      url = "https://github.com/linux-audit/audit-userspace/commit/beed138222421a2eb4212d83cb889404bd7efc49.patch";
-+      sha256 = "1hf02zaxv6x0wmn4ca9fj48y2shks7vfna43i1zz58xw9jq7sza0";
-+    })
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index a732fa92e0ea..cb31399ac792 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -159,6 +159,7 @@ self = stdenv.mkDerivation {
+     meson pkg-config ninja
+     intltool bison flex file
+     python3Packages.python python3Packages.Mako
++    jdupes
+   ] ++ lib.optionals (elem "wayland" eglPlatforms) [
+     wayland-scanner
    ];
+@@ -235,7 +236,7 @@ self = stdenv.mkDerivation {
+     done
  
-   postPatch = ''
+     # NAR doesn't support hard links, so convert them to symlinks to save space.
+-    ${jdupes}/bin/jdupes --hard-links --link-soft --recurse "$drivers"
++    jdupes --hard-links --link-soft --recurse "$drivers"
+ 
+     # add RPATH so the drivers can find the moved libgallium and libdricore9
+     # moved here to avoid problems with stripping patchelfed files
