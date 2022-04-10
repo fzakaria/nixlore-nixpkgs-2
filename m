@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modprobe: add boot.initrd.extraModprobeConfig option
-Date: Thu, 17 Mar 2022 12:08:51 +0000
-Message-ID: <145013.c1070845494@nixpkgs.nixlore.dev>
-In-Reply-To: <145013@nixpkgs.nixlore.dev>
-References: <145013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: added ts-node
+Date: Sun, 10 Apr 2022 07:19:10 +0000
+Message-ID: <144802.c1094204166@nixpkgs.nixlore.dev>
+In-Reply-To: <144802@nixpkgs.nixlore.dev>
+References: <144802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145013#issuecomment-1070845494
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144802#issuecomment-1094204166
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created #164584 to revert this PR.
+@happysalada I would like to get this fixed. Do you know how I could add `ts-node` to `node-packages.json` and build it without having to regenerate everything?
