@@ -1,67 +1,48 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/48] libtiff: add patches for multiple CVEs
-Date: Sun, 10 Apr 2022 13:37:07 +0000
-Message-ID: <168140.patch.15d1734496e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/48] perl: use pkgs.zlib instead of bundled zlib
+Date: Sun, 10 Apr 2022 13:37:08 +0000
+Message-ID: <168140.patch.836d4062517b@nixpkgs.nixlore.dev>
 In-Reply-To: <168140@nixpkgs.nixlore.dev>
 References: <168140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168140/commits/15d1734496e8216083c80dea813653a717f6f20f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168140/commits/836d4062517b8c44e6cd506c52f8f205040dd3e6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2022-0891
-CVE-2022-0865
-CVE-2022-0924
-CVE-2022-0907
-CVE-2022-0909
-CVE-2022-0908
-
-(cherry picked from commit 748dfdd1f58ee07395fbf from PR #165872)
+(cherry picked from commit d1adf502779a0 from PR #167084)
 ---
- .../development/libraries/libtiff/default.nix | 30 +++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ pkgs/development/interpreters/perl/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index 190765273409..6b455d992b8c 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -53,6 +53,36 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/libtiff/libtiff/-/commit/561599c99f987dc32ae110370cfdd7df7975586b.patch";
-       sha256 = "0ycirjjc1vigj03kwjb92n6jszsl9p17ccw5hry7lli9gxyyr0an";
-     })
-+    (fetchpatch {
-+      name = "CVE-2022-0891.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/46dc8fcd4d38c3b6f35ab28e532aee80e6f609d6.patch";
-+      sha256 = "1zn2pgsmbrjx3g2bpdggvwwbp6i348mikwlx4ws482h2379vmyj1";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-0865.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/5e18004500cda10d9074bdb6166b054e95b659ed.patch";
-+      sha256 = "131b9ial6avl2agwk31wp2jkrx59955f4r0dikx1jdaywqb7zhd1";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-0924.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/408976c44ef0aad975e0d1b6c6dc80d60f9dc665.patch";
-+      sha256 = "1aqaynp74ijxr3rizvbyz23ncs71pbbcw5src1zv46473sy55s8p";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-0907.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/f2b656e2e64adde07a6cffd5c8e96bd81a850fea.patch";
-+      sha256 = "0nsplq671qx0f35qww9mx27raqp3nvslz8iv7f3hxdgldylmh2vs";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-0909.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/f8d0f9aa1ba04c9ae3bfe869a18141a8b8117ad7.patch";
-+      sha256 = "1plhk6ildl16bp0k3wvzfd4a97hqfqfbbn7vjinsaasf4v0x3q5j";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-0908.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/a95b799f65064e4ba2e2dfc206808f86faf93e85.patch";
-+      sha256 = "0i61kkjaixdn2p933lpma9s6i0772vhxjxxcwyqagw96lmszrcm7";
-+    })
-   ];
+diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+index f29e61d1105b..81099b967452 100644
+--- a/pkgs/development/interpreters/perl/default.nix
++++ b/pkgs/development/interpreters/perl/default.nix
+@@ -1,6 +1,7 @@
+ { config, lib, stdenv, fetchurl, fetchpatch, fetchFromGitHub, pkgs, buildPackages
+ , callPackage
+ , enableThreading ? true, coreutils, makeWrapper
++, zlib
+ }:
  
-   postPatch = ''
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -115,6 +116,16 @@ let
+         cf_by="nixpkgs"
+         cf_time="$(date -d "@$SOURCE_DATE_EPOCH")"
+         EOF
++
++        # Compress::Raw::Zlib should use our zlib package instead of the one
++        # included with the distribution
++        cat > ./cpan/Compress-Raw-Zlib/config.in <<EOF
++        BUILD_ZLIB   = False
++        INCLUDE      = ${zlib.dev}/include
++        LIB          = ${zlib.out}/lib
++        OLD_ZLIB     = False
++        GZIP_OS_CODE = AUTO_DETECT
++        EOF
+       '' + optionalString stdenv.isDarwin ''
+         substituteInPlace hints/darwin.sh --replace "env MACOSX_DEPLOYMENT_TARGET=10.3" ""
+       '' + optionalString (!enableThreading) ''
