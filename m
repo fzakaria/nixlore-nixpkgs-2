@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests formats: fix due to tomlkit output change
-Date: Sun, 10 Apr 2022 13:06:12 +0000
-Message-ID: <168116.merged.1649595972@nixpkgs.nixlore.dev>
-In-Reply-To: <168116@nixpkgs.nixlore.dev>
-References: <168116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage: 0.6.1 -> 0.7.0
+Date: Sun, 10 Apr 2022 13:14:03 +0000
+Message-ID: <168119.merged.1649596443@nixpkgs.nixlore.dev>
+In-Reply-To: <168119@nixpkgs.nixlore.dev>
+References: <168119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168116
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168119
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d23b04495958ec00a60a55d77be9f24922f52ef0.
+Merged into master as 675e964d600d1c0e9c24ddc4562085c0b6474a7a.
