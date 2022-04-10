@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] f1viewer: 2.6.2 -> 2.7.0
-Date: Sun, 10 Apr 2022 20:23:36 +0000
-Message-ID: <168180.patch.c5b017c5d405@nixpkgs.nixlore.dev>
-In-Reply-To: <168180@nixpkgs.nixlore.dev>
-References: <168180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apsw: 3.37.0-r1 -> 3.38.1-r1
+Date: Sun, 10 Apr 2022 20:26:53 +0000
+Message-ID: <168071.c1094362593@nixpkgs.nixlore.dev>
+In-Reply-To: <168071@nixpkgs.nixlore.dev>
+References: <168071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168180/commits/c5b017c5d40589f1fbc87fcaaed5960a45f2ff78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168071#issuecomment-1094362593
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/f1viewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+With this bump, calibre was built successfully again
 
-diff --git a/pkgs/applications/video/f1viewer/default.nix b/pkgs/applications/video/f1viewer/default.nix
-index c241dd8a7458..2620142fb11e 100644
---- a/pkgs/applications/video/f1viewer/default.nix
-+++ b/pkgs/applications/video/f1viewer/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "f1viewer";
--  version = "2.6.2";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "SoMuchForSubtlety";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Z6rnkHypk7r9NnYwqZpWQOuGPbWn/EppS+46PQHIdDM=";
-+    sha256 = "sha256-jXC2dENXuqicNQqTHyZKsjibDvjta/npQmf3+uivjX0=";
-   };
- 
-   vendorSha256 = "sha256-UNeH3zxgssXxFpJws6nAL8EgXt0DRyAQfmlJWz/qyDg=";
+I am using as a [override](https://github.com/lucasew/nixcfg/blob/d773f3c898df40c3961754c1ba1dd8f5fb5f07b5/overlay.nix#L106) so far.
