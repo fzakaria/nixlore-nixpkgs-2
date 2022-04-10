@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] staging-next 2022-04-10
-Date: Sun, 10 Apr 2022 13:40:48 +0000
-Message-ID: <168140.c1094277401@nixpkgs.nixlore.dev>
-In-Reply-To: <168140@nixpkgs.nixlore.dev>
-References: <168140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils-unwrapped-all-targets: init at 2.38
+Date: Sun, 10 Apr 2022 13:46:21 +0000
+Message-ID: <168106.rc846782744@nixpkgs.nixlore.dev>
+In-Reply-To: <168106@nixpkgs.nixlore.dev>
+References: <168106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168140#issuecomment-1094277401
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168106#discussion_r846782744
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I somehow chose the changes by hand, selecting all corresponding PRs with "security" label and then passing through all the merges in `master..staging` and picking some more.  You can suggest changes to that as well, though we surely don't want to slow this iteration down too much.
+> diff --git a/pkgs/development/libraries/libbfd/default.nix b/pkgs/development/libraries/libbfd/default.nix
+> @@ -9,12 +9,11 @@ stdenv.mkDerivation {
+> [...]
+> +  #   https://github.com/NixOS/nixpkgs/issues/82792
+>    patches = binutils-unwrapped.patches ++ [
+>      ../../tools/misc/binutils/build-components-separately.patch
+> -    (fetchpatch {
+> -      url = "https://raw.githubusercontent.com/mxe/mxe/e1d4c144ee1994f70f86cf7fd8168fe69bd629c6/src/bfd-1-disable-subdir-doc.patch";
+> -      sha256 = "0pzb3i74d1r7lhjan376h59a7kirw15j7swwm8pz3zy9lkdqkj6q";
+> -    })
+> +    ./bfd-1-disable-subdir-doc.patch
 
-The powerdns commit got left in `staging-next` by accident; it was intended for the previous iteration but got merged too late.  It could come directly to `master` now, but... now I didn't have sufficient motivation to act on it.
+Hmm so how did this work before? Caching and Substitution?
