@@ -1,19 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linkedin-matrix: init at 0.5.1
-Date: Sat, 09 Apr 2022 08:03:01 +0000
-Message-ID: <134816.c1093792611@nixpkgs.nixlore.dev>
-In-Reply-To: <134816@nixpkgs.nixlore.dev>
-References: <134816@nixpkgs.nixlore.dev>
+Subject: Re: kotatogram-desktop segfault on voice message recording start
+Date: Sun, 10 Apr 2022 14:18:20 +0000
+Message-ID: <134740.c1094284856@nixpkgs.nixlore.dev>
+In-Reply-To: <134740@nixpkgs.nixlore.dev>
+References: <134740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134816#issuecomment-1093792611
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134740#issuecomment-1094284856
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, currently fails to build due to an update in `mautrix`.
-```
-ERROR: Could not find a version that satisfies the requirement mautrix<0.11.0,>=0.10.3 (from linkedin-matrix) (from versions: none)
-```
-Updating `linkedin-matrix` to version [0.5.2](https://gitlab.com/beeper/linkedin/-/releases) should help.
+I believe this is not a problem in 1.4.9 anymore. Can I close the issue or should I wait until NixOS versions with old kotatogram versions reach EOL?
