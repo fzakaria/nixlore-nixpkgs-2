@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yed: 3.21.1 -> 3.22
-Date: Sun, 10 Apr 2022 06:49:18 +0000
-Message-ID: <168101.patch.ab3d8bd20ddd@nixpkgs.nixlore.dev>
-In-Reply-To: <168101@nixpkgs.nixlore.dev>
-References: <168101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add espeakup and pyttsx3 packages
+Date: Sun, 10 Apr 2022 06:57:49 +0000
+Message-ID: <168089.rc846725984@nixpkgs.nixlore.dev>
+In-Reply-To: <168089.rc846717804@nixpkgs.nixlore.dev>
+References: <168089@nixpkgs.nixlore.dev> <168089.rc846717804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168101/commits/ab3d8bd20ddda39c1a7cb85082560c31bd1e1b66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168089#discussion_r846725984
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/yed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/accessibility/espeakup/default.nix b/pkgs/applications/accessibility/espeakup/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "espeakup";
+> +    rev = "569e9f5b0edbf427c5b877912ac4f016efd6a492";
+> +    sha256 = "sha256:0lmjwafvfxy07zn18v3dzjwwpnid2xffgvy2dzlwkbns8gb60ds2";
+> +  };
+> +
+> +  PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/system";
+> +
+> +  nativeBuildInputs = [ meson ninja pkg-config cmake alsaLib systemd ];
 
-diff --git a/pkgs/applications/graphics/yed/default.nix b/pkgs/applications/graphics/yed/default.nix
-index d2873f641428..0385c5db9d86 100644
---- a/pkgs/applications/graphics/yed/default.nix
-+++ b/pkgs/applications/graphics/yed/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yEd";
--  version = "3.21.1";
-+  version = "3.22";
- 
-   src = fetchzip {
-     url = "https://www.yworks.com/resources/yed/demo/${pname}-${version}.zip";
--    sha256 = "1jw28hkd7p0n660gid8yh5y0kdcz6ycn4hsgjlf0pq48x9kv6w0c";
-+    sha256 = "sha256-GHYdvWie2k9YarS9DaA4bExswV3UQ26O8+7K/6yvtac=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper unzip wrapGAppsHook ];
+Looks like the dependencies are still in `nativeBuildInputs`.
