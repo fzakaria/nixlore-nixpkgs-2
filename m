@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unigine-tropics: init at 1.3
-Date: Sun, 10 Apr 2022 19:01:55 +0000
-Message-ID: <167849.r937318706@nixpkgs.nixlore.dev>
-In-Reply-To: <167849@nixpkgs.nixlore.dev>
-References: <167849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomodoro: init at 0.1.0
+Date: Sun, 10 Apr 2022 19:15:45 +0000
+Message-ID: <167569.rc846829533@nixpkgs.nixlore.dev>
+In-Reply-To: <167569.rc846683558@nixpkgs.nixlore.dev>
+References: <167569@nixpkgs.nixlore.dev> <167569.rc846683558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167849#pullrequestreview-937318706
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167569#discussion_r846829533
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How big is the similarity to normal unigine? Could we do a common.nix and derive both packages from it?
+> diff --git a/pkgs/applications/misc/pomodoro/default.nix b/pkgs/applications/misc/pomodoro/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  cargoSha256 = "0nwf2f6xywirz70kr5xxly5rbp493idfsv8y7bqgnwrp9y63v2q8";
+> +
+> +  postPatch = ''
+> +    substituteInPlace src/main.rs --replace \
+> +      'Usage pomodoro work_duration pause_duration' \
+> +      'Usage: pomodoro work_duration_minutes pause_duration_minutes'
+> +  '';
+
+Fair point. Removed the patch.
