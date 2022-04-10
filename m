@@ -1,42 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.pycurl: disable failing tests, add SuperSandro2000 as maintainer
-Date: Sun, 10 Apr 2022 16:18:32 +0000
-Message-ID: <168154.patch.7f8c513362f8@nixpkgs.nixlore.dev>
-In-Reply-To: <168154@nixpkgs.nixlore.dev>
-References: <168154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.openswoole: init at 4.11.1
+Date: Sun, 10 Apr 2022 16:21:33 +0000
+Message-ID: <168149.r937286761@nixpkgs.nixlore.dev>
+In-Reply-To: <168149@nixpkgs.nixlore.dev>
+References: <168149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168154/commits/7f8c513362f84e1763b386f005e6c1f59f3f0679
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168149#pullrequestreview-937286761
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c270defab79e46b4c98039b09ab6209d1a69ffb3)
----
- pkgs/development/python-modules/pycurl/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
-index 5b62b3bb016b..3b23d8b95b2b 100644
---- a/pkgs/development/python-modules/pycurl/default.nix
-+++ b/pkgs/development/python-modules/pycurl/default.nix
-@@ -71,12 +71,17 @@ buildPythonPackage rec {
-     "test_libcurl_ssl_gnutls"
-     # AssertionError: assert 'crypto' in ['curl']
-     "test_ssl_in_static_libs"
-+    # pycurl.error: (27, '')
-+    "test_getinfo_raw_certinfo"
-+    "test_request_with_certinfo"
-+    "test_request_with_verifypeer"
-+    "test_request_without_certinfo"
-   ];
- 
-   meta = with lib; {
-     homepage = "http://pycurl.io/";
-     description = "Python Interface To The cURL library";
-     license = with licenses; [ lgpl2Only mit ];
--    maintainers = with maintainers; [];
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-   };
- }
+Could you also please merge the 2 commits in one single commit ?
