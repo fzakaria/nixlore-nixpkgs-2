@@ -1,15 +1,19 @@
-From: "ethindp" <ethindp@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add espeakup and pyttsx3 packages
-Date: Sun, 10 Apr 2022 07:05:52 +0000
-Message-ID: <168089.c1094200482@nixpkgs.nixlore.dev>
-In-Reply-To: <168089@nixpkgs.nixlore.dev>
-References: <168089@nixpkgs.nixlore.dev>
+Date: Sun, 10 Apr 2022 07:06:34 +0000
+Message-ID: <168089.rc846726882@nixpkgs.nixlore.dev>
+In-Reply-To: <168089.patch.7f18336a7b96@nixpkgs.nixlore.dev>
+References: <168089@nixpkgs.nixlore.dev> <168089.patch.7f18336a7b96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168089#issuecomment-1094200482
-X-GitHub-Login: ethindp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168089#discussion_r846726882
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just reworded one of my commits -- I can't really make it a "separate" commit without reverting the file. I hope that's okay.
+> diff --git a/pkgs/development/python-modules/pyttsx3/default.nix b/pkgs/development/python-modules/pyttsx3/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, python3Packages, buildPythonPackage, espeak-ng, ffmpeg}:
+
+Unlike top-level packages, Python packages in `pkgs/development/python-modules` should get dependencies from the `python3.pkgs` scope as arguments directly – that means do not pass `python3Packages` here.
