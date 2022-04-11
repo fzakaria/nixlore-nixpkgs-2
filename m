@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fennel: 1.0.0 -> 1.1.0
-Date: Mon, 11 Apr 2022 08:26:06 +0000
-Message-ID: <168246.patch.7fbeeb5382b0@nixpkgs.nixlore.dev>
-In-Reply-To: <168246@nixpkgs.nixlore.dev>
-References: <168246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.umap-learn: 0.5.2 -> unstable-2022-04-11 [fixes build]
+Date: Mon, 11 Apr 2022 08:29:36 +0000
+Message-ID: <168245.c1094704735@nixpkgs.nixlore.dev>
+In-Reply-To: <168245@nixpkgs.nixlore.dev>
+References: <168245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168246/commits/7fbeeb5382b061cc384b0ba763fdf8926ea8ee00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168245#issuecomment-1094704735
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/fennel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/fennel/default.nix b/pkgs/development/compilers/fennel/default.nix
-index ec6b3d619e1c..e449b4ef098e 100644
---- a/pkgs/development/compilers/fennel/default.nix
-+++ b/pkgs/development/compilers/fennel/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fennel";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromSourcehut {
-     owner = "~technomancy";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-HhxFTWC1gBY76pQzhn6EdgYHpYQr9zkUox0r4YC7mTQ=";
-+    sha256 = "sha256-3Pfl/KNwuGCkZjG/FlF6K2IQHwJQbWsCBmJpLizr1ng=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Cherry-picking commits has been considered however the history of the project is not so clean, so it was messy to get those fixes.
