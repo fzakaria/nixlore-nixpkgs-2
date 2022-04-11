@@ -1,27 +1,75 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc865Binary: add powerpc64le bootstrap
-Date: Mon, 11 Apr 2022 17:41:38 +0000
-Message-ID: <168213.c1095344194@nixpkgs.nixlore.dev>
-In-Reply-To: <168213@nixpkgs.nixlore.dev>
-References: <168213@nixpkgs.nixlore.dev>
+Subject: ghc_filesystem: broken on master
+Date: Mon, 11 Apr 2022 17:43:32 +0000
+Message-ID: <168298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168213#issuecomment-1095344194
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168298
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll convert this to a draft until #168199 is merged after which this will become useful.
+### Describe the bug
+old version isn't building anymore. Fixed in #167301
 
-Sigh.  I would appreciate it if you would give an approval-review to that PR then, or at least poke the people who are in a position to merge it.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix build nixpkgs#ghc_filesystem`
+2. failure
 
-One of the most dissatisfying parts of my experience with the mips64 support was everybody kind of dodging merges/reviews by making PR X a draft until PR Y merged.  This is especially frustrating since *github refuses to implement any form of bug dependencies*, something bugzilla has been able to do for decades...
+### Expected behavior
+should not be broken
 
-In the mips64 case, the uber-blocker PR is this one: https://github.com/NixOS/nixpkgs/pull/166879.  If you can prod people into taking that seriously you'll be my personal hero.  A ton of packages vendored an impurity from libtool, and waiting for all of those packages to re-run autoconf is going take several years.  Due to dumb luck the "popular platforms" don't hit the impurity, so it's hard to get people to take the problem seriously since "works for me on x86".  The fix is small, simple, and confined to the affected platforms, but it's also not pretty (`substituteInPlace`) because the vendoring it compensates for is not pretty.
+### Screenshots
+```
+cmake: enabled parallel building
+building
+build flags: -j2 -l2 SHELL=/nix/store/ld19k12mf0pa42ff43qs3sizamp09f03-bash-5.1-p16/bin/bash
+[  4%] Building CXX object test/CMakeFiles/filesystem_test.dir/filesystem_test.cpp.o
+In file included from /nix/store/s393w27vf3s9sz6qll0ji54cjys4gf01-glibc-2.34-115-dev/include/signal.h:328,
+                 from /nix/store/s393w27vf3s9sz6qll0ji54cjys4gf01-glibc-2.34-115-dev/include/sys/param.h:28,
+                 from /build/source/include/ghc/filesystem.hpp:51,
+                 from /build/source/test/filesystem_test.cpp:62:
+/build/source/test/catch.hpp:7860:58: error: call to non-'constexpr' function 'long int sysconf(int)'
+ 7860 |     constexpr static std::size_t sigStackSize = 32768 >= MINSIGSTKSZ ? 32768 : MINSIGSTKSZ;
+      |                                                          ^~~~~~~~~~~
+In file included from /nix/store/s393w27vf3s9sz6qll0ji54cjys4gf01-glibc-2.34-115-dev/include/bits/sigstksz.h:24,
+                 from /nix/store/s393w27vf3s9sz6qll0ji54cjys4gf01-glibc-2.34-115-dev/include/signal.h:328,
+                 from /nix/store/s393w27vf3s9sz6qll0ji54cjys4gf01-glibc-2.34-115-dev/include/sys/param.h:28,
+                 from /build/source/include/ghc/filesystem.hpp:51,
+                 from /build/source/test/filesystem_test.cpp:62:
+/nix/store/s393w27vf3s9sz6qll0ji54cjys4gf01-glibc-2.34-115-dev/include/unistd.h:640:17: note: 'long int sysconf(int)' declared here
+  640 | extern long int sysconf (int __name) __THROW;
+      |                 ^~~~~~~
+In file included from /build/source/test/filesystem_test.cpp:85:
+/build/source/test/catch.hpp:7919:45: error: size of array 'altStackMem' is not an integral constant-expression
+ 7919 |     char FatalConditionHandler::altStackMem[sigStackSize] = {};
+      |                                             ^~~~~~~~~~~~
+make[2]: *** [test/CMakeFiles/filesystem_test.dir/build.make:76: test/CMakeFiles/filesystem_test.dir/filesystem_test.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:134: test/CMakeFiles/filesystem_test.dir/all] Error 2
+make: *** [Makefile:146: all] Error 2
+```
+https://hydra.nixos.org/build/172075123/nixlog/2
 
-> Are there plans for CI / testing / Hydra jobset already?
+### Additional context
+https://github.com/NixOS/nixpkgs/pull/167301
 
-Western Semiconductor offered to donate about $1,000 worth of mips64 hardware to nixorg with no strings attached.  @GrahamC mediated discussions with the nixorg board (or whatever it is called), who initially agreed to accept the donation.  I asked for a shipping address and then things sort of went to radio silence.
+### Notify maintainers
+wake up @lourkeur
 
-Anyways I am open to possibly doing something similar for power64le, but since the hardware is about 12 times as expensive (and about 100 times higher-performance) it would be a longer process to get that approved and there would be additional conditions -- like agreeing to return the hardware if it isn't being used.
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.32, NixOS, 22.05 (Quokka), 22.05.20220410.665bb90`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - nixpkgs: `/etc/nix/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168298
