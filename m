@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astc-encoder: 3.5 -> 3.6
-Date: Mon, 11 Apr 2022 02:02:31 +0000
-Message-ID: <168206.patch.8f07a30e7df5@nixpkgs.nixlore.dev>
-In-Reply-To: <168206@nixpkgs.nixlore.dev>
-References: <168206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: have powerpc64le use "ppc64le" to follow PEP600
+Date: Mon, 11 Apr 2022 02:10:07 +0000
+Message-ID: <168083.c1094470750@nixpkgs.nixlore.dev>
+In-Reply-To: <168083@nixpkgs.nixlore.dev>
+References: <168083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168206/commits/8f07a30e7df58088f6b7837904ad97a47952bcbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168083#issuecomment-1094470750
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/astc-encoder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I suppose now we can wait for the Nixpkgs Python maintainers to weigh in and see which approach they think is better. But I believe this fixes a genuine bug in Nixpkgs as opposed to simply working around the problem like #168115.
 
-diff --git a/pkgs/tools/graphics/astc-encoder/default.nix b/pkgs/tools/graphics/astc-encoder/default.nix
-index 2b55113b4f95..8e7f71e68a47 100644
---- a/pkgs/tools/graphics/astc-encoder/default.nix
-+++ b/pkgs/tools/graphics/astc-encoder/default.nix
-@@ -31,13 +31,13 @@ with rec {
- 
- gccStdenv.mkDerivation rec {
-   pname = "astc-encoder";
--  version = "3.5";
-+  version = "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "ARM-software";
-     repo = "astc-encoder";
-     rev = version;
--    sha256 = "sha256-vsnU592UDQfBuh9XWzw12wANkQBoUxznpOD9efCUKA0=";
-+    sha256 = "sha256-TzVO2xQOuE87h8j4UwkpnAaFwkvy5dZge8zDNR/mVf0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Okay, sounds good; unmarked as draft.
