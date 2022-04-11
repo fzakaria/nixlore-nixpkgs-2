@@ -1,27 +1,29 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microcodeAmd, microcodeIntel: fix reproducibility
-Date: Mon, 11 Apr 2022 15:00:12 +0000
-Message-ID: <165895.c1095162412@nixpkgs.nixlore.dev>
-In-Reply-To: <165895@nixpkgs.nixlore.dev>
-References: <165895@nixpkgs.nixlore.dev>
+Date: Mon, 11 Apr 2022 15:03:31 +0000
+Message-ID: <165895.rc847430261@nixpkgs.nixlore.dev>
+In-Reply-To: <165895.patch.a51fea4403ca@nixpkgs.nixlore.dev>
+References: <165895@nixpkgs.nixlore.dev> <165895.patch.a51fea4403ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165895#issuecomment-1095162412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165895#discussion_r847430261
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for amd arch does https://github.com/archlinux/svntogit-packages/blob/f94f2d8c58b77b2a5852179a7a39c966f0be40cf/trunk/PKGBUILD#L49-L58
+> diff --git a/pkgs/os-specific/linux/microcode/amd.nix b/pkgs/os-specific/linux/microcode/amd.nix
+> @@ -12,13 +12,14 @@ stdenv.mkDerivation {
+> [...]
+> +    find ${linux-firmware}/lib/firmware/amd-ucode -name \*.bin -print0 | sort -z |\
+> +      xargs -0 -I{} sh -c 'cat {} >> kernel/x86/microcode/AuthenticAMD.bin'
+>    '';
+>  
+>    installPhase = ''
+>      mkdir -p $out
+> -    echo kernel/x86/microcode/AuthenticAMD.bin | bsdcpio -o -H newc -R 0:0 > $out/amd-ucode.img
+> +    find kernel -exec touch -h -d '@1' '{}' +
 
-alpine does
-```bash
-	# build ported from Arch Linux's PKGBUILD
-	mkdir -p "$subpkgdir"/boot
-	mkdir -p "$builddir"/kernel/x86/microcode
-	cat "$pkgdir"/lib/firmware/amd-ucode/microcode_amd*.bin > "$builddir"/kernel/x86/microcode/AuthenticAMD.bin
-	[ -n "$SOURCE_DATE_EPOCH" ] && touch -d @$SOURCE_DATE_EPOCH "$builddir"/kernel/x86/microcode/AuthenticAMD.bin
-	cd "$builddir" && echo kernel/x86/microcode/AuthenticAMD.bin |
-	  bsdtar --uid 0 --gid 0 -cnf - -T - |
-	  bsdtar --null -cf - --format=newc @- > "$subpkgdir"/boot/amd-ucode.img
+```suggestion
+    touch -d @$SOURCE_DATE_EPOCH kernel/x86/microcode/AuthenticAMD.bin
 ```
