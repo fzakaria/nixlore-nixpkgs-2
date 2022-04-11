@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lvm2: fix blkdeactive
-Date: Thu, 07 Apr 2022 20:41:34 +0000
-Message-ID: <123743.rc845544857@nixpkgs.nixlore.dev>
-In-Reply-To: <123743.rc844106750@nixpkgs.nixlore.dev>
-References: <123743@nixpkgs.nixlore.dev> <123743.rc844106750@nixpkgs.nixlore.dev>
+Date: Mon, 11 Apr 2022 10:18:21 +0000
+Message-ID: <123743.merged.1649672301@nixpkgs.nixlore.dev>
+In-Reply-To: <123743@nixpkgs.nixlore.dev>
+References: <123743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123743#discussion_r845544857
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123743
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
-> @@ -82,6 +85,19 @@ stdenv.mkDerivation rec {
-> [...]
-> +
-> +    substituteInPlace scripts/blkdeactivate.sh.in \
-> +      --replace '/bin/mountpoint' '${util-linux}/bin/mountpoint' \
-> +      --replace '/bin/umount' '${util-linux}/bin/umount' \
-> +      --replace '/bin/lsblk' '${util-linux}/bin/lsblk' \
-> +      --replace '/bin/findmnt' '${util-linux}/bin/findmnt' \
-> +      --replace '/bin/sort' '${coreutils}/bin/sort' \
-> +      --replace '/sbin/mdadm' '${if enableMdadm then mdadm else "/run/current-system/sw"}/bin/mdadm' \
-
-Well, stat without explicit preference about symlinks stats the target…
+Merged into staging as 6ae99b5677d2baac5fe2bf8a934ed62288835e08.
