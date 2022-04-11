@@ -1,43 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django_3: 3.2.12 -> 3.2.13
-Date: Mon, 11 Apr 2022 12:02:11 +0000
-Message-ID: <168270.patch.bf201810d472@nixpkgs.nixlore.dev>
-In-Reply-To: <168270@nixpkgs.nixlore.dev>
-References: <168270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django_4: 4.0.3 -> 4.0.4
+Date: Mon, 11 Apr 2022 12:03:01 +0000
+Message-ID: <168266.c1094965828@nixpkgs.nixlore.dev>
+In-Reply-To: <168266@nixpkgs.nixlore.dev>
+References: <168266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168270/commits/bf201810d472d36a4c37dff470d7a26b0e64bd75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168266#issuecomment-1094965828
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.djangoproject.com/weblog/2022/apr/11/security-releases/
-https://docs.djangoproject.com/en/3.2/releases/3.2.13/
-
-Fixes: CVE-2022-28346, CVE-2022-28347
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index 1538b8a82b47..f1cee8c5ffa0 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "3.2.12";
-+  version = "3.2.13";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "Django";
-     inherit version;
--    sha256 = "sha256-l3Lmk1cD5Z6ZOWCDLWamFM8CM6HFEjvGIk7MataeQeI=";
-+    sha256 = "sha256-bZNJegqb9roOCxopzM3EDvv8dilyVbEwmzqISmiOxLY=";
-   };
- 
-   patches = lib.optional withGdal
+Doing this together with django_3 and proper commit message including release notes and CVE indicators in #168270.
