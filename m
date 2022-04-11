@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjk: update and add Jedi Outcast output
-Date: Sun, 10 Apr 2022 21:36:09 +0000
-Message-ID: <165037.merged.1649626569@nixpkgs.nixlore.dev>
-In-Reply-To: <165037@nixpkgs.nixlore.dev>
-References: <165037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 20220101-133340-7edc5b5a -> 20220319-142410-0fcdea07
+Date: Mon, 11 Apr 2022 06:59:22 +0000
+Message-ID: <164924.c1094623329@nixpkgs.nixlore.dev>
+In-Reply-To: <164924@nixpkgs.nixlore.dev>
+References: <164924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165037
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164924#issuecomment-1094623329
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5949b253ad1730633e2d4b848a688be24691096c.
+Next version is out https://github.com/wez/wezterm/releases/tag/20220408-101518-b908e2dd
