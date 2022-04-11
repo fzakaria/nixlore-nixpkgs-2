@@ -1,37 +1,15 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] soundux: init at 0.2.7
-Date: Sun, 10 Apr 2022 12:44:35 +0000
-Message-ID: <160181.rc846774161@nixpkgs.nixlore.dev>
-In-Reply-To: <160181.patch.f085d17a21ba@nixpkgs.nixlore.dev>
-References: <160181@nixpkgs.nixlore.dev> <160181.patch.f085d17a21ba@nixpkgs.nixlore.dev>
+Subject: Re: Insufficient identifier for ruby
+Date: Mon, 11 Apr 2022 10:27:39 +0000
+Message-ID: <160103.c1094879089@nixpkgs.nixlore.dev>
+In-Reply-To: <160103@nixpkgs.nixlore.dev>
+References: <160103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160181#discussion_r846774161
-X-GitHub-Login: yshym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160103#issuecomment-1094879089
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/soundux/default.nix b/pkgs/applications/audio/soundux/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    libappindicator-gtk3
-> +    openssl
-> +    pipewire
-> +    pulseaudio
-> +    webkitgtk
-> +    xorg.libX11
-> +    xorg.libXtst
-> +  ];
-
-```suggestion
-  buildInputs = with xorg; [
-    libappindicator-gtk3
-    openssl
-    pipewire
-    pulseaudio
-    webkitgtk
-    libX11
-    libXtst
-  ];
-```
+Hi @toonn I think this is something that could be a part of the larger macos tracking goals since it affects the whole Ruby environment. Not sure where to better rise it for discussion.
