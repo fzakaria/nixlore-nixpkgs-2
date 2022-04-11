@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Run `lib/tests/misc.nix` on ofborg
-Date: Mon, 11 Apr 2022 09:57:32 +0000
-Message-ID: <167493.closed.1649671052@nixpkgs.nixlore.dev>
-In-Reply-To: <167493@nixpkgs.nixlore.dev>
-References: <167493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/udev: Add systemd stage 1 support
+Date: Mon, 11 Apr 2022 10:01:50 +0000
+Message-ID: <167349.c1094849330@nixpkgs.nixlore.dev>
+In-Reply-To: <167349@nixpkgs.nixlore.dev>
+References: <167349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167493
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167349#issuecomment-1094849330
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No, I'm currently working on a follow-up PR with mdraid, LVM, and dm-verity
