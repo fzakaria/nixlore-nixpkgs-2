@@ -1,83 +1,44 @@
 From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/paperless-ng: minor improvments
-Date: Mon, 11 Apr 2022 15:18:10 +0000
-Message-ID: <168284.patch.861c7ab1e9cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/paperless-ng: fix /proc access for service
+Date: Mon, 11 Apr 2022 15:18:11 +0000
+Message-ID: <168284.patch.980b5499d52a@nixpkgs.nixlore.dev>
 In-Reply-To: <168284@nixpkgs.nixlore.dev>
 References: <168284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168284/commits/861c7ab1e9cf612563c2008dfad0bee80ae2ba24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168284/commits/980b5499d52afd7456e9544115b959b6e508345d
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Service:
-- Fix misleading comment:
-  We could in fact implement password copying as a preStart script by
-  amending BindReadOnlyPaths, but adding an extra service is simpler.
-
-Test:
-- Add more detailed subtest names
-- Simplify date check
+This allows django-q to set the number of workers according to the CPU
+core count and to show memory stats via `manage.py qmonitor`.
+This also fixes a non-critical psutil error in paperless-ng-server.
 ---
- nixos/modules/services/misc/paperless-ng.nix |  4 +---
- nixos/tests/paperless-ng.nix                 | 15 +++++++--------
- 2 files changed, 8 insertions(+), 11 deletions(-)
+ nixos/modules/services/misc/paperless-ng.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
-index 881fa93c04ee..159aad3504bc 100644
+index 159aad3504bc..632e824755c4 100644
 --- a/nixos/modules/services/misc/paperless-ng.nix
 +++ b/nixos/modules/services/misc/paperless-ng.nix
-@@ -248,9 +248,7 @@ in
-       after = [ "redis-paperless-ng.service" ];
-     };
- 
--    # Password copying can't be implemented as a privileged preStart script
--    # in 'paperless-ng-server' because 'defaultServiceConfig' limits the filesystem
--    # paths accessible by the service.
-+    # Reading the user-provided password file requires root access
-     systemd.services.paperless-ng-copy-password = mkIf (cfg.passwordFile != null) {
-       requiredBy = [ "paperless-ng-server.service" ];
-       before = [ "paperless-ng-server.service" ];
-diff --git a/nixos/tests/paperless-ng.nix b/nixos/tests/paperless-ng.nix
-index 618eeec6b125..8e9e28801910 100644
---- a/nixos/tests/paperless-ng.nix
-+++ b/nixos/tests/paperless-ng.nix
-@@ -11,9 +11,11 @@ import ./make-test-python.nix ({ lib, ... }: {
-   };
- 
-   testScript = ''
-+    import json
-+
-     machine.wait_for_unit("paperless-ng-consumer.service")
- 
--    with subtest("Create test doc"):
-+    with subtest("Add a document via the file system"):
-         machine.succeed(
-             "convert -size 400x40 xc:white -font 'DejaVu-Sans' -pointsize 20 -fill black "
-             "-annotate +5+20 'hello world 16-10-2005' /var/lib/paperless/consume/doc.png"
-@@ -24,7 +26,7 @@ import ./make-test-python.nix ({ lib, ... }: {
-         # Wait until server accepts connections
-         machine.wait_until_succeeds("curl -fs localhost:28981")
- 
--    with subtest("Create web test doc"):
-+    with subtest("Add a document via the web interface"):
-         machine.succeed(
-             "convert -size 400x40 xc:white -font 'DejaVu-Sans' -pointsize 20 -fill black "
-             "-annotate +5+20 'hello web 16-10-2005' /tmp/webdoc.png"
-@@ -35,11 +37,8 @@ import ./make-test-python.nix ({ lib, ... }: {
-         machine.wait_until_succeeds(
-             "(($(curl -u admin:admin -fs localhost:28981/api/documents/ | jq .count) == 2))"
-         )
--        assert "2005-10-16" in machine.succeed(
--            "curl -u admin:admin -fs localhost:28981/api/documents/ | jq '.results | .[0] | .created'"
--        )
--        assert "2005-10-16" in machine.succeed(
--            "curl -u admin:admin -fs localhost:28981/api/documents/ | jq '.results | .[1] | .created'"
--        )
-+        docs = json.loads(machine.succeed("curl -u admin:admin -fs localhost:28981/api/documents/"))['results']
-+        assert "2005-10-16" in docs[0]['created']
-+        assert "2005-10-16" in docs[1]['created']
-   '';
- })
+@@ -53,7 +53,6 @@ let
+     PrivateNetwork = true;
+     PrivateTmp = true;
+     PrivateUsers = true;
+-    ProcSubset = "pid";
+     ProtectClock = true;
+     # Breaks if the home dir of the user is in /home
+     # Also does not add much value in combination with the TemporaryFileSystem.
+@@ -66,6 +65,10 @@ let
+     ProtectKernelModules = true;
+     ProtectKernelTunables = true;
+     ProtectProc = "invisible";
++    # Don't restrict ProcSubset because django-q requires read access to /proc/stat
++    # to query CPU and memory information.
++    # Note that /proc only contains processes of user `paperless`, so this is safe.
++    # ProcSubset = "pid";
+     RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
+     RestrictNamespaces = true;
+     RestrictRealtime = true;
