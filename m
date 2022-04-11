@@ -1,36 +1,60 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [staging] gfortran: default to same gcc version as stdenv
-Date: Mon, 11 Apr 2022 13:43:47 +0000
-Message-ID: <148539.c1095070855@nixpkgs.nixlore.dev>
-In-Reply-To: <148539@nixpkgs.nixlore.dev>
-References: <148539@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware is really big
+Date: Mon, 11 Apr 2022 15:41:25 +0000
+Message-ID: <148197.c1095213898@nixpkgs.nixlore.dev>
+In-Reply-To: <148197@nixpkgs.nixlore.dev>
+References: <148197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148539#issuecomment-1095070855
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148197#issuecomment-1095213898
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran this command on aarch64-linux, which is the packages previous, plus the ones changed by this PR, minus the ones that are tagged as unsupported:
-
+https://github.com/archlinux/svntogit-packages/commit/4bf18f5a2d83ed8ddddaab708012ff6344cdea10
+```patch
+diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
+index 22dc930d293..149c4d796bb 100644
+--- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenvNoCC, fetchgit, lib }:
++{ stdenvNoCC, fetchgit, lib, fetchpatch }:
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "linux-firmware";
+@@ -10,14 +10,22 @@ stdenvNoCC.mkDerivation rec {
+     sha256 = "sha256-U5XZHzriZaPlgiAcrZnAA7K8PKnIGy58Pi6JziVFTR8=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/4bf18f5a2d83ed8ddddaab708012ff6344cdea10/trunk/0001-Add-support-for-compressing-firmware-in-copy-firmware.patch";
++      sha256 = "sha256-2SSWoo28Tocyfp+vW/nuSsj2Uhqwgemw7vdBifFYlDU=";
++    })
++  ];
+   installFlags = [ "DESTDIR=$(out)" ];
+ 
++  installTargets = [ "installcompress" ];
++
+   # Firmware blobs do not need fixing and should not be modified
+   dontFixup = true;
+ 
+   outputHashMode = "recursive";
+   outputHashAlgo = "sha256";
+-  outputHash = "sha256-CAYJssH36aKhzvl0q60HyxgDXeAluspfnLLmawmWIQw=";
++  outputHash = "sha256-G8D8B7Wm3BTuia9DjXKkpmvxXdIhz0JYvZK+nxD7iT8=";
+ 
+   meta = with lib; {
+     description = "Binary firmware collection packaged by kernel.org";
 ```
-nix build -j4 -f . arpack python3.pkgs.{numpy,scipy} openblas suitesparse sundials liblapack fftw{,Float} mpich cholmod-extra qcdnum qrupdate netcdffortran
+```bash
+$ thesize $(chase result1) # before
+410M	/nix/store/l4iayn81ffjlpqah1jbhim21jmqi42f5-linux-firmware-20220310
+410M	total
+$ thesize $(chase result) # after
+319M	/nix/store/wwdrcz4w6wxl02kq7df5fqzv68nrjcba-linux-firmware-20220310
+319M	total
 ```
-
-Unfortunately, it looks like the new flags cause `mpich` to break with `gfortran9`. Last log lines:
-```
-error: builder for '/nix/store/gimba1a9akbnm0vrpgqppinky8kf03jx-mpich-4.0.1.drv' failed with exit code 1;
-checking whether Fortran 77 compiler accepts option -O2... no
-checking how to get verbose linking output from gfortran... configure: WARNING: compilation failed
-
-checking for Fortran 77 libraries of gfortran... 
-checking whether gfortran accepts the FLIBS found by autoconf... no
-checking for valid entries in FLIBS... 
-checking whether gcc links with FLIBS found by autoconf... yes
-checking whether Fortran 77 and C objects are compatible... no
-checking for file... no
-checking for linker for Fortran main program... configure: error: Could not determine a way to link a Fortran test program!
-```
-
-Can those flags be made conditional on aarch64-linux or the `gfortran` version? Or possibly `mpich` upgraded like @markuskowa suggested? Everything else builds and passes tests, though I didn't check operation of the binaries.
+unless we  drop <5.3 kernels we'll have to wait until 2024 to compression https://www.kernel.org/category/releases.html
