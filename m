@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ejson2env: 2.0.2 -> 2.0.4
-Date: Mon, 11 Apr 2022 06:59:18 +0000
-Message-ID: <168238.patch.a59b03b38a81@nixpkgs.nixlore.dev>
-In-Reply-To: <168238@nixpkgs.nixlore.dev>
-References: <168238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.42.0 -> 0.42.1
+Date: Mon, 11 Apr 2022 07:00:28 +0000
+Message-ID: <168235.r937543970@nixpkgs.nixlore.dev>
+In-Reply-To: <168235@nixpkgs.nixlore.dev>
+References: <168235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168238/commits/a59b03b38a8139dbc70ddf4198e018253ca0ecf9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168235#pullrequestreview-937543970
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/ejson2env/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/admin/ejson2env/default.nix b/pkgs/tools/admin/ejson2env/default.nix
-index cb82a689e943..9e873d467e1f 100644
---- a/pkgs/tools/admin/ejson2env/default.nix
-+++ b/pkgs/tools/admin/ejson2env/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "ejson2env";
--  version = "2.0.2";
-+  version = "2.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "Shopify";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-1nfMmjYKRo5vjOwLb3fX9SQ0CDHme1DAz0AGGpV4piI=";
-+    sha256 = "sha256-Oc0fWihOUafYN5t9SxHxaYJEv5e46CCDNe4xo+Dcjrs=";
-   };
- 
--  vendorSha256 = "sha256-lais54Gm4UGJN8D+iFbP8utTfDr+v8qXZKLdpNKzJi8=";
-+  vendorSha256 = "sha256-BY45WirK9AVhvFGB5uqI4dLxzO2WuNNhhJbQ6nsRXao=";
- 
-   meta = with lib; {
-     description = "A tool to simplify storing secrets that should be accessible in the shell environment in your git repo.";
+It worked.
+
+[nix-shell:~/.cache/nixpkgs-review/pr-168235]$ ./results/dnsproxy/bin/dnsproxy -u 1.1.1.1 -p 5678
+2022/04/11 14:59:54 [info] Starting dnsproxy 0.42.1
+2022/04/11 14:59:54 [info] Starting the DNS proxy server
+2022/04/11 14:59:54 [info] Creating the UDP server socket
+2022/04/11 14:59:54 [info] Listening to udp://[::]:5678
+2022/04/11 14:59:54 [info] Creating a TCP server socket
+2022/04/11 14:59:54 [info] Listening to tcp://[::]:5678
+2022/04/11 14:59:54 [info] Entering the tcp listener loop on [::]:5678
+2022/04/11 14:59:54 [info] Entering the UDP listener loop on [::]:5678
+
+Reviewed-by: contrun <contrun@users.noreply.github.com>
