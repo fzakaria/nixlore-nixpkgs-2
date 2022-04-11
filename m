@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sphinxext-opengraph: 0.6.2 -> 0.6.3
-Date: Mon, 11 Apr 2022 11:40:52 +0000
-Message-ID: <166437.merged.1649677252@nixpkgs.nixlore.dev>
-In-Reply-To: <166437@nixpkgs.nixlore.dev>
-References: <166437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resilio-sync: 2.7.2 -> 2.7.3
+Date: Mon, 11 Apr 2022 11:46:19 +0000
+Message-ID: <166268.rc847236937@nixpkgs.nixlore.dev>
+In-Reply-To: <166268.rc838018137@nixpkgs.nixlore.dev>
+References: <166268@nixpkgs.nixlore.dev> <166268.rc838018137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166437
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166268#discussion_r847236937
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 995934254f36e5599e0f2b24adec24e82544039e.
+> diff --git a/pkgs/applications/networking/resilio-sync/default.nix b/pkgs/applications/networking/resilio-sync/default.nix
+> @@ -10,14 +10,14 @@ let
+> [...]
+>      sha256 = {
+> -      x86_64-linux = "0gar5lzv1v4yqmypwqsjnfb64vffzn8mw9vnjr733fgf1pmr57hf";
+> -      i686-linux   = "1bws7r86h1vysjkhyvp2zk8yvxazmlczvhjlcayldskwq48iyv6w";
+> -      aarch64-linux = "0j8wk5cf8bcaaqxi8gnqf1mpv8nyfjyr4ibls7jnn2biqq767af2";
+> +      x86_64-linux = "sha256-DYQs9KofHkvtlsRQHRLwQHoHwSZkr40Ih0RVAw2xv3M=";
+> +      i686-linux = "sha256-PFKVBs0KthG4tuvooHkAciPhNQP0K8oi2LyoRUs5V7I=";
+> +      aarch64-linux = "sha256-o2DlYOBTkFhQMEDJySlVSNlVqLNbBzacyv2oTwxrXto=";
+>      }.${stdenv.hostPlatform.system};
+
+I don't know how nix handles such syntax errors.
