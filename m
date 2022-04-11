@@ -1,41 +1,43 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ponyc-0.44.0 fails to compile on unstable (PR to fix: PR#162934)
-Date: Mon, 11 Apr 2022 19:52:10 +0000
-Message-ID: <168313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tensorflow-datasets: fix build
+Date: Mon, 11 Apr 2022 19:53:38 +0000
+Message-ID: <168314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168313
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168314
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-Something in stdenv or one of the dependencies broke the ponyc compile.  Error as follows:
+Fix https://github.com/NixOS/nixpkgs/issues/167521.
 
-```console
-/build/source/src/libponyrt/platform/threads.c:184:20: error: comparison of integers of different signs: 'rlim_t' (aka 'unsigned long') and 'long' [-Werror,-Wsign-compare]
-    limit.rlim_cur >= PTHREAD_STACK_MIN)
-    ~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~
-1 error generated.
-make[3]: *** [src/libponyrt/CMakeFiles/libponyrt.dir/build.make:598: src/libponyrt/CMakeFiles/libponyrt.dir/platform/threads.c.o] Error 1
-make[3]: Leaving directory '/build/source/build/build_release'
-make[2]: *** [CMakeFiles/Makefile2:341: src/libponyrt/CMakeFiles/libponyrt.dir/all] Error 2
-make[2]: *** Waiting for unfinished jobs....
-```
+It's still not clear to me exactly how this was broken. It doesn't appear to be any change made to tensorflow-datasets itself. Must've been some transitive dependency changed how tests were being run?
 
-This is fixed by the upgrade to 0.49.0 (and associated corral update) in PR#162934
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix-shell -p ponyc
-
-### Expected behavior
-A successful compilation.
-
-### Notify maintainers
-I am one of the maintainers.  This needs looking at by someone in commit to commit the referenced PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/168313
+GitHub: https://github.com/NixOS/nixpkgs/pull/168314
+base-commit: ca36f9bfe1680753edbee6932b69c004c2eda96c
