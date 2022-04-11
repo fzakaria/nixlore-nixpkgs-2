@@ -1,15 +1,19 @@
-From: "whentze" <whentze@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cockroachdb: add `extraArgs` and properly escape systemd exec args
-Date: Mon, 11 Apr 2022 19:22:25 +0000
-Message-ID: <168292.c1095466733@nixpkgs.nixlore.dev>
-In-Reply-To: <168292@nixpkgs.nixlore.dev>
-References: <168292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pycfmodel: 0.18.2 -> 0.19.0
+Date: Mon, 11 Apr 2022 19:32:58 +0000
+Message-ID: <168307.r938495076@nixpkgs.nixlore.dev>
+In-Reply-To: <168307@nixpkgs.nixlore.dev>
+References: <168307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168292#issuecomment-1095466733
-X-GitHub-Login: whentze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168307#pullrequestreview-938495076
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out empty pairs of quotes on the command line are not that good. Fixed that, now `nixos/tests/cockroachdb.nix` passes for me :)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
