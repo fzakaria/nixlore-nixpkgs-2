@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.vertica-python: 1.0.4 -> 1.0.5
-Date: Mon, 11 Apr 2022 21:35:24 +0000
-Message-ID: <168333.patch.a0257674da77@nixpkgs.nixlore.dev>
-In-Reply-To: <168333@nixpkgs.nixlore.dev>
-References: <168333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] paperless-ngx: init at 1.6.0, update NixOS service
+Date: Mon, 11 Apr 2022 21:36:14 +0000
+Message-ID: <168288.rc847755755@nixpkgs.nixlore.dev>
+In-Reply-To: <168288.rc847712892@nixpkgs.nixlore.dev>
+References: <168288@nixpkgs.nixlore.dev> <168288.rc847712892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168333/commits/a0257674da77e84bb33d655e3be0f92cbd4fe217
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168288#discussion_r847755755
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vertica-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+> @@ -43,30 +33,16 @@ let
+> [...]
+> -
+>    format = "other";
+>  
+> -  # Make bind address configurable
+> -  postPatch = ''
+> -    substituteInPlace gunicorn.conf.py --replace "bind = '0.0.0.0:8000'" ""
+> -  '';
+> -
 
-diff --git a/pkgs/development/python-modules/vertica-python/default.nix b/pkgs/development/python-modules/vertica-python/default.nix
-index cd6186e574f3..0fdd4ed6d962 100644
---- a/pkgs/development/python-modules/vertica-python/default.nix
-+++ b/pkgs/development/python-modules/vertica-python/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "vertica-python";
--  version = "1.0.4";
-+  version = "1.0.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-IpdrR9mDG+8cNnXgSXkmXahSEP4EGnEBJqZk5SNu9pA=";
-+    hash = "sha256-m9r6P8GTehx33QO/aCuKArrpJ/ycVHWPkQ9sPc3tmeo=";
-   };
- 
-   propagatedBuildInputs = [
+Sorry for not explaining this.
+Yes, I've removed it because it's not needed (and maybe never was).
+You can see that in the NixOS test `paperless.port` is correctly bound, although env var `PAPERLESS_PORT` is never set by the service. This proves that `GUNICORN_CMD_ARGS` overrides the `bind` var in `gunicorn.conf.py`.
+
+You can also check that only localhost is bound, like so:
+```bash
+config='{
+  containers.tmp = {
+    extra.addressPrefix = "10.30.0";
+    config.services.paperless.enable = true;
+  };
+}'
+# Requires extra-container 0.9
+extra-container shell --nixpkgs-path /path/to/nixpkgs -E "$config" --run bash -c 'sleep 1; c netstat -nltp'
+# Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+# tcp        0      0 127.0.0.1:28981         0.0.0.0:*               LISTEN      422/python3.9       
+#                     ^^^^^^^^^
+```
