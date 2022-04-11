@@ -1,41 +1,72 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acr: init at 2.0.0
-Date: Mon, 11 Apr 2022 00:52:48 +0000
-Message-ID: <168198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acr: init at 2.0.0
+Date: Mon, 11 Apr 2022 00:52:49 +0000
+Message-ID: <168198.patch.05d011636806@nixpkgs.nixlore.dev>
+In-Reply-To: <168198@nixpkgs.nixlore.dev>
+References: <168198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168198/commits/05d0116368067c29b1866606618839591a182d02
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Autoconf replacement, made in shell script (_id est_, without M4).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168198
-base-commit: 1be4ba01ac078afeecc0f666586c6d3cf70f2d10
+ pkgs/development/tools/misc/acr/default.nix | 33 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/acr/default.nix
+
+diff --git a/pkgs/development/tools/misc/acr/default.nix b/pkgs/development/tools/misc/acr/default.nix
+new file mode 100644
+index 000000000000..47a980caddfb
+--- /dev/null
++++ b/pkgs/development/tools/misc/acr/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "acr";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "radareorg";
++    repo = "acr";
++    rev = version;
++    hash = "sha256-ma4KhwGFlLCfRQvQ11OdyovgGbKQUBo6qVRrE7V2pNo=";
++  };
++
++  preConfigure = ''
++    chmod +x ./autogen.sh && ./autogen.sh
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/radareorg/acr/";
++    description = "Pure shell autoconf replacement";
++    longDescription = ''
++      ACR tries to replace autoconf functionality generating a full-compatible
++      'configure' script (runtime flags). But using shell-script instead of
++      m4. This means that ACR is faster, smaller and easy to use.
++    '';
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = with platforms; all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7f596c047184..a72406d6f1a1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14441,6 +14441,8 @@ with pkgs;
+   autoconf269 = callPackage ../development/tools/misc/autoconf/2.69.nix { };
+   autoconf271 = callPackage ../development/tools/misc/autoconf { };
+ 
++  acr  = callPackage ../development/tools/misc/acr { };
++
+   autocutsel = callPackage ../tools/X11/autocutsel{ };
+ 
+   automake = automake116x;
