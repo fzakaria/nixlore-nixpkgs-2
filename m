@@ -1,17 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [RFC] types.listOf: actually validate the contents
-Date: Mon, 11 Apr 2022 18:43:40 +0000
-Message-ID: <168295.c1095422699@nixpkgs.nixlore.dev>
-In-Reply-To: <168295@nixpkgs.nixlore.dev>
-References: <168295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebsockets: 4.3.0 -> 4.3.1
+Date: Mon, 11 Apr 2022 18:54:29 +0000
+Message-ID: <168304.c1095435307@nixpkgs.nixlore.dev>
+In-Reply-To: <168304@nixpkgs.nixlore.dev>
+References: <168304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168295#issuecomment-1095422699
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168304#issuecomment-1095435307
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comment saying check-meta should be enabled "soon" is from 2017... Right now I've enabled it just to see more things fail (or not?), but maybe it should stay that way?
+ttyd is failing to build, investigating...
 
-CC @copumpkin who wrote the original comment all those years ago.
+Probably something in the cmake support files from libwebsockets.
+
+```
+CMake Error at /nix/store/pp182k8lnpr4ab8b8d1r7cwrpnczfl2p-libwebsockets-4.3.1/lib/cmake/libwebsockets/libwebsockets-config.cmake:35 (include):
+  include could not find requested file:
+
+    LwsCheckRequirements
+Call Stack (most recent call first):
+  CMakeLists.txt:54 (find_package)
+```
