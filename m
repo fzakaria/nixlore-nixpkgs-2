@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden: 1.31.3 -> 1.32.1
-Date: Mon, 11 Apr 2022 02:58:31 +0000
-Message-ID: <168212.patch.19ad91fcaf7c@nixpkgs.nixlore.dev>
-In-Reply-To: <168212@nixpkgs.nixlore.dev>
-References: <168212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell.compiler.ghc865Binary: add powerpc64le bootstrap
+Date: Mon, 11 Apr 2022 03:01:09 +0000
+Message-ID: <168213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168212/commits/19ad91fcaf7c8242a9793e0304260c1767724239
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168213
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bitwarden/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+~~Marked as draft until staging reopens on 2022-May-15.~~
 
-diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index ad7574257610..7f3dd2afd815 100644
---- a/pkgs/tools/security/bitwarden/default.nix
-+++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bitwarden";
--  version = "1.31.3";
-+  version = "1.32.1";
- 
-   src = fetchurl {
-     url = "https://github.com/bitwarden/desktop/releases/download/v${version}/Bitwarden-${version}-amd64.deb";
--    sha256 = "sha256-ASL4+FZh5st3V5Z+jsfvLD26hG9KNVI+tht7kL8lbL4=";
-+    sha256 = "sha256-G1k8kf00EQVH/z2foH4NHCw82/eTi7BMMfkVtX6IfQo=";
-   };
- 
-   desktopItem = makeDesktopItem {
+###### Description of changes
+
+This PR adds the ghc 8.6.5 bootstrap binaries for powerpc64le, as recommended by @sternenseemann here:
+
+  https://github.com/NixOS/nixpkgs/pull/168113#issuecomment-1094454646
+
+
+###### Things done
+
+- Built on platform(s)
+  - [X] powerpc64le-linux
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168213
+base-commit: f031dafcc83f08a137e50569d77a51873ebf28ac
