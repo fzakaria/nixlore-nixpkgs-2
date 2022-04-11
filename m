@@ -1,52 +1,36 @@
 From: "Joel" <joel@joel.tokyo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.textual: 0.1.15 -> 0.1.17
-Date: Mon, 11 Apr 2022 05:25:18 +0000
-Message-ID: <168230.patch.a1665d0f4109@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] rich-cli: 1.5.1 -> 1.6.0
+Date: Mon, 11 Apr 2022 05:25:19 +0000
+Message-ID: <168230.patch.eb57464929f1@nixpkgs.nixlore.dev>
 In-Reply-To: <168230@nixpkgs.nixlore.dev>
 References: <168230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168230/commits/a1665d0f41096c3582a70256b29c5a7ad57b1849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168230/commits/eb57464929f1fbfddcb1ff350ce2f0733e4ffa73
 X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/textual/default.nix           | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+ pkgs/misc/rich-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index e14c64730a23..a490af76efcc 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -10,25 +10,17 @@
+diff --git a/pkgs/misc/rich-cli/default.nix b/pkgs/misc/rich-cli/default.nix
+index e2970bd30bae..b68d8a66190e 100644
+--- a/pkgs/misc/rich-cli/default.nix
++++ b/pkgs/misc/rich-cli/default.nix
+@@ -2,11 +2,11 @@
  
- buildPythonPackage rec {
-   pname = "textual";
--  version = "0.1.15";
-+  version = "0.1.17";
-   format = "pyproject";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "rich-cli";
+-  version = "1.5.1";
++  version = "1.6.0";
  
-   src = fetchFromGitHub {
-     owner = "Textualize";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "1jmjais0yq8dwi9yikgrxdw4rwp8aq1981nhfxn0v97jb07i4cj6";
-+    # tag is incorrect
-+    rev = "e13479bf72e8717b6c1c23a308465458297a6b33";
-+    sha256 = "1c9qzqb8l1kh9znam7mix0silaxz5bkrgwss3sd280hhgbsray9c";
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "18qpdaw4drkwq71xikngwaarkjxhfc0nrb1zm36rw31b8dz0ij2k";
++    sha256 = "0d7rny0la114xp7nfk0qiy25z0ii4515xkqfyampqxrzzfa3iviw";
    };
  
--  patches = [
--    (fetchpatch {
--      # v0.1.15 git tag has 0.1.14 in pyproject.toml
--      name = "version.patch";
--      url = "https://github.com/Textualize/textual/commit/1b8d7d184e10889002425641222702afba508aea.patch";
--      sha256 = "1nfqp5f8ba3fg0ar3lghrlqypbjbsaywxaz3iiff8fy8j2wgsppp";
--    })
--  ];
--
-   nativeBuildInputs = [ poetry-core ];
- 
-   propagatedBuildInputs = [
+   format = "pyproject";
