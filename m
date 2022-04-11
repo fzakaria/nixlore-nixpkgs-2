@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyoverkiz: 1.3.14 -> 1.4.0
-Date: Mon, 11 Apr 2022 20:31:59 +0000
-Message-ID: <168318.patch.d7160ccdfc76@nixpkgs.nixlore.dev>
-In-Reply-To: <168318@nixpkgs.nixlore.dev>
-References: <168318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems: remove supported, replace with flakeExposed
+Date: Mon, 11 Apr 2022 20:32:24 +0000
+Message-ID: <168316.c1095538033@nixpkgs.nixlore.dev>
+In-Reply-To: <168316@nixpkgs.nixlore.dev>
+References: <168316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168318/commits/d7160ccdfc767bc25f5da34b879ae382bd0dd7e7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168316#issuecomment-1095538033
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyoverkiz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Actually, I think just renaming the `hydra` attribute to `nativeStdenvAvailable` makes more sense (as it's the only thing it's actually used for). What do you think?
 
-diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
-index f39b17a67541..019a7682a7ef 100644
---- a/pkgs/development/python-modules/pyoverkiz/default.nix
-+++ b/pkgs/development/python-modules/pyoverkiz/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyoverkiz";
--  version = "1.3.14";
-+  version = "1.4.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "iMicknl";
-     repo = "python-overkiz-api";
-     rev = "v${version}";
--    hash = "sha256-dyT2hrTQwYoKEZAVIed2N4259YlR2JmvOEpAuPLCur4=";
-+    hash = "sha256-uaeSyRtnokUJ3jWTioVMuo+T3jFoH+SYTBT3HPCPjm8=";
-   };
- 
-   nativeBuildInputs = [
+cc @zimbatm
