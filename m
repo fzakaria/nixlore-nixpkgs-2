@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assh: enable tests
-Date: Mon, 11 Apr 2022 09:00:18 +0000
-Message-ID: <167757.r937682627@nixpkgs.nixlore.dev>
-In-Reply-To: <167757@nixpkgs.nixlore.dev>
-References: <167757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.modules: Allow making _module.args internal
+Date: Mon, 11 Apr 2022 09:18:49 +0000
+Message-ID: <167776.rc847117062@nixpkgs.nixlore.dev>
+In-Reply-To: <167776.rc846384364@nixpkgs.nixlore.dev>
+References: <167776@nixpkgs.nixlore.dev> <167776.rc846384364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167757#pullrequestreview-937682627
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167776#discussion_r847117062
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-``  Actual:   'exec: "ps": executable file not found in $PATH'`` https://logs.nix.ci/?key=nixos/nixpkgs.167757&attempt_id=2791813c-6aaf-46ab-b9ef-31ba7170e4fb
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -156,7 +156,10 @@ rec {
+>              type = types.lazyAttrsOf types.raw;
+>              # Only render documentation once at the root of the option tree,
+>              # not for all individual submodules.
+> -            internal = prefix != [];
+> +            # Allow other mkOption decls to make this internal regardless.
+> +            ${if prefix == []
+> +              then null # unset; default is true
 
-Can we try adding ps to checkInputs?
+Right, I must have been thinking of visibility instead of internalness. Now it's:
+
+    then null  # unset => visible
