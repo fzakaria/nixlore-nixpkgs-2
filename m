@@ -1,43 +1,75 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@speicherleck.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hashlink: init at 1.11
-Date: Mon, 11 Apr 2022 16:28:38 +0000
-Message-ID: <168289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hashlink: init at 1.11
+Date: Mon, 11 Apr 2022 16:28:39 +0000
+Message-ID: <168289.patch.d3aec227780b@nixpkgs.nixlore.dev>
+In-Reply-To: <168289@nixpkgs.nixlore.dev>
+References: <168289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168289/commits/d3aec227780b92483f5bfd3098160920acbd7ea6
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #168248. Hashlink is a virtual machine for the Haxe language. We already ship Haxe and a couple of Haxe packages, but didn't yet ship Hashlink.
-
-cc some people who did previous packaging work on Haxe (quick and incomplete selection): @MarcWeber @locallycompact @vbgl @sternenseemann
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168289
-base-commit: c6e03d8f4ff055e74193e7d5cbf5d2e7a977b892
+ .../interpreters/hashlink/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/interpreters/hashlink/default.nix
+
+diff --git a/pkgs/development/interpreters/hashlink/default.nix b/pkgs/development/interpreters/hashlink/default.nix
+new file mode 100644
+index 000000000000..7013d75eb6fc
+--- /dev/null
++++ b/pkgs/development/interpreters/hashlink/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, libpng
++, libjpeg_turbo
++, libvorbis
++, openal
++, SDL2
++, mbedtls
++, libuv
++, libGLU
++}:
++
++stdenv.mkDerivation rec {
++  pname = "hashlink";
++  version = "1.11";
++
++  src = fetchFromGitHub {
++    owner = "HaxeFoundation";
++    repo = "hashlink";
++    rev = version;
++    sha256 = "Mw0AMPK4fdaAdq+BjnFDpo0B9qhTrecD8roLA/JF/a0=";
++  };
++
++  buildInputs = [ libpng libjpeg_turbo libvorbis openal SDL2 mbedtls libuv libGLU ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with lib; {
++    description = "A virtual machine for Haxe";
++    homepage = "https://hashlink.haxe.org/";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ iblech ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cf2854ac7ed8..0d095bcd84ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6427,6 +6427,8 @@ with pkgs;
+ 
+   httplab = callPackage ../tools/networking/httplab { };
+ 
++  hashlink = callPackage ../development/interpreters/hashlink { };
++
+   lucky-cli = callPackage ../development/web/lucky-cli { };
+ 
+   partclone = callPackage ../tools/backup/partclone { };
