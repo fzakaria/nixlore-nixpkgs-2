@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jupyterlab: 3.3.2 -> 3.3.3
-Date: Mon, 11 Apr 2022 14:28:29 +0000
-Message-ID: <167705.merged.1649687309@nixpkgs.nixlore.dev>
-In-Reply-To: <167705@nixpkgs.nixlore.dev>
-References: <167705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
+Date: Mon, 11 Apr 2022 14:42:46 +0000
+Message-ID: <167670.r938122021@nixpkgs.nixlore.dev>
+In-Reply-To: <167670@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167705
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#pullrequestreview-938122021
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e56a8b16ebc794fe8cd3edf8c8d5f6f2ae35cb91.
+Approved.
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
