@@ -1,15 +1,15 @@
-From: "dasisdormax" <dasisdormax@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astc-encoder: 3.5 -> 3.6
-Date: Mon, 11 Apr 2022 13:23:51 +0000
-Message-ID: <168206.c1095047879@nixpkgs.nixlore.dev>
-In-Reply-To: <168206@nixpkgs.nixlore.dev>
-References: <168206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2022-04-06 -> 2022-04-09
+Date: Mon, 11 Apr 2022 13:25:10 +0000
+Message-ID: <168073.merged.1649683510@nixpkgs.nixlore.dev>
+In-Reply-To: <168073@nixpkgs.nixlore.dev>
+References: <168073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168206#issuecomment-1095047879
-X-GitHub-Login: dasisdormax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168073
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it on x86_64 linux and macOS, works as expected.
+Merged into master as ce686f05056e971be5d81f5ee4f34c434e5b98d4.
