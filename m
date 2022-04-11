@@ -1,37 +1,37 @@
 From: "Phillip Seeber" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pcmsolver: fix glibc >= 2.34 compatibility
-Date: Mon, 11 Apr 2022 08:44:11 +0000
-Message-ID: <168249.patch.a82378a76a28@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pcmsolver: replace python2 by python3 as build dependency
+Date: Mon, 11 Apr 2022 08:44:12 +0000
+Message-ID: <168249.patch.2c1e621741d7@nixpkgs.nixlore.dev>
 In-Reply-To: <168249@nixpkgs.nixlore.dev>
 References: <168249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168249/commits/a82378a76a28e0da67572cda4dc1f04eed0af9d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168249/commits/2c1e621741d74d88b8983cfb186713f6b5925c43
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related to https://github.com/PCMSolver/pcmsolver/issues/197. This is a temporary workaround until we have a proper fix from upstream
 ---
- pkgs/development/libraries/pcmsolver/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/pcmsolver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/pcmsolver/default.nix b/pkgs/development/libraries/pcmsolver/default.nix
-index dd94a4a088cb..2b04274d43ba 100644
+index 2b04274d43ba..a957d517bf7a 100644
 --- a/pkgs/development/libraries/pcmsolver/default.nix
 +++ b/pkgs/development/libraries/pcmsolver/default.nix
-@@ -13,6 +13,13 @@ stdenv.mkDerivation rec {
-     sha256= "0jrxr8z21hjy7ik999hna9rdqy221kbkl3qkb06xw7g80rc9x9yr";
-   };
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, perl, gfortran, python2
++{ lib, stdenv, fetchFromGitHub, cmake, perl, gfortran, python3
+ , boost, eigen, zlib
+ } :
  
-+  # Glibc 2.34 changed SIGSTKSZ to a dynamic value, which breaks
-+  # PCMsolver. Replace SIGSTKZ by the backward-compatible _SC_SIGSTKSZ.
-+  postPatch = ''
-+    substituteInPlace external/Catch/catch.hpp \
-+      --replace SIGSTKSZ _SC_SIGSTKSZ
-+  '';
-+
-   nativeBuildInputs = [
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
      cmake
      gfortran
+     perl
+-    python2
++    python3
+   ];
+ 
+   buildInputs = [
