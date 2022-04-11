@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jellyfin-ffmpeg: init at 4.4.1-4, use as default for jellyfin
-Date: Mon, 11 Apr 2022 10:20:24 +0000
-Message-ID: <151617.rc847171137@nixpkgs.nixlore.dev>
+Date: Mon, 11 Apr 2022 17:39:19 +0000
+Message-ID: <151617.rc847581928@nixpkgs.nixlore.dev>
 In-Reply-To: <151617.rc838006626@nixpkgs.nixlore.dev>
 References: <151617@nixpkgs.nixlore.dev> <151617.rc838006626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151617#discussion_r847171137
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151617#discussion_r847581928
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 > +{ ffmpeg, ffmpeg-full, fetchFromGitHub, lib }:
 > +(ffmpeg-full.override { ffmpeg = ffmpeg; }).overrideAttrs (old: rec {
 
-Then it should use ffmpeg_4
+`ffmpeg_4` is pinned in the `callPackage` invocation, as I understand it. Do you suggest moving it to `jellyfin-ffmpeg/default.nix` instead?
