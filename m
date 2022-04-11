@@ -1,17 +1,22 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] htop: add test with expect
-Date: Mon, 11 Apr 2022 04:31:07 +0000
-Message-ID: <161853.c1094537432@nixpkgs.nixlore.dev>
-In-Reply-To: <161853@nixpkgs.nixlore.dev>
-References: <161853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
+Date: Mon, 11 Apr 2022 16:13:25 +0000
+Message-ID: <161788.c1095257755@nixpkgs.nixlore.dev>
+In-Reply-To: <161788@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161853#issuecomment-1094537432
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1095257755
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`expect` times out on `aarch64-darwin` for me, perhaps disable on darwin.
+I plan to test install and basic usage of every desktop tomorrow.
 
-https://user-images.githubusercontent.com/8219659/162665512-39082163-9039-4d86-8464-c4a734abb5f8.png
+- [x] @vlinkz can you also add a plasma ISO so we would be able to replace the graphical ISOs?
+
+- [x] Also write release notes. This might be the most important change of the release, so i would put it under highlights. Even with one screenshot of GNOME installer. The press might use this image to present the news.
+- [x] We can also check with the desktop maintainers if their desktop is ready for usage and don't include those that are not.
+
+@dasJ If there is no blocker issue, should this be included in 22.05 to replace the graphical images?
