@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Mon, 11 Apr 2022 17:14:12 +0000
-Message-ID: <119132.rc847561792@nixpkgs.nixlore.dev>
+Date: Mon, 11 Apr 2022 17:25:11 +0000
+Message-ID: <119132.rc847570744@nixpkgs.nixlore.dev>
 In-Reply-To: <119132.rc847241203@nixpkgs.nixlore.dev>
 References: <119132@nixpkgs.nixlore.dev> <119132.rc847241203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r847561792
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r847570744
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,15 @@ Content-Transfer-Encoding: 8bit
 >  , nixosTests
 > +, srcOverride ? null
 
-@minijackson Mh I did it exactly as in your snippet? Via nixpkgs.overlays https://github.com/NixOS/nixpkgs/pull/119132#discussion_r847241203
+@erictapen we could definitely I guess, or we could create a root package set behind `mobilizon` such that `mobilizon.frontend` exist. I'm not sure what's the smartest thing to do.
+The issue with top-level is that it pollutes a bit and really few or no one is going to use the frontend in a standalone expr.
 
-@RaitoBezarius Couldn't we then make mobilizon-frontend a top-level attribute? This way you can override the src even easier.
+Whereas having a proper package set to enclose the namespace makes it still easy to override the drv properly.
+
+Otherwise, a technique I have been using a lot is to have a second level of function:
+```
+{ cmake, nixosTests, ... }:
+let mkMobilizonFinalPackage = { frontend, ... }: mkDerivation { ... }; in (mkMobilizonFinalPackage { defaults }) // { passthru = { inherit mkMobilizonFinalPackage; }; }
+```
+
+I do not recommend it as it has very poor semantics wrt to override/etc.
