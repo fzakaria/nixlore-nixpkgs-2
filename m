@@ -1,27 +1,38 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/users-group: Add 'homeMode' option.
-Date: Mon, 11 Apr 2022 13:44:23 +0000
-Message-ID: <168168.rc847344383@nixpkgs.nixlore.dev>
-In-Reply-To: <168168.rc846831243@nixpkgs.nixlore.dev>
-References: <168168@nixpkgs.nixlore.dev> <168168.rc846831243@nixpkgs.nixlore.dev>
+Subject: Wireplumber: Failed to set scheduler settings
+Date: Mon, 11 Apr 2022 13:46:03 +0000
+Message-ID: <168276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168168#discussion_r847344383
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168276
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -139,6 +139,12 @@ let
->          description = "The user's home directory.";
->        };
->  
-> +      homeMode = mkOption {
-> +        type = types.int;
-> +        default = 448;
-> +        description = "The user's home directory mode in numeric format. See chmod(1). Note that chmod's standard octets syntax has to be converted to base 10.  For example the octal number 700 has to be specified as 448.";
+### Describe the bug
+In the system journal I see:
+wireplumber[1489]: Failed to set scheduler settings: Operation not permitted
 
-I believe leaving it as an octal string is good enough for now (once it suits your needs). Also, as you said, we should set the mode rather than just modifying it.
+### Steps To Reproduce
+Enable pipewire that uses wireplumber by default.
 
-Perhaps ,eventually, it would be useful to have the ability to specify `g+r`. But  we could add that ability later on since it would just expand the set of values which the option could take.
+### Notify maintainers
+ @K900
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.0-zen1, NixOS, 22.05 (Quokka), 22.05.git.5ebdf31e93e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"home-manager, nixos"`
+ - channels(quantmint): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168276
