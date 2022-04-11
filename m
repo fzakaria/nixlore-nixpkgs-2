@@ -1,41 +1,27 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.jupyter_console: 6.4.0 -> 6.4.3
-Date: Sun, 10 Apr 2022 14:22:21 +0000
-Message-ID: <163528.c1094285603@nixpkgs.nixlore.dev>
-In-Reply-To: <163528@nixpkgs.nixlore.dev>
-References: <163528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracee: init at 0.7.0
+Date: Mon, 11 Apr 2022 10:28:42 +0000
+Message-ID: <163477.rc847177558@nixpkgs.nixlore.dev>
+In-Reply-To: <163477.rc838698133@nixpkgs.nixlore.dev>
+References: <163477@nixpkgs.nixlore.dev> <163477.rc838698133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163528#issuecomment-1094285603
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163477#discussion_r847177558
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163528` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/tracee/default.nix b/pkgs/tools/security/tracee/default.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +      $makeFlags "''${makeFlagsArray[@]}"
+> +      $buildFlags "''${buildFlagsArray[@]}"
+> +    )
+> +    echoCmd 'build flags' "''${flagsArray[@]}"
+> +    make "''${flagsArray[@]}"
+> +
+> +    runHook postBuild
+> +  '';
 
-  2 packages marked as broken and skipped:
-
-- python310Packages.skein
-- python39Packages.skein
-
-  2 packages failed to build:
-
-- python39Packages.elegy
-- python39Packages.treex
-
-  13 packages built:
-
-- ihaskell
-- python310Packages.ansible-kernel
-- python310Packages.ilua
-- python310Packages.jupyter
-- python310Packages.jupyter_console
-- python310Packages.vega
-- python39Packages.ansible-kernel
-- python39Packages.augmax
-- python39Packages.einops
-- python39Packages.ilua
-- python39Packages.jupyter
-- python39Packages.jupyter_console
-- python39Packages.vega
+I wanted to get rid of bash arrays and so on but well...
