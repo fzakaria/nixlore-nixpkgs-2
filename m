@@ -1,31 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plymouth: fix maintainer list
-Date: Mon, 11 Apr 2022 21:05:08 +0000
-Message-ID: <168329.patch.ec0ae67667c9@nixpkgs.nixlore.dev>
-In-Reply-To: <168329@nixpkgs.nixlore.dev>
-References: <168329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.1.36 -> 6.1.37
+Date: Mon, 11 Apr 2022 21:07:30 +0000
+Message-ID: <168324.c1095566450@nixpkgs.nixlore.dev>
+In-Reply-To: <168324@nixpkgs.nixlore.dev>
+References: <168324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168329/commits/ec0ae67667c9d87f5ad79f7367aace1cbd8b7cce
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168324#issuecomment-1095566450
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/plymouth/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 168324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
-index 62950b085258..4e755a28db8b 100644
---- a/pkgs/os-specific/linux/plymouth/default.nix
-+++ b/pkgs/os-specific/linux/plymouth/default.nix
-@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.freedesktop.org/wiki/Software/Plymouth/";
-     description = "Boot splash and boot logger";
-     license = licenses.gpl2Plus;
--    maintainers = [ maintainers.goibhniu teams.gnome.members ];
-+    maintainers = [ maintainers.goibhniu ] ++ teams.gnome.members;
-     platforms = platforms.linux;
-   };
- }
+  1 package built:
+
+- metasploit
