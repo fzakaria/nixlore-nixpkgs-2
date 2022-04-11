@@ -1,85 +1,41 @@
-From: "dnaq" <dnaq@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki -> 2.1.51
-Date: Mon, 11 Apr 2022 18:24:26 +0000
-Message-ID: <168300.patch.c9f742f7bc09@nixpkgs.nixlore.dev>
-In-Reply-To: <168300@nixpkgs.nixlore.dev>
-References: <168300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/stage-1-systemd: Add mdraid support (+ test)
+Date: Mon, 11 Apr 2022 18:26:37 +0000
+Message-ID: <168301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168300/commits/c9f742f7bc09672c661a0597f048fa3d5d9f399f
-X-GitHub-Login: dnaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168301
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the previous version of anki no longer works on nixos-unstable
-due to glibc changes the version was bumped to 2.1.51 which works.
-Also adds support for aarch64 on apple silicon
+###### Description of changes
 
-Fixes #167765
+Add support for mdraid in the new stage 1.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/games/anki/bin.nix | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-index 7e62f006102f..aade2aaae9ec 100644
---- a/pkgs/games/anki/bin.nix
-+++ b/pkgs/games/anki/bin.nix
-@@ -1,24 +1,31 @@
--{ fetchurl, stdenv, lib, buildFHSUserEnv, appimageTools, writeShellScript, anki, undmg }:
-+{ fetchurl, stdenv, lib, buildFHSUserEnv, appimageTools, writeShellScript, anki, undmg, zstd }:
- 
- let
-   pname = "anki-bin";
-   # Update hashes for both Linux and Darwin!
--  version = "2.1.49";
-+  version = "2.1.51";
- 
-   sources = {
-     linux = fetchurl {
--      url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-linux.tar.bz2";
--      sha256 = "sha256-uG39g9CXnquArFsxtFHWWoDaNwu8y2KKh+SqGt8aqi0=";
-+      url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-linux-qt6.tar.zst";
-+      sha256 = "sha256-ZKVc+TvkNu5mGgibhRIuoLuIfvyoVDy+c4h+Apz9P+0=";
-     };
--    darwin = fetchurl {
--      url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac.dmg";
--      sha256 = "sha256-sEVWZQpICL7RYrOuPm1Y5XhzPxCwNk1WGP1rctTtE4Y=";
-+
-+    # For some reason anki distributes completely separate dmg-files for the aarch64 version and the x86_64 version
-+    darwin-x86_64 = fetchurl {
-+      url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-intel-qt6.dmg";
-+      sha256 = "sha256-wZMJEbcpezVAuBSKlwNTHlqjp0FfmyDB7XD6BBuJhyA=";
-+    };
-+    darwin-aarch64 = fetchurl {
-+      url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-apple-qt6.dmg";
-+      sha256 = "sha256-6RDTYKoisX5DJ9VPWrP9VH9DCABabb9MB3nG4S8jtR0=";
-     };
-   };
- 
-   unpacked = stdenv.mkDerivation {
-     inherit pname version;
- 
-+    nativeBuildInputs = [ zstd ];
-     src = sources.linux;
- 
-     installPhase = ''
-@@ -47,6 +54,9 @@ in
- if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
-   name = "anki";
- 
-+  # Dependencies of anki
-+  targetPkgs = pkgs: (with pkgs; [ xorg.libxkbfile krb5 ]);
-+
-   runScript = writeShellScript "anki-wrapper.sh" ''
-     exec ${unpacked}/bin/anki
-   '';
-@@ -63,7 +73,7 @@ if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
- }) else stdenv.mkDerivation {
-   inherit pname version passthru;
- 
--  src = sources.darwin;
-+  src = if stdenv.isAarch64 then sources.darwin-aarch64 else sources.darwin-x86_64;
- 
-   nativeBuildInputs = [ undmg ];
-   sourceRoot = ".";
+GitHub: https://github.com/NixOS/nixpkgs/pull/168301
+base-commit: 67b8f5cfff07c44cdb67b46315e078c6ade02122
