@@ -1,19 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcodeAmd, microcodeIntel: fix reproducibility
-Date: Mon, 11 Apr 2022 15:48:17 +0000
-Message-ID: <165895.r938230119@nixpkgs.nixlore.dev>
-In-Reply-To: <165895@nixpkgs.nixlore.dev>
-References: <165895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: fix mips64 abi detection when not cross compiling
+Date: Mon, 11 Apr 2022 18:22:08 +0000
+Message-ID: <165746.c1095397764@nixpkgs.nixlore.dev>
+In-Reply-To: <165746@nixpkgs.nixlore.dev>
+References: <165746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165895#pullrequestreview-938230119
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165746#issuecomment-1095397764
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I think we can squash merge this.
 
-i was able to boot
-
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+Squashed.
