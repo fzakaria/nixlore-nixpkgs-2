@@ -1,19 +1,19 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyinfra: 1.7.2 -> 2.0
-Date: Mon, 11 Apr 2022 15:19:28 +0000
-Message-ID: <168099.r938178713@nixpkgs.nixlore.dev>
-In-Reply-To: <168099@nixpkgs.nixlore.dev>
-References: <168099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] astc-encoder: 3.5 -> 3.6
+Date: Mon, 11 Apr 2022 15:31:23 +0000
+Message-ID: <168278.c1095201938@nixpkgs.nixlore.dev>
+In-Reply-To: <168278@nixpkgs.nixlore.dev>
+References: <168278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168099#pullrequestreview-938178713
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168278#issuecomment-1095201938
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 168278` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good too me and builds without problems on x86_64-darwin and x86_64-linux
+  1 package built:
 
-Reviewed-by: totoroot <totoroot@users.noreply.github.com>
+- astc-encoder
