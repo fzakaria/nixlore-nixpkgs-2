@@ -1,33 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mkiljan" <mkiljan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: add notes on additional drivers or firmware
-Date: Mon, 11 Apr 2022 19:57:54 +0000
-Message-ID: <168306.rc847686844@nixpkgs.nixlore.dev>
-In-Reply-To: <168306.patch.9ff1ab4037e2@nixpkgs.nixlore.dev>
-References: <168306@nixpkgs.nixlore.dev> <168306.patch.9ff1ab4037e2@nixpkgs.nixlore.dev>
+Subject: Jellyfin exits to homescreen won't play back
+Date: Mon, 11 Apr 2022 19:58:18 +0000
+Message-ID: <168315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168306#discussion_r847686844
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168315
+X-GitHub-Login: mkiljan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/building-nixos.chapter.md b/nixos/doc/manual/development/building-nixos.chapter.md
-> @@ -30,6 +30,37 @@ To check the content of an ISO image, mount it like so:
-> [...]
->  
-> +## Notes on additional drivers or firmware {#sec-building-image-drivers}
-> +
-> +If you need additional (non-distributable) drivers or firmware in the
-> +installer, might want to need to extend these configurations.
-> +
-> +For example, to build the GNOME graphical installer ISO, but with support for
-> +certain WiFi adapters present in some MacBooks, you can create the following
+## Issue description
 
-It seems that we could provide this ~module~ profile as part of nixpkgs as well.
+Hi - I have Jellyfin and have everything on it and stream it from my apple laptop to my roku on two tv's with a mesh wifi system and an extra wifi adapter to the older 2012 macbook.
+Everytime I get on to either tv- jellyfin will show up, but when I attempt to play anything, it will only play for a few minutes and then exit right back to the homescreen- happens with movies and tv shows- with everything
 
-I guess you have two goals here
- - describe how to build a custom installer
- - help out macbook owners
+### Steps to reproduce
+Turn tv on. Turn roku on. or vice versa- always on- click on jellyfin and then choose show, then stops working
 
-Not sure what to do. Integrate the hardware repo?
+## Technical details
+I know this isn't the most technical question, but I can't resolve it and cannot find a way to fix it anywhere on the net. Thank you.
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168315
