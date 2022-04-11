@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alejandra: 1.1.0 -> 1.2.0
-Date: Mon, 11 Apr 2022 01:22:34 +0000
-Message-ID: <168201.patch.60dc89be41bc@nixpkgs.nixlore.dev>
-In-Reply-To: <168201@nixpkgs.nixlore.dev>
-References: <168201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghcjs: fix build with aeson 2.0
+Date: Mon, 11 Apr 2022 01:23:50 +0000
+Message-ID: <168195.c1094448916@nixpkgs.nixlore.dev>
+In-Reply-To: <168195@nixpkgs.nixlore.dev>
+References: <168195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168201/commits/60dc89be41bce80a086872492510a2312f920657
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168195#issuecomment-1094448916
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/nix/alejandra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/nix/alejandra/default.nix b/pkgs/tools/nix/alejandra/default.nix
-index 15d232dbfbba..43b6200972dd 100644
---- a/pkgs/tools/nix/alejandra/default.nix
-+++ b/pkgs/tools/nix/alejandra/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "alejandra";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "kamadorueda";
-     repo = "alejandra";
-     rev = version;
--    sha256 = "sha256-vkFKYnSmhPPXtc3AH7iRtqRRqxhj0o5WySqPT+klDWU=";
-+    sha256 = "sha256-35hEJuMvRswOPKb9lbB9ZuHVe0eJN6WJc4T8Frn0hYQ=";
-   };
- 
--  cargoSha256 = "sha256-MsXaanznE4UtZMj54EDq86aJ2t4xT8O5ziTpa/KCwBw=";
-+  cargoSha256 = "sha256-SsIpggbRQPjpCYgCG4sSJ022MmMV4bJJ8UAHcJR74O8=";
- 
-   passthru.tests = {
-     version = testVersion { package = alejandra; };
+@ofborg build haskell.compiler.ghcjs.bootGhcjs
