@@ -1,38 +1,23 @@
-From: "MultisampledNight" <contact@multisamplednight.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rare: 1.8.8 -> 1.8.9
-Date: Mon, 11 Apr 2022 22:35:58 +0000
-Message-ID: <168338.patch.8adfdcb74670@nixpkgs.nixlore.dev>
-In-Reply-To: <168338@nixpkgs.nixlore.dev>
-References: <168338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc865Binary: add powerpc64le bootstrap
+Date: Mon, 11 Apr 2022 22:40:17 +0000
+Message-ID: <168213.rc847796594@nixpkgs.nixlore.dev>
+In-Reply-To: <168213.patch.f05d1e504a58@nixpkgs.nixlore.dev>
+References: <168213@nixpkgs.nixlore.dev> <168213.patch.f05d1e504a58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168338/commits/8adfdcb746706201b38556dcaea85e50012e41b9
-X-GitHub-Login: MultisampledNight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168213#discussion_r847796594
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Dummerle/Rare/releases/tag/1.8.9
----
- pkgs/games/rare/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+> @@ -73,6 +74,10 @@ stdenv.mkDerivation rec {
+>        url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-apple-darwin.tar.xz";
+>        sha256 = "0s9188vhhgf23q3rjarwhbr524z6h2qga5xaaa2pma03sfqvvhfz";
+>      };
+> +    powerpc64le-linux = {
+> +      url = "https://downloads.haskell.org/~ghc/8.6.5/ghc-8.6.5-powerpc64le-fedora29-linux.tar.xz";
 
-diff --git a/pkgs/games/rare/default.nix b/pkgs/games/rare/default.nix
-index 9bf3aca75422..93a6296f6759 100644
---- a/pkgs/games/rare/default.nix
-+++ b/pkgs/games/rare/default.nix
-@@ -3,12 +3,12 @@
- 
- buildPythonApplication rec {
-   pname = "rare";
--  version = "1.8.8";
-+  version = "1.8.9";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "Rare";
--    sha256 = "sha256-00CtvBqSrT9yJUHZ5529VrIQtCOYkHRc8+rJHmrTSpg=";
-+    sha256 = "sha256-UEvGwWjr4FCsvyFz6Db3VnhVS6MS3FYzYSucumzOoEA=";
-   };
- 
-   nativeBuildInputs = [
+Version numbers and the domain should probably be substituted like above.
