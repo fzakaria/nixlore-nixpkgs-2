@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linode-cli: 5.17.2 -> 5.17.2
-Date: Mon, 11 Apr 2022 21:19:39 +0000
-Message-ID: <168332.patch.af5b4c1de398@nixpkgs.nixlore.dev>
-In-Reply-To: <168332@nixpkgs.nixlore.dev>
-References: <168332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebsockets: 4.3.0 -> 4.3.1
+Date: Mon, 11 Apr 2022 21:20:30 +0000
+Message-ID: <168304.c1095577474@nixpkgs.nixlore.dev>
+In-Reply-To: <168304@nixpkgs.nixlore.dev>
+References: <168304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168332/commits/af5b4c1de398c0432ea250fa0f8820ae1355b7c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168304#issuecomment-1095577474
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/linode-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah, I updated mosquitto to use 4.x and it seems to work fine. I haven't done performance testing but it seems to be working fine (see https://github.com/NixOS/nixpkgs/pull/123917). Also, nobody complained yet which I think also is a good sign.
 
-diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
-index 8484762e3896..c80bec0fbdb4 100644
---- a/pkgs/tools/virtualization/linode-cli/default.nix
-+++ b/pkgs/tools/virtualization/linode-cli/default.nix
-@@ -13,8 +13,8 @@
- let
-   sha256 = "1f0nrdg8hf650qxz79i3a1d2zyf24niyrcnbnhc9i7hzbnqbp5qg";
-   # specVersion taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
--  specVersion = "4.119.0";
--  specSha256 = "0q5cqx9w44a85r8h9an4iz4m3s7x3b0nyk188i3hsh3r1wf1nryv";
-+  specVersion = "4.119.4";
-+  specSha256 = "057qzpy8da0r0av8wmm640mqqhl4qynqxqalkf3ylsa3xnch5c9m";
-   spec = fetchurl {
-     url = "https://raw.githubusercontent.com/linode/linode-api-docs/v${specVersion}/openapi.yaml";
-     sha256 = specSha256;
+I'm going to make an issue upstream for ttyd, not sure if they're doing something wrong or if libwebsockets has a bug.
