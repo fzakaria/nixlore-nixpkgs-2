@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wolfram-engine: init at 13.0.1
-Date: Mon, 11 Apr 2022 09:34:07 +0000
-Message-ID: <166909.rc847131255@nixpkgs.nixlore.dev>
-In-Reply-To: <166909.rc842760403@nixpkgs.nixlore.dev>
-References: <166909@nixpkgs.nixlore.dev> <166909.rc842760403@nixpkgs.nixlore.dev>
+Date: Mon, 11 Apr 2022 09:34:29 +0000
+Message-ID: <166909.rc847131552@nixpkgs.nixlore.dev>
+In-Reply-To: <166909.rc842764402@nixpkgs.nixlore.dev>
+References: <166909@nixpkgs.nixlore.dev> <166909.rc842764402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166909#discussion_r847131255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166909#discussion_r847131552
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/science/math/wolfram-engine/default.nix b/pkgs/applications/science/math/wolfram-engine/default.nix
 > @@ -0,0 +1,160 @@
 > [...]
-> +  dontBuild = true;
+> +  ldpath = lib.makeLibraryPath buildInputs
+> +    + lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux")
+> +      (":" + lib.makeSearchPathOutput "lib" "lib64" buildInputs);
 > +
-> +  # This is primarily an IO bound build; there's little benefit to building remotely.
-> +  preferLocalBuild = true;
-> +
-> +  # all binaries are already stripped
-> +  dontStrip = true;
-> +
+> +  unpackPhase = ''
+> +    echo "=== Extracting makeself archive ==="
+> +    # find offset from file
+> +    offset=$(${stdenv.shell} -c "$(grep -axm1 -e 'offset=.*' $src); echo \$offset" $src)
 
-Then please update the comment with that. That information is far more valuable.
+hmmm... well, whatever
