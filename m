@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.editables: 0.2 -> 0.3
-Date: Mon, 11 Apr 2022 11:03:04 +0000
-Message-ID: <168240.merged.1649674984@nixpkgs.nixlore.dev>
-In-Reply-To: <168240@nixpkgs.nixlore.dev>
-References: <168240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.env-canada: 0.5.22 -> 0.5.23
+Date: Mon, 11 Apr 2022 11:03:28 +0000
+Message-ID: <168219.r937827882@nixpkgs.nixlore.dev>
+In-Reply-To: <168219@nixpkgs.nixlore.dev>
+References: <168219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168219#pullrequestreview-937827882
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdb3d796281125f916d0521c837c2831454bea82.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
