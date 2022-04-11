@@ -1,36 +1,62 @@
 From: "nothingmuch" <nothingmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Clevis needs options for initrd
-Date: Sun, 10 Apr 2022 05:25:10 +0000
-Message-ID: <121636.c1094182546@nixpkgs.nixlore.dev>
+Date: Mon, 11 Apr 2022 02:59:20 +0000
+Message-ID: <121636.c1094492357@nixpkgs.nixlore.dev>
 In-Reply-To: <121636@nixpkgs.nixlore.dev>
 References: <121636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121636#issuecomment-1094182546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121636#issuecomment-1094492357
 X-GitHub-Login: nothingmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried copying clevis and some of its dependencies into the initrd using the undocumented `boot.initrd.extraUtilsCommands` option, which I was already using for `havegd`.
+more or less working config:
 
-`copy_bin_and_libs` works as expected on `${pkgs.jose}/bin/jose`, `bash` and `curl`, but i'm not sure what to do about the bash scripts that clevis itself is composed of. If I use that function on the scripts, they are `/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bash-5.1-p16/bin/bash` as an interpreter. I looked around I don't think the nixos stage 1 stuff has anything in place to support copying scripts, but I hope I just missed something.
+```nix
+boot.initrd.extraUtilsCommands = ''
+    # clevis dependencies
+    copy_bin_and_libs ${pkgs.curl}/bin/curl
+    copy_bin_and_libs ${pkgs.bash}/bin/bash
+    copy_bin_and_libs ${pkgs.jose}/bin/jose
 
-Since the initrd has `/bin/` populated with things including `/bin/bash`, using the initrd ssh to try to run clevis I tried just symlinking directories for clevis, cat and bash just based on the errors i got from trying to run it. e.g.:
-
-```sh
-ln -s / /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bash-5.1-p16
+    # clevis scripts and binaries
+    for i in ${pkgs.clevis}/bin/* ${pkgs.clevis}/bin/.clevis-wrapped; do
+      copy_bin_and_libs "$i"
+    done
+'';
 ```
 
-By doing that was able to execute `/bin/bash /bin/clevis luks unlock -d /dev/disk/by-uuid/... -n nixos-root`, which successfully ran `cryptsetup open` on a device bound to a tang server on the local network. I did not try the `sss` backend yet, and this machine does not have a tpm, so I can't test that out (maybe under qemu?)
+```nix
+boot.initrd.luks.devices.nixos-root = {
+  device = "/dev/disk/by-uuid/${uuid}";
+  preOpenCommands = ''
+    # what would be a sensible way of automating this? at the very least the versions should not be hard coded
+    ln -s ../.. /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bash-5.1-p16
+    ln -s ../.. /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-clevis-18
+    ln -s ../.. /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-coreutils-9.0
 
-Unforuntately I was not able to convince the boot process to proceed after unlocking the device. In order to boot I must first run `cryptsetup close` and then run `cryptsetup-askpass` as I would normally, because `cryptsetup open` at https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/luksroot.nix#L189 fails with e.g. `Device nixos-root already exists.` and therefore never breaks out of the loop.
+    # this runs in the background so that /crypt-ramfs/device gets set up, which implies crypt-askpass
+    # is ready to receive an input which it will write to /crypt-ramfs/passphrase.
+    # for some reason writing that file directly does not seem to work, which is why the pipe is used.
+    # the clevis_luks_unlock_device function is equivalent to the clevis-luks-pass command but avoid
+    # needing to pass the slot argument.
+    # using clevis-luks-unlock directly can successfully open the luks device but requires the name
+    # argument to be passed and will not be detected by the stage-1 luks root stuff.
+    bash -e -c 'while [ ! -f /crypt-ramfs/device ]; do sleep 1; done; . /bin/clevis-luks-common-functions; clevis_luks_unlock_device "$(cat /crypt-ramfs/device)" | cryptsetup-askpass' &
+  '';
+};
+```
 
-I suppose the next step would be to patch `do_open_passphrase` so that it can break out of the password loop if the device gets unlocked independently of itself? Perhaps the `wait_target` function could be used to check if `/dev/mapper/${dev.name}` already exists? I might have a go at doing that in the next few days when I find more time for this.
+I'm running tang on another computer like this for testing with the keys set up in `/var/db/tang`, set up manually but based on the provided systemd unit files:
 
-After that in order to find a cleaner way to get the programs executable on the initrd, taking a closer look at these seems like a good idea:
+```sh
+socat TCP4-LISTEN:8081 SYSTEM:"/nix/store/p4rs5d2w6y5zp4ax4ib2w82xgif73dss-tang-7/libexec/tangd /var/cache/tang";
+```
 
-- https://github.com/latchset/clevis/blob/master/src/luks/systemd/dracut/clevis/module-setup.sh.in
-- https://github.com/latchset/clevis/blob/master/src/initramfs-tools/hooks/clevis.in
+To bind a keyslot, run this while tang is running:
 
-I'm personally interested in tang & sss providers from clevis, for tpm2 unlocking I would speculate that systemd is the likely path forward based on some ongoing efforts https://github.com/NixOS/nixpkgs/issues/139433#issuecomment-986187161, #134577, https://github.com/NixOS/nixpkgs/projects/51
+```sh
+clevis luks bind -d $DEV tang '{"url":"http://10.0.0.1:8081"}'
+```
