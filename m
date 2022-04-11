@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overriding user-agent used by fetchurl
-Date: Fri, 11 Mar 2022 22:26:14 +0000
-Message-ID: <90034.closed.1647037574@nixpkgs.nixlore.dev>
-In-Reply-To: <90034@nixpkgs.nixlore.dev>
-References: <90034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] relpipe: init at 0.17.1
+Date: Mon, 11 Apr 2022 21:44:50 +0000
+Message-ID: <89787.c1095597723@nixpkgs.nixlore.dev>
+In-Reply-To: <89787@nixpkgs.nixlore.dev>
+References: <89787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90034
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89787#issuecomment-1095597723
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+so, any progress? need any help?
