@@ -1,42 +1,37 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] PCMSolver Glibc Compatibility
-Date: Mon, 11 Apr 2022 08:44:10 +0000
-Message-ID: <168249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pcmsolver: fix glibc >= 2.34 compatibility
+Date: Mon, 11 Apr 2022 08:44:11 +0000
+Message-ID: <168249.patch.a82378a76a28@nixpkgs.nixlore.dev>
+In-Reply-To: <168249@nixpkgs.nixlore.dev>
+References: <168249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168249/commits/a82378a76a28e0da67572cda4dc1f04eed0af9d9
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The Glibc update to 2.34 broke the PCMSolver, by changing `SIGSTKSZ` to a dynamic value, which leads to type errors in PCMSolvers' C++ code. I've opened [an issue upstream](https://github.com/PCMSolver/pcmsolver/issues/197#issuecomment-1094644716), but PCMSolver is broken in current `master`, `nixos-unstable`, and soon probably `nixpkgs-unstable`. The current workaround just replaces `SIGSTKSZ` by `_SC_SIGSTKSZ`, which is provided for backwards-compatibility.
-I've also replaced the `python2` build dependency by `python3`.
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+related to https://github.com/PCMSolver/pcmsolver/issues/197. This is a temporary workaround until we have a proper fix from upstream
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168249
-base-commit: 7bf08c6b2941ac5a93e953cc751f141941e79d25
+ pkgs/development/libraries/pcmsolver/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/pcmsolver/default.nix b/pkgs/development/libraries/pcmsolver/default.nix
+index dd94a4a088cb..2b04274d43ba 100644
+--- a/pkgs/development/libraries/pcmsolver/default.nix
++++ b/pkgs/development/libraries/pcmsolver/default.nix
+@@ -13,6 +13,13 @@ stdenv.mkDerivation rec {
+     sha256= "0jrxr8z21hjy7ik999hna9rdqy221kbkl3qkb06xw7g80rc9x9yr";
+   };
+ 
++  # Glibc 2.34 changed SIGSTKSZ to a dynamic value, which breaks
++  # PCMsolver. Replace SIGSTKZ by the backward-compatible _SC_SIGSTKSZ.
++  postPatch = ''
++    substituteInPlace external/Catch/catch.hpp \
++      --replace SIGSTKSZ _SC_SIGSTKSZ
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     gfortran
