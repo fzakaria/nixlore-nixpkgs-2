@@ -1,27 +1,19 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tahoe: support all storage config with a freeform module
-Date: Mon, 11 Apr 2022 18:52:31 +0000
-Message-ID: <166601.rc847638436@nixpkgs.nixlore.dev>
-In-Reply-To: <166601.rc847629710@nixpkgs.nixlore.dev>
-References: <166601@nixpkgs.nixlore.dev> <166601.rc847629710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starboard: 0.14.1 -> 0.15.3
+Date: Mon, 11 Apr 2022 20:18:27 +0000
+Message-ID: <166570.c1095525067@nixpkgs.nixlore.dev>
+In-Reply-To: <166570@nixpkgs.nixlore.dev>
+References: <166570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166601#discussion_r847638436
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166570#issuecomment-1095525067
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/tahoe/utils.nix b/nixos/modules/services/network-filesystems/tahoe/utils.nix
-> @@ -0,0 +1,209 @@
-> [...]
-> +      group = groupName kind name;
-> +    }
-> +  );
-> +
-> +  # Like mkUsers, but for group configuration.
-> +  mkGroups = kind: nodes: forEach nodes (name: cfg:
-> +    nameValuePair (groupName kind name) { }
-> +  );
+Result of `nixpkgs-review pr 166570` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-systemd DynamicUsers?  We could, and I would like to - ideally as a follow-up.  I currently do not know how to manage the state upgrade that this will require (the service currently places data in /var/db; as I understand it, `DynamicUser` will require the state to be in `/var/lib` instead).
+  1 package built:
+
+- starboard
