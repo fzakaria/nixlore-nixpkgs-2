@@ -1,35 +1,21 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plasma: Doesn't install packages needed for Info Center
-Date: Mon, 11 Apr 2022 20:37:33 +0000
-Message-ID: <168320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyoverkiz: 1.3.14 -> 1.4.0
+Date: Mon, 11 Apr 2022 20:37:51 +0000
+Message-ID: <168318.c1095543124@nixpkgs.nixlore.dev>
+In-Reply-To: <168318@nixpkgs.nixlore.dev>
+References: <168318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168320
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168318#issuecomment-1095543124
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Plasma's Info Center requires some tools to display some types of information, which aren't installed by `services.xserver.desktopManager.plasma5.enable`. These are:
+Result of `nixpkgs-review pr 168318` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- `lspci` (Devices->PCI)
-- `clinfo` (Graphics->OpenCL)
-- `eglinfo` (Graphics->OpenGL (EGL))
-- `glxinfo` (Graphics->OpenGL (GLX))
-- `vulkaninfo` (Graphics->Vulkan)
-- `wayland-info` (Graphics->Wayland)
-- ~`xdpyinfo` (Graphics->X-Server)~
+  3 packages built:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install Plasma with `services.xserver.desktopManager.plasma5.enable`;
-2. On Plasma, open Info Center;
-3. Open one of the menus above;
-4. Info Center will complain that the executable needed to show the information could not be found.
-
-### Expected behavior
-The tools are found by Info Center, and it will show the information.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/168320
+- home-assistant-component-tests.overkiz
+- python310Packages.pyoverkiz
+- python39Packages.pyoverkiz
