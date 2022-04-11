@@ -1,39 +1,36 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "Zenithal" <i@zenithal.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mill: 0.10.2 -> 0.10.3
-Date: Mon, 11 Apr 2022 17:07:10 +0000
-Message-ID: <168294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mill: 0.10.2 -> 0.10.3
+Date: Mon, 11 Apr 2022 17:07:11 +0000
+Message-ID: <168294.patch.9d4635ed6d8f@nixpkgs.nixlore.dev>
+In-Reply-To: <168294@nixpkgs.nixlore.dev>
+References: <168294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168294/commits/9d4635ed6d8fc6139af16a2083202748b9071afd
 X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168294
-base-commit: 9fa1ca6fe69543143ed34cc0dc9f44de6ba5c2f1
+ pkgs/development/tools/build-managers/mill/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
+index 21209638c85c..c7d8ebcd8a35 100644
+--- a/pkgs/development/tools/build-managers/mill/default.nix
++++ b/pkgs/development/tools/build-managers/mill/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mill";
+-  version = "0.10.2";
++  version = "0.10.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/com-lihaoyi/mill/releases/download/${version}/${version}-assembly";
+-    hash = "sha256-lx5saJdGsMS7DLaUngoauzFS1UG4QYvrELEvTjIa1oQ=";
++    hash = "sha256-pTQigt8sG+4AzDc3Fav/Qn27CNH0lIHuQ3QMA5uMdqI=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
