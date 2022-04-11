@@ -1,17 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ashe" <Ashe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireplumber: Failed to set scheduler settings
-Date: Mon, 11 Apr 2022 13:58:01 +0000
-Message-ID: <168276.c1095087365@nixpkgs.nixlore.dev>
-In-Reply-To: <168276@nixpkgs.nixlore.dev>
-References: <168276@nixpkgs.nixlore.dev>
+Subject: LDtk - 2D level editor
+Date: Mon, 11 Apr 2022 14:01:14 +0000
+Message-ID: <168277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168276#issuecomment-1095087365
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168277
+X-GitHub-Login: Ashe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that looks like it's actually a different warning that originates from here: https://gitlab.gnome.org/GNOME/glib/-/blob/main/glib/gthread-posix.c#L1263
+**Project description**
+LDtk is an open source level editor that's used to make video games such as Dead Cells. It's just reached a big milestone and recently hit 1.0.0 release (now on 1.1.1).
 
-Either way this does not seem to be a problem, unless you're observing some other issue?
+I apologise to the people of nixpkgs for requesting for so many new packages today!
+
+**Metadata**
+
+* homepage URL: https://ldtk.io/
+* source URL: https://github.com/deepnight/ldtk
+* license: mit
+* platforms: linux, mac, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168277
