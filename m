@@ -1,15 +1,31 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xfce4: option to disable xfce4-screensaver
-Date: Mon, 11 Apr 2022 07:29:04 +0000
-Message-ID: <168196.r937568967@nixpkgs.nixlore.dev>
-In-Reply-To: <168196@nixpkgs.nixlore.dev>
-References: <168196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/strings: optimise hasInfix function
+Date: Mon, 11 Apr 2022 07:32:42 +0000
+Message-ID: <168175.rc847025368@nixpkgs.nixlore.dev>
+In-Reply-To: <168175.patch.38e0a5f551a4@nixpkgs.nixlore.dev>
+References: <168175@nixpkgs.nixlore.dev> <168175.patch.38e0a5f551a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168196#pullrequestreview-937568967
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168175#discussion_r847025368
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you think it would make sense to make a standalone option for xfce4-screensaver to be enabled even on non-xfce (like slock can be enabled without dwm) and only have xfce.enable = true set this option to `lib.mkDefault true` ?
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -252,11 +252,9 @@ rec {
+> [...]
+> -  hasInfix = infix: content:
+> -    let
+> -      drop = x: substring 1 (stringLength x) x;
+> -    in hasPrefix infix content
+> -      || content != "" && hasInfix infix (drop content);
+> +  hasInfix = infix:
+> +    let matchInfix = builtins.match ".*${escapeRegex infix}.*";
+> +    in content: matchInfix content != null;
+
+```suggestion
+  hasInfix = infix: content:
+    builtins.match ".*${escapeRegex infix}.*" content != null;
+```
+the let introduces an extra env and thunk that can be elided as well
