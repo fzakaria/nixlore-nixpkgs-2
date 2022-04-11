@@ -1,66 +1,41 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moc: build on darwin
-Date: Mon, 11 Apr 2022 15:03:16 +0000
-Message-ID: <168281.patch.69b65787e806@nixpkgs.nixlore.dev>
-In-Reply-To: <168281@nixpkgs.nixlore.dev>
-References: <168281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubescape: 2.0.150 -> 2.0.152
+Date: Mon, 11 Apr 2022 15:04:24 +0000
+Message-ID: <168282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168281/commits/69b65787e8060b2e20c77d38d307dfd52d09af17
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168282
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/moc/default.nix | 8 +++++---
- pkgs/top-level/all-packages.nix         | 4 +++-
- 2 files changed, 8 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/moc/default.nix b/pkgs/applications/audio/moc/default.nix
-index 1d26782b6ae0..4abf799d0155 100644
---- a/pkgs/applications/audio/moc/default.nix
-+++ b/pkgs/applications/audio/moc/default.nix
-@@ -1,7 +1,8 @@
- { lib, stdenv, fetchurl, pkg-config
- , ncurses, db , popt, libtool
-+, libiconv, CoreServices
- # Sound sub-systems
--, alsaSupport ? true, alsa-lib
-+, alsaSupport ? (!stdenv.isDarwin), alsa-lib
- , pulseSupport ? true, libpulseaudio, autoreconfHook
- , jackSupport ? true, libjack2
- , ossSupport ? true
-@@ -64,7 +65,8 @@ in stdenv.mkDerivation rec {
-     ++ opt wavpackSupport wavpack
-     # Misc
-     ++ opt curlSupport curl
--    ++ opt samplerateSupport libsamplerate;
-+    ++ opt samplerateSupport libsamplerate
-+    ++ lib.optionals stdenv.isDarwin [ libiconv CoreServices ];
- 
-   configureFlags = [
-     # Sound sub-systems
-@@ -97,6 +99,6 @@ in stdenv.mkDerivation rec {
-     homepage = "http://moc.daper.net/";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ aethelz pSub jagajaga ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e2035dd2b2ad..64b19676bc3a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27598,7 +27598,9 @@ with pkgs;
- 
-   mnamer = callPackage ../applications/misc/mnamer { };
- 
--  moc = callPackage ../applications/audio/moc { };
-+  moc = callPackage ../applications/audio/moc {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-+  };
- 
-   mod-arpeggiator-lv2 = callPackage ../applications/audio/mod-arpeggiator-lv2 { };
- 
+Bump kubescape to `2.0.152`
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168282
+base-commit: e56a8b16ebc794fe8cd3edf8c8d5f6f2ae35cb91
