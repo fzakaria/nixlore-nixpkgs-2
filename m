@@ -1,96 +1,41 @@
-From: "Dawid Gliwka" <dawid.gliwka@gmail.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.quart: init at 0.18.0
-Date: Mon, 11 Apr 2022 11:58:39 +0000
-Message-ID: <168268.patch.cc54d4f45e78@nixpkgs.nixlore.dev>
-In-Reply-To: <168268@nixpkgs.nixlore.dev>
-References: <168268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nixos/stage-1-systemd: ZFS support
+Date: Mon, 11 Apr 2022 11:59:09 +0000
+Message-ID: <168269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168268/commits/cc54d4f45e78c6f0815baefdd4723bae47704680
-X-GitHub-Login: dgliwka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168269
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/quart/default.nix          | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/quart/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/quart/default.nix b/pkgs/development/python-modules/quart/default.nix
-new file mode 100644
-index 000000000000..934abbe53971
---- /dev/null
-+++ b/pkgs/development/python-modules/quart/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, click
-+, aiofiles
-+, werkzeug
-+, jinja2
-+, hypercorn
-+, itsdangerous
-+, blinker
-+, hypothesis
-+, pytestCheckHook
-+, pytest-asyncio
-+, poetry-core
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "quart";
-+  version = "0.18.0";
-+  disabled = pythonOlder "3.7";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "pallets";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-xpMvCOFoSpuit+KnLs3iWwneK++mLgjD7E6vTUUMwaU=";
-+  };
-+
-+  prePatch = ''
-+    substituteInPlace pyproject.toml \
-+        --replace "--no-cov-on-fail" ""
-+  '';
-+
-+  propagatedBuildInputs = [ click aiofiles jinja2 hypercorn ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    poetry-core
-+    blinker
-+    werkzeug
-+    hypothesis
-+    itsdangerous
-+    pytest-asyncio
-+  ];
-+
-+  pythonImportsCheck = [ "quart" ];
-+
-+  meta = with lib; {
-+    homepage = "https://quart.palletsprojects.com/en/latest/";
-+    description =
-+      "ASGI web microframework, built as an asyncio alternative to Flask";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dgliwka ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b675f9355377..fa252c3ac7f1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8629,6 +8629,8 @@ in {
- 
-   quantum-gateway = callPackage ../development/python-modules/quantum-gateway { };
- 
-+  quart = callPackage ../development/python-modules/quart { };
-+
-   querystring_parser = callPackage ../development/python-modules/querystring-parser { };
- 
-   questionary = callPackage ../development/python-modules/questionary { };
+Support ZFS when `boot.initrd.systemd.enable` is set to `true`. The bulk of this commit is just moving the `createImportService` function to a higher scope so that it can be reused for the stage 1 systemd units. This also gets us credential requests for free.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168269
+base-commit: 5974e3319f6bc4624e98ae5f3071f592befd4889
