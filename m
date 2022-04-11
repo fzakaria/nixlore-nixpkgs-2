@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.modules: Allow making _module.args internal
-Date: Mon, 11 Apr 2022 09:18:49 +0000
-Message-ID: <167776.rc847117062@nixpkgs.nixlore.dev>
-In-Reply-To: <167776.rc846384364@nixpkgs.nixlore.dev>
-References: <167776@nixpkgs.nixlore.dev> <167776.rc846384364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: refactor update script
+Date: Mon, 11 Apr 2022 10:54:41 +0000
+Message-ID: <167768.merged.1649674481@nixpkgs.nixlore.dev>
+In-Reply-To: <167768@nixpkgs.nixlore.dev>
+References: <167768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167776#discussion_r847117062
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167768
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -156,7 +156,10 @@ rec {
->              type = types.lazyAttrsOf types.raw;
->              # Only render documentation once at the root of the option tree,
->              # not for all individual submodules.
-> -            internal = prefix != [];
-> +            # Allow other mkOption decls to make this internal regardless.
-> +            ${if prefix == []
-> +              then null # unset; default is true
-
-Right, I must have been thinking of visibility instead of internalness. Now it's:
-
-    then null  # unset => visible
+Merged into master as 3b396d7f8b39d2161fd63b496fcd04ec623ba4c6.
