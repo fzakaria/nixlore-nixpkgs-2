@@ -1,30 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/stdenv/linux: add powerpc64le bootstrap-files
-Date: Mon, 11 Apr 2022 00:53:51 +0000
-Message-ID: <168199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/stdenv/linux: add powerpc64le bootstrap-files
+Date: Mon, 11 Apr 2022 00:53:52 +0000
+Message-ID: <168199.patch.9d46a1025a36@nixpkgs.nixlore.dev>
+In-Reply-To: <168199@nixpkgs.nixlore.dev>
+References: <168199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168199/commits/9d46a1025a36e2e301a9782a2ff6ba080c0bd7fe
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This PR adds Hydra-generated bootstrap tarballs for powerpc64le-linux.
+I'll be following the script established in PR to tarballs.nixos.org.
 
-This PR adds Hydra-generated bootstrap tarballs for powerpc64le-linux. I'll be following the script established in https://github.com/NixOS/nixpkgs/pull/151399.
+Files came from this Hydra build:
 
-Files came from [this](https://hydra.nixos.org/build/172142499) Hydra build, which used nixpkgs revision 49a83445c28c4ffb8a1a90a1f68e6150ea48893b to instantiate:
+  https://hydra.nixos.org/build/172142499
 
-```
-/nix/store/gj272sd56gsj6qpyzh4njpfzwdhviliz-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu.drv
-```
+Which used nixpkgs revision 49a83445c28c4ffb8a1a90a1f68e6150ea48893b
+to instantiate:
+
+  /nix/store/gj272sd56gsj6qpyzh4njpfzwdhviliz-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu.drv
 
 and then built:
 
-```
-/nix/store/n81pljbd8m0xgypm84krc2bnvqgjrfxx-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu
-```
+  /nix/store/n81pljbd8m0xgypm84krc2bnvqgjrfxx-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu
 
 I downloaded these files from Hydra with the following commands:
 
@@ -39,7 +41,8 @@ nix store add-path \
   $(nix-store ${OPTIONS} -r /nix/store/${STOREPATH})/on-server/busybox
 ```
 
-As @lovesegfault requested in #151399, here are the the `sha256sum`s of all the `on-server` components for extra verification:
+As @lovesegfault requested in #151399, here are the the `sha256sum`s
+of all the `on-server` components for extra verification:
 
 ```
 $ sha256sum /nix/store/n81pljbd8m0xgypm84krc2bnvqgjrfxx-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu/on-server/*
@@ -47,14 +50,53 @@ $ sha256sum /nix/store/n81pljbd8m0xgypm84krc2bnvqgjrfxx-stdenv-bootstrap-tools-p
 6bc05832180f5075f4458c32eb0a5e2b673f605884dce01822be474f4e0a63ee  /nix/store/n81pljbd8m0xgypm84krc2bnvqgjrfxx-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu/on-server/busybox
 ```
 
-###### Things done
-
-- Built on platform(s)
-  - [x] powerpc64le-linux (in progress)
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168199
-base-commit: d75124e785d0cd1dff2e966763c85286beec6dda
+ .../linux/bootstrap-files/powerpc64le.nix     | 25 +++++++++++++++++++
+ pkgs/stdenv/linux/default.nix                 |  1 +
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/stdenv/linux/bootstrap-files/powerpc64le.nix
+
+diff --git a/pkgs/stdenv/linux/bootstrap-files/powerpc64le.nix b/pkgs/stdenv/linux/bootstrap-files/powerpc64le.nix
+new file mode 100644
+index 000000000000..9f09a6b60a43
+--- /dev/null
++++ b/pkgs/stdenv/linux/bootstrap-files/powerpc64le.nix
+@@ -0,0 +1,25 @@
++#
++# Files came from this Hydra build:
++#
++#   https://hydra.nixos.org/build/172142499
++#
++# Which used nixpkgs revision 49a83445c28c4ffb8a1a90a1f68e6150ea48893b
++# to instantiate:
++#
++#   /nix/store/gj272sd56gsj6qpyzh4njpfzwdhviliz-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu.drv
++#
++# and then built:
++#
++#   /nix/store/n81pljbd8m0xgypm84krc2bnvqgjrfxx-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu
++#
++{
++  busybox = import <nix/fetchurl.nix> {
++    url = "http://tarballs.nixos.org/stdenv-linux/powerpc64le/49a83445c28c4ffb8a1a90a1f68e6150ea48893b/busybox";
++    sha256 = "sha256-UscnfGKOZAKLkPcRtwrbT5Uj8m3Kj9jhkKp9MUc1eCY=";
++    executable = true;
++  };
++  bootstrapTools =import <nix/fetchurl.nix> {
++    url = "http://tarballs.nixos.org/stdenv-linux/powerpc64le/49a83445c28c4ffb8a1a90a1f68e6150ea48893b/bootstrap-tools.tar.xz";
++    sha256 = "sha256-A20GKGn3rM8K2JcU0SApRp3+avUE+bIm1h632AitRzU=";
++  };
++}
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index d2c28b97ff93..822b69642f21 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -16,6 +16,7 @@
+       armv7l-linux = import ./bootstrap-files/armv7l.nix;
+       aarch64-linux = import ./bootstrap-files/aarch64.nix;
+       mipsel-linux = import ./bootstrap-files/loongson2f.nix;
++      powerpc64le-linux = import ./bootstrap-files/powerpc64le.nix;
+       riscv64-linux = import ./bootstrap-files/riscv64.nix;
+     };
+     musl = {
