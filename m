@@ -1,39 +1,40 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.umap-learn: 0.5.2 -> unstable-2022-04-11 [fixes build]
-Date: Mon, 11 Apr 2022 08:25:39 +0000
-Message-ID: <168245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.umap-learn: 0.5.2 -> unstable-2022-04-11
+Date: Mon, 11 Apr 2022 08:25:40 +0000
+Message-ID: <168245.patch.d68048dc234d@nixpkgs.nixlore.dev>
+In-Reply-To: <168245@nixpkgs.nixlore.dev>
+References: <168245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168245/commits/d68048dc234d3ff71608e966dfa95bb636531921
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168245
-base-commit: 4089616143774174ac31fe2ee564fe467633fd1c
+ pkgs/development/python-modules/umap-learn/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/umap-learn/default.nix b/pkgs/development/python-modules/umap-learn/default.nix
+index 91e8512d18d1..7dbb3dafc53f 100644
+--- a/pkgs/development/python-modules/umap-learn/default.nix
++++ b/pkgs/development/python-modules/umap-learn/default.nix
+@@ -15,13 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "umap-learn";
+-  version = "0.5.2";
++  # asked for new release in https://github.com/lmcinnes/umap/issues/852
++  version = "unstable-2022-04-11";
+ 
+   src = fetchFromGitHub {
+     owner = "lmcinnes";
+     repo = "umap";
+-    rev = version;
+-    sha256 = "sha256-JfYuuE1BP+HdiEl7l01sZ/XXlEwHyAsLjK9nqhRd/3o=";
++    rev = "300cbba82e48fcccc12f68a93521b7d14415be74";
++    sha256 = "sha256-SBUyIqUHbMJx6Rdprycj/6WEtg1fVOYGXXOzQQJ0fc8=";
+   };
+ 
+   propagatedBuildInputs = [
