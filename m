@@ -1,15 +1,15 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlantis: 0.16.1 -> 0.19.2
-Date: Mon, 11 Apr 2022 19:55:45 +0000
-Message-ID: <167639.c1095503712@nixpkgs.nixlore.dev>
-In-Reply-To: <167639@nixpkgs.nixlore.dev>
-References: <167639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy2Packages.nose: fix build by not trying to use 2to3
+Date: Mon, 11 Apr 2022 20:04:04 +0000
+Message-ID: <167890.merged.1649707444@nixpkgs.nixlore.dev>
+In-Reply-To: <167890@nixpkgs.nixlore.dev>
+References: <167890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167639#issuecomment-1095503712
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167890
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bryanasdev000 is this ready to be reviewed? Currently, it is marked as Draft.
+Merged into master as fab78f560e8a586e40a149a7b8b17af503190c74.
