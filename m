@@ -1,50 +1,60 @@
-From: "whentze" <whentze@users.noreply.github.com>
+From: "Wanja Hentze" <wanja.hentze@bevuta.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/cockroachdb: add `extraArgs` and properly escape systemd exec args
-Date: Mon, 11 Apr 2022 16:51:55 +0000
-Message-ID: <168292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/cockroachdb: add `extraArgs` option
+Date: Mon, 11 Apr 2022 16:51:56 +0000
+Message-ID: <168292.patch.d215163ff9d3@nixpkgs.nixlore.dev>
+In-Reply-To: <168292@nixpkgs.nixlore.dev>
+References: <168292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168292/commits/d215163ff9d37bf3bac8024c84589ec82a1e70af
 X-GitHub-Login: whentze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 There are a bunch of args to `cockroach start` that simply can not be set
-given the current set of options, so this escape hatch enables their use.
-
-I noticed that the module currently does not escape shell args, which seems like an oversight,
-so I fixed it.
-However, this is technically a breaking change if people were previously being naughty and passing extra args by abusing the lack of escaping.
-I made that change a separate commit so I can drop it if it should not get merged.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-###### Ping maintainers
-@thoughtpolice
-
+given the current set of options, so this escape hatch enables them.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168292
-base-commit: 807b226542b7108591372522681b993a58e9a9dc
+ nixos/modules/services/databases/cockroachdb.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/databases/cockroachdb.nix b/nixos/modules/services/databases/cockroachdb.nix
+index eb061af92621..411f2315f762 100644
+--- a/nixos/modules/services/databases/cockroachdb.nix
++++ b/nixos/modules/services/databases/cockroachdb.nix
+@@ -10,7 +10,8 @@ let
+   ifNotNull = v: s: optionalString (v != null) s;
+ 
+   startupCommand = lib.concatStringsSep " "
+-    [ # Basic startup
++    ([
++      # Basic startup
+       "${crdb}/bin/cockroach start"
+       "--logtostderr"
+       "--store=/var/lib/cockroachdb"
+@@ -31,7 +32,7 @@ let
+ 
+       # Certificate/security settings.
+       (if cfg.insecure then "--insecure" else "--certs-dir=${cfg.certsDir}")
+-    ];
++    ] ++ cfg.extraArgs);
+ 
+     addressOption = descr: defaultPort: {
+       address = mkOption {
+@@ -159,6 +160,16 @@ in
+           only contain open source features and open source code).
+         '';
+       };
++
++      extraArgs = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        example = [ "--advertise-addr" "[fe80::f6f2:::]" ];
++        description = ''
++          Extra CLI arguments passed to <command>cockroach start</command>.
++          For the full list of supported argumemnts, check <link xlink:href="https://www.cockroachlabs.com/docs/stable/cockroach-start.html#flags"/>
++        '';
++      };
+     };
+   };
+ 
