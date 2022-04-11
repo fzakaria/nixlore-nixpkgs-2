@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] assign-lb-ip: 2.3.0 -> 2.3.1
-Date: Mon, 11 Apr 2022 01:57:50 +0000
-Message-ID: <168204.patch.65219bc169a6@nixpkgs.nixlore.dev>
-In-Reply-To: <168204@nixpkgs.nixlore.dev>
-References: <168204@nixpkgs.nixlore.dev>
+Subject: gnucash needs dconf
+Date: Mon, 11 Apr 2022 01:58:44 +0000
+Message-ID: <168205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168204/commits/65219bc169a6d1f691a6df52e1ecc6f550705c6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168205
+X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/assign-lb-ip/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Gnucash needs `dconf`.
 
-diff --git a/pkgs/applications/networking/cluster/assign-lb-ip/default.nix b/pkgs/applications/networking/cluster/assign-lb-ip/default.nix
-index b699f4410c63..dadb679cd55c 100644
---- a/pkgs/applications/networking/cluster/assign-lb-ip/default.nix
-+++ b/pkgs/applications/networking/cluster/assign-lb-ip/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "assign-lb-ip";
--  version = "2.3.0";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "Nordix";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-VaxzU8HC+LQTyhL9pxvjiPa6T5v77RT2B7A0IuU/CUg=";
-+    sha256 = "sha256-Sfi58wcX61HNCmlDoparTqnfsuxu6barSnV0uYlC+ng=";
-   };
- 
--  vendorSha256 = "sha256-j9SweQq45sYk0lH6zkFrmWRlVhhMO8rLJGQxS6smAVw=";
-+  vendorSha256 = "sha256-N78a0pjs2Bg2Bslk/I0ntL88ui4IkRGenL0Pn17Lt/w=";
- 
-   meta = with lib; {
-     description = "Assigns loadBalancerIP address to a Kubernetes service for testing purposes";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install package `gnucash` using `configuration.nix`:  `environment.systemPackages = with pkgs; [ gnucash ];`
+2. Run gnucash from terminal, click on `Edit->Preferences`. Try to change any setting.
+3. The settings do not change, and the terminal shows repeated error messages: `failed to commit changes to dconf: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name ca.desrt.dconf was not provided by any .service files`
+
+### Expected behavior
+Can change Gnucash settings
+
+### Additional context
+The problem can be fixed by adding `programs.dconf.enable = true;` to the configuration.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.15.32, NixOS, 22.05 (Quokka), 22.05pre367991.42948b30067`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"home-manager, nixos"`
+ - channels(philipp): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168205
