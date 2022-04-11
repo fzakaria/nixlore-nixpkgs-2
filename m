@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Mon, 11 Apr 2022 16:25:38 +0000
-Message-ID: <119132.rc847518382@nixpkgs.nixlore.dev>
+Date: Mon, 11 Apr 2022 17:14:12 +0000
+Message-ID: <119132.rc847561792@nixpkgs.nixlore.dev>
 In-Reply-To: <119132.rc847241203@nixpkgs.nixlore.dev>
 References: <119132@nixpkgs.nixlore.dev> <119132.rc847241203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r847518382
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r847561792
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  , nixosTests
 > +, srcOverride ? null
 
-Wouldn't be better to have ` { mobilizonJavaScript, ... }` in the head of `default.nix`, then, when we do `callPackage ./../mobilizon { mobilizonJavaScript = callPackage ../../mobilizon/js.nix { }; };`
+@minijackson Mh I did it exactly as in your snippet? Via nixpkgs.overlays https://github.com/NixOS/nixpkgs/pull/119132#discussion_r847241203
 
-so that JS can be overridable if needed at all.
+@RaitoBezarius Couldn't we then make mobilizon-frontend a top-level attribute? This way you can override the src even easier.
