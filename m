@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.servefile: init at 0.5.3
-Date: Mon, 11 Apr 2022 09:06:59 +0000
-Message-ID: <147307.c1094768489@nixpkgs.nixlore.dev>
+Date: Mon, 11 Apr 2022 17:14:03 +0000
+Message-ID: <147307.c1095318991@nixpkgs.nixlore.dev>
 In-Reply-To: <147307@nixpkgs.nixlore.dev>
 References: <147307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147307#issuecomment-1094768489
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147307#issuecomment-1095318991
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since that's happening in servfile.py as opposed to test_servefile.py, should we add them to propagatedBuildInputs?
+> hmmmm... Then just skip those tests if they are so particular about things
 
-Probably hardcoding the path is easier.
-
-hmmmm... Then just skip those tests if they are so particular about things
+Yes, that's the current implementation. If no one objects, I'll go ahead and merge tomorrow
