@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyinfra: 1.7.2 -> 2.0
-Date: Mon, 11 Apr 2022 16:32:40 +0000
-Message-ID: <168099.merged.1649694760@nixpkgs.nixlore.dev>
-In-Reply-To: <168099@nixpkgs.nixlore.dev>
-References: <168099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.openswoole: init at 4.11.1
+Date: Mon, 11 Apr 2022 16:34:58 +0000
+Message-ID: <168149.c1095280415@nixpkgs.nixlore.dev>
+In-Reply-To: <168149@nixpkgs.nixlore.dev>
+References: <168149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168099
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168149#issuecomment-1095280415
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fa1ca6fe69543143ed34cc0dc9f44de6ba5c2f1.
+@ofborg build php81.extensions.openswoole php80.extensions.openswoole php74.extensions.openswoole
