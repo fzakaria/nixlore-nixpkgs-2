@@ -1,17 +1,17 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Wireplumber: Failed to set scheduler settings
-Date: Mon, 11 Apr 2022 13:54:19 +0000
-Message-ID: <168276.c1095083101@nixpkgs.nixlore.dev>
+Date: Mon, 11 Apr 2022 13:58:01 +0000
+Message-ID: <168276.c1095087365@nixpkgs.nixlore.dev>
 In-Reply-To: <168276@nixpkgs.nixlore.dev>
 References: <168276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168276#issuecomment-1095083101
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168276#issuecomment-1095087365
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's not really a problem, but if you're doing pro audio, you may want to also enable rtkit, to allow Wireplumber (and Pipewire itself) to acquire hard realtime priority.
+Oh, that looks like it's actually a different warning that originates from here: https://gitlab.gnome.org/GNOME/glib/-/blob/main/glib/gthread-posix.c#L1263
 
-I am currenty using rtkit, with `security.rtkit.enable`
+Either way this does not seem to be a problem, unless you're observing some other issue?
