@@ -1,41 +1,40 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "Patryk Wychowaniec" <pwychowaniec@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust-analyzer-unwrapped: 2022-04-04 -> 2022-04-11
-Date: Mon, 11 Apr 2022 12:59:29 +0000
-Message-ID: <168274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-analyzer-unwrapped: 2022-04-04 -> 2022-04-11
+Date: Mon, 11 Apr 2022 12:59:30 +0000
+Message-ID: <168274.patch.ee3d6e2354ee@nixpkgs.nixlore.dev>
+In-Reply-To: <168274@nixpkgs.nixlore.dev>
+References: <168274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168274/commits/ee3d6e2354ee612345f4f798e441b7d053ee31c9
 X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Just a regular version bump.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168274
-base-commit: aaab7fa9c8ed0a30ba1ab9e42d75f4fa54a4dad7
+ pkgs/development/tools/rust/rust-analyzer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
+index 78ce0626ae5a..92d731c79b55 100644
+--- a/pkgs/development/tools/rust/rust-analyzer/default.nix
++++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
+@@ -11,14 +11,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rust-analyzer-unwrapped";
+-  version = "2022-04-04";
+-  cargoSha256 = "sha256-5PA4EHCwuRO3uOK+Q+Lkp8Fs4MMlmOSOqdcEctkME4A=";
++  version = "2022-04-11";
++  cargoSha256 = "sha256-pc8S+5g67vN9170ABiHGe1t4Go0F63UiOeLd71USYCI=";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-analyzer";
+     repo = "rust-analyzer";
+     rev = version;
+-    sha256 = "sha256-ZzghqbLHMxAabG+RDu7Zniy8bJQMdtQVn3oLTnP3jLc=";
++    sha256 = "sha256-miMIrDawSS1zXh6EuX03x5ACM2NTabksssSyutSNpjY=";
+   };
+ 
+   patches = [
