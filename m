@@ -1,23 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Ashe" <Ashe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/strings: optimise hasInfix function
-Date: Mon, 11 Apr 2022 08:34:29 +0000
-Message-ID: <168175.c1094709597@nixpkgs.nixlore.dev>
-In-Reply-To: <168175@nixpkgs.nixlore.dev>
-References: <168175@nixpkgs.nixlore.dev>
+Subject: Hashlink - virtual machine for Haxe development
+Date: Mon, 11 Apr 2022 08:42:20 +0000
+Message-ID: <168248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168175#issuecomment-1094709597
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168248
+X-GitHub-Login: Ashe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if the compiled regex can be reused
+**Project description**
+Hashlink is a virtual machine used in Haxe/Heaps game projects. This is the same stack that shiro games and motion twin uses to make things like Dead Cells and Northgard. The full steps for installing heaps (which goes through dependencies) can be found [here](https://heaps.io/documentation/installation.html), and one of the steps is to download hashlink and put it on the path.
 
-Nix caches compiled regexes in a lookup table.
-Like all(?) primops, it does not do anything before it's fully applied, meaning that we can't take advantage of currying, but that seems like an insignificant loss.
+**Metadata**
 
-> searching for a 5 letter infix which was not present within a 10,000 character string.
+* homepage URL: https://hashlink.haxe.org/
+* source URL: https://github.com/HaxeFoundation/hashlink/releases
+* license: mit 
+* platforms: linux, mac, windows
 
-Is this a common use case?
-I would expect it to be used on many short strings instead. This might lead to a somewhat different result.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168248
