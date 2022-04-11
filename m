@@ -1,13 +1,13 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Mon, 11 Apr 2022 11:51:54 +0000
-Message-ID: <119132.rc847241203@nixpkgs.nixlore.dev>
-In-Reply-To: <119132.patch.8c32950d01c5@nixpkgs.nixlore.dev>
-References: <119132@nixpkgs.nixlore.dev> <119132.patch.8c32950d01c5@nixpkgs.nixlore.dev>
+Date: Mon, 11 Apr 2022 14:41:56 +0000
+Message-ID: <119132.rc847406414@nixpkgs.nixlore.dev>
+In-Reply-To: <119132.rc847241203@nixpkgs.nixlore.dev>
+References: <119132@nixpkgs.nixlore.dev> <119132.rc847241203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r847241203
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r847406414
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,14 +19,8 @@ Content-Transfer-Encoding: 8bit
 >  , nixosTests
 > +, srcOverride ? null
 
-I'm not sure I understand the usecase for this variable. This isn't a pattern I've seen in other packages. If one wants to change the source for the mobilizon package, shouldn't it be done like this:?
+Yeah, that would be a nice way to do it, but unfortunately `overrideAttrs` doesn't alter the `src` of the `js.nix`, so the two derivations will use different sources. So you could only change elixir related stuff this way.
 
-```nix
-{
-  nixpkgs.overlays = (final: prev: {
-    mobilizon = prev.mobilizon.overrideAttrs (old: { src = ...; });
-  });
-}
-```
+The only other application of the pattern I know of is the mastodon package, which suffers from the same problem.
 
-But I might be missing something
+If you know of any way to pass the _overriden_ src to other modules, I'd gladly implement it.
