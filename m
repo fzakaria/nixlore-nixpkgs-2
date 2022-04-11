@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkip: 0.19.0 -> 0.24.5
-Date: Mon, 11 Apr 2022 04:17:38 +0000
-Message-ID: <168224.patch.aa58c15998c6@nixpkgs.nixlore.dev>
-In-Reply-To: <168224@nixpkgs.nixlore.dev>
-References: <168224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: 27.2 -> 28.1
+Date: Mon, 11 Apr 2022 04:18:33 +0000
+Message-ID: <168076.c1094529441@nixpkgs.nixlore.dev>
+In-Reply-To: <168076@nixpkgs.nixlore.dev>
+References: <168076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168224/commits/aa58c15998c62722e8a77b5f1eaa47af76f38d5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168076#issuecomment-1094529441
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/checkip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`nativecomp` can be disabled by setting `no-native-compile` or `no-byte-compile` to non-nil.
 
-diff --git a/pkgs/tools/networking/checkip/default.nix b/pkgs/tools/networking/checkip/default.nix
-index fb30ad59dff3..7959bdaa83ea 100644
---- a/pkgs/tools/networking/checkip/default.nix
-+++ b/pkgs/tools/networking/checkip/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "checkip";
--  version = "0.19.0";
-+  version = "0.24.5";
- 
-   src = fetchFromGitHub {
-     owner = "jreisinger";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-h8YZGTjEEQb68TrwMDnAqCJWkNPSuWSAJKcOMLXwXio=";
-+    sha256 = "sha256-/sTagdlWU6hU3TTeJcZ8WK4TqmvxgUbC5eLBz2FH6Jo=";
-   };
- 
-   vendorSha256 = "sha256-NHu1hZFPT2k8izrvvz7w0vlVe/nKH0nS4oXUGS8CWcc=";
+I think that creating another definition for Emacs with native compilation (similar to [emacs-overlay](https://github.com/nix-community/emacs-overlay)) would be a good idea, leaving native compilation disabled for the `emacs` derivation.
