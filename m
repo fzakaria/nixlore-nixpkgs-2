@@ -1,15 +1,20 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Fortran: disable stackprotector hardening on darwin aarch64
-Date: Mon, 11 Apr 2022 03:38:12 +0000
-Message-ID: <151983.c1094510474@nixpkgs.nixlore.dev>
-In-Reply-To: <151983@nixpkgs.nixlore.dev>
-References: <151983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin-ffmpeg: init at 4.4.1-4, use as default for jellyfin
+Date: Mon, 11 Apr 2022 10:20:24 +0000
+Message-ID: <151617.rc847171137@nixpkgs.nixlore.dev>
+In-Reply-To: <151617.rc838006626@nixpkgs.nixlore.dev>
+References: <151617@nixpkgs.nixlore.dev> <151617.rc838006626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151983#issuecomment-1094510474
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151617#discussion_r847171137
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all, is there anything preventing this from moving forward?
+> diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+> @@ -0,0 +1,29 @@
+> +{ ffmpeg, ffmpeg-full, fetchFromGitHub, lib }:
+> +(ffmpeg-full.override { ffmpeg = ffmpeg; }).overrideAttrs (old: rec {
+
+Then it should use ffmpeg_4
