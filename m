@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fits-cloudctl: 0.10.12 -> 0.10.13
-Date: Mon, 11 Apr 2022 08:31:12 +0000
-Message-ID: <168247.patch.7f67b9d301d4@nixpkgs.nixlore.dev>
-In-Reply-To: <168247@nixpkgs.nixlore.dev>
-References: <168247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/strings: optimise hasInfix function
+Date: Mon, 11 Apr 2022 08:34:29 +0000
+Message-ID: <168175.c1094709597@nixpkgs.nixlore.dev>
+In-Reply-To: <168175@nixpkgs.nixlore.dev>
+References: <168175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168247/commits/7f67b9d301d443383f961e4597eec41a3e32850a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168175#issuecomment-1094709597
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/fits-cloudctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> if the compiled regex can be reused
 
-diff --git a/pkgs/tools/admin/fits-cloudctl/default.nix b/pkgs/tools/admin/fits-cloudctl/default.nix
-index f53315613e7c..fe0670f36aa0 100644
---- a/pkgs/tools/admin/fits-cloudctl/default.nix
-+++ b/pkgs/tools/admin/fits-cloudctl/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "fits-cloudctl";
--  version = "0.10.12";
-+  version = "0.10.13";
- 
-   src = fetchFromGitHub {
-     owner = "fi-ts";
-     repo = "cloudctl";
-     rev = "v${version}";
--    sha256 = "sha256-nFxudeJJ5BkfZxSnRquyATHyHwI+7xwfQxiY8cedtis=";
-+    sha256 = "sha256-8MSX8A/3FY95rrWuYfGYFynSi76JPcHX+N8VF9BWktM=";
-   };
- 
--  vendorSha256 = "sha256-f35Asf9l6ZfixpjMGzesTsxmANreilMxH2CULMH3b2o=";
-+  vendorSha256 = "sha256-K6HI7aSDbrhqm2XVor7sRwHnqQPQlpZYGLgaf3SFNrU=";
- 
-   meta = with lib; {
-     description = "Command-line client for FI-TS Finance Cloud Native services";
+Nix caches compiled regexes in a lookup table.
+Like all(?) primops, it does not do anything before it's fully applied, meaning that we can't take advantage of currying, but that seems like an insignificant loss.
+
+> searching for a 5 letter infix which was not present within a 10,000 character string.
+
+Is this a common use case?
+I would expect it to be used on many short strings instead. This might lead to a somewhat different result.
