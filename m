@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatext: 1.160.0 -> 1.160.2
-Date: Mon, 11 Apr 2022 11:32:36 +0000
-Message-ID: <168029.merged.1649676756@nixpkgs.nixlore.dev>
-In-Reply-To: <168029@nixpkgs.nixlore.dev>
-References: <168029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openafs: Patch for Linux kernel 5.17
+Date: Mon, 11 Apr 2022 11:47:02 +0000
+Message-ID: <167625.r937874466@nixpkgs.nixlore.dev>
+In-Reply-To: <167625@nixpkgs.nixlore.dev>
+References: <167625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168029
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167625#pullrequestreview-937874466
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33fbdc22bc99adea3efd348f195f6ee3181bd234.
+Approved.
+
+Reviewed-by: spacefrogg <spacefrogg@users.noreply.github.com>
