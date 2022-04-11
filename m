@@ -1,52 +1,31 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos: Don't use grep to request ZFS credentials, and consider keystatus
-Date: Mon, 11 Apr 2022 11:59:14 +0000
-Message-ID: <168269.patch.e0b5ba547981@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] zfs: Support zfs_force=y on the command line as well.
+Date: Mon, 11 Apr 2022 11:59:15 +0000
+Message-ID: <168269.patch.f989e13983fd@nixpkgs.nixlore.dev>
 In-Reply-To: <168269@nixpkgs.nixlore.dev>
 References: <168269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168269/commits/e0b5ba54798162d18ce2dbc42911f18facae1707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168269/commits/f989e13983fd1619f723b42ba271fe0b781dd24b
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/filesystems/zfs.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ nixos/modules/tasks/filesystems/zfs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 4675c06cfdec..3bc05f56dc36 100644
+index 3bc05f56dc36..c8bbfe9769b2 100644
 --- a/nixos/modules/tasks/filesystems/zfs.nix
 +++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -97,6 +97,11 @@ let
-     in
-       map (x: "${mountPoint x}.mount") (getPoolFilesystems pool);
- 
-+  getKeyLocations = pool:
-+    if isBool cfgZfs.requestEncryptionCredentials
-+    then "${cfgZfs.package}/sbin/zfs list -rHo name,keylocation,keystatus ${pool}"
-+    else "${cfgZfs.package}/sbin/zfs list -Ho name,keylocation,keystatus ${toString (filter (x: datasetToPool x == pool) cfgZfs.requestEncryptionCredentials)}";
-+
-   createImportService = { pool, systemd, force, prefix ? "" }:
-     nameValuePair "zfs-import-${pool}" {
-       description = "Import ZFS pool \"${pool}\"";
-@@ -137,13 +142,11 @@ let
-           ${optionalString (if isBool cfgZfs.requestEncryptionCredentials
-                             then cfgZfs.requestEncryptionCredentials
-                             else cfgZfs.requestEncryptionCredentials != []) ''
--            ${cfgZfs.package}/sbin/zfs list -rHo name,keylocation ${pool} | while IFS=$'\t' read ds kl; do
-+            ${getKeyLocations pool} | while IFS=$'\t' read ds kl ks; do
-               {
--                ${optionalString (!isBool cfgZfs.requestEncryptionCredentials) ''
--                   if ! echo '${concatStringsSep "\n" cfgZfs.requestEncryptionCredentials}' | grep -qFx "$ds"; then
--                     continue
--                   fi
--                 ''}
-+              if [[ "$ks" != unavailable ]]; then
-+                continue
-+              fi
-               case "$kl" in
-                 none )
-                   ;;
+@@ -60,7 +60,7 @@ let
+   importLib = {zpoolCmd, awkCmd, cfgZfs}: ''
+     for o in $(cat /proc/cmdline); do
+       case $o in
+-        zfs_force|zfs_force=1)
++        zfs_force|zfs_force=1|zfs_force=y)
+           ZFS_FORCE="-f"
+           ;;
+       esac
