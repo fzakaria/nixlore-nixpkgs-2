@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nifi: init at 1.16.0
-Date: Mon, 11 Apr 2022 13:08:39 +0000
-Message-ID: <143878.c1095029424@nixpkgs.nixlore.dev>
+Date: Mon, 11 Apr 2022 15:21:23 +0000
+Message-ID: <143878.c1095189635@nixpkgs.nixlore.dev>
 In-Reply-To: <143878@nixpkgs.nixlore.dev>
 References: <143878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878#issuecomment-1095029424
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878#issuecomment-1095189635
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nice work
+Thanks!
