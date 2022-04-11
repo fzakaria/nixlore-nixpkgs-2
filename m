@@ -1,20 +1,21 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.twill: 3.0.1 -> 3.0.2
-Date: Mon, 11 Apr 2022 15:56:03 +0000
-Message-ID: <168271.c1095238363@nixpkgs.nixlore.dev>
-In-Reply-To: <168271@nixpkgs.nixlore.dev>
-References: <168271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] #### Summary of this PR - Add pkg `paperless-ngx` - Remove pkg `paperless-ng` and add alias to `paperless-ngx`. `paperless-ngx` is backwards-compatible to `paperless-ng` and, so far, only contains minor improvements and bugfixes. There's no reason to keep `paperless-ng`, which won't be developed any further. - Rename `services.paperless-ng` to `services.paperless` and use package `paperless-ngx`. This is fully backwards compatible and works seamlessly for existing users of `paperless-ng`.
+Date: Mon, 11 Apr 2022 15:56:31 +0000
+Message-ID: <168287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168271#issuecomment-1095238363
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168287
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168271` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+#### Things done
 
-  2 packages built:
+- [x] built `nixosTests.paperless` on `x86_64-linux`
+- [x] manually tested the migration from an instance of
+- `services.paperless-ng` to `services.paperless` (`paperless-ngx`)
 
-- python310Packages.twill
-- python39Packages.twill
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168287
+base-commit: 932273493dbe9f946ef744004090fb769186fd20
