@@ -1,41 +1,96 @@
-From: "dgliwka" <dgliwka@users.noreply.github.com>
+From: "Dawid Gliwka" <dawid.gliwka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.quart: init at 0.17.0
-Date: Mon, 11 Apr 2022 11:58:38 +0000
-Message-ID: <168268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.quart: init at 0.18.0
+Date: Mon, 11 Apr 2022 11:58:39 +0000
+Message-ID: <168268.patch.cc54d4f45e78@nixpkgs.nixlore.dev>
+In-Reply-To: <168268@nixpkgs.nixlore.dev>
+References: <168268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168268/commits/cc54d4f45e78c6f0815baefdd4723bae47704680
 X-GitHub-Login: dgliwka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Quart](https://pgjones.gitlab.io/quart/) - an async Python web microframework.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168268
-base-commit: eb9bbb85b3299c6be84a9020e2e7d20ee13bd5ff
+ .../python-modules/quart/default.nix          | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/quart/default.nix
+
+diff --git a/pkgs/development/python-modules/quart/default.nix b/pkgs/development/python-modules/quart/default.nix
+new file mode 100644
+index 000000000000..934abbe53971
+--- /dev/null
++++ b/pkgs/development/python-modules/quart/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, click
++, aiofiles
++, werkzeug
++, jinja2
++, hypercorn
++, itsdangerous
++, blinker
++, hypothesis
++, pytestCheckHook
++, pytest-asyncio
++, poetry-core
++}:
++
++buildPythonPackage rec {
++  pname = "quart";
++  version = "0.18.0";
++  disabled = pythonOlder "3.7";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "pallets";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-xpMvCOFoSpuit+KnLs3iWwneK++mLgjD7E6vTUUMwaU=";
++  };
++
++  prePatch = ''
++    substituteInPlace pyproject.toml \
++        --replace "--no-cov-on-fail" ""
++  '';
++
++  propagatedBuildInputs = [ click aiofiles jinja2 hypercorn ];
++
++  checkInputs = [
++    pytestCheckHook
++    poetry-core
++    blinker
++    werkzeug
++    hypothesis
++    itsdangerous
++    pytest-asyncio
++  ];
++
++  pythonImportsCheck = [ "quart" ];
++
++  meta = with lib; {
++    homepage = "https://quart.palletsprojects.com/en/latest/";
++    description =
++      "ASGI web microframework, built as an asyncio alternative to Flask";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dgliwka ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b675f9355377..fa252c3ac7f1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8629,6 +8629,8 @@ in {
+ 
+   quantum-gateway = callPackage ../development/python-modules/quantum-gateway { };
+ 
++  quart = callPackage ../development/python-modules/quart { };
++
+   querystring_parser = callPackage ../development/python-modules/querystring-parser { };
+ 
+   questionary = callPackage ../development/python-modules/questionary { };
