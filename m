@@ -1,30 +1,20 @@
-From: "Maximilian Wende" <dasisdormax@mailbox.org>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] astc-encoder: limit to 64-bit target architectures
-Date: Mon, 11 Apr 2022 14:03:17 +0000
-Message-ID: <168278.patch.597ebfcae251@nixpkgs.nixlore.dev>
-In-Reply-To: <168278@nixpkgs.nixlore.dev>
-References: <168278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyinfra: 1.7.2 -> 2.0
+Date: Mon, 11 Apr 2022 14:12:29 +0000
+Message-ID: <168099.c1095104478@nixpkgs.nixlore.dev>
+In-Reply-To: <168099@nixpkgs.nixlore.dev>
+References: <168099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168278/commits/597ebfcae25188cb7a1de01c99f88299323c545e
-X-GitHub-Login: dasisdormax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168099#issuecomment-1095104478
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mark this package as supported only on 64 bit architectures, as the build fails for 32 bit targets. Maybe this can be fixed in the future
----
- pkgs/tools/graphics/astc-encoder/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 168099` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/graphics/astc-encoder/default.nix b/pkgs/tools/graphics/astc-encoder/default.nix
-index 8e7f71e68a47..e2af1494874b 100644
---- a/pkgs/tools/graphics/astc-encoder/default.nix
-+++ b/pkgs/tools/graphics/astc-encoder/default.nix
-@@ -73,5 +73,6 @@ gccStdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     license = licenses.asl20;
-     maintainers = with maintainers; [ dasisdormax ];
-+    broken = !gccStdenv.is64bit;
-   };
- }
+  2 packages built:
+
+- pyinfra (python39Packages.pyinfra)
+- python310Packages.pyinfra
