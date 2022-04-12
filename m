@@ -1,15 +1,24 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: Remove upstream-deprecated alertManagerTimeout
-Date: Tue, 12 Apr 2022 08:07:52 +0000
-Message-ID: <162777.merged.1649750872@nixpkgs.nixlore.dev>
-In-Reply-To: <162777@nixpkgs.nixlore.dev>
-References: <162777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roundcubePlugins.carddav: v3.0.3 -> v4.3.0
+Date: Tue, 12 Apr 2022 15:20:25 +0000
+Message-ID: <162559.c1096867346@nixpkgs.nixlore.dev>
+In-Reply-To: <162559@nixpkgs.nixlore.dev>
+References: <162559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162777
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162559#issuecomment-1096867346
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 807b226542b7108591372522681b993a58e9a9dc.
+```
+services.roundcube = {
+  package = pkgs.roundcube.withPlugins (plugins: [
+    plugins.carddav
+  ]);
+ plugins = [
+   "carddav"
+ ];
+};
+```
