@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] faustPhysicalModeling: 2.37.3 -> 2.40.0
-Date: Tue, 12 Apr 2022 11:14:30 +0000
-Message-ID: <168373.patch.af0e1375e412@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] fennel: 1.0.0 -> 1.1.0
+Date: Tue, 12 Apr 2022 11:14:31 +0000
+Message-ID: <168373.patch.7fbeeb5382b0@nixpkgs.nixlore.dev>
 In-Reply-To: <168373@nixpkgs.nixlore.dev>
 References: <168373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168373/commits/af0e1375e412cd1dd063443ddf99ade6a661fe62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168373/commits/7fbeeb5382b061cc384b0ba763fdf8926ea8ee00
 X-GitHub-Login: sepiabrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/faustPhysicalModeling/default.nix | 4 ++--
+ pkgs/development/compilers/fennel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/faustPhysicalModeling/default.nix b/pkgs/applications/audio/faustPhysicalModeling/default.nix
-index f9dbd3f80f0c..bea08b0bfc9f 100644
---- a/pkgs/applications/audio/faustPhysicalModeling/default.nix
-+++ b/pkgs/applications/audio/faustPhysicalModeling/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, lib, fetchFromGitHub, faust2jaqt, faust2lv2 }:
- stdenv.mkDerivation rec {
-   pname = "faustPhysicalModeling";
--  version = "2.37.3";
-+  version = "2.40.0";
+diff --git a/pkgs/development/compilers/fennel/default.nix b/pkgs/development/compilers/fennel/default.nix
+index ec6b3d619e1c..e449b4ef098e 100644
+--- a/pkgs/development/compilers/fennel/default.nix
++++ b/pkgs/development/compilers/fennel/default.nix
+@@ -2,13 +2,13 @@
  
-   src = fetchFromGitHub {
-     owner = "grame-cncm";
-     repo = "faust";
+ stdenv.mkDerivation rec {
+   pname = "fennel";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromSourcehut {
+     owner = "~technomancy";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-h6L+qRkN2chnI4821WrjD3uRFw3J0sUYVLL8w57vR1U=";
-+    sha256 = "sha256-t3I3j5s2ACHfub+fxxaTwu+5ptEwH0JQpVdmHYOzbCA=";
+-    sha256 = "sha256-HhxFTWC1gBY76pQzhn6EdgYHpYQr9zkUox0r4YC7mTQ=";
++    sha256 = "sha256-3Pfl/KNwuGCkZjG/FlF6K2IQHwJQbWsCBmJpLizr1ng=";
    };
  
-   buildInputs = [ faust2jaqt faust2lv2 ];
+   nativeBuildInputs = [ installShellFiles ];
