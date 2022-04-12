@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "tljuniper" <tljuniper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: upgrade aarch64-linux default from 9 to 11
-Date: Tue, 12 Apr 2022 15:32:51 +0000
-Message-ID: <167726.c1096881862@nixpkgs.nixlore.dev>
-In-Reply-To: <167726@nixpkgs.nixlore.dev>
-References: <167726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: shellopts with execute + timeout
+Date: Tue, 12 Apr 2022 16:44:07 +0000
+Message-ID: <167838.c1096958120@nixpkgs.nixlore.dev>
+In-Reply-To: <167838@nixpkgs.nixlore.dev>
+References: <167838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167726#issuecomment-1096881862
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167838#issuecomment-1096958120
+X-GitHub-Login: tljuniper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could have sworn I tested exactly that, but now it's failing for me, as well. Thanks for giving this a try though. I'll see if I can figure something out.
+@ofborg test pantheon boot.biosCdrom boot.uefiUsb networking.networkd.static latestKernel.login networking.networkd.dhcpSimple networking.networkd.sit env switchTest hibernate predictable-interface-names.predictable gnome networking.networkd.bridge networking.networkd.privacy plasma5 systemd-networkd-ipv6-prefix-delegation lightdm installer.simple installer.btrfsSimple installer.btrfsSubvols sway networking.networkd.link networking.scripted.privacy
