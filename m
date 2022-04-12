@@ -1,15 +1,15 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zsh-prezto: unstable-2021-11-16 -> unstable-2022-04-11
-Date: Tue, 12 Apr 2022 06:35:44 +0000
-Message-ID: <168255.c1096166350@nixpkgs.nixlore.dev>
-In-Reply-To: <168255@nixpkgs.nixlore.dev>
-References: <168255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/generators: uninline recursion depth tracking
+Date: Tue, 12 Apr 2022 06:45:21 +0000
+Message-ID: <168327.c1096179461@nixpkgs.nixlore.dev>
+In-Reply-To: <168327@nixpkgs.nixlore.dev>
+References: <168327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168255#issuecomment-1096166350
-X-GitHub-Login: holymonson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168327#issuecomment-1096179461
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Fixed the tests.
