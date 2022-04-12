@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.cppy: 1.2.0 -> 1.2.1
-Date: Tue, 12 Apr 2022 01:42:10 +0000
-Message-ID: <168351.patch.02284262626a@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.debtcollector: 2.4.0 -> 2.5.0
+Date: Tue, 12 Apr 2022 01:42:11 +0000
+Message-ID: <168351.patch.b20b7a52803f@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/02284262626a8ef8e4ead8322f556390e5583fd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/b20b7a52803fcc7cfae1cbee5bbc0ed305217200
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cppy/default.nix | 4 ++--
+ pkgs/development/python-modules/debtcollector/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cppy/default.nix b/pkgs/development/python-modules/cppy/default.nix
-index ceb30a2c235f..5b7e092c42a5 100644
---- a/pkgs/development/python-modules/cppy/default.nix
-+++ b/pkgs/development/python-modules/cppy/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/debtcollector/default.nix b/pkgs/development/python-modules/debtcollector/default.nix
+index 1915b64aca80..ced1929bcd7a 100644
+--- a/pkgs/development/python-modules/debtcollector/default.nix
++++ b/pkgs/development/python-modules/debtcollector/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "cppy";
--  version = "1.2.0";
-+  version = "1.2.1";
-   disabled = pythonOlder "3.7";
+   pname = "debtcollector";
+-  version = "2.4.0";
++  version = "2.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-leiGLk+CbD8qa3tlgzOxYvgMvp+UOqDQp6ay74UK7/w=";
-+    sha256 = "sha256-g7Q78XsQhawVxd69tCFU8Ti5KCNLIURzWJgfadDW/hs=";
+-    sha256 = "sha256-G8A+LZAX3kgMQc8+Wg2MyV8bDI8TOSgbTsqKIqz3aiM=";
++    sha256 = "sha256-3J0a0/dFxD9LvtvKMPn/6JBajAKMmSbmEHeEfV6iV6s=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ pbr ];
