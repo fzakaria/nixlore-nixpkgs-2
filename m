@@ -1,27 +1,27 @@
 From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Tue, 12 Apr 2022 12:42:56 +0000
-Message-ID: <165484.rc848390231@nixpkgs.nixlore.dev>
-In-Reply-To: <165484.rc836361581@nixpkgs.nixlore.dev>
-References: <165484@nixpkgs.nixlore.dev> <165484.rc836361581@nixpkgs.nixlore.dev>
+Date: Tue, 12 Apr 2022 12:43:42 +0000
+Message-ID: <165484.rc848390951@nixpkgs.nixlore.dev>
+In-Reply-To: <165484.rc836360912@nixpkgs.nixlore.dev>
+References: <165484@nixpkgs.nixlore.dev> <165484.rc836360912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r848390231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r848390951
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/development/python-modules/contexttimer/default.nix b/pkgs/development/python-modules/contexttimer/default.nix
+> @@ -0,0 +1,20 @@
 > [...]
-> +    rev = "bbad3b17be8c9061ca1967760827b2e4b1f11afe";
-> +    sha256 = "1yd89jh897fkc7089smgnxmgkvwkd0bsap1i93ixmh7pwzjsbdm3";
+> +  pname = "contexttimer";
+> +  version = "0.3.3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "35a1efd389af3f1ca509f33ff23e17d98b66c8fde5ba2a4eb8a8b7fa456598a5";
 > +  };
 > +
-> +  # several tests fail but they pass outside the build (I've tested it); they are also very slow.
-> +  doCheck = false;
-> +
-> +  propagatedBuildInputs = [
 
-Done, pls check if it is ok.
+hm, ok, I will try.
