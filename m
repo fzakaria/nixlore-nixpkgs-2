@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtool: fix /usr/bin/file impurity
-Date: Tue, 12 Apr 2022 03:51:02 +0000
-Message-ID: <166879.c1095949933@nixpkgs.nixlore.dev>
-In-Reply-To: <166879@nixpkgs.nixlore.dev>
-References: <166879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beekeeper-studio: 3.1.0 -> 3.3.8
+Date: Tue, 12 Apr 2022 04:04:52 +0000
+Message-ID: <167049.merged.1649736292@nixpkgs.nixlore.dev>
+In-Reply-To: <167049@nixpkgs.nixlore.dev>
+References: <167049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166879#issuecomment-1095949933
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167049
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converted to draft while I rework this.
+Merged into master as 65145ca7df81f6bcfa38549589b1c4692b6da6e3.
