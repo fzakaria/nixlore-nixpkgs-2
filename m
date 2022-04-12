@@ -1,37 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.GeoAlchemy2: 0.10.2 -> 0.11.1
-Date: Tue, 12 Apr 2022 01:42:21 +0000
-Message-ID: <168351.patch.661fbe20d322@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.google-api-core: 2.5.0 -> 2.7.1
+Date: Tue, 12 Apr 2022 01:42:22 +0000
+Message-ID: <168351.patch.981308537391@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/661fbe20d3222fb35f58c503e5641f8fa2be178a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/98130853739146db6790c1166e7a109a15d75b4a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/geoalchemy2/default.nix | 4 ++--
+ pkgs/development/python-modules/google-api-core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/geoalchemy2/default.nix b/pkgs/development/python-modules/geoalchemy2/default.nix
-index 15ba87400e33..8457d74a4811 100644
---- a/pkgs/development/python-modules/geoalchemy2/default.nix
-+++ b/pkgs/development/python-modules/geoalchemy2/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/google-api-core/default.nix b/pkgs/development/python-modules/google-api-core/default.nix
+index 468b2476de9b..b5a9bfea212f 100644
+--- a/pkgs/development/python-modules/google-api-core/default.nix
++++ b/pkgs/development/python-modules/google-api-core/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "GeoAlchemy2";
--  version = "0.10.2";
-+  version = "0.11.1";
+   pname = "google-api-core";
+-  version = "2.5.0";
++  version = "2.7.1";
    format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3db833746e11bc802b754751ec94eaab81009a9ad8fe647d461fe76d1a47a3fd";
-+    sha256 = "sha256-+SoPrdtbdDhNu/PHAAQzNYzo4HoYD+HWwoQ+qgQ3/wg=";
+-    sha256 = "sha256-8zhjpnCWUXA7ixi2cJNRSDjHnysE0CqlASAwefJLgBg=";
++    sha256 = "sha256-sPpXflEvDI4GM4a5dHGLhhRYanmMWJTtNL7fJW2driQ=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
