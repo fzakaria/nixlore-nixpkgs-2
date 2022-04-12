@@ -1,29 +1,25 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/stdenv/linux: add powerpc64le bootstrap-files
-Date: Tue, 12 Apr 2022 20:36:42 +0000
-Message-ID: <168199.rc848848198@nixpkgs.nixlore.dev>
-In-Reply-To: <168199.rc848449085@nixpkgs.nixlore.dev>
-References: <168199@nixpkgs.nixlore.dev> <168199.rc848449085@nixpkgs.nixlore.dev>
+Date: Tue, 12 Apr 2022 20:37:53 +0000
+Message-ID: <168199.c1097193996@nixpkgs.nixlore.dev>
+In-Reply-To: <168199@nixpkgs.nixlore.dev>
+References: <168199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168199#discussion_r848848198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168199#issuecomment-1097193996
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/bootstrap-files/powerpc64le.nix b/pkgs/stdenv/linux/bootstrap-files/powerpc64le.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +# and then built:
-> +#
-> +#   /nix/store/n81pljbd8m0xgypm84krc2bnvqgjrfxx-stdenv-bootstrap-tools-powerpc64le-unknown-linux-gnu
-> +#
-> +{
-> +  busybox = import <nix/fetchurl.nix> {
-> +    url = "http://tarballs.nixos.org/stdenv-linux/powerpc64le/49a83445c28c4ffb8a1a90a1f68e6150ea48893b/busybox";
-> +    sha256 = "sha256-UscnfGKOZAKLkPcRtwrbT5Uj8m3Kj9jhkKp9MUc1eCY=";
+> > NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+> 
+> I wonder what causes the eval failure without this? Extending the package-in-question's `meta.platforms` would probably be prudent.
 
-The executable bit affects nix's hash, but it doesn't affect `sha256sum`'s hash.
+Apparently setting this wasn't necessary.  I just tried the same command again without that environment variable and it evaluated correctly (I didn't wait for the build to finish though).
 
-Took me a long time to figure that one out when I did the mips64 bootstrap :)
+Edit: ah, I needed it for my `ghc` PR, and just got in the habit of adding it to invocations of `nix` on my powerpc64le machine.  It looks like the `ghc` package is the only one that needs it.
+
+In general I in no particular hurry to remove the need for things like `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1`.  Getting back to our earlier discussion about the notion of "support" (and my complaint that English uses the same word for both "code that handles this case" and "the burden of helping users"), I agree that this kind of "support" should be changed with great caution and careful consideration, because removing a flag like this does advertise to users that "you should expect this to work", which can reflect badly on nixpkgs if it doesn't.
+
+On the other hand, the kind of "support" that involves merging one-liners to add bootstrap hashes and or an extra line to a Rosetta Stone somewhere -- I think that adding that kind of "support" shouldn't be held to any higher standard than any other PR submitted to nixpkgs.
