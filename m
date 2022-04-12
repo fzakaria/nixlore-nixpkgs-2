@@ -1,39 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.aesara: 2.4.0 -> 2.5.3
-Date: Tue, 12 Apr 2022 01:41:47 +0000
-Message-ID: <168351.patch.2df92616d9e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.afdko: 3.8.0 -> 3.8.1
+Date: Tue, 12 Apr 2022 01:41:48 +0000
+Message-ID: <168351.patch.362b9c23e60e@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/2df92616d9e2543ae9b2a5fee6a60b7b69345347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/362b9c23e60e2ee1e62df171a559d95b232b8968
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aesara/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/afdko/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aesara/default.nix b/pkgs/development/python-modules/aesara/default.nix
-index 3e2e9cb2cf37..58a39422a3a3 100644
---- a/pkgs/development/python-modules/aesara/default.nix
-+++ b/pkgs/development/python-modules/aesara/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
+index 381e00cba466..bbf8d555b5ef 100644
+--- a/pkgs/development/python-modules/afdko/default.nix
++++ b/pkgs/development/python-modules/afdko/default.nix
+@@ -13,13 +13,13 @@
  
  buildPythonPackage rec {
-   pname = "aesara";
--  version = "2.4.0";
-+  version = "2.5.3";
+   pname = "afdko";
+-  version = "3.8.0";
++  version = "3.8.1";
  
-   src = fetchFromGitHub {
-     owner = "aesara-devs";
-     repo = "aesara";
--    rev = "38d7a813646c1e350170c46bafade0e7d0e2427c";
--    sha256 = "sha256-933bM15BZi4sTjnIOGAg5dc5tXVWQ9lFzktOtzj5DNQ=";
-+    rev = "refs/tags/rel-${version}";
-+    sha256 = "sha256-20nc70gNdcGjtGxv2WxmYxmswNH8v7yGLkToP2iazjc=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1404jdwyv16mri5jh6qly63nli2iw9yq2nn37h8iqvlbawfbjj0p";
++    sha256 = "sha256-BaSpw7TiBymCvoP0/z1zynWKQJH/PjbbGf85ZI9LOZw=";
    };
  
-   nativeBuildInputs = [
+   format = "pyproject";
