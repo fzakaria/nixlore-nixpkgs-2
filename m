@@ -1,36 +1,27 @@
-From: "madonius" <info@madoni.us>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Add madonius to the maintainer list
-Date: Tue, 12 Apr 2022 21:57:55 +0000
-Message-ID: <168414.patch.e14bc20558e3@nixpkgs.nixlore.dev>
-In-Reply-To: <168414@nixpkgs.nixlore.dev>
-References: <168414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] burpsuite-pro: init at 2022.3.4
+Date: Tue, 12 Apr 2022 22:00:47 +0000
+Message-ID: <168414.rc848906437@nixpkgs.nixlore.dev>
+In-Reply-To: <168414.patch.9ac4b977ac94@nixpkgs.nixlore.dev>
+References: <168414@nixpkgs.nixlore.dev> <168414.patch.9ac4b977ac94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168414/commits/e14bc20558e3eeef6cebe69c16da9b9f04786750
-X-GitHub-Login: madonius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168414#discussion_r848906437
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/tools/networking/burpsuite/community.nix b/pkgs/tools/networking/burpsuite/community.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +      initial mapping and analysis of an application's attack surface, through to finding and
+> +      exploiting security vulnerabilities.
+> +    '';
+> +    homepage = "https://portswigger.net/burp/";
+> +    downloadPage = "https://portswigger.net/burp/freedownload";
+> +    license = licenses.unfree;
+> +    platforms = openjdk.meta.platforms;
+> +    hydraPlatforms = [];
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index dd9f4f608757..9880e28a1a1d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7714,6 +7714,13 @@
-     githubId = 109141;
-     name = "Georges Dubus";
-   };
-+  madonius = {
-+    email = "nixos@madoni.us";
-+    github = "madonius";
-+    githubId = 1246752;
-+    name = "madonius";
-+    matrix = "@madonius:entropia.de";
-+  };
-   Madouura = {
-     email = "madouura@gmail.com";
-     github = "Madouura";
+With an `unfree` license I don't think you need this.
