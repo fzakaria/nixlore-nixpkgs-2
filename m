@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell: don't lose packageOverrides for native-bignum and integer-simple
-Date: Tue, 12 Apr 2022 10:06:23 +0000
-Message-ID: <167956.merged.1649757983@nixpkgs.nixlore.dev>
-In-Reply-To: <167956@nixpkgs.nixlore.dev>
-References: <167956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impl: 1.0.0 -> 1.1.0
+Date: Tue, 12 Apr 2022 12:03:52 +0000
+Message-ID: <167774.merged.1649765032@nixpkgs.nixlore.dev>
+In-Reply-To: <167774@nixpkgs.nixlore.dev>
+References: <167774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167956
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167774
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 88d8a0fa6008eb46562ac8cf9069a943beee7a5c.
+Merged into master as 8512b6e203e737c4c3fb5ff0c303724c7662c615.
