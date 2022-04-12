@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] faiss: use the redistributable cuda
-Date: Tue, 12 Apr 2022 23:58:01 +0000
-Message-ID: <168380.rc848959300@nixpkgs.nixlore.dev>
+Date: Tue, 12 Apr 2022 23:58:06 +0000
+Message-ID: <168380.rc848959327@nixpkgs.nixlore.dev>
 In-Reply-To: <168380.rc848920646@nixpkgs.nixlore.dev>
 References: <168380@nixpkgs.nixlore.dev> <168380.rc848920646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168380#discussion_r848959300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168380#discussion_r848959327
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, tbb
 > +, hostSystem ? "CPP"
 
-Skimming quickly through the docs, they have containers (e.g. vector) for the host memory, and containers for wherever accelerated computation is happening. The former is always CPU, but there are different execution policies (CPP=serial, openmp/tbb=parallel). The latter can run on CPU with the same policies, or it can run on an nvidia GPU ("CUDA")
+I'll add a comment
