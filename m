@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitUpdater: add explicit url parameter to specify a git tree for tags
-Date: Tue, 12 Apr 2022 07:50:23 +0000
-Message-ID: <166841.c1096288105@nixpkgs.nixlore.dev>
-In-Reply-To: <166841@nixpkgs.nixlore.dev>
-References: <166841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glm: fix build on clang (no -fno-ipa-modref support)
+Date: Tue, 12 Apr 2022 07:50:24 +0000
+Message-ID: <166888.c1096288131@nixpkgs.nixlore.dev>
+In-Reply-To: <166888@nixpkgs.nixlore.dev>
+References: <166888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166841#issuecomment-1096288105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166888#issuecomment-1096288131
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
