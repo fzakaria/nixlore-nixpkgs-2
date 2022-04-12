@@ -1,10 +1,10 @@
 From: "Ashe" <Ashe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Hyprland compositor / wayland window manager
-Date: Tue, 12 Apr 2022 17:22:01 +0000
-Message-ID: <168392@nixpkgs.nixlore.dev>
+Date: Tue, 12 Apr 2022 17:22:23 +0000
+Message-ID: <168393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168393
 X-GitHub-Login: Ashe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,4 +25,4 @@ It would be quite nice to have it as a package so that we can experience it's de
 * platforms: linux (wayland)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/168392
+GitHub: https://github.com/NixOS/nixpkgs/issues/168393
