@@ -1,40 +1,18 @@
-From: "Mrinal Purohit" <github@mrinalpurohit.in>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: 1.9.1 -> 1.11.1
-Date: Tue, 12 Apr 2022 22:42:20 +0000
-Message-ID: <168420.patch.5b367e4e4c9a@nixpkgs.nixlore.dev>
-In-Reply-To: <168420@nixpkgs.nixlore.dev>
-References: <168420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] burpsuite-pro: init at 2022.3.4
+Date: Tue, 12 Apr 2022 22:49:08 +0000
+Message-ID: <168414.c1097308195@nixpkgs.nixlore.dev>
+In-Reply-To: <168414@nixpkgs.nixlore.dev>
+References: <168414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168420/commits/5b367e4e4c9aa81f6478beeeb2e5893fcce5af77
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168414#issuecomment-1097308195
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/broot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/168414/commits/f669dbbd5daca8cf0cd74968278449a60e0383b8 should be `maintainers: add madonius`
+https://github.com/NixOS/nixpkgs/pull/168414/commits/367f34e2182391da9f7508c86977141afceff340 should be in the same commit as https://github.com/NixOS/nixpkgs/pull/168414/commits/6a48d43ee32a4a1ad23a06fd3589a9eb2b39b8b8
 
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index 9961416e0d3d..9160790bce31 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -15,14 +15,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "1.9.1";
-+  version = "1.11.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-oIStnwbfp48QHkSlXgveH9AM2fmmrrSmwdvXxvbV/tg=";
-+    sha256 = "sha256-MbyfdzeBo12/7M1F/J7upBQGB/tv1M4sZ+90i/vcLjs=";
-   };
- 
--  cargoHash = "sha256-DOPFVa2w+ldG7fnundBGb+jM0t2E2jS0nJIIzekD2QE=";
-+  cargoHash = "sha256-GDU7tL+NDKk46DYnZajcAoPMZxGCrg/IS4xhSZrB6Cs=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+You can `git log -- ~/git/nixpkgs/maintainers/maintainer-list.nix` to see what other people have done.
