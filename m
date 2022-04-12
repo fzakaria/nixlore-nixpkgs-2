@@ -1,17 +1,17 @@
 From: "rbreslow" <rbreslow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dcm2niix: add support for configuring optional compile-time modules
-Date: Tue, 12 Apr 2022 20:27:42 +0000
-Message-ID: <165477.c1097183889@nixpkgs.nixlore.dev>
+Date: Tue, 12 Apr 2022 20:32:54 +0000
+Message-ID: <165477.c1097189039@nixpkgs.nixlore.dev>
 In-Reply-To: <165477@nixpkgs.nixlore.dev>
 References: <165477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165477#issuecomment-1097183889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165477#issuecomment-1097189039
 X-GitHub-Login: rbreslow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ...add better do some tests with the generated dcm2niix to see if it OpenJPEG v2.4 works properly. I think dcm_qa has related test sample in it?
+> The only small downside is that static linking won't work if you link against system libopenjp2.
 
-If the script in [dcm_qa](https://github.com/neurolabusc/dcm_qa) is a solid, reproducible test case, I can add an automated test that we can trigger any time Hydra (NixOS CI system) rebuilds the package. Also, I see there are a lot of "QA" repositories on Chris's GitHub. If you can provide a list of the current ones, we can run through all of them. Although, I think it'd be worth doing that in a separate pull request (which I'm happy to open).
+Nix discourages static linking. At a high level, Nix caches different shared library versions in the [Nix store](https://nixos.org/manual/nix/stable/introduction.html) and reuses them across all your packages. Folks shouldn't be consuming this build of dcm2niix outside of Nix (although it's possible for Nix to produce a statically-linked binary for GitHub releases, etc.).
