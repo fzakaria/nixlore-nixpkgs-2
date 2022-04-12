@@ -1,41 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.igraph: 0.9.9 -> 0.9.10
-Date: Tue, 12 Apr 2022 09:15:18 +0000
-Message-ID: <168368.patch.e25e18eba7d2@nixpkgs.nixlore.dev>
-In-Reply-To: <168368@nixpkgs.nixlore.dev>
-References: <168368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.vim-vp4: init at 2021-01-06
+Date: Tue, 12 Apr 2022 09:16:51 +0000
+Message-ID: <168369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168368/commits/e25e18eba7d23a34d22bad9f4b9bd4c7ef290083
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168369
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/igraph/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/igraph/default.nix b/pkgs/development/python-modules/igraph/default.nix
-index f7409dc08236..9ff840a3ae39 100644
---- a/pkgs/development/python-modules/igraph/default.nix
-+++ b/pkgs/development/python-modules/igraph/default.nix
-@@ -10,15 +10,15 @@
- 
- buildPythonPackage rec {
-   pname = "igraph";
--  version = "0.9.9";
-+  version = "0.9.10";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "igraph";
-     repo = "python-igraph";
--    rev = version;
--    hash = "sha256-jHK8whCg+WitRSL5LmkqfdqiAdi9vZPicygzKThnW2U=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-c20N8BtbQGxAK7ykQvyfqWYu7wVOlYfeGpNOwWPlGxs=";
-   };
- 
-   nativeBuildInputs = [
+Add `vim-vp4` plugin to `nixpkgs`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168369
+base-commit: 77479263b6192b0bca63b1840d06e1caabb149cd
