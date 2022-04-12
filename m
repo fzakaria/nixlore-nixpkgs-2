@@ -1,17 +1,15 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix 2.7.0 issue with nix-commands for multiple output path derivations.
-Date: Tue, 12 Apr 2022 11:02:29 +0000
-Message-ID: <168354.c1096576972@nixpkgs.nixlore.dev>
-In-Reply-To: <168354@nixpkgs.nixlore.dev>
-References: <168354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 0.8.0 -> 0.8.1
+Date: Tue, 12 Apr 2022 11:03:41 +0000
+Message-ID: <168371.c1096578071@nixpkgs.nixlore.dev>
+In-Reply-To: <168371@nixpkgs.nixlore.dev>
+References: <168371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168354#issuecomment-1096576972
-X-GitHub-Login: thufschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168371#issuecomment-1096578071
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You’d probably have more success in the [nix issue tracker](https://github.com/NixOS/nix/issues/) ;)
-
-It looks like an instance of https://github.com/NixOS/nix/issues/6286 , which has been fixed on master. Can you try with a more recent Nix? (`nix run nix -- profile install …`)?
+Gimme me more than two hours and the update would have landed in master.
