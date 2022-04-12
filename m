@@ -1,16 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update http3 libraries
-Date: Tue, 12 Apr 2022 04:52:38 +0000
-Message-ID: <167656.c1096026157@nixpkgs.nixlore.dev>
-In-Reply-To: <167656@nixpkgs.nixlore.dev>
-References: <167656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell: don't lose packageOverrides for native-bignum and integer-simple
+Date: Tue, 12 Apr 2022 05:16:50 +0000
+Message-ID: <167956.rc847977676@nixpkgs.nixlore.dev>
+In-Reply-To: <167956.rc846617392@nixpkgs.nixlore.dev>
+References: <167956@nixpkgs.nixlore.dev> <167956.rc846617392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167656#issuecomment-1096026157
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167956#discussion_r847977676
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch does not fix the bug.
-Opened a issue - https://github.com/curl/curl/issues/8696
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -245,29 +245,43 @@ in {
+> [...]
+> +            ghc = bh.compiler.integer-simple.${name};
+> +            buildHaskellPackages = bh.packages.integer-simple.${name};
+> +            overrides =
+> +              pkgs.lib.composeExtensions
+> +                (oldAttrs.overrides or (_: _: {}))
+> +                (_: _: {
+> +                  integer-simple = null;
+> +                  integer-gmp = null;
+
+Good call, I fixed this in 1be5cae549b.
