@@ -1,12 +1,12 @@
 From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Tue, 12 Apr 2022 12:42:39 +0000
-Message-ID: <165484.rc848389972@nixpkgs.nixlore.dev>
-In-Reply-To: <165484.rc836362062@nixpkgs.nixlore.dev>
-References: <165484@nixpkgs.nixlore.dev> <165484.rc836362062@nixpkgs.nixlore.dev>
+Date: Tue, 12 Apr 2022 12:42:56 +0000
+Message-ID: <165484.rc848390231@nixpkgs.nixlore.dev>
+In-Reply-To: <165484.rc836361581@nixpkgs.nixlore.dev>
+References: <165484@nixpkgs.nixlore.dev> <165484.rc836361581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r848389972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r848390231
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
 > @@ -0,0 +1,68 @@
 > [...]
-> +, pyrevolve
-> +, codepy
-> +}:
+> +    rev = "bbad3b17be8c9061ca1967760827b2e4b1f11afe";
+> +    sha256 = "1yd89jh897fkc7089smgnxmgkvwkd0bsap1i93ixmh7pwzjsbdm3";
+> +  };
 > +
-> +buildPythonPackage rec {
-> +  pname = "devito";
-> +  # grabbing the commit that has NixOS compatibility fix
-> +  version = "4.6.2-bbad3b1";
+> +  # several tests fail but they pass outside the build (I've tested it); they are also very slow.
+> +  doCheck = false;
+> +
+> +  propagatedBuildInputs = [
 
-I ended up applying what the PR did.
+Done, pls check if it is ok.
