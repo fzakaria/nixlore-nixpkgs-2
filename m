@@ -1,40 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.findpython: 0.1.3 -> 0.1.4
-Date: Tue, 12 Apr 2022 01:42:17 +0000
-Message-ID: <168351.patch.53bb667ff1a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.Flask: 2.0.3 -> 2.1.1
+Date: Tue, 12 Apr 2022 01:42:18 +0000
+Message-ID: <168351.patch.7a255ef996f4@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/53bb667ff1a69807f1b7a51eb5516c64830d8779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/7a255ef996f4276a7d31aadf0aa190258ef5c7be
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/findpython/default.nix | 4 ++--
+ pkgs/development/python-modules/flask/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/findpython/default.nix b/pkgs/development/python-modules/findpython/default.nix
-index ad35f379b906..877637344d49 100644
---- a/pkgs/development/python-modules/findpython/default.nix
-+++ b/pkgs/development/python-modules/findpython/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
+index 6b49d2d2a6ee..86da25173ca5 100644
+--- a/pkgs/development/python-modules/flask/default.nix
++++ b/pkgs/development/python-modules/flask/default.nix
+@@ -12,12 +12,12 @@
+ }:
  
- let
-   pname = "findpython";
--  version = "0.1.3";
-+  version = "0.1.4";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -25,7 +25,7 @@ buildPythonPackage {
+ buildPythonPackage rec {
+-  version = "2.0.3";
++  version = "2.1.1";
+   pname = "Flask";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-tVpBa5/PLShyG/vqHOsqbLZ6APmexLlKdtoix6IAKHA=";
-+    hash = "sha256-TOGYRUaW7lOcp5kNTq3NBHHKXvA7XE7y+SWJGsZPgok=";
+-    sha256 = "sha256-4RIMIoyi9VO0cN9KX6knq2YlhGdSYGmYGz6wqRkCaH0=";
++    sha256 = "sha256-qMm9PlWOyZZG0Xepc5xB3x3tBilIC0yNKXVBLzyVGcg=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
