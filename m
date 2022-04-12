@@ -1,48 +1,40 @@
-From: "JR Boyens" <jboyens@fooninja.org>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ruby_3_1: 3.1.1 -> 3.1.2
-Date: Tue, 12 Apr 2022 19:19:26 +0000
-Message-ID: <168401.patch.5bd5ab24100c@nixpkgs.nixlore.dev>
-In-Reply-To: <168401@nixpkgs.nixlore.dev>
-References: <168401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 14.9.2 -> 14.9.3
+Date: Tue, 12 Apr 2022 19:25:49 +0000
+Message-ID: <168402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168401/commits/5bd5ab24100c2ec8fd9df43cc233c42a3e9705a1
-X-GitHub-Login: jboyens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168402
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.ruby-lang.org/en/news/2022/04/12/ruby-3-1-2-released/
+###### Description of changes
+https://about.gitlab.com/releases/2022/04/12/gitlab-14-9-3-released/
 
-Fixes: CVE-2022-28738, CVE-2022-28739
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/interpreters/ruby/default.nix   | 4 ++--
- pkgs/development/interpreters/ruby/patchsets.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 1a55784c86ef..d30a2d2073ea 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -267,7 +267,7 @@ in {
-   };
- 
-   ruby_3_1 = generic {
--    version = rubyVersion "3" "1" "1" "";
--    sha256 = "sha256-/m5Hgt6XRDl43bqLpL440iKqJNw+PwKmqOdwHA7rYZ0=";
-+    version = rubyVersion "3" "1" "2" "";
-+    sha256 = "0gm84ipk6mrfw94852w5h7xxk2lqrxjbnlwb88svf0lz70933131";
-   };
- }
-diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
-index 203eca46fe89..a0e2b90b0f4a 100644
---- a/pkgs/development/interpreters/ruby/patchsets.nix
-+++ b/pkgs/development/interpreters/ruby/patchsets.nix
-@@ -10,6 +10,6 @@
-     "${patchSet}/patches/ruby/3.0/head/railsexpress/01-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/3.0/head/railsexpress/02-malloc-trim.patch"
-   ];
--  "3.1.1" = ops useRailsExpress [ # no patches yet (2021-12-25)
-+  "3.1.2" = ops useRailsExpress [ # no patches yet (2021-12-25)
-   ];
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/168402
+base-commit: fbfe853944e896501844fb48f6214f708d5a2969
