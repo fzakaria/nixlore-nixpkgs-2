@@ -1,17 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python Updates 2022-03-30
-Date: Tue, 12 Apr 2022 16:00:46 +0000
-Message-ID: <166489.c1096913523@nixpkgs.nixlore.dev>
-In-Reply-To: <166489@nixpkgs.nixlore.dev>
-References: <166489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: don't hardcode ssh to reduce rebuild amounts of openssh
+Date: Tue, 12 Apr 2022 18:31:22 +0000
+Message-ID: <166334.rc848752922@nixpkgs.nixlore.dev>
+In-Reply-To: <166334.rc847284176@nixpkgs.nixlore.dev>
+References: <166334@nixpkgs.nixlore.dev> <166334.rc847284176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489#issuecomment-1096913523
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166334#discussion_r848752922
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/122.html
+> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+> @@ -27,7 +27,7 @@ assert svnSupport -> perlSupport;
+>  let
+>    version = "2.35.1";
+>    svn = subversionClient.override { perlBindings = perlSupport; };
+> -
+> +  isFull = svnSupport && guiSupport && sendEmailSupport;
 
-(also added to top post as requested)
+> Overwriting packages to null is an anti pattern
+
+This is a personal opinion, unless it's documented somewhere (with consensus).
+It's not ideal but so is the whole package customization situation.
+
+> If you don't like the null package pattern then a `withSsh` sounds good.
+
+Also sounds good to me.
