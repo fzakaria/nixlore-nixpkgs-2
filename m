@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/generators: uninline recursion depth tracking
-Date: Tue, 12 Apr 2022 06:50:26 +0000
-Message-ID: <168327.rc848040120@nixpkgs.nixlore.dev>
-In-Reply-To: <168327.patch.2a054da32988@nixpkgs.nixlore.dev>
-References: <168327@nixpkgs.nixlore.dev> <168327.patch.2a054da32988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gremlin-console: 3.5.2 -> 3.5.3
+Date: Tue, 12 Apr 2022 06:57:24 +0000
+Message-ID: <168290.merged.1649746644@nixpkgs.nixlore.dev>
+In-Reply-To: <168290@nixpkgs.nixlore.dev>
+References: <168290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168327#discussion_r848040120
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168290
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -126,6 +126,20 @@ rec {
-> [...]
-> +
-> +     Type: repeat :: string -> int -> string
-> +
-> +     Example:
-> +       repeat "A" 3
-> +       => "AAA"
-> +  */
-> +  repeat =
-
-I think this might be more useful with the arguments round the other way?  I could imagine myself currying `repeat 3` more than `repeat "str"`.
+Merged into master as 88c8690a33c9ef6bbf1a758464060355420391d6.
