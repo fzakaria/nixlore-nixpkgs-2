@@ -1,30 +1,27 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shibokeh2: mark as broken for python 3.10
-Date: Tue, 12 Apr 2022 15:47:52 +0000
-Message-ID: <168386.patch.a47871ffc46c@nixpkgs.nixlore.dev>
-In-Reply-To: <168386@nixpkgs.nixlore.dev>
-References: <168386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] faiss: use the redistributable cuda
+Date: Tue, 12 Apr 2022 15:49:32 +0000
+Message-ID: <168380.rc848596356@nixpkgs.nixlore.dev>
+In-Reply-To: <168380.patch.83b4eec3622f@nixpkgs.nixlore.dev>
+References: <168380@nixpkgs.nixlore.dev> <168380.patch.83b4eec3622f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168386/commits/a47871ffc46c5e255ddc2c97e8ad3baa06fea72a
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168380#discussion_r848596356
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/shiboken2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/nvidia-thrust/default.nix b/pkgs/development/libraries/nvidia-thrust/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +, enableOpenmp ? true
+> +, enableTbb ? false
+> +, tbb
+> +, hostSystem ? "CPP"
+> +, deviceSystem ? let
+> +    devices = lib.optional cudaSupport "CUDA"
+> +      ++ lib.optional enableTbb "TBB"
+> +      ++ lib.optional enableOpenmp "OMP"
 
-diff --git a/pkgs/development/python-modules/shiboken2/default.nix b/pkgs/development/python-modules/shiboken2/default.nix
-index 11461a9545cd..2a7e7613dfb8 100644
---- a/pkgs/development/python-modules/shiboken2/default.nix
-+++ b/pkgs/development/python-modules/shiboken2/default.nix
-@@ -34,6 +34,6 @@ stdenv.mkDerivation {
-     license = with licenses; [ gpl2 lgpl21 ];
-     homepage = "https://wiki.qt.io/Qt_for_Python";
-     maintainers = with maintainers; [ gebner ];
--    broken = stdenv.isDarwin;
-+    broken = stdenv.isDarwin || python.isPy310;
-   };
- }
+nit: I'm personally of the opinion that `lib.optional` was a mistake, and `lib.optionals` ought to be preferred. https://discourse.nixos.org/t/lib-optional-considered-harmful/7081
