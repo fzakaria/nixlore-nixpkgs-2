@@ -1,29 +1,29 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages: CRAN and BioC update
-Date: Tue, 12 Apr 2022 23:48:53 +0000
-Message-ID: <168422.patch.6675a16146bb@nixpkgs.nixlore.dev>
-In-Reply-To: <168422@nixpkgs.nixlore.dev>
-References: <168422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] faiss: use the redistributable cuda
+Date: Tue, 12 Apr 2022 23:49:35 +0000
+Message-ID: <168380.rc848955942@nixpkgs.nixlore.dev>
+In-Reply-To: <168380.rc848920646@nixpkgs.nixlore.dev>
+References: <168380@nixpkgs.nixlore.dev> <168380.rc848920646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168422/commits/6675a16146bb25c5728d340fa40e989fe24eedb9
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168380#discussion_r848955942
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../r-modules/bioc-annotation-packages.nix    |    3 +-
- .../r-modules/bioc-experiment-packages.nix    |    6 +-
- pkgs/development/r-modules/bioc-packages.nix  |  114 +-
- pkgs/development/r-modules/cran-packages.nix  | 2422 +++++++++--------
- 4 files changed, 1355 insertions(+), 1190 deletions(-)
+> diff --git a/pkgs/development/libraries/nvidia-thrust/default.nix b/pkgs/development/libraries/nvidia-thrust/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +, pkg-config
+> +, cudaSupport ? config.cudaSupport or false
+> +, cudaPackages
+> +, symlinkJoin
+> +, enableOpenmp ? true
+> +, enableTbb ? false
+> +, tbb
+> +, hostSystem ? "CPP"
 
-[nixlore: this patch is 1608233 bytes, so its hunks are left out. The file headers below are complete.]
+Thrust exposes `host` and `device` counterparts of structures such as host_vector and device_vector, and the HOST_SYSTEM/DEVICE_SYSTEM macros select their respective backends.
 
-diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
-diff --git a/pkgs/development/r-modules/bioc-experiment-packages.nix b/pkgs/development/r-modules/bioc-experiment-packages.nix
-diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6675a16146bb25c5728d340fa40e989fe24eedb9.patch
+I don't think it makes sense for these to be package arguments though, because thrust is header-only and the backend is chosen at compile-time using macros.
