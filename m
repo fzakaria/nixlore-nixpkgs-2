@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] recoll: prevent Makefile from seeing /etc/debian_version
-Date: Mon, 11 Apr 2022 22:32:53 +0000
-Message-ID: <164069.rc847793231@nixpkgs.nixlore.dev>
-In-Reply-To: <164069.patch.349674544e99@nixpkgs.nixlore.dev>
-References: <164069@nixpkgs.nixlore.dev> <164069.patch.349674544e99@nixpkgs.nixlore.dev>
+Date: Tue, 12 Apr 2022 02:45:33 +0000
+Message-ID: <164069.rc847894862@nixpkgs.nixlore.dev>
+In-Reply-To: <164069.rc847793231@nixpkgs.nixlore.dev>
+References: <164069@nixpkgs.nixlore.dev> <164069.rc847793231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164069#discussion_r847793231
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164069#discussion_r847894862
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +  # if /etc/debian_version exists, recoll passes the unsupported --install-layout=deb option to setup.py
 > +  preInstall = ''
 
-Exists that file in the source tarball? If so we should do this in postpatch.
+No; if it exists on the host filesystem.
+
+Of course, the sandbox is supposed to prevent it from being visible; I've updated the comment to clarify this.
