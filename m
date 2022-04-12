@@ -1,15 +1,20 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] burpsuite-pro: init at 2022.3.4
-Date: Tue, 12 Apr 2022 22:06:37 +0000
-Message-ID: <168414.r940199102@nixpkgs.nixlore.dev>
-In-Reply-To: <168414@nixpkgs.nixlore.dev>
-References: <168414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] chromium: 100.0.4896.75 -> 100.0.4896.88
+Date: Tue, 12 Apr 2022 22:06:48 +0000
+Message-ID: <168415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168414#pullrequestreview-940199102
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168415
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-21.11`, triggered by a label in #168409.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168415
+base-commit: 838eefb4f93f2306d4614aafb9b2375f315d917f
