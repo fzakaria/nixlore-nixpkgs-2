@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "ettom" <ettom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jupyter_console: 6.4.0 -> 6.4.2
-Date: Sun, 10 Apr 2022 13:16:50 +0000
-Message-ID: <163116.closed.1649596610@nixpkgs.nixlore.dev>
-In-Reply-To: <163116@nixpkgs.nixlore.dev>
-References: <163116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zeyple: init at cc125b7
+Date: Tue, 12 Apr 2022 02:11:16 +0000
+Message-ID: <163082.c1095832667@nixpkgs.nixlore.dev>
+In-Reply-To: <163082@nixpkgs.nixlore.dev>
+References: <163082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163116
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163082#issuecomment-1095832667
+X-GitHub-Login: ettom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@mweinelt I applied your suggestions, how does it look?
