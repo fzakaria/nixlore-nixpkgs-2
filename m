@@ -1,36 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] jmusicbot: 0.3.6 -> 0.3.8
-Date: Tue, 12 Apr 2022 11:13:21 +0000
-Message-ID: <168373.patch.13587bb649b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.pytibber: 0.22.1 -> 0.22.3
+Date: Tue, 12 Apr 2022 11:13:22 +0000
+Message-ID: <168373.patch.9cd12eecb508@nixpkgs.nixlore.dev>
 In-Reply-To: <168373@nixpkgs.nixlore.dev>
 References: <168373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168373/commits/13587bb649b323a0e9bae51ac2e9e6ede084070d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168373/commits/9cd12eecb5087e058c6509642525dae9968a16bb
 X-GitHub-Login: sepiabrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Danielhiversen/pyTibber/releases/tag/0.22.3
 ---
- pkgs/applications/audio/jmusicbot/default.nix | 4 ++--
+ pkgs/development/python-modules/pytibber/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/jmusicbot/default.nix b/pkgs/applications/audio/jmusicbot/default.nix
-index 60df749a1426..94290ada7b35 100644
---- a/pkgs/applications/audio/jmusicbot/default.nix
-+++ b/pkgs/applications/audio/jmusicbot/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pytibber/default.nix b/pkgs/development/python-modules/pytibber/default.nix
+index e2c788f1b3eb..3b2d924695ac 100644
+--- a/pkgs/development/python-modules/pytibber/default.nix
++++ b/pkgs/development/python-modules/pytibber/default.nix
+@@ -13,7 +13,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "JMusicBot";
--  version = "0.3.6";
-+  version = "0.3.8";
+ buildPythonPackage rec {
+   pname = "pytibber";
+-  version = "0.22.1";
++  version = "0.22.3";
+   format = "setuptools";
  
-   src = fetchurl {
-     url = "https://github.com/jagrosh/MusicBot/releases/download/${version}/JMusicBot-${version}.jar";
--    sha256 = "sha256-Hc3dsOADC+jVZScY19OYDkHimntMjdw/BoB3EUS/d0k=";
-+    sha256 = "sha256-wzmrh9moY6oo3RqOy9Zl1X70BZlvbJkQmz8BaBIFtIM=";
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "pyTibber";
+     rev = version;
+-    hash = "sha256-kzKY9ixsAkfee5En0IzYl5izeXq3xY/8bc5Kz/qkE7U=";
++    hash = "sha256-tM8Uu/TpP5a7y+ePFko0bMoZJWG2efYA861Ez8dPeFY=";
    };
  
-   dontUnpack = true;
+   propagatedBuildInputs = [
