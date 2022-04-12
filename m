@@ -1,15 +1,24 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qca-qt5: 2.3.1 -> 2.3.4
-Date: Tue, 12 Apr 2022 21:18:17 +0000
-Message-ID: <168159.merged.1649798297@nixpkgs.nixlore.dev>
-In-Reply-To: <168159@nixpkgs.nixlore.dev>
-References: <168159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: fixing gui on tiling window managers
+Date: Tue, 12 Apr 2022 21:20:25 +0000
+Message-ID: <168391.r940160052@nixpkgs.nixlore.dev>
+In-Reply-To: <168391@nixpkgs.nixlore.dev>
+References: <168391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168159
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168391#pullrequestreview-940160052
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ab80e4046c37bd8a7d8c6c856f31b927ef1a029.
+Approved.
+
+```
+4 packages built:
+android-studio androidStudioPackages.beta androidStudioPackages.canary androidStudioPackages.dev
+```
+
+LGTM, evals and builds though ofborg had an issue. Could someone rerun the ofborg eval?
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
