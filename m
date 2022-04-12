@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/generators: uninline recursion depth tracking
-Date: Tue, 12 Apr 2022 10:28:37 +0000
-Message-ID: <168327.c1096536793@nixpkgs.nixlore.dev>
-In-Reply-To: <168327@nixpkgs.nixlore.dev>
-References: <168327@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: obs-vkcapture
+Date: Tue, 12 Apr 2022 10:29:14 +0000
+Message-ID: <168100.c1096538122@nixpkgs.nixlore.dev>
+In-Reply-To: <168100@nixpkgs.nixlore.dev>
+References: <168100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168327#issuecomment-1096536793
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168100#issuecomment-1096538122
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, this issue only applies to "magic" attributes that are used within `toPretty`, right? I.e. `__functionArgs`, `__functor`, `__pretty` and `__toString`.
+I got 32bit version working for vulkan: https://github.com/YellowOnion/nix-obs-vkcapture
+
+Still yet to get OGL for 32bit working, and haven't tested with any 64bit games.
+
+It's a pretty bad setup atm any recommendations would be nice.
