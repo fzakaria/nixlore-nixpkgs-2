@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-libgpiod: add python3 to nativeBuildInputs; add to PYTHONPATH; resolves #166049
-Date: Tue, 12 Apr 2022 00:07:54 +0000
-Message-ID: <167867.c1095717085@nixpkgs.nixlore.dev>
-In-Reply-To: <167867@nixpkgs.nixlore.dev>
-References: <167867@nixpkgs.nixlore.dev>
+Subject: Re: Touchpad doesn't work on Lenovo Yoga Slim 7 (NixOS)
+Date: Tue, 12 Apr 2022 00:15:17 +0000
+Message-ID: <167982.c1095723025@nixpkgs.nixlore.dev>
+In-Reply-To: <167982@nixpkgs.nixlore.dev>
+References: <167982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167867#issuecomment-1095717085
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167982#issuecomment-1095723025
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe so. That should cut down on code and duplication which is almost always a good thing.
+@Wonderful-guy  have you tried `services.xserver.libinput.enable = true`
