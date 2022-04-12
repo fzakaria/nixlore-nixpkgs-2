@@ -1,39 +1,27 @@
-From: "Kenzyme L" <kl@kenzymele.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] globalprotect-openconnect: 1.3.4 -> 1.4.1
-Date: Tue, 12 Apr 2022 23:56:03 +0000
-Message-ID: <168424.patch.e8aee7af1a09@nixpkgs.nixlore.dev>
-In-Reply-To: <168424@nixpkgs.nixlore.dev>
-References: <168424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] faiss: use the redistributable cuda
+Date: Tue, 12 Apr 2022 23:58:01 +0000
+Message-ID: <168380.rc848959300@nixpkgs.nixlore.dev>
+In-Reply-To: <168380.rc848920646@nixpkgs.nixlore.dev>
+References: <168380@nixpkgs.nixlore.dev> <168380.rc848920646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168424/commits/e8aee7af1a0995db9dd485a2f716afb774411af8
-X-GitHub-Login: klDen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168380#discussion_r848959300
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/globalprotect-openconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/nvidia-thrust/default.nix b/pkgs/development/libraries/nvidia-thrust/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +, pkg-config
+> +, cudaSupport ? config.cudaSupport or false
+> +, cudaPackages
+> +, symlinkJoin
+> +, enableOpenmp ? true
+> +, enableTbb ? false
+> +, tbb
+> +, hostSystem ? "CPP"
 
-diff --git a/pkgs/tools/networking/globalprotect-openconnect/default.nix b/pkgs/tools/networking/globalprotect-openconnect/default.nix
-index f4b0607d49fb..29f017c81d3f 100644
---- a/pkgs/tools/networking/globalprotect-openconnect/default.nix
-+++ b/pkgs/tools/networking/globalprotect-openconnect/default.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "globalprotect-openconnect";
--  version = "1.3.4";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "yuezk";
-     repo = "GlobalProtect-openconnect";
-     fetchSubmodules = true;
-     rev = "v${version}";
--    sha256 = "sha256-w2y6DOFgQ8Xpi1abibvRNpEUbBsdvwDMGqlJxQSCpVg=";
-+    sha256 = "sha256-J4f+DJuKQUGK49muAtPU1aL/KI9mofIjyCcIztNVyr4=";
-   };
- 
-   nativeBuildInputs = [ cmake wrapQtAppsHook ];
+Skimming quickly through the docs, they have containers (e.g. vector) for the host memory, and containers for wherever accelerated computation is happening. The former is always CPU, but there are different execution policies (CPP=serial, openmp/tbb=parallel). The latter can run on CPU with the same policies, or it can run on an nvidia GPU ("CUDA")
