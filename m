@@ -1,253 +1,72 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] nixos/networkd: configure /etc/systemd/networkd.conf
-Date: Tue, 12 Apr 2022 11:13:51 +0000
-Message-ID: <168373.patch.f47caf769b07@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] acr: init at 2.0.0
+Date: Tue, 12 Apr 2022 11:13:52 +0000
+Message-ID: <168373.patch.05d011636806@nixpkgs.nixlore.dev>
 In-Reply-To: <168373@nixpkgs.nixlore.dev>
 References: <168373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168373/commits/f47caf769b0741479b35a37c3473ff947c5ec291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168373/commits/05d0116368067c29b1866606618839591a182d02
 X-GitHub-Login: sepiabrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The networkd.conf file controls a variety of interesting settings
-which don't seem to be configurable at the moment, including
-adding names to route tables (for networkd only, although this commit
-also exports them into iproute2 for convenience's sake), and
-the speed metering functionality built into networkd.
-
-Importantly, however, this also allows disabling the systemd
-functionality where it likes to delete all the routes and routing rules
-that haven't been configured through networkd whenever something causes
-it to perform a reconfiguration.
 ---
- nixos/modules/system/boot/networkd.nix | 136 ++++++++++++++++++++++++-
- nixos/tests/systemd-networkd.nix       |  10 ++
- 2 files changed, 145 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/acr/default.nix | 33 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/acr/default.nix
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index ac1e4ef34b46..3efdd32c4133 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -10,6 +10,36 @@ let
- 
-   check = {
- 
-+    global = {
-+      sectionNetwork = checkUnitConfig "Network" [
-+        (assertOnlyFields [
-+          "SpeedMeter"
-+          "SpeedMeterIntervalSec"
-+          "ManageForeignRoutingPolicyRules"
-+          "ManageForeignRoutes"
-+          "RouteTable"
-+        ])
-+        (assertValueOneOf "SpeedMeter" boolValues)
-+        (assertInt "SpeedMeterIntervalSec")
-+        (assertValueOneOf "ManageForeignRoutingPolicyRules" boolValues)
-+        (assertValueOneOf "ManageForeignRoutes" boolValues)
-+      ];
+diff --git a/pkgs/development/tools/misc/acr/default.nix b/pkgs/development/tools/misc/acr/default.nix
+new file mode 100644
+index 000000000000..47a980caddfb
+--- /dev/null
++++ b/pkgs/development/tools/misc/acr/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
 +
-+      sectionDHCPv4 = checkUnitConfig "DHCPv4" [
-+        (assertOnlyFields [
-+          "DUIDType"
-+          "DUIDRawData"
-+        ])
-+      ];
++stdenv.mkDerivation rec {
++  pname = "acr";
++  version = "2.0.0";
 +
-+      sectionDHCPv6 = checkUnitConfig "DHCPv6" [
-+        (assertOnlyFields [
-+          "DUIDType"
-+          "DUIDRawData"
-+        ])
-+      ];
-+    };
-+
-     link = {
- 
-       sectionLink = checkUnitConfig "Link" [
-@@ -867,6 +897,44 @@ let
-     };
-   };
- 
-+  networkdOptions = {
-+    networkConfig = mkOption {
-+      default = {};
-+      example = { SpeedMeter = true; ManageForeignRoutingPolicyRules = false; };
-+      type = types.addCheck (types.attrsOf unitOption) check.global.sectionNetwork;
-+      description = ''
-+        Each attribute in this set specifies an option in the
-+        <literal>[Network]</literal> section of the networkd config.
-+        See <citerefentry><refentrytitle>networkd.conf</refentrytitle>
-+        <manvolnum>5</manvolnum></citerefentry> for details.
-+      '';
-+    };
-+
-+    dhcpV4Config = mkOption {
-+      default = {};
-+      example = { DUIDType = "vendor"; };
-+      type = types.addCheck (types.attrsOf unitOption) check.global.sectionDHCPv4;
-+      description = ''
-+        Each attribute in this set specifies an option in the
-+        <literal>[DHCPv4]</literal> section of the networkd config.
-+        See <citerefentry><refentrytitle>networkd.conf</refentrytitle>
-+        <manvolnum>5</manvolnum></citerefentry> for details.
-+      '';
-+    };
-+
-+    dhcpV6Config = mkOption {
-+      default = {};
-+      example = { DUIDType = "vendor"; };
-+      type = types.addCheck (types.attrsOf unitOption) check.global.sectionDHCPv6;
-+      description = ''
-+        Each attribute in this set specifies an option in the
-+        <literal>[DHCPv6]</literal> section of the networkd config.
-+        See <citerefentry><refentrytitle>networkd.conf</refentrytitle>
-+        <manvolnum>5</manvolnum></citerefentry> for details.
-+      '';
-+    };
++  src = fetchFromGitHub {
++    owner = "radareorg";
++    repo = "acr";
++    rev = version;
++    hash = "sha256-ma4KhwGFlLCfRQvQ11OdyovgGbKQUBo6qVRrE7V2pNo=";
 +  };
 +
-   linkOptions = commonNetworkOptions // {
-     # overwrite enable option from above
-     enable = mkOption {
-@@ -1515,6 +1583,39 @@ let
-     };
-   };
- 
-+  networkdConfig = { config, ... }: {
-+    options = {
-+      routeTables = mkOption {
-+        default = {};
-+        example = { foo = 27; };
-+        type = with types; attrsOf int;
-+        description = ''
-+          Defines route table names as an attrset of name to number.
-+          See <citerefentry><refentrytitle>networkd.conf</refentrytitle>
-+          <manvolnum>5</manvolnum></citerefentry> for details.
-+        '';
-+      };
++  preConfigure = ''
++    chmod +x ./autogen.sh && ./autogen.sh
++  '';
 +
-+      addRouteTablesToIPRoute2 = mkOption {
-+        default = true;
-+        example = false;
-+        type = types.bool;
-+        description = ''
-+          If true and routeTables are set, then the specified route tables
-+          will also be installed into /etc/iproute2/rt_tables.
-+        '';
-+      };
-+    };
-+
-+    config = {
-+      networkConfig = optionalAttrs (config.routeTables != { }) {
-+        RouteTable = mapAttrsToList
-+          (name: number: "${name}:${toString number}")
-+          config.routeTables;
-+      };
-+    };
++  meta = with lib; {
++    homepage = "https://github.com/radareorg/acr/";
++    description = "Pure shell autoconf replacement";
++    longDescription = ''
++      ACR tries to replace autoconf functionality generating a full-compatible
++      'configure' script (runtime flags). But using shell-script instead of
++      m4. This means that ACR is faster, smaller and easy to use.
++    '';
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = with platforms; all;
 +  };
-+
-   commonMatchText = def: optionalString (def.matchConfig != { }) ''
-     [Match]
-     ${attrsToSection def.matchConfig}
-@@ -1596,6 +1697,20 @@ let
-         + def.extraConfig;
-     };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7f596c047184..a72406d6f1a1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14441,6 +14441,8 @@ with pkgs;
+   autoconf269 = callPackage ../development/tools/misc/autoconf/2.69.nix { };
+   autoconf271 = callPackage ../development/tools/misc/autoconf { };
  
-+  renderConfig = def:
-+    { text = ''
-+        [Network]
-+        ${attrsToSection def.networkConfig}
-+      ''
-+      + optionalString (def.dhcpV4Config != { }) ''
-+        [DHCPv4]
-+        ${attrsToSection def.dhcpV4Config}
-+      ''
-+      + optionalString (def.dhcpV6Config != { }) ''
-+        [DHCPv6]
-+        ${attrsToSection def.dhcpV6Config}
-+      ''; };
++  acr  = callPackage ../development/tools/misc/acr { };
 +
-   networkToUnit = name: def:
-     { inherit (def) enable;
-       text = commonMatchText def
-@@ -1728,6 +1843,12 @@ in
-       description = "Definition of systemd networks.";
-     };
+   autocutsel = callPackage ../tools/X11/autocutsel{ };
  
-+    systemd.network.config = mkOption {
-+      default = {};
-+      type = with types; submodule [ { options = networkdOptions; } networkdConfig ];
-+      description = "Definition of global systemd network config.";
-+    };
-+
-     systemd.network.units = mkOption {
-       description = "Definition of networkd units.";
-       default = {};
-@@ -1772,7 +1893,9 @@ in
-       systemd.services.systemd-networkd = {
-         wantedBy = [ "multi-user.target" ];
-         aliases = [ "dbus-org.freedesktop.network1.service" ];
--        restartTriggers = map (x: x.source) (attrValues unitFiles);
-+        restartTriggers = map (x: x.source) (attrValues unitFiles) ++ [
-+          config.environment.etc."systemd/networkd.conf".source
-+        ];
-       };
- 
-       systemd.services.systemd-networkd-wait-online = {
-@@ -1791,6 +1914,17 @@ in
-         };
-       };
- 
-+      environment.etc."systemd/networkd.conf" = renderConfig cfg.config;
-+
-+      networking.iproute2 = mkIf (cfg.config.addRouteTablesToIPRoute2 && cfg.config.routeTables != { }) {
-+        enable = mkDefault true;
-+        rttablesExtraConfig = ''
-+
-+          # Extra tables defined in NixOS systemd.networkd.config.routeTables.
-+          ${concatStringsSep "\n" (mapAttrsToList (name: number: "${toString number} ${name}") cfg.config.routeTables)}
-+        '';
-+      };
-+
-       services.resolved.enable = mkDefault true;
-     })
-   ];
-diff --git a/nixos/tests/systemd-networkd.nix b/nixos/tests/systemd-networkd.nix
-index 7faeae3704ec..6c423f4140b1 100644
---- a/nixos/tests/systemd-networkd.nix
-+++ b/nixos/tests/systemd-networkd.nix
-@@ -8,6 +8,9 @@ let generateNodeConf = { lib, pkgs, config, privk, pubk, peerId, nodeId, ...}: {
-       environment.systemPackages = with pkgs; [ wireguard-tools ];
-       systemd.network = {
-         enable = true;
-+        config = {
-+          routeTables.custom = 23;
-+        };
-         netdevs = {
-           "90-wg0" = {
-             netdevConfig = { Kind = "wireguard"; Name = "wg0"; };
-@@ -39,6 +42,7 @@ let generateNodeConf = { lib, pkgs, config, privk, pubk, peerId, nodeId, ...}: {
-             address = [ "10.0.0.${nodeId}/32" ];
-             routes = [
-               { routeConfig = { Gateway = "10.0.0.${nodeId}"; Destination = "10.0.0.0/24"; }; }
-+              { routeConfig = { Gateway = "10.0.0.${nodeId}"; Destination = "10.0.0.0/24"; Table = "custom"; }; }
-             ];
-           };
-           "30-eth1" = {
-@@ -87,6 +91,12 @@ testScript = ''
-     node1.wait_for_unit("systemd-networkd-wait-online.service")
-     node2.wait_for_unit("systemd-networkd-wait-online.service")
- 
-+    # ================================
-+    # Networkd Config
-+    # ================================
-+    node1.succeed("grep RouteTable=custom:23 /etc/systemd/networkd.conf")
-+    node1.succeed("sudo ip route show table custom | grep '10.0.0.0/24 via 10.0.0.1 dev wg0 proto static'")
-+
-     # ================================
-     # Wireguard
-     # ================================
+   automake = automake116x;
