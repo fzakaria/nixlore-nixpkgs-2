@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.renault-api: 0.1.10 -> 0.1.11
-Date: Tue, 12 Apr 2022 20:11:50 +0000
-Message-ID: <168399.c1097169481@nixpkgs.nixlore.dev>
-In-Reply-To: <168399@nixpkgs.nixlore.dev>
-References: <168399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: 0.3.2 -> 0.3.3
+Date: Tue, 12 Apr 2022 20:13:04 +0000
+Message-ID: <168336.c1097170512@nixpkgs.nixlore.dev>
+In-Reply-To: <168336@nixpkgs.nixlore.dev>
+References: <168336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168399#issuecomment-1097169481
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168336#issuecomment-1097170512
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168399` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.renault
-- python310Packages.renault-api
-- python39Packages.renault-api
+~See #168162~ which this actually appears to make redundant as the bump fixes the issue.
