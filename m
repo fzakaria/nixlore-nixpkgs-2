@@ -1,28 +1,15 @@
-From: "Ashe" <Ashe@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Hyprland compositor / wayland window manager
-Date: Tue, 12 Apr 2022 17:22:23 +0000
-Message-ID: <168393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] staging-next 2022-04-10
+Date: Tue, 12 Apr 2022 17:23:05 +0000
+Message-ID: <168140.merged.1649784185@nixpkgs.nixlore.dev>
+In-Reply-To: <168140@nixpkgs.nixlore.dev>
+References: <168140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168393
-X-GitHub-Login: Ashe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168140
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-> Hyprland is a Dynamic Tiling Wayland Compositor in early development stages. 
-
-It recently received a lot of attention on [reddit](https://www.reddit.com/r/unixporn/comments/u1fq8j/hyprland_to_that_one_guy_who_asked_me_to_keep/) as a fresh window manager for wayland (video can be found [here](https://www.reddit.com/r/unixporn/comments/u1fq8j/hyprland_to_that_one_guy_who_asked_me_to_keep/?utm_source=share&utm_medium=web2x&context=3)).
-
-It would be quite nice to have it as a package so that we can experience it's development and provide feedback!
-
-**Metadata**
-
-* homepage URL: https://github.com/vaxerski/Hyprland
-* source URL: https://github.com/vaxerski/Hyprland
-* license: [BSD-3-Clause License](https://github.com/vaxerski/Hyprland/blob/main/LICENSE)
-* platforms: linux (wayland)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/168393
+Merged into master as e1118817a12dba39081d9e70ae52dd38aa184c2e.
