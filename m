@@ -1,37 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.jupyter_console: 6.4.0 -> 6.4.3
-Date: Tue, 12 Apr 2022 01:42:41 +0000
-Message-ID: <168351.patch.f29d354d5b26@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.jupyterlab-git: 0.34.2 -> 0.36.0
+Date: Tue, 12 Apr 2022 01:42:42 +0000
+Message-ID: <168351.patch.7a1bf655a961@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/f29d354d5b26c8974f447cda77565a4dd531fe28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/7a1bf655a9611a0da66a790934d263d89b5ec947
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jupyter_console/default.nix | 4 ++--
+ pkgs/development/python-modules/jupyterlab-git/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter_console/default.nix b/pkgs/development/python-modules/jupyter_console/default.nix
-index 9716fbe8e5d7..5a3176b462c6 100644
---- a/pkgs/development/python-modules/jupyter_console/default.nix
-+++ b/pkgs/development/python-modules/jupyter_console/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/development/python-modules/jupyterlab-git/default.nix b/pkgs/development/python-modules/jupyterlab-git/default.nix
+index dc909f798daf..9f36e03d4885 100644
+--- a/pkgs/development/python-modules/jupyterlab-git/default.nix
++++ b/pkgs/development/python-modules/jupyterlab-git/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "jupyter_console";
--  version = "6.4.0";
-+  version = "6.4.3";
-   disabled = pythonOlder "3.5";
+   pname = "jupyterlab-git";
+-  version = "0.34.2";
++  version = "0.36.0";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "242248e1685039cd8bff2c2ecb7ce6c1546eb50ee3b08519729e6e881aec19c7";
-+    sha256 = "sha256-VfMmJrC+ZHqF4yF93Nsi22nvx56LQDuXceuezGlgGbU=";
+     pname = "jupyterlab_git";
+     inherit version;
+-    sha256 = "sha256-WNBhuHF3rhAWZED4di9B9Loq+shRzpJuaAOOcND1YEE=";
++    sha256 = "sha256-K+h1ra9PsqKlSSPnc1jgSODICv3FoEdwqBGYWQYs6wE=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
