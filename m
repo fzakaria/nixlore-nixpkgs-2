@@ -1,39 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME Settings: Hangs when clicking "Applications"
-Date: Tue, 12 Apr 2022 22:28:41 +0000
-Message-ID: <168419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.35.1 -> 2.35.2
+Date: Tue, 12 Apr 2022 22:29:11 +0000
+Message-ID: <168412.r940217653@nixpkgs.nixlore.dev>
+In-Reply-To: <168412@nixpkgs.nixlore.dev>
+References: <168412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168419
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168412#pullrequestreview-940217653
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+Approved.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@NixOS/gnome 
-
-### Metadata
-
-Installer image from 2022-04-04.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/168419
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>
