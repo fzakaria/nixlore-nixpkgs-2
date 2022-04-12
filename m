@@ -1,17 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] obs-studio: add plugin wrapper
-Date: Mon, 11 Apr 2022 15:10:01 +0000
-Message-ID: <125308.c1095175097@nixpkgs.nixlore.dev>
-In-Reply-To: <125308@nixpkgs.nixlore.dev>
-References: <125308@nixpkgs.nixlore.dev>
+Subject: Re: [21.05] (KDE Plasma) Network connections page just doesn't open
+Date: Tue, 12 Apr 2022 19:06:46 +0000
+Message-ID: <125545.c1097110409@nixpkgs.nixlore.dev>
+In-Reply-To: <125545@nixpkgs.nixlore.dev>
+References: <125545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125308#issuecomment-1095175097
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125545#issuecomment-1097110409
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While we're commenting here, apparently `obs-studio-plugins.obs-websocket` is broken too. Might be related
+> I got it to work by removing `~/.cache/systemsettings`!
 
-https://github.com/JupiterBroadcasting/nixos-challenge/discussions/2#discussioncomment-2467477
+Thanks, it worked perfectly.
