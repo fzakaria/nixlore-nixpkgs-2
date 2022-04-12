@@ -1,20 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Fortran: disable stackprotector hardening on darwin aarch64
-Date: Tue, 12 Apr 2022 13:13:23 +0000
-Message-ID: <151983.c1096711557@nixpkgs.nixlore.dev>
-In-Reply-To: <151983@nixpkgs.nixlore.dev>
-References: <151983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lv2 + sratom + lilv: support cross-compilation
+Date: Tue, 12 Apr 2022 14:17:38 +0000
+Message-ID: <151811.c1096790388@nixpkgs.nixlore.dev>
+In-Reply-To: <151811@nixpkgs.nixlore.dev>
+References: <151811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151983#issuecomment-1096711557
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151811#issuecomment-1096790388
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-env --option system aarch64-darwin -f /Users/connorbaker/.cache/nixpkgs-review/rev-23b08bae5c508f7625b737446b65a590a5a722c6/nixpkgs -qaP --xml --out-path --show-trace --meta
-3180 packages updated:
-```
-
-I'm running `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` right now to test on my M1. I'll post a log if it finishes before the heat-death of the universe.
+Maybe we should think about disabling waf cross flags by default if they are not that useful.
