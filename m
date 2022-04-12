@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] temurin-bin: init, semeru-bin: init, adoptopenjdk-bin: remove 13, 14, 17
-Date: Tue, 05 Apr 2022 11:57:54 +0000
-Message-ID: <140364.c1088614794@nixpkgs.nixlore.dev>
-In-Reply-To: <140364@nixpkgs.nixlore.dev>
-References: <140364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] taler-exchange: 0.8.1 -> 0.8.5 and taler-merchant: 0.8.0 -> 0.8.3
+Date: Tue, 12 Apr 2022 16:23:32 +0000
+Message-ID: <140477.c1096937821@nixpkgs.nixlore.dev>
+In-Reply-To: <140477@nixpkgs.nixlore.dev>
+References: <140477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140364#issuecomment-1088614794
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140477#issuecomment-1096937821
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needs a rebase
+Hi, I would like to merge this, but not without `meta.maintainer` set. I was the original maintainer, but obviously I am not being very resposible, so it would be nice to have someone else. Otherwise I can be maintainer of the new packages.
