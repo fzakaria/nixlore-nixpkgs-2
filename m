@@ -1,17 +1,17 @@
-From: "rbreslow" <rbreslow@users.noreply.github.com>
+From: "neurolabusc" <neurolabusc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dcm2niix: add support for configuring optional compile-time modules
-Date: Tue, 12 Apr 2022 20:32:54 +0000
-Message-ID: <165477.c1097189039@nixpkgs.nixlore.dev>
+Date: Tue, 12 Apr 2022 20:35:30 +0000
+Message-ID: <165477.c1097191300@nixpkgs.nixlore.dev>
 In-Reply-To: <165477@nixpkgs.nixlore.dev>
 References: <165477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165477#issuecomment-1097189039
-X-GitHub-Login: rbreslow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165477#issuecomment-1097191300
+X-GitHub-Login: neurolabusc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The only small downside is that static linking won't work if you link against system libopenjp2.
+@rbreslow the basic [dcm_qa includes a JPEG2000 test](https://github.com/neurolabusc/dcm_qa/tree/master/In/Orientation/axmb/AxInt36mb). Each commit of dcm2niix is tested against dcm_qa (Siemens), dcm_qa_nih (Siemens, GE) and dcm_qa_uih (UIH). 
 
-Nix discourages static linking. At a high level, Nix caches different shared library versions in the [Nix store](https://nixos.org/manual/nix/stable/introduction.html) and reuses them across all your packages. Folks shouldn't be consuming this build of dcm2niix outside of Nix (although it's possible for Nix to produce a statically-linked binary for GitHub releases, etc.).
+You can use Github's search for a full list of [dcm_qa_*](https://github.com/neurolabusc?tab=repositories&q=dcm_qa&type=&language=&sort=). Most of these were to demonstrate edge cases and I only test these on a very irregular basis.
