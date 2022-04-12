@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.pybids: 0.14.0 -> 0.15.0
-Date: Tue, 12 Apr 2022 01:43:10 +0000
-Message-ID: <168351.patch.8dc9e77fcc5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.pycountry: 22.1.10 -> 22.3.5
+Date: Tue, 12 Apr 2022 01:43:11 +0000
+Message-ID: <168351.patch.e8f022f5aeac@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/8dc9e77fcc5eb12196faa6c910e6a104ab0096b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/e8f022f5aeac658fc8ecb5922c0c721ae484d1c2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pybids/default.nix | 4 ++--
+ pkgs/development/python-modules/pycountry/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
-index 3ad29916575a..4640be0c436d 100644
---- a/pkgs/development/python-modules/pybids/default.nix
-+++ b/pkgs/development/python-modules/pybids/default.nix
-@@ -14,12 +14,12 @@
- }:
+diff --git a/pkgs/development/python-modules/pycountry/default.nix b/pkgs/development/python-modules/pycountry/default.nix
+index 560c5a708122..3583826f69a3 100644
+--- a/pkgs/development/python-modules/pycountry/default.nix
++++ b/pkgs/development/python-modules/pycountry/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
--  version = "0.14.0";
-+  version = "0.15.0";
-   pname = "pybids";
+   pname = "pycountry";
+-  version = "22.1.10";
++  version = "22.3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "73c4d03aad333f2a7cb4405abe96f55a33cffa4b5a2d23fad6ac5767c45562ef";
-+    sha256 = "sha256-Eq+4x7h1uR5QHXfgCEZl+7usc9CBFQClvV36Yyrqbd0=";
+-    sha256 = "b9a6d9cdbf53f81ccdf73f6f5de01b0d8493cab2213a230af3e34458de85ea32";
++    sha256 = "sha256-shY6JGxYWJTYCPGHg+GRN8twoMGPs2dI3AH8bxCcFkY=";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [
