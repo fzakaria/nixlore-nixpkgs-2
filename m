@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.pymc3: 3.11.4 -> 3.11.5
-Date: Tue, 12 Apr 2022 01:43:15 +0000
-Message-ID: <168351.patch.8e25f4e9dc28@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.pyramid_jinja2: 2.8 -> 2.10
+Date: Tue, 12 Apr 2022 01:43:16 +0000
+Message-ID: <168351.patch.9d588e9f3a2f@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/8e25f4e9dc28339f68b7078748fd0c3aacec4a0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/9d588e9f3a2f79b66e0d95b707a0ec412a8febc4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymc3/default.nix | 4 ++--
+ pkgs/development/python-modules/pyramid_jinja2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymc3/default.nix b/pkgs/development/python-modules/pymc3/default.nix
-index 7c1e46647e39..54a12481e116 100644
---- a/pkgs/development/python-modules/pymc3/default.nix
-+++ b/pkgs/development/python-modules/pymc3/default.nix
-@@ -23,12 +23,12 @@
+diff --git a/pkgs/development/python-modules/pyramid_jinja2/default.nix b/pkgs/development/python-modules/pyramid_jinja2/default.nix
+index d1eaf49e6bc2..455f4fb73b6c 100644
+--- a/pkgs/development/python-modules/pyramid_jinja2/default.nix
++++ b/pkgs/development/python-modules/pyramid_jinja2/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "pymc3";
--  version = "3.11.4";
-+  version = "3.11.5";
-   disabled = pythonOlder "3.5";
+   pname = "pyramid_jinja2";
+-  version = "2.8";
++  version = "2.10";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3b88d1e6c85f7fb8a9b99d6f136ac860672170370ec4146338fdd160c3b3fd3f";
-+    sha256 = "sha256-M0HLvZYpCROLfV6+TtfP7in0Cy/nyt64iLOda7wXE4w=";
+-    sha256 = "81e0615cb3108f2a251ff3141ad0d698a5d03685819f3a836ea84787e8489502";
++    sha256 = "sha256-8nEGnZ6ay6x622kSGQqEj2M49+V6+68+lSN/6DzI9NI=";
    };
  
-   # No need for coverage stats in Nix builds
+   buildInputs = [ webtest ];
