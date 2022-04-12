@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python3Packages.phonemizer: 3.0.1 -> 3.1.1
-Date: Tue, 12 Apr 2022 01:43:06 +0000
-Message-ID: <168351.patch.6032bcd7d7a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.phonenumbers: 8.12.44 -> 8.12.45
+Date: Tue, 12 Apr 2022 01:43:07 +0000
+Message-ID: <168351.patch.c8371242bca2@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/6032bcd7d7a330c4fc622c1aa70d4ab00815ca83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/c8371242bca2b4fdb3b84e0035163ac1f89c2358
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/phonemizer/default.nix | 4 ++--
+ pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/phonemizer/default.nix b/pkgs/development/python-modules/phonemizer/default.nix
-index 29f7266b6910..88bb69e9952f 100644
---- a/pkgs/development/python-modules/phonemizer/default.nix
-+++ b/pkgs/development/python-modules/phonemizer/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
+index 92b621e49c64..314d3fecaea4 100644
+--- a/pkgs/development/python-modules/phonenumbers/default.nix
++++ b/pkgs/development/python-modules/phonenumbers/default.nix
+@@ -6,12 +6,12 @@
  
- buildPythonApplication rec {
-   pname = "phonemizer";
--  version = "3.0.1";
-+  version = "3.1.1";
+ buildPythonPackage rec {
+   pname = "phonenumbers";
+-  version = "8.12.44";
++  version = "8.12.45";
+   format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1b4ea53b8da9a156361dff1d0c04ac1a8e65e6966d1cb9a8147c200960b32296";
-+    sha256 = "sha256-PWVK0NLVa0Rx1xyUyQF2/RvUo3/geskn53FcEv0Jr0c=";
+-    sha256 = "sha256-Js/QJX0XBP4viMr/LKq7cNFqh3seZbaq5R+fu+EKqM4=";
++    sha256 = "sha256-lOMPWbK+bEMQqQ89XaU9SZAL20QEhFBvMzPGlOuwzas=";
    };
  
-   postPatch = ''
+   checkInputs = [
