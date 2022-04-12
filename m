@@ -1,19 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "jboyens" <jboyens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: fixing gui on tiling window managers
-Date: Tue, 12 Apr 2022 19:27:06 +0000
-Message-ID: <168391.r940046031@nixpkgs.nixlore.dev>
-In-Reply-To: <168391@nixpkgs.nixlore.dev>
-References: <168391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruby: 2.7.5 -> 2.7.6, 3.0.3 -> 3.0.4, 3.1.1 -> 3.1.2
+Date: Tue, 12 Apr 2022 19:29:19 +0000
+Message-ID: <168401.c1097131221@nixpkgs.nixlore.dev>
+In-Reply-To: <168401@nixpkgs.nixlore.dev>
+References: <168401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168391#pullrequestreview-940046031
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168401#issuecomment-1097131221
+X-GitHub-Login: jboyens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This likely needs to be re-pointed to `staging`.
 
-LGTM, no test since I don't use sway or other tiling wm.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Happy for any and all feedback.
