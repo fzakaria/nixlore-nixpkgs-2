@@ -1,17 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: add ts-node
-Date: Tue, 12 Apr 2022 11:20:28 +0000
-Message-ID: <168297.c1096594998@nixpkgs.nixlore.dev>
-In-Reply-To: <168297@nixpkgs.nixlore.dev>
-References: <168297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: add notes on additional drivers or firmware
+Date: Tue, 12 Apr 2022 11:32:17 +0000
+Message-ID: <168306.rc848329534@nixpkgs.nixlore.dev>
+In-Reply-To: <168306.rc847689527@nixpkgs.nixlore.dev>
+References: <168306@nixpkgs.nixlore.dev> <168306.rc847689527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168297#issuecomment-1096594998
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168306#discussion_r848329534
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is already a merge conflict.
-let's not include the node-packages change.
-When someone regenerate node-packages it will be included anyways.
+> diff --git a/nixos/doc/manual/development/building-nixos.chapter.md b/nixos/doc/manual/development/building-nixos.chapter.md
+> @@ -30,6 +30,37 @@ To check the content of an ISO image, mount it like so:
+> [...]
+>  ```
+>  
+> +## Notes on additional drivers or firmware {#sec-building-image-drivers}
+> +
+> +If you need additional (non-distributable) drivers or firmware in the
+> +installer, might want to need to extend these configurations.
+> +
+> +For example, to build the GNOME graphical installer ISO, but with support for
+
+It seems that this whole section shouldn't be in `manual/development` but `installation/` in the first place.
