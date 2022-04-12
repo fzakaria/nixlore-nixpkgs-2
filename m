@@ -1,27 +1,39 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] faiss: use the redistributable cuda
-Date: Tue, 12 Apr 2022 22:28:20 +0000
-Message-ID: <168380.rc848920646@nixpkgs.nixlore.dev>
-In-Reply-To: <168380.patch.83b4eec3622f@nixpkgs.nixlore.dev>
-References: <168380@nixpkgs.nixlore.dev> <168380.patch.83b4eec3622f@nixpkgs.nixlore.dev>
+Subject: GNOME Settings: Hangs when clicking "Applications"
+Date: Tue, 12 Apr 2022 22:28:41 +0000
+Message-ID: <168419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168380#discussion_r848920646
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168419
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nvidia-thrust/default.nix b/pkgs/development/libraries/nvidia-thrust/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +, pkg-config
-> +, cudaSupport ? config.cudaSupport or false
-> +, cudaPackages
-> +, symlinkJoin
-> +, enableOpenmp ? true
-> +, enableTbb ? false
-> +, tbb
-> +, hostSystem ? "CPP"
+### Describe the bug
+A clear and concise description of what the bug is.
 
-What is the difference between `hostSystem` and `deviceSystem`? What do each of the values mean?
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@NixOS/gnome 
+
+### Metadata
+
+Installer image from 2022-04-04.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168419
