@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otpclient: 2.4.9.1 -> 2.5.1
-Date: Tue, 12 Apr 2022 04:09:06 +0000
-Message-ID: <167348.merged.1649736546@nixpkgs.nixlore.dev>
-In-Reply-To: <167348@nixpkgs.nixlore.dev>
-References: <167348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethtool: 5.16 -> 5.17
+Date: Tue, 12 Apr 2022 07:50:25 +0000
+Message-ID: <167432.c1096288156@nixpkgs.nixlore.dev>
+In-Reply-To: <167432@nixpkgs.nixlore.dev>
+References: <167432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167348
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167432#issuecomment-1096288156
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad5ca78dabafa58323520c6fc0243cfdc38df77c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/11
