@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpa_supplicant: rename withDbus to dbusSupport
-Date: Mon, 11 Apr 2022 21:46:29 +0000
-Message-ID: <163858.merged.1649713589@nixpkgs.nixlore.dev>
-In-Reply-To: <163858@nixpkgs.nixlore.dev>
-References: <163858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] strictdoc: init at 0.0.26
+Date: Tue, 12 Apr 2022 05:38:00 +0000
+Message-ID: <163964.c1096091867@nixpkgs.nixlore.dev>
+In-Reply-To: <163964@nixpkgs.nixlore.dev>
+References: <163964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163858
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163964#issuecomment-1096091867
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28e7df2fe37d198a2fa8caacb07cb195319e1ea4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/10
