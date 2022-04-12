@@ -1,19 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvpn: use update-systemd-resolved instead of vendoring it
-Date: Tue, 12 Apr 2022 13:32:17 +0000
-Message-ID: <167815.r939554836@nixpkgs.nixlore.dev>
-In-Reply-To: <167815@nixpkgs.nixlore.dev>
-References: <167815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elisa: add separate .dev output
+Date: Tue, 12 Apr 2022 14:16:46 +0000
+Message-ID: <167728.closed.1649773006@nixpkgs.nixlore.dev>
+In-Reply-To: <167728@nixpkgs.nixlore.dev>
+References: <167728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167815#pullrequestreview-939554836
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167728
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nope, doesn't seem like it affects my old openvpn configuration either.
-
-Reviewed-by: eadwu <eadwu@users.noreply.github.com>
+Closed without merging.
