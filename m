@@ -1,15 +1,22 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 22.05 Feature Freeze
-Date: Tue, 12 Apr 2022 17:25:59 +0000
-Message-ID: <167025.c1096996430@nixpkgs.nixlore.dev>
-In-Reply-To: <167025@nixpkgs.nixlore.dev>
-References: <167025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove various packages from nativeBuildInputs
+Date: Tue, 12 Apr 2022 20:14:08 +0000
+Message-ID: <166605.rc848831061@nixpkgs.nixlore.dev>
+In-Reply-To: <166605.patch.259fa13d5300@nixpkgs.nixlore.dev>
+References: <166605@nixpkgs.nixlore.dev> <166605.patch.259fa13d5300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1096996430
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166605#discussion_r848831061
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance we can get #161788 in before release? This would replace the current graphical ISO images with ones containing the [calamares](https://calamares.io) installer. @davidak and I have done a decent amount of testing and are currently testing what I hope is the final version. Although before merging we should move [calamares-nixos-extensinos](https://github.com/vlinkz/calamares-nixos-extensions) to the NixOS org. When merged this could really help make NixOS more accessible to new users.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+> @@ -29,7 +29,7 @@ qtModule {
+>    pname = "qtwebengine";
+>    qtInputs = [ qtdeclarative qtquickcontrols qtlocation qtwebchannel ];
+>    nativeBuildInputs = [
+> -    bison coreutils flex git gperf ninja pkg-config python2 which gn nodejs
+
+if this is done in a separate PR then this PR won't have to target staging
