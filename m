@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311: 3.11.0a6 -> 3.11.0a7
-Date: Tue, 12 Apr 2022 13:51:49 +0000
-Message-ID: <168357.merged.1649771509@nixpkgs.nixlore.dev>
-In-Reply-To: <168357@nixpkgs.nixlore.dev>
-References: <168357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] blas,lapack: amend libblas, libcblas, liblapack, liblapacke for darwin with mkl
+Date: Tue, 12 Apr 2022 13:53:25 +0000
+Message-ID: <168373.c1096760375@nixpkgs.nixlore.dev>
+In-Reply-To: <168373@nixpkgs.nixlore.dev>
+References: <168373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168357
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168373#issuecomment-1096760375
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96ad6a6cfb4fa65587285beb3857dfe7cb1ada2d.
+How is this handled on Linux? Would it instead be smarter to rearrange the `mkl` derivation to put the libraries in the correct place?
