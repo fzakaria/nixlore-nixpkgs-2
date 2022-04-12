@@ -1,38 +1,20 @@
-From: "rembo10" <rembo10@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sickgear: 0.25.28 -> 0.25.31
-Date: Tue, 12 Apr 2022 16:28:34 +0000
-Message-ID: <168388.patch.682b3d03efb4@nixpkgs.nixlore.dev>
-In-Reply-To: <168388@nixpkgs.nixlore.dev>
-References: <168388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-21.11] python39: 3.9.11 -> 3.9.12; python310: 3.10.3 -> 3.10.4
+Date: Tue, 12 Apr 2022 16:32:27 +0000
+Message-ID: <168389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168388/commits/682b3d03efb4abfa3e715ab7a6fb111d7d479081
-X-GitHub-Login: rembo10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168389
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sickbeard/sickgear.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-21.11`, triggered by a label in #168377.
 
-diff --git a/pkgs/servers/sickbeard/sickgear.nix b/pkgs/servers/sickbeard/sickgear.nix
-index ebe79b927761..4c2048000a64 100644
---- a/pkgs/servers/sickbeard/sickgear.nix
-+++ b/pkgs/servers/sickbeard/sickgear.nix
-@@ -4,13 +4,13 @@ let
-   pythonEnv = python3.withPackages(ps: with ps; [ cheetah3 ]);
- in stdenv.mkDerivation rec {
-   pname = "sickgear";
--  version = "0.25.28";
-+  version = "0.25.31";
- 
-   src = fetchFromGitHub {
-     owner = "SickGear";
-     repo = "SickGear";
-     rev = "release_${version}";
--    sha256 = "16d0yvsp9yp67q1clhjs77syd13bmfgbadxcc1x8yfrfvdy6v39l";
-+    sha256 = "11l537c7d6mrbvn24bfkzydb96mwzhr8z5rl6imiphjzr0f8qyyp";
-   };
- 
-   dontBuild = true;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168389
+base-commit: 08d34dad01d37b161ee5190b8c78bde266007096
