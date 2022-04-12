@@ -1,17 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wire-desktop: version bump
-Date: Tue, 12 Apr 2022 08:48:16 +0000
-Message-ID: <168317.r939179790@nixpkgs.nixlore.dev>
-In-Reply-To: <168317@nixpkgs.nixlore.dev>
-References: <168317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cockroachdb: add `extraArgs` and properly escape systemd exec args
+Date: Tue, 12 Apr 2022 09:00:27 +0000
+Message-ID: <168292.c1096400738@nixpkgs.nixlore.dev>
+In-Reply-To: <168292@nixpkgs.nixlore.dev>
+References: <168292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168317#pullrequestreview-939179790
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168292#issuecomment-1096400738
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+@ofborg test cockroachdb
