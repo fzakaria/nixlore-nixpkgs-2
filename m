@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: don't hardcode ssh to reduce rebuild amounts of openssh
-Date: Tue, 12 Apr 2022 14:09:31 +0000
-Message-ID: <166334.rc848484060@nixpkgs.nixlore.dev>
+Date: Tue, 12 Apr 2022 14:11:35 +0000
+Message-ID: <166334.rc848486410@nixpkgs.nixlore.dev>
 In-Reply-To: <166334.rc848482862@nixpkgs.nixlore.dev>
 References: <166334@nixpkgs.nixlore.dev> <166334.rc848482862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166334#discussion_r848484060
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166334#discussion_r848486410
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  , gzip # needed at runtime by gitweb.cgi
 > +, hardcodeSsh ? false
 
-Yeah, `sshSupport` or `withSsh` does not really fit because you can use ssh remotes just fine when this is false. If someone knows a better name let me know.
+I would still call it `withSsh`. I think that can be taken as this package isn't alone enough for SSH support. I agree that it is stretching the usual meaning a bit though.
