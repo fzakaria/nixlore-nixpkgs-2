@@ -1,36 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.jmespath: 0.10.0 -> 1.0.0
-Date: Tue, 12 Apr 2022 01:42:38 +0000
-Message-ID: <168351.patch.1be55ea91f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.josepy: 1.12.0 -> 1.13.0
+Date: Tue, 12 Apr 2022 01:42:39 +0000
+Message-ID: <168351.patch.33f1c5f85e97@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/1be55ea91f6c8a5c9e604a8682d6f81753698ce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/33f1c5f85e973a693a570a5d0d714efe0bb1dda1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jmespath/default.nix | 4 ++--
+ pkgs/development/python-modules/josepy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jmespath/default.nix b/pkgs/development/python-modules/jmespath/default.nix
-index 3f74ae8d810e..18c2f46216f2 100644
---- a/pkgs/development/python-modules/jmespath/default.nix
-+++ b/pkgs/development/python-modules/jmespath/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/josepy/default.nix b/pkgs/development/python-modules/josepy/default.nix
+index 036b60e9eca2..100228bf4f14 100644
+--- a/pkgs/development/python-modules/josepy/default.nix
++++ b/pkgs/development/python-modules/josepy/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "jmespath";
--  version = "0.10.0";
-+  version = "1.0.0";
+   pname = "josepy";
+-  version = "1.12.0";
++  version = "1.13.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b85d0567b8666149a93172712e68920734333c0ce7e89b78b3e987f71e5ed4f9";
-+    sha256 = "sha256-pJDigO3R9X1t6IY2mS0Ftx6X1pomoZ8Fjs99MER0v14=";
+-    sha256 = "267004a64f08c016cd54b7aaf7c323fa3ef3679fb62f4b086cd56448d0fecb25";
++    sha256 = "sha256-iTHa84+KTIUnSg6LfLJa3f2NHyj5+4++0FPdUa7HXck=";
    };
  
-   buildInputs = [ nose ];
+   propagatedBuildInputs = [
