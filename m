@@ -1,38 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.pytest-check: 1.0.4 -> 1.0.5
-Date: Tue, 12 Apr 2022 01:43:18 +0000
-Message-ID: <168351.patch.43019ea7e7c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.pytest-metadata: 1.11.0 -> 2.0.1
+Date: Tue, 12 Apr 2022 01:43:19 +0000
+Message-ID: <168351.patch.7be4db037b4c@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/43019ea7e7c3e04a42e881958389ceb8c409441a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/7be4db037b4c685eafe345041d77a509ac245f9e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-check/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pytest-metadata/default.nix    | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-check/default.nix b/pkgs/development/python-modules/pytest-check/default.nix
-index 3498b9f8ab94..c690e01778b6 100644
---- a/pkgs/development/python-modules/pytest-check/default.nix
-+++ b/pkgs/development/python-modules/pytest-check/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/pytest-metadata/default.nix b/pkgs/development/python-modules/pytest-metadata/default.nix
+index 9f04cbe407d3..057eb06ab3e0 100644
+--- a/pkgs/development/python-modules/pytest-metadata/default.nix
++++ b/pkgs/development/python-modules/pytest-metadata/default.nix
+@@ -1,13 +1,20 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, pytest, setuptools-scm }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytest
++, pythonOlder
++, setuptools-scm
++}:
  
  buildPythonPackage rec {
-   pname = "pytest-check";
--  version = "1.0.4";
-+  version = "1.0.5";
-   format = "flit";
+   pname = "pytest-metadata";
+-  version = "1.11.0";
++  version = "2.0.1";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     pname = "pytest_check";
-     inherit version;
--    sha256 = "c93eee5a98bcd28634a4ec657ab62c46d25fa384300811e5a925d9c4d98b9540";
-+    sha256 = "sha256-ucjbax3uPB5mFivQebgcCDKWy3Ex6YQVGcKKQIGKSHU=";
+     inherit pname version;
+-    sha256 = "71b506d49d34e539cc3cfdb7ce2c5f072bea5c953320002c95968e0238f8ecf1";
++    sha256 = "sha256-XNtq7qi6kQkYHPnxScijrhQw/35EUGqPhmr4qYykYwE=";
    };
  
-   buildInputs = [ pytest ];
+   nativeBuildInputs = [ setuptools-scm ];
