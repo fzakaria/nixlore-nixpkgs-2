@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.prettytable: 3.1.1 -> 3.2.0
-Date: Tue, 12 Apr 2022 01:43:08 +0000
-Message-ID: <168351.patch.1adfaba0ba62@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.py4j: 0.10.9.3 -> 0.10.9.5
+Date: Tue, 12 Apr 2022 01:43:09 +0000
+Message-ID: <168351.patch.249a103e6f19@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/1adfaba0ba62aa2734d8e7a6c6344d41a7122a38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/249a103e6f19869e2785dff8102e9923c32f5f73
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/prettytable/default.nix | 4 ++--
+ pkgs/development/python-modules/py4j/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/prettytable/default.nix b/pkgs/development/python-modules/prettytable/default.nix
-index 25d22c2c5a2f..7c4afe4a7284 100644
---- a/pkgs/development/python-modules/prettytable/default.nix
-+++ b/pkgs/development/python-modules/prettytable/default.nix
-@@ -10,11 +10,11 @@
- 
+diff --git a/pkgs/development/python-modules/py4j/default.nix b/pkgs/development/python-modules/py4j/default.nix
+index cf24d21e17f5..cdf8a3c49c37 100644
+--- a/pkgs/development/python-modules/py4j/default.nix
++++ b/pkgs/development/python-modules/py4j/default.nix
+@@ -3,11 +3,11 @@
  buildPythonPackage rec {
-   pname = "prettytable";
--  version = "3.1.1";
-+  version = "3.2.0";
+   pname = "py4j";
+ 
+-  version = "0.10.9.3";
++  version = "0.10.9.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-Q8niMnLKJT0Diudv463eiXlOkuf8qy3fW5SzhkLvTyE=";
-+    sha256 = "sha256-rn2WxkEAVD3GFmK0CijzsDwPlKUD7RIcb8ongsWBb4E=";
+-    sha256 = "0d92844da4cb747155b9563c44fc322c9a1562b3ef0979ae692dbde732d784dd";
++    sha256 = "sha256-J2pKPFohVN8YYO8zA6knRg4C6XsEfcCkfBw/uMzjTbY=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   # No tests in archive
