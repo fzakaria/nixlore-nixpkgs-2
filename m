@@ -1,31 +1,22 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixVersions: add artturin to maintainers
-Date: Tue, 12 Apr 2022 15:50:34 +0000
-Message-ID: <168387.patch.e8d30cd3291c@nixpkgs.nixlore.dev>
-In-Reply-To: <168387@nixpkgs.nixlore.dev>
-References: <168387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] faiss: use the redistributable cuda
+Date: Tue, 12 Apr 2022 15:51:58 +0000
+Message-ID: <168380.rc848598790@nixpkgs.nixlore.dev>
+In-Reply-To: <168380.patch.2e5cb6f4d66f@nixpkgs.nixlore.dev>
+References: <168380@nixpkgs.nixlore.dev> <168380.patch.2e5cb6f4d66f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168387/commits/e8d30cd3291c3119270beb0f2312f819eb2203e0
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168380#discussion_r848598790
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8325,6 +8325,16 @@ with pkgs;
+>  
+>    nvfetcher = haskell.lib.compose.justStaticExecutables haskellPackages.nvfetcher;
+>  
+> +  nvidia-thrust = callPackage ../development/libraries/nvidia-thrust { };
 
-diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-index 2f9a6be8f66b..1cf2beb2bbb5 100644
---- a/pkgs/tools/package-management/nix/common.nix
-+++ b/pkgs/tools/package-management/nix/common.nix
-@@ -201,7 +201,7 @@ self = stdenv.mkDerivation {
-     '';
-     homepage = "https://nixos.org/";
-     license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ eelco lovesegfault ];
-+    maintainers = with maintainers; [ eelco lovesegfault artturin ];
-     platforms = platforms.unix;
-     outputsToInstall = [ "out" ] ++ optional enableDocumentation "man";
-   };
+I'm not familiar with Thrust. Is it part of CUDA Toolkit? Should it go in `cudaPackages`?
