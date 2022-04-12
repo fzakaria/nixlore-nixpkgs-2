@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Matrix (Chat) server DOWN
-Date: Tue, 12 Apr 2022 08:41:16 +0000
-Message-ID: <168364.c1096371835@nixpkgs.nixlore.dev>
-In-Reply-To: <168364@nixpkgs.nixlore.dev>
-References: <168364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: add ts-node
+Date: Tue, 12 Apr 2022 08:43:37 +0000
+Message-ID: <168297.c1096375810@nixpkgs.nixlore.dev>
+In-Reply-To: <168297@nixpkgs.nixlore.dev>
+References: <168297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168364#issuecomment-1096371835
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168297#issuecomment-1096375810
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I tried logging in via default Element Web from Germany, actually; if it is a routing issue, it's probably AS-dependent, of course…)
+@jraygauthier Please try again. I regenerated `node-packages.nix` and now it should work. If it works for everyone, we could skip this file to avoid merge conflicts
