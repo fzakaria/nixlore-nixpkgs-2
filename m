@@ -1,19 +1,17 @@
-From: "dfordivam" <dfordivam@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghcjs: fix build with aeson 2.0
-Date: Tue, 12 Apr 2022 03:36:43 +0000
-Message-ID: <168195.r938850369@nixpkgs.nixlore.dev>
-In-Reply-To: <168195@nixpkgs.nixlore.dev>
-References: <168195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: 27.2 -> 28.1
+Date: Tue, 12 Apr 2022 04:00:00 +0000
+Message-ID: <168076.c1095959432@nixpkgs.nixlore.dev>
+In-Reply-To: <168076@nixpkgs.nixlore.dev>
+References: <168076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168195#pullrequestreview-938850369
-X-GitHub-Login: dfordivam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168076#issuecomment-1095959432
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I switched to `emacs28`, and everything seems to work okay.
 
-I believe the webdriver changes breaks the compilation with aeson <2.0. But for nixpkgs that is not an issue (I think), so approving.
-
-Reviewed-by: dfordivam <dfordivam@users.noreply.github.com>
+Thank you!
