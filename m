@@ -1,37 +1,45 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "sepiabrown" <sepiabrown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: add ts-node
-Date: Tue, 12 Apr 2022 11:12:29 +0000
-Message-ID: <168297.r939371418@nixpkgs.nixlore.dev>
-In-Reply-To: <168297@nixpkgs.nixlore.dev>
-References: <168297@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] blas,lapack: amend libblas, libcblas, liblapack, liblapacke for darwin with mkl
+Date: Tue, 12 Apr 2022 11:13:04 +0000
+Message-ID: <168373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168297#pullrequestreview-939371418
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168373
+X-GitHub-Login: sepiabrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-@onny : Ok now works fine:
+When `blasProvider` and `lapackProvider` are assigned to be `mkl`,
+`${lib.get Lib blasProvider'}/lib/libblas.dylib`, `${lib.get Lib blasProvider'}/lib/libcblas.dylib`, `${lib.get Lib lapackProvider'}/lib/liblapack.dylib`, `${lib.get Lib lapackProvider'}/lib/liblapacke.dylib` don't exist.
 
-```bash
-$ gh pr checkout 168297From github.com:NixOS/nixpkgs
- * branch                    refs/pull/168297/head -> FETCH_HEAD
-Already up to date.
 
-$ nix-shell -I nixpkgs=. -p nodejs -p nodePackages.npm -p nodePackages.typescript -p nodePackages.ts-node --run 'ts-node --help'
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+###### Things done
 
-Usage: ts-node [options] [ -e script | script.ts ] [arguments]
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [-] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [-] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Options:
+I've tested with iMac 2014 Big Sur. 20000 by 20000 matrix norm was calculated which took about 76 seconds.
 
-  -e, --eval [code]               Evaluate code
-# ..
-```
-
-About this file skipping, I am not certain what is the policy here. Do we have some automation to generate it automatically? If not, when will it be re-generated?
-
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168373
+base-commit: 7186bdfcf9bb783f40aaf495e2bdeda8e9a576be
