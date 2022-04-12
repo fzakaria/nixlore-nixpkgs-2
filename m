@@ -1,40 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python3Packages.importlib-metadata: 4.11.2 -> 4.11.3
-Date: Tue, 12 Apr 2022 01:42:28 +0000
-Message-ID: <168351.patch.29da5cefa0f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python3Packages.importlib-resources: 5.4.0 -> 5.6.0
+Date: Tue, 12 Apr 2022 01:42:29 +0000
+Message-ID: <168351.patch.acf8a46266bd@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/29da5cefa0f0030f50188eae1509609a3d9e8a6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/acf8a46266bdb354f485f1372410358275dd955c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/importlib-metadata/default.nix | 4 ++--
+ .../python-modules/importlib-resources/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
-index 31181d9b1afe..26612ff924e6 100644
---- a/pkgs/development/python-modules/importlib-metadata/default.nix
-+++ b/pkgs/development/python-modules/importlib-metadata/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/importlib-resources/default.nix b/pkgs/development/python-modules/importlib-resources/default.nix
+index b28932a74f05..869762bec85e 100644
+--- a/pkgs/development/python-modules/importlib-resources/default.nix
++++ b/pkgs/development/python-modules/importlib-resources/default.nix
+@@ -11,13 +11,13 @@
  
  buildPythonPackage rec {
-   pname = "importlib-metadata";
--  version = "4.11.2";
-+  version = "4.11.3";
-   format = "pyproject";
+   pname = "importlib-resources";
+-  version = "5.4.0";
++  version = "5.6.0";
+   disabled = isPy27;
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "importlib_metadata";
+     pname = "importlib_resources";
      inherit version;
--    hash = "sha256-s2/6kl/jE5svb/EdaSX/1Pp7xHhwFl46wmCse0+R5qw=";
-+    hash = "sha256-6kxZfr83FC+Ce485KZV54xaFwx06Q4tZ9GlAav0PJTk=";
+-    sha256 = "sha256-11bi+F3U3iuom+CyHboqO77C6HGkKjoWcZJYoR+HUGs=";
++    sha256 = "sha256-G5MjjL8jtM3jQkDdgyHZnpvy60vJHAyZsohig+e6rYU=";
    };
  
    nativeBuildInputs = [
