@@ -1,36 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.hidapi: 0.11.0.post2 -> 0.11.2
-Date: Tue, 12 Apr 2022 01:42:27 +0000
-Message-ID: <168351.patch.e5db0565d4c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.importlib-metadata: 4.11.2 -> 4.11.3
+Date: Tue, 12 Apr 2022 01:42:28 +0000
+Message-ID: <168351.patch.29da5cefa0f0@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/e5db0565d4c4f1e060e4ae84344fb1c77e9ef262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/29da5cefa0f0030f50188eae1509609a3d9e8a6e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hidapi/default.nix | 4 ++--
+ .../development/python-modules/importlib-metadata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hidapi/default.nix b/pkgs/development/python-modules/hidapi/default.nix
-index cf54198b18b3..b77dcaaa9d37 100644
---- a/pkgs/development/python-modules/hidapi/default.nix
-+++ b/pkgs/development/python-modules/hidapi/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
+index 31181d9b1afe..26612ff924e6 100644
+--- a/pkgs/development/python-modules/importlib-metadata/default.nix
++++ b/pkgs/development/python-modules/importlib-metadata/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "hidapi";
--  version = "0.11.0.post2";
-+  version = "0.11.2";
+   pname = "importlib-metadata";
+-  version = "4.11.2";
++  version = "4.11.3";
+   format = "pyproject";
  
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "da815e0d1d4b2ef1ebbcc85034572105dca29627eb61881337aa39010f2ef8cb";
-+    sha256 = "sha256-yYS37C/C6ph81EzwaUflVXJJjtLUPGSJC0q1iymvcrw=";
+     pname = "importlib_metadata";
+     inherit version;
+-    hash = "sha256-s2/6kl/jE5svb/EdaSX/1Pp7xHhwFl46wmCse0+R5qw=";
++    hash = "sha256-6kxZfr83FC+Ce485KZV54xaFwx06Q4tZ9GlAav0PJTk=";
    };
  
-   nativeBuildInputs = lib.optionals stdenv.isDarwin [ xcbuild ];
+   nativeBuildInputs = [
