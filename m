@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.igraph: 0.9.9 -> 0.9.10
-Date: Tue, 12 Apr 2022 10:56:48 +0000
-Message-ID: <168368.c1096571704@nixpkgs.nixlore.dev>
-In-Reply-To: <168368@nixpkgs.nixlore.dev>
-References: <168368@nixpkgs.nixlore.dev>
+Subject: Re: Nix 2.7.0 issue with nix-commands for multiple output path derivations.
+Date: Tue, 12 Apr 2022 11:02:29 +0000
+Message-ID: <168354.c1096576972@nixpkgs.nixlore.dev>
+In-Reply-To: <168354@nixpkgs.nixlore.dev>
+References: <168354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168368#issuecomment-1096571704
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168354#issuecomment-1096576972
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of #168346
+You’d probably have more success in the [nix issue tracker](https://github.com/NixOS/nix/issues/) ;)
+
+It looks like an instance of https://github.com/NixOS/nix/issues/6286 , which has been fixed on master. Can you try with a more recent Nix? (`nix run nix -- profile install …`)?
