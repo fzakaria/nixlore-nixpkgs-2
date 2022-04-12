@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/stdenv/linux: add powerpc64le bootstrap-files
-Date: Tue, 12 Apr 2022 13:33:49 +0000
-Message-ID: <168199.c1096735817@nixpkgs.nixlore.dev>
-In-Reply-To: <168199@nixpkgs.nixlore.dev>
-References: <168199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yosys: 0.15 -> 0.16
+Date: Tue, 12 Apr 2022 13:38:10 +0000
+Message-ID: <168334.r939564345@nixpkgs.nixlore.dev>
+In-Reply-To: <168334@nixpkgs.nixlore.dev>
+References: <168334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168199#issuecomment-1096735817
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168334#pullrequestreview-939564345
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+Approved.
 
-I wonder what causes the eval failure without this? Extending the package-in-question's `meta.platforms` would probably be prudent.
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
