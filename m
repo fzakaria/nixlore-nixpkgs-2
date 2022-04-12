@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python3Packages.iterm2: 1.30 -> 2.1
-Date: Tue, 12 Apr 2022 01:42:36 +0000
-Message-ID: <168351.patch.606455dd7d47@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python3Packages.itsdangerous: 2.1.0 -> 2.1.2
+Date: Tue, 12 Apr 2022 01:42:37 +0000
+Message-ID: <168351.patch.e514fbee8b8e@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/606455dd7d4750c3098ed6deb0dd3bc908d19bc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/e514fbee8b8e86665ad6093ee70a16a07be3cd34
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/iterm2/default.nix | 4 ++--
+ pkgs/development/python-modules/itsdangerous/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/iterm2/default.nix b/pkgs/development/python-modules/iterm2/default.nix
-index 1cba03531b5b..1742fc08e1e4 100644
---- a/pkgs/development/python-modules/iterm2/default.nix
-+++ b/pkgs/development/python-modules/iterm2/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/itsdangerous/default.nix b/pkgs/development/python-modules/itsdangerous/default.nix
+index c2050c6f79c0..99bdb965235c 100644
+--- a/pkgs/development/python-modules/itsdangerous/default.nix
++++ b/pkgs/development/python-modules/itsdangerous/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "iterm2";
--  version = "1.30";
-+  version = "2.1";
+   pname = "itsdangerous";
+-  version = "2.1.0";
++  version = "2.1.2";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "148b32a593f3d932a33daad01fdaa4639918eca74a6e153d9729dd8b3cba3345";
-+    sha256 = "sha256-oEXDW+ar3S0gJn2DdaOyq6GDE9dJaghQEpPBCfTL2Kw=";
+-    sha256 = "sha256-2Ej8uLx9UHxFRrRIV06KRPxOorqE6/jXgykNU+gZkvU=";
++    sha256 = "sha256-XbvGizF+XkLzJ/kCF2NUXcP8O/4i5t65aq8fw4h0FWo=";
    };
  
-   propagatedBuildInputs = [ protobuf websockets ];
+   checkInputs = [
