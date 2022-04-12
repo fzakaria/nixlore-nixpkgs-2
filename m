@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.bitarray: 2.4.0 -> 2.4.1
-Date: Tue, 12 Apr 2022 01:42:00 +0000
-Message-ID: <168351.patch.b38d38e34dbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.bitstruct: 8.12.1 -> 8.13.0
+Date: Tue, 12 Apr 2022 01:42:01 +0000
+Message-ID: <168351.patch.851fb0c00175@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/b38d38e34dbcfd611ea528b3a3eafce9f88677cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/851fb0c001753f7f636c9c009f7a70954ce2ae83
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bitarray/default.nix | 4 ++--
+ pkgs/development/python-modules/bitstruct/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index be7f69fbd8dc..d5806d77112d 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/bitstruct/default.nix b/pkgs/development/python-modules/bitstruct/default.nix
+index 78b34dfbf17c..050e3f27bf71 100644
+--- a/pkgs/development/python-modules/bitstruct/default.nix
++++ b/pkgs/development/python-modules/bitstruct/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "bitarray";
--  version = "2.4.0";
-+  version = "2.4.1";
+   pname = "bitstruct";
+-  version = "8.12.1";
++  version = "8.13.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-8SA+kC1R3zGRfXfuupw/540DKHOirXjHN+JkIPAIDlg=";
-+    sha256 = "sha256-+uygP5eemSzHb3QGr365eVyxEbjYlpyJGgMr10l8h9o=";
+-    sha256 = "45b2b932ce6681f5c6ce8cba39abdd423b579b0568c76fa48b1e09c88368ede7";
++    sha256 = "sha256-e4fZ5B/1UqjK4G6iNow3crbzECvatLZeeTvnWQ1p8Ds=";
    };
  
-   checkPhase = ''
+   meta = with lib; {
