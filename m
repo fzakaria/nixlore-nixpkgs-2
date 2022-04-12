@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Release Schedule for 22.05
-Date: Tue, 12 Apr 2022 04:58:39 +0000
-Message-ID: <165792.c1096040338@nixpkgs.nixlore.dev>
-In-Reply-To: <165792@nixpkgs.nixlore.dev>
-References: <165792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcodeAmd, microcodeIntel: fix reproducibility
+Date: Tue, 12 Apr 2022 14:19:28 +0000
+Message-ID: <165895.merged.1649773168@nixpkgs.nixlore.dev>
+In-Reply-To: <165895@nixpkgs.nixlore.dev>
+References: <165895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165792#issuecomment-1096040338
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165895
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/results-from-the-survey/18592/2
+Merged into master as 764c88feaca0b3768176ae907740a53f7ac42af6.
