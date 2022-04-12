@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tahoe: support all storage config with a freeform module
-Date: Tue, 12 Apr 2022 16:51:22 +0000
-Message-ID: <166601.rc848657072@nixpkgs.nixlore.dev>
-In-Reply-To: <166601.rc846411964@nixpkgs.nixlore.dev>
-References: <166601@nixpkgs.nixlore.dev> <166601.rc846411964@nixpkgs.nixlore.dev>
+Subject: Re: 22.05 Feature Freeze
+Date: Tue, 12 Apr 2022 17:25:59 +0000
+Message-ID: <167025.c1096996430@nixpkgs.nixlore.dev>
+In-Reply-To: <167025@nixpkgs.nixlore.dev>
+References: <167025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166601#discussion_r848657072
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1096996430
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/tahoe/default.nix b/nixos/modules/services/network-filesystems/tahoe/default.nix
-> @@ -0,0 +1,229 @@
-> [...]
-> +      '';
-> +    };
-> +    client.introducer = mkOption {
-> +      type = types.nullOr types.str;
-> +      description = ''
-> +        The furl for a Tahoe introducer node.
-> +
-> +        Like all furls, keep this safe and don't share it.
-
-Yes this can be handled in a follow-up. I just wanted to make sure you noticed, as you seem to care about tahoe.
+Any chance we can get #161788 in before release? This would replace the current graphical ISO images with ones containing the [calamares](https://calamares.io) installer. @davidak and I have done a decent amount of testing and are currently testing what I hope is the final version. Although before merging we should move [calamares-nixos-extensinos](https://github.com/vlinkz/calamares-nixos-extensions) to the NixOS org. When merged this could really help make NixOS more accessible to new users.
