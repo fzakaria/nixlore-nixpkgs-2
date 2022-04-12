@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] cmctl: 1.7.2 -> 1.8.0
-Date: Tue, 12 Apr 2022 11:14:11 +0000
-Message-ID: <168373.patch.8505845d24e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] abcmidi: 2022.02.21 -> 2022.03.20
+Date: Tue, 12 Apr 2022 11:14:12 +0000
+Message-ID: <168373.patch.fa4f79ef6368@nixpkgs.nixlore.dev>
 In-Reply-To: <168373@nixpkgs.nixlore.dev>
 References: <168373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168373/commits/8505845d24e6976a0f653c1ae490c21f6653845b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168373/commits/fa4f79ef636870ef01b1d12ee0645ab9d1b99413
 X-GitHub-Login: sepiabrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/cmctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/audio/abcmidi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/cmctl/default.nix b/pkgs/applications/networking/cluster/cmctl/default.nix
-index df34db0e1476..86c7eddd7ab0 100644
---- a/pkgs/applications/networking/cluster/cmctl/default.nix
-+++ b/pkgs/applications/networking/cluster/cmctl/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
+index 17f4d8848481..88fc66602459 100644
+--- a/pkgs/tools/audio/abcmidi/default.nix
++++ b/pkgs/tools/audio/abcmidi/default.nix
+@@ -2,11 +2,11 @@
  
- buildGoModule rec {
-   pname = "cmctl";
--  version = "1.7.2";
-+  version = "1.8.0";
+ stdenv.mkDerivation rec {
+   pname = "abcMIDI";
+-  version = "2022.02.21";
++  version = "2022.03.20";
  
-   src = fetchFromGitHub {
-     owner = "cert-manager";
-     repo = "cert-manager";
-     rev = "v${version}";
--    sha256 = "sha256-Hx6MG5GCZyOX0tfpg1bfUT0BOI3p7Mws1VCz2PuUuw8=";
-+    sha256 = "sha256-h7GyzjVrfyMHY7yuNmmsym6KGKCQr5R71gjPBTUeMCg=";
+   src = fetchzip {
+     url = "https://ifdo.ca/~seymour/runabc/${pname}-${version}.zip";
+-    hash = "sha256-oGGtJhVugqTvXD34Q2f8L5qoYoyyT5JjuBhqh4VYAAo=";
++    hash = "sha256-4PN4XL9Jx+vcT2QCA6GwomIqP7lRXkyBkRz641tephw=";
    };
  
--  vendorSha256 = "sha256-4zhdpedOmLl/i1G0QCto4ACxguWRZLzOm5HfMBMtvPY=";
-+  vendorSha256 = "sha256-UYw9WdQ6VwzuuiOsa1yovkLZG7NmLYSW51p8UhmQMeI=";
- 
-   subPackages = [ "cmd/ctl" ];
- 
+   meta = with lib; {
