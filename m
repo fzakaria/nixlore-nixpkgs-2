@@ -1,41 +1,36 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "DarkOnion0" <Darkgenius1@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawio: 17.2.4 -> 17.4.2
-Date: Tue, 12 Apr 2022 18:45:31 +0000
-Message-ID: <168400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawio: 17.2.4 -> 17.4.2
+Date: Tue, 12 Apr 2022 18:45:32 +0000
+Message-ID: <168400.patch.7c4cc5125ab2@nixpkgs.nixlore.dev>
+In-Reply-To: <168400@nixpkgs.nixlore.dev>
+References: <168400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168400/commits/7c4cc5125ab27b0d7feb9ef077192e3acb2cc29c
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update drawio to the latest version
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168400
-base-commit: fbfe853944e896501844fb48f6214f708d5a2969
+ pkgs/applications/graphics/drawio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
+index e53030428e61..f93e415bcd63 100644
+--- a/pkgs/applications/graphics/drawio/default.nix
++++ b/pkgs/applications/graphics/drawio/default.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "drawio";
+-  version = "17.2.4";
++  version = "17.4.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/jgraph/drawio-desktop/releases/download/v${version}/drawio-x86_64-${version}.rpm";
+-    sha256 = "sha256-dKl7DxNneoQEL+QhZmpfQCd15RoeDRnkZt3sv8t2KM4=";
++    sha256 = "294f99d9060bc394490b20d2ddab75ed5c0166d7960850f065eb8897ef31a2e3";
+   };
+ 
+   nativeBuildInputs = [
