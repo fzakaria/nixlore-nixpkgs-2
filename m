@@ -1,36 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.limits: 2.3.3 -> 2.4.0
-Date: Tue, 12 Apr 2022 01:42:46 +0000
-Message-ID: <168351.patch.2c5bac943d26@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.mailchecker: 4.1.13 -> 4.1.14
+Date: Tue, 12 Apr 2022 01:42:47 +0000
+Message-ID: <168351.patch.681f8313b4bd@nixpkgs.nixlore.dev>
 In-Reply-To: <168351@nixpkgs.nixlore.dev>
 References: <168351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/2c5bac943d26158942cbda3c00a4dea6a2d36fdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168351/commits/681f8313b4bd720e9572d662bd432f222fb89b1f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/limits/default.nix | 4 ++--
+ pkgs/development/python-modules/mailchecker/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/limits/default.nix b/pkgs/development/python-modules/limits/default.nix
-index 47738b23dc41..7cb622df047e 100644
---- a/pkgs/development/python-modules/limits/default.nix
-+++ b/pkgs/development/python-modules/limits/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/mailchecker/default.nix b/pkgs/development/python-modules/mailchecker/default.nix
+index ab609b597a4e..c877f528ac97 100644
+--- a/pkgs/development/python-modules/mailchecker/default.nix
++++ b/pkgs/development/python-modules/mailchecker/default.nix
+@@ -6,14 +6,14 @@
  
  buildPythonPackage rec {
-   pname = "limits";
--  version = "2.3.3";
-+  version = "2.4.0";
+   pname = "mailchecker";
+-  version = "4.1.13";
++  version = "4.1.14";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-1CcNKVkcxezqsZvgU0VaTmGbo5UGJQK94rVoGvfcG+g=";
-+    sha256 = "sha256-jiK2PfJjECB6d7db1HRZnwpGE6fZFjZQ7TpCjpzHrjU=";
+-    hash = "sha256-4ez18K9ksVGjzspHHcw/Ja6hxoKTkYLBFn65m7VBWYk=";
++    hash = "sha256-58LwaVwYzjYlIB3sAkMDat1FX8wA7IiAYBwPZ0hMOdE=";
    };
  
-   propagatedBuildInputs = [ six ];
+   # Module has no tests
