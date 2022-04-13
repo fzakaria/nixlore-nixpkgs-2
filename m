@@ -1,20 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mariadb: 1.0.10 -> 1.0.11
-Date: Wed, 13 Apr 2022 16:54:36 +0000
-Message-ID: <168479.c1098276587@nixpkgs.nixlore.dev>
-In-Reply-To: <168479@nixpkgs.nixlore.dev>
-References: <168479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infracost: 0.9.21 -> 0.9.22
+Date: Wed, 13 Apr 2022 16:58:00 +0000
+Message-ID: <168500.r941286670@nixpkgs.nixlore.dev>
+In-Reply-To: <168500@nixpkgs.nixlore.dev>
+References: <168500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168479#issuecomment-1098276587
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168500#pullrequestreview-941286670
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python310Packages.mariadb
-- python39Packages.mariadb
+Reviewed-by: davegallant <davegallant@users.noreply.github.com>
