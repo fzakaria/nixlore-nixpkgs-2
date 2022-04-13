@@ -1,29 +1,31 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Wed, 13 Apr 2022 02:32:06 +0000
-Message-ID: <161788.c1097488768@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2022 02:40:00 +0000
+Message-ID: <161788.c1097492095@nixpkgs.nixlore.dev>
 In-Reply-To: <161788@nixpkgs.nixlore.dev>
 References: <161788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1097488768
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1097492095
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * Does it even make sense to offer install of GRUB on a GPT disk (with EFI bootloader) and the other way?
+> And if so any ideas on what made it work? The only alternatives I can think of is instead of setting the system keyboard, setting GNOME specific keyboard with gsettings, but then would need to figure something out for the rest of the desktop environments as well.
 
-I thought having grub as default would make it easier for people who are dual booting, as well as have a consistent experience across EFI and BIOS installations.
+Yeah, I do not think using `setxkbcommon` behind GNOME Settings Daemon’s back will do us any good. Looking at GNOME Control Center source, it does indeed [use `org.gnome.desktop.input-sources` GSettings schema](https://gitlab.gnome.org/GNOME/gnome-control-center/-/blob/88277534a5f5326685f63e89e88c2ccc99413ec1/panels/keyboard/cc-input-list-box.c#L440), so I guess that is the correct way.
 
-> * MBR Disk with NixOS Install. Booted Installer with EFI and installed "alongside". Failed because "/boot/efi doesn't look like an EFI partition" (http://termbin.com/b6n6x)
+That should cover at least GNOME Shell and Pantheon. Cinnamon unfortunately seems to use their own [incompatible fork](https://github.com/linuxmint/cinnamon-settings-daemon/blob/6c5dc5dc21bae9b73c3e1d3cd3dff3586908964f/plugins/keyboard/csd-input-sources-switcher.c#L31).
 
-What partitions did calamares select for installations? From the looks of it no partition was selected as an EFI partition. Also if you run `sudo calamares -d` instead of the default autostart window more debugging output is logged. It probably should all be put into log when it fails, but that's an upstream issue.
+And I would expect the same for language and other parts of the locale – changing the language on the welcome screen should immediately change the language of GNOME Shell and other open apps. I vaguely remember Ubuntu’s installer doing that. But it was many years ago so I might be mistaken.
 
-> * MBR Disk. Booted Installer with EFI and "Erase disk" option. Failed because it was not able to create FAT32 partition. (http://termbin.com/5hg8w) The partition is actually there afterwards, maybe that's the issue you fixed after the image was created?
+Unfortunately, the situation is more complicated here (it is set through [GSettings schemas](https://gitlab.gnome.org/GNOME/gnome-control-center/-/blob/88277534a5f5326685f63e89e88c2ccc99413ec1/panels/region/cc-region-panel.c#L329), [AccountService](https://gitlab.gnome.org/GNOME/gnome-control-center/-/blob/master/panels/region/cc-region-panel.c#L292), [systemd-localed](https://gitlab.gnome.org/GNOME/gnome-control-center/-/blob/88277534a5f5326685f63e89e88c2ccc99413ec1/panels/region/cc-region-panel.c#L263). And it does seem to require logging out for the changes to apply :disappointed: 
 
-Seems similar to what I encountered before patching `kpmcore` for `dosfstools` 4.2, however the ISOs should be updated with that patch, I'll check in a minute.
 
-> * When restarting the Installer program, "Erase disk" partitioning option is not available
-
-I've had this happen to me when an installation fails, the intaller panics and does not unmount the partitions, however according to the source code, the `unmount` module does have the emergency tag, so not sure why it's skipping, logs with `sudo calamares -d` might shed some light, I'll check and see.
+```ShellSession
+$ gsettings get org.gnome.desktop.input-sources sources 
+[('xkb', 'cz+qwerty'), ('ibus', 'mozc-jp'), ('xkb', 'gb')]
+$ gsettings get org.gnome.system.locale region 
+'en_GB.UTF-8'
+```
