@@ -1,65 +1,102 @@
 From: "yuu" <yuuyin@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] rapidfuzz-capi: init at 1.0.2
-Date: Wed, 13 Apr 2022 21:32:17 +0000
-Message-ID: <168547.patch.a5bc2ea42966@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.levenshtein: fix 0.18.1 build
+Date: Wed, 13 Apr 2022 21:32:18 +0000
+Message-ID: <168547.patch.7ad5fe3d4346@nixpkgs.nixlore.dev>
 In-Reply-To: <168547@nixpkgs.nixlore.dev>
 References: <168547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168547/commits/a5bc2ea42966a36f686d95fa8e175f204d183ae7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168547/commits/7ad5fe3d4346d054312637ea1a212cea28441e13
 X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
- .../python-modules/rapidfuzz-capi/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/rapidfuzz-capi/default.nix
+ .../python-modules/levenshtein/default.nix    | 42 ++++++++++++++++---
+ 1 file changed, 36 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rapidfuzz-capi/default.nix b/pkgs/development/python-modules/rapidfuzz-capi/default.nix
-new file mode 100644
-index 000000000000..735c6f02ae93
---- /dev/null
-+++ b/pkgs/development/python-modules/rapidfuzz-capi/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "rapidfuzz-capi";
-+  version = "1.0.2";
+diff --git a/pkgs/development/python-modules/levenshtein/default.nix b/pkgs/development/python-modules/levenshtein/default.nix
+index e5f743e0fe11..2ba032055e02 100644
+--- a/pkgs/development/python-modules/levenshtein/default.nix
++++ b/pkgs/development/python-modules/levenshtein/default.nix
+@@ -2,29 +2,52 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pythonOlder
+-, pytestCheckHook
++, python
++, cmake
++, ninja
++, cython
++, scikit-build
++, setuptools
++, rapidfuzz-cpp
+ , rapidfuzz
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "levenshtein";
+   version = "0.18.1";
+-  format = "setuptools";
 +  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "maxbachmann";
-+    repo = "rapidfuzz_capi";
-+    rev = "v.${version}";
-+    sha256 = "127mwjbyp2nfj846bxb3aajmhsgzfx4wfvizpnwb30yv2fcrpy7l";
-+  };
-+
-+  pythonImportsCheck = [ "rapidfuzz_capi" ];
-+
-+  meta = with lib; {
-+    description = "C-API of RapidFuzz, which can be used to extend RapidFuzz from separate packages";
-+    homepage = "https://github.com/maxbachmann/rapidfuzz_capi";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5aaf35c45a45..6911d48eaa86 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8669,6 +8669,8 @@ in {
  
-   rapidfuzz = callPackage ../development/python-modules/rapidfuzz { };
+   disabled = pythonOlder "3.6";
  
-+  rapidfuzz-capi = callPackage ../development/python-modules/rapidfuzz-capi { };
-+
-   rarfile = callPackage ../development/python-modules/rarfile {
-     inherit (pkgs) libarchive;
+   src = fetchFromGitHub {
+     owner = "maxbachmann";
+-    repo = "Levenshtein";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-3p9LM4tv45bqeTsuyngivqfd5uml7uqGB2ICKqPa0qY=";
++    fetchSubmodules = true;
++    sha256 = "sha256-WREYdD5MFOpCzH4BSceRpzQZdpi3Xxxn0DpMvDsNlGo=";
    };
+ 
+   postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "rapidfuzz >= 1.8.2, < 1.9" "rapidfuzz"
++    substituteInPlace setup.py \
++      --replace ", < 3.0.0" ""
++
++    substituteInPlace pyproject.toml \
++      --replace "Cython==3.0.0a10" "Cython>=0.29.0"
+   '';
+ 
++  nativeBuildInputs = [
++    cmake
++    ninja
++    cython
++    scikit-build
++    setuptools
++  ];
++
++  buildInputs = [
++    rapidfuzz-cpp
++  ];
++
+   propagatedBuildInputs = [
+     rapidfuzz
+   ];
+@@ -33,6 +56,12 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  dontUseCmakeConfigure = true;
++
++  cmakeFlags = [
++    "-DCMAKE_MODULE_PATH=${python.pkgs.scikit-build}/${python.sitePackages}/skbuild/resources/cmake"
++  ];
++
+   pythonImportsCheck = [
+     "Levenshtein"
+   ];
+@@ -42,5 +71,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/maxbachmann/Levenshtein";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ fab ];
++    platforms = platforms.all;
+   };
+ }
