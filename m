@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioshelly: 1.0.11 -> 2.0.0
-Date: Wed, 13 Apr 2022 20:46:35 +0000
-Message-ID: <168538.c1098472754@nixpkgs.nixlore.dev>
-In-Reply-To: <168538@nixpkgs.nixlore.dev>
-References: <168538@nixpkgs.nixlore.dev>
+Subject: Re: Feedback wanted: Desktops maturity
+Date: Wed, 13 Apr 2022 20:48:28 +0000
+Message-ID: <168532.c1098474525@nixpkgs.nixlore.dev>
+In-Reply-To: <168532@nixpkgs.nixlore.dev>
+References: <168532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168538#issuecomment-1098472754
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168532#issuecomment-1098474525
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168538` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Most desktops on NixOS come with the upstream defaults. Some have a NixOS wallpaper, but it's not consistent 
 
-  3 packages built:
+Actually it does have the nixOS wallpaper and the menu logo has been replaced with the generic cinnamon one.
 
-- home-assistant-component-tests.shelly
-- python310Packages.aioshelly
-- python39Packages.aioshelly
+Added a comment to the issue
