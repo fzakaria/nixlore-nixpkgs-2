@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper: Fortran: disable stackprotector hardening on darwin aarch64
-Date: Wed, 13 Apr 2022 07:00:15 +0000
-Message-ID: <151983.c1097629779@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2022 09:03:16 +0000
+Message-ID: <151983.c1097750401@nixpkgs.nixlore.dev>
 In-Reply-To: <151983@nixpkgs.nixlore.dev>
 References: <151983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151983#issuecomment-1097629779
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151983#issuecomment-1097750401
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After 1h 41m... `hello` works
-
-Why is building `hello` relevant? As far as I know it's not a fortran program. There are other fortran programs like `arpack` that might be more expensive for you to build while on staging but are better test cases.
+Some packages (such as openmpi #128606 and R #158992) already have workarounds for this. It would be good to confirm that the workarounds are not needed on darwin aarch64 after this PR.
