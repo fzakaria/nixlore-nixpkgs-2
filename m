@@ -1,17 +1,22 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-fhs and vscodium-fhs crash on execution for non-NixOS
-Date: Wed, 13 Apr 2022 09:38:19 +0000
-Message-ID: <168431.c1097814064@nixpkgs.nixlore.dev>
-In-Reply-To: <168431@nixpkgs.nixlore.dev>
-References: <168431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki-bin: 2.1.49 -> 2.1.51
+Date: Wed, 13 Apr 2022 09:41:52 +0000
+Message-ID: <168300.rc849289110@nixpkgs.nixlore.dev>
+In-Reply-To: <168300.patch.c9f742f7bc09@nixpkgs.nixlore.dev>
+References: <168300@nixpkgs.nixlore.dev> <168300.patch.c9f742f7bc09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168431#issuecomment-1097814064
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168300#discussion_r849289110
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow. Thanks for the detailed report. It's quite telling that we have `vscodium-fhs` since some time now already, and haven't been aware of the bug. `nixpkgs` development seems NixOS-biased, as all the integration tests are NixOS AFAIK. Maybe we should have some integration tests with other OSes as well.
+> diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
+> @@ -46,9 +47,10 @@ in
+>  
+>  if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
+>    name = "anki";
+> +  targetPkgs = pkgs: (with pkgs; [ xorg.libxkbfile krb5 ]);
 
-In this case, for nearly all non-NixOS Linux distros, one should use `vscodium` instead of `vscodium-fhs`, since the sole purpose of `vscodium-fhs` is to mimick the existence of the Linux File Hierarchy Standard, which is given in most other distros. So I'm not quite sure whether this issue is going to be resolved any time soon.
+Why are these needed? Add a comment please.
