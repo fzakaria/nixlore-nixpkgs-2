@@ -1,51 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "loadx" <loadx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.geocachingapi: disable on older Python releases
-Date: Wed, 13 Apr 2022 13:09:47 +0000
-Message-ID: <168488.patch.acd683b46285@nixpkgs.nixlore.dev>
-In-Reply-To: <168488@nixpkgs.nixlore.dev>
-References: <168488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.35.1 -> 2.35.2
+Date: Wed, 13 Apr 2022 13:10:48 +0000
+Message-ID: <168489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168488/commits/acd683b46285fd2cdacc3a8a16d8f3a1307a90c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168489
+X-GitHub-Login: loadx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geocachingapi/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+From git [release notes]:
+> This release merges up the fixes that appear in v2.30.3, v2.31.2, v2.32.1, v2.33.2 and v2.34.2 to address the security issue CVE-2022-24765; see the release notes for these versions for details.
 
-diff --git a/pkgs/development/python-modules/geocachingapi/default.nix b/pkgs/development/python-modules/geocachingapi/default.nix
-index d72a4e3eb6c7..2b4bba0a434b 100644
---- a/pkgs/development/python-modules/geocachingapi/default.nix
-+++ b/pkgs/development/python-modules/geocachingapi/default.nix
-@@ -3,6 +3,7 @@
- , backoff
- , buildPythonPackage
- , fetchFromGitHub
-+, pythonOlder
- , setuptools-scm
- , yarl
- }:
-@@ -10,6 +11,9 @@
- buildPythonPackage rec {
-   pname = "geocachingapi";
-   version = "0.1.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "Sholofly";
-@@ -33,7 +37,9 @@ buildPythonPackage rec {
-   # Tests require a token and network access
-   doCheck = false;
- 
--  pythonImportsCheck = [ "geocachingapi" ];
-+  pythonImportsCheck = [
-+    "geocachingapi"
-+  ];
- 
-   meta = with lib; {
-     description = "Python API to control the Geocaching API";
+[release notes]: https://github.com/git/git/blob/master/Documentation/RelNotes/2.35.2.txt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168489
+base-commit: 33ff968152ba364f17a5f8cde74ab25b6bad2897
