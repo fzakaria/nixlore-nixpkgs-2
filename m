@@ -1,91 +1,54 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/stage-1-systemd: Add a test for LUKS keyfiles
-Date: Wed, 13 Apr 2022 22:12:26 +0000
-Message-ID: <168554.patch.28c7721aa3ca@nixpkgs.nixlore.dev>
-In-Reply-To: <168554@nixpkgs.nixlore.dev>
-References: <168554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium{Beta,Dev}: Fix a build error by disabling PGO
+Date: Wed, 13 Apr 2022 22:12:43 +0000
+Message-ID: <168555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168554/commits/28c7721aa3caaeb84742250a911d951a7d817688
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168555
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                   |  1 +
- nixos/tests/systemd-initrd-luks-keyfile.nix | 53 +++++++++++++++++++++
- 2 files changed, 54 insertions(+)
- create mode 100644 nixos/tests/systemd-initrd-luks-keyfile.nix
+This fixes build errors like this:
+error: Could not read profile ../../chrome/build/pgo_profiles/chrome-linux-4951-1649181099-528ef6669805f2d3db6f3ad7429cfa57a6078271.profdata: unsupported instrumentation profile format version
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 3f3e672d6fd5..5158bc681e08 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -524,6 +524,7 @@ in
-   systemd-confinement = handleTest ./systemd-confinement.nix {};
-   systemd-cryptenroll = handleTest ./systemd-cryptenroll.nix {};
-   systemd-escaping = handleTest ./systemd-escaping.nix {};
-+  systemd-initrd-luks-keyfile = handleTest ./systemd-initrd-luks-keyfile.nix {};
-   systemd-initrd-luks-password = handleTest ./systemd-initrd-luks-password.nix {};
-   systemd-initrd-shutdown = handleTest ./systemd-shutdown.nix { systemdStage1 = true; };
-   systemd-initrd-simple = handleTest ./systemd-initrd-simple.nix {};
-diff --git a/nixos/tests/systemd-initrd-luks-keyfile.nix b/nixos/tests/systemd-initrd-luks-keyfile.nix
-new file mode 100644
-index 000000000000..970163c36a4f
---- /dev/null
-+++ b/nixos/tests/systemd-initrd-luks-keyfile.nix
-@@ -0,0 +1,53 @@
-+import ./make-test-python.nix ({ lib, pkgs, ... }: let
-+
-+  keyfile = pkgs.writeText "luks-keyfile" ''
-+    MIGHAoGBAJ4rGTSo/ldyjQypd0kuS7k2OSsmQYzMH6TNj3nQ/vIUjDn7fqa3slt2
-+    gV6EK3TmTbGc4tzC1v4SWx2m+2Bjdtn4Fs4wiBwn1lbRdC6i5ZYCqasTWIntWn+6
-+    FllUkMD5oqjOR/YcboxG8Z3B5sJuvTP9llsF+gnuveWih9dpbBr7AgEC
-+  '';
-+
-+in {
-+  name = "systemd-initrd-luks-keyfile";
-+
-+  nodes.machine = { pkgs, ... }: {
-+    # Use systemd-boot
-+    virtualisation = {
-+      emptyDiskImages = [ 512 ];
-+      useBootLoader = true;
-+      useEFIBoot = true;
-+    };
-+    boot.loader.systemd-boot.enable = true;
-+
-+    environment.systemPackages = with pkgs; [ cryptsetup ];
-+    boot.initrd.systemd = {
-+      enable = true;
-+      emergencyAccess = true;
-+    };
-+
-+    specialisation.boot-luks.configuration = {
-+      boot.initrd.luks.devices = lib.mkVMOverride {
-+        cryptroot = {
-+          device = "/dev/vdc";
-+          keyFile = "/etc/cryptroot.key";
-+        };
-+      };
-+      virtualisation.bootDevice = "/dev/mapper/cryptroot";
-+      boot.initrd.systemd.contents."/etc/cryptroot.key".source = keyfile;
-+    };
-+  };
-+
-+  testScript = ''
-+    # Create encrypted volume
-+    machine.wait_for_unit("multi-user.target")
-+    machine.succeed("cryptsetup luksFormat -q --iter-time=1 -d ${keyfile} /dev/vdc")
-+
-+    # Boot from the encrypted disk
-+    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-luks.conf")
-+    machine.succeed("sync")
-+    machine.crash()
-+
-+    # Boot and decrypt the disk
-+    machine.wait_for_unit("multi-user.target")
-+    assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount")
-+  '';
-+})
+We already package the most recent stable LLVM version for Chromium but Google
+relies on unreleased (Git) versions (thanks...). This isn't ideal but I
+don't have the time to package yet another LLVM version so it'll have to
+cut it for now.
+
+See build/config/compiler/pgo/pgo.gni:
+- 0 : Means that PGO is turned off.
+- 1 : Used during the PGI (instrumentation) phase.
+- 2 : Used during the PGO (optimization) phase.
+
+With is_official_build the default is chrome_pgo_phase = 2.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168555
+base-commit: 6826bc67ffb00f62696f2464a57b47d7f4b52414
