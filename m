@@ -1,89 +1,63 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.qiskit-aer: 0.10.3 -> 0.10.4
-Date: Wed, 13 Apr 2022 19:06:44 +0000
-Message-ID: <168519.patch.c519bc33e89f@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.qiskit-ibmq-provider: 0.18.3 -> 0.19.0
+Date: Wed, 13 Apr 2022 19:06:45 +0000
+Message-ID: <168519.patch.e95a63295b2e@nixpkgs.nixlore.dev>
 In-Reply-To: <168519@nixpkgs.nixlore.dev>
 References: <168519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/c519bc33e89fad4b97685725760dfd26f7f8f96b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/e95a63295b2e0eff8eb57fee6ef71d60553f7246
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-aer/default.nix       | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ .../python-modules/qiskit-ibmq-provider/default.nix      | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-index d7b195f1debf..7fb67c5449bd 100644
---- a/pkgs/development/python-modules/qiskit-aer/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aer/default.nix
-@@ -30,7 +30,7 @@
- 
+diff --git a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
+index 0c8f74cf66dd..8f8d510712c9 100644
+--- a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
++++ b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
+@@ -40,7 +40,7 @@ let
+ in
  buildPythonPackage rec {
-   pname = "qiskit-aer";
--  version = "0.10.3";
-+  version = "0.10.4";
-   format = "pyproject";
+   pname = "qiskit-ibmq-provider";
+-  version = "0.18.3";
++  version = "0.19.0";
  
    disabled = pythonOlder "3.6";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
+ 
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
      owner = "Qiskit";
-     repo = "qiskit-aer";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-COvJCj18qRNQJUXKrtlYJQGLjna44IgtNZeNVJJaIHg=";
-+    sha256 = "sha256-mf+Pgw/daFkt1bvqSeYzlO/Sd2F2MtwZcLr+h1u+eb0=";
+-    sha256 = "1n1w1lnq2xw94hhhn6kdvw8dqlxk5fxwpm8ng31gxbp1s3qgni17";
++    sha256 = "sha256-ODu8OgGpzlMjRX7ebMu4DXKj6jUyohCq4Hb8aV5eWIU=";
    };
  
+   propagatedBuildInputs = [
+@@ -58,6 +58,7 @@ buildPythonPackage rec {
+     requests
+     requests_ntlm
+     websocket-client
++    websockets
+   ] ++ lib.optionals withVisualization visualizationPackages;
+ 
    postPatch = ''
-@@ -55,15 +55,14 @@ buildPythonPackage rec {
-     cmake
-     ninja
-     scikit-build
--    pybind11
-   ];
+@@ -72,12 +73,12 @@ buildPythonPackage rec {
+     pproxy
+     qiskit-aer
+     vcrpy
+-    websockets
+   ] ++ lib.optionals (!withVisualization) visualizationPackages;
  
-   buildInputs = [
-     blas
-     catch2
-+    nlohmann_json
-     fmt
-     muparserx
--    nlohmann_json
-     spdlog
-   ];
- 
-@@ -71,6 +70,7 @@ buildPythonPackage rec {
-     cvxpy
-     cython  # generates some cython files at runtime that need to be cython-ized
-     numpy
-+    pybind11
-   ];
- 
-   preBuild = ''
-@@ -80,19 +80,18 @@ buildPythonPackage rec {
-   dontUseCmakeConfigure = true;
- 
-   # *** Testing ***
--
-   pythonImportsCheck = [
-     "qiskit.providers.aer"
-     "qiskit.providers.aer.backends.qasm_simulator"
-     "qiskit.providers.aer.backends.controller_wrappers" # Checks C++ files built correctly. Only exists if built & moved to output
-   ];
--  # Slow tests
+   pythonImportsCheck = [ "qiskit.providers.ibmq" ];
+-  # These disabled tests require internet connection, aren't skipped elsewhere
    disabledTests = [
--    "test_snapshot" # TODO: these ~30 tests fail on setup due to pytest fixture issues?
--    "test_initialize_2" # TODO: simulations appear incorrect, off by >10%.
--    # These tests fail on cvxpy >= 1.1.15
-+    # these tests don't work with cvxpy >= 1.1.15
-     "test_clifford"
-     "test_approx_random"
-+    "test_snapshot" # TODO: these ~30 tests fail on setup due to pytest fixture issues?
-+    "test_initialize_2" # TODO: simulations appear incorrect, off by >10%.
-+    "test_pauli_error_2q_gate_from_string_1qonly"
- 
-     # these fail for some builds. Haven't been able to reproduce error locally.
-     "test_kraus_gate_noise"
++    "test_coder_operators"  # fails for some reason on nixos-21.05+
++    # These disabled tests require internet connection, aren't skipped elsewhere
+     "test_old_api_url"
+     "test_non_auth_url"
+     "test_non_auth_url_with_hub"
