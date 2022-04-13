@@ -1,48 +1,213 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeltachat: 1.76.0 -> 1.77.0
-Date: Wed, 13 Apr 2022 00:47:37 +0000
-Message-ID: <168429.patch.fac966a9664a@nixpkgs.nixlore.dev>
-In-Reply-To: <168429@nixpkgs.nixlore.dev>
-References: <168429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.graphviz: 0.19.1 -> 0.20
+Date: Wed, 13 Apr 2022 00:48:04 +0000
+Message-ID: <168350.c1097435477@nixpkgs.nixlore.dev>
+In-Reply-To: <168350@nixpkgs.nixlore.dev>
+References: <168350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168429/commits/fac966a9664a403f0e5ca423b839c19884293101
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168350#issuecomment-1097435477
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/deltachat/deltachat-core-rust/blob/1.77.0/CHANGELOG.md
----
- pkgs/development/libraries/libdeltachat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 168350` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
-index 5b969284995c..990a9e40960e 100644
---- a/pkgs/development/libraries/libdeltachat/default.nix
-+++ b/pkgs/development/libraries/libdeltachat/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdeltachat";
--  version = "1.76.0";
-+  version = "1.77.0";
- 
-   src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-core-rust";
-     rev = version;
--    hash = "sha256-aeYOszOFyLaC1xKswYZLzqoWSFFWOOeOkc+WrtqU0jo=";
-+    hash = "sha256-SEsa83PQ2r3PBJuJhTMeje1n2mZUt/f61DvoVPwyxvs=";
-   };
- 
-   patches = [
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-sBFXcLXpAkX+HzRKrLKaHhi5ieS8Yc/Uf30WcXyWrok=";
-+    hash = "sha256-6srybgs1DGaE6iMrnRUWRnoQM00VCsZwMNdKQ2eqqxg=";
-   };
- 
-   nativeBuildInputs = [
+  5 packages marked as broken and skipped:
+
+- pepper
+- python310Packages.dask-xgboost
+- python310Packages.optuna
+- python39Packages.dask-xgboost
+- python39Packages.optuna
+
+  87 packages failed to build:
+
+- apache-airflow (python39Packages.apache-airflow)
+- awslimitchecker
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- cmake-language-server
+- commitizen
+- cwltool
+- flexget
+- home-assistant-component-tests.airnow
+- home-assistant-component-tests.eafm
+- home-assistant-component-tests.github
+- home-assistant-component-tests.iqvia
+- home-assistant-component-tests.modern_forms
+- home-assistant-component-tests.onboarding
+- home-assistant-component-tests.openuv
+- home-assistant-component-tests.overkiz
+- home-assistant-component-tests.prosegur
+- home-assistant-component-tests.radio_browser
+- home-assistant-component-tests.roku
+- home-assistant-component-tests.simplisafe
+- home-assistant-component-tests.tesla_wall_connector
+- home-assistant-component-tests.toon
+- home-assistant-component-tests.velbus
+- home-assistant-component-tests.wled
+- home-assistant-component-tests.yale_smart_alarm
+- ioccheck
+- libceph
+- mnemosyne
+- poetry2conda (python39Packages.poetry2conda)
+- python310Packages.apache-airflow
+- python310Packages.augmax
+- python310Packages.catboost
+- python310Packages.einops
+- python310Packages.ibis-framework
+- python310Packages.mapbox
+- python310Packages.qiskit-finance
+- python310Packages.schema-salad
+- python310Packages.scikit-bio
+- python310Packages.xgboost
+- python39Packages.aioeafm
+- python39Packages.aiogithubapi
+- python39Packages.aiomodernforms
+- python39Packages.aria2p
+- python39Packages.backoff
+- python39Packages.cachecontrol
+- python39Packages.censys
+- python39Packages.cherrypy
+- python39Packages.elegy
+- python39Packages.geocachingapi
+- python39Packages.hypothesis-auto
+- python39Packages.ibis-framework
+- python39Packages.jedi-language-server
+- python39Packages.mapbox
+- python39Packages.pipenv-poetry-migrate
+- python39Packages.poetry
+- python39Packages.pyairnow
+- python39Packages.pyalgotrade
+- python39Packages.pyiqvia
+- python39Packages.pylxd
+- python39Packages.pyopenuv
+- python39Packages.pyoverkiz
+- python39Packages.pyprosegur
+- python39Packages.pysnow
+- python39Packages.qiskit
+- python39Packages.qiskit-finance
+- python39Packages.radios
+- python39Packages.rokuecp
+- python39Packages.schema-salad
+- python39Packages.scikit-bio
+- python39Packages.simplisafe-python
+- python39Packages.tesla-wall-connector
+- python39Packages.teslajsonpy
+- python39Packages.toonapi
+- python39Packages.treex
+- python39Packages.velbus-aio
+- python39Packages.versionfinder
+- python39Packages.wled
+- python39Packages.ws4py
+- python39Packages.yalesmartalarmclient
+- qemu_full
+- sabnzbd
+- sambaFull (samba4Full)
+- soco-cli
+- tebreak
+- theharvester
+- tribler
+
+  97 packages built:
+
+- beets
+- beetsExternalPlugins.alternatives
+- beetsExternalPlugins.copyartifacts
+- beetsExternalPlugins.extrafiles
+- home-assistant-component-tests.profiler
+- home-assistant-component-tests.roomba
+- home-assistant-component-tests.sonos
+- napalm
+- python310Packages.aioeafm
+- python310Packages.aiogithubapi
+- python310Packages.aiomodernforms
+- python310Packages.amqtt
+- python310Packages.aria2p
+- python310Packages.backoff
+- python310Packages.cachecontrol
+- python310Packages.censys
+- python310Packages.cherrypy
+- python310Packages.consonance
+- python310Packages.diagrams
+- python310Packages.dissononce
+- python310Packages.geocachingapi
+- python310Packages.graphviz
+- python310Packages.hypothesis-auto
+- python310Packages.jedi-language-server
+- python310Packages.junos-eznc
+- python310Packages.mxnet
+- python310Packages.objgraph
+- python310Packages.pipenv-poetry-migrate
+- python310Packages.poetry
+- python310Packages.poetry2conda
+- python310Packages.pyairnow
+- python310Packages.pyalgotrade
+- python310Packages.pyiqvia
+- python310Packages.pylxd
+- python310Packages.pyopenuv
+- python310Packages.pyoverkiz
+- python310Packages.pyprosegur
+- python310Packages.pyro-ppl
+- python310Packages.pysnow
+- python310Packages.pytm
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-terra
+- python310Packages.radios
+- python310Packages.retworkx
+- python310Packages.rokuecp
+- python310Packages.roombapy
+- python310Packages.simplisafe-python
+- python310Packages.skidl
+- python310Packages.soco
+- python310Packages.streamz
+- python310Packages.tesla-wall-connector
+- python310Packages.teslajsonpy
+- python310Packages.toonapi
+- python310Packages.transitions
+- python310Packages.velbus-aio
+- python310Packages.versionfinder
+- python310Packages.volvooncall
+- python310Packages.wled
+- python310Packages.ws4py
+- python310Packages.yalesmartalarmclient
+- python310Packages.yowsup
+- python39Packages.amqtt
+- python39Packages.augmax
+- python39Packages.catboost
+- python39Packages.consonance
+- python39Packages.diagrams
+- python39Packages.dissononce
+- python39Packages.einops
+- python39Packages.graphviz
+- python39Packages.junos-eznc
+- python39Packages.mxnet
+- python39Packages.napalm
+- python39Packages.napalm-hp-procurve
+- python39Packages.objgraph
+- python39Packages.pyro-ppl
+- python39Packages.pytm
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-machine-learning
+- python39Packages.qiskit-nature
+- python39Packages.qiskit-optimization
+- python39Packages.qiskit-terra
+- python39Packages.retworkx
+- python39Packages.roombapy
+- python39Packages.skidl
+- python39Packages.soco
+- python39Packages.streamz
+- python39Packages.transitions
+- python39Packages.volvooncall
+- python39Packages.xgboost
+- python39Packages.yowsup
+- quark-engine
