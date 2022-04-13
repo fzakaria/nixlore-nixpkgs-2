@@ -1,41 +1,30 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt5, libsForQt5: 5.12 -> 5.14 on darwin
-Date: Wed, 13 Apr 2022 19:31:15 +0000
-Message-ID: <168524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsForQt5.qt5.qtserialbus: enable for qt 5.14
+Date: Wed, 13 Apr 2022 19:31:16 +0000
+Message-ID: <168524.patch.c55f61061e4f@nixpkgs.nixlore.dev>
+In-Reply-To: <168524@nixpkgs.nixlore.dev>
+References: <168524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168524/commits/c55f61061e4f5c0676f158dc55c68867dd19a1f0
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-While (as noted in #125548) qtwebengine and therefore qtfull will require the SDK bump for darwin at #101229, Qt 5.12 reached EOL in December 2021. As such, since both 5.12 and 5.14 are both now EOL, it may now be prudent to bump macOS's default to 5.14 pending the SDK bump, to at least bring the software to a EOL-and-from-2019 version rather than an EOL-and-from-2018 version.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168524
-base-commit: 6ddcd831fa871ecbf311cc5d57501892253ad190
+ pkgs/development/libraries/qt-5/5.14/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
+index 15c85961adcf..2bb0695c8d06 100644
+--- a/pkgs/development/libraries/qt-5/5.14/default.nix
++++ b/pkgs/development/libraries/qt-5/5.14/default.nix
+@@ -194,6 +194,7 @@ let
+       qtquickcontrols2 = callPackage ../modules/qtquickcontrols2.nix {};
+       qtscript = callPackage ../modules/qtscript.nix {};
+       qtsensors = callPackage ../modules/qtsensors.nix {};
++      qtserialbus = callPackage ../modules/qtserialbus.nix {};
+       qtserialport = callPackage ../modules/qtserialport.nix {};
+       qtspeech = callPackage ../modules/qtspeech.nix {};
+       qtsvg = callPackage ../modules/qtsvg.nix {};
