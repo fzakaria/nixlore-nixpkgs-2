@@ -1,39 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jax: 0.3.5 -> 0.3.6
-Date: Wed, 13 Apr 2022 18:54:27 +0000
-Message-ID: <168452.c1098378378@nixpkgs.nixlore.dev>
-In-Reply-To: <168452@nixpkgs.nixlore.dev>
-References: <168452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.appthreat-vulnerability-db: 2.0.1 -> 2.0.2
+Date: Wed, 13 Apr 2022 18:55:02 +0000
+Message-ID: <168482.merged.1649876102@nixpkgs.nixlore.dev>
+In-Reply-To: <168482@nixpkgs.nixlore.dev>
+References: <168482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168452#issuecomment-1098378378
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168482
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168452` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages failed to build:
-
-- python310Packages.augmax
-- python310Packages.dm-haiku
-- python39Packages.dm-haiku
-- python39Packages.elegy
-- python39Packages.flax
-- python39Packages.optax
-- python39Packages.treex
-
-  11 packages built:
-
-- python310Packages.chex
-- python310Packages.jax
-- python310Packages.jmp
-- python310Packages.objax
-- python310Packages.treeo
-- python39Packages.augmax
-- python39Packages.chex
-- python39Packages.jax
-- python39Packages.jmp
-- python39Packages.objax
-- python39Packages.treeo
+Merged into master as d5898842a9d4dd2084d3be970d9e4ce77e43324e.
