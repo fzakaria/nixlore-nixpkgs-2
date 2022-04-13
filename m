@@ -1,27 +1,29 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/stage-1-systemd: Implement and test hibernation
-Date: Wed, 13 Apr 2022 21:21:40 +0000
-Message-ID: <168477.rc849909788@nixpkgs.nixlore.dev>
-In-Reply-To: <168477.rc849409875@nixpkgs.nixlore.dev>
-References: <168477@nixpkgs.nixlore.dev> <168477.rc849409875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] go1.16: remove
+Date: Wed, 13 Apr 2022 21:22:51 +0000
+Message-ID: <168480.rc849910532@nixpkgs.nixlore.dev>
+In-Reply-To: <168480.rc849462870@nixpkgs.nixlore.dev>
+References: <168480@nixpkgs.nixlore.dev> <168480.rc849462870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168477#discussion_r849909788
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480#discussion_r849910532
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-> @@ -59,7 +59,10 @@ let
->        ${if config.boot.initrd.systemd.enable then ''
->          cp ${config.system.build.bootStage2} $out/prepare-root
->          substituteInPlace $out/prepare-root --subst-var-by systemConfig $out
-> -        ln -s "$systemd/lib/systemd/systemd" $out/init
-> +        # This must not be a sylink or the abs_path of the grub builder for the tests
-> +        # will resolve the symlink and we end up with a path that doesn't point to a
-> +        # system closure.
-> +        cp "$systemd/lib/systemd/systemd" $out/init
+> diff --git a/pkgs/development/tools/textql/default.nix b/pkgs/development/tools/textql/default.nix
+> @@ -1,27 +1,32 @@
+> [...]
+> -    sha256 = "1b61w4pc5gl7m12mphricihzq7ifnzwn0yyw3ypv0d0fj26h5hc3";
+> +    rev    = "fca00ecc76c8d9891b195ad2c1359d39f0213604";
+> +    sha256 = "1v1nq7q2jr7d7kimlbykmh9d73cw750ybcz7v7l091qxjsii3irm";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/dinedal/textql/commit/a0d7038c8c30671dfd618f47322814ab492c11a1.patch";
 
-That would touch the `init=` parameter in the grub builder, something I don't feel comfortable doing.
-Also it's not unlikely that this would happen with real systems as well, I didn't check further
+> we should reference it via the fork 
+
+Revert this change. If the fork is deleted the patch will disappear. Please add a comment linking the PR the commit came from.
