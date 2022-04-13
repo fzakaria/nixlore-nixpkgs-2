@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ipvych" <ipvych@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: qutebrowser crashes on file dialog
-Date: Wed, 13 Apr 2022 13:43:28 +0000
-Message-ID: <168484.c1098068132@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2022 13:52:34 +0000
+Message-ID: <168484.c1098077911@nixpkgs.nixlore.dev>
 In-Reply-To: <168484@nixpkgs.nixlore.dev>
 References: <168484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168484#issuecomment-1098068132
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168484#issuecomment-1098077911
+X-GitHub-Login: ipvych
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit confused: qutebrowser has no GTK dependency at all, AFAIK. The file picker dialog opens up just fine and it's a standard Qt window, for me.
+This happened because I used `QT_QPA_PLATFORMTHEME` and `QT_STYLE_OVERRIDE` environment variables to force Qt to use my GTK theme, removing them fixed issue with qutebrowser. 
 
-Maybe this has something to do with your theme `Adwaita::Style`, I have no Qt themes installed.
+I will try to find out why using these variables causes issues. Sorry for bothering, you can close this issue now since it is not related to qutebrowser.
