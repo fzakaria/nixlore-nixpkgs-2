@@ -1,19 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium: 0.50.2 -> 0.50.3
-Date: Wed, 13 Apr 2022 16:58:29 +0000
-Message-ID: <167984.r941287237@nixpkgs.nixlore.dev>
-In-Reply-To: <167984@nixpkgs.nixlore.dev>
-References: <167984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai: 0.16.0 -> 0.18.0
+Date: Wed, 13 Apr 2022 17:21:50 +0000
+Message-ID: <167981.c1098300564@nixpkgs.nixlore.dev>
+In-Reply-To: <167981@nixpkgs.nixlore.dev>
+References: <167981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167984#pullrequestreview-941287237
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167981#issuecomment-1098300564
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 167981` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Works as expected
+  2 packages built:
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+- openai (python39Packages.openai)
+- python310Packages.openai
