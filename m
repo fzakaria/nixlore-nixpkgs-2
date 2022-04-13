@@ -1,50 +1,50 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] nixos/release-notes: document ncdns incompatible changes
-Date: Wed, 13 Apr 2022 19:06:12 +0000
-Message-ID: <168519.patch.3bb46db14e28@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.pycep-parser: 0.3.2 -> 0.3.4
+Date: Wed, 13 Apr 2022 19:06:13 +0000
+Message-ID: <168519.patch.3b380d286383@nixpkgs.nixlore.dev>
 In-Reply-To: <168519@nixpkgs.nixlore.dev>
 References: <168519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/3bb46db14e289d751d5ab06b59fb88d38ad8038c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/3b380d28638362cbd677e206227de1a903d396f6
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/from_md/release-notes/rl-2205.section.xml | 7 +++++++
- nixos/doc/manual/release-notes/rl-2205.section.md          | 2 ++
- 2 files changed, 9 insertions(+)
+ pkgs/development/python-modules/pycep-parser/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index e5e03ace0942..96dbfd59c83b 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -504,6 +504,13 @@
-           </listitem>
-         </itemizedlist>
-       </listitem>
-+      <listitem>
-+        <para>
-+          In the ncdns module, the default value of
-+          <literal>services.ncdns.address</literal> has been changed to
-+          the IPv6 loopback address (<literal>::1</literal>).
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <literal>openssh</literal> has been update to 8.9p1, changing
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 0a4b43db8fad..a1b0212fafc3 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -160,6 +160,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-       (`services.pdns-recursor.dns.address`, `services.pdns-recursor.dns.allowFrom`);
-     - allow only local connections to the REST API server (`services.pdns-recursor.api.allowFrom`).
+diff --git a/pkgs/development/python-modules/pycep-parser/default.nix b/pkgs/development/python-modules/pycep-parser/default.nix
+index d76f72630a6b..3e8104ea33b8 100644
+--- a/pkgs/development/python-modules/pycep-parser/default.nix
++++ b/pkgs/development/python-modules/pycep-parser/default.nix
+@@ -12,7 +12,7 @@
  
-+- In the ncdns module, the default value of `services.ncdns.address` has been changed to the IPv6 loopback address (`::1`).
-+
- - `openssh` has been update to 8.9p1, changing the FIDO security key middleware interface.
+ buildPythonPackage rec {
+   pname = "pycep-parser";
+-  version = "0.3.2";
++  version = "0.3.4";
+   format = "pyproject";
  
- - `services.k3s.enable` no longer implies `systemd.enableUnifiedCgroupHierarchy = false`, and will default to the 'systemd' cgroup driver when using `services.k3s.docker = true`.
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "gruebel";
+     repo = "pycep";
+     rev = version;
+-    hash = "sha256-ud26xJQWdu7wtv75/K16HSSw0MvaSr3H1hDZBPjSzYE=";
++    hash = "sha256-o2sYPvZVevDqZV8EtKWTL2zHHzX2kmTZ4iVHsUhFv7M=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -41,8 +41,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'version = "0.3.2-alpha.4"' 'version = "${version}"' \
+-      --replace 'regex = "^2022.3.2"' 'regex = "*"'
++      --replace 'regex = "^2022.3.15"' 'regex = "*"'
+   '';
+ 
+   pythonImportsCheck = [
