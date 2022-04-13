@@ -1,15 +1,17 @@
-From: "ettom" <ettom@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zeyple: init at cc125b7
-Date: Tue, 12 Apr 2022 02:11:16 +0000
-Message-ID: <163082.c1095832667@nixpkgs.nixlore.dev>
-In-Reply-To: <163082@nixpkgs.nixlore.dev>
-References: <163082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jamesdsp: add PulseAudio support
+Date: Wed, 13 Apr 2022 13:55:35 +0000
+Message-ID: <163170.c1098081230@nixpkgs.nixlore.dev>
+In-Reply-To: <163170@nixpkgs.nixlore.dev>
+References: <163170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163082#issuecomment-1095832667
-X-GitHub-Login: ettom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163170#issuecomment-1098081230
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt I applied your suggestions, how does it look?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/807
