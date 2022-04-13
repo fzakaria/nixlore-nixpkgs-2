@@ -1,15 +1,15 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares: 3.2.54 -> 3.2.55
-Date: Wed, 13 Apr 2022 22:52:35 +0000
-Message-ID: <168305.c1098553894@nixpkgs.nixlore.dev>
-In-Reply-To: <168305@nixpkgs.nixlore.dev>
-References: <168305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_5: 5.0.0 -> 5.1.1
+Date: Wed, 13 Apr 2022 22:58:04 +0000
+Message-ID: <168476.c1098556419@nixpkgs.nixlore.dev>
+In-Reply-To: <168476@nixpkgs.nixlore.dev>
+References: <168476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168305#issuecomment-1098553894
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168476#issuecomment-1098556419
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't conflict with #161788, looks fine to merge
+Looks great, thanks!
