@@ -1,87 +1,74 @@
-From: "Will Dietz" <w@wdtz.org>
+From: =?utf-8?q?Justinas_Stankevi=C4=8Dius?= <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python3Packages.fenics: fix build, pin to older boost (#166728)
-Date: Wed, 13 Apr 2022 19:06:54 +0000
-Message-ID: <168519.patch.dde5b0ca7a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] jellyfin-ffmpeg: init at 4.4.1-4, use as default for jellyfin (#151617)
+Date: Wed, 13 Apr 2022 19:06:55 +0000
+Message-ID: <168519.patch.253290946223@nixpkgs.nixlore.dev>
 In-Reply-To: <168519@nixpkgs.nixlore.dev>
 References: <168519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/dde5b0ca7a1e6a4fd46ead57a0a4b74b68e8255b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/25329094622390a26ef39fe9503627783ce6d1cd
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* python3Packages.fenics: fix build, pin to older boost
-
-Looking at upstream, there are various issues with newer boost.
-(At least some of them have been since fixed)
-
-For now, fix the build by using a version of boost that works
-with the current version.
-
-Error here was complaining about `std::min_element`,
-which is no longer available, apparently, due to newer boost
-no longer (transitively) including <algorithm>.
-
-This was added in C++17, so I'm not sure the cmake flag
-specifying dolfin built with C++11 makes sense or is used.
-Leaving for now :).
-
-* nixos/tests/fenics: fix name of machine/node in script
-
-Still fails for now.
-
-* python3Packages.fenics: fix accidentally changed strings in subst
-
-Looks like in migration to pkg-config this was erroneously
-changed from `pkgconfig` (python package, and source string)
-to `pkg-config` (nix package name, tool name).
-(see 9bb3fccb5b55326cb3c2c507464a8a28d44d1730)
-
-Fixes the NixOS test.
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- nixos/tests/fenics.nix                                     | 2 +-
- pkgs/development/libraries/science/math/fenics/default.nix | 4 ++--
- pkgs/top-level/python-packages.nix                         | 1 +
- 3 files changed, 4 insertions(+), 3 deletions(-)
+ .../libraries/jellyfin-ffmpeg/default.nix     | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  6 +++-
+ 2 files changed, 35 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/jellyfin-ffmpeg/default.nix
 
-diff --git a/nixos/tests/fenics.nix b/nixos/tests/fenics.nix
-index f0a8c32c7cd8..1d182cfc4499 100644
---- a/nixos/tests/fenics.nix
-+++ b/nixos/tests/fenics.nix
-@@ -44,6 +44,6 @@ in
-     { nodes, ... }:
-     ''
-       start_all()
--      node1.succeed("${fenicsScript}")
-+      fenicsnode.succeed("${fenicsScript}")
-     '';
- })
-diff --git a/pkgs/development/libraries/science/math/fenics/default.nix b/pkgs/development/libraries/science/math/fenics/default.nix
-index 2690d544c2c8..9ca4d6314c1e 100644
---- a/pkgs/development/libraries/science/math/fenics/default.nix
-+++ b/pkgs/development/libraries/science/math/fenics/default.nix
-@@ -243,8 +243,8 @@ let
-       export CMAKE_PREFIX_PATH=${pybind11}/share/cmake/pybind11:$CMAKE_PREFIX_PATH
-       substituteInPlace setup.py --replace "pybind11==2.2.4" "pybind11"
-       substituteInPlace dolfin/jit/jit.py \
--        --replace 'pkg-config.exists("dolfin")' 'pkg-config.exists("${dolfin}/lib/pkgconfig/dolfin.pc")' \
--        --replace 'pkg-config.parse("dolfin")' 'pkg-config.parse("${dolfin}/lib/pkgconfig/dolfin.pc")'
-+        --replace 'pkgconfig.exists("dolfin")' 'pkgconfig.exists("${dolfin}/lib/pkgconfig/dolfin.pc")' \
-+        --replace 'pkgconfig.parse("dolfin")' 'pkgconfig.parse("${dolfin}/lib/pkgconfig/dolfin.pc")'
-     '';
-     buildInputs = [
-       dolfin
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f04e5766b6f9..4037d1b86f60 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2851,6 +2851,7 @@ in {
+diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+new file mode 100644
+index 000000000000..925e58d6a327
+--- /dev/null
++++ b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+@@ -0,0 +1,30 @@
++{ ffmpeg_4, ffmpeg-full, fetchFromGitHub, lib }:
++
++(ffmpeg-full.override { ffmpeg = ffmpeg_4; }).overrideAttrs (old: rec {
++  name = "jellyfin-ffmpeg";
++  version = "4.4.1-4";
++
++  src = fetchFromGitHub {
++    owner = "jellyfin";
++    repo = "jellyfin-ffmpeg";
++    rev = "v${version}";
++    sha256 = "0y7iskamlx30f0zknbscpi308y685nbnbf5gr9cj1znr5dlfb0bn";
++  };
++
++  postPatch = ''
++    for file in $(cat debian/patches/series); do
++      patch -p1 < debian/patches/$file
++    done
++
++    ${old.postPatch or ""}
++  '';
++
++  doCheck = false; # https://github.com/jellyfin/jellyfin-ffmpeg/issues/79
++
++  meta = with lib; {
++    description = "${old.meta.description} (Jellyfin fork)";
++    homepage = "https://github.com/jellyfin/jellyfin-ffmpeg";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ justinas ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc93b0a3be4d..283c0fc798fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3424,7 +3424,11 @@ with pkgs;
  
-   fenics = callPackage ../development/libraries/science/math/fenics {
-     hdf5 = pkgs.hdf5_1_10;
-+    boost = pkgs.boost169;
-   };
+   jellycli = callPackage ../applications/audio/jellycli { };
  
-   ffcv = callPackage ../development/python-modules/ffcv { };
+-  jellyfin = callPackage ../servers/jellyfin { };
++  jellyfin = callPackage ../servers/jellyfin {
++    ffmpeg = jellyfin-ffmpeg;
++  };
++
++  jellyfin-ffmpeg = callPackage ../development/libraries/jellyfin-ffmpeg { };
+ 
+   jellyfin-media-player = libsForQt5.callPackage ../applications/video/jellyfin-media-player {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Cocoa CoreAudio MediaPlayer;
