@@ -1,17 +1,26 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 0.16.0 -> 0.18.0
-Date: Wed, 13 Apr 2022 17:48:41 +0000
-Message-ID: <167981.r941344413@nixpkgs.nixlore.dev>
-In-Reply-To: <167981@nixpkgs.nixlore.dev>
-References: <167981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint: fix tomli build issue with black
+Date: Wed, 13 Apr 2022 18:29:02 +0000
+Message-ID: <167718.rc849777824@nixpkgs.nixlore.dev>
+In-Reply-To: <167718.rc849737051@nixpkgs.nixlore.dev>
+References: <167718@nixpkgs.nixlore.dev> <167718.rc849737051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167981#pullrequestreview-941344413
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167718#discussion_r849777824
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+> @@ -249,6 +255,8 @@ let
+>                  "test_cookies.py"
+>                  # requires network
+>                  "test_worker.py"
+> +                # fails on aarch64
+> +                "test_server_events.py"
 
-Reviewed-by: malob <malob@users.noreply.github.com>
+Octoprint is specifically for aarch64 (raspberry pi).
+It makes no sense to mark it as broken on aarch64.
+
+Most of those quirky version and test overrides can be removed, once octoprint moves to the next version (see pr #165328)
