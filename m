@@ -1,38 +1,40 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feedback wanted: Desktops maturity
-Date: Wed, 13 Apr 2022 20:32:43 +0000
-Message-ID: <168532.c1098461209@nixpkgs.nixlore.dev>
-In-Reply-To: <168532@nixpkgs.nixlore.dev>
-References: <168532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioshelly: 1.0.11 -> 2.0.0
+Date: Wed, 13 Apr 2022 20:39:46 +0000
+Message-ID: <168538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168532#issuecomment-1098461209
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168538
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use gnome flashback as a daily driver (with xmonad) and it works fine for me.
+###### Description of changes
+https://github.com/home-assistant-libs/aioshelly/releases/tag/2.0.0
 
-On Wed, Apr 13, 2022, 22:20 davidak ***@***.***> wrote:
+###### Things done
 
-> @mkg20001 <https://github.com/mkg20001> sounds good. in my quick test i
-> also haven't encountered any issues
->
-> After enabling the desktop it uses the same defaults as on linuxmint. May
-> or may not be adjusted more to a nixos-ish style.
->
-> Most desktops on NixOS come with the upstream defaults. Some have a NixOS
-> wallpaper, but it's not consistent (#168513
-> <https://github.com/NixOS/nixpkgs/issues/168513>). I hope we can
-> coordinate that better.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/168532#issuecomment-1098448934>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAGLJTYNW6JJZGUSCRTFKN3VE4T7TANCNFSM5TLWI7LQ>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168538
+base-commit: 6ddcd831fa871ecbf311cc5d57501892253ad190
