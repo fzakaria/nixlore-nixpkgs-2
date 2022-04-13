@@ -1,102 +1,44 @@
-From: "yuu" <yuuyin@protonmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pythonPackages.levenshtein: fix 0.18.1 build
-Date: Wed, 13 Apr 2022 21:32:18 +0000
-Message-ID: <168547.patch.7ad5fe3d4346@nixpkgs.nixlore.dev>
-In-Reply-To: <168547@nixpkgs.nixlore.dev>
-References: <168547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chicken: disable tests for darwin
+Date: Wed, 13 Apr 2022 21:32:39 +0000
+Message-ID: <168548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168547/commits/7ad5fe3d4346d054312637ea1a212cea28441e13
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168548
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Martin Weinelt <hexa@darmstadt.ccc.de>
----
- .../python-modules/levenshtein/default.nix    | 42 ++++++++++++++++---
- 1 file changed, 36 insertions(+), 6 deletions(-)
+Test suite assumes access to the `hostname` command, and a few
+other gnu coreutil assumptions, not compatible with darwin.
 
-diff --git a/pkgs/development/python-modules/levenshtein/default.nix b/pkgs/development/python-modules/levenshtein/default.nix
-index e5f743e0fe11..2ba032055e02 100644
---- a/pkgs/development/python-modules/levenshtein/default.nix
-+++ b/pkgs/development/python-modules/levenshtein/default.nix
-@@ -2,29 +2,52 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
--, pytestCheckHook
-+, python
-+, cmake
-+, ninja
-+, cython
-+, scikit-build
-+, setuptools
-+, rapidfuzz-cpp
- , rapidfuzz
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "levenshtein";
-   version = "0.18.1";
--  format = "setuptools";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "maxbachmann";
--    repo = "Levenshtein";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-3p9LM4tv45bqeTsuyngivqfd5uml7uqGB2ICKqPa0qY=";
-+    fetchSubmodules = true;
-+    sha256 = "sha256-WREYdD5MFOpCzH4BSceRpzQZdpi3Xxxn0DpMvDsNlGo=";
-   };
- 
-   postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "rapidfuzz >= 1.8.2, < 1.9" "rapidfuzz"
-+    substituteInPlace setup.py \
-+      --replace ", < 3.0.0" ""
-+
-+    substituteInPlace pyproject.toml \
-+      --replace "Cython==3.0.0a10" "Cython>=0.29.0"
-   '';
- 
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    cython
-+    scikit-build
-+    setuptools
-+  ];
-+
-+  buildInputs = [
-+    rapidfuzz-cpp
-+  ];
-+
-   propagatedBuildInputs = [
-     rapidfuzz
-   ];
-@@ -33,6 +56,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  dontUseCmakeConfigure = true;
-+
-+  cmakeFlags = [
-+    "-DCMAKE_MODULE_PATH=${python.pkgs.scikit-build}/${python.sitePackages}/skbuild/resources/cmake"
-+  ];
-+
-   pythonImportsCheck = [
-     "Levenshtein"
-   ];
-@@ -42,5 +71,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/maxbachmann/Levenshtein";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ fab ];
-+    platforms = platforms.all;
-   };
- }
+Enable doInstallCheck to compensate
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168548
+base-commit: 6ddcd831fa871ecbf311cc5d57501892253ad190
