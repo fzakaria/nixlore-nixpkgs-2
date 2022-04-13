@@ -1,17 +1,20 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.niwidgets: init at 0.2.2
-Date: Wed, 13 Apr 2022 14:23:56 +0000
-Message-ID: <168423.c1098115066@nixpkgs.nixlore.dev>
-In-Reply-To: <168423@nixpkgs.nixlore.dev>
-References: <168423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.luxtronik: 0.3.11 -> 0.3.12
+Date: Wed, 13 Apr 2022 14:28:13 +0000
+Message-ID: <168396.c1098120207@nixpkgs.nixlore.dev>
+In-Reply-To: <168396@nixpkgs.nixlore.dev>
+References: <168396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168423#issuecomment-1098115066
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168396#issuecomment-1098120207
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build failures under 310 seem to be the use of `collections.Mapping`, which is now `collections.abc.Mapping`
+Result of `nixpkgs-review pr 168396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This has been fixed in the github version but hasn't made it to pypi yet (currently release was 0.5.2 from 2019, github is tagged at 0.6.0-alpha10), happy to migrate to the github version if this is a blocker.
+  2 packages built:
+
+- python310Packages.luxtronik
+- python39Packages.luxtronik
