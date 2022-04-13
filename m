@@ -1,22 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki-bin: 2.1.49 -> 2.1.51
-Date: Wed, 13 Apr 2022 10:06:44 +0000
-Message-ID: <168300.rc849311511@nixpkgs.nixlore.dev>
-In-Reply-To: <168300.rc849289110@nixpkgs.nixlore.dev>
-References: <168300@nixpkgs.nixlore.dev> <168300.rc849289110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.35.1 -> 3.35.2
+Date: Wed, 13 Apr 2022 10:06:51 +0000
+Message-ID: <168443.c1097855075@nixpkgs.nixlore.dev>
+In-Reply-To: <168443@nixpkgs.nixlore.dev>
+References: <168443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168300#discussion_r849311511
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168443#issuecomment-1097855075
+X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-> @@ -46,9 +47,10 @@ in
->  
->  if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
->    name = "anki";
-> +  targetPkgs = pkgs: (with pkgs; [ xorg.libxkbfile krb5 ]);
+Result of `nixpkgs-review pr 168443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Great, just add those explanations to the code
+  1 package built:
+
+- buildkite-agent
