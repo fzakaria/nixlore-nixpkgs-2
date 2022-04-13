@@ -1,39 +1,38 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anytype: 0.24.0 -> 0.25.0
-Date: Wed, 13 Apr 2022 19:46:06 +0000
-Message-ID: <168531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anytype: 0.24.0 -> 0.25.0
+Date: Wed, 13 Apr 2022 19:46:07 +0000
+Message-ID: <168531.patch.7a5d68948cd0@nixpkgs.nixlore.dev>
+In-Reply-To: <168531@nixpkgs.nixlore.dev>
+References: <168531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168531/commits/7a5d68948cd01ade9856bd0c5aae0074289ab73d
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168531
-base-commit: d2979650299c077d7f25c2662f2dcd27106fc8c3
+ pkgs/applications/misc/anytype/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/anytype/default.nix b/pkgs/applications/misc/anytype/default.nix
+index 5f09fba4cb7a..4603bea92386 100644
+--- a/pkgs/applications/misc/anytype/default.nix
++++ b/pkgs/applications/misc/anytype/default.nix
+@@ -2,13 +2,13 @@
+ 
+ let
+   pname = "anytype";
+-  version = "0.24.0";
++  version = "0.25.0";
+   name = "Anytype-${version}";
+   nameExecutable = pname;
+   src = fetchurl {
+     url = "https://at9412003.fra1.digitaloceanspaces.com/Anytype-${version}.AppImage";
+     name = "Anytype-${version}.AppImage";
+-    sha256 = "sha256-QyexUZNn7QGHjXYO/+1kUebTmAzdVpwG9Ile8Uh3i8Q=";
++    sha256 = "sha256-cfiSZLfaVmxsZWDwulbMHKzHCG7zMKCWwg8q/2MolVs=";
+   };
+   appimageContents = appimageTools.extractType2 { inherit name src; };
+ in
