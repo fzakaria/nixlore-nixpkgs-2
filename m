@@ -1,19 +1,22 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: "dnaq" <dnaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: 7.8.2 -> 7.9.2
-Date: Wed, 13 Apr 2022 09:55:36 +0000
-Message-ID: <168459.c1097839721@nixpkgs.nixlore.dev>
-In-Reply-To: <168459@nixpkgs.nixlore.dev>
-References: <168459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki-bin: 2.1.49 -> 2.1.51
+Date: Wed, 13 Apr 2022 09:56:36 +0000
+Message-ID: <168300.rc849302557@nixpkgs.nixlore.dev>
+In-Reply-To: <168300.rc849289110@nixpkgs.nixlore.dev>
+References: <168300@nixpkgs.nixlore.dev> <168300.rc849289110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168459#issuecomment-1097839721
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168300#discussion_r849302557
+X-GitHub-Login: dnaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168459` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
+> @@ -46,9 +47,10 @@ in
+>  
+>  if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
+>    name = "anki";
+> +  targetPkgs = pkgs: (with pkgs; [ xorg.libxkbfile krb5 ]);
 
-  1 package built:
-
-- nomachine-client
+The new anki build refused to start without them, complaining about missing libraries. krb5 was needed for gssapi.
