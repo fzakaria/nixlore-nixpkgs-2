@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ginkgo: fix test falures
-Date: Wed, 13 Apr 2022 14:22:34 +0000
-Message-ID: <168493.c1098113513@nixpkgs.nixlore.dev>
-In-Reply-To: <168493@nixpkgs.nixlore.dev>
-References: <168493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.niwidgets: init at 0.2.2
+Date: Wed, 13 Apr 2022 14:23:56 +0000
+Message-ID: <168423.c1098115066@nixpkgs.nixlore.dev>
+In-Reply-To: <168423@nixpkgs.nixlore.dev>
+References: <168423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168493#issuecomment-1098113513
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168423#issuecomment-1098115066
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168493` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Build failures under 310 seem to be the use of `collections.Mapping`, which is now `collections.abc.Mapping`
 
-  1 package built:
-
-- ginkgo
+This has been fixed in the github version but hasn't made it to pypi yet (currently release was 0.5.2 from 2019, github is tagged at 0.6.0-alpha10), happy to migrate to the github version if this is a blocker.
