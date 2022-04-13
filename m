@@ -1,13 +1,13 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lookatme: init at 2.3.2
-Date: Tue, 12 Apr 2022 23:38:25 +0000
-Message-ID: <158323.rc848951568@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2022 08:19:12 +0000
+Message-ID: <158323.rc849209413@nixpkgs.nixlore.dev>
 In-Reply-To: <158323.rc802702862@nixpkgs.nixlore.dev>
 References: <158323@nixpkgs.nixlore.dev> <158323.rc802702862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158323#discussion_r848951568
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158323#discussion_r849209413
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +      # use click 7
 > +      click = self.callPackage ../../../development/python2-modules/click/default.nix { };
 
-Actually it's not that important to me. I use it for my presentations, but to be honest, it does not worth the effort...
+Yeah, makes sense.
+Pip install or a virtual env might work. Or you can run it in a container
