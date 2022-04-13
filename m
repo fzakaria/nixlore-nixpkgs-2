@@ -1,49 +1,54 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "brhoades" <brhoades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Multiple python-based applications broke on nixos-unstable within the past two weeks.
-Date: Wed, 13 Apr 2022 15:44:23 +0000
-Message-ID: <168504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ngrok: 2.3.40 -> 3.0.4
+Date: Wed, 13 Apr 2022 15:48:04 +0000
+Message-ID: <168505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168504
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168505
+X-GitHub-Login: brhoades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-At least tauon and whipper stopped working sometime in the past two weeks due to not finding some dependencies at runtime. The packages themselves did not get updated in that time.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install whipper
-2. try running it
+ngrok v3 was released this morning. Changelog from v2 is here:
 
-### Expected behavior
-Whipper prints its help text
+https://ngrok.com/docs/ngrok-agent/changelog
 
-### Actual behavior
-```
-Traceback (most recent call last):
-  File "/nix/store/msx7lpfscdnvkh3zccwz4wcdhn0g36dh-whipper-0.10.0/bin/.whipper-wrapped", line 6, in <module>
-    from whipper.command.main import main
-  File "/nix/store/msx7lpfscdnvkh3zccwz4wcdhn0g36dh-whipper-0.10.0/lib/python3.9/site-packages/whipper/__init__.py", line 5, in <module>
-    from pkg_resources import (get_distribution,
-ModuleNotFoundError: No module named 'pkg_resources'
-```
-### Notify maintainers
-@emilazy
-@FRidh
+And a detailed upgrade guide is here:
 
-### Metadata
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.2, NixOS, 22.05 (Quokka), 22.05pre368735.33772708c6d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+https://ngrok.com/docs/guides/upgrade-v2-v3
+
+Notably, arguments must now be double hyphens: `--token`. Previously,
+single hyphens were accepted but those invocations will now error. The config
+file format has also changed and the binary will warn with how to fix it.
+
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Tested execution of the amd64 binary and `ngrok http 8080`. I also work at ngrok and am part of this release.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/168504
+GitHub: https://github.com/NixOS/nixpkgs/pull/168505
+base-commit: 0d27868e91f821111be5cacfdc3166e932cfd429
