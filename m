@@ -1,46 +1,47 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] utahfs: mark as broken
-Date: Wed, 13 Apr 2022 12:22:36 +0000
-Message-ID: <168480.patch.0ec34d4cd172@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] gvisor: mark as broken
+Date: Wed, 13 Apr 2022 12:22:37 +0000
+Message-ID: <168480.patch.235dd7235f80@nixpkgs.nixlore.dev>
 In-Reply-To: <168480@nixpkgs.nixlore.dev>
 References: <168480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480/commits/0ec34d4cd172ba2c5e8418b8276879471eb86f1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480/commits/235dd7235f80c13e74c2be4d8787c37b1ed13926
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/utahfs/default.nix | 2 ++
- pkgs/top-level/all-packages.nix                 | 4 +---
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/virtualization/gvisor/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix                     | 4 +---
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/utahfs/default.nix b/pkgs/applications/networking/utahfs/default.nix
-index b6bae284dcd3..e867ff46e7de 100644
---- a/pkgs/applications/networking/utahfs/default.nix
-+++ b/pkgs/applications/networking/utahfs/default.nix
-@@ -19,5 +19,7 @@ buildGoPackage rec {
-     license = licenses.bsd3;
-     maintainers = [ maintainers.snglth ];
-     platforms = platforms.unix;
-+    # does not build with go 1.17: https://github.com/cloudflare/utahfs/issues/46
+diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
+index cf6f2102e6ac..950a4ad93275 100644
+--- a/pkgs/applications/virtualization/gvisor/default.nix
++++ b/pkgs/applications/virtualization/gvisor/default.nix
+@@ -120,5 +120,8 @@ in buildBazelPackage rec {
+     license = licenses.asl20;
+     maintainers = with maintainers; [ andrew-d ];
+     platforms = [ "x86_64-linux" ];
++    # The version we have right now does not compile with go 1.17
++    # See https://github.com/NixOS/nixpkgs/pull/174003 if you want to upgrade gvisor
 +    broken = true;
    };
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7bb3f5b57464..aaa0a3253c32 100644
+index aaa0a3253c32..62cec1c89745 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5486,9 +5486,7 @@ with pkgs;
+@@ -26896,9 +26896,7 @@ with pkgs;
  
-   vowpal-wabbit = callPackage ../applications/science/machine-learning/vowpal-wabbit { };
+   gv = callPackage ../applications/misc/gv { };
  
--  utahfs = callPackage ../applications/networking/utahfs {
--    buildGoPackage = buildGo116Package;
+-  gvisor = callPackage ../applications/virtualization/gvisor {
+-    go = go_1_16;
 -  };
-+  utahfs = callPackage ../applications/networking/utahfs { };
++  gvisor = callPackage ../applications/virtualization/gvisor { };
  
-   wakeonlan = callPackage ../tools/networking/wakeonlan { };
+   gvisor-containerd-shim = callPackage ../applications/virtualization/gvisor/containerd-shim.nix { };
  
