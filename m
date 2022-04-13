@@ -1,52 +1,41 @@
-From: =?utf-8?q?Moritz_B=C3=B6hme?= <mail@moritzboeh.me>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synology-drive-client: 3.0.2 -> 3.1.0
-Date: Wed, 13 Apr 2022 10:33:46 +0000
-Message-ID: <168468.patch.ff69527c3c04@nixpkgs.nixlore.dev>
-In-Reply-To: <168468@nixpkgs.nixlore.dev>
-References: <168468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starboard: 0.15.3 -> 0.15.4
+Date: Wed, 13 Apr 2022 10:35:23 +0000
+Message-ID: <168469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168468/commits/ff69527c3c048e7753f935b88635f354b9d1e3fe
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168469
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/synology-drive-client/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/synology-drive-client/default.nix b/pkgs/applications/networking/synology-drive-client/default.nix
-index 459e38970ddd..3184c192b127 100644
---- a/pkgs/applications/networking/synology-drive-client/default.nix
-+++ b/pkgs/applications/networking/synology-drive-client/default.nix
-@@ -1,9 +1,9 @@
- { stdenv, lib, qt5, fetchurl, autoPatchelfHook, dpkg, glibc, cpio, xar, undmg, gtk3, pango }:
- let
-   pname = "synology-drive-client";
--  buildNumber = "12682";
--  version = "3.0.2";
-   baseUrl = "https://global.download.synology.com/download/Utility/SynologyDriveClient";
-+  buildNumber = "12920";
-+  version = "3.1.0";
-   meta = with lib; {
-     description = "Desktop application to synchronize files and folders between the computer and the Synology Drive server.";
-     homepage = "https://www.synology.com/en-global/dsm/feature/drive";
-@@ -17,7 +17,7 @@ let
- 
-     src = fetchurl {
-       url = "${baseUrl}/${version}-${buildNumber}/Ubuntu/Installer/x86_64/synology-drive-client-${buildNumber}.x86_64.deb";
--      sha256 = "19fd2r39lb7bb6vkxfxyq0gp3l7pk5wy9fl0r7qwhym2jpi8yv6l";
-+      sha256 = "sha256-UAO/LwqPchIMhjdQP4METjVorMJsbvIDRkp4JxtZgOs=";
-     };
- 
-     nativeBuildInputs = [ autoPatchelfHook dpkg ];
-@@ -47,7 +47,7 @@ let
- 
-     src = fetchurl {
-       url = "${baseUrl}/${version}-${buildNumber}/Mac/Installer/synology-drive-client-${buildNumber}.dmg";
--      sha256 = "1mlv8gxzivgxm59mw1pd63yq9d7as79ihm7166qyy0h0b0m04q2m";
-+      sha256 = "15wici8ycil1mfh5cf89rfan4kb93wfkdsd4kmpvzjj4bnddwlxa";
-     };
- 
-     nativeBuildInputs = [ cpio xar undmg ];
+Bump starboard to `0.15.4`
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168469
+base-commit: e3e7e784cbe377b1ff554bde189f75e0ed0bacef
