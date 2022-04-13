@@ -1,29 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] go1.16: remove
-Date: Wed, 13 Apr 2022 21:22:51 +0000
-Message-ID: <168480.rc849910532@nixpkgs.nixlore.dev>
-In-Reply-To: <168480.rc849462870@nixpkgs.nixlore.dev>
-References: <168480@nixpkgs.nixlore.dev> <168480.rc849462870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stage-1-systemd: Implement and test hibernation
+Date: Wed, 13 Apr 2022 21:23:35 +0000
+Message-ID: <168477.rc849911005@nixpkgs.nixlore.dev>
+In-Reply-To: <168477.rc849417090@nixpkgs.nixlore.dev>
+References: <168477@nixpkgs.nixlore.dev> <168477.rc849417090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480#discussion_r849910532
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168477#discussion_r849911005
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/textql/default.nix b/pkgs/development/tools/textql/default.nix
-> @@ -1,27 +1,32 @@
-> [...]
-> -    sha256 = "1b61w4pc5gl7m12mphricihzq7ifnzwn0yyw3ypv0d0fj26h5hc3";
-> +    rev    = "fca00ecc76c8d9891b195ad2c1359d39f0213604";
-> +    sha256 = "1v1nq7q2jr7d7kimlbykmh9d73cw750ybcz7v7l091qxjsii3irm";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/dinedal/textql/commit/a0d7038c8c30671dfd618f47322814ab492c11a1.patch";
+> diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
+> @@ -29,6 +30,11 @@ let
+>        "/".device = "/dev/vda2";
+>      };
+>      swapDevices = mkOverride 0 [ { device = "/dev/vda1"; } ];
+> +    boot.resumeDevice = mkIf systemdStage1 "/dev/vda1";
 
-> we should reference it via the fork 
-
-Revert this change. If the fork is deleted the patch will disappear. Please add a comment linking the PR the commit came from.
+It takes all of them. Uses the first one that identifies as a swap with a hibernated system. No offset. Yes, that's the current implementation
