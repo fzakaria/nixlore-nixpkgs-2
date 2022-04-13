@@ -1,37 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.gradient: 1.11.0 -> 2.0.1
-Date: Wed, 13 Apr 2022 19:17:49 +0000
-Message-ID: <168522.patch.330139861147@nixpkgs.nixlore.dev>
-In-Reply-To: <168522@nixpkgs.nixlore.dev>
-References: <168522@nixpkgs.nixlore.dev>
+Subject: Create Cinnamon desktop github team
+Date: Wed, 13 Apr 2022 19:29:44 +0000
+Message-ID: <168523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168522/commits/33013986114754b52cd76365d3a146c9e913bc4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168523
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gradient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/gradient/default.nix b/pkgs/development/python-modules/gradient/default.nix
-index fa70e62a6fd7..142d50b02cbe 100644
---- a/pkgs/development/python-modules/gradient/default.nix
-+++ b/pkgs/development/python-modules/gradient/default.nix
-@@ -23,12 +23,12 @@
- 
- buildPythonPackage rec {
-   pname = "gradient";
--  version = "1.11.0";
-+  version = "2.0.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-IfScVoXFq6XPwUQdkcN87zOmuFY7kapbTkthxHqMAFU=";
-+    hash = "sha256-Fxn9YwsBRIPVWvgspUBp69LHbsamLBmd7zKgqRgeCOc=";
-   };
- 
-   postPatch = ''
+@NixOS/cinnamon missing
+
+exists in https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-list.nix#L94-L101
+
+cc @mkg20001
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168523
