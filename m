@@ -1,15 +1,21 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide consistent user experience (style)
-Date: Wed, 13 Apr 2022 18:28:08 +0000
-Message-ID: <168513.c1098356575@nixpkgs.nixlore.dev>
-In-Reply-To: <168513@nixpkgs.nixlore.dev>
-References: <168513@nixpkgs.nixlore.dev>
+Subject: Re: vscode-fhs and vscodium-fhs crash on execution for non-NixOS
+Date: Wed, 13 Apr 2022 18:33:23 +0000
+Message-ID: <168431.c1098361012@nixpkgs.nixlore.dev>
+In-Reply-To: <168431@nixpkgs.nixlore.dev>
+References: <168431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168513#issuecomment-1098356575
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168431#issuecomment-1098361012
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar for consistency, it would be great if light and dark mode wallpaper are the same except the colors.
+> glXQueryExtensionsString returned NULL
+
+This is most likely related to the opengl driver problem Nix packages have when running on non-NixOS systems.
+
+See #9415.
+
+@ramesh45345 can you try running codium with the flag `--disable-gpu`?
