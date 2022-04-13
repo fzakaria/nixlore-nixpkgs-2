@@ -1,39 +1,116 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Small rewrites
-Date: Wed, 13 Apr 2022 01:43:25 +0000
-Message-ID: <168435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] move muon to muonlang
+Date: Wed, 13 Apr 2022 01:43:26 +0000
+Message-ID: <168435.patch.9801fb6c1a0a@nixpkgs.nixlore.dev>
+In-Reply-To: <168435@nixpkgs.nixlore.dev>
+References: <168435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168435/commits/9801fb6c1a0ae7e325443ff2fb0c61700865fbf3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In order to avoid clashing the (future) muon (a meson replacement).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168435
-base-commit: e3e7e784cbe377b1ff554bde189f75e0ed0bacef
+ pkgs/development/compilers/muon/default.nix   | 34 -------------------
+ .../compilers/muonlang/default.nix            | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 35 insertions(+), 35 deletions(-)
+ delete mode 100644 pkgs/development/compilers/muon/default.nix
+ create mode 100644 pkgs/development/compilers/muonlang/default.nix
+
+diff --git a/pkgs/development/compilers/muon/default.nix b/pkgs/development/compilers/muon/default.nix
+deleted file mode 100644
+index aef02bca970d..000000000000
+--- a/pkgs/development/compilers/muon/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, makeWrapper }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "muon";
+-  version = "2019-11-27";
+-
+-  src = fetchFromGitHub {
+-    owner = "nickmqb";
+-    repo = pname;
+-    rev = "6d3a5054ae75b0e5a0ae633cf8cbc3e2a054f8b3";
+-    sha256 = "1sb1i08421jxlx791g8nh4l239syaj730hagkzc159g0z65614zz";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  buildPhase = ''
+-    mkdir -p $out/bin $out/share/mu
+-    cp -r lib $out/share/mu
+-    ${stdenv.cc.targetPrefix}cc -o $out/bin/mu-unwrapped bootstrap/mu64.c
+-  '';
+-
+-  installPhase = ''
+-    makeWrapper $out/bin/mu-unwrapped $out/bin/mu \
+-      --add-flags $out/share/mu/lib/core.mu
+-  '';
+-
+-  meta = with lib; {
+-    description = "Modern low-level programming language";
+-    homepage = "https://github.com/nickmqb/muon";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ Br1ght0ne ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/development/compilers/muonlang/default.nix b/pkgs/development/compilers/muonlang/default.nix
+new file mode 100644
+index 000000000000..aef02bca970d
+--- /dev/null
++++ b/pkgs/development/compilers/muonlang/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, lib, fetchFromGitHub, makeWrapper }:
++
++stdenv.mkDerivation rec {
++  pname = "muon";
++  version = "2019-11-27";
++
++  src = fetchFromGitHub {
++    owner = "nickmqb";
++    repo = pname;
++    rev = "6d3a5054ae75b0e5a0ae633cf8cbc3e2a054f8b3";
++    sha256 = "1sb1i08421jxlx791g8nh4l239syaj730hagkzc159g0z65614zz";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildPhase = ''
++    mkdir -p $out/bin $out/share/mu
++    cp -r lib $out/share/mu
++    ${stdenv.cc.targetPrefix}cc -o $out/bin/mu-unwrapped bootstrap/mu64.c
++  '';
++
++  installPhase = ''
++    makeWrapper $out/bin/mu-unwrapped $out/bin/mu \
++      --add-flags $out/share/mu/lib/core.mu
++  '';
++
++  meta = with lib; {
++    description = "Modern low-level programming language";
++    homepage = "https://github.com/nickmqb/muon";
++    license = licenses.mit;
++    maintainers = with maintainers; [ Br1ght0ne ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f7a0b0a21dfa..94c747e3e65b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13111,7 +13111,7 @@ with pkgs;
+ 
+   mozart2-binary = callPackage ../development/compilers/mozart/binary.nix { };
+ 
+-  muon = callPackage ../development/compilers/muon { };
++  muonlang = callPackage ../development/compilers/muonlang { };
+ 
+   inherit (callPackages ../development/compilers/nim { })
+     nim-unwrapped nimble-unwrapped nim;
