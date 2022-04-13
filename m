@@ -1,38 +1,60 @@
 From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] kotatogram-desktop: use clang*Stdenv instead of llvmPackages_*.*stdenv
-Date: Wed, 13 Apr 2022 19:07:15 +0000
-Message-ID: <168519.patch.7cd379907426@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] kotatogram-desktop: fix screensharing on Wayland
+Date: Wed, 13 Apr 2022 19:07:16 +0000
+Message-ID: <168519.patch.2be32fb551ca@nixpkgs.nixlore.dev>
 In-Reply-To: <168519@nixpkgs.nixlore.dev>
 References: <168519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/7cd37990742643121a7abb8307b03df069575a70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/2be32fb551caaf9fc6418fa414a3d85fab0381c1
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../telegram/kotatogram-desktop/tg_owt.nix      | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2bb6b6c348b1..e0f80b57c95d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27082,13 +27082,13 @@ with pkgs;
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix
+index 80b0a87f5e7d..f49f5ef214ce 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix
+@@ -25,7 +25,8 @@
+ , abseil-cpp
+ , pipewire
+ , mesa
+-, libglvnd
++, libdrm
++, libGL
+ , Cocoa
+ , AppKit
+ , IOKit
+@@ -60,6 +61,17 @@ stdenv.mkDerivation {
+     ./tg_owt-10.12-sdk.patch
+   ];
  
-     # C++20 is required, darwin has Clang 7 by default, aarch64 has gcc 9 by default
-     stdenv = if stdenv.isDarwin
--      then llvmPackages_12.libcxxStdenv
-+      then clang12Stdenv
-       else if stdenv.isAarch64 then gcc10Stdenv else stdenv;
++  postPatch = lib.optionalString stdenv.isLinux ''
++    substituteInPlace src/modules/desktop_capture/linux/egl_dmabuf.cc \
++      --replace '"libEGL.so.1"' '"${libGL}/lib/libEGL.so.1"'
++    substituteInPlace src/modules/desktop_capture/linux/egl_dmabuf.cc \
++      --replace '"libGL.so.1"' '"${libGL}/lib/libGL.so.1"'
++    substituteInPlace src/modules/desktop_capture/linux/egl_dmabuf.cc \
++      --replace '"libgbm.so.1"' '"${mesa}/lib/libgbm.so.1"'
++    substituteInPlace src/modules/desktop_capture/linux/egl_dmabuf.cc \
++      --replace '"libdrm.so.2"' '"${libdrm}/lib/libdrm.so.2"'
++  '';
++
+   outputs = [ "out" "dev" ];
  
-     # tdesktop has random crashes when jemalloc is built with gcc.
-     # Apparently, it triggers some bug due to usage of gcc's builtin
-     # functions like __builtin_ffsl by jemalloc when it's built with gcc.
--    jemalloc = (jemalloc.override { stdenv = llvmPackages.stdenv; }).overrideAttrs(_: {
-+    jemalloc = (jemalloc.override { stdenv = clangStdenv; }).overrideAttrs(_: {
-       # no idea how to fix the tests :(
-       doCheck = false;
-     });
+   nativeBuildInputs = [ pkg-config cmake ninja yasm ];
+@@ -86,7 +98,8 @@ stdenv.mkDerivation {
+     glib
+     pipewire
+     mesa
+-    libglvnd
++    libdrm
++    libGL
+   ] ++ lib.optionals stdenv.isDarwin [
+     Cocoa
+     AppKit
