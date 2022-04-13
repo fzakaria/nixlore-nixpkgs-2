@@ -1,17 +1,21 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Wed, 13 Apr 2022 02:43:46 +0000
-Message-ID: <161788.c1097493471@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2022 02:49:19 +0000
+Message-ID: <161788.c1097495637@nixpkgs.nixlore.dev>
 In-Reply-To: <161788@nixpkgs.nixlore.dev>
 References: <161788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1097493471
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1097495637
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, I do not think using `setxkbcommon` behind GNOME Settings Daemon’s back will do us any good. Looking at GNOME Control Center source, it does indeed [use `org.gnome.desktop.input-sources` GSettings schema](https://gitlab.gnome.org/GNOME/gnome-control-center/-/blob/88277534a5f5326685f63e89e88c2ccc99413ec1/panels/keyboard/cc-input-list-box.c#L440), so I guess that is the correct way.
+>first it installs a completely empty version of NixOS (what you see as generation 1). Then calamares does its thing setting stuff up. Then we change the configuration.nix and rebuilt with all
 
-I just tested Cinnamon while being in Spanish and used special characters in my name and password. Since the installed keyboard was the same that I used while setting up (done automatically by calamares), it all worked pretty seamlessly. I'll test gnome next to see what the issue with GDM was, diving into gsettings is not something I look forward too
+that sounds too complicated. you should just follow the usual install process: run `nixos-generate-config --root /mnt` for hardware config, then change `configuration.nix`, then `nixos-install`. no garbage collect needed
+
+https://nixos.org/manual/nixos/stable/index.html#sec-installation-installing
+
+Is there a reason you did not do it this way?
