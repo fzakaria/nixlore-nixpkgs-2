@@ -1,45 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] faiss: use the redistributable cuda
-Date: Wed, 13 Apr 2022 20:25:16 +0000
-Message-ID: <168380.c1098454877@nixpkgs.nixlore.dev>
-In-Reply-To: <168380@nixpkgs.nixlore.dev>
-References: <168380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/stage-1-systemd: ZFS support
+Date: Wed, 13 Apr 2022 20:25:32 +0000
+Message-ID: <168269.rc849870679@nixpkgs.nixlore.dev>
+In-Reply-To: <168269.patch.f989e13983fd@nixpkgs.nixlore.dev>
+References: <168269@nixpkgs.nixlore.dev> <168269.patch.f989e13983fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168380#issuecomment-1098454877
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168269#discussion_r849870679
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also works:
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -78,6 +85,80 @@ let
+> [...]
+> +        # See comments at importLib definition.
+> +        zpoolCmd = "${cfgZfs.package}/sbin/zpool";
+> +        awkCmd = "${pkgs.gawk}/bin/awk";
+> +        inherit cfgZfs;
+> +      }) + ''
+> +        poolImported "${pool}" && exit
+> +        echo -n "importing ZFS pool \"${pool}\"..."
+> +        # Loop across the import until it succeeds, because the devices needed may not be discovered yet.
 
-```nix
-  cudaJoined = symlinkJoin {
-    name = "cuda-packages-unsplit";
-    paths = with cudaPackages; [
-      cuda_nvcc
-      cuda_nvrtc
-      cuda_cudart # cuda_runtime.h
-      libcublas
-    ];
-    postBuild = ''
-      ln -s $out/lib $out/lib64
-    '';
-  };
-```
-
-I'm now checking if it would work instead without `cuda_nvrtc` but with:
-
-```nix
-    postBuild = ''
-      ln -s $out/nvvm/lib64 $out/lib64
-    '';
-```
-
-...`$out/nvvm` comesfrom `cuda_nvcc` and it definitely should be a separate output/separate package
-
-
-RE: target/host dirs
-
-I do not yet understand what they are, but perhaps the same applies: being individual outputs they might better work with `symlinkJoin`
+Why is this needed? I thought it's what udev-settle was for?
