@@ -1,22 +1,39 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/stage-1-systemd: Implement and test hibernation
-Date: Wed, 13 Apr 2022 12:19:55 +0000
-Message-ID: <168477.rc849417090@nixpkgs.nixlore.dev>
-In-Reply-To: <168477.patch.aeb75b3b6948@nixpkgs.nixlore.dev>
-References: <168477@nixpkgs.nixlore.dev> <168477.patch.aeb75b3b6948@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] go1.16: remove
+Date: Wed, 13 Apr 2022 12:22:23 +0000
+Message-ID: <168480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168477#discussion_r849417090
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
-> @@ -29,6 +30,11 @@ let
->        "/".device = "/dev/vda2";
->      };
->      swapDevices = mkOverride 0 [ { device = "/dev/vda1"; } ];
-> +    boot.resumeDevice = mkIf systemdStage1 "/dev/vda1";
+###### Description of changes
+go1.16 reached EOL with the release of go1.18
 
-Maybe instead of needing to set this, we can set it to the first viable swap device (i.e. `head resumeDevices`) along with an error or warning if there's more than one when stage-1-systemd is in use and `resumeDevice` isn't set.
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168480
+base-commit: 05232d19b68ff95c23571f782b552eaf71e0a742
