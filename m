@@ -1,68 +1,65 @@
 From: "yuu" <yuuyin@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] rapidfuzz-cpp: init at 1.0.0
-Date: Wed, 13 Apr 2022 21:32:16 +0000
-Message-ID: <168547.patch.3d59ca39ca5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] rapidfuzz-capi: init at 1.0.2
+Date: Wed, 13 Apr 2022 21:32:17 +0000
+Message-ID: <168547.patch.a5bc2ea42966@nixpkgs.nixlore.dev>
 In-Reply-To: <168547@nixpkgs.nixlore.dev>
 References: <168547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168547/commits/3d59ca39ca5e3e059d3a038879a72424ee7f3753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168547/commits/a5bc2ea42966a36f686d95fa8e175f204d183ae7
 X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/rapidfuzz-cpp/default.nix       | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/libraries/rapidfuzz-cpp/default.nix
+ .../python-modules/rapidfuzz-capi/default.nix | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rapidfuzz-capi/default.nix
 
-diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+diff --git a/pkgs/development/python-modules/rapidfuzz-capi/default.nix b/pkgs/development/python-modules/rapidfuzz-capi/default.nix
 new file mode 100644
-index 000000000000..10b63ce82f83
+index 000000000000..735c6f02ae93
 --- /dev/null
-+++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/rapidfuzz-capi/default.nix
+@@ -0,0 +1,26 @@
 +{ lib
-+, stdenv
++, buildPythonPackage
 +, fetchFromGitHub
-+, cmake
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "rapidfuzz-cpp";
-+  version = "1.0.0";
++buildPythonPackage rec {
++  pname = "rapidfuzz-capi";
++  version = "1.0.2";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    owner = "maxbachmann";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1g30ckm78ixsd06s067saaqbw97mkxyhfn75dr0ql7i3j9ghz7mw";
++    repo = "rapidfuzz_capi";
++    rev = "v.${version}";
++    sha256 = "127mwjbyp2nfj846bxb3aajmhsgzfx4wfvizpnwb30yv2fcrpy7l";
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
++  pythonImportsCheck = [ "rapidfuzz_capi" ];
 +
 +  meta = with lib; {
-+    description = "Rapid fuzzy string matching in C++ using the Levenshtein Distance";
-+    homepage = "https://github.com/maxbachmann/rapidfuzz-cpp";
++    description = "C-API of RapidFuzz, which can be used to extend RapidFuzz from separate packages";
++    homepage = "https://github.com/maxbachmann/rapidfuzz_capi";
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+    platforms = platforms.all;
++    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f36274a9ddb1..95ce3713729f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19886,6 +19886,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5aaf35c45a45..6911d48eaa86 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8669,6 +8669,8 @@ in {
  
-   rapidcheck = callPackage ../development/libraries/rapidcheck {};
+   rapidfuzz = callPackage ../development/python-modules/rapidfuzz { };
  
-+  rapidfuzz-cpp = callPackage ../development/libraries/rapidfuzz-cpp {};
++  rapidfuzz-capi = callPackage ../development/python-modules/rapidfuzz-capi { };
 +
-   rapidjson = callPackage ../development/libraries/rapidjson {};
- 
-   rapidxml = callPackage ../development/libraries/rapidxml {};
+   rarfile = callPackage ../development/python-modules/rarfile {
+     inherit (pkgs) libarchive;
+   };
