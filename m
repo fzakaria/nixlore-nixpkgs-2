@@ -1,15 +1,15 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: init at 2.16.32
-Date: Sat, 09 Apr 2022 04:08:59 +0000
-Message-ID: <145678.closed.1649477339@nixpkgs.nixlore.dev>
-In-Reply-To: <145678@nixpkgs.nixlore.dev>
-References: <145678@nixpkgs.nixlore.dev>
+Subject: Re: Roundcube fails to start with `carddav` plugin enabled due to PHP Fatal error
+Date: Wed, 13 Apr 2022 10:56:10 +0000
+Message-ID: <145775.closed.1649847370@nixpkgs.nixlore.dev>
+In-Reply-To: <145775@nixpkgs.nixlore.dev>
+References: <145775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145678
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145775
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
