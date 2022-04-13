@@ -1,40 +1,73 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] nixos/ncdns: listen on IPv6 by default
-Date: Wed, 13 Apr 2022 19:06:04 +0000
-Message-ID: <168519.patch.d39a10daa848@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] nixos/tests/ncdns: fix test
+Date: Wed, 13 Apr 2022 19:06:05 +0000
+Message-ID: <168519.patch.a1cb6e5a88b6@nixpkgs.nixlore.dev>
 In-Reply-To: <168519@nixpkgs.nixlore.dev>
 References: <168519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/d39a10daa8488cc23ad43d48dd27cd74dff192e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/a1cb6e5a88b607ef18feedee5d9b6ac952173d9d
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/ncdns.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+1. Add another wait_for_unit("pdns-recursor")
+   (this is needed when DNSSEC is disabled)
 
-diff --git a/nixos/modules/services/networking/ncdns.nix b/nixos/modules/services/networking/ncdns.nix
-index 82c285d05160..c8d1b6718e2e 100644
---- a/nixos/modules/services/networking/ncdns.nix
-+++ b/nixos/modules/services/networking/ncdns.nix
-@@ -58,7 +58,7 @@ in
+2. Make everything IPv6
+---
+ nixos/tests/ncdns.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/tests/ncdns.nix b/nixos/tests/ncdns.nix
+index 50193676f34f..5099d697e035 100644
+--- a/nixos/tests/ncdns.nix
++++ b/nixos/tests/ncdns.nix
+@@ -29,10 +29,10 @@ in
+   };
  
-       address = mkOption {
-         type = types.str;
--        default = "127.0.0.1";
-+        default = "[::1]";
-         description = ''
-           The IP address the ncdns resolver will bind to.  Leave this unchanged
-           if you do not wish to directly expose the resolver.
-@@ -202,7 +202,7 @@ in
-   config = mkIf cfg.enable {
+   nodes.server = { ... }: {
+-    networking.nameservers = [ "127.0.0.1" ];
++    networking.nameservers = [ "::1" ];
  
-     services.pdns-recursor = mkIf cfgs.pdns-recursor.resolveNamecoin {
--      forwardZonesRecurse.bit = "127.0.0.1:${toString cfg.port}";
-+      forwardZonesRecurse.bit = "${cfg.address}:${toString cfg.port}";
-       luaConfig =
-         if cfg.dnssec.enable
-           then ''readTrustAnchorsFromFile("${cfg.dnssec.keys.public}")''
+     services.namecoind.rpc = {
+-      address = "127.0.0.1";
++      address = "::1";
+       user = "namecoin";
+       password = "secret";
+       port = 8332;
+@@ -45,7 +45,7 @@ in
+       script = ''
+         while true; do
+           echo -e "HTTP/1.1 200 OK\n\n $(<${fakeReply})\n" \
+-            | ${pkgs.netcat}/bin/nc -N -l 127.0.0.1 8332
++            | ${pkgs.netcat}/bin/nc -N -l ::1 8332
+         done
+       '';
+     };
+@@ -58,14 +58,10 @@ in
+       identity.address    = "1.0.0.1";
+     };
+ 
+-    services.pdns-recursor = {
+-      enable = true;
+-      dns.allowFrom = [ "127.0.0.0/8" ];
+-      resolveNamecoin = true;
+-    };
++    services.pdns-recursor.enable = true;
++    services.pdns-recursor.resolveNamecoin = true;
+ 
+     environment.systemPackages = [ pkgs.dnsutils ];
+-
+   };
+ 
+   testScript =
+@@ -91,6 +87,7 @@ in
+           assert "example.com" in server.succeed("dig SOA @localhost -p 5333 bit")
+ 
+       with subtest("bit. zone forwarding works"):
++          server.wait_for_unit("pdns-recursor")
+           assert "1.2.3.4" in server.succeed("host test.bit")
+     '';
+ })
