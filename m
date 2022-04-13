@@ -1,78 +1,27 @@
-From: "techknowlogick" <techknowlogick@gitea.io>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helm: 3.8.1 -> 3.8.2
-Date: Wed, 13 Apr 2022 18:13:40 +0000
-Message-ID: <168515.patch.d8051a6a4c20@nixpkgs.nixlore.dev>
-In-Reply-To: <168515@nixpkgs.nixlore.dev>
-References: <168515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apsw: 3.37.0-r1 -> 3.38.1-r1
+Date: Wed, 13 Apr 2022 18:16:07 +0000
+Message-ID: <168071.rc849767672@nixpkgs.nixlore.dev>
+In-Reply-To: <168071.rc848123416@nixpkgs.nixlore.dev>
+References: <168071@nixpkgs.nixlore.dev> <168071.rc848123416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168515/commits/d8051a6a4c20424393bf5c994e70a9c2bbf9ead1
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168071#discussion_r849767672
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/helm/default.nix       | 30 +++++++++++++------
- 1 file changed, 21 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/development/python-modules/apsw/default.nix b/pkgs/development/python-modules/apsw/default.nix
+> @@ -37,23 +32,12 @@ buildPythonPackage rec {
+> [...]
+> -    # manually
+> -    "testzzForkChecker"
+> -  ];
+> +  # Project uses custom test setup to exclude some tests by default, so using pytest
+> +  # requires more maintenance
+> +  # https://github.com/rogerbinns/apsw/issues/335
+> +  checkPhase = ''
+> +    python setup.py test
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index 408f1bd3ed8a..b6f9028d52ab 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -1,19 +1,17 @@
--{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
-+{ lib, stdenv, buildGoModule, fetchFromGitHub, installShellFiles }:
- 
- buildGoModule rec {
--  pname = "helm";
--  version = "3.8.1";
--  gitCommit = "5cb9af4b1b271d11d7a97a71df3ac337dd94ad37";
-+  pname = "kubernetes-helm";
-+  version = "3.8.2";
-+  gitCommit = "6e3701edea09e5d55a8ca2aae03a68917630e91b";
- 
-   src = fetchFromGitHub {
-     owner = "helm";
-     repo = "helm";
-     rev = "v${version}";
--    sha256 = "sha256-AjNrn46l9gVC7MtGF59QWv+l6qYn+jzopsZtM/2faXY=";
-+    sha256 = "sha256-lFAzp7ZxyMZAEO1cNFkEPLgTLEGa6azv36xiTIz4FZY=";
-   };
--  vendorSha256 = "sha256-ffbp7J8XDxo/s79pjoiDVbft0pr/lJpuJuKiMpQwkT0=";
--
--  doCheck = false;
-+  vendorSha256 = "sha256-FLEydmR+UEZ80VYLxBU1ZdwpdLgTjUpqiMItnt9UuLY=";
- 
-   subPackages = [ "cmd/helm" ];
-   ldflags = [
-@@ -23,6 +21,19 @@ buildGoModule rec {
-     "-X helm.sh/helm/v3/internal/version.gitCommit=${gitCommit}"
-   ];
- 
-+  preCheck = ''
-+    # skipping version tests because they require dot git directory
-+    substituteInPlace cmd/helm/version_test.go \
-+      --replace "TestVersion" "SkipVersion"
-+  '' + lib.optionalString stdenv.isLinux ''
-+    # skipping plugin tests on linux
-+    substituteInPlace cmd/helm/plugin_test.go \
-+      --replace "TestPluginDynamicCompletion" "SkipPluginDynamicCompletion" \
-+      --replace "TestLoadPlugins" "SkipLoadPlugins"
-+    substituteInPlace cmd/helm/helm_test.go \
-+      --replace "TestPluginExitCode" "SkipPluginExitCode"
-+  '';
-+
-   nativeBuildInputs = [ installShellFiles ];
-   postInstall = ''
-     $out/bin/helm completion bash > helm.bash
-@@ -33,7 +44,8 @@ buildGoModule rec {
-   meta = with lib; {
-     homepage = "https://github.com/kubernetes/helm";
-     description = "A package manager for kubernetes";
-+    mainProgram = "helm";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ rlupton20 edude03 saschagrunert Frostman Chili-Man ];
-+    maintainers = with maintainers; [ rlupton20 edude03 saschagrunert Frostman Chili-Man techknowlogick ];
-   };
- }
+Upstream claims they are not using `setuptools` for their `test` command, which to my understanding is what's deprecated. I say "claims" because I'm not very familiar with running tests via `setuptools`, so I don't really know what qualifies as "running the tests via setuptools" and searching for docs on it I just end up finding all the information about it being deprecated. In other words is `python setup.py test` deprecated no matter what that ends up invoking? Or only if it invokes _something_ in `setuptools`?
