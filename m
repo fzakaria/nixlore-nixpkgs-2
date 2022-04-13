@@ -1,39 +1,61 @@
-From: "ndl" <ndl@users.noreply.github.com>
+From: "Alexander Tsvyashchenko" <ndl@endl.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fixed `dm-haiku` and `flax` builds
-Date: Wed, 13 Apr 2022 21:16:01 +0000
-Message-ID: <168545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Fixed `dm-haiku` and `flax` builds.
+Date: Wed, 13 Apr 2022 21:16:02 +0000
+Message-ID: <168545.patch.d580e84c5419@nixpkgs.nixlore.dev>
+In-Reply-To: <168545@nixpkgs.nixlore.dev>
+References: <168545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168545/commits/d580e84c541992aacc7974666f29f68ef29cff47
 X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168545
-base-commit: 2044ed46991ab8df81a1c18094affeb77197695d
+ pkgs/development/python-modules/dm-haiku/default.nix | 2 ++
+ pkgs/development/python-modules/flax/default.nix     | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dm-haiku/default.nix b/pkgs/development/python-modules/dm-haiku/default.nix
+index 8a6eabfde0f5..804233804a1f 100644
+--- a/pkgs/development/python-modules/dm-haiku/default.nix
++++ b/pkgs/development/python-modules/dm-haiku/default.nix
+@@ -54,6 +54,8 @@ buildPythonPackage rec {
+     # likely that's the reason the upstream uses TF-nightly for tests?
+     # `nixpkgs` doesn't have the corresponding TF version packaged.
+     "haiku/_src/integration/jax2tf_test.py"
++    # `TypeError: lax.conv_general_dilated requires arguments to have the same dtypes, got float32, float16`.
++    "haiku/_src/integration/numpy_inputs_test.py"
+   ];
+ 
+   disabledTests = [
+diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+index 1f1622dc1aea..42d506cccde3 100644
+--- a/pkgs/development/python-modules/flax/default.nix
++++ b/pkgs/development/python-modules/flax/default.nix
+@@ -14,13 +14,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "flax";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0rvdaxyf68qmm5d77gbizpcibyz2ic2pb2x7rgf7p8qwijyc39ws";
++    sha256 = "0j5ngdndm9nm49gcda7m36qzwk5lcbi4jnij9fi96vld54ip6f6v";
+   };
+ 
+   buildInputs = [ jaxlib ];
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     tensorflow
+   ];
+-  pytestFlagsArray = [ "-n $NIX_BUILD_CORES" ];
++  pytestFlagsArray = [ "-n $NIX_BUILD_CORES -W ignore::FutureWarning" ];
+ 
+   disabledTestPaths = [
+     # Docs test, needs extra deps + we're not interested in it.
