@@ -1,41 +1,62 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "annaaurora" <anna@annaaurora.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] didu: init at 2.5.1
-Date: Wed, 13 Apr 2022 22:03:42 +0000
-Message-ID: <168553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] didu: init at 2.5.2
+Date: Wed, 13 Apr 2022 22:03:43 +0000
+Message-ID: <168553.patch.714182c27ef9@nixpkgs.nixlore.dev>
+In-Reply-To: <168553@nixpkgs.nixlore.dev>
+References: <168553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168553/commits/714182c27ef985ffb59631fa70359ac7497b86a0
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add the didu package
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168553
-base-commit: d152d026c0dffbcd620ccdee6c4bf835f42c3f26
+ pkgs/tools/misc/didu/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/misc/didu/default.nix
+
+diff --git a/pkgs/tools/misc/didu/default.nix b/pkgs/tools/misc/didu/default.nix
+new file mode 100644
+index 000000000000..8a29cdb2d346
+--- /dev/null
++++ b/pkgs/tools/misc/didu/default.nix
+@@ -0,0 +1,23 @@
++{ lib, rustPlatform, fetchFromGitea }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "didu";
++  version = "2.5.2";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "annaaurora";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "szYWRN1NZbfpshipwMMJSWJw/NG4w7I+aqwtmqpT0R0=";
++  };
++
++  cargoSha256 = "O1kkfrwv7xiOh3wCV/ce6cqpkMPRRzcXOFESYMAhiKA=";
++
++  meta = with lib; {
++    description = "Duration conversion between units";
++    homepage = "https://codeberg.org/annaaurora/didu";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ annaaurora ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e9445d0f3093..5dea2860e0a8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -516,6 +516,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) AppKit;
+   };
+ 
++  didu = callPackage ../tools/misc/didu { };
++
+   diffPlugins = (callPackage ../build-support/plugins.nix {}).diffPlugins;
+ 
+   dieHook = makeSetupHook {} ../build-support/setup-hooks/die.sh;
