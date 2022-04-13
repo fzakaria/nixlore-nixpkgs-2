@@ -1,48 +1,46 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] goofys: mark as broken
-Date: Wed, 13 Apr 2022 12:22:35 +0000
-Message-ID: <168480.patch.caa2b2ee685f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] utahfs: mark as broken
+Date: Wed, 13 Apr 2022 12:22:36 +0000
+Message-ID: <168480.patch.0ec34d4cd172@nixpkgs.nixlore.dev>
 In-Reply-To: <168480@nixpkgs.nixlore.dev>
 References: <168480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480/commits/caa2b2ee685f71f9c4d96de02234c42eb4e9343d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480/commits/0ec34d4cd172ba2c5e8418b8276879471eb86f1b
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/goofys/default.nix | 3 ++-
- pkgs/top-level/all-packages.nix           | 4 +---
- 2 files changed, 3 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/utahfs/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix                 | 4 +---
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/goofys/default.nix b/pkgs/tools/filesystems/goofys/default.nix
-index 16c555473f3c..10ea061f8608 100644
---- a/pkgs/tools/filesystems/goofys/default.nix
-+++ b/pkgs/tools/filesystems/goofys/default.nix
-@@ -30,7 +30,8 @@ buildGoModule {
-     description = "A high-performance, POSIX-ish Amazon S3 file system written in Go.";
-     license = [ lib.licenses.mit ];
-     maintainers = [ lib.maintainers.adisbladis ];
--    broken = stdenv.isDarwin; # needs to update gopsutil to at least v3.21.3 to include https://github.com/shirou/gopsutil/pull/1042
-+    # does not build with go 1.17
+diff --git a/pkgs/applications/networking/utahfs/default.nix b/pkgs/applications/networking/utahfs/default.nix
+index b6bae284dcd3..e867ff46e7de 100644
+--- a/pkgs/applications/networking/utahfs/default.nix
++++ b/pkgs/applications/networking/utahfs/default.nix
+@@ -19,5 +19,7 @@ buildGoPackage rec {
+     license = licenses.bsd3;
+     maintainers = [ maintainers.snglth ];
+     platforms = platforms.unix;
++    # does not build with go 1.17: https://github.com/cloudflare/utahfs/issues/46
 +    broken = true;
    };
- 
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c637fdcd6660..7bb3f5b57464 100644
+index 7bb3f5b57464..aaa0a3253c32 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6512,9 +6512,7 @@ with pkgs;
+@@ -5486,9 +5486,7 @@ with pkgs;
  
-   go-mtpfs = callPackage ../tools/filesystems/go-mtpfs { };
+   vowpal-wabbit = callPackage ../applications/science/machine-learning/vowpal-wabbit { };
  
--  goofys = callPackage ../tools/filesystems/goofys {
--    buildGoModule = buildGo116Module;
+-  utahfs = callPackage ../applications/networking/utahfs {
+-    buildGoPackage = buildGo116Package;
 -  };
-+  goofys = callPackage ../tools/filesystems/goofys { };
++  utahfs = callPackage ../applications/networking/utahfs { };
  
-   go-sct = callPackage ../tools/X11/go-sct { };
+   wakeonlan = callPackage ../tools/networking/wakeonlan { };
  
