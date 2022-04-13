@@ -1,8 +1,8 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tensorflow-datasets: fix build
-Date: Wed, 13 Apr 2022 17:21:46 +0000
-Message-ID: <168314.closed.1649870506@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2022 17:21:51 +0000
+Message-ID: <168314.reopened.1649870511@nixpkgs.nixlore.dev>
 In-Reply-To: <168314@nixpkgs.nixlore.dev>
 References: <168314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
