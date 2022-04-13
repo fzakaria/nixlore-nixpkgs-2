@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lollypop: 1.4.26 -> 1.4.31
-Date: Wed, 13 Apr 2022 20:05:19 +0000
-Message-ID: <168499.merged.1649880319@nixpkgs.nixlore.dev>
-In-Reply-To: <168499@nixpkgs.nixlore.dev>
-References: <168499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: fix userscripts directory path
+Date: Wed, 13 Apr 2022 20:06:11 +0000
+Message-ID: <168456.c1098436516@nixpkgs.nixlore.dev>
+In-Reply-To: <168456@nixpkgs.nixlore.dev>
+References: <168456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168499
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168456#issuecomment-1098436516
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b1e1d698c8e037be270ce30b7711c87763957d9.
+Successfully created backport PR #168533 for `release-21.11`.
