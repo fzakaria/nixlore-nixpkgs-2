@@ -1,21 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Go: Better subPackages and excludedPackages
-Date: Wed, 13 Apr 2022 14:28:31 +0000
-Message-ID: <161985.c1098120572@nixpkgs.nixlore.dev>
-In-Reply-To: <161985@nixpkgs.nixlore.dev>
-References: <161985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
+Date: Wed, 13 Apr 2022 14:36:02 +0000
+Message-ID: <161788.c1098129750@nixpkgs.nixlore.dev>
+In-Reply-To: <161788@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985#issuecomment-1098120572
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1098129750
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also ran into this with kubescape. I was trying to use excludedPackages and I was very confused when it wasn't working since I thought it had worked before
+> Has dualbooting with some popular distros (e.g. Manjaro) been tested?
 
-https://github.com/NixOS/nixpkgs/pull/168282/files#diff-1199902783e0ec4ac96a56a4e6219d055610efa991e6fc320da42d574ffb9dbeR35
+Just tested dual boot with Ubuntu 20.04 LTS. Works fine as expected. Both operating systems boot without issues.
+![Screenshot_nixos_2022-04-13_10:30:44](https://user-images.githubusercontent.com/20145996/163204326-65371ba2-f1b1-4e8d-90bc-c1dd1f15a5e2.png)
 
----
+> Reading https://nixos.org/manual/nixos/stable/#sec-installation-installing, `nixos-generate-config` should default to systemd-boot when booted in UEFI mode so, if the installer does not, it sounds like a regression.
 
-is there any interest in moving `grep -q "$exclude" <<<$pkg && continue` into `buildGoDir` is this the way it'll be going forward?
+Given dual booting is probably something a lot of users will use, would it not make more sense just to stick with grub across the board? (And maybe add a choice of boot loader later down the line)
