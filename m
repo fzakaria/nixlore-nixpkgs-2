@@ -1,24 +1,46 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.niwidgets: init at 0.2.2
-Date: Wed, 13 Apr 2022 14:16:53 +0000
-Message-ID: <168423.c1098106715@nixpkgs.nixlore.dev>
-In-Reply-To: <168423@nixpkgs.nixlore.dev>
-References: <168423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ginkgo: fix test falures
+Date: Wed, 13 Apr 2022 14:17:55 +0000
+Message-ID: <168493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168423#issuecomment-1098106715
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168493
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @bcdarwin, I've been working in python39, haven't checked against 310 yet, good to know there are some incompabilities there. Is failing under 310 a blocker to merge, or can we flag that this doesn't work on 310 yet?
+###### Description of changes
 
-> The `pythonImportsCheck` for `niwidgets` appears to be failing; maybe you need to `export HOME=$TMPDIR` or similar for that phase?
+Changes in #161985 broke ginkgo's tests since it doesn't
+respect excludedPackages in checks anymore
 
-What error are you getting and is this with python3Packages, or a specific version? It's working for me but as I'm not on nixOS that doesn't mean much.
+Why did #161985 not put `grep -q "$exclude" <<<$pkg && continue` within the `buildGoDir` function to retain the previous behavior?
 
+Fixes a hydra failure: https://hydra.nixos.org/build/173572510
 
-> Stylistically, a few more blank lines between logical sections of the expression would be slightly nicer.
+###### Things done
 
-What do you consider to be the logical sections? package level vars + src fetch, dependendencies, and meta maybe?
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168493
+base-commit: 6ed604af510c9ae7a800bbb35ca3a723e2db2287
