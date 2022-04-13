@@ -1,15 +1,27 @@
 From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Wed, 13 Apr 2022 21:24:32 +0000
-Message-ID: <161788.c1098500412@nixpkgs.nixlore.dev>
-In-Reply-To: <161788@nixpkgs.nixlore.dev>
-References: <161788@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2022 22:50:26 +0000
+Message-ID: <161788.rc849955994@nixpkgs.nixlore.dev>
+In-Reply-To: <161788.rc848761675@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev> <161788.rc848761675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1098500412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r849955994
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New ISOs uploaded. Changed EFI install to use systemd-boot and fixed console keymapping to follow that selected during install
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -150,13 +150,35 @@ in rec {
+> [...]
+> +          documentation.nixos.enable = mkVMOverride false;
+> +          environment.defaultPackages = mkVMOverride [ ];
+> +
+> +          virtualisation = {
+> +            qemu.options = [ "-vga virtio" ];
+> +            memorySize = 2048;
+> +            emptyDiskImages = [ (8 * 1024) ];
+> +          };
+
+Removed for now, could add back later as an enhancement
