@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.simple-salesforce: add zeep to propagatedBuildInputs
-Date: Wed, 13 Apr 2022 19:41:11 +0000
-Message-ID: <168460.c1098414897@nixpkgs.nixlore.dev>
-In-Reply-To: <168460@nixpkgs.nixlore.dev>
-References: <168460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.38.1 -> 1.38.2
+Date: Wed, 13 Apr 2022 19:43:51 +0000
+Message-ID: <168521.r941467792@nixpkgs.nixlore.dev>
+In-Reply-To: <168521@nixpkgs.nixlore.dev>
+References: <168521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168460#issuecomment-1098414897
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168521#pullrequestreview-941467792
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python310Packages.simple-salesforce
-- python39Packages.simple-salesforce
+Reviewed-by: corngood <corngood@users.noreply.github.com>
