@@ -1,28 +1,27 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Tue, 12 Apr 2022 22:35:39 +0000
-Message-ID: <165484.rc848924110@nixpkgs.nixlore.dev>
-In-Reply-To: <165484.rc836361325@nixpkgs.nixlore.dev>
-References: <165484@nixpkgs.nixlore.dev> <165484.rc836361325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dcm2niix: add support for configuring optional compile-time modules
+Date: Wed, 13 Apr 2022 09:49:05 +0000
+Message-ID: <165477.rc849296005@nixpkgs.nixlore.dev>
+In-Reply-To: <165477.patch.d1c3fea7ecbe@nixpkgs.nixlore.dev>
+References: <165477@nixpkgs.nixlore.dev> <165477.patch.d1c3fea7ecbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r848924110
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165477#discussion_r849296005
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/applications/science/biology/dcm2niix/default.nix b/pkgs/applications/science/biology/dcm2niix/default.nix
+> @@ -1,10 +1,24 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    repo = "devito";
-> +    owner = "devitocodes";
-> +    rev = "bbad3b17be8c9061ca1967760827b2e4b1f11afe";
-> +    sha256 = "1yd89jh897fkc7089smgnxmgkvwkd0bsap1i93ixmh7pwzjsbdm3";
-> +  };
-> +
-> +  # several tests fail but they pass outside the build (I've tested it); they are also very slow.
+> +, withCloudflareZlib ? true
+>  }:
+>  
+> +let
+> +  cloudflareZlib = fetchFromGitHub {
+> +    owner = "ningfei";
+> +    repo = "zlib";
+> +    rev = "gcc.amd64";
 
-Finally managed to do it!
-[https://pastebin.com/qtuEuqzF](https://pastebin.com/qtuEuqzF)
+We can't track a branch. As soon as a commit is pushed there the hash is wrong. Please track a commit or tag.
