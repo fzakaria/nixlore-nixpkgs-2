@@ -1,41 +1,63 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "papojari" <papojari-git.ovoid@aleeas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dabet: init at 2.0.0
-Date: Wed, 13 Apr 2022 19:38:55 +0000
-Message-ID: <168528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dabet: init at 3.0.0
+Date: Wed, 13 Apr 2022 19:38:56 +0000
+Message-ID: <168528.patch.fc88850f1077@nixpkgs.nixlore.dev>
+In-Reply-To: <168528@nixpkgs.nixlore.dev>
+References: <168528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168528/commits/fc88850f1077142a7abe70b5ffd390e453ea4095
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add the dabet package
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168528
-base-commit: 6826bc67ffb00f62696f2464a57b47d7f4b52414
+ pkgs/tools/misc/dabet/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/misc/dabet/default.nix
+
+diff --git a/pkgs/tools/misc/dabet/default.nix b/pkgs/tools/misc/dabet/default.nix
+new file mode 100644
+index 000000000000..13a63b392c1c
+--- /dev/null
++++ b/pkgs/tools/misc/dabet/default.nix
+@@ -0,0 +1,24 @@
++{ lib, rustPlatform, fetchFromGitea }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "dabet";
++  version = "3.0.0";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "papojari";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-B5z2RUkvztnGCKeVsjp/yzrI8m/6mjBB0DS1yhFZhM4=";
++  };
++
++  cargoSha256 = "sha256-v1lc2quqxuNUbBQHaTtIDUPPTMyz8nj+TNCdSjrfrOA=";
++
++  meta = with lib; {
++    description = "Print the duration between two times";
++    homepage = "https://codeberg.org/papojari/dabet";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ papojari ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 27e83d8d1e77..d4e7be0b6bf5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2854,6 +2854,8 @@ with pkgs;
+ 
+   cucumber = callPackage ../development/tools/cucumber {};
+ 
++  dabet = callPackage ../tools/misc/dabet { };
++
+   dabtools = callPackage ../applications/radio/dabtools { };
+ 
+   daemontools = callPackage ../tools/admin/daemontools { };
