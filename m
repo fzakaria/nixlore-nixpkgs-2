@@ -1,84 +1,42 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] audio-mirroring, cfs-zen-tweaks, wg-friendly-peer-names: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 12:53:44 +0000
-Message-ID: <601569.c7672545620@nixpkgs.nixlore.dev>
-In-Reply-To: <601569@nixpkgs.nixlore.dev>
-References: <601569@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] pdfstudio/pdfstudioviewer: 2021.1.2 -> 2021.1.3
+Date: Wed, 13 Apr 2022 19:05:37 +0000
+Message-ID: <168519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601569#issuecomment-7672545620
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519
+X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+###### Description of changes
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+Update pdfstudio and pdfstudioviewer from 2021.1.2 to 2021.1.3
+Changelog: https://kbpdfstudio.qoppa.com/pdf-studio-2021-change-log/
 
-Command: `nixpkgs-review pr 601569`
-Commit: [`5ad0a9a10401713981d66f24520e483db9b1eca7`](https://github.com/NixOS/nixpkgs/commit/5ad0a9a10401713981d66f24520e483db9b1eca7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ad0a9a10401713981d66f24520e483db9b1eca7..pull/601569/head))
-Merge: [`5ceb71033b923015fab3ac4e239c4f702337ca3d`](https://github.com/NixOS/nixpkgs/commit/5ceb71033b923015fab3ac4e239c4f702337ca3d)
+###### Things done
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49041082504/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/l62029n6xkpzqhfyxp7x79idzp6y0jvm-audio-mirroring-0.1.3 \
-  /nix/store/8sa21gnaswhsmnyv5mmvkk0mjnxgj86d-wg-friendly-peer-names-0-unstable-2021-12-10 \
-  /nix/store/dxlrn4nsjn47cgskbqyxyhqq3mn2rlkh-cfs-zen-tweaks-1.3.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/znz3pc8jzwdyigj243da6xi46vmprmhs-wg-friendly-peer-names-0-unstable-2021-12-10 \
-  /nix/store/2xzv201dvf8cspmmq8gpm9vrzjq88svn-cfs-zen-tweaks-1.3.0 \
-  /nix/store/q4v1fv2g6alhq1m1by973a0r7222kkzh-audio-mirroring-0.1.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/g269kh9y2193smbsjycskjfjmdh3gwn3-wg-friendly-peer-names-0-unstable-2021-12-10
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- wg-friendly-peer-names
-- cfs-zen-tweaks
-- audio-mirroring
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- wg-friendly-peer-names
-- cfs-zen-tweaks
-- audio-mirroring
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- wg-friendly-peer-names
+GitHub: https://github.com/NixOS/nixpkgs/pull/168519
+base-commit: 3a570f57a18d282e6ba1a15bdd8d0967551b0944
