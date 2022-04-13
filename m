@@ -1,116 +1,82 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] move muon to muonlang
-Date: Wed, 13 Apr 2022 01:43:26 +0000
-Message-ID: <168435.patch.9801fb6c1a0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] samurai: rewrite
+Date: Wed, 13 Apr 2022 01:43:27 +0000
+Message-ID: <168435.patch.7eb6efcb4e40@nixpkgs.nixlore.dev>
 In-Reply-To: <168435@nixpkgs.nixlore.dev>
 References: <168435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168435/commits/9801fb6c1a0ae7e325443ff2fb0c61700865fbf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168435/commits/7eb6efcb4e40f6f30a701f660ee4afad917ca6c5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to avoid clashing the (future) muon (a meson replacement).
 ---
- pkgs/development/compilers/muon/default.nix   | 34 -------------------
- .../compilers/muonlang/default.nix            | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 35 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/development/compilers/muon/default.nix
- create mode 100644 pkgs/development/compilers/muonlang/default.nix
+ .../tools/build-managers/samurai/default.nix  | 30 ++++++++++++++++---
+ 1 file changed, 26 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/muon/default.nix b/pkgs/development/compilers/muon/default.nix
-deleted file mode 100644
-index aef02bca970d..000000000000
---- a/pkgs/development/compilers/muon/default.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{ stdenv, lib, fetchFromGitHub, makeWrapper }:
--
--stdenv.mkDerivation rec {
--  pname = "muon";
--  version = "2019-11-27";
--
--  src = fetchFromGitHub {
--    owner = "nickmqb";
--    repo = pname;
--    rev = "6d3a5054ae75b0e5a0ae633cf8cbc3e2a054f8b3";
--    sha256 = "1sb1i08421jxlx791g8nh4l239syaj730hagkzc159g0z65614zz";
--  };
--
--  nativeBuildInputs = [ makeWrapper ];
--
--  buildPhase = ''
--    mkdir -p $out/bin $out/share/mu
--    cp -r lib $out/share/mu
--    ${stdenv.cc.targetPrefix}cc -o $out/bin/mu-unwrapped bootstrap/mu64.c
--  '';
--
--  installPhase = ''
--    makeWrapper $out/bin/mu-unwrapped $out/bin/mu \
--      --add-flags $out/share/mu/lib/core.mu
--  '';
--
--  meta = with lib; {
--    description = "Modern low-level programming language";
--    homepage = "https://github.com/nickmqb/muon";
--    license = licenses.mit;
--    maintainers = with maintainers; [ Br1ght0ne ];
--    platforms = platforms.all;
--  };
--}
-diff --git a/pkgs/development/compilers/muonlang/default.nix b/pkgs/development/compilers/muonlang/default.nix
-new file mode 100644
-index 000000000000..aef02bca970d
---- /dev/null
-+++ b/pkgs/development/compilers/muonlang/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, lib, fetchFromGitHub, makeWrapper }:
+diff --git a/pkgs/development/tools/build-managers/samurai/default.nix b/pkgs/development/tools/build-managers/samurai/default.nix
+index cd058bfc2632..b13762d63b16 100644
+--- a/pkgs/development/tools/build-managers/samurai/default.nix
++++ b/pkgs/development/tools/build-managers/samurai/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "samurai";
+@@ -8,17 +12,21 @@ stdenv.mkDerivation rec {
+     owner = "michaelforney";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-RPY3MFlnSDBZ5LOkdWnMiR/CZIBdqIFo9uLU+SAKPBI=";
++    hash = "sha256-RPY3MFlnSDBZ5LOkdWnMiR/CZIBdqIFo9uLU+SAKPBI=";
+   };
+ 
+   makeFlags = [ "DESTDIR=" "PREFIX=${placeholder "out"}" ];
+ 
+   patches = [
++    # NULL pointer dereference in writefile() in util.c; remove this at the next
++    # release
+     (fetchpatch {
+       name = "CVE-2021-30218.patch";
+       url = "https://github.com/michaelforney/samurai/commit/e84b6d99c85043fa1ba54851ee500540ec206918.patch";
+       sha256 = "sha256-hyndwj6st4rwOJ35Iu0qL12dR5E6CBvsulvR27PYKMw=";
+     })
++    # NULL pointer dereference in printstatus() in build.c; remove this at the
++    # next release
+     (fetchpatch {
+       name = "CVE-2021-30219.patch";
+       url = "https://github.com/michaelforney/samurai/commit/d2af3bc375e2a77139c3a28d6128c60cd8d08655.patch";
+@@ -27,10 +35,24 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    description = "ninja-compatible build tool written in C";
+     homepage = "https://github.com/michaelforney/samurai";
++    description = "ninja-compatible build tool written in C";
++    longDescription = ''
++      samurai is a ninja-compatible build tool with a focus on simplicity,
++      speed, and portability.
 +
-+stdenv.mkDerivation rec {
-+  pname = "muon";
-+  version = "2019-11-27";
++      It is written in C99, requires various POSIX.1-2008 interfaces, and
++      nowadays implements ninja build language through version 1.9.0 except for
++      Microsoft (R) Visual C++ (TM) dependency handling (deps = msvc).
 +
-+  src = fetchFromGitHub {
-+    owner = "nickmqb";
-+    repo = pname;
-+    rev = "6d3a5054ae75b0e5a0ae633cf8cbc3e2a054f8b3";
-+    sha256 = "1sb1i08421jxlx791g8nh4l239syaj730hagkzc159g0z65614zz";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildPhase = ''
-+    mkdir -p $out/bin $out/share/mu
-+    cp -r lib $out/share/mu
-+    ${stdenv.cc.targetPrefix}cc -o $out/bin/mu-unwrapped bootstrap/mu64.c
-+  '';
-+
-+  installPhase = ''
-+    makeWrapper $out/bin/mu-unwrapped $out/bin/mu \
-+      --add-flags $out/share/mu/lib/core.mu
-+  '';
-+
-+  meta = with lib; {
-+    description = "Modern low-level programming language";
-+    homepage = "https://github.com/nickmqb/muon";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ Br1ght0ne ];
++      It is feature-complete (but not bug-compatible) and supports most of the
++      same options as ninja, using the same format for .ninja_log and
++      .ninja_deps as the original ninja tool, currently version 5 and 4
++      respectively.
++    '';
+     license = with licenses; [ mit asl20 ]; # see LICENSE
+-    maintainers = with maintainers; [ dtzWill ];
++    maintainers = with maintainers; [ dtzWill AndersonTorres ];
 +    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f7a0b0a21dfa..94c747e3e65b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13111,7 +13111,7 @@ with pkgs;
+   };
+ }
  
-   mozart2-binary = callPackage ../development/compilers/mozart/binary.nix { };
- 
--  muon = callPackage ../development/compilers/muon { };
-+  muonlang = callPackage ../development/compilers/muonlang { };
- 
-   inherit (callPackages ../development/compilers/nim { })
-     nim-unwrapped nimble-unwrapped nim;
