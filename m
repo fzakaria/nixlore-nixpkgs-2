@@ -1,15 +1,23 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Wed, 13 Apr 2022 06:19:35 +0000
-Message-ID: <161788.c1097602628@nixpkgs.nixlore.dev>
-In-Reply-To: <161788@nixpkgs.nixlore.dev>
-References: <161788@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2022 06:29:49 +0000
+Message-ID: <161788.rc849122159@nixpkgs.nixlore.dev>
+In-Reply-To: <161788.patch.3ec2fd8203d3@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev> <161788.patch.3ec2fd8203d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1097602628
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r849122159
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged the two modules in [calamares-nixos-extensions](https://github.com/vlinkz/calamares-nixos-extensions) into a single module, and added a new patch to make sure that user passwords are set without causing any errors. This should prevent the need for changing anything to do with generations, as only one is generated now. I'll upload new ISOs once they build
+> diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
+> @@ -15,7 +15,7 @@ mkDerivation rec {
+>      sha256 = "sha256-TfdLbDsjjPC/8BoEVm4mXePxQ8KX+9jgwKqUR1lcyOk=";
+>    };
+>  
+> -  patches = lib.optionals nixos-extensions [ ./fullnamegs.patch ./nixos-extensions-paths.patch ];
+> +  patches = lib.optionals nixos-extensions [ ./userjob.patch ./fullnamegs.patch ./nixos-extensions-paths.patch ];
+
+Would be nice to add some comment explaining each patch, see https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md
