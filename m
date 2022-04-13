@@ -1,74 +1,68 @@
 From: "yuu" <yuuyin@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.rapidfuzz: 2.0.2 -> 2.0.8
-Date: Wed, 13 Apr 2022 21:32:15 +0000
-Message-ID: <168547.patch.72b19dba93f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] rapidfuzz-cpp: init at 1.0.0
+Date: Wed, 13 Apr 2022 21:32:16 +0000
+Message-ID: <168547.patch.3d59ca39ca5e@nixpkgs.nixlore.dev>
 In-Reply-To: <168547@nixpkgs.nixlore.dev>
 References: <168547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168547/commits/72b19dba93f0ff6db069bae2740e0cc03cba8fb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168547/commits/3d59ca39ca5e3e059d3a038879a72424ee7f3753
 X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rapidfuzz/default.nix       | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ .../libraries/rapidfuzz-cpp/default.nix       | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/libraries/rapidfuzz-cpp/default.nix
 
-diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
-index bdd56e4fdc7b..5128f5188d46 100644
---- a/pkgs/development/python-modules/rapidfuzz/default.nix
-+++ b/pkgs/development/python-modules/rapidfuzz/default.nix
-@@ -7,6 +7,7 @@
- , scikit-build
- , python
- , numpy
-+, rapidfuzz-capi
- , hypothesis
- , pandas
- , pytestCheckHook
-@@ -14,16 +15,17 @@
- 
- buildPythonPackage rec {
-   pname = "rapidfuzz";
--  version = "2.0.2";
-+  version = "2.0.8";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "maxbachmann";
--    repo = "RapidFuzz";
+diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+new file mode 100644
+index 000000000000..10b63ce82f83
+--- /dev/null
++++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rapidfuzz-cpp";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "maxbachmann";
 +    repo = pname;
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-4gUh1GM5u1LuHAkMLz2iEpZDQvviAXenDbiOBE6cgjU=";
-+    sha256 = "sha256-LA4UpP3jFcVZTYKuq8aBvfGgEhyOLeCUsUXEgSnwb94=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,12 +34,22 @@ buildPythonPackage rec {
-     scikit-build
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "==" ">=" \
-+      --replace "Cython==3.0.0a10" "Cython>=0.29.0" \
-+      --replace "scikit-build>=0.13.0" "scikit-build>=0.12.0"
-+  '';
++    rev = "v${version}";
++    sha256 = "1g30ckm78ixsd06s067saaqbw97mkxyhfn75dr0ql7i3j9ghz7mw";
++  };
 +
-+  dontUseCmakeConfigure = true;
++  nativeBuildInputs = [ cmake ];
 +
-   cmakeFlags = [
-     "-DCMAKE_MODULE_PATH=${scikit-build}/${python.sitePackages}/skbuild/resources/cmake"
-   ];
++  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
++
++  meta = with lib; {
++    description = "Rapid fuzzy string matching in C++ using the Levenshtein Distance";
++    homepage = "https://github.com/maxbachmann/rapidfuzz-cpp";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f36274a9ddb1..95ce3713729f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19886,6 +19886,8 @@ with pkgs;
  
-   propagatedBuildInputs = [
-     numpy
-+    rapidfuzz-capi
-   ];
+   rapidcheck = callPackage ../development/libraries/rapidcheck {};
  
-   checkInputs = [
++  rapidfuzz-cpp = callPackage ../development/libraries/rapidfuzz-cpp {};
++
+   rapidjson = callPackage ../development/libraries/rapidjson {};
+ 
+   rapidxml = callPackage ../development/libraries/rapidxml {};
