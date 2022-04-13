@@ -1,21 +1,19 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ginkgo: fix test falures
-Date: Wed, 13 Apr 2022 14:46:43 +0000
-Message-ID: <168493.c1098143235@nixpkgs.nixlore.dev>
-In-Reply-To: <168493@nixpkgs.nixlore.dev>
-References: <168493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.phonenumbers: 8.12.44 -> 8.12.46
+Date: Wed, 13 Apr 2022 14:48:23 +0000
+Message-ID: <168372.r941107776@nixpkgs.nixlore.dev>
+In-Reply-To: <168372@nixpkgs.nixlore.dev>
+References: <168372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168493#issuecomment-1098143235
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168372#pullrequestreview-941107776
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ###### Description of changes
->
-> Changes in #161985 broke ginkgo's tests since it doesn't respect excludedPackages in checks anymore
->
-> Why did #161985 not put `grep -q "$exclude" <<<$pkg && continue` within the `buildGoDir` function to retain the previous behavior?
+Approved.
 
-The reason I started in on #161985 was because the exclusion *was* happening in `buildGoDir` and there were confusing messages of "Building package" of a package that should have been excluded. #167912 puts the filtering into `getGoDirs` were it should have been always imo.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
