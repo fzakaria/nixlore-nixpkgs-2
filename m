@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 99.0b6 -> 100.0b5
-Date: Wed, 13 Apr 2022 12:49:34 +0000
-Message-ID: <168483.merged.1649854174@nixpkgs.nixlore.dev>
-In-Reply-To: <168483@nixpkgs.nixlore.dev>
-References: <168483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libarchive: 3.6.0 -> 3.6.1
+Date: Wed, 13 Apr 2022 12:53:56 +0000
+Message-ID: <168470.c1098015406@nixpkgs.nixlore.dev>
+In-Reply-To: <168470@nixpkgs.nixlore.dev>
+References: <168470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168483
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168470#issuecomment-1098015406
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15f90bb4e101141df2db1e60556bdc06c52c7f40.
+This commit does both a security version bump and some maintenance/code style refactoring. I think it would be better to have these as separate commits.
