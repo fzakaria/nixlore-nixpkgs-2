@@ -1,22 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Create Enlightenment team
-Date: Wed, 13 Apr 2022 19:34:36 +0000
-Message-ID: <168526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.simple-salesforce: add zeep to propagatedBuildInputs
+Date: Wed, 13 Apr 2022 19:35:27 +0000
+Message-ID: <168460.r941459436@nixpkgs.nixlore.dev>
+In-Reply-To: <168460@nixpkgs.nixlore.dev>
+References: <168460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168526
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168460#pullrequestreview-941459436
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-has no team, makes it hard to contact https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/pkgs/desktops/enlightenment/enlightenment/default.nix#L78
+Change looks good to me.
 
-create team in https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-list.nix and github
-
-cc @romildo
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/168526
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
