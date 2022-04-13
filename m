@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-21.11] libtiff: add patches for multiple CVEs
-Date: Wed, 13 Apr 2022 22:26:50 +0000
-Message-ID: <168133.c1098541362@nixpkgs.nixlore.dev>
-In-Reply-To: <168133@nixpkgs.nixlore.dev>
-References: <168133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: 3.2.54 -> 3.2.55
+Date: Wed, 13 Apr 2022 22:52:35 +0000
+Message-ID: <168305.c1098553894@nixpkgs.nixlore.dev>
+In-Reply-To: <168305@nixpkgs.nixlore.dev>
+References: <168305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168133#issuecomment-1098541362
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168305#issuecomment-1098553894
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, I built all the `passthru.tests` for this on nixos x86_64 successfully, was quite far in building the macos 10.15 ones without issue.
+Doesn't conflict with #161788, looks fine to merge
