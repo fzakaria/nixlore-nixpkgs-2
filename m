@@ -1,47 +1,41 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] element-{web,desktop}: 1.10.9 -> 1.10.10
-Date: Wed, 13 Apr 2022 19:07:17 +0000
-Message-ID: <168519.patch.c30945a93fbd@nixpkgs.nixlore.dev>
-In-Reply-To: <168519@nixpkgs.nixlore.dev>
-References: <168519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dabet: init at 2.0.0
+Date: Wed, 13 Apr 2022 19:38:55 +0000
+Message-ID: <168528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/c30945a93fbd3122a55ee6a63c9bfef7556bc82e
-X-GitHub-Login: PhilippWoelfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168528
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/vector-im/element-web/releases/tag/v1.10.10
----
- .../instant-messengers/element/element-desktop-package.json | 2 +-
- .../networking/instant-messengers/element/pin.json          | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-index 30593d17ba5f..960336d50a53 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "element-desktop",
-   "productName": "Element",
-   "main": "lib/electron-main.js",
--  "version": "1.10.9",
-+  "version": "1.10.10",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "Element",
-   "repository": {
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
-index 01d9ed0a7967..1b42ed12f341 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.json
-@@ -1,6 +1,6 @@
- {
--  "version": "1.10.9",
--  "desktopSrcHash": "vbVnkb/sVW+c7JGIT8Fcjtwe7i10aY0mBoiNeAD8tvY=",
-+  "version": "1.10.10",
-+  "desktopSrcHash": "Atgcu+K28pScYokS/lTu+/mMeEC+1yTcn3Akq+KZJNY=",
-   "desktopYarnHash": "0jm0i1yyfkg1ll11pb3qif1vdxx6rp0yl9kd8jg9nhsg2jzw66pr",
--  "webHash": "0yp29h2cmi18y8g8scqx3zmc1l80q28gid709ysqqb349gy1kls8"
-+  "webHash": "1xp0rhw3k2znwvqqikhd771l2n6xyx8npcz87m9d4cisl82lpnr0"
- }
+Add the dabet package
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168528
+base-commit: 6826bc67ffb00f62696f2464a57b47d7f4b52414
