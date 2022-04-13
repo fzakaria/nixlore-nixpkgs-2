@@ -1,15 +1,15 @@
-From: "johanjanssens" <johanjanssens@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.openswoole: init at 4.11.1
-Date: Wed, 13 Apr 2022 20:53:58 +0000
-Message-ID: <168149.c1098478411@nixpkgs.nixlore.dev>
-In-Reply-To: <168149@nixpkgs.nixlore.dev>
-References: <168149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jax: 0.3.5 -> 0.3.6
+Date: Wed, 13 Apr 2022 20:55:15 +0000
+Message-ID: <168452.c1098479340@nixpkgs.nixlore.dev>
+In-Reply-To: <168452@nixpkgs.nixlore.dev>
+References: <168452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168149#issuecomment-1098478411
-X-GitHub-Login: johanjanssens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168452#issuecomment-1098479340
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @etu and @talyz. The developers are going to fix this for the next point release. Will inform you once this release it out. Thanks for your patience.
+huh weird...
