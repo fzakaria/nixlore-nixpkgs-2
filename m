@@ -1,27 +1,20 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1-systemd: Add LVM2 support (+ test)
-Date: Wed, 13 Apr 2022 22:09:34 +0000
-Message-ID: <168302.rc849936991@nixpkgs.nixlore.dev>
-In-Reply-To: <168302.rc849859434@nixpkgs.nixlore.dev>
-References: <168302@nixpkgs.nixlore.dev> <168302.rc849859434@nixpkgs.nixlore.dev>
+Subject: Re: GTK3 ignore theme change using gsettings
+Date: Wed, 13 Apr 2022 22:15:09 +0000
+Message-ID: <168485.c1098535160@nixpkgs.nixlore.dev>
+In-Reply-To: <168485@nixpkgs.nixlore.dev>
+References: <168485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168302#discussion_r849936991
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168485#issuecomment-1098535160
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
-> @@ -47,13 +57,15 @@ in {
-> [...]
-> +        extraUtilsCommands = mkIf (!config.boot.initrd.systemd.enable) ''
->            for BIN in ${pkgs.thin-provisioning-tools}/bin/*; do
->              copy_bin_and_libs $BIN
->            done
->          '';
->  
-> -        extraUtilsCommandsTest = ''
-> +        extraUtilsCommandsTest = mkIf (!config.boot.initrd.systemd.enable) ''
+As far I understand from sway wiki, precisely the recommended workaround is using `gsettings`: https://github.com/swaywm/sway/wiki/GTK-3-settings-on-Wayland/#setting-values-in-gsettings
 
-Good idea!
+Also in Archlinux wiki I read:
+> gsettings is queried for [Wayland](https://wiki.archlinux.org/title/Wayland) sessions. (...) Changes to this entry are instant and affect all GTK applications.
+
+https://wiki.archlinux.org/title/Dark_mode_switching#gsettings
