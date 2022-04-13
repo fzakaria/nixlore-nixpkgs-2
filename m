@@ -1,23 +1,21 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] errcheck: 1.6.0 -> unstable-2022-03-26
-Date: Wed, 13 Apr 2022 06:17:08 +0000
-Message-ID: <167423.c1097601041@nixpkgs.nixlore.dev>
-In-Reply-To: <167423@nixpkgs.nixlore.dev>
-References: <167423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudflared: 2022.4.0 -> 2022.4.1 + fix tests for linux
+Date: Wed, 13 Apr 2022 08:35:59 +0000
+Message-ID: <167419.c1097713924@nixpkgs.nixlore.dev>
+In-Reply-To: <167419@nixpkgs.nixlore.dev>
+References: <167419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167423#issuecomment-1097601041
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167419#issuecomment-1097713924
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for cleaning this up and getting it merged, appreciated!
+I'm not sure why the rest run fine on ofborg but tcp-ws_proxy case in particular fails
 
-> Please don't introduce new occurrences of legacy ways of doing things,
+https://github.com/cloudflare/cloudflared/blob/master/proxy/proxy_test.go#L481-L643
 
-To double check, this was the versioning?
+I guess first thing would be to rebase this on 2022.4.1 and see if the issue persists.
 
-I missed the discussion, and looking around I see https://github.com/NixOS/rfcs/pull/107
-
-Is that the best resource for how I should be looking to do this, or is there a better source of info for the correct idioms?
+Maybe it's a threading thing and the destination address is busy? :shrug:
