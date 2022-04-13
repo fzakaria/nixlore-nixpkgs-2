@@ -1,17 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: add ts-node
-Date: Wed, 13 Apr 2022 17:15:55 +0000
-Message-ID: <168297.c1098295204@nixpkgs.nixlore.dev>
-In-Reply-To: <168297@nixpkgs.nixlore.dev>
-References: <168297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] go1.16: remove
+Date: Wed, 13 Apr 2022 17:16:20 +0000
+Message-ID: <168480.c1098295529@nixpkgs.nixlore.dev>
+In-Reply-To: <168480@nixpkgs.nixlore.dev>
+References: <168480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168297#issuecomment-1098295204
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480#issuecomment-1098295529
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> yeah, I guees so. I tried to look at every place a node packages should be, and the only 2 places appart from node-packages you have changed already. I guess we can't get the ci to pass if it's not generated. There should only be conflict if someone is trying to update it. I can't imagine that many people trying to go through the pain of updating node-packages, it's weird. let's regenerate and hope for the best. I'll stay close to be ready to merge as soon as it's good.
-
-okay ready :)
+iirc I've tested ones with tests, e.g. ncdns
