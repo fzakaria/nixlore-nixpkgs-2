@@ -1,10 +1,12 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "Alexander Ben Nasrallah" <me@abn.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.simple-salesforce: add zeep to propagatedBuildInputs
-Date: Wed, 13 Apr 2022 09:12:41 +0000
-Message-ID: <168460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.simple-salesforce: add zeep to propagatedBuildInputs
+Date: Wed, 13 Apr 2022 09:12:42 +0000
+Message-ID: <168460.patch.7115a9404c7d@nixpkgs.nixlore.dev>
+In-Reply-To: <168460@nixpkgs.nixlore.dev>
+References: <168460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168460/commits/7115a9404c7d45d037fad3a735a3e7368f6826b5
 X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,16 +21,27 @@ Building simple-salesforce failes with
     ERROR: No matching distribution found for zeep
 
 This fixes the build.
-
-cc @costrouc 
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168460
-base-commit: ce75dc584d23cbeb9c8748e4db03a236ad3afaa8
+ pkgs/development/python-modules/simple-salesforce/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/simple-salesforce/default.nix b/pkgs/development/python-modules/simple-salesforce/default.nix
+index a9319779060e..01906b9a7411 100644
+--- a/pkgs/development/python-modules/simple-salesforce/default.nix
++++ b/pkgs/development/python-modules/simple-salesforce/default.nix
+@@ -6,6 +6,7 @@
+ , nose
+ , pytz
+ , responses
++, zeep
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,6 +23,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     authlib
+     requests
++    zeep
+   ];
+ 
+   checkInputs = [
