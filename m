@@ -1,43 +1,46 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomachine-client: 7.8.2 -> 7.9.2
-Date: Wed, 13 Apr 2022 09:01:30 +0000
-Message-ID: <168459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomachine-client: 7.8.2 -> 7.9.2
+Date: Wed, 13 Apr 2022 09:01:31 +0000
+Message-ID: <168459.patch.756d8c1d4f33@nixpkgs.nixlore.dev>
+In-Reply-To: <168459@nixpkgs.nixlore.dev>
+References: <168459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168459/commits/756d8c1d4f33bfc582fc374a99a85a246b951a98
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update `nomachine-client` to the latest version. [Changelog](https://knowledgebase.nomachine.com/SU03T00231).
-
-cc @rytec-nl
-
-###### Things done
-Tested it manually, made sure sound works.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168459
-base-commit: 40f140ad872cb9d85ffff366a45739d30256b350
+ pkgs/tools/admin/nomachine-client/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
+index 6ff6c8387081..204fc2be5899 100644
+--- a/pkgs/tools/admin/nomachine-client/default.nix
++++ b/pkgs/tools/admin/nomachine-client/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, file, fetchurl, makeWrapper,
+   autoPatchelfHook, jsoncpp, libpulseaudio }:
+ let
+-  versionMajor = "7.8";
++  versionMajor = "7.9";
+   versionMinor = "2";
+   versionBuild_x86_64 = "1";
+   versionBuild_i686 = "1";
+@@ -14,12 +14,12 @@ in
+       if stdenv.hostPlatform.system == "x86_64-linux" then
+         fetchurl {
+           url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz";
+-          sha256 = "sha256-DZtEt3zBhkvANlCvDwhFY3X+46zzhmKrm6zKPA99w7o=";
++          sha256 = "sha256-Gsi0Hj6cfpxzr0zbWfsq0ZJvCPATQn9YvHbx0Cziia4=";
+         }
+       else if stdenv.hostPlatform.system == "i686-linux" then
+         fetchurl {
+           url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz";
+-          sha256 = "sha256-T38lOp4R1CoU6TZYeYcZkeZUi9l613LxLUZaEScOcHg=";
++          sha256 = "sha256-zmXOLzFePAD+oH00bAkNsEFviQwkjjqC/gAv87E1qX4=";
+         }
+       else
+         throw "NoMachine client is not supported on ${stdenv.hostPlatform.system}";
