@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ArchiSteamFarm: 5.2.2.4 -> 5.2.3.6
-Date: Wed, 13 Apr 2022 11:40:26 +0000
-Message-ID: <162885.closed.1649850026@nixpkgs.nixlore.dev>
-In-Reply-To: <162885@nixpkgs.nixlore.dev>
-References: <162885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ponyc: 0.44.0 -> 0.49.0, pony-corral: 0.5.4 -> 0.5.7
+Date: Wed, 13 Apr 2022 18:20:05 +0000
+Message-ID: <162934.c1098349502@nixpkgs.nixlore.dev>
+In-Reply-To: <162934@nixpkgs.nixlore.dev>
+References: <162934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162885
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162934#issuecomment-1098349502
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looks like it failed on `x86_64-darwin` (a supported platform), so let's try again.
+
+@ofborg build ponyc pony-corral
