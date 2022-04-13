@@ -1,47 +1,40 @@
-From: "Alexander Ben Nasrallah" <me@abn.sh>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.simple-salesforce: add zeep to propagatedBuildInputs
-Date: Wed, 13 Apr 2022 09:12:42 +0000
-Message-ID: <168460.patch.7115a9404c7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.simple-salesforce: disable on older Python releases
+Date: Wed, 13 Apr 2022 09:12:43 +0000
+Message-ID: <168460.patch.ea829965ada3@nixpkgs.nixlore.dev>
 In-Reply-To: <168460@nixpkgs.nixlore.dev>
 References: <168460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168460/commits/7115a9404c7d45d037fad3a735a3e7368f6826b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168460/commits/ea829965ada3ffba868b7ce3177c1edef7bf1d43
 X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building simple-salesforce failes with
-
-    Executing pipInstallPhase
-    /build/source/dist /build/source
-    Processing ./simple_salesforce-1.11.6-py2.py3-none-any.whl
-    ERROR: Could not find a version that satisfies the requirement zeep (from simple-salesforce) (from versions: none)
-    ERROR: No matching distribution found for zeep
-
-This fixes the build.
 ---
- pkgs/development/python-modules/simple-salesforce/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/simple-salesforce/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/simple-salesforce/default.nix b/pkgs/development/python-modules/simple-salesforce/default.nix
-index a9319779060e..01906b9a7411 100644
+index 01906b9a7411..e9c054bdd4ec 100644
 --- a/pkgs/development/python-modules/simple-salesforce/default.nix
 +++ b/pkgs/development/python-modules/simple-salesforce/default.nix
-@@ -6,6 +6,7 @@
+@@ -4,6 +4,7 @@
+ , authlib
+ , requests
  , nose
++, pythonOlder
  , pytz
  , responses
-+, zeep
- }:
- 
+ , zeep
+@@ -12,6 +13,9 @@
  buildPythonPackage rec {
-@@ -22,6 +23,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     authlib
-     requests
-+    zeep
-   ];
+   pname = "simple-salesforce";
+   version = "1.11.6";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
-   checkInputs = [
+   src = fetchFromGitHub {
+     owner = pname;
