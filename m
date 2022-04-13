@@ -1,17 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasilibc: unstable-2021-09-23 -> unstable-2022-04-12
-Date: Wed, 13 Apr 2022 19:56:56 +0000
-Message-ID: <168516.c1098429595@nixpkgs.nixlore.dev>
-In-Reply-To: <168516@nixpkgs.nixlore.dev>
-References: <168516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jax: 0.3.5 -> 0.3.6
+Date: Wed, 13 Apr 2022 19:58:01 +0000
+Message-ID: <168452.c1098430322@nixpkgs.nixlore.dev>
+In-Reply-To: <168452@nixpkgs.nixlore.dev>
+References: <168452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168516#issuecomment-1098429595
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168452#issuecomment-1098430322
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test firefox
+[Let's see](https://hercules-ci.com/github/SomeoneSerge/nixpkgs-unfree/jobs/327) (reminder: these runs are with `config.cudaSupport = true`)
 
-Looks like it's missing some header files, so it doesn't even arrive at firefox.
+
+
+```
+E       AssertionError: CuSparseEfficiencyWarning not triggered
+tests/sparse_test.py:473: AssertionError
+=========================== short test summary info ============================
+FAILED tests/sparse_test.py::cuSparseTest::test_coo_sorted_indices_gpu_lowerings
+========== 1 failed, 14134 passed, 1452 skipped in 711.91s (0:11:51) ===========
+```
