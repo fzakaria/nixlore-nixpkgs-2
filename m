@@ -1,15 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 22.05 Feature Freeze
-Date: Tue, 12 Apr 2022 23:44:32 +0000
-Message-ID: <167025.c1097377254@nixpkgs.nixlore.dev>
-In-Reply-To: <167025@nixpkgs.nixlore.dev>
-References: <167025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfs-tools-ng: 1.1.3 -> 1.1.4
+Date: Wed, 13 Apr 2022 08:20:27 +0000
+Message-ID: <167024.merged.1649838027@nixpkgs.nixlore.dev>
+In-Reply-To: <167024@nixpkgs.nixlore.dev>
+References: <167024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1097377254
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167024
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think a bump to qt6 would be a highly welcome addition for the next release, and the PR to do so seems heavily reviewed already: #141883
+Merged into master as fd3f39303b4f3831747f6cdf7409915fec77446a.
