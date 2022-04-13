@@ -1,29 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] go1.16: remove
-Date: Wed, 13 Apr 2022 21:47:10 +0000
-Message-ID: <168480.rc849925249@nixpkgs.nixlore.dev>
-In-Reply-To: <168480.rc849462870@nixpkgs.nixlore.dev>
-References: <168480@nixpkgs.nixlore.dev> <168480.rc849462870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stage-1-systemd: Implement and test hibernation
+Date: Wed, 13 Apr 2022 22:08:32 +0000
+Message-ID: <168477.rc849936508@nixpkgs.nixlore.dev>
+In-Reply-To: <168477.rc849417090@nixpkgs.nixlore.dev>
+References: <168477@nixpkgs.nixlore.dev> <168477.rc849417090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480#discussion_r849925249
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168477#discussion_r849936508
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/textql/default.nix b/pkgs/development/tools/textql/default.nix
-> @@ -1,27 +1,32 @@
-> [...]
-> -    sha256 = "1b61w4pc5gl7m12mphricihzq7ifnzwn0yyw3ypv0d0fj26h5hc3";
-> +    rev    = "fca00ecc76c8d9891b195ad2c1359d39f0213604";
-> +    sha256 = "1v1nq7q2jr7d7kimlbykmh9d73cw750ybcz7v7l091qxjsii3irm";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/dinedal/textql/commit/a0d7038c8c30671dfd618f47322814ab492c11a1.patch";
+> diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
+> @@ -29,6 +30,11 @@ let
+>        "/".device = "/dev/vda2";
+>      };
+>      swapDevices = mkOverride 0 [ { device = "/dev/vda1"; } ];
+> +    boot.resumeDevice = mkIf systemdStage1 "/dev/vda1";
 
-Using a source that won't disappear instead of one that may disappear seems link a better idea.
-
-I've seen lots of reviews asking for a comment referencing the PR that a commit is sourced from, I haven't seen anyone ask that we actually use the PR authors fork to source the commits.
+Yikes, I think forcing the user to be explicit is better.
