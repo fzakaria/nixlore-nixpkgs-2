@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin2: int at unstable-2022-02-23
-Date: Tue, 12 Apr 2022 12:57:06 +0000
-Message-ID: <162427.merged.1649768226@nixpkgs.nixlore.dev>
-In-Reply-To: <162427@nixpkgs.nixlore.dev>
-References: <162427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python updates 2022-03-02
+Date: Wed, 13 Apr 2022 13:59:08 +0000
+Message-ID: <162538.c1098086443@nixpkgs.nixlore.dev>
+In-Reply-To: <162538@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162427
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#issuecomment-1098086443
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e6f9de0dea9361d7e8244dbc50770be494f92e8.
+@mweinelt The updated `python3Packages.levenshtein` version fails to build, and that shows on the hydra jobs for it... why was it included in the merge?
+
+EDIT: Looks like even with that one reverted, `puddletag` fails to build due having an exact version req on `lxml==4.7.1`, hahh.
