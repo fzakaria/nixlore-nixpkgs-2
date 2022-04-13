@@ -1,21 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] taler-exchange: 0.8.1 -> 0.8.5 and taler-merchant: 0.8.0 -> 0.8.3
-Date: Wed, 13 Apr 2022 10:22:54 +0000
-Message-ID: <140477.rc849324639@nixpkgs.nixlore.dev>
-In-Reply-To: <140477.patch.16afe53ae9ef@nixpkgs.nixlore.dev>
-References: <140477@nixpkgs.nixlore.dev> <140477.patch.16afe53ae9ef@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2022 23:02:02 +0000
+Message-ID: <140477.c1098558331@nixpkgs.nixlore.dev>
+In-Reply-To: <140477@nixpkgs.nixlore.dev>
+References: <140477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140477#discussion_r849324639
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140477#issuecomment-1098558331
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/taler/default.nix b/pkgs/applications/networking/taler/default.nix
-> @@ -1,57 +1,100 @@
->  { lib, stdenv, fetchurl, curl, gnunet, jansson, libgcrypt, libmicrohttpd
-> -, qrencode, libsodium, libtool, pkg-config, postgresql, sqlite }:
-> +, qrencode, libsodium, libtool, pkg-config, postgresql, sqlite, autoreconfHook, jinja2, recutils, wget, jq, gettext, texinfo
+> > Hi, I would like to merge this, but not without `meta.maintainer` set. I was the original maintainer, but obviously I am not being very resposible, so it would be nice to have someone else. Otherwise I can be maintainer of the new packages.
+> 
+> What does it imply to be a maintainer ?
 
-packages outside of pythonPackages should use python or pythonPackages as an input instead of the individual package.
+Nothing formal as far as I know. They review updates and changes to the packages they maintain. For example, if a Gnunet update would break Taler, then it should be easy for the maintainers on either side to find each other and make a fix.
