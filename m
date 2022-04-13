@@ -1,27 +1,23 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "rytec-nl" <rytec-nl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nomachine-client: Added nomachine server and rename to nomachine
-Date: Mon, 11 Apr 2022 07:56:15 +0000
-Message-ID: <153072.rc847044113@nixpkgs.nixlore.dev>
-In-Reply-To: <153072.rc841135908@nixpkgs.nixlore.dev>
-References: <153072@nixpkgs.nixlore.dev> <153072.rc841135908@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2022 06:56:23 +0000
+Message-ID: <153072.rc849140667@nixpkgs.nixlore.dev>
+In-Reply-To: <153072.rc841135672@nixpkgs.nixlore.dev>
+References: <153072@nixpkgs.nixlore.dev> <153072.rc841135672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153072#discussion_r847044113
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153072#discussion_r849140667
+X-GitHub-Login: rytec-nl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/admin/nomachine.nix b/nixos/modules/services/admin/nomachine.nix
-> @@ -0,0 +1,233 @@
-> [...]
-> +        ExecStartPre = let
-> +          preStartScript = ''
-> +            set -euo pipefail
-> +
-> +            # always update to current version of files
-> +            cp ${nxserver}/NX/etc.static/version /etc/NX/
-> +            cp ${nxserver}/NX/etc.static/update.cfg /etc/NX/
-> +            cp ${nxserver}/NX/etc.static/usb.db /etc/NX/
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14147,4 +14147,10 @@
+>      github = "nigelgbanks";
+>      githubId = 487373;
+>    };
+> +  rytec-nl = {
+> +    name = "Rens Porre";
 
-Yeah, I think it's only the files from `nxclient` (`version` and `update.cfg`) that should be overwritten every time.
+I removed it for now, as it also kept causing a merge conflict when rebasing. I can add this in a new commit when the PR reaches completion :)
