@@ -1,23 +1,27 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Wed, 13 Apr 2022 06:50:44 +0000
-Message-ID: <161788.rc849135963@nixpkgs.nixlore.dev>
-In-Reply-To: <161788.rc849122159@nixpkgs.nixlore.dev>
-References: <161788@nixpkgs.nixlore.dev> <161788.rc849122159@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2022 06:53:15 +0000
+Message-ID: <161788.rc849137735@nixpkgs.nixlore.dev>
+In-Reply-To: <161788.rc848761991@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev> <161788.rc848761991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r849135963
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r849137735
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
-> @@ -15,7 +15,7 @@ mkDerivation rec {
->      sha256 = "sha256-TfdLbDsjjPC/8BoEVm4mXePxQ8KX+9jgwKqUR1lcyOk=";
->    };
->  
-> -  patches = lib.optionals nixos-extensions [ ./fullnamegs.patch ./nixos-extensions-paths.patch ];
-> +  patches = lib.optionals nixos-extensions [ ./userjob.patch ./fullnamegs.patch ./nixos-extensions-paths.patch ];
+> diff --git a/pkgs/tools/misc/calamares-nixos-extensions/default.nix b/pkgs/tools/misc/calamares-nixos-extensions/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    owner = "vlinkz";
+> +    repo = "calamares-nixos-extensions";
+> +    rev = "0.1.1";
+> +    sha256 = "3R+a0H8SR1wt9rlVGru2OGyzf6F8GLfPZanNfBCeJ1A=";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/{lib,share}/calamares
 
-I added some basic explanations, but will look over it again tomorrow and maybe improve them a bit
+Generally, the argument is sharing code with other downstreams but that does not apply here. Though it might still be beneficial to keep the installation script near the installed files, since it will be less likely for them to get out of sync that way. Also it will make for a slightly cleaner Nixpkgs expression.
