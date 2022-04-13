@@ -1,43 +1,43 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] mruby: add patch for CVE-2022-1212
-Date: Wed, 13 Apr 2022 19:06:40 +0000
-Message-ID: <168519.patch.fbfa7ea82dd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] postgresqlPackages.timescaledb: 2.6.0 -> 2.6.1
+Date: Wed, 13 Apr 2022 19:06:41 +0000
+Message-ID: <168519.patch.0c4287be6a91@nixpkgs.nixlore.dev>
 In-Reply-To: <168519@nixpkgs.nixlore.dev>
 References: <168519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/fbfa7ea82dd27b19d56c9f505ff5a013e749a630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/0c4287be6a91eb7b80a9dc8aca933128da945285
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/mruby/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/mruby/default.nix b/pkgs/development/compilers/mruby/default.nix
-index 4d046cd7f84f..6651df5a2f06 100644
---- a/pkgs/development/compilers/mruby/default.nix
-+++ b/pkgs/development/compilers/mruby/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, ruby, bison, rake, fetchFromGitHub }:
-+{ lib, stdenv, ruby, bison, rake, fetchFromGitHub, fetchpatch }:
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+index 1b19593053a2..f54d1244b2ba 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+@@ -8,7 +8,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "mruby";
-@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
-     sha256  = "sha256-C3K7ZooaOMa+V2HjxwiKxrrMb7ffl4QAgPsftRtb60c=";
+   pname = "timescaledb";
+-  version = "2.6.0";
++  version = "2.6.1";
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ postgresql openssl libkrb5 ];
+@@ -16,9 +16,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "timescale";
+     repo = "timescaledb";
+-    # some branches are named like tags which confuses git
+-    rev = "refs/tags/${version}";
+-    sha256 = "sha256-OiY7u7n78k+LsXo/B463p02tw5Fmq/OiVcLcZVutUdA=";
++    rev = version;
++    sha256 = "sha256-P0gdw6Ai5+6A/+bmlTkmKpy18UkbRgJN3wCzLQI5oMA=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2022-1212.patch";
-+      url = "https://github.com/mruby/mruby/commit/3cf291f72224715942beaf8553e42ba8891ab3c6.patch";
-+      sha256  = "1bl8wm6v7v18zgxqvm4kbn8g97a75phzrdah279xqw1qvplbd2w7";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ ruby bison rake ];
- 
-   # Necessary so it uses `gcc` instead of `ld` for linking.
+   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
