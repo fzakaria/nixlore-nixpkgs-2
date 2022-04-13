@@ -1,45 +1,78 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pythonPackages.levenshtein: fix 0.18.1 build
-Date: Wed, 13 Apr 2022 21:32:13 +0000
-Message-ID: <168547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.rapidfuzz: 1.9.1 -> 2.0.2
+Date: Wed, 13 Apr 2022 21:32:14 +0000
+Message-ID: <168547.patch.78f645702223@nixpkgs.nixlore.dev>
+In-Reply-To: <168547@nixpkgs.nixlore.dev>
+References: <168547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168547/commits/78f6457022230feb7bda50efda8d425fd15daa5f
 X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-won't build after https://github.com/NixOS/nixpkgs/commit/7ed8ac06d1aae3ae78303342b4271b6ff6d968cd
-```
-substitute(): ERROR: file 'setup.cfg' does not exist
-```
-cc @mweinelt @fabaff
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/maxbachmann/RapidFuzz/blob/v2.0.2/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168547
-base-commit: a0e87c6967ab98ce56306ddf1e1bd76188b18832
+ .../python-modules/rapidfuzz/default.nix      | 26 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
+index 19ee86e93ab6..bdd56e4fdc7b 100644
+--- a/pkgs/development/python-modules/rapidfuzz/default.nix
++++ b/pkgs/development/python-modules/rapidfuzz/default.nix
+@@ -2,34 +2,48 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
+-, pytestCheckHook
++, cmake
++, cython
++, scikit-build
++, python
++, numpy
+ , hypothesis
+ , pandas
+-, numpy
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "rapidfuzz";
+-  version = "1.9.1";
++  version = "2.0.2";
+ 
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "maxbachmann";
+     repo = "RapidFuzz";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-aZqsQHrxmPqZARkqR1hWaj7XndOlCJjmWk1Cosx4skA=";
++    sha256 = "sha256-4gUh1GM5u1LuHAkMLz2iEpZDQvviAXenDbiOBE6cgjU=";
+   };
+ 
++  nativeBuildInputs = [
++    cmake
++    cython
++    scikit-build
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_MODULE_PATH=${scikit-build}/${python.sitePackages}/skbuild/resources/cmake"
++  ];
++
+   propagatedBuildInputs = [
+     numpy
+   ];
+ 
+   checkInputs = [
+-    pytestCheckHook
+     hypothesis
+     pandas
++    pytestCheckHook
+   ];
+ 
+   disabledTests = [
