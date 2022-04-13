@@ -1,50 +1,29 @@
-From: "Aidan Gauland" <aidalgol+git@fastmail.net>
+From: "Aidan Gauland" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] roccat-tools: Fix udev rules
-Date: Wed, 13 Apr 2022 09:34:44 +0000
-Message-ID: <168463.patch.0bc9c2191509@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] roccat-tools: Remove unused argument
+Date: Wed, 13 Apr 2022 09:34:45 +0000
+Message-ID: <168463.patch.ead5e8c23c39@nixpkgs.nixlore.dev>
 In-Reply-To: <168463@nixpkgs.nixlore.dev>
 References: <168463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168463/commits/0bc9c2191509bc69bcf07c7947e151b1bd6c287b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168463/commits/ead5e8c23c39a76e4c48ae1c7eff870d0a40ea39
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The file 90-roccat-kone.rules contains references to /bin/sh, /sbin/modprobe,
-and /bin/echo, so these need to be corrected to point to the nix store.
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/os-specific/linux/roccat-tools/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/roccat-tools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/roccat-tools/default.nix b/pkgs/os-specific/linux/roccat-tools/default.nix
-index 1eba2511b987..121ecabc9706 100644
+index 121ecabc9706..5381dda8e752 100644
 --- a/pkgs/os-specific/linux/roccat-tools/default.nix
 +++ b/pkgs/os-specific/linux/roccat-tools/default.nix
-@@ -1,6 +1,6 @@
--{ lib, stdenv, fetchurl, cmake, pkg-config, gettext
-+{ lib, pkgs, stdenv, fetchurl, cmake, pkg-config, gettext
+@@ -1,4 +1,4 @@
+-{ lib, pkgs, stdenv, fetchurl, cmake, pkg-config, gettext
++{ lib, stdenv, fetchurl, cmake, pkg-config, gettext
  , dbus, dbus-glib, libgaminggear, libgudev, lua
--, harfbuzz
-+, harfbuzz, runtimeShell, coreutils, kmod
+ , harfbuzz, runtimeShell, coreutils, kmod
  }:
- 
- stdenv.mkDerivation rec {
-@@ -19,10 +19,16 @@ stdenv.mkDerivation rec {
-       /return/c \
-         return g_build_path("/", g_get_user_data_dir(), "roccat", NULL);
-     }' libroccat/roccat_helper.c
-+
-+    substituteInPlace udev/90-roccat-kone.rules \
-+      --replace "/bin/sh" "${runtimeShell}" \
-+      --replace "/sbin/modprobe" "${kmod}/bin/modprobe" \
-+      --replace "/bin/echo" "${coreutils}/bin/echo"
-   '';
- 
-   nativeBuildInputs = [ cmake pkg-config gettext ];
-   buildInputs = [ dbus dbus-glib libgaminggear libgudev lua ];
-+  runtimeDeps = [ coreutils kmod ];
- 
-   cmakeFlags = [
-     "-DUDEVDIR=\${out}/lib/udev/rules.d"
