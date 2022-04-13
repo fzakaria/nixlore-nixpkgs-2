@@ -1,39 +1,44 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tautulli: add option to open firewall
-Date: Wed, 13 Apr 2022 10:03:29 +0000
-Message-ID: <168465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tautulli: add option to open firewall
+Date: Wed, 13 Apr 2022 10:03:30 +0000
+Message-ID: <168465.patch.690f7cba87e2@nixpkgs.nixlore.dev>
+In-Reply-To: <168465@nixpkgs.nixlore.dev>
+References: <168465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168465/commits/690f7cba87e2a021544553e1f467690fe4e2f11c
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Naming of old branch was a pain, so I merged the Pr #152159 with this one.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168465
-base-commit: 9e0d0d4751bb268316e704216ffa4d451c41f0c7
+ nixos/modules/services/misc/tautulli.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/nixos/modules/services/misc/tautulli.nix b/nixos/modules/services/misc/tautulli.nix
+index 3f6633c9a570..20d972b757a9 100644
+--- a/nixos/modules/services/misc/tautulli.nix
++++ b/nixos/modules/services/misc/tautulli.nix
+@@ -32,6 +32,12 @@ in
+         description = lib.mdDoc "TCP port where Tautulli listens.";
+       };
+ 
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Open ports in the firewall for Tautulli.";
++      };
++
+       user = mkOption {
+         type = types.str;
+         default = "plexpy";
+@@ -74,6 +80,8 @@ in
+       };
+     };
+ 
++    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
++
+     users.users = mkIf (cfg.user == "plexpy") {
+       plexpy = { group = cfg.group; uid = config.ids.uids.plexpy; };
+     };
