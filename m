@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade to go 1.18 by default for 22.05
-Date: Wed, 13 Apr 2022 21:21:35 +0000
-Message-ID: <168534.reopened.1649884895@nixpkgs.nixlore.dev>
-In-Reply-To: <168534@nixpkgs.nixlore.dev>
-References: <168534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixed `dm-haiku` and `flax` builds
+Date: Wed, 13 Apr 2022 21:22:07 +0000
+Message-ID: <168545.c1098498496@nixpkgs.nixlore.dev>
+In-Reply-To: <168545@nixpkgs.nixlore.dev>
+References: <168545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168534
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168545#issuecomment-1098498496
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Is dm-haiku still broken after https://github.com/NixOS/nixpkgs/pull/168325?
