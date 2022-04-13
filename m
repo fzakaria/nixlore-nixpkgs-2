@@ -1,22 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki-bin: 2.1.49 -> 2.1.51
-Date: Wed, 13 Apr 2022 09:41:52 +0000
-Message-ID: <168300.rc849289110@nixpkgs.nixlore.dev>
-In-Reply-To: <168300.patch.c9f742f7bc09@nixpkgs.nixlore.dev>
-References: <168300@nixpkgs.nixlore.dev> <168300.patch.c9f742f7bc09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpris-scrobbler: 0.4.0.1 -> 0.4.90
+Date: Wed, 13 Apr 2022 09:42:26 +0000
+Message-ID: <168462.r940703308@nixpkgs.nixlore.dev>
+In-Reply-To: <168462@nixpkgs.nixlore.dev>
+References: <168462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168300#discussion_r849289110
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168462#pullrequestreview-940703308
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-> @@ -46,9 +47,10 @@ in
->  
->  if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
->    name = "anki";
-> +  targetPkgs = pkgs: (with pkgs; [ xorg.libxkbfile krb5 ]);
+Approved.
 
-Why are these needed? Add a comment please.
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
