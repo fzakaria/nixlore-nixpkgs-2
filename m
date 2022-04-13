@@ -1,38 +1,27 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syft: 0.43.2 -> 0.44.0
-Date: Wed, 13 Apr 2022 12:29:25 +0000
-Message-ID: <168481.patch.a1ea14c1d38c@nixpkgs.nixlore.dev>
-In-Reply-To: <168481@nixpkgs.nixlore.dev>
-References: <168481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] burpsuite-pro: init at 2022.3.4
+Date: Wed, 13 Apr 2022 12:31:10 +0000
+Message-ID: <168414.rc849426869@nixpkgs.nixlore.dev>
+In-Reply-To: <168414.rc848906437@nixpkgs.nixlore.dev>
+References: <168414@nixpkgs.nixlore.dev> <168414.rc848906437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168481/commits/a1ea14c1d38cb49c5d93e9dc37c6be5d760ffcfd
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168414#discussion_r849426869
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/syft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/burpsuite/community.nix b/pkgs/tools/networking/burpsuite/community.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +      initial mapping and analysis of an application's attack surface, through to finding and
+> +      exploiting security vulnerabilities.
+> +    '';
+> +    homepage = "https://portswigger.net/burp/";
+> +    downloadPage = "https://portswigger.net/burp/freedownload";
+> +    license = licenses.unfree;
+> +    platforms = openjdk.meta.platforms;
+> +    hydraPlatforms = [];
 
-diff --git a/pkgs/tools/admin/syft/default.nix b/pkgs/tools/admin/syft/default.nix
-index bb14b1c97f19..0128c6191c16 100644
---- a/pkgs/tools/admin/syft/default.nix
-+++ b/pkgs/tools/admin/syft/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "syft";
--  version = "0.43.2";
-+  version = "0.44.0";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-vGzS5Tpg+3f+ydsNbYza4FnCLBv6hMT3RGdlHrKjtfE=";
-+    sha256 = "sha256-w5/lTGkwH6cLzbj6/ZUJyFtwx9EyA5Q7hs/CwtsdsJA=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
+I think you just [mostly] set that for things where it'd be faster to build locally then download from cache. So I guess it is also unnecessary.
