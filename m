@@ -1,17 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 22.05 Feature Freeze
-Date: Wed, 13 Apr 2022 18:20:39 +0000
-Message-ID: <167025.c1098349958@nixpkgs.nixlore.dev>
-In-Reply-To: <167025@nixpkgs.nixlore.dev>
-References: <167025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: Disk quota module
+Date: Wed, 13 Apr 2022 18:42:42 +0000
+Message-ID: <166575.rc849788583@nixpkgs.nixlore.dev>
+In-Reply-To: <166575.rc849733496@nixpkgs.nixlore.dev>
+References: <166575@nixpkgs.nixlore.dev> <166575.rc849733496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1098349958
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166575#discussion_r849788583
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will end up testing them a lot?  Can you explain?  I thought that users don't install so often.
+> diff --git a/nixos/tests/quotas.nix b/nixos/tests/quotas.nix
+> @@ -0,0 +1,58 @@
+> +import ./make-test-python.nix ({pkgs, ... }:
+> +{ 
+> +  name = "quotas";
+> +  meta = with pkgs.lib.maintainers; {
+> +    maintainers = [ zupo ];
 
-Also, generally I'd like to dissuade people from trying to squash as many "large changes" as possible in the last allowed moment.  (As we see such tendencies before every release.)  What's wrong with getting just into nixos-unstable for now?  My understanding is that most of contributors don't use the stable releases anyway.  For almost all packages the freeze is relatively short, just two or three weeks.
+Huh, where did I sign up for this? :)
+
+It's not realistic that I'll be able to maintain it. Maybe @karantan?
