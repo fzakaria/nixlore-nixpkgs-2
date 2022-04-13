@@ -1,67 +1,346 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] nomad_1_1: drop
-Date: Wed, 13 Apr 2022 12:22:38 +0000
-Message-ID: <168480.patch.dab5668f6be9@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] go_1_16: remove
+Date: Wed, 13 Apr 2022 12:22:39 +0000
+Message-ID: <168480.patch.b7a56be5142c@nixpkgs.nixlore.dev>
 In-Reply-To: <168480@nixpkgs.nixlore.dev>
 References: <168480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480/commits/dab5668f6be905a7f0de39a7d67fd8f78a13d600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480/commits/b7a56be5142c252d8708c146ad78c7033b5632e2
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/nomad/1.1.nix | 12 ------------
- pkgs/top-level/aliases.nix                         |  1 +
- pkgs/top-level/all-packages.nix                    |  5 -----
- 3 files changed, 1 insertion(+), 17 deletions(-)
- delete mode 100644 pkgs/applications/networking/cluster/nomad/1.1.nix
+ pkgs/development/compilers/go/1.16.nix | 282 -------------------------
+ pkgs/top-level/all-packages.nix        |  13 --
+ 2 files changed, 295 deletions(-)
+ delete mode 100644 pkgs/development/compilers/go/1.16.nix
 
-diff --git a/pkgs/applications/networking/cluster/nomad/1.1.nix b/pkgs/applications/networking/cluster/nomad/1.1.nix
+diff --git a/pkgs/development/compilers/go/1.16.nix b/pkgs/development/compilers/go/1.16.nix
 deleted file mode 100644
-index aa5d723b70c8..000000000000
---- a/pkgs/applications/networking/cluster/nomad/1.1.nix
+index ffda9f498351..000000000000
+--- a/pkgs/development/compilers/go/1.16.nix
 +++ /dev/null
-@@ -1,12 +0,0 @@
--{ callPackage
--, buildGoModule
--, nvidia_x11
--, nvidiaGpuSupport
+@@ -1,282 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, tzdata
+-, iana-etc
+-, runCommand
+-, perl
+-, which
+-, pkg-config
+-, procps
+-, pcre
+-, cacert
+-, Security
+-, Foundation
+-, xcbuild
+-, mailcap
+-, runtimeShell
+-, buildPackages
+-, pkgsBuildTarget
+-, callPackage
 -}:
 -
--callPackage ./generic.nix {
--  inherit buildGoModule nvidia_x11 nvidiaGpuSupport;
--  version = "1.1.14";
--  sha256 = "0jzcmv6kw555lz7mrm673qgjfmzm4pznibbz9qn3w1jj4x9ddncy";
--  vendorSha256 = "04nyd37viz521qb3frcy39alha0bpx029cy3kswldhh7wbyp7284";
+-let
+-  go_bootstrap = buildPackages.callPackage ./bootstrap.nix { };
+-
+-  goBootstrap = runCommand "go-bootstrap" { } ''
+-    mkdir $out
+-    cp -rf ${go_bootstrap}/* $out/
+-    chmod -R u+w $out
+-    find $out -name "*.c" -delete
+-    cp -rf $out/bin/* $out/share/go/bin/
+-  '';
+-
+-  goarch = platform: {
+-    "i686" = "386";
+-    "x86_64" = "amd64";
+-    "aarch64" = "arm64";
+-    "arm" = "arm";
+-    "armv5tel" = "arm";
+-    "armv6l" = "arm";
+-    "armv7l" = "arm";
+-    "mips" = "mips";
+-    "mipsel" = "mipsle";
+-    "riscv64" = "riscv64";
+-    "s390x" = "s390x";
+-    "powerpc64le" = "ppc64le";
+-    "mips64el" = "mips64le";
+-  }.${platform.parsed.cpu.name} or (throw "Unsupported system: ${platform.parsed.cpu.name}");
+-
+-  # We need a target compiler which is still runnable at build time,
+-  # to handle the cross-building case where build != host == target
+-  targetCC = pkgsBuildTarget.targetPackages.stdenv.cc;
+-in
+-
+-stdenv.mkDerivation rec {
+-  pname = "go";
+-  version = "1.16.15";
+-
+-  src = fetchurl {
+-    url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "sha256-kKCMaJJ54184ZbpRCZjDOmMlXDYImz7CBskS/AVow9M=";
+-  };
+-
+-  # perl is used for testing go vet
+-  nativeBuildInputs = [ perl which pkg-config procps ];
+-  buildInputs = [ cacert pcre ]
+-    ++ lib.optionals stdenv.isLinux [ stdenv.cc.libc.out ]
+-    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
+-
+-  propagatedBuildInputs = lib.optionals stdenv.isDarwin [ xcbuild ];
+-
+-  depsTargetTargetPropagated = lib.optionals stdenv.isDarwin [ Security Foundation ];
+-
+-  hardeningDisable = [ "all" ];
+-
+-  prePatch = ''
+-    patchShebangs ./ # replace /bin/bash
+-
+-    # This source produces shell script at run time,
+-    # and thus it is not corrected by patchShebangs.
+-    substituteInPlace misc/cgo/testcarchive/carchive_test.go \
+-      --replace '#!/usr/bin/env bash' '#!${runtimeShell}'
+-
+-    # Patch the mimetype database location which is missing on NixOS.
+-    # but also allow static binaries built with NixOS to run outside nix
+-    sed -i 's,\"/etc/mime.types,"${mailcap}/etc/mime.types\"\,\n\t&,' src/mime/type_unix.go
+-
+-    # Disabling the 'os/http/net' tests (they want files not available in
+-    # chroot builds)
+-    rm src/net/{listen,parse}_test.go
+-    rm src/syscall/exec_linux_test.go
+-
+-    # !!! substituteInPlace does not seems to be effective.
+-    # The os test wants to read files in an existing path. Just don't let it be /usr/bin.
+-    sed -i 's,/usr/bin,'"`pwd`", src/os/os_test.go
+-    sed -i 's,/bin/pwd,'"`type -P pwd`", src/os/os_test.go
+-    # Fails on aarch64
+-    sed -i '/TestFallocate/aif true \{ return\; \}' src/cmd/link/internal/ld/fallocate_test.go
+-    # Skip this test since ssl patches mess it up.
+-    sed -i '/TestLoadSystemCertsLoadColonSeparatedDirs/aif true \{ return\; \}' src/crypto/x509/root_unix_test.go
+-    # Disable another PIE test which breaks.
+-    sed -i '/TestTrivialPIE/aif true \{ return\; \}' misc/cgo/testshared/shared_test.go
+-    # Disable the BuildModePie test
+-    sed -i '/TestBuildmodePIE/aif true \{ return\; \}' src/cmd/go/go_test.go
+-    # Disable the unix socket test
+-    sed -i '/TestShutdownUnix/aif true \{ return\; \}' src/net/net_test.go
+-    # Disable the hostname test
+-    sed -i '/TestHostname/aif true \{ return\; \}' src/os/os_test.go
+-    # ParseInLocation fails the test
+-    sed -i '/TestParseInSydney/aif true \{ return\; \}' src/time/format_test.go
+-    # Remove the api check as it never worked
+-    sed -i '/src\/cmd\/api\/run.go/ireturn nil' src/cmd/dist/test.go
+-    # Remove the coverage test as we have removed this utility
+-    sed -i '/TestCoverageWithCgo/aif true \{ return\; \}' src/cmd/go/go_test.go
+-    # Remove the timezone naming test
+-    sed -i '/TestLoadFixed/aif true \{ return\; \}' src/time/time_test.go
+-    # Remove disable setgid test
+-    sed -i '/TestRespectSetgidDir/aif true \{ return\; \}' src/cmd/go/internal/work/build_test.go
+-    # Remove cert tests that conflict with NixOS's cert resolution
+-    sed -i '/TestEnvVars/aif true \{ return\; \}' src/crypto/x509/root_unix_test.go
+-    # TestWritevError hangs sometimes
+-    sed -i '/TestWritevError/aif true \{ return\; \}' src/net/writev_test.go
+-    # TestVariousDeadlines fails sometimes
+-    sed -i '/TestVariousDeadlines/aif true \{ return\; \}' src/net/timeout_test.go
+-
+-    sed -i 's,/etc/protocols,${iana-etc}/etc/protocols,' src/net/lookup_unix.go
+-    sed -i 's,/etc/services,${iana-etc}/etc/services,' src/net/port_unix.go
+-
+-    # Disable cgo lookup tests not works, they depend on resolver
+-    rm src/net/cgo_unix_test.go
+-
+-    # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
+-    # that run outside a nix server
+-    sed -i 's,\"/usr/share/zoneinfo/,"${tzdata}/share/zoneinfo/\"\,\n\t&,' src/time/zoneinfo_unix.go
+-
+-  '' + lib.optionalString stdenv.isAarch32 ''
+-    echo '#!${runtimeShell}' > misc/cgo/testplugin/test.bash
+-  '' + lib.optionalString stdenv.isDarwin ''
+-    substituteInPlace src/race.bash --replace \
+-      "sysctl machdep.cpu.extfeatures | grep -qv EM64T" true
+-    sed -i 's,strings.Contains(.*sysctl.*,true {,' src/cmd/dist/util.go
+-    sed -i 's,"/etc","'"$TMPDIR"'",' src/os/os_test.go
+-    sed -i 's,/_go_os_test,'"$TMPDIR"'/_go_os_test,' src/os/path_test.go
+-
+-    sed -i '/TestChdirAndGetwd/aif true \{ return\; \}' src/os/os_test.go
+-    sed -i '/TestCredentialNoSetGroups/aif true \{ return\; \}' src/os/exec/exec_posix_test.go
+-    sed -i '/TestRead0/aif true \{ return\; \}' src/os/os_test.go
+-    sed -i '/TestSystemRoots/aif true \{ return\; \}' src/crypto/x509/root_darwin_test.go
+-
+-    sed -i '/TestGoInstallRebuildsStalePackagesInOtherGOPATH/aif true \{ return\; \}' src/cmd/go/go_test.go
+-    sed -i '/TestBuildDashIInstallsDependencies/aif true \{ return\; \}' src/cmd/go/go_test.go
+-
+-    sed -i '/TestDisasmExtld/aif true \{ return\; \}' src/cmd/objdump/objdump_test.go
+-
+-    sed -i 's/unrecognized/unknown/' src/cmd/link/internal/ld/lib.go
+-
+-    # TestCurrent fails because Current is not implemented on Darwin
+-    sed -i 's/TestCurrent/testCurrent/g' src/os/user/user_test.go
+-    sed -i 's/TestLookup/testLookup/g' src/os/user/user_test.go
+-
+-    touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
+-  '';
+-
+-  patches = [
+-    ./remove-tools-1.11.patch
+-    ./ssl-cert-file-1.16.patch
+-    ./remove-test-pie-1.15.patch
+-    ./creds-test.patch
+-    ./go-1.9-skip-flaky-19608.patch
+-    ./go-1.9-skip-flaky-20072.patch
+-    ./skip-chown-tests-1.16.patch
+-    ./skip-external-network-tests-1.16.patch
+-    ./skip-nohup-tests.patch
+-    ./skip-cgo-tests-1.15.patch
+-    ./go_no_vendor_checks-1.16.patch
+-  ] ++ [
+-    # breaks under load: https://github.com/golang/go/issues/25628
+-    (if stdenv.isAarch32
+-    then ./skip-test-extra-files-on-aarch32-1.14.patch
+-    else ./skip-test-extra-files-on-386-1.14.patch)
+-  ];
+-
+-  postPatch = ''
+-    find . -name '*.orig' -exec rm {} ';'
+-  '';
+-
+-  GOOS = stdenv.targetPlatform.parsed.kernel.name;
+-  GOARCH = goarch stdenv.targetPlatform;
+-  # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
+-  # Go will nevertheless build a for host system that we will copy over in
+-  # the install phase.
+-  GOHOSTOS = stdenv.buildPlatform.parsed.kernel.name;
+-  GOHOSTARCH = goarch stdenv.buildPlatform;
+-
+-  # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
+-  # to be different from CC/CXX
+-  CC_FOR_TARGET =
+-    if (stdenv.buildPlatform != stdenv.targetPlatform) then
+-      "${targetCC}/bin/${targetCC.targetPrefix}cc"
+-    else
+-      null;
+-  CXX_FOR_TARGET =
+-    if (stdenv.buildPlatform != stdenv.targetPlatform) then
+-      "${targetCC}/bin/${targetCC.targetPrefix}c++"
+-    else
+-      null;
+-
+-  GOARM = toString (lib.intersectLists [ (stdenv.hostPlatform.parsed.cpu.version or "") ] [ "5" "6" "7" ]);
+-  GO386 = "softfloat"; # from Arch: don't assume sse2 on i686
+-  CGO_ENABLED = 1;
+-  # Hopefully avoids test timeouts on Hydra
+-  GO_TEST_TIMEOUT_SCALE = 3;
+-
+-  # Indicate that we are running on build infrastructure
+-  # Some tests assume things like home directories and users exists
+-  GO_BUILDER_NAME = "nix";
+-
+-  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+-
+-  postConfigure = ''
+-    export GOCACHE=$TMPDIR/go-cache
+-    # this is compiled into the binary
+-    export GOROOT_FINAL=$out/share/go
+-
+-    export PATH=$(pwd)/bin:$PATH
+-
+-    ${lib.optionalString (stdenv.buildPlatform != stdenv.targetPlatform) ''
+-    # Independent from host/target, CC should produce code for the building system.
+-    # We only set it when cross-compiling.
+-    export CC=${buildPackages.stdenv.cc}/bin/cc
+-    ''}
+-    ulimit -a
+-  '';
+-
+-  postBuild = ''
+-    (cd src && ./make.bash)
+-  '';
+-
+-  doCheck = stdenv.hostPlatform == stdenv.targetPlatform && !stdenv.isDarwin;
+-
+-  checkPhase = ''
+-    runHook preCheck
+-    (cd src && HOME=$TMPDIR GOCACHE=$TMPDIR/go-cache ./run.bash --no-rebuild)
+-    runHook postCheck
+-  '';
+-
+-  preInstall = ''
+-    rm -r pkg/obj
+-    # Contains the wrong perl shebang when cross compiling,
+-    # since it is not used for anything we can deleted as well.
+-    rm src/regexp/syntax/make_perl_groups.pl
+-  '' + (if (stdenv.buildPlatform != stdenv.hostPlatform) then ''
+-    mv bin/*_*/* bin
+-    rmdir bin/*_*
+-    ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+-      rm -rf pkg/${GOHOSTOS}_${GOHOSTARCH} pkg/tool/${GOHOSTOS}_${GOHOSTARCH}
+-    ''}
+-  '' else if (stdenv.hostPlatform != stdenv.targetPlatform) then ''
+-    rm -rf bin/*_*
+-    ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+-      rm -rf pkg/${GOOS}_${GOARCH} pkg/tool/${GOOS}_${GOARCH}
+-    ''}
+-  '' else "");
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $GOROOT_FINAL
+-    cp -a bin pkg src lib misc api doc $GOROOT_FINAL
+-    ln -s $GOROOT_FINAL/bin $out/bin
+-    runHook postInstall
+-  '';
+-
+-  disallowedReferences = [ goBootstrap ];
+-
+-  meta = with lib; {
+-    homepage = "https://go.dev/";
+-    description = "The Go Programming language";
+-    license = licenses.bsd3;
+-    maintainers = teams.golang.members;
+-    platforms = platforms.linux ++ platforms.darwin;
+-  };
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 521317b62d7c..bb88c91d1c87 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -905,6 +905,7 @@ mapAliases ({
-   nmap-graphical = throw "nmap graphical support has been removed due to its python2 dependency"; # Added 2022-04-26
-   nmap_graphical = throw "nmap graphical support has been removed due to its python2 dependency"; # Modified 2022-04-26
-   nologin = throw "'nologin' has been renamed to/replaced by 'shadow'"; # Converted to throw 2022-02-22
-+  nomad_1_1 = throw "nomad_1_1 has been removed because it's outdated. Use a a newer version instead"; # Added 2022-05-22
-   nordic-polar = throw "nordic-polar was removed on 2021-05-27, now integrated in nordic"; # Added 2021-05-27
-   noto-fonts-cjk = noto-fonts-cjk-sans; # Added 2021-12-16
-   nottetris2 = throw "nottetris2 was removed because it is unmaintained by upstream and broken"; # Added 2022-01-15
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 62cec1c89745..58ecf3b1ce7f 100644
+index 58ecf3b1ce7f..805838441e6d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8646,11 +8646,6 @@ with pkgs;
-   # with different versions we pin Go for all versions.
-   # Upstream partially documents used Go versions here
-   # https://github.com/hashicorp/nomad/blob/master/contributing/golang.md
--  nomad_1_1 = callPackage ../applications/networking/cluster/nomad/1.1.nix {
--    buildGoModule = buildGo116Module;
--    inherit (linuxPackages) nvidia_x11;
--    nvidiaGpuSupport = config.cudaSupport or false;
+@@ -13090,13 +13090,6 @@ with pkgs;
+ 
+   glslang = callPackage ../development/compilers/glslang { };
+ 
+-  go_1_16 = callPackage ../development/compilers/go/1.16.nix ({
+-    inherit (darwin.apple_sdk.frameworks) Security Foundation;
+-  } // lib.optionalAttrs (stdenv.cc.isGNU && stdenv.isAarch64) {
+-    stdenv = gcc8Stdenv;
+-    buildPackages = buildPackages // { stdenv = buildPackages.gcc8Stdenv; };
+-  });
+-
+   go_1_17 = callPackage ../development/compilers/go/1.17.nix ({
+     inherit (darwin.apple_sdk.frameworks) Security Foundation;
+   } // lib.optionalAttrs (stdenv.cc.isGNU && stdenv.isAarch64) {
+@@ -21353,9 +21346,6 @@ with pkgs;
+ 
+   ### DEVELOPMENT / GO MODULES
+ 
+-  buildGo116Package = callPackage ../development/go-packages/generic {
+-    go = buildPackages.go_1_16;
 -  };
-   nomad_1_2 = callPackage ../applications/networking/cluster/nomad/1.2.nix {
-     buildGoModule = buildGo117Module;
-     inherit (linuxPackages) nvidia_x11;
+   buildGo117Package = callPackage ../development/go-packages/generic {
+     go = buildPackages.go_1_17;
+   };
+@@ -21365,9 +21355,6 @@ with pkgs;
+ 
+   buildGoPackage = buildGo117Package;
+ 
+-  buildGo116Module = callPackage ../development/go-modules/generic {
+-    go = buildPackages.go_1_16;
+-  };
+   buildGo117Module = callPackage ../development/go-modules/generic {
+     go = buildPackages.go_1_17;
+   };
