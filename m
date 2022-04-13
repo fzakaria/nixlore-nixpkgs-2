@@ -1,40 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.renault-api: 0.1.10 -> 0.1.11
-Date: Wed, 13 Apr 2022 01:12:10 +0000
-Message-ID: <168430.patch.ef797b8aebd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: 2022.4.2 -> 2022.4.3
+Date: Wed, 13 Apr 2022 01:12:11 +0000
+Message-ID: <168430.patch.7cf8a80c3a46@nixpkgs.nixlore.dev>
 In-Reply-To: <168430@nixpkgs.nixlore.dev>
 References: <168430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168430/commits/ef797b8aebd51cccb200d91ad0ad1ef3161dd451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168430/commits/7cf8a80c3a46860e9d07d14f75ba7c766b102f2b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/renault-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/home-assistant/core/releases/tag/2022.4.3
 
-diff --git a/pkgs/development/python-modules/renault-api/default.nix b/pkgs/development/python-modules/renault-api/default.nix
-index 2312078c5fc6..a2cfdd98d845 100644
---- a/pkgs/development/python-modules/renault-api/default.nix
-+++ b/pkgs/development/python-modules/renault-api/default.nix
-@@ -16,7 +16,7 @@
+Fixes a small statistical mishap in the requirements parser.
+---
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ pkgs/servers/home-assistant/parse-requirements.py  | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 40a46a3b9ca5..39e5c2b5c25a 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "renault-api";
--  version = "0.1.10";
-+  version = "0.1.11";
-   format = "pyproject";
+ {
+-  version = "2022.4.2";
++  version = "2022.4.3";
+   components = {
+     "abode" = ps: with ps; [
+       abodepy
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 81b6091e42d8..11834937ffa9 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -168,7 +168,7 @@ let
+   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
  
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "hacf-fr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-PXycRRUrKIkU/MgQbW4BjvBhpEi6InY5jZHPw4Nyv2s=";
-+    sha256 = "sha256-71UFVXfww3wgSO2qoRCuV80+33B91Bjl2+nuuCbQRLg=";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2022.4.2";
++  hassVersion = "2022.4.3";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -186,7 +186,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    hash = "sha256-jFETlFgxS1qlUYnqVUj0Duki6Met21NQbZQOc5pWxpE=";
++    hash = "sha256-kubW0JhG9ervVHVl65YmD5jd/0oWenacAyfSP0EPmsU=";
    };
  
-   nativeBuildInputs = [
+   # leave this in, so users don't have to constantly update their downstream patch handling
+diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
+index c9fc53401ef4..80974ff0e70c 100755
+--- a/pkgs/servers/home-assistant/parse-requirements.py
++++ b/pkgs/servers/home-assistant/parse-requirements.py
+@@ -247,7 +247,7 @@ def main() -> None:
+         f.write("  ];\n")
+         f.write("}\n")
+ 
+-    supported_components = reduce(lambda n, c: n + (build_inputs[c][1] == []),
++    supported_components = reduce(lambda n, c: n + (build_inputs[c][2] == []),
+                                   components.keys(), 0)
+     total_components = len(components)
+     print(f"{supported_components} / {total_components} components supported, "
