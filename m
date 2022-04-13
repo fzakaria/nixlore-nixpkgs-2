@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] subversion: 1.14.1 -> 1.14.2; subversion_1_10: 1.10.7 -> 1.10.8
-Date: Wed, 13 Apr 2022 13:31:48 +0000
-Message-ID: <168474.merged.1649856708@nixpkgs.nixlore.dev>
-In-Reply-To: <168474@nixpkgs.nixlore.dev>
-References: <168474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xfce4: option to disable xfce4-screensaver
+Date: Wed, 13 Apr 2022 13:35:03 +0000
+Message-ID: <168196.c1098058798@nixpkgs.nixlore.dev>
+In-Reply-To: <168196@nixpkgs.nixlore.dev>
+References: <168196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168474
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168196#issuecomment-1098058798
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 3ec9e6968fec5f13cfa7f63a32f343ac2f990637.
+Test pass now, and code LGTM.
