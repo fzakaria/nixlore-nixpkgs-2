@@ -1,15 +1,15 @@
-From: "getkey" <getkey@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hardware: set enableRedistributableFirmware if enableAllFirmware is set
-Date: Tue, 12 Apr 2022 18:34:48 +0000
-Message-ID: <163014.c1097061154@nixpkgs.nixlore.dev>
-In-Reply-To: <163014@nixpkgs.nixlore.dev>
-References: <163014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] globalprotect-openconnect: 1.3.4 -> 1.4.0
+Date: Wed, 13 Apr 2022 03:04:46 +0000
+Message-ID: <162586.c1097503143@nixpkgs.nixlore.dev>
+In-Reply-To: <162586@nixpkgs.nixlore.dev>
+References: <162586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163014#issuecomment-1097061154
-X-GitHub-Login: getkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162586#issuecomment-1097503143
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that would make more sense. We would also need to enforce that, if `enableAllFirmware` is `true`, `enableRedistributableFirmware` cannot be manually set to `false`. And I don't know the nix language enough to be able to do that. :sweat_smile:
+superseded by #168424.
