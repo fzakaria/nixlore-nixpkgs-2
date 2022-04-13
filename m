@@ -1,43 +1,34 @@
-From: "1000101" <b1000101@pm.me>
+From: "Alexander Tsvyashchenko" <ndl@endl.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] postgresqlPackages.timescaledb: 2.6.0 -> 2.6.1
-Date: Wed, 13 Apr 2022 19:06:41 +0000
-Message-ID: <168519.patch.0c4287be6a91@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] jaxlib: fixed build with newer bazel version
+Date: Wed, 13 Apr 2022 19:06:42 +0000
+Message-ID: <168519.patch.04cac0d41a59@nixpkgs.nixlore.dev>
 In-Reply-To: <168519@nixpkgs.nixlore.dev>
 References: <168519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/0c4287be6a91eb7b80a9dc8aca933128da945285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168519/commits/04cac0d41a59478630c222e2626a95abf809ce5a
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/jaxlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 1b19593053a2..f54d1244b2ba 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+index 3ecad5e4c7ad..2f1d54178a3e 100644
+--- a/pkgs/development/python-modules/jaxlib/default.nix
++++ b/pkgs/development/python-modules/jaxlib/default.nix
+@@ -214,9 +214,9 @@ let
+     fetchAttrs = {
+       sha256 =
+         if cudaSupport then
+-          "1k0rjxqjm703gd9navwzx5x3874b4dxamr62m1fxhm79d271zxis"
++          "0d2rqwk9n4a6c51m4g21rxymv85kw2sdksni30cdx3pdcdbqgic7"
+         else
+-          "0ivah1w41jcj13jm740qzwx5h0ia8vbj71pjgd0zrfk3c92kll41";
++          "0q540mwmh7grig0qq48ynzqi0gynimxnrq7k97wribqpkx99k39d";
+     };
  
- stdenv.mkDerivation rec {
-   pname = "timescaledb";
--  version = "2.6.0";
-+  version = "2.6.1";
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ postgresql openssl libkrb5 ];
-@@ -16,9 +16,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = "timescaledb";
--    # some branches are named like tags which confuses git
--    rev = "refs/tags/${version}";
--    sha256 = "sha256-OiY7u7n78k+LsXo/B463p02tw5Fmq/OiVcLcZVutUdA=";
-+    rev = version;
-+    sha256 = "sha256-P0gdw6Ai5+6A/+bmlTkmKpy18UkbRgJN3wCzLQI5oMA=";
-   };
- 
-   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
+     buildAttrs = {
