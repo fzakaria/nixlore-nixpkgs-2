@@ -1,27 +1,18 @@
 From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Wed, 13 Apr 2022 07:08:16 +0000
-Message-ID: <161788.rc849148977@nixpkgs.nixlore.dev>
-In-Reply-To: <161788.rc849141224@nixpkgs.nixlore.dev>
-References: <161788@nixpkgs.nixlore.dev> <161788.rc849141224@nixpkgs.nixlore.dev>
+Date: Wed, 13 Apr 2022 07:10:40 +0000
+Message-ID: <161788.c1097637686@nixpkgs.nixlore.dev>
+In-Reply-To: <161788@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r849148977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1097637686
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/calamares/nixos-extensions-paths.patch b/pkgs/tools/misc/calamares/nixos-extensions-paths.patch
-> @@ -0,0 +1,46 @@
-> [...]
-> +     s_haveExtraDirs = !( s_extraConfigDirs.isEmpty() && s_extraDataDirs.isEmpty() );
-> + }
-> +
-> ++void
-> ++setNixosDirs()
-> ++{
-> ++    s_extraConfigDirs << "/run/current-system/sw/share/calamares/";
-> ++    s_extraDataDirs << "/run/current-system/sw/share/calamares/";
+ISOs have been updated, links are the same on the top comment.
 
-That would make sense, I'll test it tomorrow and see, however since I made the patch in the first place I think at least at some point that was not enough
+Also tested GNOME again using Spanish, GDM sets its language correctly, but my vm froze when I went to log in. I'll try it again tomorrow with a better vm
+![Screenshot from 2022-04-13 02-53-17](https://user-images.githubusercontent.com/20145996/163119937-50e3d9e3-a2b0-49d9-929c-dc127058b40e.png)
