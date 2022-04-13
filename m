@@ -1,47 +1,27 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "barinov274" <barinov274@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starboard: 0.15.3 -> 0.15.4
-Date: Wed, 13 Apr 2022 10:35:24 +0000
-Message-ID: <168469.patch.0f4324603369@nixpkgs.nixlore.dev>
-In-Reply-To: <168469@nixpkgs.nixlore.dev>
-References: <168469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unigine-sanctuary: init at 2.3
+Date: Wed, 13 Apr 2022 10:35:47 +0000
+Message-ID: <168455.rc849334632@nixpkgs.nixlore.dev>
+In-Reply-To: <168455.rc849272411@nixpkgs.nixlore.dev>
+References: <168455@nixpkgs.nixlore.dev> <168455.rc849272411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168469/commits/0f4324603369329cc4a70e9a65d847dba5db7577
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168455#discussion_r849334632
+X-GitHub-Login: barinov274
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/starboard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/graphics/unigine-sanctuary/default.nix b/pkgs/applications/graphics/unigine-sanctuary/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    install -D -m 0755 $name/bin/libUnigine_x86.so $out/lib/unigine/sanctuary/bin/libUnigine_x86.so
+> +    install -D -m 0755 $name/bin/Sanctuary $out/lib/unigine/sanctuary/bin/Sanctuary
+> +    install -D -m 0755 $name/1024x768_windowed.sh $out/bin/Sanctuary
+> +
+> +    cp -R $name/data $out/lib/unigine/sanctuary
+> +
+> +    wrapProgram $out/bin/Sanctuary \
+> +      --prefix LD_LIBRARY_PATH : $libPath:$out/lib/unigine/sanctuary/bin \
 
-diff --git a/pkgs/applications/networking/cluster/starboard/default.nix b/pkgs/applications/networking/cluster/starboard/default.nix
-index 96c853d21e40..9dc32d67dff6 100644
---- a/pkgs/applications/networking/cluster/starboard/default.nix
-+++ b/pkgs/applications/networking/cluster/starboard/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "starboard";
--  version = "0.15.3";
-+  version = "0.15.4";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-EBjAB0uSMAyiVr6KxqrT/F+GIkntmOKNPHL1D0RBdG0=";
-+    sha256 = "sha256-GhcHvKqYktBAPB443ZjJ3LYRJZorO7IH1OEnEQKUO0g=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -20,7 +20,7 @@ buildGoModule rec {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  vendorSha256 = "sha256-BxXH+dJyAQRGAq25CljUImxYIT+nCQpmUPUjHOYF0kc=";
-+  vendorSha256 = "sha256-ozbejIFR0mDgCgca+2yaPRiMMHLOEsC9u+kQUe69spc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+ok it works with rec
