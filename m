@@ -1,27 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu-{ea,mainline}: {2557,953} -> {2690,992}
-Date: Wed, 13 Apr 2022 10:32:57 +0000
-Message-ID: <165472.rc849332513@nixpkgs.nixlore.dev>
-In-Reply-To: <165472.rc833500967@nixpkgs.nixlore.dev>
-References: <165472@nixpkgs.nixlore.dev> <165472.rc833500967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grass: 7.8.6 -> 8.0.1
+Date: Wed, 13 Apr 2022 10:33:58 +0000
+Message-ID: <165324.rc849333296@nixpkgs.nixlore.dev>
+In-Reply-To: <165324.patch.699a5dd47085@nixpkgs.nixlore.dev>
+References: <165324@nixpkgs.nixlore.dev> <165324.patch.699a5dd47085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165472#discussion_r849332513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165324#discussion_r849333296
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/yuzu/default.nix b/pkgs/applications/emulators/yuzu/default.nix
-> @@ -1,28 +1,40 @@
+> diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+> @@ -68,41 +68,17 @@ stdenv.mkDerivation rec {
 > [...]
+> -    for d in gui lib scripts temporal tools; do
+> +    for f in $(find . -name '*.py'); do
+> +      chmod +x $f
+> +    done
 > +
->      src = fetchFromGitHub {
->        owner = "pineappleEA";
->        repo = "pineapple-src";
->        rev = "EA-${version}";
-> -      sha256 = "013xxgyn8y5fv0xbrm0zfl9xmi0gx4hpflrbjskg1hcvb2bjqyvj";
-> +      sha256 = "sha256-TTfjJBqbIRsHa8draDpqSvozGbgA5/SPSSHV7IESLEg=";
-> +      fetchSubmodules = true;
+> +    for d in $(find . -type d); do
+>        patchShebangs $d
+>      done
 
-IIRC fetchSubmodules has the same issues.
+```suggestion
+    patchShebangs */
+```
+That would be basically this?
