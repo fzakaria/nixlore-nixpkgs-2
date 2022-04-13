@@ -1,22 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Create Cinnamon desktop github team
-Date: Wed, 13 Apr 2022 19:29:44 +0000
-Message-ID: <168523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.geocachingapi: 0.1.0 -> 0.1.1
+Date: Wed, 13 Apr 2022 19:29:57 +0000
+Message-ID: <168488.r941454020@nixpkgs.nixlore.dev>
+In-Reply-To: <168488@nixpkgs.nixlore.dev>
+References: <168488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168523
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168488#pullrequestreview-941454020
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-@NixOS/cinnamon missing
+Change looks good to me.
 
-exists in https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-list.nix#L94-L101
-
-cc @mkg20001
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/168523
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
