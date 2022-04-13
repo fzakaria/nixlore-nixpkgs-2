@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "csingley" <csingley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ArchiSteamFarm: disable nixpkgs-update
-Date: Wed, 13 Apr 2022 10:37:28 +0000
-Message-ID: <168466.merged.1649846248@nixpkgs.nixlore.dev>
-In-Reply-To: <168466@nixpkgs.nixlore.dev>
-References: <168466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tautulli: add option to open firewall
+Date: Wed, 13 Apr 2022 10:42:52 +0000
+Message-ID: <168465.r940774043@nixpkgs.nixlore.dev>
+In-Reply-To: <168465@nixpkgs.nixlore.dev>
+References: <168465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168466
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168465#pullrequestreview-940774043
+X-GitHub-Login: csingley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bbb236d51fa6af882fbf60e29e7936b3e64c88e.
+Approved.
+
+Thanks for doing this!  You might get some pushback on opening firewall ports here though.  I initially had this in the derivation and was talked into removing them.
+
+Reviewed-by: csingley <csingley@users.noreply.github.com>
