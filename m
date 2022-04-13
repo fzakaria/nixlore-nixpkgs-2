@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] errcheck: 1.6.0 -> unstable-2022-03-26
-Date: Wed, 13 Apr 2022 09:17:44 +0000
-Message-ID: <167423.c1097776584@nixpkgs.nixlore.dev>
-In-Reply-To: <167423@nixpkgs.nixlore.dev>
-References: <167423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudflared: 2022.4.0 -> 2022.4.1 + fix tests for linux
+Date: Wed, 13 Apr 2022 09:26:27 +0000
+Message-ID: <167419.c1097791885@nixpkgs.nixlore.dev>
+In-Reply-To: <167419@nixpkgs.nixlore.dev>
+References: <167419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167423#issuecomment-1097776584
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167419#issuecomment-1097791885
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To double check, this was the versioning?
+> Ofborg pass on 2nd run.
 
-Yeah, using ``unstable-XXXX-XX-XX`` is enough. We don't need to change the code around to also have the short hash in there.
+Was that before the update?
+
+We should keep an eye on it but if it's a flakey test maybe we should just skip it.
