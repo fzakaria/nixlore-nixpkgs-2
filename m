@@ -1,19 +1,28 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 0.43.2 -> 0.44.0
-Date: Wed, 13 Apr 2022 12:32:03 +0000
-Message-ID: <168481.c1097995661@nixpkgs.nixlore.dev>
-In-Reply-To: <168481@nixpkgs.nixlore.dev>
-References: <168481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] burpsuite-pro: init at 2022.3.4
+Date: Wed, 13 Apr 2022 12:34:36 +0000
+Message-ID: <168414.rc849429921@nixpkgs.nixlore.dev>
+In-Reply-To: <168414.patch.fc4a539637c1@nixpkgs.nixlore.dev>
+References: <168414@nixpkgs.nixlore.dev> <168414.patch.fc4a539637c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168481#issuecomment-1097995661
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168414#discussion_r849429921
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/burpsuite/professional.nix b/pkgs/tools/networking/burpsuite/professional.nix
+> @@ -42,8 +41,8 @@ stdenv.mkDerivation rec {
+>      homepage = "https://portswigger.net/burp/";
+>      downloadPage = "https://portswigger.net/burp/freedownload";
+>      license = licenses.unfree;
+> -    platforms = jdk11.meta.platforms;
+> +    platforms = openjdk.meta.platforms;
+>      hydraPlatforms = [];
+> -    maintainers = with maintainers; [ bennofs ];
+> +    maintainers = with maintainers; [ madonius ];
 
-  1 package built:
-
-- syft
+```suggestion
+    maintainers = with maintainers; [ madonius bennofs ];
+```
