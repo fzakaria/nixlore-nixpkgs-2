@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 0.16.0 -> 0.18.0
-Date: Wed, 13 Apr 2022 20:30:53 +0000
-Message-ID: <167981.merged.1649881853@nixpkgs.nixlore.dev>
-In-Reply-To: <167981@nixpkgs.nixlore.dev>
-References: <167981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: 2.4.10 -> 2.5.4
+Date: Wed, 13 Apr 2022 21:03:55 +0000
+Message-ID: <168054.r941554957@nixpkgs.nixlore.dev>
+In-Reply-To: <168054@nixpkgs.nixlore.dev>
+References: <168054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167981
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168054#pullrequestreview-941554957
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ddcd831fa871ecbf311cc5d57501892253ad190.
+Approved.
+
+Reviewed-by: mausch <mausch@users.noreply.github.com>
