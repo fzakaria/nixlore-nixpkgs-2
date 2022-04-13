@@ -1,39 +1,80 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: =?utf-8?q?Stephan_He=C3=9Felmann?= <shesselm@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] roxctl: init at 3.69.1
-Date: Wed, 13 Apr 2022 17:46:24 +0000
-Message-ID: <168512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] roxctl: init at 3.69.1
+Date: Wed, 13 Apr 2022 17:46:25 +0000
+Message-ID: <168512.patch.239af577b352@nixpkgs.nixlore.dev>
+In-Reply-To: <168512@nixpkgs.nixlore.dev>
+References: <168512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168512/commits/239af577b352ec1077827d9547650774204d4ee4
 X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CLI client for StackRox security platform https://github.com/stackrox/stackrox
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+CLI client for StackRox security platform
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168512
-base-commit: 774e4cccfb2ec88b443703cf3b85d2858d13bb62
+ .../networking/cluster/roxctl/default.nix     | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/roxctl/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/roxctl/default.nix b/pkgs/applications/networking/cluster/roxctl/default.nix
+new file mode 100644
+index 000000000000..d59bbd90ea42
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/roxctl/default.nix
+@@ -0,0 +1,40 @@
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles, testVersion, roxctl }:
++
++buildGoModule rec {
++  pname = "roxctl";
++  version = "3.69.1";
++
++  src = fetchFromGitHub {
++    owner = "stackrox";
++    repo = "stackrox";
++    rev = "${version}";
++    sha256 = "sha256-fB43C+gMtUOg/Ah1fOTnOWOUmS0TjXkNCzw/TKfMzj4=";
++  };
++
++  vendorSha256 = "sha256-M+ZueycJEaDVzC2bFwQc5EulCrdz6lvzyD8YCoGyW1g=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  subPackages = [ "roxctl" ];
++
++  ldflags = [ "-X github.com/stackrox/rox/pkg/version/internal.MainVersion=${version}" ];
++
++  postInstall = ''
++    installShellCompletion --cmd roxctl \
++      --bash <($out/bin/roxctl completion bash) \
++      --fish <($out/bin/roxctl completion fish) \
++      --zsh <($out/bin/roxctl completion zsh)
++  '';
++
++  passthru.tests.version = testVersion {
++    package = roxctl;
++    command = "roxctl version";
++  };
++
++  meta = with lib; {
++    description = "Command-line client of the StackRox Kubernetes Security Platform";
++    license = licenses.asl20;
++    homepage = "https://www.stackrox.io";
++    maintainers = with maintainers; [ stehessel ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc149536fbbc..83c36841cf1e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28020,6 +28020,8 @@ with pkgs;
+ 
+   qemacs = callPackage ../applications/editors/qemacs { };
+ 
++  roxctl = callPackage ../applications/networking/cluster/roxctl { };
++
+   rqbit = callPackage ../applications/networking/p2p/rqbit {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
