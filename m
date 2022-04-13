@@ -1,21 +1,41 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ginkgo: fix test falures
-Date: Wed, 13 Apr 2022 15:01:54 +0000
-Message-ID: <168493.c1098161237@nixpkgs.nixlore.dev>
-In-Reply-To: <168493@nixpkgs.nixlore.dev>
-References: <168493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lollypop: 1.4.26 -> 1.4.31
+Date: Wed, 13 Apr 2022 15:02:30 +0000
+Message-ID: <168499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168493#issuecomment-1098161237
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168499
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ah awesome rocket. I'll add a note that this can be removed when `#167912` hits master
-> 
-> While we're on the topic of `buildGoModule`, I still have a couple long standing issues with it
-> 
-> `$checkFlags` passed in to buildGoDir in the check phase actually breaks everything if it's actually set in nix :sweat_smile: Also `subPackages` is super useful for when I want to build just 1 thing e.g. `cmd/somedir` and ignore all the other utility tools in the repo & you don't need to keep it updated constantly compared to excluding, but `subPackages` also limits the tests and means a bunch of go packages run no tests
+###### Description of changes
 
-Yeah this feels awkward to me too. It probably makes most sense to be explicit with something like `buildPackages` == `subPackages` but only for builds. And then do something sane for tests (maybe `if -n subPackages && -z buildPackages` apply `excludePackages`). I wouldn't want to get rid of subPackages, but maybe it'd be worth it. Either way I think it'd be best to do that after ZHF as I think things are taking a little longer to go through while trying to stabilize everything.
+Noticed it was a few releases behind.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168499
+base-commit: badbd95a5cd26a6d5e2dd0b82ec39877d4b7a442
