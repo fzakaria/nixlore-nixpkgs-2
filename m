@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade to go 1.18 by default for 22.05
-Date: Wed, 13 Apr 2022 20:14:46 +0000
-Message-ID: <168534.c1098444409@nixpkgs.nixlore.dev>
-In-Reply-To: <168534@nixpkgs.nixlore.dev>
-References: <168534@nixpkgs.nixlore.dev>
+Subject: Re: Feedback wanted: Desktops maturity
+Date: Wed, 13 Apr 2022 20:19:58 +0000
+Message-ID: <168532.c1098448934@nixpkgs.nixlore.dev>
+In-Reply-To: <168532@nixpkgs.nixlore.dev>
+References: <168532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168534#issuecomment-1098444409
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168532#issuecomment-1098448934
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It can be expected from https://go.dev/doc/devel/release that the next release is due around 2022/08 or 2022/09, so 1.17 will become somewhat problematic in NixOS 22.05.
+@mkg20001 sounds good. in my quick test i also haven't encountered any issues
+
+>After enabling the desktop it uses the same defaults as on linuxmint. May or may not be adjusted more to a nixos-ish style.
+
+Most desktops on NixOS come with the upstream defaults. Some have a NixOS wallpaper, but it's not consistent (https://github.com/NixOS/nixpkgs/issues/168513). I hope we can coordinate that better.
