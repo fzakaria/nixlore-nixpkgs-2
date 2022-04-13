@@ -1,37 +1,43 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GTK3 ignore theme change using gsettings
-Date: Wed, 13 Apr 2022 13:01:21 +0000
-Message-ID: <168485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] dotnet-sdk: 6.0.201 -> 6.0.202
+Date: Wed, 13 Apr 2022 13:04:26 +0000
+Message-ID: <168486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168485
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168486
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Im running sway WM from 21.11 channel, when I change theme using `gsettings` CLI tool I expect GTK3 on-fly changing theme. Test GTK4 using `gtk4-demo` and works well.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Launch `gtk3-demo` and `gtk4-demo` (ie: `nix-shell -p gtk4.dev --run gtk4-demo`)
-2. Run `gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark`
+https://devblogs.microsoft.com/dotnet/april-2022-updates/
 
-### Expected behavior
-Both GTK3 and GTK4 apps change their theme.
+This update, among other things, fixes `dotnet format`, which was broken in 6.0.200.
 
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.1, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixos-21.11beta333771.8e6b3914626, unstable-21.11pre299378.db6e089456c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/168485
+GitHub: https://github.com/NixOS/nixpkgs/pull/168486
+base-commit: a5774e76bb8c3145eac524be62375c937143b80c
