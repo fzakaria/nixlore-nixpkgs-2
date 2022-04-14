@@ -1,12 +1,12 @@
 From: "Bas Alberts" <13686387+anticomputer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] Update pkgs/development/tools/analysis/codeql/default.nix
-Date: Thu, 14 Apr 2022 01:29:58 +0000
-Message-ID: <168571.patch.06f967724b79@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] Update pkgs/development/tools/analysis/codeql/default.nix
+Date: Thu, 14 Apr 2022 01:29:59 +0000
+Message-ID: <168571.patch.b42e83f8b299@nixpkgs.nixlore.dev>
 In-Reply-To: <168571@nixpkgs.nixlore.dev>
 References: <168571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168571/commits/06f967724b79276f69524186bc9970d843262e0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168571/commits/b42e83f8b299ad37be2d303267ceb3fcc437d6f9
 X-GitHub-Login: anticomputer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Co-authored-by: Drew <drewrisinger@users.noreply.github.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index f62091269f53..8b4ae3a2eed5 100644
+index 8b4ae3a2eed5..565c480436e2 100644
 --- a/pkgs/development/tools/analysis/codeql/default.nix
 +++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
-     ln -s ${jdk11} $out/codeql/tools/linux64/java
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   };
  
-     ln -s $out/codeql/codeql $out/bin/
--    '';
-+  '';
+   # needed until codeql/csharp/tools/linux64/libcoreclrtraceptprovider.so updates its liblttng-ust dependency from liblttng-ust.so.0 to liblttng-ust.so.1
+-  autoPatchelfIgnoreMissingDeps=true;
++  autoPatchelfIgnoreMissingDeps = true;
  
-   meta = with lib; {
-     description = "Semantic code analysis engine";
+   nativeBuildInputs = [
+     zlib
