@@ -1,17 +1,22 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: add meta.mainProgram to many packages
-Date: Thu, 14 Apr 2022 17:22:41 +0000
-Message-ID: <166865.r942579332@nixpkgs.nixlore.dev>
-In-Reply-To: <166865@nixpkgs.nixlore.dev>
-References: <166865@nixpkgs.nixlore.dev>
+Date: Thu, 14 Apr 2022 17:24:33 +0000
+Message-ID: <166865.rc850654238@nixpkgs.nixlore.dev>
+In-Reply-To: <166865.rc850647887@nixpkgs.nixlore.dev>
+References: <166865@nixpkgs.nixlore.dev> <166865.rc850647887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166865#pullrequestreview-942579332
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166865#discussion_r850654238
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/biology/bayescan/default.nix b/pkgs/applications/science/biology/bayescan/default.nix
+> @@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
+>      homepage = "http://cmpg.unibe.ch/software/BayeScan";
+>      license = licenses.gpl3;
+>      maintainers = [ maintainers.bzizou ];
+> +    mainProgram = "bayescan_2.1";
 
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+Good catch! Fixed.
