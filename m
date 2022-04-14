@@ -1,56 +1,42 @@
-From: "Evils" <evils.devils@protonmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kicad-unstable: 2022-03-19 -> 2022-05-06
-Date: Thu, 14 Apr 2022 02:59:30 +0000
-Message-ID: <168576.patch.3592ccf6cc19@nixpkgs.nixlore.dev>
-In-Reply-To: <168576@nixpkgs.nixlore.dev>
-References: <168576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iperf3: fix darwin build
+Date: Thu, 14 Apr 2022 03:17:20 +0000
+Message-ID: <168577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168576/commits/3592ccf6cc19460bf585a61d43ebedd28cc34018
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168577
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/kicad/versions.nix    | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/kicad/versions.nix b/pkgs/applications/science/electronics/kicad/versions.nix
-index 9adfac344b38..6942d0f68018 100644
---- a/pkgs/applications/science/electronics/kicad/versions.nix
-+++ b/pkgs/applications/science/electronics/kicad/versions.nix
-@@ -25,23 +25,23 @@
-   };
-   "kicad-unstable" = {
-     kicadVersion = {
--      version =			"2022-03-19";
-+      version =			"2022-05-06";
-       src = {
--        rev =			"58c146a7c00ee64ca07cacbcc594121f40aa2aeb";
--        sha256 =		"0gcbl11pq0dgp590hdwsh5np7spixk5kgva0v8mx9rqd374z4bdm";
-+        rev =			"dfdedfa605f58711d286d6e24e4ae9b5f75444e6";
-+        sha256 =		"1bs7s2x0zh3wbk2hawg47v1s3nidmcl0xaardbpiafrrnh1qprf2";
-       };
-     };
-     libVersion = {
--      version =			"2022-03-19";
-+      version =			"2022-05-06";
-       libSources = {
--        symbols.rev =		"9b8d3163450172a7f368462c6d005841ad199144";
--        symbols.sha256 =	"12lyc187337bf2frl3jvwqdwwnd69f7l414k3kxhccs3sa2mcf1y";
-+        symbols.rev =		"e1d70243a68a721a9f94a7df1d04c9c6ebc056ef";
-+        symbols.sha256 =	"0gbl22g73cms9jrk9f6dlgd3ksnhiik39aywfm15m98jfglnlbg8";
-         templates.rev =		"a27d83f0a20f0be0c1ab04b139a0c518da51a5d4";
-         templates.sha256 =	"13h9ly6amiwm7zkwa2fd9730kh295ls8j95fszlfjp9rczv2yyzm";
--        footprints.rev =	"c871df2c81a894bc5e91d2d517b76884d5a918aa";
--        footprints.sha256 =	"0px2g9jansky0rvc0bdjylbmv8xwhc0q63g88hd2nzbknqli9f1y";
--        packages3d.rev =	"6ff98426fd51d53c55bc48025d66d3d0b0c5df92";
--        packages3d.sha256 =	"0ms9py93qyihxrhh9wm2ziycmdn88m36r8adx22ynjnxixw1f9ja";
-+        footprints.rev =	"25bb68c2d0e61d1e1e31375adfcf0b6ccdb33ff9";
-+        footprints.sha256 =	"0sxzd4dr1g12ck8b2wsyg9r2s1j3472nksrjrwpzjdyfc8rqbjai";
-+        packages3d.rev =	"ac7189ed55d5a3bf5eaa87d31fb97a3e7b5ad80e";
-+        packages3d.sha256 =	"00i6mybg3pprzb283b26z5b2g7a8sbghlvc0fwk9gwrp3wz1yqzc";
-       };
-     };
-   };
+###### Description of changes
+
+lksctp-tools is linux only
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168577
+base-commit: dfc7a3980383e1d55b106118eb768648d234e9e6
