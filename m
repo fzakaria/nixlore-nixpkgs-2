@@ -1,15 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "rgrinberg" <rgrinberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: omnisharp can't find libhostfxr.so
-Date: Thu, 14 Apr 2022 12:41:57 +0000
-Message-ID: <166543.c1099145462@nixpkgs.nixlore.dev>
-In-Reply-To: <166543@nixpkgs.nixlore.dev>
-References: <166543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topkg: 1.0.3 -> 1.0.5
+Date: Thu, 14 Apr 2022 17:01:56 +0000
+Message-ID: <166450.c1099412134@nixpkgs.nixlore.dev>
+In-Reply-To: <166450@nixpkgs.nixlore.dev>
+References: <166450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166543#issuecomment-1099145462
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166450#issuecomment-1099412134
+X-GitHub-Login: rgrinberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Omnisharp has been updated to v1.38.2 (on master, at least), does this error still occur?
+ping @vbgl
