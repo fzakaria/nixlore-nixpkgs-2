@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit-qt-1: 0.113.0 -> 0.114.0
-Date: Thu, 14 Apr 2022 16:02:33 +0000
-Message-ID: <168603.c1099340480@nixpkgs.nixlore.dev>
-In-Reply-To: <168603@nixpkgs.nixlore.dev>
-References: <168603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoPatchelfHook: fix precise dependency ignorance
+Date: Thu, 14 Apr 2022 16:03:08 +0000
+Message-ID: <168584.c1099341343@nixpkgs.nixlore.dev>
+In-Reply-To: <168584@nixpkgs.nixlore.dev>
+References: <168584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168603#issuecomment-1099340480
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168584#issuecomment-1099341343
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@linyinfeng: That description actually would be a very good [commit message](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#writing-good-commit-messages), because it exactly describes *why* you addressed this.
