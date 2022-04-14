@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.stripe: 2.71.0 -> 2.72.0
-Date: Thu, 14 Apr 2022 08:38:55 +0000
-Message-ID: <168601.patch.b04f6595050a@nixpkgs.nixlore.dev>
-In-Reply-To: <168601@nixpkgs.nixlore.dev>
-References: <168601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1-systemd: Add keymap support
+Date: Thu, 14 Apr 2022 08:42:07 +0000
+Message-ID: <168600.c1098863299@nixpkgs.nixlore.dev>
+In-Reply-To: <168600@nixpkgs.nixlore.dev>
+References: <168600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168601/commits/b04f6595050ad88117ad23c096b68cbbfc1e9bc4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168600#issuecomment-1098863299
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stripe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Typo in the commit/PR title:
 
-diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
-index 7b817adb33e8..b2362d8ed778 100644
---- a/pkgs/development/python-modules/stripe/default.nix
-+++ b/pkgs/development/python-modules/stripe/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "stripe";
--  version = "2.71.0";
-+  version = "2.72.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-38AE/EOfylmYsVVBTyq46Ou3WJ5LdJJlP0usgQCDYcM=";
-+    hash = "sha256-nKjoejNzV9IAjSdP9WNi8hnnNnEDC+KmNnSN7rE3d/s=";
-   };
- 
-   propagatedBuildInputs = [
+```
+nixis/stage-1-systemd: Add keymap support -> nixos/stage-1-systemd: Add keymap support
+```
