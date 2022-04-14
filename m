@@ -1,17 +1,31 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit-qt-1: 0.113.0 -> 0.114.0
-Date: Thu, 14 Apr 2022 15:09:27 +0000
-Message-ID: <168603.c1099284950@nixpkgs.nixlore.dev>
-In-Reply-To: <168603@nixpkgs.nixlore.dev>
-References: <168603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] sigma-cli: 0.3.4 -> 0.4.2
+Date: Thu, 14 Apr 2022 15:10:21 +0000
+Message-ID: <168641.c1099285774@nixpkgs.nixlore.dev>
+In-Reply-To: <168641@nixpkgs.nixlore.dev>
+References: <168641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168603#issuecomment-1099284950
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168641#issuecomment-1099285774
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you please re-target this PR at the `staging` branch because it causes a mass rebuild?
+Result of `nixpkgs-review pr 168641` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for reminding，already re-targeted
+  13 packages built:
+
+- python310Packages.pysigma
+- python310Packages.pysigma-backend-insightidr
+- python310Packages.pysigma-backend-splunk
+- python310Packages.pysigma-pipeline-crowdstrike
+- python310Packages.pysigma-pipeline-sysmon
+- python310Packages.pysigma-pipeline-windows
+- python39Packages.pysigma
+- python39Packages.pysigma-backend-insightidr
+- python39Packages.pysigma-backend-splunk
+- python39Packages.pysigma-pipeline-crowdstrike
+- python39Packages.pysigma-pipeline-sysmon
+- python39Packages.pysigma-pipeline-windows
+- sigma-cli
