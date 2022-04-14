@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.pysigma-pipeline-sysmon: 0.1.3 -> 0.1.5
-Date: Thu, 14 Apr 2022 15:03:27 +0000
-Message-ID: <168641.patch.3256de230669@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.pysigma-backend-splunk: 0.3.2 -> 0.3.2
+Date: Thu, 14 Apr 2022 15:03:28 +0000
+Message-ID: <168641.patch.ca5f2f24dd6c@nixpkgs.nixlore.dev>
 In-Reply-To: <168641@nixpkgs.nixlore.dev>
 References: <168641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168641/commits/3256de2306697b893de3c96c2a4ed6381c7a98a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168641/commits/ca5f2f24dd6c64b64ac0a8fb39ae46b1b9454baf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysigma-pipeline-sysmon/default.nix        | 4 ++--
+ .../python-modules/pysigma-backend-splunk/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma-pipeline-sysmon/default.nix b/pkgs/development/python-modules/pysigma-pipeline-sysmon/default.nix
-index 7c1e959d7406..26f058c3e197 100644
---- a/pkgs/development/python-modules/pysigma-pipeline-sysmon/default.nix
-+++ b/pkgs/development/python-modules/pysigma-pipeline-sysmon/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/pysigma-backend-splunk/default.nix b/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
+index 2fc5c6a6ccda..a8c0b3d6ea67 100644
+--- a/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "pysigma-pipeline-sysmon";
--  version = "0.1.3";
-+  version = "0.1.5";
+   pname = "pysigma-backend-splunk";
+-  version = "0.2.2";
++  version = "0.3.2";
    format = "pyproject";
  
    disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
      owner = "SigmaHQ";
-     repo = "pySigma-pipeline-sysmon";
+     repo = "pySigma-backend-splunk";
      rev = "v${version}";
--    hash = "sha256-uJgV7emBqQN792EvfOz85BKoZY8DCCr8aUN7Ai8R9js=";
-+    hash = "sha256-Bh0Qh+pY22lm/0vtJC4tFIl1KRF3zFQ8vcH0JEfYGAc=";
+-    hash = "sha256-NAhAWK1eSSGQAlMGgMHrW/RTpT9LJMqwkhE9/8xWGT8=";
++    hash = "sha256-wcAqXFou20V2ZPOXCsF1Nky008q2xkfuI0RbTsatC6k=";
    };
  
    nativeBuildInputs = [
