@@ -1,43 +1,66 @@
-From: "linyinfeng" <linyinfeng@users.noreply.github.com>
+From: "Lin Yinfeng" <lin.yinfeng@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autoPatchelfHook: fix precise dependency ignorance
-Date: Thu, 14 Apr 2022 03:57:53 +0000
-Message-ID: <168584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autoPatchelfHook: fix precise dependency ignorance
+Date: Thu, 14 Apr 2022 03:57:54 +0000
+Message-ID: <168584.patch.bedc267a787e@nixpkgs.nixlore.dev>
+In-Reply-To: <168584@nixpkgs.nixlore.dev>
+References: <168584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168584/commits/bedc267a787ee68b4c02f168414f67885907f7b0
 X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This commit fixes precise dependency ignorance by converting the
+environment variable `autoPatchelfIgnoreMissingDeps` into a bash array
+`ignoreMissingDepsArray`, passing `"${ignoreMissingDepsArray[@]}"`
+instead of `"${autoPatchelfIgnoreMissingDeps[@]}"` to the python
+script.
 
-The current implementation of "precise dependency ignorance" in `autoPatchelfHook` is wrong. `autoPatchelfIgnoreMissingDeps` is passed to bash as an environment variable, which is just a whitespace-separated string, not an array.
+The original implementation does not work when
+`autoPatchelfIgnoreMissingDeps` contains multiple dependency names.
+Because it mistakenly passes `"${autoPatchelfIgnoreMissingDeps[@]}"`
+to the python script. According to the Nix manual
+(https://nixos.org/manual/nix/stable/expressions/derivations.html),
+lists of strings are concatenated into whitespace-separated strings,
+then passed to the builder as environment variables. So, if
+`autoPatchelfIgnoreMissingDeps = [ "dep1" "dep2" "dep3" ]`,
+`"${autoPatchelfIgnoreMissingDeps[@]}"` will be expanded to a single
+argument `"dep1 dep2 dep3"`, which is not the intended behavior,
+because the python script takes the long argument as a dependency
+name.
 
-This small pr fixes the problem.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+With this commit, `"${ignoreMissingDepsArray[@]}"` will be expanded to
+three arguments `"dep1" "dep2" "dep3"` arguments as expected, fixing
+the issue.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168584
-base-commit: c18683f350c7b995d12ee4aa0003311d46a5ea93
+ pkgs/build-support/setup-hooks/auto-patchelf.sh | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+index 661b8597efea..b56f9ce2dbf4 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+@@ -53,17 +53,18 @@ autoPatchelf() {
+         esac
+     done
+ 
+-    if [ "${autoPatchelfIgnoreMissingDeps[*]}" == "1" ]; then
++    local ignoreMissingDepsArray=($autoPatchelfIgnoreMissingDeps)
++    if [ "$autoPatchelfIgnoreMissingDeps" == "1" ]; then
+         echo "autoPatchelf: WARNING: setting 'autoPatchelfIgnoreMissingDeps" \
+              "= true;' is deprecated and will be removed in a future release." \
+              "Use 'autoPatchelfIgnoreMissingDeps = [ \"*\" ];' instead." >&2
+-        autoPatchelfIgnoreMissingDeps=( "*" )
++        ignoreMissingDepsArray=( "*" )
+     fi
+ 
+     local runtimeDependenciesArray=($runtimeDependencies)
+     @pythonInterpreter@ @autoPatchelfScript@                            \
+         ${norecurse:+--no-recurse}                                      \
+-        --ignore-missing "${autoPatchelfIgnoreMissingDeps[@]}"          \
++        --ignore-missing "${ignoreMissingDepsArray[@]}"                 \
+         --paths "$@"                                                    \
+         --libs "${autoPatchelfLibs[@]}"                                 \
+                "${extraAutoPatchelfLibs[@]}"                            \
