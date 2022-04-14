@@ -1,23 +1,15 @@
-From: "steinybot" <steinybot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Jetbrains update script fixes
-Date: Thu, 14 Apr 2022 03:13:41 +0000
-Message-ID: <167862.rc850049578@nixpkgs.nixlore.dev>
-In-Reply-To: <167862@nixpkgs.nixlore.dev>
-References: <167862@nixpkgs.nixlore.dev>
+Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
+Date: Thu, 14 Apr 2022 05:53:31 +0000
+Message-ID: <167785.c1098735506@nixpkgs.nixlore.dev>
+In-Reply-To: <167785@nixpkgs.nixlore.dev>
+References: <167785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167862#discussion_r850049578
-X-GitHub-Login: steinybot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1098735506
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/versions.json b/pkgs/applications/editors/jetbrains/versions.json
-> @@ -74,7 +74,7 @@
->      },
->      "rider": {
->        "update-channel": "Rider RELEASE",
-> -      "url-template": "https://download.jetbrains.com/rider/JetBrains.Rider-{version}.tar.gz",
-> +      "url-template": "https://download.jetbrains.com/rider/JetBrains.Rider-{versionMajorMinor}-{version}.Checked.tar.gz",
-
-Is this `.Checked` suffix a Rider only thing?
+It's in all channels now.
