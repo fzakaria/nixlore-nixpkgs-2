@@ -1,55 +1,44 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [21.11] Can't Compose Email in Evolution (WebKitGtk issue)
-Date: Thu, 14 Apr 2022 16:05:57 +0000
-Message-ID: <168645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librewolf: 99.0-1 -> 99.0.1-3
+Date: Thu, 14 Apr 2022 16:19:33 +0000
+Message-ID: <168646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168645
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168646
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
+Updates Librewolf to 99.0.1-3.
 
-Since the webkitgtk update in #167920, Evolution is broken. The window for composing emails is not showing any content anymore:
+~Haven't tested yet, build still running.~
 
-Reverting #167920 fixes the issue for me. Unfortunately, this was a security update. Now the problem is that either Evolution is insecure or non-functional...
+Tested basic web browsing on NixOS x86_64.
 
-There is an upstream issue [here](https://gitlab.gnome.org/GNOME/evolution/-/issues/1869).
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-1. Open evolution and try to compose an email
-
-### Expected behavior
-
-Composing an email in Evolution works.
-
-### Screenshots
-
-https://user-images.githubusercontent.com/37907/163428507-a1a745ae-751f-43e5-8a8a-1667f0ae2c5d.mp4
-
-### Additional context
-
-Upstream issue: https://gitlab.gnome.org/GNOME/evolution/-/issues/1869
-
-### Notify maintainers
-
-@NixOS/gnome
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.1, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"nixos-21.11.337040.a62ce97f92b, nixos-hardware, nixos-unstable-22.05pre369117.ff9efb0724d, tuxedo"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/168645
+GitHub: https://github.com/NixOS/nixpkgs/pull/168646
+base-commit: 087617b75fb7bc979921f4d983fc420423fb5d90
