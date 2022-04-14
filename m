@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmid: 1.8.1 -> 1.8.3
-Date: Thu, 14 Apr 2022 14:07:04 +0000
-Message-ID: <166958.r942339530@nixpkgs.nixlore.dev>
-In-Reply-To: <166958@nixpkgs.nixlore.dev>
-References: <166958@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 112: cosign-1.3.0: 1 advisory [3.3]
+Date: Thu, 14 Apr 2022 14:49:49 +0000
+Message-ID: <166626.c1099266186@nixpkgs.nixlore.dev>
+In-Reply-To: <166626@nixpkgs.nixlore.dev>
+References: <166626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166958#pullrequestreview-942339530
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166626#issuecomment-1099266186
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+I'd also opt for leaving 21.11 as is.
