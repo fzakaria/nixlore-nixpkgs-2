@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium{Beta,Dev}: Fix a build error by disabling PGO
-Date: Thu, 14 Apr 2022 14:13:54 +0000
-Message-ID: <168555.merged.1649945634@nixpkgs.nixlore.dev>
-In-Reply-To: <168555@nixpkgs.nixlore.dev>
-References: <168555@nixpkgs.nixlore.dev>
+Subject: Re: Feedback wanted: Desktops maturity
+Date: Thu, 14 Apr 2022 15:19:52 +0000
+Message-ID: <168532.c1099294686@nixpkgs.nixlore.dev>
+In-Reply-To: <168532@nixpkgs.nixlore.dev>
+References: <168532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168555
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168532#issuecomment-1099294686
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8195ea14eb4a8fb03fa515a59a0535eba462d144.
+I use GNOME with Wayland and it mostly works well. I only encountered some problems with fonts in X11 applications, see https://github.com/NixOS/nixpkgs/issues/155044
