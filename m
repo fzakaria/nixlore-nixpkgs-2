@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrus: 479 -> 481
-Date: Thu, 14 Apr 2022 06:11:54 +0000
-Message-ID: <168589.patch.e242cb70bf71@nixpkgs.nixlore.dev>
-In-Reply-To: <168589@nixpkgs.nixlore.dev>
-References: <168589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: use disallowedRequisites to check forbidden requisites
+Date: Thu, 14 Apr 2022 06:12:37 +0000
+Message-ID: <168590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168589/commits/e242cb70bf71d08a66b3b990a5b0a7d49ff9b502
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168590
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/hydrus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
-index 63174ecba98d..ef9bc61d57ca 100644
---- a/pkgs/applications/graphics/hydrus/default.nix
-+++ b/pkgs/applications/graphics/hydrus/default.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "hydrus";
--  version = "479";
-+  version = "481";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "hydrusnetwork";
-     repo = "hydrus";
--    rev = "v${version}";
--    sha256 = "sha256-hP+tOrtYfxAKmNCJSYWQzmd0hjxktNEjJqb42lPG9IM=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-6I4vLJj5WzC2bCtQYnoLGOL6N6pKFU+PZQqaOqhZhWU=";
-   };
- 
-   nativeBuildInputs = [
+This commit uses the `disallowedRequisites` derivation attribute to
+check the condition described in the comment above it: "avoid
+reference to bootstrap tools".
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] powerpc64le-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168590
+base-commit: 6bb4f385131fe8f901f9e7cd0ebc57000e66befd
