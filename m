@@ -1,15 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iso-image: slim down UEFI El Torito image
-Date: Thu, 14 Apr 2022 00:52:31 +0000
-Message-ID: <165876.c1098607011@nixpkgs.nixlore.dev>
-In-Reply-To: <165876@nixpkgs.nixlore.dev>
-References: <165876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: 2.6.6 -> 2.7.1
+Date: Thu, 14 Apr 2022 09:08:56 +0000
+Message-ID: <166010.rc850244746@nixpkgs.nixlore.dev>
+In-Reply-To: <166010.patch.4db7ee21d700@nixpkgs.nixlore.dev>
+References: <166010@nixpkgs.nixlore.dev> <166010.patch.4db7ee21d700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165876#issuecomment-1098607011
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166010#discussion_r850244746
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the PR description should be in the commit message too
+> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+> @@ -95,26 +88,20 @@ stdenv.mkDerivation rec {
+> [...]
+> -    yubikey-personalization
+>      zlib
+>    ]
+> -  ++ optional withKeePassKeeShareSecure quazip
+> -  ++ optional stdenv.isDarwin qtmacextras
+> -  ++ optional (stdenv.isDarwin && withKeePassTouchID)
+> -    darwin.apple_sdk.frameworks.LocalAuthentication;
+> +  ++ optionals stdenv.isLinux [ libusb1 pcsclite ]
+
+```suggestion
+  ++ optional stdenv.isLinux libusb1
+```
