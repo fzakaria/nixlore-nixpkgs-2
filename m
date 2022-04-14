@@ -1,19 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/md-to-db.sh: consistent pandoc version
-Date: Thu, 14 Apr 2022 10:28:15 +0000
-Message-ID: <168598.r942094739@nixpkgs.nixlore.dev>
-In-Reply-To: <168598@nixpkgs.nixlore.dev>
-References: <168598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] nomachine-client: 7.8.2 -> 7.9.2
+Date: Thu, 14 Apr 2022 10:36:31 +0000
+Message-ID: <168602.merged.1649932591@nixpkgs.nixlore.dev>
+In-Reply-To: <168602@nixpkgs.nixlore.dev>
+References: <168602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168598#pullrequestreview-942094739
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168602
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks good. maybe pandoc aging as this script isn't touched much any more will add to the motivation to move the docs to markdown :) if it doesn't then at least the manual build isn't particularly sensitive, so not getting pandoc updates for a bit shouldn't actually *hurt* anyone
-
-Reviewed-by: pennae <pennae@users.noreply.github.com>
+Merged into release-21.11 as 7b73f7085d3b6d3f3a2b05c32222b7aa063edd71.
