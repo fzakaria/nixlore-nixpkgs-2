@@ -1,29 +1,34 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 113: libarchive-3.6.0: 1 advisory [9.1]
-Date: Thu, 14 Apr 2022 18:13:15 +0000
-Message-ID: <168672@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 113: libtiff-4.3.0: 2 advisories [6.5]
+Date: Thu, 14 Apr 2022 18:13:17 +0000
+Message-ID: <168673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168673
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libarchive&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libarchive+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libtiff&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libtiff+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-26280](https://nvd.nist.gov/vuln/detail/CVE-2022-26280) CVSSv3=9.1 (nixos-unstable)
+* [ ] [CVE-2022-1210](https://nvd.nist.gov/vuln/detail/CVE-2022-1210) CVSSv3=6.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-1056](https://nvd.nist.gov/vuln/detail/CVE-2022-1056) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-26280
+### CVE-2022-1210
 
-Libarchive v3.6.0 was discovered to contain an out-of-bounds read via the component zipx_lzma_alone_init.
+A vulnerability classified as problematic was found in LibTIFF 4.3.0. Affected by this vulnerability is the TIFF File Handler of tiff2ps. Opening a malicious file leads to a denial of service. The attack can be launched remotely but requires user interaction. The exploit has been disclosed to the public and may be used.
+
+### CVE-2022-1056
+
+Out-of-bounds Read error in tiffcrop in libtiff 4.3.0 allows attackers to cause a denial-of-service via a crafted tiff file. For users that compile libtiff from sources, the fix is available with commit 46dc8fcd.
 
 -----
-Scanned versions: nixos-unstable: ff9efb0724d.
+Scanned versions: nixos-21.11: a62ce97f92b; nixos-unstable: ff9efb0724d.
 
-Cc @jcumming
+Cc @alyssais
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/168672
+GitHub: https://github.com/NixOS/nixpkgs/issues/168673
