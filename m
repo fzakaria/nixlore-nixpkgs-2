@@ -1,27 +1,254 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
-Date: Thu, 14 Apr 2022 06:16:20 +0000
-Message-ID: <168413.rc850115703@nixpkgs.nixlore.dev>
-In-Reply-To: <168413.rc850093946@nixpkgs.nixlore.dev>
-References: <168413@nixpkgs.nixlore.dev> <168413.rc850093946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.{nbclient: 0.5.11 -> 0.6.2, nbconvert: 6.4.2 -> 6.5.0, bleach: 4.1.0 -> 5.0.0}
+Date: Thu, 14 Apr 2022 06:20:25 +0000
+Message-ID: <168473.c1098750083@nixpkgs.nixlore.dev>
+In-Reply-To: <168473@nixpkgs.nixlore.dev>
+References: <168473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#discussion_r850115703
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168473#issuecomment-1098750083
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libidn2/default.nix b/pkgs/development/libraries/libidn2/default.nix
-> @@ -20,9 +22,19 @@ stdenv.mkDerivation rec {
-> [...]
->    # The above patch causes the documentation to be regenerated, so the
->    # documentation tools are required.
-> -  nativeBuildInputs = optionals stdenv.isDarwin [ help2man texinfo ];
-> +  nativeBuildInputs = [
-> +    # libidn2's Makefile forces an autoreconf if it notices changes to the ./configure script
-> +    autoreconfHook buildPackages.pkg-config
-> +  ] ++  optionals stdenv.isDarwin [
-> +    help2man texinfo
+Result of `nixpkgs-review pr 168473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That's fair.
+  5 packages marked as broken and skipped:
+
+- python310Packages.skein
+- python39Packages.skein
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+
+  43 packages failed to build:
+
+- apache-airflow (python39Packages.apache-airflow)
+- python310Packages.apache-airflow
+- python310Packages.atomman
+- python310Packages.augmax
+- python310Packages.batchspawner
+- python310Packages.dockerspawner
+- python310Packages.einops
+- python310Packages.fints
+- python310Packages.holoviews
+- python310Packages.hvplot
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.mailman-web
+- python310Packages.nbsmoke
+- python310Packages.oauthenticator
+- python310Packages.osmnx
+- python310Packages.qiskit-finance
+- python39Packages.atomman
+- python39Packages.augmax
+- python39Packages.batchspawner
+- python39Packages.datashader
+- python39Packages.dockerspawner
+- python39Packages.elegy
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.intake
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.nbsmoke
+- python39Packages.oauthenticator
+- python39Packages.osmnx
+- python39Packages.qiskit
+- python39Packages.qiskit-finance
+- python39Packages.robotframework-tools
+- python39Packages.scikit-tda
+- python39Packages.treex
+- streamlit
+- wolfram-notebook
+- zerobin
+
+  182 packages built:
+
+- banking
+- check_systemd
+- dtrx
+- evdevremapkeys
+- home-assistant-component-tests.google_translate
+- ihaskell
+- isso
+- jupyter
+- keepkey_agent (python39Packages.keepkey_agent)
+- ledger_agent (python39Packages.ledger_agent)
+- luigi
+- mailman-web (python39Packages.mailman-web)
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- mnemosyne
+- onlykey-agent
+- opsdroid
+- pgadmin4
+- python310Packages.Nikola
+- python310Packages.Pweave
+- python310Packages.ansible-kernel
+- python310Packages.ansible-runner
+- python310Packages.bleach
+- python310Packages.cufflinks
+- python310Packages.flask-security-too
+- python310Packages.folium
+- python310Packages.formbox
+- python310Packages.gtts
+- python310Packages.invocations
+- python310Packages.ipydatawidgets
+- python310Packages.ipympl
+- python310Packages.ipyvue
+- python310Packages.ipyvuetify
+- python310Packages.ipywidgets
+- python310Packages.jupyter
+- python310Packages.jupyter-lsp
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyter-sphinx
+- python310Packages.jupyter_server
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab_launcher
+- python310Packages.jupyterlab_server
+- python310Packages.jupytext
+- python310Packages.keepkey_agent
+- python310Packages.kmapper
+- python310Packages.langcodes
+- python310Packages.language-data
+- python310Packages.ledger_agent
+- python310Packages.libagent
+- python310Packages.lightparam
+- python310Packages.livelossplot
+- python310Packages.marisa-trie
+- python310Packages.nagiosplugin
+- python310Packages.nbclassic
+- python310Packages.nbclient
+- python310Packages.nbconflux
+- python310Packages.nbconvert
+- python310Packages.nbdime
+- python310Packages.nbsphinx
+- python310Packages.ndjson
+- python310Packages.nix-kernel
+- python310Packages.notebook
+- python310Packages.notedown
+- python310Packages.panel
+- python310Packages.papermill
+- python310Packages.postorius
+- python310Packages.potentials
+- python310Packages.pydeck
+- python310Packages.pypiserver
+- python310Packages.python-daemon
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-terra
+- python310Packages.readme
+- python310Packages.readme_renderer
+- python310Packages.restview
+- python310Packages.salmon-mail
+- python310Packages.toggl-cli
+- python310Packages.trezor_agent
+- python310Packages.twine
+- python310Packages.vega
+- python310Packages.wheel-inspect
+- python310Packages.widgetsnbextension
+- python310Packages.wordfreq
+- python39Packages.Nikola
+- python39Packages.Pweave
+- python39Packages.ansible-kernel
+- python39Packages.ansible-runner
+- python39Packages.bleach
+- python39Packages.cufflinks
+- python39Packages.einops
+- python39Packages.fints
+- python39Packages.flask-security-too
+- python39Packages.folium
+- python39Packages.formbox
+- python39Packages.gtts
+- python39Packages.invocations
+- python39Packages.ipydatawidgets
+- python39Packages.ipympl
+- python39Packages.ipyvue
+- python39Packages.ipyvuetify
+- python39Packages.ipywidgets
+- python39Packages.jupyter
+- python39Packages.jupyter-lsp
+- python39Packages.jupyter-server-mathjax
+- python39Packages.jupyter-sphinx
+- python39Packages.jupyter_server
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab-git
+- python39Packages.jupyterlab-lsp
+- python39Packages.jupyterlab_launcher
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.kmapper
+- python39Packages.langcodes
+- python39Packages.language-data
+- python39Packages.libagent
+- python39Packages.lightparam
+- python39Packages.livelossplot
+- python39Packages.marisa-trie
+- python39Packages.modeled
+- python39Packages.moretools
+- python39Packages.nagiosplugin
+- python39Packages.nbclassic
+- python39Packages.nbclient
+- python39Packages.nbconflux
+- python39Packages.nbconvert
+- python39Packages.nbdime
+- python39Packages.nbsphinx
+- python39Packages.ndjson
+- python39Packages.nix-kernel
+- python39Packages.notebook
+- python39Packages.notedown
+- python39Packages.panel
+- python39Packages.papermill
+- python39Packages.phik
+- python39Packages.postorius
+- python39Packages.potentials
+- python39Packages.pydeck
+- python39Packages.pypiserver
+- python39Packages.python-daemon
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-machine-learning
+- python39Packages.qiskit-nature
+- python39Packages.qiskit-optimization
+- python39Packages.qiskit-terra
+- python39Packages.readme
+- python39Packages.readme_renderer
+- python39Packages.restview
+- python39Packages.salmon-mail
+- python39Packages.stytra
+- python39Packages.toggl-cli
+- trezor_agent (python39Packages.trezor_agent)
+- twine (python39Packages.twine)
+- python39Packages.vega
+- python39Packages.wheel-inspect
+- python39Packages.widgetsnbextension
+- python39Packages.wordfreq
+- python39Packages.zetup
+- sage
+- sageWithDoc
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- sublime-music
+- wlc
