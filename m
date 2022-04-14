@@ -1,15 +1,34 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 113: openjpeg-2.4.0: 1 advisory [5.5]
-Date: Thu, 14 Apr 2022 18:13:33 +0000
-Message-ID: <168678.c1099491559@nixpkgs.nixlore.dev>
-In-Reply-To: <168678@nixpkgs.nixlore.dev>
-References: <168678@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 113: pjsip-2.12: 2 advisories [9.8]
+Date: Thu, 14 Apr 2022 18:13:35 +0000
+Message-ID: <168679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168678#issuecomment-1099491559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168679
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #166681, #124658
+[search](https://search.nix.gsc.io/?q=pjsip&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pjsip+in%3Apath&type=Code)
+
+* [ ] [CVE-2022-24786](https://nvd.nist.gov/vuln/detail/CVE-2022-24786) CVSSv3=9.8 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-24763](https://nvd.nist.gov/vuln/detail/CVE-2022-24763) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
+
+## CVE details
+
+### CVE-2022-24786
+
+PJSIP is a free and open source multimedia communication library written in C. PJSIP versions 2.12 and prior do not parse incoming RTCP feedback RPSI (Reference Picture Selection Indication) packet, but any app that directly uses pjmedia_rtcp_fb_parse_rpsi() will be affected. A patch is available in the `master` branch of the `pjsip/pjproject` GitHub repository. There are currently no known workarounds.
+
+### CVE-2022-24763
+
+PJSIP is a free and open source multimedia communication library written in the C language. Versions 2.12 and prior contain a denial-of-service vulnerability that affects PJSIP users that consume PJSIP's XML parsing in their apps. Users are advised to update. There are no known workarounds.
+
+-----
+Scanned versions: nixos-21.11: a62ce97f92b; nixos-unstable: ff9efb0724d.
+
+Cc @olynch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168679
