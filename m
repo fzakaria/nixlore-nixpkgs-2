@@ -1,17 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] blas,lapack: amend libblas, libcblas, liblapack, liblapacke for darwin with mkl
-Date: Thu, 14 Apr 2022 01:25:11 +0000
-Message-ID: <168373.c1098620949@nixpkgs.nixlore.dev>
-In-Reply-To: <168373@nixpkgs.nixlore.dev>
-References: <168373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: 27.2 -> 28.1
+Date: Thu, 14 Apr 2022 01:53:05 +0000
+Message-ID: <168076.rc850021430@nixpkgs.nixlore.dev>
+In-Reply-To: <168076.patch.55f57facbfab@nixpkgs.nixlore.dev>
+References: <168076@nixpkgs.nixlore.dev> <168076.patch.55f57facbfab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168373#issuecomment-1098620949
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168076#discussion_r850021430
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A good time to read up on how to do a rebase without requesting most every codeowner for review. It's part of the CONTRIBUTING.md.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25441,10 +25441,11 @@ with pkgs;
+>  
+>    em = callPackage ../applications/editors/em { };
+>  
+> -  emacs = emacs27;
+> -  emacs-nox = emacs27-nox;
+> +  emacs = emacs28;
+> +  emacsNativeComp = emacs28NativeComp;
 
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging
+Could you use the attribute `emacsGcc` instead as that was already established by https://github.com/nix-community/emacs-overlay.
