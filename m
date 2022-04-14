@@ -1,19 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/md-to-db.sh: consistent pandoc version
-Date: Thu, 14 Apr 2022 08:24:24 +0000
-Message-ID: <168598.r941952027@nixpkgs.nixlore.dev>
-In-Reply-To: <168598@nixpkgs.nixlore.dev>
-References: <168598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bionic_prebuilt: add x86_64 support
+Date: Thu, 14 Apr 2022 08:24:59 +0000
+Message-ID: <168585.rc850206184@nixpkgs.nixlore.dev>
+In-Reply-To: <168585.rc850089121@nixpkgs.nixlore.dev>
+References: <168585@nixpkgs.nixlore.dev> <168585.rc850089121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168598#pullrequestreview-941952027
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168585#discussion_r850206184
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/bionic-prebuilt/default.nix b/pkgs/os-specific/linux/bionic-prebuilt/default.nix
+> @@ -4,23 +4,35 @@
+> [...]
+>  
+> -  prebuilt_crt = fetchzip {
+> +  prebuilt_crt = if stdenv.targetPlatform.isAarch64 then (fetchzip {
+>      url =  "https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/+archive/98dce673ad97a9640c5d90bbb1c718e75c21e071/lib/gcc/aarch64-linux-android/4.9.x.tar.gz";
+>      sha256 = "sha256-LLD2OJi78sNN5NulOsJZl7Ei4F1EUYItGG6eUsKWULc=";
+>      stripRoot = false;
+> -  };
+> +  }) else (fetchzip {
 
-Sounds good, the pandoc in the tag [should already contain](https://github.com/NixOS/nixpkgs/commit/3f71dc8e3426fe77ce1886ec6ba75f5371c3b154) all of our relevant patches (the patch in https://github.com/NixOS/nixpkgs/commit/b0c612766821c65eaa9a9f296547acef9a63755e is only needed for going in the other direction). And we can always replace the tag with a commit when we want to update it.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Oops, that's not what I meant. I meant, we don't want to unconditionally do an `else`, but rather `else if x86_64`. Then it's clearer that other architectures are unsupported.
