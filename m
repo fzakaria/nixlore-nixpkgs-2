@@ -1,27 +1,15 @@
-From: "AnatolyPopov" <AnatolyPopov@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Jetbrains update script fixes
-Date: Thu, 14 Apr 2022 10:51:42 +0000
-Message-ID: <167862.rc850325869@nixpkgs.nixlore.dev>
-In-Reply-To: <167862.rc850048966@nixpkgs.nixlore.dev>
-References: <167862@nixpkgs.nixlore.dev> <167862.rc850048966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.19.1 -> 1.20.4
+Date: Thu, 14 Apr 2022 10:56:40 +0000
+Message-ID: <167715.closed.1649933800@nixpkgs.nixlore.dev>
+In-Reply-To: <167715@nixpkgs.nixlore.dev>
+References: <167715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167862#discussion_r850325869
-X-GitHub-Login: AnatolyPopov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167715
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/update.py b/pkgs/applications/editors/jetbrains/update.py
-> @@ -63,18 +62,21 @@ def update_product(name, product):
-> [...]
-> +            download_url = product["url-template"].format(version=version_or_build_number, versionMajorMinor=version_number)
-> +            product["version-major-minor"] = version_number
->              product["url"] = download_url
-> -            product["version-major-minor"] = version_major_minor
-> -            if "sha256" not in product or product.get("version") != version:
-> -                logging.info("Found a newer version %s.", version)
-> -                product["version"] = version
-> +            product["version"] = build["@version"]
-
-Fixed it.
+Closed without merging.
