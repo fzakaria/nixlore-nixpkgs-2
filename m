@@ -1,47 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] checkov: 2.0.1034 -> 2.0.1065
-Date: Thu, 14 Apr 2022 21:01:49 +0000
-Message-ID: <168710.patch.cf1aeb3ef022@nixpkgs.nixlore.dev>
-In-Reply-To: <168710@nixpkgs.nixlore.dev>
-References: <168710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1-systemd: Add keymap support
+Date: Thu, 14 Apr 2022 21:06:19 +0000
+Message-ID: <168600.c1099621529@nixpkgs.nixlore.dev>
+In-Reply-To: <168600@nixpkgs.nixlore.dev>
+References: <168600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168710/commits/cf1aeb3ef022cbe88be327556e4d653afeac7874
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168600#issuecomment-1099621529
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkov/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+error: cannot coerce a set to a string
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 77bf4c5dfb10..d1173e4cbf33 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -32,13 +32,13 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.0.1034";
-+  version = "2.0.1065";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = version;
--    hash = "sha256-amSgg/6yYaLKzwkO7dq06zvh4744RyTVhd/tdurHKa4=";
-+    hash = "sha256-q51do9Kbl85p+wOMnFM4QpjezHll8sTmw8vffWcQrRE=";
-   };
- 
-   nativeBuildInputs = with py.pkgs; [
-@@ -95,7 +95,7 @@ buildPythonApplication rec {
-     substituteInPlace setup.py \
-       --replace "cyclonedx-python-lib>=0.11.0,<1.0.0" "cyclonedx-python-lib>=0.11.0" \
-       --replace "prettytable>=3.0.0" "prettytable" \
--      --replace "pycep-parser==0.3.3" "pycep-parser"
-+      --replace "pycep-parser==0.3.4" "pycep-parser"
-   '';
- 
-   preCheck = ''
+       at /nix/store/wm4ly5b0a6byqkbcndl8q93kxww6z0j7-source/nixos/modules/config/console.nix:156:12:
+
+          155|         boot.initrd.systemd.storePaths = [
+          156|           "${config.boot.initrd.systemd}/lib/systemd/systemd-vconsole-setup"
+             |            ^
+          157|           "${config.boot.initrd.systemd.package.kbd}/bin/setfont"
+```
