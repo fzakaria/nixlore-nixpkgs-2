@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
-Date: Thu, 14 Apr 2022 06:13:34 +0000
-Message-ID: <168413.rc850114316@nixpkgs.nixlore.dev>
+Date: Thu, 14 Apr 2022 06:16:20 +0000
+Message-ID: <168413.rc850115703@nixpkgs.nixlore.dev>
 In-Reply-To: <168413.rc850093946@nixpkgs.nixlore.dev>
 References: <168413@nixpkgs.nixlore.dev> <168413.rc850093946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#discussion_r850114316
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#discussion_r850115703
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ] ++  optionals stdenv.isDarwin [
 > +    help2man texinfo
 
-Good question; I don't really know.  I don't have Darwin hardware to test so I wanted to err on the side of not breaking anything.  I don't really understand why those buildInputs were there in the first place.
+That's fair.
