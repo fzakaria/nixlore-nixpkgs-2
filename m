@@ -1,22 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerc: simplify derivation
-Date: Thu, 14 Apr 2022 22:08:38 +0000
-Message-ID: <168714.rc850844942@nixpkgs.nixlore.dev>
-In-Reply-To: <168714.rc850838873@nixpkgs.nixlore.dev>
-References: <168714@nixpkgs.nixlore.dev> <168714.rc850838873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: 2022.4.3 -> 2022.4.4
+Date: Thu, 14 Apr 2022 22:08:45 +0000
+Message-ID: <168711.c1099668785@nixpkgs.nixlore.dev>
+In-Reply-To: <168711@nixpkgs.nixlore.dev>
+References: <168711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168714#discussion_r850844942
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168711#issuecomment-1099668785
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/aerc/default.nix b/pkgs/applications/networking/mailreaders/aerc/default.nix
-> @@ -66,6 +61,7 @@ buildGoModule rec {
->        "$out/share/aerc/filters:${lib.makeBinPath [ ncurses ]}"
->      wrapProgram $out/share/aerc/filters/html --prefix PATH ":" \
->        ${lib.makeBinPath [ w3m dante ]}
-> +    wrapPythonProgramsIn $out/share/aerc/filters "$out $pythonPath"
+home-assistant-component-tests.freebox works, just flaky.
 
-Done.
+Flakyness will be addressed via 3c0d3a126b47c1eccb8e350a482900aa1ad4bf30.
