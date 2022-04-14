@@ -1,50 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pysnmp-pysmi: init at 1.1.8
-Date: Thu, 14 Apr 2022 09:38:17 +0000
-Message-ID: <168607.patch.d36ab13695f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pysnmplib: init at 5.0.10
+Date: Thu, 14 Apr 2022 09:38:18 +0000
+Message-ID: <168607.patch.88c2ebdaeb18@nixpkgs.nixlore.dev>
 In-Reply-To: <168607@nixpkgs.nixlore.dev>
 References: <168607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168607/commits/d36ab13695f7888cb4764aa9e6f4cf9be7aa15c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168607/commits/88c2ebdaeb1889e535f6bfb8b091b6e5b023a500
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysnmp-pysmi/default.nix   | 46 +++++++++++++++++++
+ .../python-modules/pysnmplib/default.nix      | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysnmp-pysmi/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysnmplib/default.nix
 
-diff --git a/pkgs/development/python-modules/pysnmp-pysmi/default.nix b/pkgs/development/python-modules/pysnmp-pysmi/default.nix
+diff --git a/pkgs/development/python-modules/pysnmplib/default.nix b/pkgs/development/python-modules/pysnmplib/default.nix
 new file mode 100644
-index 000000000000..0616a7c695e9
+index 000000000000..3c3333074a68
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysnmp-pysmi/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/pysnmplib/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, buildPythonPackage
-+, pythonOlder
 +, fetchFromGitHub
-+, ply
 +, poetry-core
-+, requests
++, pycryptodomex
++, pysnmp-pyasn1
++, pysnmp-pysmi
++, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pysnmp-pysmi";
-+  version = "1.1.8";
++  pname = "pysnmplib";
++  version = "5.0.10";
 +  format = "pyproject";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "pysnmp";
-+    repo = "pysmi";
++    repo = "pysnmp";
 +    rev = "v${version}";
-+    hash = "sha256-nsIEZPD7bfbePZukkudP0ZH/m8Be88QkVDM5PdjNHVk=";
++    hash = "sha256-PsfsOVzeHCVdd1Bi+FYYi68Wzn1MI8dZUbRr/tmT+cA=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -52,33 +53,34 @@ index 000000000000..0616a7c695e9
 +  ];
 +
 +  propagatedBuildInputs = [
-+    ply
-+    requests
++    pysnmp-pysmi
++    pysnmp-pyasn1
++    pycryptodomex
 +  ];
 +
-+  # Circular dependency with pysnmplib
++  # Module has no test, examples are used for testing
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "pysmi"
++    "pysnmp"
 +  ];
 +
 +  meta = with lib; {
-+    description = "SNMP MIB parser";
-+    homepage = "https://github.com/pysnmp/pysmi";
-+    license = licenses.bsd2;
++    description = "Implementation of v1/v2c/v3 SNMP engine";
++    homepage = "https://github.com/pysnmp/pysnmp";
++    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4f55fde614ac..231cd45bbf69 100644
+index 231cd45bbf69..e3a83b55ed97 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7767,6 +7767,8 @@ in {
+@@ -7769,6 +7769,8 @@ in {
  
-   pysnmp-pyasn1 = callPackage ../development/python-modules/pysnmp-pyasn1 { };
+   pysnmp-pysmi = callPackage ../development/python-modules/pysnmp-pysmi { };
  
-+  pysnmp-pysmi = callPackage ../development/python-modules/pysnmp-pysmi { };
++  pysnmplib = callPackage ../development/python-modules/pysnmplib { };
 +
    pysnooper = callPackage ../development/python-modules/pysnooper { };
  
