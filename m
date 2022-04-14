@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruby: 2.7.5 -> 2.7.6, 3.0.3 -> 3.0.4, 3.1.1 -> 3.1.2
-Date: Thu, 14 Apr 2022 22:20:47 +0000
-Message-ID: <168401.c1099675708@nixpkgs.nixlore.dev>
-In-Reply-To: <168401@nixpkgs.nixlore.dev>
-References: <168401@nixpkgs.nixlore.dev>
+Subject: Re: Multiple python-based applications broke on nixos-unstable within the past two weeks.
+Date: Thu, 14 Apr 2022 22:47:46 +0000
+Message-ID: <168504.c1099695958@nixpkgs.nixlore.dev>
+In-Reply-To: <168504@nixpkgs.nixlore.dev>
+References: <168504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168401#issuecomment-1099675708
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168504#issuecomment-1099695958
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please make this three commits, one for each attribute. We need to backport the bumps for `ruby_2_7` and `ruby_3_0` into staging-21.11.
+That is probably some outfall from me/us cleaning up dependencies of core packages which where there no longer used and people relied on them being present.
