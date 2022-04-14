@@ -1,22 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: add meta.mainProgram to many packages
-Date: Thu, 14 Apr 2022 17:24:33 +0000
-Message-ID: <166865.rc850654238@nixpkgs.nixlore.dev>
-In-Reply-To: <166865.rc850647887@nixpkgs.nixlore.dev>
-References: <166865@nixpkgs.nixlore.dev> <166865.rc850647887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bc-python-hcl2: 0.3.33 -> 0.3.36
+Date: Thu, 14 Apr 2022 21:09:11 +0000
+Message-ID: <166752.closed.1649970551@nixpkgs.nixlore.dev>
+In-Reply-To: <166752@nixpkgs.nixlore.dev>
+References: <166752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166865#discussion_r850654238
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166752
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/bayescan/default.nix b/pkgs/applications/science/biology/bayescan/default.nix
-> @@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
->      homepage = "http://cmpg.unibe.ch/software/BayeScan";
->      license = licenses.gpl3;
->      maintainers = [ maintainers.bzizou ];
-> +    mainProgram = "bayescan_2.1";
-
-Good catch! Fixed.
+Closed without merging.
