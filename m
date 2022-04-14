@@ -1,100 +1,41 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libcst: fix build on darwin
-Date: Thu, 14 Apr 2022 00:03:45 +0000
-Message-ID: <168560.c1098586318@nixpkgs.nixlore.dev>
-In-Reply-To: <168560@nixpkgs.nixlore.dev>
-References: <168560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awsebcli: fixup
+Date: Thu, 14 Apr 2022 00:13:15 +0000
+Message-ID: <168561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168560#issuecomment-1098586318
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168561
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168560` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  7 packages marked as broken and skipped:
+fixes build of `awsebcli` by downgrading `jmespath`
 
-- python310Packages.gensim
-- python310Packages.pathy
-- python310Packages.smart-open
-- python39Packages.gensim
-- python39Packages.pathy
-- python39Packages.smart-open
-- snakemake
+###### Things done
 
-  4 packages failed to build:
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.flake8-bugbear
-- python310Packages.hypothesmith
-- python39Packages.flake8-bugbear
-- python39Packages.hypothesmith
-
-  65 packages built:
-
-- dvc-with-remotes
-- python310Packages.gcsfs
-- python310Packages.google-cloud-asset
-- python310Packages.google-cloud-automl
-- python310Packages.google-cloud-bigquery
-- python310Packages.google-cloud-bigquery-datatransfer
-- python310Packages.google-cloud-bigtable
-- python310Packages.google-cloud-container
-- python310Packages.google-cloud-datacatalog
-- python310Packages.google-cloud-dataproc
-- python310Packages.google-cloud-datastore
-- python310Packages.google-cloud-dlp
-- python310Packages.google-cloud-error-reporting
-- python310Packages.google-cloud-iam
-- python310Packages.google-cloud-iot
-- python310Packages.google-cloud-kms
-- python310Packages.google-cloud-language
-- python310Packages.google-cloud-monitoring
-- python310Packages.google-cloud-os-config
-- python310Packages.google-cloud-pubsub
-- python310Packages.google-cloud-redis
-- python310Packages.google-cloud-secret-manager
-- python310Packages.google-cloud-securitycenter
-- python310Packages.google-cloud-spanner
-- python310Packages.google-cloud-speech
-- python310Packages.google-cloud-storage
-- python310Packages.google-cloud-tasks
-- python310Packages.google-cloud-texttospeech
-- python310Packages.google-cloud-translate
-- python310Packages.google-cloud-vision
-- python310Packages.google-cloud-websecurityscanner
-- python310Packages.google-nest-sdm
-- python310Packages.libcst
-- python39Packages.gcsfs
-- python39Packages.google-cloud-asset
-- python39Packages.google-cloud-automl
-- python39Packages.google-cloud-bigquery
-- python39Packages.google-cloud-bigquery-datatransfer
-- python39Packages.google-cloud-bigtable
-- python39Packages.google-cloud-container
-- python39Packages.google-cloud-datacatalog
-- python39Packages.google-cloud-dataproc
-- python39Packages.google-cloud-datastore
-- python39Packages.google-cloud-dlp
-- python39Packages.google-cloud-error-reporting
-- python39Packages.google-cloud-iam
-- python39Packages.google-cloud-iot
-- python39Packages.google-cloud-kms
-- python39Packages.google-cloud-language
-- python39Packages.google-cloud-monitoring
-- python39Packages.google-cloud-os-config
-- python39Packages.google-cloud-pubsub
-- python39Packages.google-cloud-redis
-- python39Packages.google-cloud-secret-manager
-- python39Packages.google-cloud-securitycenter
-- python39Packages.google-cloud-spanner
-- python39Packages.google-cloud-speech
-- python39Packages.google-cloud-storage
-- python39Packages.google-cloud-tasks
-- python39Packages.google-cloud-texttospeech
-- python39Packages.google-cloud-translate
-- python39Packages.google-cloud-vision
-- python39Packages.google-cloud-websecurityscanner
-- python39Packages.google-nest-sdm
-- python39Packages.libcst
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168561
+base-commit: 7deaf047ac8b9e8f4c4e15740e89bafad935a2c1
