@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iperf3: Add support for SCTP
-Date: Thu, 14 Apr 2022 03:18:35 +0000
-Message-ID: <168536.c1098668678@nixpkgs.nixlore.dev>
-In-Reply-To: <168536@nixpkgs.nixlore.dev>
-References: <168536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.levenshtein: fix 0.18.1 build
+Date: Thu, 14 Apr 2022 05:30:19 +0000
+Message-ID: <168547.rc850095287@nixpkgs.nixlore.dev>
+In-Reply-To: <168547.patch.a5bc2ea42966@nixpkgs.nixlore.dev>
+References: <168547@nixpkgs.nixlore.dev> <168547.patch.a5bc2ea42966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168536#issuecomment-1098668678
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168547#discussion_r850095287
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke it on darwin  as lksctp-tools is linux only: https://github.com/NixOS/nixpkgs/pull/168577
+> diff --git a/pkgs/development/python-modules/rapidfuzz-capi/default.nix b/pkgs/development/python-modules/rapidfuzz-capi/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "rapidfuzz_capi" ];
+> +
+> +  meta = with lib; {
+> +    description = "C-API of RapidFuzz, which can be used to extend RapidFuzz from separate packages";
+> +    homepage = "https://github.com/maxbachmann/rapidfuzz_capi";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ dotlambda ];
+
+nope
