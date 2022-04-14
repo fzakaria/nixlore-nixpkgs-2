@@ -1,88 +1,210 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_gnome-firmware:_3.34.0_=E2=86=92_42.1?=
-Date: Thu, 14 Apr 2022 10:59:59 +0000
-Message-ID: <168615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnome-firmware: rename from gnome-firmware-updater
+Date: Thu, 14 Apr 2022 11:00:00 +0000
+Message-ID: <168615.patch.e5fe79998796@nixpkgs.nixlore.dev>
+In-Reply-To: <168615@nixpkgs.nixlore.dev>
+References: <168615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168615/commits/e5fe7999879627f170efcb97df2cedb67402f88c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The package is added in https://github.com/NixOS/nixpkgs/commit/08fc2fc7497470336a9018d8c0f57c8019e32bc9, Not sure why 3.36 and 41 are skipped (maybe a project rename happened and repology did not merge these projects? or am I missing something?)
-
-Easier to review commit by commit.
-
 ---
+ .../misc/gnome-firmware-updater/default.nix   | 75 -------------------
+ .../misc/gnome-firmware/default.nix           | 75 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 77 insertions(+), 76 deletions(-)
+ delete mode 100644 pkgs/applications/misc/gnome-firmware-updater/default.nix
+ create mode 100644 pkgs/applications/misc/gnome-firmware/default.nix
 
-https://gitlab.gnome.org/World/gnome-firmware/-/compare/3.34.0...3.36.0
-
-- Dynamically show verify and releases buttons
-- Show device and progress when doing updates
-- Show the release issues if supplied in the metadata
-
----
-
-https://gitlab.gnome.org/World/gnome-firmware/-/compare/3.36.0...41.0
-
-- Add support for showing the update message
-- Add support for switching branch
-- Send the client features at startup
-- Show a FDE warning when required
-- Show composite devices clearly
-- Use libhandy to make UI responsive
-- Use the new API from fwupd to avoid blocking the main  thread
-
----
-
-https://gitlab.gnome.org/World/gnome-firmware/-/compare/41.0...42.1
-
-42~beta:
-
-- Correctly print release flags
-- Enable releases leaflet gestures to be more adaptable
-- Hide the back button when folded
-
-42.0:
-
-- Port to GTK4
-- Add the device branch to the device page
-- Allow installing firmware with the AFFECTS_FDE flag
-
-42.1:
-
-- Do not create duplicate request events
-- Mark the application as adaptive for mobile
-- Do not show crazy remaining time values
-- Show how GUIDs are constructed in the UI
-- Show the 'No Releases Available' in more cases
-- Update the progressbar text for every percentage changed event
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/168615
-base-commit: 67f3f06ee72b3d02acbe7eac4bd9940221f5a855
+diff --git a/pkgs/applications/misc/gnome-firmware-updater/default.nix b/pkgs/applications/misc/gnome-firmware-updater/default.nix
+deleted file mode 100644
+index 30d3b57003d1..000000000000
+--- a/pkgs/applications/misc/gnome-firmware-updater/default.nix
++++ /dev/null
+@@ -1,75 +0,0 @@
+-{ lib, stdenv
+-, fetchFromGitLab
+-, fetchpatch
+-, appstream-glib
+-, desktop-file-utils
+-, fwupd
+-, gettext
+-, glib
+-, gtk3
+-, libsoup
+-, libxmlb
+-, meson
+-, ninja
+-, pkg-config
+-, systemd
+-, help2man
+-, wrapGAppsHook
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "gnome-firmware-updater";
+-  version = "3.34.0";
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "hughsie";
+-    repo = "gnome-firmware-updater";
+-    rev = version;
+-    sha256 = "04pll0fzf4nr276kfw89r0524s6ppmls5rz4vq2j8c8gb50g0b6l";
+-  };
+-
+-  patches = [
+-    # Fixes manual build
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/hughsie/gnome-firmware-updater/commit/006b64dcb401d8c81a33222bc4be8274c23f3c9c.patch";
+-      sha256 = "02303ip4ri5pv1bls8c0njb00qhn0jd0d8rmvsrig0fmacwfvc06";
+-    })
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/hughsie/gnome-firmware-updater/commit/c4f076f2c902080618e0c27dec924fd0019f68a3.patch";
+-      sha256 = "1yfxd7qsg3gwpamg0m2sbcfrgks59w70r9728arrc4pwx1hia2q1";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    appstream-glib # for ITS rules
+-    desktop-file-utils
+-    gettext
+-    help2man
+-    meson
+-    ninja
+-    pkg-config
+-    wrapGAppsHook
+-  ];
+-
+-  buildInputs = [
+-    fwupd
+-    glib
+-    gtk3
+-    libsoup
+-    libxmlb
+-    systemd
+-  ];
+-
+-  mesonFlags = [
+-    "-Dconsolekit=false"
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://gitlab.gnome.org/hughsie/gnome-firmware-updater";
+-    description = "Tool for installing firmware on devices";
+-    license = licenses.gpl2Plus;
+-    maintainers = teams.gnome.members;
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/applications/misc/gnome-firmware/default.nix b/pkgs/applications/misc/gnome-firmware/default.nix
+new file mode 100644
+index 000000000000..d8b88031501f
+--- /dev/null
++++ b/pkgs/applications/misc/gnome-firmware/default.nix
+@@ -0,0 +1,75 @@
++{ lib, stdenv
++, fetchFromGitLab
++, fetchpatch
++, appstream-glib
++, desktop-file-utils
++, fwupd
++, gettext
++, glib
++, gtk3
++, libsoup
++, libxmlb
++, meson
++, ninja
++, pkg-config
++, systemd
++, help2man
++, wrapGAppsHook
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gnome-firmware";
++  version = "3.34.0";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = "gnome-firmware";
++    rev = version;
++    sha256 = "04pll0fzf4nr276kfw89r0524s6ppmls5rz4vq2j8c8gb50g0b6l";
++  };
++
++  patches = [
++    # Fixes manual build
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/World/gnome-firmware/commit/006b64dcb401d8c81a33222bc4be8274c23f3c9c.patch";
++      sha256 = "02303ip4ri5pv1bls8c0njb00qhn0jd0d8rmvsrig0fmacwfvc06";
++    })
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/World/gnome-firmware/commit/c4f076f2c902080618e0c27dec924fd0019f68a3.patch";
++      sha256 = "1yfxd7qsg3gwpamg0m2sbcfrgks59w70r9728arrc4pwx1hia2q1";
++    })
++  ];
++
++  nativeBuildInputs = [
++    appstream-glib # for ITS rules
++    desktop-file-utils
++    gettext
++    help2man
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    fwupd
++    glib
++    gtk3
++    libsoup
++    libxmlb
++    systemd
++  ];
++
++  mesonFlags = [
++    "-Dconsolekit=false"
++  ];
++
++  meta = with lib; {
++    homepage = "https://gitlab.gnome.org/World/gnome-firmware";
++    description = "Tool for installing firmware on devices";
++    license = licenses.gpl2Plus;
++    maintainers = teams.gnome.members;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 897005fecaeb..da0f7c6e52c4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -446,6 +446,7 @@ mapAliases ({
+   gmic_krita_qt = gmic-qt-krita; # Added 2019-09-07
+   gmvault = throw "gmvault has been removed because it is unmaintained, mostly broken, and insecure"; # Added 2021-03-08
+   gnash = throw "gnash has been removed; broken and abandoned upstream"; # added 2022-02-06
++  gnome-firmware-updater = gnome-firmware; # added 2022-04-14
+   gnome-passwordsafe = gnome-secrets; # added 2022-01-30
+   gnome-mpv = celluloid; # Added 2019-08-22
+   gnome-sharp = throw "gnome-sharp has been removed from nixpkgs"; # Added 2022-01-15
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c0d13a19acc4..c8c15382cdc0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15126,7 +15126,7 @@ with pkgs;
+ 
+   gnome-desktop-testing = callPackage ../development/tools/gnome-desktop-testing {};
+ 
+-  gnome-firmware-updater = callPackage ../applications/misc/gnome-firmware-updater {};
++  gnome-firmware = callPackage ../applications/misc/gnome-firmware {};
+ 
+   gnome-usage = callPackage ../applications/misc/gnome-usage {};
+ 
