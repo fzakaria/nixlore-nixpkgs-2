@@ -1,63 +1,50 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.qiskit-ibmq-provider: 0.18.3 -> 0.19.0
-Date: Thu, 14 Apr 2022 20:49:46 +0000
-Message-ID: <168708.patch.e95a63295b2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.qiskit-nature: 0.3.1 -> 0.3.2
+Date: Thu, 14 Apr 2022 20:49:47 +0000
+Message-ID: <168708.patch.42a14c6b27cb@nixpkgs.nixlore.dev>
 In-Reply-To: <168708@nixpkgs.nixlore.dev>
 References: <168708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168708/commits/e95a63295b2e0eff8eb57fee6ef71d60553f7246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168708/commits/42a14c6b27cbe25fcfa423d11ce23f68a8496b99
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-ibmq-provider/default.nix      | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/qiskit-nature/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-index 0c8f74cf66dd..8f8d510712c9 100644
---- a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-+++ b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-@@ -40,7 +40,7 @@ let
- in
+diff --git a/pkgs/development/python-modules/qiskit-nature/default.nix b/pkgs/development/python-modules/qiskit-nature/default.nix
+index 2693daa6ead0..7b652c507223 100644
+--- a/pkgs/development/python-modules/qiskit-nature/default.nix
++++ b/pkgs/development/python-modules/qiskit-nature/default.nix
+@@ -21,15 +21,15 @@
+ 
  buildPythonPackage rec {
-   pname = "qiskit-ibmq-provider";
--  version = "0.18.3";
-+  version = "0.19.0";
+   pname = "qiskit-nature";
+-  version = "0.3.1";
++  version = "0.3.2";
  
    disabled = pythonOlder "3.6";
  
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-     owner = "Qiskit";
+   src = fetchFromGitHub {
+-    owner = "qiskit";
++    owner = "Qiskit";
      repo = pname;
      rev = version;
--    sha256 = "1n1w1lnq2xw94hhhn6kdvw8dqlxk5fxwpm8ng31gxbp1s3qgni17";
-+    sha256 = "sha256-ODu8OgGpzlMjRX7ebMu4DXKj6jUyohCq4Hb8aV5eWIU=";
+-    sha256 = "sha256-EkYppEOQGmRIxKC4ArXZb0b+p1gPGnP6AU8LbEbOpPo=";
++    sha256 = "sha256-BXUVRZ8X3OJiRexNXZsnvp+Yh8ARNYohYH49/IYFYM0=";
    };
  
    propagatedBuildInputs = [
-@@ -58,6 +58,7 @@ buildPythonPackage rec {
-     requests
-     requests_ntlm
-     websocket-client
-+    websockets
-   ] ++ lib.optionals withVisualization visualizationPackages;
+@@ -56,7 +56,7 @@ buildPythonPackage rec {
+   ];
  
-   postPatch = ''
-@@ -72,12 +73,12 @@ buildPythonPackage rec {
-     pproxy
-     qiskit-aer
-     vcrpy
--    websockets
-   ] ++ lib.optionals (!withVisualization) visualizationPackages;
- 
-   pythonImportsCheck = [ "qiskit.providers.ibmq" ];
--  # These disabled tests require internet connection, aren't skipped elsewhere
    disabledTests = [
-+    "test_coder_operators"  # fails for some reason on nixos-21.05+
-+    # These disabled tests require internet connection, aren't skipped elsewhere
-     "test_old_api_url"
-     "test_non_auth_url"
-     "test_non_auth_url_with_hub"
+-    "test_two_qubit_reduction"  # unsure of failure reason. Might be related to recent cvxpy update?
++    "test_two_qubit_reduction"  # failure cause unclear
+   ];
+ 
+   meta = with lib; {
