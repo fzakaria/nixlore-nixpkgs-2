@@ -1,26 +1,18 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: 27.2 -> 28.1
-Date: Thu, 14 Apr 2022 12:47:04 +0000
-Message-ID: <168076.c1099149758@nixpkgs.nixlore.dev>
-In-Reply-To: <168076@nixpkgs.nixlore.dev>
-References: <168076@nixpkgs.nixlore.dev>
+Subject: Re: Some plugins for haskell-language-server 8.10.7 are missing
+Date: Thu, 14 Apr 2022 12:50:08 +0000
+Message-ID: <168064.c1099152316@nixpkgs.nixlore.dev>
+In-Reply-To: <168064@nixpkgs.nixlore.dev>
+References: <168064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168076#issuecomment-1099149758
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168064#issuecomment-1099152316
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went on Repology and looked up how other distributions package 28.1:
-- Additional `nativecomp` package:
-  - [Arch Linux](https://archlinux.org/packages/extra/x86_64/emacs-nativecomp/)
-  - [Parabola](https://www.parabola.nu/packages/extra/x86_64/emacs-nativecomp/)
+stylish-haskell and brittany are tougher nuts to crack, sorry.
 
-- `nativecomp` not enabled:
-  - [Alpine Linux](https://git.alpinelinux.org/aports/commit/?id=887111c90ed3b96d749f719e630b7f9e9619c03d)
-  - [Solus](https://dev.getsol.us/source/emacs/browse/master/package.yml)
-  - [Gentoo](https://gitweb.gentoo.org/repo/gentoo.git/tree/app-editors/emacs/emacs-28.1.ebuild#n43) (USE flag is disabled by default)
-  - [FreeBSD](https://www.freshports.org/editors/emacs) (Look for `NATIVECOMP=off`)
-  
-I'm still a bit uncertain over that if we should enable it by default or not. I think having a separate package could be the safest bet for the time being.
+An old enough brittany for ghc 8.10 needs aeson < 2.0 which is a major undertaking to get done.
+For stylish-haskell we need to find an older version and a compatible old ghc-lib to get it to work with the old Cabal we use on ghc 8.10 …
