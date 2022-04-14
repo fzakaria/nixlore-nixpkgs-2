@@ -1,20 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python3Packages.rapidfuzz: 1.9.1 -> 2.0.8
-Date: Thu, 14 Apr 2022 03:33:06 +0000
-Message-ID: <168580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.35.2 -> 2.35.3
+Date: Thu, 14 Apr 2022 03:33:43 +0000
+Message-ID: <168581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168580
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168581
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TODO
-- [ ] fix scikit-build tests
-- [ ] package Cython 3.0.0a10
-
-I don't have the time to care of these right now, feel free to push to my branch or open your own PR.
+https://lore.kernel.org/git/xmqq1qy04iqa.fsf@gitster.g/T/#u
 
 ###### Description of changes
 
@@ -38,10 +34,8 @@ I don't have the time to care of these right now, feel free to push to my branch
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
   - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @yuuyins
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168580
-base-commit: fd2f9322ef9796a735bcdb54da3c49636ce2eb91
+GitHub: https://github.com/NixOS/nixpkgs/pull/168581
+base-commit: 7186bdfcf9bb783f40aaf495e2bdeda8e9a576be
