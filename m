@@ -1,39 +1,70 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.jsonb_deep_sum: init at unstable-2021-12-24
-Date: Thu, 14 Apr 2022 19:46:04 +0000
-Message-ID: <168701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jsonb_deep_sum: init at unstable-2021-12-24
+Date: Thu, 14 Apr 2022 19:46:05 +0000
+Message-ID: <168701.patch.a9e951eb88c9@nixpkgs.nixlore.dev>
+In-Reply-To: <168701@nixpkgs.nixlore.dev>
+References: <168701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168701/commits/a9e951eb88c93d92af0720046a36a91a06b84162
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168701
-base-commit: fd34fa6f1f54e3e1344f8342e4a1b8245b55a40e
+ .../sql/postgresql/ext/jsonb_deep_sum.nix     | 31 +++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix      |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/jsonb_deep_sum.nix
+
+diff --git a/pkgs/servers/sql/postgresql/ext/jsonb_deep_sum.nix b/pkgs/servers/sql/postgresql/ext/jsonb_deep_sum.nix
+new file mode 100644
+index 000000000000..cf0ba46d8762
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/jsonb_deep_sum.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchFromGitHub, postgresql }:
++
++stdenv.mkDerivation rec {
++  pname = "jsonb_deep_sum";
++  version = "unstable-2021-12-24";
++
++  src = fetchFromGitHub {
++    owner = "furstenheim";
++    repo = "jsonb_deep_sum";
++    rev = "d9c69aa6b7da860e5522a9426467e67cb787980c";
++    sha256 = "sha256-W1wNILAwTAjFPezq+grdRMA59KEnMZDz69n9xQUqdc0=";
++  };
++
++  buildInputs = [ postgresql ];
++
++  installPhase = ''
++    mkdir -p $out/{lib,share/postgresql/extension}
++
++    cp *.so      $out/lib
++    cp *.sql     $out/share/postgresql/extension
++    cp *.control $out/share/postgresql/extension
++  '';
++
++  meta = with lib; {
++    description = "PostgreSQL extension to easily add jsonb numeric";
++    homepage = "https://github.com/furstenheim/jsonb_deep_sum";
++    maintainers = with maintainers; [ _1000101 ];
++    platforms = postgresql.meta.platforms;
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index fec106f32acd..c789e92c8e3c 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -2,6 +2,8 @@ self: super: {
+ 
+     age = super.callPackage ./ext/age.nix { };
+ 
++    jsonb_deep_sum = super.callPackage ./ext/jsonb_deep_sum.nix { };
++
+     periods = super.callPackage ./ext/periods.nix { };
+ 
+     postgis = super.callPackage ./ext/postgis.nix { };
