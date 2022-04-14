@@ -1,33 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 113: nginx-1.20.2: 1 advisory [7.4]
-Date: Thu, 14 Apr 2022 18:13:30 +0000
-Message-ID: <168677@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 113: openjpeg-2.4.0: 1 advisory [5.5]
+Date: Thu, 14 Apr 2022 18:13:32 +0000
+Message-ID: <168678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168678
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=nginx&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=nginx+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=openjpeg&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=openjpeg+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-3618](https://nvd.nist.gov/vuln/detail/CVE-2021-3618) CVSSv3=7.4 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-1122](https://nvd.nist.gov/vuln/detail/CVE-2022-1122) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-3618
+### CVE-2022-1122
 
-ALPACA is an application layer protocol content confusion attack, exploiting TLS servers implementing different protocols but using compatible certificates, such as multi-domain or wildcard certificates. A MiTM attacker having access to victim's traffic at the TCP/IP layer can redirect traffic from one subdomain to another, resulting in a valid TLS session. This breaks the authentication of TLS and cross-protocol attacks may be possible where the behavior of one protocol service may compromise the other at the application layer.
+A flaw was found in the opj2_decompress program in openjpeg2 2.4.0 in the way it handles an input directory with a large number of files. When it fails to allocate a buffer to store the filenames of the input directory, it calls free() on an uninitialized pointer, leading to a segmentation fault and a denial of service.
 
 -----
 Scanned versions: nixos-21.11: a62ce97f92b; nixos-unstable: ff9efb0724d.
 
-Cc @7c6f434c
-Cc @ajs124
-Cc @fpletz
-Cc @globin
-Cc @thoughtpolice
+Cc @codyopel
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/168677
+GitHub: https://github.com/NixOS/nixpkgs/issues/168678
