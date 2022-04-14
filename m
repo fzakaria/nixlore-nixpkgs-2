@@ -1,19 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.geocachingapi: 0.1.1 -> 0.2.1
+Subject: Vulnerability roundup 113: imgcrypt-1.1.1: 1 advisory [7.5]
 Date: Thu, 14 Apr 2022 18:13:11 +0000
-Message-ID: <168649.r942637071@nixpkgs.nixlore.dev>
-In-Reply-To: <168649@nixpkgs.nixlore.dev>
-References: <168649@nixpkgs.nixlore.dev>
+Message-ID: <168670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168649#pullrequestreview-942637071
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168670
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[search](https://search.nix.gsc.io/?q=imgcrypt&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=imgcrypt+in%3Apath&type=Code)
 
-Change looks good to me.
+* [ ] [CVE-2022-24778](https://nvd.nist.gov/vuln/detail/CVE-2022-24778) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+## CVE details
+
+### CVE-2022-24778
+
+The imgcrypt library provides API exensions for containerd to support encrypted container images and implements the ctd-decoder command line tool for use by containerd to decrypt encrypted container images. The imgcrypt function `CheckAuthorization` is supposed to check whether the current used is authorized to access an encrypted image and prevent the user from running an image that another user previously decrypted on the same system. In versions prior to 1.1.4, a failure occurs when an image with a ManifestList is used and the architecture of the local host is not the first one in the ManifestList. Only the first architecture in the list was tested, which may not have its layers available locally since it could not be run on the host architecture. Therefore, the verdict on unavailable layers was that the image could be run anticipating that image run failure would occur later due to the layers not being available. However, this verdict to allow the image to run enabled other architectures in the ManifestList to run an image without providing keys if that image had previously been decrypted. A patch has been applied to imgcrypt 1.1.4. Workarounds may include usage of different namespaces for each remote user.
+
+-----
+Scanned versions: nixos-21.11: a62ce97f92b; nixos-unstable: ff9efb0724d.
+
+Cc @kalbasit
+Cc @mikroskeem
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168670
