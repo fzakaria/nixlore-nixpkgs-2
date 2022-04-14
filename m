@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests/nix-ld: fix invocation
-Date: Thu, 14 Apr 2022 10:41:26 +0000
-Message-ID: <168328.merged.1649932886@nixpkgs.nixlore.dev>
-In-Reply-To: <168328@nixpkgs.nixlore.dev>
-References: <168328@nixpkgs.nixlore.dev>
+Subject: Re: Some plugins for haskell-language-server 8.10.7 are missing
+Date: Thu, 14 Apr 2022 10:48:46 +0000
+Message-ID: <168064.c1099060422@nixpkgs.nixlore.dev>
+In-Reply-To: <168064@nixpkgs.nixlore.dev>
+References: <168064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168328
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168064#issuecomment-1099060422
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e9855f8acbe76fd74b7b38e66e6bcb0541784a8.
+I have also fixed [fourmolu](https://github.com/NixOS/nixpkgs/pull/168049/commits/82b4dabe8f9f54df50514db0375dd466c1a1fb6c).
