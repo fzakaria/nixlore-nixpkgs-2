@@ -1,20 +1,26 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_jetbrains.idea-{community,ultimate}:_2021.3.2_?= =?utf-8?q?=E2=86=92_2022.1?=
-Date: Thu, 14 Apr 2022 12:35:54 +0000
-Message-ID: <168382.c1099140277@nixpkgs.nixlore.dev>
-In-Reply-To: <168382@nixpkgs.nixlore.dev>
-References: <168382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: 27.2 -> 28.1
+Date: Thu, 14 Apr 2022 12:47:04 +0000
+Message-ID: <168076.c1099149758@nixpkgs.nixlore.dev>
+In-Reply-To: <168076@nixpkgs.nixlore.dev>
+References: <168076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168382#issuecomment-1099140277
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168076#issuecomment-1099149758
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I went on Repology and looked up how other distributions package 28.1:
+- Additional `nativecomp` package:
+  - [Arch Linux](https://archlinux.org/packages/extra/x86_64/emacs-nativecomp/)
+  - [Parabola](https://www.parabola.nu/packages/extra/x86_64/emacs-nativecomp/)
 
-  2 packages built:
-
-- jetbrains.idea-community
-- jetbrains.idea-ultimate
+- `nativecomp` not enabled:
+  - [Alpine Linux](https://git.alpinelinux.org/aports/commit/?id=887111c90ed3b96d749f719e630b7f9e9619c03d)
+  - [Solus](https://dev.getsol.us/source/emacs/browse/master/package.yml)
+  - [Gentoo](https://gitweb.gentoo.org/repo/gentoo.git/tree/app-editors/emacs/emacs-28.1.ebuild#n43) (USE flag is disabled by default)
+  - [FreeBSD](https://www.freshports.org/editors/emacs) (Look for `NATIVECOMP=off`)
+  
+I'm still a bit uncertain over that if we should enable it by default or not. I think having a separate package could be the safest bet for the time being.
