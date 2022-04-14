@@ -1,15 +1,24 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ipvych" <ipvych@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1-systemd: Add LVM2 support (+ test)
-Date: Thu, 14 Apr 2022 08:52:24 +0000
-Message-ID: <168302.merged.1649926344@nixpkgs.nixlore.dev>
-In-Reply-To: <168302@nixpkgs.nixlore.dev>
-References: <168302@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser crashes on file dialog
+Date: Thu, 14 Apr 2022 09:38:11 +0000
+Message-ID: <168484.c1098937528@nixpkgs.nixlore.dev>
+In-Reply-To: <168484@nixpkgs.nixlore.dev>
+References: <168484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168302
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168484#issuecomment-1098937528
+X-GitHub-Login: ipvych
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7392416a539344c3b3d19c7e6cb7f4e6f49f72aa.
+I wrapped qutebrowser with these variables like so:
+```nix
+(writeShellScriptBin "qutebrowser" ''
+        export GIO_EXTRA_MODULES='${dconf}/lib/gio/modules'
+        export GDK_PIXBUF_MODULE_FILE='${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache'
+        export XDG_DATA_DIRS='${gtk3}/share/gsettings-schemas/gtk+3-${gtk3.version}:${gsettings-desktop-schemas}/share/gsettings-schemas/gsettings-desktop-schemas-${gsettings-desktop-schemas.version}'
+        ${qutebrowser}/bin/qutebrowser "$@"
+      '')
+```
+And file picker shows up without crashes, thanks!
