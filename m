@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set ALSA_PLUGIN_DIR to mindustry
-Date: Thu, 14 Apr 2022 19:37:11 +0000
-Message-ID: <168004.merged.1649965031@nixpkgs.nixlore.dev>
-In-Reply-To: <168004@nixpkgs.nixlore.dev>
-References: <168004@nixpkgs.nixlore.dev>
+Subject: Re: Mindustry depends on non existing libs
+Date: Thu, 14 Apr 2022 19:40:51 +0000
+Message-ID: <167915.c1099562003@nixpkgs.nixlore.dev>
+In-Reply-To: <167915@nixpkgs.nixlore.dev>
+References: <167915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168004
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167915#issuecomment-1099562003
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0388bba624f3ab1db1a1a1fe5df323318db3c5c6.
+Fixed in #168004
