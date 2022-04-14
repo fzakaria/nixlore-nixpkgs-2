@@ -1,15 +1,19 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pomerium: 0.17.0 -> 0.17.1
-Date: Thu, 14 Apr 2022 21:26:16 +0000
-Message-ID: <168696.merged.1649971576@nixpkgs.nixlore.dev>
-In-Reply-To: <168696@nixpkgs.nixlore.dev>
-References: <168696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerc: added PREFIX to makeFlags
+Date: Thu, 14 Apr 2022 21:29:01 +0000
+Message-ID: <168647.c1099639474@nixpkgs.nixlore.dev>
+In-Reply-To: <168647@nixpkgs.nixlore.dev>
+References: <168647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168696
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168647#issuecomment-1099639474
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 447b0dd0ec775ef266e3d6ee0b8c06165ad52619.
+Result of `nixpkgs-review pr 168647` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- aerc
