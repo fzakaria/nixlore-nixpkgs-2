@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.25.0 -> 4.25.1, linux only
-Date: Thu, 14 Apr 2022 12:46:02 +0000
-Message-ID: <168628.merged.1649940362@nixpkgs.nixlore.dev>
-In-Reply-To: <168628@nixpkgs.nixlore.dev>
-References: <168628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2022-04-09 -> 2022-04-13
+Date: Thu, 14 Apr 2022 12:53:50 +0000
+Message-ID: <168604.merged.1649940830@nixpkgs.nixlore.dev>
+In-Reply-To: <168604@nixpkgs.nixlore.dev>
+References: <168604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168628
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168604
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0aee0a19dbd9312d37a15b358ff20e33b398d70d.
+Merged into master as e4ebcb1e13132fb38270d6869a38f0a64cea8da6.
