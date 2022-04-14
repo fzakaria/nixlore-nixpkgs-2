@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.sqlite-utils: 3.25.1 -> 3.26
-Date: Thu, 14 Apr 2022 18:38:43 +0000
-Message-ID: <168697.patch.affb14690618@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.sqlite-utils: add pythonImportsCheck
+Date: Thu, 14 Apr 2022 18:38:44 +0000
+Message-ID: <168697.patch.08bdeab5c0ff@nixpkgs.nixlore.dev>
 In-Reply-To: <168697@nixpkgs.nixlore.dev>
 References: <168697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168697/commits/affb14690618427ec173231a939a79047751e72f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168697/commits/08bdeab5c0ff1967f325e8b88367459ee6e50796
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlite-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sqlite-utils/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/sqlite-utils/default.nix b/pkgs/development/python-modules/sqlite-utils/default.nix
-index 5d96f8e1505c..ab31ac605346 100644
+index ab31ac605346..b3621802a097 100644
 --- a/pkgs/development/python-modules/sqlite-utils/default.nix
 +++ b/pkgs/development/python-modules/sqlite-utils/default.nix
-@@ -14,12 +14,12 @@
- 
+@@ -15,11 +15,13 @@
  buildPythonPackage rec {
    pname = "sqlite-utils";
--  version = "3.25.1";
-+  version = "3.26";
+   version = "3.26";
++  format = "setuptools";
++
    disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-32lfUJoTbkflztLU/BDhbHbuOkW66OGpHLuiyAKFy8k=";
-+    sha256 = "sha256-G2Fy9PEYtq0dIWhsgV4HZa5y+wLxcI3CYSgDL6ijkdo=";
+-    sha256 = "sha256-G2Fy9PEYtq0dIWhsgV4HZa5y+wLxcI3CYSgDL6ijkdo=";
++    hash = "sha256-G2Fy9PEYtq0dIWhsgV4HZa5y+wLxcI3CYSgDL6ijkdo=";
    };
  
    propagatedBuildInputs = [
+@@ -35,6 +37,10 @@ buildPythonPackage rec {
+     hypothesis
+   ];
+ 
++  pythonImportsCheck = [
++    "sqlite_utils"
++  ];
++
+   meta = with lib; {
+     description = "Python CLI utility and library for manipulating SQLite databases";
+     homepage = "https://github.com/simonw/sqlite-utils";
