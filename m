@@ -1,15 +1,34 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 113: pjsip-2.12: 2 advisories [9.8]
-Date: Thu, 14 Apr 2022 18:13:36 +0000
-Message-ID: <168679.c1099491642@nixpkgs.nixlore.dev>
-In-Reply-To: <168679@nixpkgs.nixlore.dev>
-References: <168679@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 113: podman-3.4.3: 1 advisory [7.5]
+Date: Thu, 14 Apr 2022 18:13:38 +0000
+Message-ID: <168680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168679#issuecomment-1099491642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168680
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #166684
+[search](https://search.nix.gsc.io/?q=podman&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=podman+in%3Apath&type=Code)
+
+* [ ] [CVE-2022-27649](https://nvd.nist.gov/vuln/detail/CVE-2022-27649) CVSSv3=7.5 (nixos-21.11)
+
+## CVE details
+
+### CVE-2022-27649
+
+A flaw was found in Podman, where containers were started incorrectly with non-empty default permissions. A vulnerability was found in Moby (Docker Engine), where containers were started incorrectly with non-empty inheritable Linux process capabilities. This flaw allows an attacker with access to programs with inheritable file capabilities to elevate those capabilities to the permitted set when execve(2) runs.
+
+-----
+Scanned versions: nixos-21.11: a62ce97f92b.
+
+Cc @adisbladis
+Cc @kalbasit
+Cc @marsam
+Cc @saschagrunert
+Cc @vdemeester
+Cc @zowoq
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168680
