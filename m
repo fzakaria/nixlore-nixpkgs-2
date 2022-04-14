@@ -1,32 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 113: jenkins-2.332.2: 1 advisory [7.5]
-Date: Thu, 14 Apr 2022 18:13:13 +0000
-Message-ID: <168671@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 113: libarchive-3.6.0: 1 advisory [9.1]
+Date: Thu, 14 Apr 2022 18:13:15 +0000
+Message-ID: <168672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168672
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=jenkins&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=jenkins+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libarchive&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libarchive+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0538](https://nvd.nist.gov/vuln/detail/CVE-2022-0538) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2022-26280](https://nvd.nist.gov/vuln/detail/CVE-2022-26280) CVSSv3=9.1 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-0538
+### CVE-2022-26280
 
-Jenkins 2.333 and earlier, LTS 2.319.2 and earlier defines custom XStream converters that have not been updated to apply the protections for the vulnerability CVE-2021-43859 and allow unconstrained resource usage.
+Libarchive v3.6.0 was discovered to contain an out-of-bounds read via the component zipx_lzma_alone_init.
 
 -----
 Scanned versions: nixos-unstable: ff9efb0724d.
 
-Cc @coreyoconnor
-Cc @earldouglas
-Cc @fpletz
-Cc @nequissimus
+Cc @jcumming
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/168671
+GitHub: https://github.com/NixOS/nixpkgs/issues/168672
