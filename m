@@ -1,27 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1-systemd: Add mdraid support (+ test)
-Date: Thu, 14 Apr 2022 10:40:04 +0000
-Message-ID: <168301.rc850318152@nixpkgs.nixlore.dev>
-In-Reply-To: <168301.rc849205706@nixpkgs.nixlore.dev>
-References: <168301@nixpkgs.nixlore.dev> <168301.rc849205706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests/nix-ld: fix invocation
+Date: Thu, 14 Apr 2022 10:41:26 +0000
+Message-ID: <168328.merged.1649932886@nixpkgs.nixlore.dev>
+In-Reply-To: <168328@nixpkgs.nixlore.dev>
+References: <168328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168301#discussion_r850318152
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168328
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-initrd-mdraid.nix b/nixos/tests/systemd-initrd-mdraid.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-mdraid.conf")
-> +    machine.succeed("sync")
-> +    machine.crash()
-> +    machine.wait_for_unit("multi-user.target")
-> +
-> +    # Ensure we have successfully booted from the RAID
-> +    assert "(initrd)" in machine.succeed("systemd-analyze")  # booted with systemd in stage 1
-> +    assert "/dev/md127 on / type ext4" in machine.succeed("mount")
-
-Done
+Merged into master as 3e9855f8acbe76fd74b7b38e66e6bcb0541784a8.
