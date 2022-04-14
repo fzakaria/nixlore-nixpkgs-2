@@ -1,41 +1,68 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant: 2022.4.3 -> 2022.4.4
-Date: Thu, 14 Apr 2022 21:07:51 +0000
-Message-ID: <168711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant: 2022.4.3 -> 2022.4.4
+Date: Thu, 14 Apr 2022 21:07:52 +0000
+Message-ID: <168711.patch.beb649f5d1e1@nixpkgs.nixlore.dev>
+In-Reply-To: <168711@nixpkgs.nixlore.dev>
+References: <168711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168711/commits/beb649f5d1e1de2f388ab4187ec193b0e3d6b81a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/home-assistant/core/releases/tag/2022.4.4
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168711
-base-commit: 7d6b9b7e4c83dc06534e3d3137318fa2f24daa6c
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ pkgs/servers/home-assistant/parse-requirements.py  | 1 +
+ 3 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 39e5c2b5c25a..7017331af86d 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
+ 
+ {
+-  version = "2022.4.3";
++  version = "2022.4.4";
+   components = {
+     "abode" = ps: with ps; [
+       abodepy
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 11834937ffa9..1ba54a3ef2ff 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -168,7 +168,7 @@ let
+   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
+ 
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2022.4.3";
++  hassVersion = "2022.4.4";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -186,7 +186,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    hash = "sha256-kubW0JhG9ervVHVl65YmD5jd/0oWenacAyfSP0EPmsU=";
++    hash = "sha256-NcFQjLNBGT0tNrlgkVLB3uFr9Yh4rc4HnLzALYvcrYA=";
+   };
+ 
+   # leave this in, so users don't have to constantly update their downstream patch handling
+diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
+index 80974ff0e70c..28d8331cfe43 100755
+--- a/pkgs/servers/home-assistant/parse-requirements.py
++++ b/pkgs/servers/home-assistant/parse-requirements.py
+@@ -37,6 +37,7 @@ PKG_SET = "home-assistant.python.pkgs"
+ # If some requirements are matched by multiple or no Python packages, the
+ # following can be used to choose the correct one
+ PKG_PREFERENCES = {
++    "ha-av": "av",
+     "youtube_dl": "youtube-dl-light",
+     "tensorflow": "tensorflow",
+     "fiblary3": "fiblary3-fork", # https://github.com/home-assistant/core/issues/66466
