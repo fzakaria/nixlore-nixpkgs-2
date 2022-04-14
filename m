@@ -1,58 +1,41 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boost: fix taxonomy mistake, account taxonomy change in v1.78
-Date: Thu, 14 Apr 2022 01:45:47 +0000
-Message-ID: <168573.patch.5952698e53b4@nixpkgs.nixlore.dev>
-In-Reply-To: <168573@nixpkgs.nixlore.dev>
-References: <168573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aerc: 0.7.1 -> 0.9.0
+Date: Thu, 14 Apr 2022 02:28:23 +0000
+Message-ID: <168574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168573/commits/5952698e53b489a2e92e5b87b765a1577678ed90
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168574
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit makes two changes:
+###### Description of changes
 
-1. Boost changed its taxonomy for architecture names between the 1.77 and
-   1.78 releases, in this commit:
+Reference: https://github.com/NixOS/nixpkgs/pull/161665
 
-   https://github.com/boostorg/context/commit/6edc8184a7136de4603a6f903d9b9b864ca9cf57
+###### Things done
 
-2. During the review of #161162 I [was asked about][1] the source of
-   the [mips64-context.patch][2] that I had included in the original
-   version of the PR.  I searched through the boost-context revision
-   history and found [a nearly identical patch][3], which I
-   substituted in the final, merged version of the PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-   As it turns out, my [mips64-context.patch][2] was an earlier
-   revision of what was eventually accepted to boost-context.  The
-   only difference between the two patches is the name they use:
-   mips64 vs mips1.
-
-   When switching to the accepted version of the boost patch, I should
-   have also updated libraries/boost/generic.nix to change mips64 to
-   mips1.  This commit does that.
-
-[1]: https://github.com/NixOS/nixpkgs/pull/161162#discussion_r847903087
-[2]: https://raw.githubusercontent.com/a-m-joseph/nixpkgs/1ca5025945470ce96408552b9117674b12efaf04/pkgs/development/libraries/boost/mips64-context.patch
-[3]: https://github.com/boostorg/context/commit/e3f744a1862164062d579d1972272d67bdaa9c39.patch
 ---
- pkgs/development/libraries/boost/generic.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 12fbf13fa9a0..1881f06aa4af 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -84,7 +84,9 @@ let
-     # TODO: make this unconditional
-   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "address-model=${toString stdenv.hostPlatform.parsed.cpu.bits}"
--    "architecture=${if stdenv.hostPlatform.isMips64 then "mips64" else toString stdenv.hostPlatform.parsed.cpu.family}"
-+    "architecture=${if stdenv.hostPlatform.isMips64
-+                    then if versionOlder version "1.78" then "mips1" else "mips"
-+                    else toString stdenv.hostPlatform.parsed.cpu.family}"
-     "binary-format=${toString stdenv.hostPlatform.parsed.kernel.execFormat.name}"
-     "target-os=${toString stdenv.hostPlatform.parsed.kernel.name}"
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/168574
+base-commit: dfc7a3980383e1d55b106118eb768648d234e9e6
