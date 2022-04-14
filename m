@@ -1,15 +1,25 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squeezelite: 1.9.6.1196 -> 1.9.8.1344
-Date: Sun, 13 Mar 2022 13:08:53 +0000
-Message-ID: <112517.merged.1647176933@nixpkgs.nixlore.dev>
-In-Reply-To: <112517@nixpkgs.nixlore.dev>
-References: <112517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-abrmd: 2.3.3 -> 2.4.0
+Date: Thu, 14 Apr 2022 15:59:04 +0000
+Message-ID: <112538.c1099335767@nixpkgs.nixlore.dev>
+In-Reply-To: <112538@nixpkgs.nixlore.dev>
+References: <112538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112517
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112538#issuecomment-1099335767
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d853dc52d87692619412a074846144262d6a48b3.
+```
+error: undefined variable 'gnome3'
+
+       at /home/lass/.cache/nixpkgs-review/pr-112538/build.nix:7:9:
+
+            6|         gnome-firmware-updater
+            7|         gnome3."gnome-software"
+             |         ^
+            8|         libsForQt5."discover"
+(use '--show-trace' to show detailed location information)
+```
