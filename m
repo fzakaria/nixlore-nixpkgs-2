@@ -1,12 +1,12 @@
 From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] liquibase: add support for Amazon Redshift
-Date: Sun, 10 Apr 2022 17:55:35 +0000
-Message-ID: <150966.c1094336875@nixpkgs.nixlore.dev>
+Date: Thu, 14 Apr 2022 07:38:12 +0000
+Message-ID: <150966.c1098802765@nixpkgs.nixlore.dev>
 In-Reply-To: <150966@nixpkgs.nixlore.dev>
 References: <150966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150966#issuecomment-1094336875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150966#issuecomment-1098802765
 X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
