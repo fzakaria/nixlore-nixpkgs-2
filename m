@@ -1,30 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 113: pomerium-0.17.0: 1 advisory [9.1]
-Date: Thu, 14 Apr 2022 18:13:40 +0000
-Message-ID: <168681@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 113: qemu-6.1.1: 1 advisory [8.8]
+Date: Thu, 14 Apr 2022 18:13:42 +0000
+Message-ID: <168682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168682
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=pomerium&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pomerium+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=qemu&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qemu+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-24797](https://nvd.nist.gov/vuln/detail/CVE-2022-24797) CVSSv3=9.1 (nixos-unstable)
+* [ ] [CVE-2022-1050](https://nvd.nist.gov/vuln/detail/CVE-2022-1050) CVSSv3=8.8 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-24797
+### CVE-2022-1050
 
-Pomerium is an identity-aware access proxy. In distributed service mode, Pomerium's Authenticate service exposes pprof debug and prometheus metrics handlers to untrusted traffic. This can leak potentially sensitive environmental information or lead to limited denial of service conditions. This issue is patched in version v0.17.1 Workarounds: Block access to `/debug` and `/metrics` paths on the authenticate service. This can be done with any L7 proxy, including Pomerium's own proxy service.
+Guest driver might execute HW commands when shared buffers are not yet allocated, potentially leading to a use-after-free condition.
 
 -----
-Scanned versions: nixos-unstable: ff9efb0724d.
+Scanned versions: nixos-21.11: a62ce97f92b.
 
-Cc @kalbasit
-Cc @lukegb
+Cc @alyssais
+Cc @edolstra
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/168681
+GitHub: https://github.com/NixOS/nixpkgs/issues/168682
