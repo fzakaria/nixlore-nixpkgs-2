@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
-Date: Thu, 14 Apr 2022 16:35:06 +0000
-Message-ID: <168413.c1099383965@nixpkgs.nixlore.dev>
-In-Reply-To: <168413@nixpkgs.nixlore.dev>
-References: <168413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasilibc: unstable-2021-09-23 -> unstable-2022-04-12
+Date: Thu, 14 Apr 2022 16:57:07 +0000
+Message-ID: <168516.c1099405932@nixpkgs.nixlore.dev>
+In-Reply-To: <168516@nixpkgs.nixlore.dev>
+References: <168516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#issuecomment-1099383965
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168516#issuecomment-1099405932
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ofborg eval
-
-So apparently the earlier ofborg failure was some kind of glitch in the matrix.  Nothing was pushed to this PR between the original ofborg failure and the eval above, which succeeded on all checks.
+Side effect of multiple outputs, I assume? I'll keep on investigating.
