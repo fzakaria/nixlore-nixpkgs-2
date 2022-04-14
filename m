@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ethminer: only pull in cudatoolkit when needed
-Date: Mon, 04 Apr 2022 17:18:04 +0000
-Message-ID: <150446.c1087812798@nixpkgs.nixlore.dev>
-In-Reply-To: <150446@nixpkgs.nixlore.dev>
-References: <150446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groonga: 11.0.9 -> 11.1.0
+Date: Thu, 14 Apr 2022 16:30:55 +0000
+Message-ID: <150091.merged.1649953855@nixpkgs.nixlore.dev>
+In-Reply-To: <150091@nixpkgs.nixlore.dev>
+References: <150091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150446#issuecomment-1087812798
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150091
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #167207 for `release-21.11`.
+Merged into master as fec97e511e2db44a7ef699bdcd5883e3653514d9.
