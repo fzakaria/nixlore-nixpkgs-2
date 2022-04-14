@@ -1,39 +1,91 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] elisp updates
-Date: Thu, 14 Apr 2022 14:02:15 +0000
-Message-ID: <168638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] emacs.pkgs.cedet: remove
+Date: Thu, 14 Apr 2022 14:02:16 +0000
+Message-ID: <168638.patch.1f29a38fd294@nixpkgs.nixlore.dev>
+In-Reply-To: <168638@nixpkgs.nixlore.dev>
+References: <168638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168638/commits/1f29a38fd2941967bb78d33b0a5f22e056de0760
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Broken and no hope to be resurrected.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168638
-base-commit: c0cd99801e1533b79dcd817f02b01359a9b598c3
+ .../emacs/elisp-packages/cedet/default.nix    | 52 -------------------
+ .../emacs/elisp-packages/manual-packages.nix  |  1 -
+ 2 files changed, 53 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs/elisp-packages/cedet/default.nix
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/cedet/default.nix b/pkgs/applications/editors/emacs/elisp-packages/cedet/default.nix
+deleted file mode 100644
+index 31106654ae6c..000000000000
+--- a/pkgs/applications/editors/emacs/elisp-packages/cedet/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ lib, fetchurl, stdenv, emacs, python }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "cedet";
+-  version = "1.1";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/cedet/cedet-${version}.tar.gz";
+-    sha256 = "0p2bwlpwwa019axvgj09xkxbr53j0pq23d46s4la9jfhl47nbh22";
+-  };
+-
+-  buildInputs = [ emacs python ];
+-
+-  doCheck = true;
+-  checkPhase = "make utest";
+-
+-  installPhase = ''
+-    mkdir -p "$out/share/emacs/site-lisp"
+-    cp -v */*.el */*/*.el */*.elc */*/*.elc "$out/share/emacs/site-lisp"
+-    chmod a-x "$out/share/emacs/site-lisp/"*
+-
+-    mkdir -p "$out/share/info"
+-    cp -v */*.info* */*/*.info* "$out/share/info"
+-  '';
+-
+-  meta = {
+-    description = "CEDET, a Collection of Emacs Development Environment Tools";
+-
+-    longDescription = ''
+-      CEDET is a collection of tools written with the end goal of
+-      creating an advanced development environment in Emacs.
+-
+-      Emacs already is a great environment for writing software, but
+-      there are additional areas that need improvement.  Many new
+-      ideas for integrated environments have been developed in newer
+-      products, such as JBuilder, Eclipse, or KDevelop.  CEDET is a
+-      project which brings together several different tools needed to
+-      implement advanced features.
+-
+-      CEDET includes EIEIO (Enhanced Implementation of Emacs
+-      Interpreted Objects), Semantic, SRecode, Speedbar, EDE (Emacs
+-      Development Environment), and COGRE (COnnected GRaph Editor).
+-    '';
+-
+-    license = lib.licenses.gpl2Plus;
+-
+-    homepage = "http://cedet.sourceforge.net/";
+-
+-    # Fails with `semantic-idle.el:42:1:Error: Invalid function: class-p`
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index a27135032e18..f289d3d82efc 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -234,7 +234,6 @@
+   youtube-dl = callPackage ./youtube-dl { };
+ 
+   # From old emacsPackages (pre emacsPackagesNg)
+-  cedet = callPackage ./cedet { };
+   cedille = callPackage ./cedille { cedille = pkgs.cedille; };
+   color-theme-solarized = callPackage ./color-theme-solarized { };
+   session-management-for-emacs = callPackage ./session-management-for-emacs { };
