@@ -1,112 +1,89 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.qiskit-terra: 0.19.2 -> 0.20.0
-Date: Thu, 14 Apr 2022 20:49:44 +0000
-Message-ID: <168708.patch.1b1204bc4911@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.qiskit-aer: 0.10.3 -> 0.10.4
+Date: Thu, 14 Apr 2022 20:49:45 +0000
+Message-ID: <168708.patch.c519bc33e89f@nixpkgs.nixlore.dev>
 In-Reply-To: <168708@nixpkgs.nixlore.dev>
 References: <168708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168708/commits/1b1204bc49114b80d4573c421bc4bfd677275ea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168708/commits/c519bc33e89fad4b97685725760dfd26f7f8f96b
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-terra/default.nix   | 34 +++++++++++--------
- 1 file changed, 20 insertions(+), 14 deletions(-)
+ .../python-modules/qiskit-aer/default.nix       | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-terra/default.nix b/pkgs/development/python-modules/qiskit-terra/default.nix
-index 1a5aa516c52d..8289e3e24ec2 100644
---- a/pkgs/development/python-modules/qiskit-terra/default.nix
-+++ b/pkgs/development/python-modules/qiskit-terra/default.nix
-@@ -2,8 +2,8 @@
- , pythonOlder
- , buildPythonPackage
- , fetchFromGitHub
-+, rustPlatform
-   # Python requirements
--, cython
- , dill
- , numpy
- , networkx
-@@ -14,6 +14,7 @@
- , retworkx
- , scipy
- , scikit-quant ? null
-+, setuptools-rust
- , stevedore
- , symengine
- , sympy
-@@ -54,18 +55,24 @@ in
+diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
+index d7b195f1debf..7fb67c5449bd 100644
+--- a/pkgs/development/python-modules/qiskit-aer/default.nix
++++ b/pkgs/development/python-modules/qiskit-aer/default.nix
+@@ -30,7 +30,7 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-terra";
--  version = "0.19.2";
-+  version = "0.20.0";
+   pname = "qiskit-aer";
+-  version = "0.10.3";
++  version = "0.10.4";
+   format = "pyproject";
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "qiskit";
-     repo = pname;
+   disabled = pythonOlder "3.6";
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     owner = "Qiskit";
+     repo = "qiskit-aer";
      rev = version;
--    sha256 = "sha256-P2QTdt1H9I5T/ONNoo7XEVnoHweOdq3p2NH3l3/yAn4=";
-+    sha256 = "sha256-/t87IgazpJlfd8NT2Pkn5b6/Ut104DcJEFCubQ/bBiw=";
+-    sha256 = "sha256-COvJCj18qRNQJUXKrtlYJQGLjna44IgtNZeNVJJaIHg=";
++    sha256 = "sha256-mf+Pgw/daFkt1bvqSeYzlO/Sd2F2MtwZcLr+h1u+eb0=";
    };
  
--  nativeBuildInputs = [ cython ];
-+  nativeBuildInputs = [ setuptools-rust ] ++ (with rustPlatform; [ rust.rustc rust.cargo cargoSetupHook ]);
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    sha256 = "sha256-tNiBXn32g1PTuTmKNXSac+4PLSc1Ao9n+oAMfvVYR30=";
-+  };
+   postPatch = ''
+@@ -55,15 +55,14 @@ buildPythonPackage rec {
+     cmake
+     ninja
+     scikit-build
+-    pybind11
+   ];
  
-   propagatedBuildInputs = [
-     dill
-@@ -96,7 +103,7 @@ buildPythonPackage rec {
+   buildInputs = [
+     blas
+     catch2
++    nlohmann_json
+     fmt
+     muparserx
+-    nlohmann_json
+     spdlog
+   ];
  
+@@ -71,6 +70,7 @@ buildPythonPackage rec {
+     cvxpy
+     cython  # generates some cython files at runtime that need to be cython-ized
+     numpy
++    pybind11
+   ];
+ 
+   preBuild = ''
+@@ -80,19 +80,18 @@ buildPythonPackage rec {
+   dontUseCmakeConfigure = true;
+ 
+   # *** Testing ***
+-
    pythonImportsCheck = [
-     "qiskit"
--    "qiskit.transpiler.passes.routing.cython.stochastic_swap.swap_trial"
-+    "qiskit.pulse"
+     "qiskit.providers.aer"
+     "qiskit.providers.aer.backends.qasm_simulator"
+     "qiskit.providers.aer.backends.controller_wrappers" # Checks C++ files built correctly. Only exists if built & moved to output
    ];
- 
-   disabledTestPaths = [
-@@ -109,7 +116,10 @@ buildPythonPackage rec {
-   ];
-   pytestFlagsArray = [ "--durations=10" ];
+-  # Slow tests
    disabledTests = [
--    "TestUnitarySynthesisPlugin" # uses unittest mocks for transpiler.run(), seems incompatible somehow w/ pytest infrastructure
-+    "TestUnitarySynthesisPlugin" # use unittest mocks for transpiler.run(), seems incompatible somehow w/ pytest infrastructure
-+    # matplotlib tests seems to fail non-deterministically
-+    "TestMatplotlibDrawer"
-+    "TestGraphMatplotlibDrawer"
-     "test_copy" # assertNotIn doesn't seem to work as expected w/ pytest vs unittest
+-    "test_snapshot" # TODO: these ~30 tests fail on setup due to pytest fixture issues?
+-    "test_initialize_2" # TODO: simulations appear incorrect, off by >10%.
+-    # These tests fail on cvxpy >= 1.1.15
++    # these tests don't work with cvxpy >= 1.1.15
+     "test_clifford"
+     "test_approx_random"
++    "test_snapshot" # TODO: these ~30 tests fail on setup due to pytest fixture issues?
++    "test_initialize_2" # TODO: simulations appear incorrect, off by >10%.
++    "test_pauli_error_2q_gate_from_string_1qonly"
  
-     # Flaky tests
-@@ -153,18 +163,14 @@ buildPythonPackage rec {
-     "test_two_qubit_weyl_decomposition_ab0"
-     "test_sample_counts_memory_superposition"
-     "test_piecewise_polynomial_function"
--    "test_vqe_qasm"
-     "test_piecewise_chebyshev_mutability"
-     "test_bit_conditional_no_cregbundle"
-     "test_gradient_wrapper2"
-     "test_two_qubit_weyl_decomposition_abmb"
-     "test_two_qubit_weyl_decomposition_abb"
--    "test_two_qubit_weyl_decomposition_aac"
--    "test_aqc"
--    "test_gradient"
--    "test_piecewise_polynomial_rotations_mutability"
--    "test_confidence_intervals_1"
--    "test_trotter_from_bound"
-+    "test_vqe_qasm"
-+    "test_dag_from_networkx"
-+    "test_defaults_to_dict_46"
-   ];
- 
-   # Moves tests to $PACKAGEDIR/test. They can't be run from /build because of finding
+     # these fail for some builds. Haven't been able to reproduce error locally.
+     "test_kraus_gate_noise"
