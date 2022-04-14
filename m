@@ -1,39 +1,68 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kmein@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] SIL fonts
-Date: Thu, 14 Apr 2022 20:12:17 +0000
-Message-ID: <168702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] annapurna-sil: init at 1.204
+Date: Thu, 14 Apr 2022 20:12:18 +0000
+Message-ID: <168702.patch.37ddaf76f5db@nixpkgs.nixlore.dev>
+In-Reply-To: <168702@nixpkgs.nixlore.dev>
+References: <168702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168702/commits/37ddaf76f5dbd2e8f0aee19ddf8486cbd5787926
 X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168702
-base-commit: 2044ed46991ab8df81a1c18094affeb77197695d
+ pkgs/data/fonts/annapurna-sil/default.nix | 29 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/data/fonts/annapurna-sil/default.nix
+
+diff --git a/pkgs/data/fonts/annapurna-sil/default.nix b/pkgs/data/fonts/annapurna-sil/default.nix
+new file mode 100644
+index 000000000000..f14602eccf24
+--- /dev/null
++++ b/pkgs/data/fonts/annapurna-sil/default.nix
+@@ -0,0 +1,29 @@
++{ lib, fetchzip }:
++
++let
++  version = "1.204";
++in
++  fetchzip rec {
++    name = "annapurna-sil-${version}";
++
++    url = "https://software.sil.org/downloads/r/annapurna/AnnapurnaSIL-${version}.zip";
++
++    postFetch = ''
++      mkdir -p $out/share/{doc,fonts}
++      unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
++      unzip -j $downloadedFile \*OFL.txt \*OFL-FAQ.txt \*README.txt \*FONTLOG.txt -d "$out/share/doc/${name}"
++    '';
++
++    sha256 = "sha256-kVeP9ZX8H+Wn6jzmH1UQvUKY6vJjadMTdEusS7LodFM=";
++
++    meta = with lib; {
++      homepage = "https://software.sil.org/annapurna";
++      description = "Unicode-based font family with broad support for writing systems that use the Devanagari script";
++      longDescription = ''
++        Annapurna SIL is a Unicode-based font family with broad support for writing systems that use the Devanagari script. Inspired by traditional calligraphic forms, the design is intended to be highly readable, reasonably compact, and visually attractive.
++      '';
++      license = licenses.ofl;
++      platforms = platforms.all;
++      maintainers = [ maintainers.kmein ];
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f232122938e6..9fd4a1a5860b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23588,6 +23588,8 @@ with pkgs;
+   ankacoder = callPackage ../data/fonts/ankacoder { };
+   ankacoder-condensed = callPackage ../data/fonts/ankacoder/condensed.nix { };
+ 
++  annapurna-sil = callPackage ../data/fonts/annapurna-sil { };
++
+   anonymousPro = callPackage ../data/fonts/anonymous-pro { };
+ 
+   ant-theme = callPackage ../data/themes/ant-theme/ant.nix { };
