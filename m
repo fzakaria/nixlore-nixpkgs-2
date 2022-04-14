@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple python-based applications broke on nixos-unstable within the past two weeks.
-Date: Thu, 14 Apr 2022 13:44:38 +0000
-Message-ID: <168504.c1099202874@nixpkgs.nixlore.dev>
-In-Reply-To: <168504@nixpkgs.nixlore.dev>
-References: <168504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stage-1-systemd: Implement and test hibernation
+Date: Thu, 14 Apr 2022 13:46:34 +0000
+Message-ID: <168477.rc850462543@nixpkgs.nixlore.dev>
+In-Reply-To: <168477.rc849417090@nixpkgs.nixlore.dev>
+References: <168477@nixpkgs.nixlore.dev> <168477.rc849417090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168504#issuecomment-1099202874
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168477#discussion_r850462543
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @SuperSandro2000 about tauon.
+> diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
+> @@ -29,6 +30,11 @@ let
+>        "/".device = "/dev/vda2";
+>      };
+>      swapDevices = mkOverride 0 [ { device = "/dev/vda1"; } ];
+> +    boot.resumeDevice = mkIf systemdStage1 "/dev/vda1";
+
+We probably need some kind of message though. As is, enabling `initrd.systemd.enable` will silently disable hibernation if you don't have `resumeDevice` explicitly set.
