@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nyxt-2.2.3: ERROR **: 00:27:46.959: Unable to configure xdg-desktop-portal access in the WebKit sandbox: GApplication is required.
-Date: Wed, 13 Apr 2022 13:39:12 +0000
-Message-ID: <158005.c1098063578@nixpkgs.nixlore.dev>
-In-Reply-To: <158005@nixpkgs.nixlore.dev>
-References: <158005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.trytond: 6.2.3 -> 6.2.4
+Date: Thu, 14 Apr 2022 16:40:14 +0000
+Message-ID: <157826.c1099388212@nixpkgs.nixlore.dev>
+In-Reply-To: <157826@nixpkgs.nixlore.dev>
+References: <157826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158005#issuecomment-1098063578
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157826#issuecomment-1099388212
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann Thanks for the reply. I tested 2.2.3, 2.2.4 and the [newest commit](https://github.com/atlas-engineer/nyxt/commit/214d3cd4ca5a82ebb57d4f47982f7301c75a112c) in master. All of them works without disabling sandbox. It may not be related to this commit https://github.com/atlas-engineer/nyxt/commit/48ac0d8727f1ca1428188a1ab2c05b7be5f6cc51
+merge conflict
