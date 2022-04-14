@@ -1,36 +1,37 @@
 From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vivaldi: 5.1.2567.73-1 -> 5.2.2623.39-1
-Date: Thu, 14 Apr 2022 06:14:31 +0000
-Message-ID: <168591.patch.20f9d3e2ca5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vivaldi-ffmepg-codecs: 97.0.4692.71 -> 101.0.4951.15
+Date: Thu, 14 Apr 2022 06:14:32 +0000
+Message-ID: <168591.patch.db6e8b7538b6@nixpkgs.nixlore.dev>
 In-Reply-To: <168591@nixpkgs.nixlore.dev>
 References: <168591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168591/commits/20f9d3e2ca5bf4d45396d2b3ed5dfc2bd275b330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168591/commits/db6e8b7538b6330d6aaa1c2fe437e2a1d0ca9ad9
 X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/vivaldi/ffmpeg-codecs.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index 30d719593e83..87be80bda8ce 100644
---- a/pkgs/applications/networking/browsers/vivaldi/default.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -20,11 +20,11 @@ let
-   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
- in stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "5.1.2567.73-1";
-+  version = "5.2.2623.39-1";
+diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
+index 461fd0050cf1..c550c8cea25a 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "chromium-codecs-ffmpeg-extra";
+-  version = "97.0.4692.71";
++  version = "101.0.4951.15";
  
    src = fetchurl {
-     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}_amd64.deb";
--    sha256 = "04jzhipn4ip7x3zdwmfnp6w0qc2y1qdfy5w3qyy0r114jz9s9i7g";
-+    sha256 = "1dd44b109gdbjqcbf5rhvgyiqb6qi8vpimsh5fb359dmnqfan1hk";
+-    url = "https://launchpadlibrarian.net/579085093/${pname}_${version}-0ubuntu0.18.04.1_amd64.deb";
+-    sha256 = "sha256-YUv1D8U776NJBRPvYJigG7gyH9zd19FbnjAvIEhfYpA=";
++    url = "https://launchpadlibrarian.net/594594495/${pname}_${version}-0ubuntu0.18.04.1_amd64.deb";
++    sha256 = "sha256-aelr/jODmgyVunSFFn6W+QHEmSWJeWzU4SaS5rjHli4=";
    };
  
-   unpackPhase = ''
+   buildInputs = [ dpkg ];
