@@ -1,15 +1,17 @@
-From: "l3gacyb3ta" <l3gacyb3ta@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] gay: init at 1.2.8
-Date: Tue, 18 Jan 2022 20:37:12 +0000
-Message-ID: <134375.c1015814039@nixpkgs.nixlore.dev>
-In-Reply-To: <134375@nixpkgs.nixlore.dev>
-References: <134375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluej: fix gsettings schemas
+Date: Thu, 14 Apr 2022 08:41:52 +0000
+Message-ID: <134523.r941972693@nixpkgs.nixlore.dev>
+In-Reply-To: <134523@nixpkgs.nixlore.dev>
+References: <134523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134375#issuecomment-1015814039
-X-GitHub-Login: l3gacyb3ta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134523#pullrequestreview-941972693
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not on nix atm, so I really cant test this without a lot of work.
+Approved.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
