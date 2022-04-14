@@ -1,15 +1,18 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasilibc: unstable-2021-09-23 -> unstable-2022-04-12
-Date: Thu, 14 Apr 2022 17:17:12 +0000
-Message-ID: <168516.c1099431526@nixpkgs.nixlore.dev>
-In-Reply-To: <168516@nixpkgs.nixlore.dev>
-References: <168516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: bumps (April 2022)
+Date: Thu, 14 Apr 2022 17:29:02 +0000
+Message-ID: <168514.r942585697@nixpkgs.nixlore.dev>
+In-Reply-To: <168514@nixpkgs.nixlore.dev>
+References: <168514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168516#issuecomment-1099431526
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168514#pullrequestreview-942585697
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I kicked off a build, it got to building Firefox at last, waiting and seeing what happens next.
+https://www.php.net/ChangeLog-8.php#8.1.5
+https://www.php.net/ChangeLog-7.php#7.4.29
+
+Weirdly, there does not seem to be changelog fro 8.0.18.
