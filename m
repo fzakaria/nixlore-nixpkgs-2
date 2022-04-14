@@ -1,15 +1,42 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 113: deno-1.19.1: 1 advisory [10.0]
-Date: Thu, 14 Apr 2022 18:15:46 +0000
-Message-ID: <168661.c1099494906@nixpkgs.nixlore.dev>
-In-Reply-To: <168661@nixpkgs.nixlore.dev>
-References: <168661@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 113: radare2-5.6.2: 3 advisories [7.5]
+Date: Thu, 14 Apr 2022 18:18:49 +0000
+Message-ID: <168685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168661#issuecomment-1099494906
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168685
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#167500 in master atm
+[search](https://search.nix.gsc.io/?q=radare2&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=radare2+in%3Apath&type=Code)
+
+* [ ] [CVE-2022-1061](https://nvd.nist.gov/vuln/detail/CVE-2022-1061) CVSSv3=7.5 (nixos-21.11)
+* [ ] [CVE-2022-1207](https://nvd.nist.gov/vuln/detail/CVE-2022-1207) CVSSv3=6.6 (nixos-21.11)
+* [ ] [CVE-2022-1052](https://nvd.nist.gov/vuln/detail/CVE-2022-1052) CVSSv3=5.5 (nixos-21.11)
+
+## CVE details
+
+### CVE-2022-1061
+
+Heap Buffer Overflow in parseDragons in GitHub repository radareorg/radare2 prior to 5.6.8.
+
+### CVE-2022-1207
+
+Out-of-bounds read in GitHub repository radareorg/radare2 prior to 5.6.8. This vulnerability allows attackers to read sensitive information from outside the allocated buffer boundary.
+
+### CVE-2022-1052
+
+Heap Buffer Overflow in iterate_chained_fixups in GitHub repository radareorg/radare2 prior to 5.6.6.
+
+-----
+Scanned versions: nixos-21.11: a62ce97f92b.
+
+Cc @7c6f434c
+Cc @arkivm
+Cc @makefu
+Cc @mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168685
