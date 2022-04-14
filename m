@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.35.2 -> 2.35.3
-Date: Thu, 14 Apr 2022 08:49:16 +0000
-Message-ID: <168581.c1098873253@nixpkgs.nixlore.dev>
-In-Reply-To: <168581@nixpkgs.nixlore.dev>
-References: <168581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nomachine-client: 7.8.2 -> 7.9.2
+Date: Thu, 14 Apr 2022 08:50:43 +0000
+Message-ID: <168602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168581#issuecomment-1098873253
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168602
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Bot-based backport to `release-21.11`, triggered by a label in #168459.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168602
+base-commit: 0e9ea4f35f01a2a6786e14a6a00b37cf9619920f
