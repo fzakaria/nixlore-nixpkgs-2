@@ -1,34 +1,59 @@
-From: "Bouke van der Bijl" <i@bou.ke>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] why3: use why3.version in withProvers
-Date: Thu, 14 Apr 2022 15:21:53 +0000
-Message-ID: <168643.patch.b133ed52d89d@nixpkgs.nixlore.dev>
-In-Reply-To: <168643@nixpkgs.nixlore.dev>
-References: <168643@nixpkgs.nixlore.dev>
+Subject: why3: withProvers doesn't configure correctly
+Date: Thu, 14 Apr 2022 15:33:02 +0000
+Message-ID: <168644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168643/commits/b133ed52d89dd927ccee17f61ca7c7468baa7345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168644
 X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was getting an error that 'name' was not defined, which was being
-caused by pname being passed in without a version.
+### Describe the bug
 
-Using the version of the why3 package resolves this.
+When using `why3.withProvers [ z3 alt-ergo ]` I'd expect `why3 --list` to show Z3 and Alt-Ergo.
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+(make sure https://github.com/NixOS/nixpkgs/pull/168643 is merged or check out my branch)
+
+1. `rm -f ~/.why3.conf`
+2. `nix build --impure --expr 'with import <nixpkgs> {}; why3.withProvers [ z3 alt-ergo ]'`
+3. `result/bin/why3 --list-provers`
+```
+Known provers:
+```
+### Expected behavior
+
+I'd expect `Z3` and `Alt-Ergo` to be listed.
+
+### Solution
+
+The `withProvers` derivation does `--extra-config`: https://github.com/NixOS/nixpkgs/blob/cb80b946a4eecc7f3ed59c3cceb5ef6cb23c7d86/pkgs/applications/science/logic/why3/with-provers.nix#L30
+
+It should do `--config` instead to overwrite the config completely.
+
+### Notify maintainers
+
+@thoughtpolice @vbgl
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.3.0, macOS 12.2.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(bouke): `"darwin, nixpkgs"`
+ - channels(root): `""`
+ - nixpkgs: `/Users/bouke/.nix-defexpr/channels/nixpkgs`
+
+```
+
 ---
- pkgs/applications/science/logic/why3/with-provers.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/science/logic/why3/with-provers.nix b/pkgs/applications/science/logic/why3/with-provers.nix
-index ae0acb1e525c..fe302ed95943 100644
---- a/pkgs/applications/science/logic/why3/with-provers.nix
-+++ b/pkgs/applications/science/logic/why3/with-provers.nix
-@@ -13,6 +13,7 @@ let configAwkScript = runCommand "why3-conf.awk" { inherit provers; }
- in
- stdenv.mkDerivation {
-   pname = "${why3.pname}-with-provers";
-+  version = why3.version;
- 
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ why3 ] ++ provers;
+GitHub: https://github.com/NixOS/nixpkgs/issues/168644
