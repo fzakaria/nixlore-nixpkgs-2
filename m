@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/stage-1-systemd: Implement and test hibernation
-Date: Thu, 14 Apr 2022 08:15:28 +0000
-Message-ID: <168477.merged.1649924128@nixpkgs.nixlore.dev>
-In-Reply-To: <168477@nixpkgs.nixlore.dev>
-References: <168477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: 10 -> 11 on x86-64_darwin
+Date: Thu, 14 Apr 2022 08:26:37 +0000
+Message-ID: <168093.merged.1649924797@nixpkgs.nixlore.dev>
+In-Reply-To: <168093@nixpkgs.nixlore.dev>
+References: <168093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168477
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168093
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb1624c130ab1e97e1b39a5e9bf71f9483e800ac.
+Merged into staging as 003eb485832e855468092376ca47a31152fadd87.
