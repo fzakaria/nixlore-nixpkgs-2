@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add KACST TrueType Arabic fonts
-Date: Thu, 14 Apr 2022 12:40:30 +0000
-Message-ID: <166166.r942225312@nixpkgs.nixlore.dev>
-In-Reply-To: <166166@nixpkgs.nixlore.dev>
-References: <166166@nixpkgs.nixlore.dev>
+Subject: Re: omnisharp can't find libhostfxr.so
+Date: Thu, 14 Apr 2022 12:41:57 +0000
+Message-ID: <166543.c1099145462@nixpkgs.nixlore.dev>
+In-Reply-To: <166543@nixpkgs.nixlore.dev>
+References: <166543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166166#pullrequestreview-942225312
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166543#issuecomment-1099145462
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Omnisharp has been updated to v1.38.2 (on master, at least), does this error still occur?
