@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.awsiotpythonsdk: 1.5.1 -> 1.5.2
-Date: Thu, 14 Apr 2022 12:00:57 +0000
-Message-ID: <168627.patch.fac61105f174@nixpkgs.nixlore.dev>
-In-Reply-To: <168627@nixpkgs.nixlore.dev>
-References: <168627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/md-to-db.sh: consistent pandoc version
+Date: Thu, 14 Apr 2022 12:04:52 +0000
+Message-ID: <168598.c1099115559@nixpkgs.nixlore.dev>
+In-Reply-To: <168598@nixpkgs.nixlore.dev>
+References: <168598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168627/commits/fac61105f1741d11fb3a95ac8732841a2467c8fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168598#issuecomment-1099115559
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awsiotpythonsdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@dasJ
 
-diff --git a/pkgs/development/python-modules/awsiotpythonsdk/default.nix b/pkgs/development/python-modules/awsiotpythonsdk/default.nix
-index fc188ae683c6..7ec8b9008fd4 100644
---- a/pkgs/development/python-modules/awsiotpythonsdk/default.nix
-+++ b/pkgs/development/python-modules/awsiotpythonsdk/default.nix
-@@ -6,7 +6,7 @@
- 
- buildPythonPackage rec {
-   pname = "AWSIoTPythonSDK";
--  version = "1.5.1";
-+  version = "1.5.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -14,8 +14,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-iot-device-sdk-python";
--    rev = "v${version}";
--    sha256 = "sha256-UpfgoCVbweOpWbgaqNebAAkWmhjkZu3txVoTZ/qhl3g=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-GHMnDRxXkaKDTaawwPtMqa7EZJ8Y35+ScgtfEP9PJGs=";
-   };
- 
-   # Module has no tests
+> I like the idea of this and I can understand why we'd want this but who will remember to update the channel here when 21.11 goes EOL?
+
+EOL is irrelevant, because this is a tag, not a channel.  It went EOL as soon as the first commit was made on top of the tag.  The point is that it doesn't matter if it's out of date, as long as it generates the correct output.  If we're missing something from a new pandoc, we can bump it.  Security issues, etc. are irrelevant because the content of the repository (i.e. pandoc's input) is already trusted by any Nixpkgs user. 
+
+> Afaic, we are currently not pinning nixpkgs from within nixpkgs and I'd really like this to stay this way because it's very easy to forget one or two uses of the current release.
+
+What is your proposed alternative?
