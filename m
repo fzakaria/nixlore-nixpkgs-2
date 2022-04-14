@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.35.2 -> 2.35.3
-Date: Thu, 14 Apr 2022 14:20:28 +0000
-Message-ID: <168581.merged.1649946028@nixpkgs.nixlore.dev>
-In-Reply-To: <168581@nixpkgs.nixlore.dev>
-References: <168581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit-qt-1: 0.113.0 -> 0.114.0
+Date: Thu, 14 Apr 2022 14:26:46 +0000
+Message-ID: <168603.c1099243374@nixpkgs.nixlore.dev>
+In-Reply-To: <168603@nixpkgs.nixlore.dev>
+References: <168603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168581
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168603#issuecomment-1099243374
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 329623c04f2a6d7a7874589ef4b67c9ac9c0a4f7.
+Could you please re-target this PR at the `staging` branch because it causes a mass rebuild?
