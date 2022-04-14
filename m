@@ -1,34 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 113: podman-3.4.3: 1 advisory [7.5]
-Date: Thu, 14 Apr 2022 18:13:38 +0000
-Message-ID: <168680@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 113: pomerium-0.17.0: 1 advisory [9.1]
+Date: Thu, 14 Apr 2022 18:13:40 +0000
+Message-ID: <168681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168681
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=podman&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=podman+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=pomerium&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pomerium+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-27649](https://nvd.nist.gov/vuln/detail/CVE-2022-27649) CVSSv3=7.5 (nixos-21.11)
+* [ ] [CVE-2022-24797](https://nvd.nist.gov/vuln/detail/CVE-2022-24797) CVSSv3=9.1 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-27649
+### CVE-2022-24797
 
-A flaw was found in Podman, where containers were started incorrectly with non-empty default permissions. A vulnerability was found in Moby (Docker Engine), where containers were started incorrectly with non-empty inheritable Linux process capabilities. This flaw allows an attacker with access to programs with inheritable file capabilities to elevate those capabilities to the permitted set when execve(2) runs.
+Pomerium is an identity-aware access proxy. In distributed service mode, Pomerium's Authenticate service exposes pprof debug and prometheus metrics handlers to untrusted traffic. This can leak potentially sensitive environmental information or lead to limited denial of service conditions. This issue is patched in version v0.17.1 Workarounds: Block access to `/debug` and `/metrics` paths on the authenticate service. This can be done with any L7 proxy, including Pomerium's own proxy service.
 
 -----
-Scanned versions: nixos-21.11: a62ce97f92b.
+Scanned versions: nixos-unstable: ff9efb0724d.
 
-Cc @adisbladis
 Cc @kalbasit
-Cc @marsam
-Cc @saschagrunert
-Cc @vdemeester
-Cc @zowoq
+Cc @lukegb
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/168680
+GitHub: https://github.com/NixOS/nixpkgs/issues/168681
