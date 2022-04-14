@@ -1,35 +1,27 @@
-From: "Brian Leung" <leungbk@posteo.net>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spdlog: fix build on aarch64-darwin
-Date: Thu, 14 Apr 2022 04:56:29 +0000
-Message-ID: <168586.patch.aaffbf925cec@nixpkgs.nixlore.dev>
-In-Reply-To: <168586@nixpkgs.nixlore.dev>
-References: <168586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bionic_prebuilt: add x86_64 support
+Date: Thu, 14 Apr 2022 05:14:41 +0000
+Message-ID: <168585.rc850089121@nixpkgs.nixlore.dev>
+In-Reply-To: <168585.patch.1f399bac821f@nixpkgs.nixlore.dev>
+References: <168585@nixpkgs.nixlore.dev> <168585.patch.1f399bac821f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168586/commits/aaffbf925cecbe3de2c85f3e564e69221e29e440
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168585#discussion_r850089121
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/spdlog/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/bionic-prebuilt/default.nix b/pkgs/os-specific/linux/bionic-prebuilt/default.nix
+> @@ -4,23 +4,35 @@
+> [...]
+>  
+> -  prebuilt_crt = fetchzip {
+> +  prebuilt_crt = if stdenv.targetPlatform.isAarch64 then (fetchzip {
+>      url =  "https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/+archive/98dce673ad97a9640c5d90bbb1c718e75c21e071/lib/gcc/aarch64-linux-android/4.9.x.tar.gz";
+>      sha256 = "sha256-LLD2OJi78sNN5NulOsJZl7Ei4F1EUYItGG6eUsKWULc=";
+>      stripRoot = false;
+> -  };
+> +  }) else (fetchzip {
 
-diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
-index d129f47cd26e..5a21af12e33c 100644
---- a/pkgs/development/libraries/spdlog/default.nix
-+++ b/pkgs/development/libraries/spdlog/default.nix
-@@ -36,7 +36,11 @@ let
-       '';
- 
-       doCheck = true;
--      preCheck = "export LD_LIBRARY_PATH=$(pwd)\${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH";
-+      preCheck =  if stdenv.isDarwin then ''
-+        export DYLD_LIBRARY_PATH="$(pwd)''${DYLD_LIBRARY_PATH:+:}$DYLD_LIBRARY_PATH"
-+      '' else ''
-+        export LD_LIBRARY_PATH="$(pwd)''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
-+      '';
- 
-       meta = with lib; {
-         description    = "Very fast, header only, C++ logging library";
+Else if x86?
