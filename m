@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.geocachingapi: 0.1.1 -> 0.2.1
-Date: Thu, 14 Apr 2022 16:53:21 +0000
-Message-ID: <168649.patch.4888a0fd60dd@nixpkgs.nixlore.dev>
-In-Reply-To: <168649@nixpkgs.nixlore.dev>
-References: <168649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wire-desktop: 3.26.2941 -> 3.27.2944 (linux), 3.26.4145 -> 3.27.4357 (darwin)
+Date: Thu, 14 Apr 2022 17:00:25 +0000
+Message-ID: <168636.c1099410175@nixpkgs.nixlore.dev>
+In-Reply-To: <168636@nixpkgs.nixlore.dev>
+References: <168636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168649/commits/4888a0fd60ddd193681c65e9d7340b943b0c1e1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168636#issuecomment-1099410175
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geocachingapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/geocachingapi/default.nix b/pkgs/development/python-modules/geocachingapi/default.nix
-index 2b4bba0a434b..9d7572731788 100644
---- a/pkgs/development/python-modules/geocachingapi/default.nix
-+++ b/pkgs/development/python-modules/geocachingapi/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "geocachingapi";
--  version = "0.1.1";
-+  version = "0.2.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "Sholofly";
-     repo = "geocachingapi-python";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-Aj1fZ0dGlV7ynoZ7QwGrbku+IpOCx85wE19JDJaaYmc=";
-+    sha256 = "sha256-36CkbwRDpMTprsZuPJ9khSrzqLb2Sz7iCvXtJ46uTL0=";
-   };
- 
-   nativeBuildInputs = [
+closing in favor of https://github.com/NixOS/nixpkgs/pull/168317.
