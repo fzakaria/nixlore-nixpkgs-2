@@ -1,45 +1,38 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plantuml: Support PDF output
-Date: Thu, 14 Apr 2022 06:55:23 +0000
-Message-ID: <168594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plantuml: Support PDF output
+Date: Thu, 14 Apr 2022 06:55:24 +0000
+Message-ID: <168594.patch.8033533f5916@nixpkgs.nixlore.dev>
+In-Reply-To: <168594@nixpkgs.nixlore.dev>
+References: <168594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168594/commits/8033533f5916dd60c62dfe01ee7df15613771d3e
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #129937
-
 Upstream seems to publish releases on sourceforge as well as on the Github
 repository, whereas the Github releases also contain a plantuml-pdf artifact
 which includes the needed dependencies (Apache batik) to support PDF output.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #129937
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168594
-base-commit: cb1624c130ab1e97e1b39a5e9bf71f9483e800ac
+ pkgs/tools/misc/plantuml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
+index 3a60c3be3692..3bfaf99d74e5 100644
+--- a/pkgs/tools/misc/plantuml/default.nix
++++ b/pkgs/tools/misc/plantuml/default.nix
+@@ -5,8 +5,8 @@ stdenv.mkDerivation rec {
+   pname = "plantuml";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/project/plantuml/${version}/plantuml.${version}.jar";
+-    sha256 = "sha256-u40P3YFiWd419Bz1NvhIsPa7nASl/I9z/L2Q5v9eOAo=";
++    url = "https://github.com/plantuml/plantuml/releases/download/v${version}/plantuml-pdf-${version}.jar";
++    sha256 = "sha256-6ad6CUz1UAvNkhdUJhOME7OsLpIXiBoERfTmowzTz64=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
