@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.srsly: 2.4.2 -> 2.4.3
-Date: Thu, 14 Apr 2022 19:09:32 +0000
-Message-ID: <168700.patch.a05ca7561fd5@nixpkgs.nixlore.dev>
-In-Reply-To: <168700@nixpkgs.nixlore.dev>
-References: <168700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hahomematic: 1.1.1 -> 1.1.2
+Date: Thu, 14 Apr 2022 19:10:56 +0000
+Message-ID: <168632.c1099540933@nixpkgs.nixlore.dev>
+In-Reply-To: <168632@nixpkgs.nixlore.dev>
+References: <168632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168700/commits/a05ca7561fd570e803fe6ecf32b036905e8f2a79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168632#issuecomment-1099540933
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/srsly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 168632` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/srsly/default.nix b/pkgs/development/python-modules/srsly/default.nix
-index 18771886b0fa..7a2d6790b47d 100644
---- a/pkgs/development/python-modules/srsly/default.nix
-+++ b/pkgs/development/python-modules/srsly/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "srsly";
--  version = "2.4.2";
-+  version = "2.4.3";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KrolIpJ2eHUIat9OQ4DiewJNc2VUVveW+OB+s6TfrMA=";
-+    hash = "sha256-2+kfbdSuqegZSTYoNW3HFb2cYGSGKXu3yldI5uADhBw=";
-   };
- 
-   nativeBuildInputs = [ cython ];
+  2 packages built:
+
+- python310Packages.hahomematic
+- python39Packages.hahomematic
