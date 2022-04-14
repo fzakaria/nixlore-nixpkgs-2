@@ -1,27 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bionic_prebuilt: add x86_64 support
-Date: Thu, 14 Apr 2022 05:14:41 +0000
-Message-ID: <168585.rc850089121@nixpkgs.nixlore.dev>
-In-Reply-To: <168585.patch.1f399bac821f@nixpkgs.nixlore.dev>
-References: <168585@nixpkgs.nixlore.dev> <168585.patch.1f399bac821f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aerc: 0.7.1 -> 0.9.0
+Date: Thu, 14 Apr 2022 05:42:18 +0000
+Message-ID: <168574.r941809989@nixpkgs.nixlore.dev>
+In-Reply-To: <168574@nixpkgs.nixlore.dev>
+References: <168574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168585#discussion_r850089121
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168574#pullrequestreview-941809989
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bionic-prebuilt/default.nix b/pkgs/os-specific/linux/bionic-prebuilt/default.nix
-> @@ -4,23 +4,35 @@
-> [...]
->  
-> -  prebuilt_crt = fetchzip {
-> +  prebuilt_crt = if stdenv.targetPlatform.isAarch64 then (fetchzip {
->      url =  "https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/+archive/98dce673ad97a9640c5d90bbb1c718e75c21e071/lib/gcc/aarch64-linux-android/4.9.x.tar.gz";
->      sha256 = "sha256-LLD2OJi78sNN5NulOsJZl7Ei4F1EUYItGG6eUsKWULc=";
->      stripRoot = false;
-> -  };
-> +  }) else (fetchzip {
+Approved.
 
-Else if x86?
+The change LGTM and the binary works as expected.
+
+Reviewed-by: McSinyx <McSinyx@users.noreply.github.com>
