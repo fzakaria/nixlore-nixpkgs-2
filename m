@@ -1,38 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3Packages.fasteners: add more-itertools to check deps
-Date: Fri, 15 Apr 2022 01:53:53 +0000
-Message-ID: <168737.patch.9d5a47f73928@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3Packages.ush: add six to check deps
+Date: Fri, 15 Apr 2022 01:53:54 +0000
+Message-ID: <168737.patch.a386ad87bd51@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/9d5a47f7392864adcc57007304b901ed758a4b4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/a386ad87bd51945c72987452644496be8f3f6821
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fasteners/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/ush/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fasteners/default.nix b/pkgs/development/python-modules/fasteners/default.nix
-index b1281c686d87..ef8a62bc8e8e 100644
---- a/pkgs/development/python-modules/fasteners/default.nix
-+++ b/pkgs/development/python-modules/fasteners/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , diskcache
-+, more-itertools
- , pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/ush/default.nix b/pkgs/development/python-modules/ush/default.nix
+index d7a90bcb9e8d..3e7773fb2fd9 100644
+--- a/pkgs/development/python-modules/ush/default.nix
++++ b/pkgs/development/python-modules/ush/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook}:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, six
++}:
  
-@@ -19,6 +20,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "ush";
+@@ -11,7 +16,10 @@ buildPythonPackage rec {
+     sha256 = "sha256-eL3vG3yS02enbLYorKvvYKbju9HInffUhrZgkodwhvo=";
+   };
  
-   checkInputs = [
-     diskcache
-+    more-itertools
-     pytestCheckHook
-   ];
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++    six
++  ];
  
+   disabledTestPaths = [
+     # seems to be outdated?
