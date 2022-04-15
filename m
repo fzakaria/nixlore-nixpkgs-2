@@ -1,47 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.nocasedict: propagate six, migrate to pytestCheckHook
-Date: Fri, 15 Apr 2022 01:53:58 +0000
-Message-ID: <168737.patch.4f53c6f7fde0@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.parsimonious: fix build, use pytestCheckHook
+Date: Fri, 15 Apr 2022 01:53:59 +0000
+Message-ID: <168737.patch.ff41191d8f85@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/4f53c6f7fde07c8e666ff25c8d61b273c0b10c49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/ff41191d8f85dc8ffe1dde9bb5c06270a904b506
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nocasedict/default.nix           | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ .../python-modules/parsimonious/default.nix   | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nocasedict/default.nix b/pkgs/development/python-modules/nocasedict/default.nix
-index 982f2abe880d..d9140d591c81 100644
---- a/pkgs/development/python-modules/nocasedict/default.nix
-+++ b/pkgs/development/python-modules/nocasedict/default.nix
-@@ -1,5 +1,8 @@
--{ lib, buildPythonPackage, fetchPypi
--, pytest
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
+diff --git a/pkgs/development/python-modules/parsimonious/default.nix b/pkgs/development/python-modules/parsimonious/default.nix
+index 8f1ac75d92f0..ccffbc5a2819 100644
+--- a/pkgs/development/python-modules/parsimonious/default.nix
++++ b/pkgs/development/python-modules/parsimonious/default.nix
+@@ -1,24 +1,33 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, nose
+-, six
++, regex
 +, pytestCheckHook
-+, six
  }:
  
  buildPythonPackage rec {
-@@ -11,8 +14,12 @@ buildPythonPackage rec {
-     sha256 = "sha256-giC5e6BrCOst7e13TEBsd+DKDVNSrnEkn2+dHyoXvXs=";
+-  version = "0.9.0";
+   pname = "parsimonious";
++  version = "0.9.0";
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "sha256-sq0a5jovZb149eCorFEKmPNgekPx2yqNRmNqXZ5KMME=";
    };
  
+-  checkInputs = [ nose ];
+-  propagatedBuildInputs = [ six ];
 +  propagatedBuildInputs = [
-+    six
++    regex
 +  ];
 +
-   checkInputs = [
--    pytest
++  checkInputs = [
 +    pytestCheckHook
-   ];
++  ];
  
-   pythonImportsCheck = [
+-  # performance tests tend to fail sometimes
+-  NOSE_EXCLUDE = "test_benchmarks";
++  pythonImportsCheck = [
++    "parsimonious"
++    "parsimonious.grammar"
++    "parsimonious.nodes"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/erikrose/parsimonious";
