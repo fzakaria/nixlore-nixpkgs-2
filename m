@@ -1,44 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python39Packages.yanc: only disable tests on python >=3.5
-Date: Fri, 15 Apr 2022 01:54:53 +0000
-Message-ID: <168737.patch.352ae0b79e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python39Packages.pytest-xdist: run xdist hook before pytestCheckPhase
+Date: Fri, 15 Apr 2022 01:54:54 +0000
+Message-ID: <168737.patch.b5facab1efb4@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/352ae0b79e526dc110858acd16d4d01bf3cd415f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/b5facab1efb476520dd62de05d3bde2e571b333c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yanc/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/pytest-xdist/setup-hook.sh          | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/yanc/default.nix b/pkgs/development/python-modules/yanc/default.nix
-index 925276c0ad62..37e7d91a8098 100644
---- a/pkgs/development/python-modules/yanc/default.nix
-+++ b/pkgs/development/python-modules/yanc/default.nix
-@@ -4,16 +4,16 @@ buildPythonPackage rec {
-   pname = "yanc";
-   version = "0.3.3";
+diff --git a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
+index 877fcf26d0cf..5523a7f360f5 100644
+--- a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
++++ b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
+@@ -5,6 +5,14 @@ pytestXdistHook() {
+     )
+ }
  
--  # Tests fail on Python>=3.5. See: https://github.com/0compute/yanc/issues/10
--  disabled = !(pythonOlder "3.5");
--
--  checkInputs = [ nose ];
--
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "0z35bkk9phs40lf5061k1plhjdl5fskm0dmdikrsqi1bjihnxp8w";
-   };
- 
-+  # Tests fail on Python>=3.5. See: https://github.com/0compute/yanc/issues/10
-+  doCheck = pythonOlder "3.5";
++# the flags should be added before pytestCheckHook runs so
++# until we have dependency mechanism in generic builder, we need to use this ugly hack.
 +
-+  checkInputs = [ nose ];
-+
-   checkPhase = ''
-     nosetests .
-   '';
+ if [ -z "${dontUsePytestXdist-}" ] && [ -z "${dontUsePytestCheck-}" ]; then
+-    preDistPhases+=" pytestXdistHook"
++    if [[ " ${preDistPhases:-} " =~ " pytestCheckPhase " ]]; then
++        preDistPhases+=" "
++        preDistPhases="${preDistPhases/ pytestCheckPhase / pytestXdistHook pytestCheckPhase }"
++    else
++        preDistPhases+=" pytestXdistHook"
++    fi
+ fi
