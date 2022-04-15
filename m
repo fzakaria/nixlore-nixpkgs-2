@@ -1,34 +1,40 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird extendModules behaviour when used inside a submodule
-Date: Fri, 15 Apr 2022 10:01:35 +0000
-Message-ID: <168767.c1100010549@nixpkgs.nixlore.dev>
-In-Reply-To: <168767@nixpkgs.nixlore.dev>
-References: <168767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpich: 4.0.1 -> 4.0.2
+Date: Fri, 15 Apr 2022 10:13:08 +0000
+Message-ID: <168772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168767#issuecomment-1100010549
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168772
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 3\. If we do `nix eval '.#lib.thing.config.sub.specialisation.value'`, we get:
-> 
-> ```
-> error: The option `sub.specialisation.value' is used but not defined.
-> ```
+###### Description of changes
+https://github.com/pmodels/mpich/blob/4.0.x/CHANGES
 
-This is the part that's broken.
-When I tried to turn this into a `lib/tests/modules.sh` test case, it worked as expected. More on that later.
+###### Things done
 
-It seems that this bug has warped your understanding of the `extendModules` feature. It is supposed to include all configuration.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Observations so far
-
- - putting the  `evalModules` `modules` in separate files fixes `sub.specialisation.value`
- - putting the two `evalModules` `modules` in the `imports` of a single module does not fix the problem
- - putting the two `evalModules` `modules` in the `imports` in flipped order does not fix the problem
- - putting the two `evalModules` `modules` in the `imports` and `_file = "x"` to one of the modules does fix the problem
- - putting `_file = "x"` in the submodule fixes the problem 
-
-Probably cause: some anonymous module is not assigned a unique key and is lost in `imports` closure resolution, which simultaneously deduplicates multiply imported modules.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168772
+base-commit: 3ca4a1714a8990158dd69ca557248b121cbdc973
