@@ -1,38 +1,44 @@
-From: "toonn" <toonn@toonn.io>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wire-desktop: mac 3.26.4145 -> 3.27.4357
-Date: Fri, 15 Apr 2022 19:33:42 +0000
-Message-ID: <168818.patch.adcb81f7532b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] wire-desktop: fix linux build
+Date: Fri, 15 Apr 2022 19:33:43 +0000
+Message-ID: <168818.patch.2072515926bb@nixpkgs.nixlore.dev>
 In-Reply-To: <168818@nixpkgs.nixlore.dev>
 References: <168818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168818/commits/adcb81f7532b685d4634916de42923d0efbfd1e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168818/commits/2072515926bba352d6c0670b4d27b62c1889a070
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59a591b1412cfb55d6976e7ff126a0830abc62a6)
+autopatchelf currently fails. adding libxshmfence was included in
+https://github.com/NixOS/nixpkgs/pull/168636, but missing in
+https://github.com/NixOS/nixpkgs/pull/168317.
+
+(cherry picked from commit 68e866ecf276306e48d16c1468542ab05dbae835)
 ---
- .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/wire-desktop/default.nix     | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index 8dc16f58747c..ee042bb5e223 100644
+index ee042bb5e223..1d42529c5eca 100644
 --- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -22,12 +22,12 @@ let
-   pname = "wire-desktop";
+@@ -11,6 +11,7 @@
+ , cpio
+ , xar
+ , libdbusmenu
++, libxshmfence
+ }:
  
-   version = {
--    x86_64-darwin = "3.26.4145";
-+    x86_64-darwin = "3.27.4357";
-     x86_64-linux = "3.27.2944";
-   }.${system} or throwSystem;
+ let
+@@ -92,7 +93,7 @@ let
+       wrapGAppsHook
+     ];
  
-   sha256 = {
--    x86_64-darwin = "1ck74a9z2mrwmljrqm347bqhjiaf1v0bf1jfnp58cqngh5ygqnf2";
-+    x86_64-darwin = "0xihg9fzsbwib2fmb1yqx9015i9q4k0ph8lna4mzgicmrjkw54g8";
-     x86_64-linux = "1wqnrmp8q84izvqv25fgks5pv6la3vahm5dsn7bc6zxqb0xz2xvy";
-   }.${system} or throwSystem;
+-    buildInputs = atomEnv.packages;
++    buildInputs = [ libxshmfence ] ++ atomEnv.packages;
  
+     unpackPhase = ''
+       runHook preUnpack
