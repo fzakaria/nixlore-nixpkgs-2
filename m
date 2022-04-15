@@ -1,70 +1,138 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] cudaPackages.cudnn: use automatic hooks for rpath
-Date: Fri, 15 Apr 2022 03:42:05 +0000
-Message-ID: <168748.patch.98121e6dd2aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] cudaPackages.cudnn: consume individual cuda packages
+Date: Fri, 15 Apr 2022 03:42:06 +0000
+Message-ID: <168748.patch.0c75c477a792@nixpkgs.nixlore.dev>
 In-Reply-To: <168748@nixpkgs.nixlore.dev>
 References: <168748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748/commits/98121e6dd2aa11d29b62869e4ba7b1b0581be9cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748/commits/0c75c477a792e8ef3531af59dcc2a91f1a170e03
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as a more common way to use addOpenGLRunpath and autoPatchelf with cudaPackages
----
- .../libraries/science/math/cudnn/generic.nix  | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+...since cudnn is part of the cuda package set
 
+- introduces the scary useCudatoolkitRunfile function argument
+  to discourage usage of the runfile-based cudatoolkit
+- instead of the rather hidden useRedist term in let ... in
+- repeats cudatoolkit_root pattern after cuda_joined in pytorch &c
+  (the "toolchain view")
+- redist packages are marked optional to support cuda<11.4 where the
+  attributes for redist packages do not exist
+---
+ .../science/math/cudnn/extension.nix          |  6 ++-
+ .../libraries/science/math/cudnn/generic.nix  | 39 ++++++++++++-------
+ 2 files changed, 31 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/cudnn/extension.nix b/pkgs/development/libraries/science/math/cudnn/extension.nix
+index 172935fc9794..f1bdfb9836ed 100644
+--- a/pkgs/development/libraries/science/math/cudnn/extension.nix
++++ b/pkgs/development/libraries/science/math/cudnn/extension.nix
+@@ -5,7 +5,11 @@ final: prev: let
+ 
+   ### CuDNN
+ 
+-  buildCuDnnPackage = args: callPackage ./generic.nix {} args;
++  buildCuDnnPackage = args:
++    let
++      useCudatoolkitRunfile = lib.versionOlder cudaVersion "11.3.999";
++    in
++    callPackage ./generic.nix { inherit useCudatoolkitRunfile; } args;
+ 
+   toUnderscore = str: lib.replaceStrings ["."] ["_"] str;
+ 
 diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-index 69f4d27eef9c..e2bea8e4eede 100644
+index e2bea8e4eede..a0c9345a4e54 100644
 --- a/pkgs/development/libraries/science/math/cudnn/generic.nix
 +++ b/pkgs/development/libraries/science/math/cudnn/generic.nix
-@@ -1,10 +1,10 @@
+@@ -1,7 +1,11 @@
  { stdenv
  , lib
  , zlib
--, autoPatchelfHook
- , cudaPackages
-+, autoPatchelfHook
-+, autoAddOpenGLRunpathHook
+-, cudaPackages
++, useCudatoolkitRunfile ? false
++, cudaVersion
++, cudaMajorVersion
++, cudatoolkit # if cuda>=11: only used for .cc
++, libcublas ? null # cuda <11 doesn't ship redist packages
+ , autoPatchelfHook
+ , autoAddOpenGLRunpathHook
  , fetchurl
--, addOpenGLRunpath
- , # The distributed version of CUDNN includes both dynamically liked .so files,
-   # as well as statically linked .a files.  However, CUDNN is quite large
-   # (multiple gigabytes), so you can save some space in your nix store by
-@@ -39,7 +39,14 @@ stdenv.mkDerivation {
+@@ -24,35 +28,38 @@
+ 
+ assert (hash != null) || (sha256 != null);
+ 
++assert useCudatoolkitRunfile || (libcublas != null);
++
+ let
+-  inherit (cudaPackages) cudaMajorVersion libcublas;
+-  inherit (cudaPackages.cudatoolkit) cc;
++  inherit (cudatoolkit) cc;
+ 
+   majorMinorPatch = version: lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version));
+   version = majorMinorPatch fullVersion;
++
++  cudatoolkit_root =
++    if useCudatoolkitRunfile
++    then cudatoolkit
++    else libcublas;
+ in
+ stdenv.mkDerivation {
+   name = "cudatoolkit-${cudaMajorVersion}-cudnn-${version}";
+ 
+-  inherit version;
+   src = fetchurl {
      inherit url hash sha256;
    };
  
--  nativeBuildInputs = [ autoPatchelfHook addOpenGLRunpath ];
-+  # Check and normalize Runpath against DT_NEEDED using autoPatchelf.
-+  # Prepend /run/opengl-driver/lib using addOpenGLRunpath
-+  # so that libcuda (which is not part of DT_NEEDED)
-+  # can be found at runtime with dlopen().
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    autoAddOpenGLRunpathHook
-+  ];
- 
-   # Used by autoPatchelfHook
-   buildInputs = builtins.map lib.getLib [
-@@ -66,17 +73,9 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
--  # Check and normalize Runpath against DT_NEEDED using autoPatchelf.
+   # Check and normalize Runpath against DT_NEEDED using autoPatchelf.
 -  # Prepend /run/opengl-driver/lib using addOpenGLRunpath
 -  # so that libcuda (which is not part of DT_NEEDED)
 -  # can be found at runtime with dlopen().
-   # Without --add-needed autoPatchelf forgets $ORIGIN on cuda>=8.0.5.
--  dontAutoPatchelf = true;
-   postFixup = lib.optionalString (lib.versionAtLeast fullVersion "8.0.5") ''
-     patchelf $out/lib/libcudnn.so --add-needed libcudnn_cnn_infer.so
--  '' ++ ''
--    autoPatchelf $out
--    addOpenGLRunpath $out/lib/lib*.so
++  # Prepend /run/opengl-driver/lib using addOpenGLRunpath for dlopen("libcudacuda.so")
+   nativeBuildInputs = [
+     autoPatchelfHook
+     autoAddOpenGLRunpathHook
+   ];
+ 
+   # Used by autoPatchelfHook
+-  buildInputs = builtins.map lib.getLib [
+-    cc.cc # libstdc++
+-    libcublas
++  buildInputs = [
++    cc.cc.lib # libstdc++
+     zlib
++    cudatoolkit_root
+   ];
+ 
+   # We used to patch Runpath here, but now we use autoPatchelfHook
+@@ -79,8 +86,13 @@ stdenv.mkDerivation {
    '';
  
    passthru = {
+-    cudatoolkit = lib.warn "cudnn.cudatoolkit passthru attribute is deprecated: use cudaPackages" cudaPackages.cudatoolkit;
+-    inherit cudaPackages;
++    inherit useCudatoolkitRunfile;
++
++    cudatoolkit = lib.warn ''
++      cudnn.cudatoolkit passthru attribute is deprecated;
++      if your derivation uses cudnn directly, it should probably consume cudaPackages instead
++    ''
++      cudatoolkit;
+ 
+     majorVersion = lib.versions.major version;
+   };
+@@ -91,9 +103,10 @@ stdenv.mkDerivation {
+     # official version constraints (as recorded in default.nix). In some cases
+     # you _may_ be able to smudge version constraints, just know that you're
+     # embarking into unknown and unsupported territory when doing so.
+-    broken = !(elem cudaPackages.cudaVersion supportedCudaVersions);
++    broken = !(elem cudaVersion supportedCudaVersions);
+     description = "NVIDIA CUDA Deep Neural Network library (cuDNN)";
+     homepage = "https://developer.nvidia.com/cudnn";
++    # TODO: consider marking unfreRedistributable when not using runfile
+     license = licenses.unfree;
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ mdaiter samuela ];
