@@ -1,15 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.pytorch: migrate to cudaPackages
-Date: Fri, 15 Apr 2022 18:15:31 +0000
-Message-ID: <168745.c1100273242@nixpkgs.nixlore.dev>
-In-Reply-To: <168745@nixpkgs.nixlore.dev>
-References: <168745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems/platforms: Do not import examples.nix, it is not needed
+Date: Fri, 15 Apr 2022 18:25:59 +0000
+Message-ID: <168784.r943623058@nixpkgs.nixlore.dev>
+In-Reply-To: <168784@nixpkgs.nixlore.dev>
+References: <168784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168745#issuecomment-1100273242
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168784#pullrequestreview-943623058
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh same point arises: this assumes redist packages are present unconditionally, i.e. it only works for cuda>=11. I think we don't have to support cuda10 in downstream derivations
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
