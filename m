@@ -1,41 +1,60 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blanket: 0.5.0 -> 0.6.0
-Date: Fri, 15 Apr 2022 08:51:34 +0000
-Message-ID: <168766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blanket: 0.5.0 -> 0.6.0
+Date: Fri, 15 Apr 2022 08:51:35 +0000
+Message-ID: <168766.patch.f4e30266399c@nixpkgs.nixlore.dev>
+In-Reply-To: <168766@nixpkgs.nixlore.dev>
+References: <168766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168766/commits/f4e30266399c0ed3a73c02f61c4281ae562cc96a
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update blanket to version 0.6.0 as done by our update bot [here](https://github.com/NixOS/nixpkgs/pull/168730) but also switch to gtk4 and libadwaita.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168766
-base-commit: 92734ac39576f25ed685fcb58e0f0398a0f9e82d
+ pkgs/applications/audio/blanket/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/audio/blanket/default.nix b/pkgs/applications/audio/blanket/default.nix
+index b343953f3f84..6c648ed71159 100644
+--- a/pkgs/applications/audio/blanket/default.nix
++++ b/pkgs/applications/audio/blanket/default.nix
+@@ -9,21 +9,21 @@
+ , appstream-glib
+ , python3Packages
+ , glib
+-, gtk3
+-, libhandy
++, gtk4
++, libadwaita
+ , gobject-introspection
+ , gst_all_1
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "blanket";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rafaelmardojai";
+     repo = "blanket";
+-    rev = version;
+-    sha256 = "00i821zqfbigxmc709322r16z75qsw4rg23yhv35gza9sl65bzkg";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-4gthT1x76IfXWkLaLMPtFS4TRlRGk5Enbu/k1jAHzwE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -37,8 +37,8 @@ python3Packages.buildPythonApplication rec {
+ 
+   buildInputs = [
+     glib
+-    gtk3
+-    libhandy
++    gtk4
++    libadwaita
+     gobject-introspection
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
