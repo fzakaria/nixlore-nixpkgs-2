@@ -1,165 +1,46 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.types.submoduleWith: Avoid _key collisions after extendModules
-Date: Fri, 15 Apr 2022 10:46:51 +0000
-Message-ID: <168778.patch.224426ba6d43@nixpkgs.nixlore.dev>
-In-Reply-To: <168778@nixpkgs.nixlore.dev>
-References: <168778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.grip: 4.5.2 -> 4.6.1
+Date: Fri, 15 Apr 2022 10:47:06 +0000
+Message-ID: <168779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168778/commits/224426ba6d4370ede958c127d9b9866a189522f9
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168779
+X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/modules.nix                               |  8 +++-
- lib/tests/modules.sh                          |  6 ++-
- .../modules/extendModules-168767-imports.nix  | 41 +++++++++++++++++++
- lib/types.nix                                 | 10 ++++-
- 4 files changed, 61 insertions(+), 4 deletions(-)
- create mode 100644 lib/tests/modules/extendModules-168767-imports.nix
+###### Description of changes
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index abcdd1a894cc..0b3560a12661 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -113,6 +113,10 @@ rec {
-                   args ? {}
-                 , # This would be remove in the future, Prefer _module.check option instead.
-                   check ? true
-+                  # Internal variable to avoid `_key` collisions regardless
-+                  # of `extendModules`. Used in `submoduleWith`.
-+                  # Test case: lib/tests/modules, "168767"
-+                , extensionOffset ? 0
-                 }:
-     let
-       withWarnings = x:
-@@ -338,15 +342,17 @@ rec {
-         modules ? [],
-         specialArgs ? {},
-         prefix ? [],
-+        extensionOffset ? length modules,
-         }:
-           evalModules (evalModulesArgs // {
-             modules = regularModules ++ modules;
-             specialArgs = evalModulesArgs.specialArgs or {} // specialArgs;
-             prefix = extendArgs.prefix or evalModulesArgs.prefix;
-+            inherit extensionOffset;
-           });
- 
-       type = lib.types.submoduleWith {
--        inherit modules specialArgs;
-+        inherit modules specialArgs extensionOffset;
-       };
- 
-       result = withWarnings {
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 8050c6539fc2..cc13a8d38e37 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -293,7 +293,7 @@ checkConfigOutput '^"a c"$' config.result ./functionTo/merging-attrs.nix
- 
- # moduleType
- checkConfigOutput '^"a b"$' config.resultFoo ./declare-variants.nix ./define-variant.nix
--checkConfigOutput '^"a y z"$' config.resultFooBar ./declare-variants.nix ./define-variant.nix
-+checkConfigOutput '^"a b y z"$' config.resultFooBar ./declare-variants.nix ./define-variant.nix
- checkConfigOutput '^"a b c"$' config.resultFooFoo ./declare-variants.nix ./define-variant.nix
- 
- ## emptyValue's
-@@ -327,6 +327,10 @@ checkConfigError 'The option .theOption.nested. in .other.nix. is already declar
- # Test that types.optionType leaves types untouched as long as they don't need to be merged
- checkConfigOutput 'ok' config.freeformItems.foo.bar ./adhoc-freeformType-survives-type-merge.nix
- 
-+# Anonymous submodules don't get nixed by import resolution/deduplication
-+# because of an `extendModules` bug, issue 168767.
-+checkConfigOutput '^1$' config.sub.specialisation.value ./extendModules-168767-imports.nix
-+
- cat <<EOF
- ====== module tests ======
- $pass Pass
-diff --git a/lib/tests/modules/extendModules-168767-imports.nix b/lib/tests/modules/extendModules-168767-imports.nix
-new file mode 100644
-index 000000000000..489e6b5a5d83
---- /dev/null
-+++ b/lib/tests/modules/extendModules-168767-imports.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, extendModules
-+, ...
-+}:
-+with lib;
-+{
-+  imports = [
-+
-+    {
-+      options.sub = mkOption {
-+        default = { };
-+        type = types.submodule (
-+          { config
-+          , extendModules
-+          , ...
-+          }:
-+          {
-+            options.value = mkOption {
-+              type = types.int;
-+            };
-+
-+            options.specialisation = mkOption {
-+              default = { };
-+              inherit
-+                (extendModules {
-+                  modules = [{
-+                    specialisation = mkOverride 0 { };
-+                  }];
-+                })
-+                type;
-+            };
-+          }
-+        );
-+      };
-+    }
-+
-+    { config.sub.value = 1; }
-+
-+
-+  ];
-+}
-diff --git a/lib/types.nix b/lib/types.nix
-index 5c4b96310617..91b040d24553 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -568,6 +568,11 @@ rec {
-       { modules
-       , specialArgs ? {}
-       , shorthandOnlyDefinesConfig ? false
-+
-+        # Internal variable to avoid `_key` collisions regardless
-+        # of `extendModules`. Wired through by `evalModules`.
-+        # Test case: lib/tests/modules, "168767"
-+      , extensionOffset ? 0
-       }@attrs:
-       let
-         inherit (lib.modules) evalModules;
-@@ -579,11 +584,11 @@ rec {
-         allModules = defs: imap1 (n: { value, file }:
-           if isFunction value
-           then setFunctionArgs
--                (args: lib.modules.unifyModuleSyntax file "${toString file}-${toString n}" (value args))
-+                (args: lib.modules.unifyModuleSyntax file "${toString file}-${toString (n + extensionOffset)}" (value args))
-                 (functionArgs value)
-           else if isAttrs value
-           then
--            lib.modules.unifyModuleSyntax file "${toString file}-${toString n}" (shorthandToModule value)
-+            lib.modules.unifyModuleSyntax file "${toString file}-${toString (n + extensionOffset)}" (shorthandToModule value)
-           else value
-         ) defs;
- 
-@@ -620,6 +625,7 @@ rec {
-           (base.extendModules {
-             modules = [ { _module.args.name = last loc; } ] ++ allModules defs;
-             prefix = loc;
-+            extensionOffset = extensionOffset + length defs;
-           }).config;
-         emptyValue = { value = {}; };
-         getSubOptions = prefix: (base.extendModules
+I have removed the patch we were applying since it does not work anymore, and I don't think we should change behavior from upstream and even the PR author closed it: https://github.com/joeyespo/grip/pull/249#issuecomment-513524843
+
+Ping @dtzWill who added the patch in case he still uses it.
+
+Changelog:
+- https://github.com/joeyespo/grip/blob/3c3f852703933bc716afdcd9151c2ec5787b0940/CHANGES.md#version-461-2022-03-30
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168779
+base-commit: 3ca4a1714a8990158dd69ca557248b121cbdc973
