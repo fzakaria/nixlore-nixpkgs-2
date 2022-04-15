@@ -1,69 +1,58 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] graalvm17-ce: re-enable it on aarch64-linux
-Date: Fri, 15 Apr 2022 19:14:31 +0000
-Message-ID: <168816.patch.158b0e037f17@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] buildGraalvmNativeImage: mark as broken if Native Image is not available
+Date: Fri, 15 Apr 2022 19:14:32 +0000
+Message-ID: <168816.patch.44a44019456f@nixpkgs.nixlore.dev>
 In-Reply-To: <168816@nixpkgs.nixlore.dev>
 References: <168816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168816/commits/158b0e037f175cd3a93ed5766be8cc4d10f4b3ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168816/commits/44a44019456f9a0b9697dcae4664724ab340f700
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However without support for Native Image, since it is failing to build.
 ---
- .../graalvm/community-edition/default.nix          | 14 +++++++++-----
- .../community-edition/graalvm17-ce-sources.json    |  6 ++++++
- 2 files changed, 15 insertions(+), 5 deletions(-)
+ .../build-support/build-graalvm-native-image/default.nix | 2 ++
+ .../compilers/graalvm/community-edition/mkGraal.nix      | 9 +++++----
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
-index b4448cda9c39..32b77d0f6e1e 100644
---- a/pkgs/development/compilers/graalvm/community-edition/default.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/default.nix
-@@ -52,11 +52,6 @@ in
-     platforms = builtins.attrNames config;
-   };
+diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
+index d34f562bc537..760896706ac2 100644
+--- a/pkgs/build-support/build-graalvm-native-image/default.nix
++++ b/pkgs/build-support/build-graalvm-native-image/default.nix
+@@ -55,5 +55,7 @@ stdenv.mkDerivation (args // {
+     platforms = graalvmDrv.meta.platforms;
+     # default to executable name
+     mainProgram = executable;
++    # need to have native-image-installable-svm available
++    broken = !(builtins.elem "native-image-installable-svm" graalvmDrv.products);
+   } // meta;
+ })
+diff --git a/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix b/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
+index 9758ca020671..8f4aaba44f08 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
+@@ -59,10 +59,10 @@ let
+     (writeShellScriptBin "${stdenv.system}-musl-gcc" ''${lib.getDev musl}/bin/musl-gcc "$@"'')
+   ]);
  
--  # TODO: fix aarch64-linux, failing during Native Image compilation
--  # "Caused by: java.io.IOException: Cannot run program
--  # "/nix/store/1q1mif7h3lgxdaxg6j39hli5azikrfla-gcc-wrapper-9.3.0/bin/gcc" (in
--  # directory"/tmp/SVM-4194439592488143713"): error=0, Failed to exec spawn
--  # helper: pid: 19865, exit value: 1"
-   graalvm17-ce = mkGraal rec {
-     config = {
-       x86_64-darwin = {
-@@ -72,6 +67,15 @@ in
-         arch = "darwin-aarch64";
-         version = graalvm17-ce-dev-version;
-       };
-+      aarch64-linux = {
-+        # TODO: error with native-image-installable-svm in aarch64-linux:
-+        # "Caused by: java.io.IOException: Cannot run program
-+        # "/nix/store/00000000000000000000000000000000-gcc-wrapper-9.3.0/bin/gcc" (in
-+        # directory"/tmp/SVM-0000000000000000000"): error=0, Failed to exec spawn
-+        # helper: pid: 19865, exit value: 1"
-+        products = [ "graalvm-ce" ];
-+        arch = "linux-aarch64";
-+      };
-     };
-     defaultVersion = graalvm17-ce-release-version;
-     javaVersion = "17";
-diff --git a/pkgs/development/compilers/graalvm/community-edition/graalvm17-ce-sources.json b/pkgs/development/compilers/graalvm/community-edition/graalvm17-ce-sources.json
-index 861f5e454e27..475c0feb050b 100644
---- a/pkgs/development/compilers/graalvm/community-edition/graalvm17-ce-sources.json
-+++ b/pkgs/development/compilers/graalvm/community-edition/graalvm17-ce-sources.json
-@@ -19,6 +19,12 @@
-       "url": "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.0.0.2/native-image-installable-svm-java17-darwin-amd64-22.0.0.2.jar"
-     }
-   },
-+  "linux-aarch64": {
-+    "graalvm-ce|java17|22.0.0.2": {
-+      "sha256": "c7d78387d2a144944f26773697c1b61d3478a081a1c5e7fc20f47f1f5f3c82c7",
-+      "url": "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-22.0.0.2/graalvm-ce-java17-linux-aarch64-22.0.0.2.tar.gz"
-+    }
-+  },
-   "linux-amd64": {
-     "graalvm-ce|java17|22.0.0.2": {
-       "sha256": "4f743e0ed3d974b7d619ca2ed6014554e8c12e5ebbb38b9bc9e820b182169bd4",
+-  withNativeImageSvm = builtins.any (p: p == "native-image-installable-svm") platform.products;
+-  withRubySvm = builtins.any (p: p == "ruby-installable-svm") platform.products;
+-  withPythonSvm = builtins.any (p: p == "python-installable-svm") platform.products;
+-  withWasmSvm = builtins.any (p: p == "wasm-installable-svm") platform.products;
++  withNativeImageSvm = builtins.elem "native-image-installable-svm" platform.products;
++  withRubySvm = builtins.elem "ruby-installable-svm" platform.products;
++  withPythonSvm = builtins.elem "python-installable-svm" platform.products;
++  withWasmSvm = builtins.elem "wasm-installable-svm" platform.products;
+ 
+   graalvmXXX-ce = stdenv.mkDerivation rec {
+     inherit version;
+@@ -282,6 +282,7 @@ let
+     '';
+ 
+     passthru = {
++      inherit (platform) products;
+       home = graalvmXXX-ce;
+       updateScript = import ./update.nix {
+         inherit lib writeShellScript jq sourcesFilename name config gnused defaultVersion;
