@@ -1,10 +1,12 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python3Packages.pytorch: migrate to cudaPackages
-Date: Fri, 15 Apr 2022 03:02:49 +0000
-Message-ID: <168745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.pytorch: migrate to cudaPackages
+Date: Fri, 15 Apr 2022 03:02:50 +0000
+Message-ID: <168745.patch.3de958cac777@nixpkgs.nixlore.dev>
+In-Reply-To: <168745@nixpkgs.nixlore.dev>
+References: <168745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168745/commits/3de958cac777254b4e15d2cc3e9d3b61d2dbce46
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,151 @@ Content-Transfer-Encoding: 8bit
 
 Use the redistributable cuda packages, instead of runfile-based
 cudatoolkit
-
-~~Build log: https://gist.github.com/SomeoneSerge/4e5b5e9d9ee82c410eebad60d0cdc8f7~~
-
-~~All went awry, it used cudatoolkit through cudnn. Reworking~~
-
-EDIT later on 2022-04-15: Now it actually builds with cuda-redist! Rebased on the cudnn PR with removed propagatedBuildInputs, adjusted, and pushed
-
-CC @NixOS/cuda-maintainers
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168745
-base-commit: 0d8c3cf64b0fd724c335f5fc5e3976447452152d
+ pkgs/development/libraries/mpich/default.nix  |  5 +++
+ .../libraries/science/math/magma/default.nix  |  5 ++-
+ pkgs/development/libraries/ucx/default.nix    | 10 ++++-
+ .../python-modules/pytorch/default.nix        | 37 ++++++++++++++-----
+ 4 files changed, 46 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+index 60e543c46296..ad480e134cd2 100644
+--- a/pkgs/development/libraries/mpich/default.nix
++++ b/pkgs/development/libraries/mpich/default.nix
+@@ -42,6 +42,11 @@ stdenv.mkDerivation  rec {
+     sed -i 's:FC="gfortran":FC=${gfortran}/bin/gfortran:' $out/bin/mpifort
+   '';
+ 
++  passthru = {
++    cudaSupport = ch4backend.cudaSupport or false;
++    cudaPackages = ch4backend.cudaPackages or { };
++  };
++
+   meta = with lib; {
+     description = "Implementation of the Message Passing Interface (MPI) standard";
+ 
+diff --git a/pkgs/development/libraries/science/math/magma/default.nix b/pkgs/development/libraries/science/math/magma/default.nix
+index 05d7d4fa1842..73a81cb19445 100644
+--- a/pkgs/development/libraries/science/math/magma/default.nix
++++ b/pkgs/development/libraries/science/math/magma/default.nix
+@@ -72,5 +72,8 @@ in stdenv.mkDerivation {
+     maintainers = with maintainers; [ tbenst ];
+   };
+ 
+-  passthru.cudatoolkit = cudatoolkit;
++  passthru = {
++    # TODO: leave just cudaPackages
++    inherit cudatoolkit cudaPackages;
++  };
+ }
+diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
+index 0dc79d47dda7..96dad0e4b357 100644
+--- a/pkgs/development/libraries/ucx/default.nix
++++ b/pkgs/development/libraries/ucx/default.nix
+@@ -1,10 +1,13 @@
+ { lib, stdenv, fetchFromGitHub, autoreconfHook, doxygen
+ , numactl, rdma-core, libbfd, libiberty, perl, zlib, symlinkJoin
+ , enableCuda ? false
+-, cudatoolkit
++, cudaPackages
+ }:
+ 
+ let
++  # TODO: use the redistributable cuda packages instead
++  inherit (cudaPackages) cudatoolkit;
++
+   # Needed for configure to find all libraries
+   cudatoolkit' = symlinkJoin {
+     inherit (cudatoolkit) name meta;
+@@ -43,6 +46,11 @@ in stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  passthru = {
++    cudaSupport = enableCuda;
++    inherit cudaPackages;
++  };
++
+   meta = with lib; {
+     description = "Unified Communication X library";
+     homepage = "http://www.openucx.org";
+diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+index 810460a30ade..f4f0d9f56234 100644
+--- a/pkgs/development/python-modules/pytorch/default.nix
++++ b/pkgs/development/python-modules/pytorch/default.nix
+@@ -30,23 +30,42 @@
+   isPy3k, pythonOlder }:
+ 
+ let
+-  inherit (cudaPackages) cudatoolkit cudnn nccl;
++  inherit (cudaPackages) cudnn nccl;
+ in
+ 
+ # assert that everything needed for cuda is present and that the correct cuda versions are used
+-assert !cudaSupport || (let majorIs = lib.versions.major cudatoolkit.version;
++assert cudaSupport -> (let majorIs = cudaPackages.cudaMajorVersion;
+                         in majorIs == "9" || majorIs == "10" || majorIs == "11");
+ 
+ # confirm that cudatoolkits are sync'd across dependencies
+-assert !(MPISupport && cudaSupport) || mpi.cudatoolkit == cudatoolkit;
+-assert !cudaSupport || magma.cudatoolkit == cudatoolkit;
++# TODO: verify it's OK to equality-compare cudaPackages (which are attrsets, scopes, or whatever)
++assert (MPISupport && cudaSupport) -> mpi.cudaPackages == cudaPackages;
++assert cudaSupport -> (magma.cudaPackages == cudaPackages);
+ 
+ let
+   setBool = v: if v then "1" else "0";
++
++  # cudatoolkit.cc is a passthru attribute
++  # that points at a compatible gcc version,
++  # we're not really using cudatoolkit;
++  # not sure we really need to hard-code gcc,
++  # but this is out of scope of current PR
++  # (which is: migrating pytorch to redist cuda)
++  inherit (cudaPackages.cudatoolkit) cc;
++
+   cudatoolkit_joined = symlinkJoin {
+-    name = "${cudatoolkit.name}-unsplit";
++    name = "cudatoolkit-root";
+     # nccl is here purely for semantic grouping it could be moved to nativeBuildInputs
+-    paths = [ cudatoolkit.out cudatoolkit.lib nccl.dev nccl.out ];
++    paths = with cudaPackages; [
++      cuda_nvcc
++      cuda_cudart
++      libcublas
++      libcufft
++      libcusolver
++      libcusparse
++      nccl.dev
++      nccl.out
++    ];
+   };
+ 
+   # Give an explicit list of supported architectures for the build, See:
+@@ -105,7 +124,7 @@ let
+   final_cudaArchList =
+     if !cudaSupport || cudaArchList != null
+     then cudaArchList
+-    else cudaCapabilities."cuda${lib.versions.major cudatoolkit.version}";
++    else cudaCapabilities."cuda${cudaPackages.cudaMajorVersion}";
+ 
+   # Normally libcuda.so.1 is provided at runtime by nvidia-x11 via
+   # LD_LIBRARY_PATH=/run/opengl-driver/lib.  We only use the stub
+@@ -113,7 +132,7 @@ let
+   # to recompile pytorch on every update to nvidia-x11 or the kernel.
+   cudaStub = linkFarm "cuda-stub" [{
+     name = "libcuda.so.1";
+-    path = "${cudatoolkit}/lib/stubs/libcuda.so";
++    path = "${cudaPackages.cuda_cudart}/lib/stubs/libcuda.so";
+   }];
+   cudaStubEnv = lib.optionalString cudaSupport
+     "LD_LIBRARY_PATH=${cudaStub}\${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH ";
+@@ -156,7 +175,7 @@ in buildPythonPackage rec {
+ 
+   preConfigure = lib.optionalString cudaSupport ''
+     export TORCH_CUDA_ARCH_LIST="${lib.strings.concatStringsSep ";" final_cudaArchList}"
+-    export CC=${cudatoolkit.cc}/bin/gcc CXX=${cudatoolkit.cc}/bin/g++
++    export CC=${cc}/bin/gcc CXX=${cc}/bin/g++
+   '' + lib.optionalString (cudaSupport && cudnn != null) ''
+     export CUDNN_INCLUDE_DIR=${cudnn}/include
+   '';
