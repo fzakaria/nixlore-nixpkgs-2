@@ -1,15 +1,21 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: fix typo in mkRemovedOptionModule replacementInstructions
-Date: Fri, 15 Apr 2022 21:03:21 +0000
-Message-ID: <168831.c1100393550@nixpkgs.nixlore.dev>
-In-Reply-To: <168831@nixpkgs.nixlore.dev>
-References: <168831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] graalvmXX-ee: remove; graalvmXX-ce: remove Ruby/Python/WASM support
+Date: Fri, 15 Apr 2022 21:08:19 +0000
+Message-ID: <168816.c1100395787@nixpkgs.nixlore.dev>
+In-Reply-To: <168816@nixpkgs.nixlore.dev>
+References: <168816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168831#issuecomment-1100393550
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168816#issuecomment-1100395787
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the lightning fast merge!
+> I really like the cleanup👍🏼.
+> 
+> I remember that the native-image worked on aarch64-linux in my vm in my last pr. I will test that tomorrow and if it still works I guess we can enable that again.
+
+Well, at least when I tried via QEMU emulation mode it didn't work.
+
+The strange thing is that I only get this issue in `graalvm17-ce`. `graalvm11-ce` works fine.
