@@ -1,48 +1,31 @@
 From: "Giulio De Pasquale" <depasquale+git@giugl.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/31] Add patch (whoops)
-Date: Fri, 15 Apr 2022 20:54:41 +0000
-Message-ID: <168830.patch.8e0214b8c012@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/31] Fix typo
+Date: Fri, 15 Apr 2022 20:54:42 +0000
+Message-ID: <168830.patch.88662e1aa0a1@nixpkgs.nixlore.dev>
 In-Reply-To: <168830@nixpkgs.nixlore.dev>
 References: <168830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168830/commits/8e0214b8c0120b87be7829882879ec9a0a655805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168830/commits/88662e1aa0a194e6d35972773fb784aee610918f
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compiler-rt/X86-support-extension.patch   | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
- create mode 100644 pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch
+ pkgs/build-support/cc-wrapper/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch b/pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch
-new file mode 100644
-index 000000000000..f6f9336ad5ad
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch
-@@ -0,0 +1,23 @@
-+diff --git a/lib/builtins/CMakeLists.txt b/lib/builtins/CMakeLists.txt
-+index 3a66dd9c3fb..7efc85d9f9f 100644
-+--- a/lib/builtins/CMakeLists.txt
-++++ b/lib/builtins/CMakeLists.txt
-+@@ -301,6 +301,10 @@ if (NOT MSVC)
-+     i386/umoddi3.S
-+   )
-+ 
-++  set(i486_SOURCES ${i386_SOURCES})
-++  set(i586_SOURCES ${i386_SOURCES})
-++  set(i686_SOURCES ${i386_SOURCES})
-++
-+   if (WIN32)
-+     set(i386_SOURCES
-+       ${i386_SOURCES}
-+@@ -608,6 +612,7 @@ else ()
-+   endif()
-+ 
-+   foreach (arch ${BUILTIN_SUPPORTED_ARCH})
-++      message("arch: ${arch}")
-+     if (CAN_TARGET_${arch})
-+       # For ARM archs, exclude any VFP builtins if VFP is not supported
-+       if (${arch} MATCHES "^(arm|armhf|armv7|armv7s|armv7k|armv7m|armv7em)$")
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index e3c9453fab51..6aaee1e81ba8 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -472,7 +472,7 @@ stdenv.mkDerivation {
+     ''
+ 
+     # TODO: categorize these and figure out a better place for them
+-    + optionalString (hostPlatform.isCygwin || (hostPlatform.isx86_32 && hostPlatformn.useLLVM)) ''
++    + optionalString (hostPlatform.isCygwin || (hostPlatform.isx86_32 && hostPlatform.useLLVM)) ''
+       hardening_unsupported_flags+=" pic"
+     '' + optionalString targetPlatform.isMinGW ''
+       hardening_unsupported_flags+=" stackprotector fortify"
