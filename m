@@ -1,59 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gsd: 2.5.1 -> 2.5.2
-Date: Fri, 15 Apr 2022 23:44:14 +0000
-Message-ID: <168798.c1100472714@nixpkgs.nixlore.dev>
-In-Reply-To: <168798@nixpkgs.nixlore.dev>
-References: <168798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-shell-extension-impatience: unstable-2019-09-23 -> unstable-2022-03-26
+Date: Fri, 15 Apr 2022 23:46:34 +0000
+Message-ID: <168841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168798#issuecomment-1100472714
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168841
+X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ ./results/python310Packages.gsd/bin/gsd 
-Traceback (most recent call last):
-  File "/nix/store/wjbbv5qzda0amff05q5aw8k7xmsk90bl-python3.9-numpy-1.21.5/lib/python3.9/site-packages/numpy/core/__init__.py", line 22, in <module>
-    from . import multiarray
-  File "/nix/store/wjbbv5qzda0amff05q5aw8k7xmsk90bl-python3.9-numpy-1.21.5/lib/python3.9/site-packages/numpy/core/multiarray.py", line 12, in <module>
-    from . import overrides
-  File "/nix/store/wjbbv5qzda0amff05q5aw8k7xmsk90bl-python3.9-numpy-1.21.5/lib/python3.9/site-packages/numpy/core/overrides.py", line 7, in <module>
-    from numpy.core._multiarray_umath import (
-ModuleNotFoundError: No module named 'numpy.core._multiarray_umath'
+###### Description of changes
+Version bump, as old version did not support recent gnome versions, including 42 (`gnome.gnome-shell`)
 
-During handling of the above exception, another exception occurred:
+###### Things done
 
-Traceback (most recent call last):
-  File "/nix/store/b02maw97z12qxyyaz94b0q706p5sgzqd-python3.10-gsd-2.5.2/bin/.gsd-wrapped", line 6, in <module>
-    from gsd.__main__ import main
-  File "/nix/store/5gy16hadpr1gjxji3gnfl9rqgsh0ry6i-python3.9-gsd-2.5.2/lib/python3.9/site-packages/gsd/__main__.py", line 32, in <module>
-    from .hoomd import open as hoomd_open
-  File "/nix/store/5gy16hadpr1gjxji3gnfl9rqgsh0ry6i-python3.9-gsd-2.5.2/lib/python3.9/site-packages/gsd/hoomd.py", line 20, in <module>
-    import numpy
-  File "/nix/store/wjbbv5qzda0amff05q5aw8k7xmsk90bl-python3.9-numpy-1.21.5/lib/python3.9/site-packages/numpy/__init__.py", line 150, in <module>
-    from . import core
-  File "/nix/store/wjbbv5qzda0amff05q5aw8k7xmsk90bl-python3.9-numpy-1.21.5/lib/python3.9/site-packages/numpy/core/__init__.py", line 48, in <module>
-    raise ImportError(msg)
-ImportError: 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-IMPORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!
-
-Importing the numpy C-extensions failed. This error can happen for
-many reasons, often due to issues with your setup or how NumPy was
-installed.
-
-We have compiled some common reasons and troubleshooting tips at:
-
-    https://numpy.org/devdocs/user/troubleshooting-importerror.html
-
-Please note and check the following:
-
-  * The Python version is: Python3.10 from "/nix/store/8kbgr8p3av1fvpp4bvpyqssdqzg5l1k9-python3-3.10.3/bin/python3.10"
-  * The NumPy version is: "1.21.5"
-
-and make sure that they are the versions you expect.
-Please carefully study the documentation linked above for further help.
-
-Original error was: No module named 'numpy.core._multiarray_umath'
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168841
+base-commit: 35e020f5e66b00590ef5e617d204a67cb57bee21
