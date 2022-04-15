@@ -1,18 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cudaPackages.cudnn: migrate to redist cuda, fix missing zlib
-Date: Fri, 15 Apr 2022 19:34:10 +0000
-Message-ID: <168748.c1100313448@nixpkgs.nixlore.dev>
-In-Reply-To: <168748@nixpkgs.nixlore.dev>
-References: <168748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] staging-next: try to retrieve build log of python3.pkgs.requests on aarch64-darwin
+Date: Fri, 15 Apr 2022 19:36:08 +0000
+Message-ID: <168817.closed.1650051368@nixpkgs.nixlore.dev>
+In-Reply-To: <168817@nixpkgs.nixlore.dev>
+References: <168817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#issuecomment-1100313448
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168817
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't want to fall back to that bash for-loop again =\
-
-1. `patchelf`  needs `--prepend-rpath` and `--append-rpath`... and `--dedup-rpath`
-2. `autoPatchelf` needs `--always-add-libs` or something, that would be adding the selected rpaths unconditionally
+Closed without merging.
