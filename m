@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kittywitch" <kittywitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spdlog: fix build on aarch64-darwin + update
-Date: Fri, 15 Apr 2022 18:10:00 +0000
-Message-ID: <168586.merged.1650046200@nixpkgs.nixlore.dev>
-In-Reply-To: <168586@nixpkgs.nixlore.dev>
-References: <168586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap: Cross-compilation fix
+Date: Fri, 15 Apr 2022 19:04:17 +0000
+Message-ID: <168734.c1100296923@nixpkgs.nixlore.dev>
+In-Reply-To: <168734@nixpkgs.nixlore.dev>
+References: <168734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168586
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168734#issuecomment-1100296923
+X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82c5514d098777097e11f8e50d2a6e6d83bc570d.
+It would've made more sense to use the conditional, thus bypassing the need to go to staging due to a lack of needing rebuilds on the existing platforms.
