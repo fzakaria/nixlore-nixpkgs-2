@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ncdns: listen on IPv6 by default
-Date: Fri, 15 Apr 2022 15:34:58 +0000
-Message-ID: <168764.merged.1650036898@nixpkgs.nixlore.dev>
-In-Reply-To: <168764@nixpkgs.nixlore.dev>
-References: <168764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [21.11] php.packages.composer: 2.1.9 -> 2.3.5
+Date: Fri, 15 Apr 2022 15:37:06 +0000
+Message-ID: <168785.c1100182040@nixpkgs.nixlore.dev>
+In-Reply-To: <168785@nixpkgs.nixlore.dev>
+References: <168785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168764
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168785#issuecomment-1100182040
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68a102a2e4fe87fddc70b14e661cfeee03c00f98.
+Please prefix your PR's title with `[21.11]` when filing a backport PR.
