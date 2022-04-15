@@ -1,17 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [21.11] Can't Compose Email in Evolution (WebKitGtk issue)
-Date: Fri, 15 Apr 2022 06:15:21 +0000
-Message-ID: <168645.c1099884232@nixpkgs.nixlore.dev>
-In-Reply-To: <168645@nixpkgs.nixlore.dev>
-References: <168645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaxlib: fixed build with newer bazel version
+Date: Fri, 15 Apr 2022 06:54:03 +0000
+Message-ID: <168716.c1099901387@nixpkgs.nixlore.dev>
+In-Reply-To: <168716@nixpkgs.nixlore.dev>
+References: <168716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168645#issuecomment-1099884232
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168716#issuecomment-1099901387
+X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you perhaps try to run G_MESSAGES_DEBUG=all evolution in the command line and see if anything sticks out?
-
-I see nothing related to the broken message window, unfortunately.
+I think `dm-haiku` error is unrelated to `bazel` upgrade: I've seen it before the upgrade and this is exactly why I disabled the corresponding tests in https://github.com/NixOS/nixpkgs/pull/168545, while `jaxlib` was still building fine.
