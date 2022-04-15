@@ -1,15 +1,15 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jaxlib: fixed build with newer bazel version
-Date: Fri, 15 Apr 2022 08:11:04 +0000
-Message-ID: <168716.c1099950037@nixpkgs.nixlore.dev>
-In-Reply-To: <168716@nixpkgs.nixlore.dev>
-References: <168716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-21.11] Linux kernels 2022-04-13
+Date: Fri, 15 Apr 2022 08:34:05 +0000
+Message-ID: <168718.merged.1650011645@nixpkgs.nixlore.dev>
+In-Reply-To: <168718@nixpkgs.nixlore.dev>
+References: <168718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168716#issuecomment-1099950037
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168718
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for prosperity: jaxlib released v0.3.6 two days ago which included the bump to bazel-5.1.1
+Merged into release-21.11 as c5a2cd6245d50fdcbb055628f9dc5727c1f7d37c.
