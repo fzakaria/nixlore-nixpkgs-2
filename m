@@ -1,22 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Properly shut down the system
-Date: Fri, 15 Apr 2022 14:01:01 +0000
-Message-ID: <168774.rc851286514@nixpkgs.nixlore.dev>
-In-Reply-To: <168774.patch.30a00c29c4b0@nixpkgs.nixlore.dev>
-References: <168774@nixpkgs.nixlore.dev> <168774.patch.30a00c29c4b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hw-probe: init at 1.6.4
+Date: Fri, 15 Apr 2022 14:01:19 +0000
+Message-ID: <168787.rc851286653@nixpkgs.nixlore.dev>
+In-Reply-To: <168787.patch.75424ac7939a@nixpkgs.nixlore.dev>
+References: <168787@nixpkgs.nixlore.dev> <168787.patch.75424ac7939a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168774#discussion_r851286514
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168787#discussion_r851286653
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-> @@ -378,6 +378,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-> 
->  - `systemd-nspawn@.service` settings have been reverted to the default systemd behaviour. User namespaces are now activated by default. If you want to keep running nspawn containers without user namespaces you need to set `systemd.nspawn.<name>.execConfig.PrivateUsers = false`
-> 
-> +- `systemd-shutdown` is now properly linked on shutdown to unmount all filesystems and device mapper devices cleanly. This can be disabled using `boot.systemd.shutdown.enable`.
+> diff --git a/pkgs/tools/system/hw-probe/default.nix b/pkgs/tools/system/hw-probe/default.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +  '';
+> + 
+> +  meta = with lib; {
+> +    description = "Probe for hardware, check operability and find drivers";
+> +    homepage = "github.com/linuxhw/hw-probe";
+> +    platforms = with platforms; (linux ++ freebsd ++ netbsd ++ openbsd);
+> +    license = [ licenses.lgpl21 licenses.bsdOriginal ];
+> +    maintainers = with maintainers; [  ];
 
-This only applies if you opt in to use systemd in initrd, right? Maybe the release notes should reflect that.
+I'm aware that contribution guidelines require a maintainer. Sorry about that!
+
+I'm happy to leave this PR unmerged, since I'm not too keen to take on any maintainer tasks and only use this package once every few years.
