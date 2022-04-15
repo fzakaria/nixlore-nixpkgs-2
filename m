@@ -1,15 +1,15 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "skeleten" <skeleten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/libreddit: service hardening and test
-Date: Sun, 20 Mar 2022 08:49:31 +0000
-Message-ID: <133771.c1073201105@nixpkgs.nixlore.dev>
-In-Reply-To: <133771@nixpkgs.nixlore.dev>
-References: <133771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gocd-server, gocd-agent: 19.3.0-8959 -> 21.2.0-12498
+Date: Fri, 15 Apr 2022 19:59:05 +0000
+Message-ID: <133901.c1100346526@nixpkgs.nixlore.dev>
+In-Reply-To: <133901@nixpkgs.nixlore.dev>
+References: <133901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133771#issuecomment-1073201105
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133901#issuecomment-1100346526
+X-GitHub-Login: skeleten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have submitted the hardening options to upstream: https://github.com/spikecodes/libreddit/pull/453
+I'm closing this PR as it is stale and outdated
