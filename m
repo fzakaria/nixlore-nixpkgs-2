@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] brave: 1.36.122 -> 1.37.109
-Date: Fri, 15 Apr 2022 02:34:33 +0000
-Message-ID: <166736.closed.1649990073@nixpkgs.nixlore.dev>
-In-Reply-To: <166736@nixpkgs.nixlore.dev>
-References: <166736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wasmtime: 0.21.0 -> 0.35.2
+Date: Fri, 15 Apr 2022 07:00:24 +0000
+Message-ID: <166965.c1099904410@nixpkgs.nixlore.dev>
+In-Reply-To: <166965@nixpkgs.nixlore.dev>
+References: <166965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166736
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166965#issuecomment-1099904410
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you @sunfishcode!
+
+I just did a smoke test (https://github.com/NixOS/nixpkgs/compare/master...ereslibre:wasmtime-build-darwin)  and it builds and runs correctly.
+
+I will submit a new PR to nixpkgs as soon a new wasmtime version is tagged.
+
+cc/ @nomeata
