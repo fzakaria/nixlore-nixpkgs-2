@@ -1,31 +1,15 @@
-From: "Giulio De Pasquale" <depasquale+git@giugl.io>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/31] audiofile: Don't pass '-lgcc' if using LLVM env
-Date: Fri, 15 Apr 2022 20:54:46 +0000
-Message-ID: <168830.patch.d2bd74aeaa94@nixpkgs.nixlore.dev>
-In-Reply-To: <168830@nixpkgs.nixlore.dev>
-References: <168830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] *: riscv fixes/changes
+Date: Fri, 15 Apr 2022 20:54:47 +0000
+Message-ID: <168826.c1100390009@nixpkgs.nixlore.dev>
+In-Reply-To: <168826@nixpkgs.nixlore.dev>
+References: <168826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168830/commits/d2bd74aeaa947e4dd48e316ad38f9a0fd930447b
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#issuecomment-1100390009
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audiofile/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/audiofile/default.nix b/pkgs/development/libraries/audiofile/default.nix
-index 64c6d8ee4f51..d90bdf37aaab 100644
---- a/pkgs/development/libraries/audiofile/default.nix
-+++ b/pkgs/development/libraries/audiofile/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   # fix build with gcc9
--  NIX_CFLAGS_LINK = lib.optional (stdenv.system == "i686-linux") "-lgcc";
-+  NIX_CFLAGS_LINK = lib.optional (stdenv.system == "i686-linux" && !(stdenv.hostPlatform.useLLVM or false)) "-lgcc";
- 
-   # Even when statically linking, libstdc++.la is put in dependency_libs here,
-   # and hence libstdc++.so passed to the linker, just pass -lstdc++ and let the
+Would have liked to use the starfive linux fork as a patch on top of our kernel instead, but it would always fail at the patch stage, so instead using it verbatim for now.
