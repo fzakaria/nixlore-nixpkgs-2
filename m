@@ -1,15 +1,15 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_5: 5.0.0 -> 5.1.1
-Date: Fri, 15 Apr 2022 18:07:36 +0000
-Message-ID: <168476.c1100269115@nixpkgs.nixlore.dev>
-In-Reply-To: <168476@nixpkgs.nixlore.dev>
-References: <168476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wire-desktop: version bump
+Date: Fri, 15 Apr 2022 19:33:58 +0000
+Message-ID: <168317.c1100313304@nixpkgs.nixlore.dev>
+In-Reply-To: <168317@nixpkgs.nixlore.dev>
+References: <168317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168476#issuecomment-1100269115
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168317#issuecomment-1100313304
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela thanks. I'll consider this resolved then :)
+backported to 21.11 in https://github.com/NixOS/nixpkgs/pull/168818.
