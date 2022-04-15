@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.boschshcpy: 0.2.30 -> 0.2.31
-Date: Fri, 15 Apr 2022 21:59:35 +0000
-Message-ID: <168837.patch.b8cd059d5458@nixpkgs.nixlore.dev>
-In-Reply-To: <168837@nixpkgs.nixlore.dev>
-References: <168837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.1.37 -> 6.1.38
+Date: Fri, 15 Apr 2022 22:00:11 +0000
+Message-ID: <168834.c1100434095@nixpkgs.nixlore.dev>
+In-Reply-To: <168834@nixpkgs.nixlore.dev>
+References: <168834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168837/commits/b8cd059d5458ca1f5be94afa2e30712b13afbd28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168834#issuecomment-1100434095
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boschshcpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 168834` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/boschshcpy/default.nix b/pkgs/development/python-modules/boschshcpy/default.nix
-index 518a2d8b69e0..4c4e9234068e 100644
---- a/pkgs/development/python-modules/boschshcpy/default.nix
-+++ b/pkgs/development/python-modules/boschshcpy/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "boschshcpy";
--  version = "0.2.30";
-+  version = "0.2.31";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "tschamm";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-qq01hnNiJ6BUGhi5owYvxM+Kj7/KYp0vBpILmwPuZaw=";
-+    sha256 = "sha256-04qTjwnPckBHKBs9+BFWtTJ9uVc0U1oJAiLIE1nqQdE=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- metasploit
