@@ -1,28 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cudaPackages.cudnn: migrate to redist cuda, fix missing zlib
-Date: Fri, 15 Apr 2022 17:04:43 +0000
-Message-ID: <168748.rc851383468@nixpkgs.nixlore.dev>
-In-Reply-To: <168748.rc851118025@nixpkgs.nixlore.dev>
-References: <168748@nixpkgs.nixlore.dev> <168748.rc851118025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: Support Mini Panel
+Date: Fri, 15 Apr 2022 17:19:08 +0000
+Message-ID: <168789.c1100240914@nixpkgs.nixlore.dev>
+In-Reply-To: <168789@nixpkgs.nixlore.dev>
+References: <168789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#discussion_r851383468
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168789#issuecomment-1100240914
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-> @@ -17,44 +22,48 @@
-> [...]
-> +  ];
-> +
-> +  # Used by autoPatchelfHook
-> +  buildInputs = builtins.map lib.getLib [
-> +    cc.cc # libstdc++
-> +    libcublas
-> +    zlib
-> +  ];
+... This might actually be a suboptimal approach. I'm depending on nixpkgs libraries instead of some bundled with Resolve. Maybe that is the wrong idea.
 
-Aghh 🤦🏻 you mean  cudatolkit<11
-Sure, I'll fix it now
+I am having trouble replicating this to Resolve Studio. I'll see if using the bundled libraries helps with that and if so then consider updating this PR.
