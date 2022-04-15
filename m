@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patroni: enable for unix
-Date: Fri, 15 Apr 2022 16:34:31 +0000
-Message-ID: <168549.merged.1650040471@nixpkgs.nixlore.dev>
-In-Reply-To: <168549@nixpkgs.nixlore.dev>
-References: <168549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.24.0 -> 0.25.0
+Date: Fri, 15 Apr 2022 18:05:34 +0000
+Message-ID: <168531.c1100268043@nixpkgs.nixlore.dev>
+In-Reply-To: <168531@nixpkgs.nixlore.dev>
+References: <168531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168549
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168531#issuecomment-1100268043
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4f6ac3599cad24e7ad9b661d6398a00ad17eacb.
+LGTM and builds fine
+
+/status needs_merger
