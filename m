@@ -1,17 +1,25 @@
-From: "rrix" <rrix@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.apsw` fails to build
-Date: Fri, 15 Apr 2022 20:33:13 +0000
-Message-ID: <167626.c1100381167@nixpkgs.nixlore.dev>
-In-Reply-To: <167626@nixpkgs.nixlore.dev>
-References: <167626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-hijack: 2.1.10 -> 3.2.0
+Date: Fri, 15 Apr 2022 23:47:11 +0000
+Message-ID: <168046.r943796102@nixpkgs.nixlore.dev>
+In-Reply-To: <168046@nixpkgs.nixlore.dev>
+References: <168046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167626#issuecomment-1100381167
-X-GitHub-Login: rrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168046#pullrequestreview-943796102
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> broken somehow by this: [ac90f42](https://github.com/NixOS/nixpkgs/commit/ac90f4238934a643f1858855223a59c525c97828)
+Approved.
 
-that includes a pytest 6->7 bump, I can't say I'm surprised. I spent a week tracking down an incompatibility in a transitive dependency last week due to pulling in pytest 7 somewhere in a personal project.
+Hi
+
+sorry for the delay.
+
+This LGTM.
+
+Thanks.
+
+Reviewed-by: lsix <lsix@users.noreply.github.com>
