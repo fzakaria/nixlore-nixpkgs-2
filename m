@@ -1,26 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [staging-next] several gcc11 fixes
-Date: Fri, 15 Apr 2022 16:33:05 +0000
-Message-ID: <168797.rc851365379@nixpkgs.nixlore.dev>
-In-Reply-To: <168797.patch.cc4c52b4b81d@nixpkgs.nixlore.dev>
-References: <168797@nixpkgs.nixlore.dev> <168797.patch.cc4c52b4b81d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems/platforms: Do not import examples.nix, it is not needed
+Date: Fri, 15 Apr 2022 16:33:41 +0000
+Message-ID: <168784.rc851365682@nixpkgs.nixlore.dev>
+In-Reply-To: <168784.patch.4aab12d5a1aa@nixpkgs.nixlore.dev>
+References: <168784@nixpkgs.nixlore.dev> <168784.patch.4aab12d5a1aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168797#discussion_r851365379
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168784#discussion_r851365682
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4621,7 +4621,9 @@ with pkgs;
->  
->    createrepo_c = callPackage ../tools/package-management/createrepo_c { };
->  
-> -  cromfs = callPackage ../tools/archivers/cromfs { };
-> +  cromfs = callPackage ../tools/archivers/cromfs {
-> +    stdenv = stdenv.cc.isGNU then gcc10Stdenv else stdenv;
+> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+> @@ -500,7 +500,7 @@ rec {
+>    # based on:
+>    #   https://www.mail-archive.com/qemu-discuss@nongnu.org/msg05179.html
+>    #   https://gmplib.org/~tege/qemu.html#mips64-debian
+> -  mips64el-qemu-linux-gnuabi64 = (import ./examples).mips64el-linux-gnuabi64 // {
+> +  mips64el-qemu-linux-gnuabi64 = (import ./examples.nix { inherit lib; }).mips64el-linux-gnuabi64 // {
 
 ```suggestion
-    stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;
+  mips64el-qemu-linux-gnuabi64 = {
 ```
