@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] mruby: add patch for CVE-2022-1212
-Date: Fri, 15 Apr 2022 16:43:45 +0000
-Message-ID: <168802.merged.1650041025@nixpkgs.nixlore.dev>
-In-Reply-To: <168802@nixpkgs.nixlore.dev>
-References: <168802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plugwise: 0.17.6 -> 0.17.7
+Date: Fri, 15 Apr 2022 16:58:12 +0000
+Message-ID: <168786.r943563474@nixpkgs.nixlore.dev>
+In-Reply-To: <168786@nixpkgs.nixlore.dev>
+References: <168786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168802
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168786#pullrequestreview-943563474
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 042f9e2719461761af7c88ac1427151db09fbdac.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
