@@ -1,17 +1,17 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsq: 0.13.0 -> 0.14.0
-Date: Fri, 15 Apr 2022 06:06:29 +0000
-Message-ID: <168741.r943173115@nixpkgs.nixlore.dev>
-In-Reply-To: <168741@nixpkgs.nixlore.dev>
-References: <168741@nixpkgs.nixlore.dev>
+Subject: Re: [21.11] Can't Compose Email in Evolution (WebKitGtk issue)
+Date: Fri, 15 Apr 2022 06:06:50 +0000
+Message-ID: <168645.c1099880638@nixpkgs.nixlore.dev>
+In-Reply-To: <168645@nixpkgs.nixlore.dev>
+References: <168645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168741#pullrequestreview-943173115
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168645#issuecomment-1099880638
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Oh, this is on 21.11, could you try to update to [3.42.4](https://gitlab.gnome.org/GNOME/evolution/-/tags/3.42.4) first?
 
-Reviewed-by: liff <liff@users.noreply.github.com>
+I've updated to 3.42.4 and the issue persists. Downgrading webkitgtk resolves the issue. :(
