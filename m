@@ -1,41 +1,56 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lapack-reference: 3.10.0 -> 3.10.1
-Date: Fri, 15 Apr 2022 10:45:32 +0000
-Message-ID: <168777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lapack-reference: 3.10.0 -> 3.10.1
+Date: Fri, 15 Apr 2022 10:45:33 +0000
+Message-ID: <168777.patch.5f11f5b0e034@nixpkgs.nixlore.dev>
+In-Reply-To: <168777@nixpkgs.nixlore.dev>
+References: <168777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168777/commits/5f11f5b0e0349bb9bc04c9d25c282cb4f20cc944
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-http://www.netlib.org/lapack/lapack-3.10.1.html
-
-###### Things done
-* removed CVE-2021-4048 patch, which has been included in upstream.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168777
-base-commit: 56cb8cb306a4f02a1aa3cb59bb918305695ce785
+ .../libraries/science/math/liblapack/default.nix    | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/liblapack/default.nix b/pkgs/development/libraries/science/math/liblapack/default.nix
+index 9f481961e5bf..05470f61dd3e 100644
+--- a/pkgs/development/libraries/science/math/liblapack/default.nix
++++ b/pkgs/development/libraries/science/math/liblapack/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , gfortran
+ , cmake
+ , shared ? true
+@@ -11,23 +10,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "liblapack";
+-  version = "3.10.0";
++  version = "3.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Reference-LAPACK";
+     repo = "lapack";
+     rev = "v${version}";
+-    sha256 = "sha256-ewYUM+M7jDO5LLnB4joiKkqgXjEDmWbFZbgad8x98gc=";
++    sha256 = "07wwydw72gl4fhfqcyc8sbz7ynm0i23pggyfqn0r9a29g7qh8bqs";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2021-4048.patch";
+-      url = "https://github.com/Reference-LAPACK/lapack/commit/0631b6beaed60ba118b0b027c0f8d35397bf5df0.patch";
+-      sha256 = "1bqjw3f6ak9iz97y7ckn0rrfcgrzbn9prgfasl489qpxgzp2kjh8";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ gfortran cmake ];
+ 
+   # Configure stage fails on aarch64-darwin otherwise, due to either clang 11 or gfortran 10.
