@@ -1,27 +1,22 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hw-probe: init at 1.6.4
-Date: Fri, 15 Apr 2022 13:57:20 +0000
-Message-ID: <168787.rc851284590@nixpkgs.nixlore.dev>
-In-Reply-To: <168787.patch.75424ac7939a@nixpkgs.nixlore.dev>
-References: <168787@nixpkgs.nixlore.dev> <168787.patch.75424ac7939a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Properly shut down the system
+Date: Fri, 15 Apr 2022 14:01:01 +0000
+Message-ID: <168774.rc851286514@nixpkgs.nixlore.dev>
+In-Reply-To: <168774.patch.30a00c29c4b0@nixpkgs.nixlore.dev>
+References: <168774@nixpkgs.nixlore.dev> <168774.patch.30a00c29c4b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168787#discussion_r851284590
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168774#discussion_r851286514
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/hw-probe/default.nix b/pkgs/tools/system/hw-probe/default.nix
-> @@ -0,0 +1,108 @@
-> [...]
-> +        systemd # (systemd-analyze)
-> +        acpica-tools
-> +        drm_info
-> +        mesa-demos
-> +        memtester
-> +        sysstat # (iostat)
-> +        cpuid
-> +        util-linuxMinimal # (rfkill)
+> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+> @@ -378,6 +378,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+> 
+>  - `systemd-nspawn@.service` settings have been reverted to the default systemd behaviour. User namespaces are now activated by default. If you want to keep running nspawn containers without user namespaces you need to set `systemd.nspawn.<name>.execConfig.PrivateUsers = false`
+> 
+> +- `systemd-shutdown` is now properly linked on shutdown to unmount all filesystems and device mapper devices cleanly. This can be disabled using `boot.systemd.shutdown.enable`.
 
-I've used `util-linuxMinimal` instead of `util-linux` to copy similar code in inxi. Not sure what best practice is
+This only applies if you opt in to use systemd in initrd, right? Maybe the release notes should reflect that.
