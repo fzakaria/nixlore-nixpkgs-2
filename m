@@ -1,15 +1,24 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysigma-backend-insightidr: 0.1.4 -> 0.1.5
-Date: Fri, 15 Apr 2022 21:13:21 +0000
-Message-ID: <168806.merged.1650057201@nixpkgs.nixlore.dev>
-In-Reply-To: <168806@nixpkgs.nixlore.dev>
-References: <168806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pypykatz: 0.5.2 -> 0.5.6
+Date: Fri, 15 Apr 2022 21:13:51 +0000
+Message-ID: <168807.c1100398260@nixpkgs.nixlore.dev>
+In-Reply-To: <168807@nixpkgs.nixlore.dev>
+References: <168807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168807#issuecomment-1100398260
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64f6a63a437c006c0b3c8d46dc9979b39733ea35.
+Result of `nixpkgs-review pr 168807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python310Packages.aesedb
+- python310Packages.lsassy
+- python310Packages.pypykatz
+- python39Packages.aesedb
+- python39Packages.lsassy
+- python39Packages.pypykatz
