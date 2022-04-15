@@ -1,58 +1,39 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3.pkgs.bcrypt: fix build
-Date: Fri, 15 Apr 2022 01:54:51 +0000
-Message-ID: <168737.patch.d52b53fd9ea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python39Packages.cffi: move prePatch to postPatch to not break patches
+Date: Fri, 15 Apr 2022 01:54:52 +0000
+Message-ID: <168737.patch.f0719291bc23@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/d52b53fd9ea0c8a75383457a60bcf22fe3b6f5f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/f0719291bc23766be9d266fbe2ac1c397fe856ef
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also use pyproject format as we're heading that direction.
 ---
- pkgs/development/python-modules/bcrypt/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/cffi/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bcrypt/default.nix b/pkgs/development/python-modules/bcrypt/default.nix
-index 16d059cb46d7..13fb25d03714 100644
---- a/pkgs/development/python-modules/bcrypt/default.nix
-+++ b/pkgs/development/python-modules/bcrypt/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, setuptools
- , isPyPy
- , fetchPypi
- , pythonOlder
-@@ -11,7 +12,7 @@
- buildPythonPackage rec {
-   pname = "bcrypt";
-   version = "3.2.0";
--  format = "setuptools";
-+  format = "pyproject";
+diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+index a65cd297f43f..22d2e87cd276 100644
+--- a/pkgs/development/python-modules/cffi/default.nix
++++ b/pkgs/development/python-modules/cffi/default.nix
+@@ -19,11 +19,12 @@ if isPyPy then null else buildPythonPackage rec {
  
-   disabled = pythonOlder "3.6";
+   propagatedBuildInputs = [ pycparser ];
  
-@@ -20,13 +21,16 @@ buildPythonPackage rec {
-     sha256 = "5b93c1726e50a93a033c36e5ca7fdcd29a5c7395af50a6892f5d9e7c6cfbfb29";
-   };
+-  prePatch = lib.optionalString stdenv.isDarwin ''
++  postPatch = lib.optionalString stdenv.isDarwin ''
+     # Remove setup.py impurities
+-    substituteInPlace setup.py --replace "'-iwithsysroot/usr/include/ffi'" ""
+-    substituteInPlace setup.py --replace "'/usr/include/ffi'," ""
+-    substituteInPlace setup.py --replace '/usr/include/libffi' '${lib.getDev libffi}/include'
++    substituteInPlace setup.py \
++      --replace "'-iwithsysroot/usr/include/ffi'" "" \
++      --replace "'/usr/include/ffi'," "" \
++      --replace '/usr/include/libffi' '${lib.getDev libffi}/include'
+   '';
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     six
--  ] ++ lib.optional (!isPyPy) [
-     cffi
-   ];
- 
--  propagatedNativeBuildInputs = lib.optional (!isPyPy) [
-+  propagatedNativeBuildInputs = [
-     cffi
-   ];
- 
+   # The tests use -Werror but with python3.6 clang detects some unreachable code.
