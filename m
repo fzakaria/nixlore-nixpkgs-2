@@ -1,15 +1,21 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: 0.0.21-13388-4a86638ce -> 0.0.21-13393-3002e592c
-Date: Fri, 15 Apr 2022 09:35:55 +0000
-Message-ID: <167050.closed.1650015355@nixpkgs.nixlore.dev>
-In-Reply-To: <167050@nixpkgs.nixlore.dev>
-References: <167050@nixpkgs.nixlore.dev>
+Subject: Re: 22.05 Feature Freeze
+Date: Fri, 15 Apr 2022 13:06:12 +0000
+Message-ID: <167025.c1100097247@nixpkgs.nixlore.dev>
+In-Reply-To: <167025@nixpkgs.nixlore.dev>
+References: <167025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167050
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1100097247
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No big changes blocking a release scheduled for Haskell anymore, but we have some prominent failures / regressions due to recent changes (see also https://github.com/NixOS/nixpkgs/issues/167859):
+
+* `hasura-graphql-engine`
+* `spago`
+* `jl`
+
+Out of those, at least `spago` should probably be fixed for 22.05.
