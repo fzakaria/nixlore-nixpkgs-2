@@ -1,72 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatext: 1.160.2 -> 1.161.0
-Date: Fri, 15 Apr 2022 01:46:07 +0000
-Message-ID: <168736.patch.1027708f7857@nixpkgs.nixlore.dev>
-In-Reply-To: <168736@nixpkgs.nixlore.dev>
-References: <168736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.mutagen: fix default output not containg code
+Date: Fri, 15 Apr 2022 02:04:55 +0000
+Message-ID: <168738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168736/commits/1027708f7857ebdd499cf867559de7e2778b09d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168738
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/cudatext/default.nix |  4 ++--
- pkgs/applications/editors/cudatext/deps.json   | 12 ++++++------
- 2 files changed, 8 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/cudatext/default.nix b/pkgs/applications/editors/cudatext/default.nix
-index 39984f93c586..87338eec891e 100644
---- a/pkgs/applications/editors/cudatext/default.nix
-+++ b/pkgs/applications/editors/cudatext/default.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cudatext";
--  version = "1.160.2";
-+  version = "1.161.0";
- 
-   src = fetchFromGitHub {
-     owner = "Alexey-T";
-     repo = "CudaText";
-     rev = version;
--    sha256 = "sha256-moKuiW5kd0jdAk0lBLX8ZWeT/locxGAvM4oOqvMGsr4=";
-+    sha256 = "sha256-FxeJpKc++fDHdYuYmjL6qY/rilA++ljcB/9U54+/+P0=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/applications/editors/cudatext/deps.json b/pkgs/applications/editors/cudatext/deps.json
-index ab490ebd7a40..be40930a227e 100644
---- a/pkgs/applications/editors/cudatext/deps.json
-+++ b/pkgs/applications/editors/cudatext/deps.json
-@@ -16,8 +16,8 @@
-   },
-   "ATSynEdit": {
-     "owner": "Alexey-T",
--    "rev": "2022.04.06",
--    "sha256": "sha256-EnPOAl1qsdcYzmUgT5rSYqY/xOLSfDcMNCXIG8LC4H0="
-+    "rev": "2022.04.11",
-+    "sha256": "sha256-CoNjxQSQJhtVvvO9fJBGmfjbWhwZJ31Jk0YcISKqKiU="
-   },
-   "ATSynEdit_Cmp": {
-     "owner": "Alexey-T",
-@@ -26,13 +26,13 @@
-   },
-   "EControl": {
-     "owner": "Alexey-T",
--    "rev": "2022.04.08",
--    "sha256": "sha256-pPlb8rr5loYVzKw/7R2kogSAosmViwGM3cehVwf4EYY="
-+    "rev": "2022.04.11.1",
-+    "sha256": "sha256-QwxnP7zY5AaMBqe2qH2l8lrfD6JQ+RNY5sucwL+o1Ts="
-   },
-   "ATSynEdit_Ex": {
-     "owner": "Alexey-T",
--    "rev": "2022.03.28",
--    "sha256": "sha256-TpAaL7/bhnrQgAq1mUTdEWXecSmznWy/iAw+TMMrQGo="
-+    "rev": "2022.04.11",
-+    "sha256": "sha256-wzE6lNhrXsBOP+Zx+qAcj6Hhf87qqDaqKf9up7I3ZUo="
-   },
-   "Python-for-Lazarus": {
-     "owner": "Alexey-T",
+Closes #168504
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168738
+base-commit: 5181d5945eda382ff6a9ca3e072ed6ea9b547fee
