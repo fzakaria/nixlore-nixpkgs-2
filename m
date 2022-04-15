@@ -1,83 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3Packages.clize: relax docutils constraint, set up extras-require
-Date: Fri, 15 Apr 2022 01:54:25 +0000
-Message-ID: <168737.patch.45e30be21ad5@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python3Packages.dugong: disable tests on python310
+Date: Fri, 15 Apr 2022 01:54:26 +0000
+Message-ID: <168737.patch.2e4bb34c632b@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/45e30be21ad53fddbe1f0f0dc466fa7e94972712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/2e4bb34c632b93921042816be0d892d2c9d8d4d1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/clize/default.nix          | 35 ++++++++++++++-----
- 1 file changed, 26 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/dugong/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/clize/default.nix b/pkgs/development/python-modules/clize/default.nix
-index 75c4513d1e3a..10b4c8f68c69 100644
---- a/pkgs/development/python-modules/clize/default.nix
-+++ b/pkgs/development/python-modules/clize/default.nix
-@@ -1,12 +1,18 @@
- { lib
+diff --git a/pkgs/development/python-modules/dugong/default.nix b/pkgs/development/python-modules/dugong/default.nix
+index 5130ea3b0043..190411b5333c 100644
+--- a/pkgs/development/python-modules/dugong/default.nix
++++ b/pkgs/development/python-modules/dugong/default.nix
+@@ -2,6 +2,7 @@
  , buildPythonPackage
- , fetchPypi
--, python-dateutil
-+
-+# propagtes
- , sigtools
- , six
- , attrs
- , od
- , docutils
-+
-+# extras: datetime
-+, python-dateutil
-+
-+# tests
- , pygments
- , unittest2
+ , fetchFromGitHub
+ , pythonOlder
++, pythonAtLeast
  , pytestCheckHook
-@@ -21,6 +27,25 @@ buildPythonPackage rec {
-     sha256 = "3177a028e4169d8865c79af82bdd441b24311d4bd9c0ae8803641882d340a51d";
-   };
+ }:
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "docutils ~= 0.17.0" "docutils"
-+  '';
-+
-+  propagatedBuildInputs = [
-+    attrs
-+    docutils
-+    od
-+    sigtools
-+    six
-+  ];
-+
-+  passthru.extras-require = {
-+    datetime = [
-+      python-dateutil
-+    ];
-+  };
-+
-   # repeated_test no longer exists in nixpkgs
-   # also see: https://github.com/epsy/clize/issues/74
-   doCheck = false;
-@@ -31,14 +56,6 @@ buildPythonPackage rec {
-     unittest2
+@@ -21,6 +22,10 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
--  propagatedBuildInputs = [
--    attrs
--    docutils
--    od
--    sigtools
--    six
--  ];
--
-   pythonImportsCheck = [ "clize" ];
++  # Lots of tests hang during teardown with:
++  #   ssl.SSLEOFError: EOF occurred in violation of protocol (_ssl.c:2396)
++  doCheck = pythonOlder "3.10";
++
+   pythonImportsCheck = [ "dugong" ];
  
    meta = with lib; {
