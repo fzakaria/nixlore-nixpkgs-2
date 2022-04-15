@@ -1,34 +1,39 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python3Packages.pytorch: comment on cudaPackages equality
-Date: Fri, 15 Apr 2022 03:02:57 +0000
-Message-ID: <168745.patch.befe56a1ee1d@nixpkgs.nixlore.dev>
-In-Reply-To: <168745@nixpkgs.nixlore.dev>
-References: <168745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] kotatogram-desktop: update tg_owt, fix build on Darwin & screensharing on Wayland
+Date: Fri, 15 Apr 2022 03:16:49 +0000
+Message-ID: <168746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168745/commits/befe56a1ee1d383fafaf9db41e3f4fc506578da1
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168746
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytorch/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-index a9f040016b1a..ff92c854a9a8 100644
---- a/pkgs/development/python-modules/pytorch/default.nix
-+++ b/pkgs/development/python-modules/pytorch/default.nix
-@@ -37,8 +37,9 @@ in
- assert cudaSupport -> (let majorIs = cudaPackages.cudaMajorVersion;
-                         in majorIs == "9" || majorIs == "10" || majorIs == "11");
- 
--# confirm that cudatoolkits are sync'd across dependencies
--# TODO: verify it's OK to equality-compare cudaPackages (which are attrsets, scopes, or whatever)
-+# We expect referential equality of all cudaPackages used to ensure consistency
-+# You can make an overlay and pass the same cudaPackages to pytorch, mpi, and magma
-+# TODO: `==` is an implementation detail; move comparison logic to cudaPackages
- assert (MPISupport && cudaSupport) -> mpi.cudaPackages == cudaPackages;
- assert cudaSupport -> (magma.cudaPackages == cudaPackages);
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin (with GH actions)
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) (only on Linux though)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168746
+base-commit: c18683f350c7b995d12ee4aa0003311d46a5ea93
