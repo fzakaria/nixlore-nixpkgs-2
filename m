@@ -1,33 +1,21 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] fwbuilder: add `Wno-error` for gcc11
-Date: Fri, 15 Apr 2022 15:56:21 +0000
-Message-ID: <168797.patch.5ea7a84ceb89@nixpkgs.nixlore.dev>
-In-Reply-To: <168797@nixpkgs.nixlore.dev>
-References: <168797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [21.11] php.packages.composer: 2.1.9 -> 2.3.5
+Date: Fri, 15 Apr 2022 15:56:22 +0000
+Message-ID: <168785.r943519357@nixpkgs.nixlore.dev>
+In-Reply-To: <168785@nixpkgs.nixlore.dev>
+References: <168785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168797/commits/5ea7a84ceb8996e1726c03d119a735080b1110ec
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168785#pullrequestreview-943519357
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/fwbuilder/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/tools/security/fwbuilder/default.nix b/pkgs/tools/security/fwbuilder/default.nix
-index 66d7a5a7537a..398e552ffe42 100644
---- a/pkgs/tools/security/fwbuilder/default.nix
-+++ b/pkgs/tools/security/fwbuilder/default.nix
-@@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
-     wrapQtAppsHook
-   ];
- 
-+  NIX_CFLAGS_COMPILE = [
-+    "-Wno-error=misleading-indentation"
-+  ];
-+
-   meta = with lib; {
-     description = "GUI Firewall Management Application";
-     homepage    = "https://github.com/fwbuilder/fwbuilder";
+On a side-note I don't see why we shouldn't backport composer by default in the future, this would've aved the additional workload of cherry-picking each update now.
+
+Considering that composer seems to rather strictly adhere to semver I wouldn't worry here as long as we don't have to backport major updates or updates that drop support for PHP versions we still support (which seems rather unlikely since they supported 5.3 for quite a while now and now support everything back to 7.2).
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
