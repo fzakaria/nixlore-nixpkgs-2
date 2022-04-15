@@ -1,22 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2022-04-15
-Date: Fri, 15 Apr 2022 01:53:16 +0000
-Message-ID: <168737@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.widgetsnbextension: 3.5.2 -> 3.6.0
+Date: Fri, 15 Apr 2022 01:53:17 +0000
+Message-ID: <168737.patch.36d3f01a687e@nixpkgs.nixlore.dev>
+In-Reply-To: <168737@nixpkgs.nixlore.dev>
+References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/36d3f01a687e11c4653f61a677803526907f3293
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-workflow docs: [nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy](https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy)
-constitutents: [hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents](https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents)
-jobset: [hydra.nixos.org/jobset/nixpkgs/staging-next](https://hydra.nixos.org/jobset/nixpkgs/staging-next)
-nix-review reports: https://malob.github.io/nix-review-tools-reports/
-
-Previous staging-next #168140
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168737
-base-commit: 212dde2609b3011da6f7ba65b45a002fcc40ea7e
+ .../development/python-modules/widgetsnbextension/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/widgetsnbextension/default.nix b/pkgs/development/python-modules/widgetsnbextension/default.nix
+index 8f6cb6ad1867..5b4f535563c2 100644
+--- a/pkgs/development/python-modules/widgetsnbextension/default.nix
++++ b/pkgs/development/python-modules/widgetsnbextension/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "widgetsnbextension";
+-  version = "3.5.2";
++  version = "3.6.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e0731a60ba540cd19bbbefe771a9076dcd2dde90713a8f87f27f53f2d1db7727";
++    sha256 = "sha256-6Ep6n8ubrz1XEG4YSnOJqPjrk1v3QaXrnWCqGMwCmoA=";
+   };
+ 
+   propagatedBuildInputs = [ notebook ];
