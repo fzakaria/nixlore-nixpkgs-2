@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] napari: 0.4.14 -> 0.4.15
-Date: Fri, 15 Apr 2022 04:15:56 +0000
-Message-ID: <168749.patch.11e148c25978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] napari: 0.4.14 -> 0.4.15
+Date: Fri, 15 Apr 2022 04:27:52 +0000
+Message-ID: <168749.r943136155@nixpkgs.nixlore.dev>
 In-Reply-To: <168749@nixpkgs.nixlore.dev>
 References: <168749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168749/commits/11e148c25978bb994a9a070f82be9c42e8e72100
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168749#pullrequestreview-943136155
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/napari/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/napari/default.nix b/pkgs/development/python-modules/napari/default.nix
-index f7d5b24c19e5..837936f17a0a 100644
---- a/pkgs/development/python-modules/napari/default.nix
-+++ b/pkgs/development/python-modules/napari/default.nix
-@@ -28,7 +28,7 @@
- , wrapQtAppsHook
- }: mkDerivationWith buildPythonPackage rec {
-   pname = "napari";
--  version = "0.4.14";
-+  version = "0.4.15";
- 
-   format = "pyproject";
- 
-@@ -36,7 +36,7 @@
-     owner = "napari";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-uDDj5dzsT4tRVV0Y+CYegiCpLM77XFaXEXEZXTnX808=";
-+    sha256 = "sha256-52TDMU6box7TA26P0F9ZgPr8fyzYM646lPUfOektOuE=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+Build builds. Gui runs.
+
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
