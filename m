@@ -1,40 +1,38 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wire-desktop: linux 3.26.2941 -> 3.27.2944, mac 3.26.4145 -> 3.27.4357
-Date: Fri, 15 Apr 2022 19:33:40 +0000
-Message-ID: <168818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wire-desktop: linux 3.26.2941 -> 3.27.2944
+Date: Fri, 15 Apr 2022 19:33:41 +0000
+Message-ID: <168818.patch.1f0e6f86ab63@nixpkgs.nixlore.dev>
+In-Reply-To: <168818@nixpkgs.nixlore.dev>
+References: <168818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168818/commits/1f0e6f86ab6334a372b735aa21e16d50c1e501ea
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Backport of https://github.com/NixOS/nixpkgs/pull/168317 and https://github.com/NixOS/nixpkgs/pull/168653 to `release-21.11`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit afcedb3f0a4a3e1a2306d5764792b38a8ee84759)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168818
-base-commit: 042f9e2719461761af7c88ac1427151db09fbdac
+ .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+index fc8fbdcede3d..8dc16f58747c 100644
+--- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+@@ -23,12 +23,12 @@ let
+ 
+   version = {
+     x86_64-darwin = "3.26.4145";
+-    x86_64-linux = "3.26.2941";
++    x86_64-linux = "3.27.2944";
+   }.${system} or throwSystem;
+ 
+   sha256 = {
+     x86_64-darwin = "1ck74a9z2mrwmljrqm347bqhjiaf1v0bf1jfnp58cqngh5ygqnf2";
+-    x86_64-linux = "01gy84gr0gw5ap7hpy72azaf6hlzac7vxkn5cgad5sfbyzxgjgc9";
++    x86_64-linux = "1wqnrmp8q84izvqv25fgks5pv6la3vahm5dsn7bc6zxqb0xz2xvy";
+   }.${system} or throwSystem;
+ 
+   meta = with lib; {
