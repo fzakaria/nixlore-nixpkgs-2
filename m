@@ -1,25 +1,17 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prowlarr: not working correctly without user
-Date: Sat, 09 Apr 2022 11:30:37 +0000
-Message-ID: <155475.c1093940244@nixpkgs.nixlore.dev>
-In-Reply-To: <155475@nixpkgs.nixlore.dev>
-References: <155475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] emacs: integrate macport into generic drv
+Date: Fri, 15 Apr 2022 15:52:04 +0000
+Message-ID: <155360.c1100191729@nixpkgs.nixlore.dev>
+In-Reply-To: <155360@nixpkgs.nixlore.dev>
+References: <155360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155475#issuecomment-1093940244
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155360#issuecomment-1100191729
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had *some* issue with prowlarr at one point, and this solved it:
+> Should I just give up and build from source instead?
 
-```nix
-{
-  systemd.services.prowlarr.environment.HOME = "/var/empty";
-}
-```
-
-Might be the same problem, as I vaguely remember something about SSL, and this seemed to help (without needing to make prowlarr run under a "proper", non-dynamic user).
-
-dotnet seems to not like `$HOME` being unset (which I assume is what happens when running under `DynamicUser`). Not sure why this does not happen with other *arr-s.
+YES
