@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audible-cli: Init at 0.1.3
-Date: Fri, 15 Apr 2022 12:09:03 +0000
-Message-ID: <168124.c1100067666@nixpkgs.nixlore.dev>
-In-Reply-To: <168124@nixpkgs.nixlore.dev>
-References: <168124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] igraph: 0.9.7 -> 0.9.8
+Date: Fri, 15 Apr 2022 14:03:19 +0000
+Message-ID: <168346.merged.1650031399@nixpkgs.nixlore.dev>
+In-Reply-To: <168346@nixpkgs.nixlore.dev>
+References: <168346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168124#issuecomment-1100067666
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168346
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated the PR to the newly released version of the audible package. Still works as expected
+Merged into master as 7b9e43199ed166f41ccaccbf42977f454b77d665.
