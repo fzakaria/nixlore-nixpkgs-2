@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bluej: fix gsettings schemas
-Date: Fri, 15 Apr 2022 01:46:48 +0000
-Message-ID: <134523.rc850982989@nixpkgs.nixlore.dev>
-In-Reply-To: <134523.rc690991818@nixpkgs.nixlore.dev>
-References: <134523@nixpkgs.nixlore.dev> <134523.rc690991818@nixpkgs.nixlore.dev>
+Date: Fri, 15 Apr 2022 01:47:23 +0000
+Message-ID: <134523.rc850983401@nixpkgs.nixlore.dev>
+In-Reply-To: <134523.patch.cc222b4fea66@nixpkgs.nixlore.dev>
+References: <134523@nixpkgs.nixlore.dev> <134523.patch.cc222b4fea66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134523#discussion_r850982989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134523#discussion_r850983401
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    done
 > +    if (( !dotglobOpt )); then shopt -u dotglob; fi
 
-That option can't be something different than the default value. Thats why we have the build sandbox.
+```suggestion
+    shopt -s dotglob
+    for file in usr/*; do
+      cp -R "$file" "$out"
+    done
+```
