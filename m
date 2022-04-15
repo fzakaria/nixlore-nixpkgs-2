@@ -1,73 +1,50 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tests/ncdns: fix test
-Date: Fri, 15 Apr 2022 08:24:17 +0000
-Message-ID: <168764.patch.a1cb6e5a88b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/release-notes: document ncdns incompatible changes
+Date: Fri, 15 Apr 2022 08:24:18 +0000
+Message-ID: <168764.patch.3bb46db14e28@nixpkgs.nixlore.dev>
 In-Reply-To: <168764@nixpkgs.nixlore.dev>
 References: <168764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168764/commits/a1cb6e5a88b607ef18feedee5d9b6ac952173d9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168764/commits/3bb46db14e289d751d5ab06b59fb88d38ad8038c
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Add another wait_for_unit("pdns-recursor")
-   (this is needed when DNSSEC is disabled)
-
-2. Make everything IPv6
 ---
- nixos/tests/ncdns.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ nixos/doc/manual/from_md/release-notes/rl-2205.section.xml | 7 +++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md          | 2 ++
+ 2 files changed, 9 insertions(+)
 
-diff --git a/nixos/tests/ncdns.nix b/nixos/tests/ncdns.nix
-index 50193676f34f..5099d697e035 100644
---- a/nixos/tests/ncdns.nix
-+++ b/nixos/tests/ncdns.nix
-@@ -29,10 +29,10 @@ in
-   };
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index e5e03ace0942..96dbfd59c83b 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -504,6 +504,13 @@
+           </listitem>
+         </itemizedlist>
+       </listitem>
++      <listitem>
++        <para>
++          In the ncdns module, the default value of
++          <literal>services.ncdns.address</literal> has been changed to
++          the IPv6 loopback address (<literal>::1</literal>).
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>openssh</literal> has been update to 8.9p1, changing
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 0a4b43db8fad..a1b0212fafc3 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -160,6 +160,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+       (`services.pdns-recursor.dns.address`, `services.pdns-recursor.dns.allowFrom`);
+     - allow only local connections to the REST API server (`services.pdns-recursor.api.allowFrom`).
  
-   nodes.server = { ... }: {
--    networking.nameservers = [ "127.0.0.1" ];
-+    networking.nameservers = [ "::1" ];
++- In the ncdns module, the default value of `services.ncdns.address` has been changed to the IPv6 loopback address (`::1`).
++
+ - `openssh` has been update to 8.9p1, changing the FIDO security key middleware interface.
  
-     services.namecoind.rpc = {
--      address = "127.0.0.1";
-+      address = "::1";
-       user = "namecoin";
-       password = "secret";
-       port = 8332;
-@@ -45,7 +45,7 @@ in
-       script = ''
-         while true; do
-           echo -e "HTTP/1.1 200 OK\n\n $(<${fakeReply})\n" \
--            | ${pkgs.netcat}/bin/nc -N -l 127.0.0.1 8332
-+            | ${pkgs.netcat}/bin/nc -N -l ::1 8332
-         done
-       '';
-     };
-@@ -58,14 +58,10 @@ in
-       identity.address    = "1.0.0.1";
-     };
- 
--    services.pdns-recursor = {
--      enable = true;
--      dns.allowFrom = [ "127.0.0.0/8" ];
--      resolveNamecoin = true;
--    };
-+    services.pdns-recursor.enable = true;
-+    services.pdns-recursor.resolveNamecoin = true;
- 
-     environment.systemPackages = [ pkgs.dnsutils ];
--
-   };
- 
-   testScript =
-@@ -91,6 +87,7 @@ in
-           assert "example.com" in server.succeed("dig SOA @localhost -p 5333 bit")
- 
-       with subtest("bit. zone forwarding works"):
-+          server.wait_for_unit("pdns-recursor")
-           assert "1.2.3.4" in server.succeed("host test.bit")
-     '';
- })
+ - `services.k3s.enable` no longer implies `systemd.enableUnifiedCgroupHierarchy = false`, and will default to the 'systemd' cgroup driver when using `services.k3s.docker = true`.
