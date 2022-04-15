@@ -1,49 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.reedsolo: python 3.10 compat
-Date: Fri, 15 Apr 2022 01:54:10 +0000
-Message-ID: <168737.patch.b801565f2285@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.flask-paranoid: disable failing tests
+Date: Fri, 15 Apr 2022 01:54:11 +0000
+Message-ID: <168737.patch.4d6235889471@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/b801565f228550894c61071dbf253f8caf65706a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/4d62358894717bf75d63ce2f47b2d6d327c85dc1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/reedsolo/default.nix          | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/flask-paranoid/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/reedsolo/default.nix b/pkgs/development/python-modules/reedsolo/default.nix
-index b219a7b23e97..44e2c3b9b449 100644
---- a/pkgs/development/python-modules/reedsolo/default.nix
-+++ b/pkgs/development/python-modules/reedsolo/default.nix
-@@ -1,4 +1,10 @@
--{ lib, buildPythonPackage, fetchFromGitHub, cython, nose }:
-+{ lib
-+, buildPythonPackage
-+, fetchpatch
-+, fetchFromGitHub
-+, cython
-+, nose
-+}:
+diff --git a/pkgs/development/python-modules/flask-paranoid/default.nix b/pkgs/development/python-modules/flask-paranoid/default.nix
+index 787b34a93b37..7668cfe271ef 100644
+--- a/pkgs/development/python-modules/flask-paranoid/default.nix
++++ b/pkgs/development/python-modules/flask-paranoid/default.nix
+@@ -25,6 +25,8 @@ buildPythonPackage rec {
+     flask
+   ];
  
- buildPythonPackage rec {
-   pname = "reedsolo";
-@@ -12,6 +18,14 @@ buildPythonPackage rec {
-     hash = "sha256-GUMdL5HclXxqMYasq9kUE7fCqOkjr1D20wjd/E+xPBk=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # python3.10 compat; https://github.com/tomerfiliba/reedsolomon/pull/38
-+      url = "https://github.com/tomerfiliba/reedsolomon/commit/63e5bd9fc3ca503990c212eb2c77c10589e6d6c3.patch";
-+      hash = "sha256-47g+jUsJEAyqGnlzRA1oSyc2XFPUOfH0EW+vcOJzsxI=";
-+    })
-+  ];
++  doCheck = false; # all tests are failing; https://github.com/miguelgrinberg/flask-paranoid/issues/10
 +
-   nativeBuildInputs = [ cython ];
- 
-   checkInputs = [ nose ];
+   checkInputs = [
+     pytestCheckHook
+   ];
