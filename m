@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs: 0.11.0 -> 0.11.1
-Date: Fri, 15 Apr 2022 16:39:14 +0000
-Message-ID: <168805.c1100218087@nixpkgs.nixlore.dev>
-In-Reply-To: <168805@nixpkgs.nixlore.dev>
-References: <168805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] mruby: add patch for CVE-2022-1212
+Date: Fri, 15 Apr 2022 16:43:45 +0000
+Message-ID: <168802.merged.1650041025@nixpkgs.nixlore.dev>
+In-Reply-To: <168802@nixpkgs.nixlore.dev>
+References: <168802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168805#issuecomment-1100218087
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168802
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Merged into release-21.11 as 042f9e2719461761af7c88ac1427151db09fbdac.
