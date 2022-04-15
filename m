@@ -1,84 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aesedb: init at 0.0.5
-Date: Fri, 15 Apr 2022 17:30:21 +0000
-Message-ID: <168807.patch.881f80782440@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pypykatz: 0.5.2 -> 0.5.6
+Date: Fri, 15 Apr 2022 17:30:22 +0000
+Message-ID: <168807.patch.5ca6bb92327a@nixpkgs.nixlore.dev>
 In-Reply-To: <168807@nixpkgs.nixlore.dev>
 References: <168807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168807/commits/881f80782440306f1e6d604f2e1e8dcb21c530e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168807/commits/5ca6bb92327a8f30547bd7438a1e774b66fc3792
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aesedb/default.nix         | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/aesedb/default.nix
+ .../python-modules/pypykatz/default.nix           | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aesedb/default.nix b/pkgs/development/python-modules/aesedb/default.nix
-new file mode 100644
-index 000000000000..b6b0dce3c24b
---- /dev/null
-+++ b/pkgs/development/python-modules/aesedb/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, aiowinreg
-+, buildPythonPackage
-+, colorama
-+, fetchPypi
-+, pycryptodomex
+diff --git a/pkgs/development/python-modules/pypykatz/default.nix b/pkgs/development/python-modules/pypykatz/default.nix
+index 2e2bd7def655..67b5bf8be9e9 100644
+--- a/pkgs/development/python-modules/pypykatz/default.nix
++++ b/pkgs/development/python-modules/pypykatz/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, aesedb
+ , aiosmb
+ , aiowinreg
+ , buildPythonPackage
+@@ -6,19 +7,24 @@
+ , minidump
+ , minikerberos
+ , msldap
 +, pythonOlder
-+, tqdm
-+, unicrypto
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aesedb";
-+  version = "0.0.5";
+ , winsspi
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pypykatz";
+-  version = "0.5.2";
++  version = "0.5.6";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-2m4VxqTD9zvUpZ1O8/SBprAzG4vUX4z3LthMpP5Hc8g=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiowinreg
-+    colorama
-+    pycryptodomex
-+    tqdm
-+    unicrypto
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1lyvypi1g4l9fq1f9q05bdn6vq8y5y9ghmb6ziqdycr0lxn7lfdd";
++    hash = "sha256-iuLQfdRNxy6Z+7sYGG+dSHlxicOPtNOdB/VNLyZjRsY=";
+   };
+ 
+   propagatedBuildInputs = [
++    aesedb
+     aiosmb
+     aiowinreg
+     minikerberos
+@@ -29,7 +35,10 @@ buildPythonPackage rec {
+ 
+   # Project doesn't have tests
+   doCheck = false;
+-  pythonImportsCheck = [ "pypykatz" ];
 +
 +  pythonImportsCheck = [
-+    "aesedb"
++    "pypykatz"
 +  ];
-+
-+  meta = with lib; {
-+    description = "Parser for JET databases";
-+    homepage = "https://github.com/skelsec/aesedb";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4037d1b86f60..0de0873ee22d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -209,6 +209,8 @@ in {
  
-   aesara = callPackage ../development/python-modules/aesara { };
- 
-+  aesedb = callPackage ../development/python-modules/aesedb { };
-+
-   afdko = callPackage ../development/python-modules/afdko { };
- 
-   affine = callPackage ../development/python-modules/affine { };
+   meta = with lib; {
+     description = "Mimikatz implementation in Python";
