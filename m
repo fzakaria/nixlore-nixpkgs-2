@@ -1,41 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.flake8-blind-except: propagate pycodestyle
-Date: Fri, 15 Apr 2022 01:54:05 +0000
-Message-ID: <168737.patch.a9ca307b73a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.sqlalchemy: 1.4.33 -> 1.4.34
+Date: Fri, 15 Apr 2022 01:54:06 +0000
+Message-ID: <168737.patch.7994e287ea86@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/a9ca307b73a8cd84ce672b1c5f107ee044168c2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/7994e287ea8638dda95fd57617e485277ecbbf31
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flake8-blind-except/default.nix           | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flake8-blind-except/default.nix b/pkgs/development/python-modules/flake8-blind-except/default.nix
-index ee3f46d078ca..c25985e16819 100644
---- a/pkgs/development/python-modules/flake8-blind-except/default.nix
-+++ b/pkgs/development/python-modules/flake8-blind-except/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , fetchPypi
- , buildPythonPackage
-+, pycodestyle
- , pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index f42794abcc2a..a3e2800f37af 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -13,11 +13,11 @@
  
-@@ -16,6 +17,10 @@ buildPythonPackage rec {
-     hash = "sha256-8lpXWp3LPus8dgv5wi22C4taIxICJO0fqppD913X3RY=";
+ buildPythonPackage rec {
+   pname = "SQLAlchemy";
+-  version = "1.4.33";
++  version = "1.4.34";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-hHR9HMSCMoW4JTo0UTFipmTUmJIXRh4REJdEa5iAO/w=";
++    sha256 = "sha256-YjusLWvco/PmHPHhxGbF+59c8Ic1c27hERGHt6QQiJE=";
    };
  
-+  propagatedBuildInputs = [
-+    pycodestyle
-+  ];
-+
-   # Module has no tests
-   doCheck = false;
- 
+   propagatedBuildInputs = [
