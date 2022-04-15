@@ -1,43 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zesarux: fix build for libcaca-0.99.beta20
-Date: Fri, 15 Apr 2022 19:46:37 +0000
-Message-ID: <168823.patch.77a8b9fa82a4@nixpkgs.nixlore.dev>
-In-Reply-To: <168823@nixpkgs.nixlore.dev>
-References: <168823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages.cudnn: migrate to redist cuda, fix missing zlib
+Date: Fri, 15 Apr 2022 19:47:57 +0000
+Message-ID: <168748.rc851463293@nixpkgs.nixlore.dev>
+In-Reply-To: <168748.rc851458404@nixpkgs.nixlore.dev>
+References: <168748@nixpkgs.nixlore.dev> <168748.rc851458404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168823/commits/77a8b9fa82a45bbf48978aaa095ce72b8ff5e0a9
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#discussion_r851463293
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `zesarux` fails build on `master` as:
+> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+> @@ -66,20 +75,18 @@ in stdenv.mkDerivation {
+> [...]
+> -  # Set RUNPATH so that libcuda in /run/opengl-driver(-32)/lib can be found.
+> -  # See the explanation in addOpenGLRunpath.
+> +  # Otherwise autoPatchelf forgets $ORIGIN
+>    postFixup = ''
+> -    for lib in $out/lib/lib*.so; do
+> -      addOpenGLRunpath $lib
+> -    done
+> +    patchelf $out/lib/libcudnn.so --add-needed libcudnn_cnn_infer.so
 
-    scrcaca.c:51:5: error: unknown type name 'cucul_canvas_t'; did you mean 'caca_canvas_t'?
-       51 |     cucul_canvas_t *cv; caca_display_t *dp; caca_event_t ev;
-          |     ^~~~~~~~~~~~~~
-          |     caca_canvas_t
----
- pkgs/applications/emulators/zesarux/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+The test is smth like
 
-diff --git a/pkgs/applications/emulators/zesarux/default.nix b/pkgs/applications/emulators/zesarux/default.nix
-index 4df6cfafbc01..4a00f9b03496 100644
---- a/pkgs/applications/emulators/zesarux/default.nix
-+++ b/pkgs/applications/emulators/zesarux/default.nix
-@@ -50,6 +50,14 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/chernandezba/zesarux/commit/4493439b38f565c5be7c36239ecaf0cf80045627.diff";
-       sha256 = "sha256-f+21naPcPXdcVvqU8ymlGfl1WkYGOeOBe9B/WFUauTI=";
-     })
-+
-+    # Patch pending upstream release for libcaca-0.99.beta20 support:
-+    #  https://github.com/chernandezba/zesarux/pull/1
-+    (fetchpatch {
-+      name = "libcaca-0.99.beta20.patch";
-+      url = "https://github.com/chernandezba/zesarux/commit/542786338d00ab6fcdf712bbd6f5e891e8b26c34.diff";
-+      sha256 = "sha256-UvXvBb9Nzw5HNz0uiv2SV1Oeiw7aVCa0jhEbThDRVec=";
-+    })
-   ];
- 
-   postPatch = ''
+```python
+#! /usr/bin/env nix-shell
+#! nix-shell -i python -p "(import ./. { config = { allowUnfree = true; cudaSupport = true; }; }).python3.withPackages (ps: with ps; [ pytorch ])"
+
+import torch
+
+a = torch.randn(1, 3, 128, 128, device="cuda")
+torch.nn.functional.conv2d(a, torch.randn(1, 3, 2, 2, device="cuda"))
+```
