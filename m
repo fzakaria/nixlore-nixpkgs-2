@@ -1,37 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.pandas: 1.4.1 -> 1.4.2
-Date: Fri, 15 Apr 2022 01:54:30 +0000
-Message-ID: <168737.patch.72f9e7ced48a@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.funcparserlib: add six to check deps
+Date: Fri, 15 Apr 2022 01:54:31 +0000
+Message-ID: <168737.patch.c994f0ed6354@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/72f9e7ced48ac268c82dd2768a495d694d78c2dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/c994f0ed6354628a5e834f818692a79a79467e6d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pandas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/funcparserlib/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-index 90309ef0b402..1d0a50f71ab5 100644
---- a/pkgs/development/python-modules/pandas/default.nix
-+++ b/pkgs/development/python-modules/pandas/default.nix
-@@ -27,12 +27,12 @@
+diff --git a/pkgs/development/python-modules/funcparserlib/default.nix b/pkgs/development/python-modules/funcparserlib/default.nix
+index 3ace04b108d4..ba535146cf25 100644
+--- a/pkgs/development/python-modules/funcparserlib/default.nix
++++ b/pkgs/development/python-modules/funcparserlib/default.nix
+@@ -6,6 +6,7 @@
+ , python
+ , pytestCheckHook
+ , pythonOlder
++, six
+ }:
  
  buildPythonPackage rec {
-   pname = "pandas";
--  version = "1.4.1";
-+  version = "1.4.2";
-   format = "setuptools";
+@@ -28,6 +29,7 @@ buildPythonPackage rec {
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-jbk+yYrHy1+KwUIMEPXjxDUzFT8lP+f7bYkc9aorgNI=";
-+    sha256 = "sha256-krwfxYXxRjyoJ7RVNZV4FbfeshjFSbfBhALDIsdUmhI=";
-   };
+   checkInputs = [
+     pytestCheckHook
++    six
+   ];
  
-   nativeBuildInputs = [ cython ];
+   patches = [
