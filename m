@@ -1,34 +1,34 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] php74: 7.4.28 -> 7.4.29
-Date: Fri, 15 Apr 2022 07:25:37 +0000
-Message-ID: <168757.patch.f29408b78e40@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] php80: 8.0.17 -> 8.0.18
+Date: Fri, 15 Apr 2022 07:25:38 +0000
+Message-ID: <168757.patch.1517fedf3b77@nixpkgs.nixlore.dev>
 In-Reply-To: <168757@nixpkgs.nixlore.dev>
 References: <168757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168757/commits/f29408b78e404cad5cff40f772de06d7e8300423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168757/commits/1517fedf3b77b539aaaedd9b8979161ba726248c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ba45a559b5c42e123af07272b0241a73dcfa03b0)
+(cherry picked from commit abb096f629d69fba4067ed4542ce871548948436)
 ---
- pkgs/development/interpreters/php/7.4.nix | 4 ++--
+ pkgs/development/interpreters/php/8.0.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/7.4.nix b/pkgs/development/interpreters/php/7.4.nix
-index 4bd00811b5fb..823002978785 100644
---- a/pkgs/development/interpreters/php/7.4.nix
-+++ b/pkgs/development/interpreters/php/7.4.nix
+diff --git a/pkgs/development/interpreters/php/8.0.nix b/pkgs/development/interpreters/php/8.0.nix
+index 3332c9d5a420..1a3cb77bab11 100644
+--- a/pkgs/development/interpreters/php/8.0.nix
++++ b/pkgs/development/interpreters/php/8.0.nix
 @@ -2,8 +2,8 @@
  
  let
    base = callPackage ./generic.nix (_args // {
--    version = "7.4.28";
--    sha256 = "sha256-IIUIaoY0RLDjlUfeGklp/RxAoMGI61j6spOLZJsMS1g=";
-+    version = "7.4.29";
-+    sha256 = "sha256-fd5YoCsiXCUTDG4q4su6clS7A0D3/hcpFHgXbYZvlII=";
+-    version = "8.0.17";
+-    sha256 = "52811ee2dde71660ca32737a4ac696c24591eb22e846dd8e09ee77122660283f";
++    version = "8.0.18";
++    sha256 = "sha256-gm7jSIGhw0lnjU98xV/5FB+hQRNE5LuPldD5IjvOtVo=";
    });
  
  in
