@@ -1,15 +1,15 @@
-From: "ndl" <ndl@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jaxlib: fixed build with newer bazel version
-Date: Fri, 15 Apr 2022 06:54:03 +0000
-Message-ID: <168716.c1099901387@nixpkgs.nixlore.dev>
-In-Reply-To: <168716@nixpkgs.nixlore.dev>
-References: <168716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq-go: 4.24.4 -> 4.24.5
+Date: Fri, 15 Apr 2022 06:55:56 +0000
+Message-ID: <168739.merged.1650005756@nixpkgs.nixlore.dev>
+In-Reply-To: <168739@nixpkgs.nixlore.dev>
+References: <168739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168716#issuecomment-1099901387
-X-GitHub-Login: ndl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168739
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think `dm-haiku` error is unrelated to `bazel` upgrade: I've seen it before the upgrade and this is exactly why I disabled the corresponding tests in https://github.com/NixOS/nixpkgs/pull/168545, while `jaxlib` was still building fine.
+Merged into master as 9d1c308649e959742472d5e667fd6dcb3c8d3558.
