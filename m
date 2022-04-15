@@ -1,17 +1,15 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Lean3 and Lean4 theorem prover
-Date: Fri, 18 Mar 2022 21:22:25 +0000
-Message-ID: <141437.c1072815616@nixpkgs.nixlore.dev>
-In-Reply-To: <141437@nixpkgs.nixlore.dev>
-References: <141437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] writeShellApplication: init
+Date: Fri, 15 Apr 2022 03:51:33 +0000
+Message-ID: <141400.c1099825592@nixpkgs.nixlore.dev>
+In-Reply-To: <141400@nixpkgs.nixlore.dev>
+References: <141400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141437#issuecomment-1072815616
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400#issuecomment-1099825592
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-As far as I can tell, nixpkgs currently has support for lean3 as both [lean](https://github.com/NixOS/nixpkgs/blob/f17f5bfb8bd06d771e4acad04787a608a0702645/pkgs/applications/science/logic/lean/default.nix) and lean3. Am I mistaken?
+I don't think this is actionable since the doc added here already tries to directly head off the problem reported, but I have a minor hobby of cross-linking ~related things in case the search gods privilege the wrong page: https://discourse.nixos.org/t/writeshellapplication-not-running-bash-script-as-you-would-expect/18639
