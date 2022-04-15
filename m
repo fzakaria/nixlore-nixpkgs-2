@@ -1,47 +1,31 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/31] elfutils: Fix Clang build (though not tests)
-Date: Fri, 15 Apr 2022 20:54:54 +0000
-Message-ID: <168830.patch.087cf7bd3cba@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/31] pulseaudio: Don't depend on systemd when doing libonly
+Date: Fri, 15 Apr 2022 20:54:55 +0000
+Message-ID: <168830.patch.0652485d1579@nixpkgs.nixlore.dev>
 In-Reply-To: <168830@nixpkgs.nixlore.dev>
 References: <168830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168830/commits/087cf7bd3cba75c694dc369a0040d623b3f9697f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168830/commits/0652485d15798ec1875080ee4df238313cf39795
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/elfutils/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/servers/pulseaudio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
-index adee94dafa91..85cd3898f37c 100644
---- a/pkgs/development/tools/misc/elfutils/default.nix
-+++ b/pkgs/development/tools/misc/elfutils/default.nix
-@@ -64,6 +64,9 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+index 664d9ef9f753..e35c0e222c1b 100644
+--- a/pkgs/servers/pulseaudio/default.nix
++++ b/pkgs/servers/pulseaudio/default.nix
+@@ -7,7 +7,7 @@
  
-   NIX_CFLAGS_COMPILE = lib.optionals stdenv.hostPlatform.isMusl [
-     "-Wno-null-dereference"
-+  ] ++ lib.optionals stdenv.cc.isClang [
-+    "-Wno-xor-used-as-pow"
-+    "-Wno-gnu-variable-sized-type-not-at-end"
-   ];
+ , x11Support ? false
  
-   configureFlags = [
-@@ -78,8 +81,12 @@ stdenv.mkDerivation rec {
-   # Backtrace unwinding tests rely on glibc-internal symbol names.
-   # Musl provides slightly different forms and fails.
-   # Let's disable tests there until musl support is fully upstreamed.
--  doCheck = !stdenv.hostPlatform.isMusl;
--  doInstallCheck = !stdenv.hostPlatform.isMusl;
-+  #
-+  # Not sure why the clang build fails, yet.
-+  doCheck = !stdenv.hostPlatform.isMusl
-+    && !stdenv.cc.isClang;
-+  doInstallCheck = !stdenv.hostPlatform.isMusl
-+    && !stdenv.cc.isClang;
+-, useSystemd ? true
++, useSystemd ? !libOnly
  
-   meta = with lib; {
-     homepage = "https://sourceware.org/elfutils/";
+ , # Whether to support the JACK sound system as a backend.
+   jackaudioSupport ? false
