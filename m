@@ -1,31 +1,34 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Giulio De Pasquale" <depasquale+git@giugl.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/31] cc-wrapper: Fix eval error
-Date: Fri, 15 Apr 2022 20:54:48 +0000
-Message-ID: <168830.patch.926679d08b05@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/31] apparmor: Remove flags not recognized by clang
+Date: Fri, 15 Apr 2022 20:54:49 +0000
+Message-ID: <168830.patch.07d53058da7d@nixpkgs.nixlore.dev>
 In-Reply-To: <168830@nixpkgs.nixlore.dev>
 References: <168830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168830/commits/926679d08b05f602abe5643ea3ee9f6c9bc66186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168830/commits/07d53058da7d7cfee015da7c747a033d47dd5b74
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/cc-wrapper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/apparmor/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 6aaee1e81ba8..e73821d29bfe 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -472,7 +472,7 @@ stdenv.mkDerivation {
-     ''
+diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
+index a7afd8386245..1988585f9cfd 100644
+--- a/pkgs/os-specific/linux/apparmor/default.nix
++++ b/pkgs/os-specific/linux/apparmor/default.nix
+@@ -107,6 +107,11 @@ let
+     postPatch = ''
+       cd ./libraries/libapparmor
+     '';
++    
++    # -flto-partition=none is not recognized by Clang
++    preConfigure = if (stdenv.cc.isClang or false) then ''
++      sed -i s/\-flto\-partition\=none// apparmor/libraries/libapparmor/src/Makefile.am
++    '' else "";
  
-     # TODO: categorize these and figure out a better place for them
--    + optionalString (hostPlatform.isCygwin || (hostPlatform.isx86_32 && hostPlatform.useLLVM)) ''
-+    + optionalString (hostPlatform.isCygwin || (hostPlatform.isx86_32 && hostPlatform.useLLVM or false)) ''
-       hardening_unsupported_flags+=" pic"
-     '' + optionalString targetPlatform.isMinGW ''
-       hardening_unsupported_flags+=" stackprotector fortify"
+     # https://gitlab.com/apparmor/apparmor/issues/1
+     configureFlags = [
