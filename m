@@ -1,41 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] deno: 1.20.5 -> 1.20.6
-Date: Fri, 15 Apr 2022 02:15:14 +0000
-Message-ID: <168740.patch.1ae452ca7535@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] deno: fix build on aarch64 darwin
+Date: Fri, 15 Apr 2022 02:15:15 +0000
+Message-ID: <168740.patch.f04a2a490b4b@nixpkgs.nixlore.dev>
 In-Reply-To: <168740@nixpkgs.nixlore.dev>
 References: <168740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168740/commits/1ae452ca7535c35c6d8011af0c09b895ab9df01b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168740/commits/f04a2a490b4baa236deb50cbaec533ac3e72dada
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/deno/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/web/deno/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 1bcb1f4fc60b..1e49c9e1ecb1 100644
+index 1e49c9e1ecb1..feb85a153e66 100644
 --- a/pkgs/development/web/deno/default.nix
 +++ b/pkgs/development/web/deno/default.nix
-@@ -17,15 +17,15 @@
+@@ -2,9 +2,9 @@
+ , lib
+ , callPackage
+ , fetchFromGitHub
+-, rust
+ , rustPlatform
+ , installShellFiles
++, lld
+ , libiconv
+ , libobjc
+ , Security
+@@ -33,7 +33,8 @@ rustPlatform.buildRustPackage rec {
+   buildAndTestSubdir = "cli";
  
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.20.5";
-+  version = "1.20.6";
+   buildInputs = lib.optionals stdenv.isDarwin
+-    [ libiconv libobjc Security CoreServices Metal Foundation QuartzCore ];
++    [ libiconv libobjc Security CoreServices Metal Foundation QuartzCore ]
++  ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [ lld ];
  
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-j8aYps70yPH7excYdU99zWbtVsr/ok5cRX2Z6DAW0qU=";
-+    sha256 = "sha256-L87zuHurh1t0NXGkpSTedTkwXGw/2ClEKJ9DWV9QVCY=";
-   };
--  cargoSha256 = "sha256-NIUb9ifA06cPwMU3tY0lWJLcK8a8hjkdu/nlADPxWNg=";
-+  cargoSha256 = "sha256-UOcxq/K6NAwuv0Fz0y7lm9MQuy0aJFJyxHlBR9lSKCU=";
- 
-   # Install completions post-install
-   nativeBuildInputs = [ installShellFiles ];
+   # The v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
+   # To avoid this we pre-download the file and export it via RUSTY_V8_ARCHIVE
