@@ -1,27 +1,27 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] persistent-evdev: init at unstable-2022-01-14
-Date: Fri, 15 Apr 2022 06:21:01 +0000
-Message-ID: <163226.rc851084091@nixpkgs.nixlore.dev>
-In-Reply-To: <163226.patch.3f1ec25f902b@nixpkgs.nixlore.dev>
-References: <163226@nixpkgs.nixlore.dev> <163226.patch.3f1ec25f902b@nixpkgs.nixlore.dev>
+Date: Fri, 15 Apr 2022 06:21:04 +0000
+Message-ID: <163226.rc851084107@nixpkgs.nixlore.dev>
+In-Reply-To: <163226.r943178991@nixpkgs.nixlore.dev>
+References: <163226@nixpkgs.nixlore.dev> <163226.r943178991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163226#discussion_r851084091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163226#discussion_r851084107
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/persistent-evdev.nix b/nixos/modules/services/misc/persistent-evdev.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/servers/persistent-evdev/persistent-evdev-udev-rules.nix b/pkgs/servers/persistent-evdev/persistent-evdev-udev-rules.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +        A set of virtual proxy device labels with backing physical device ids.
+> +  udevRules = fetchurl {
+> +    url = "https://raw.githubusercontent.com/aiberia/persistent-evdev/bc38d5b6213b984d6b184f96a8ea4d9bef792f53/udev/60-persistent-input-uinput.rules";
+> +    sha256 = "19lrlgydpyggk4w14966v1yfxrkizjhqmfzxrpilwx949ij83v8i";
+> +  };
 > +
-> +        Physical devices should already exist in /dev/input/by-id/.  Proxy devices will be created
-> +        with a "uinput-" prefix.
+> +  dontUnpack = true;
 > +
-> +        See https://github.com/aiberia/persistent-evdev#example-usage-with-libvirt for example
-> +        usage of virtual devices with libvirt.  Remember to add uinput-* devices to the qemu
-> +        cgroup_device_acl list (nixos: virtualisation.libvirtd.qemu.verbatimConfig).
+> +  installPhase = ''
 
-this is a docbook text, so links and paragraphs will have to use docbook formatting to show up in the manuals as you intended them to.
+fetchurl supports both `postFetch` to run this shell fragment and `meta` to add metadata. no need to wrap it in another derivation only to add those two. (only snag is that fetchurl *doesn't* have a pname, only a `name`)
