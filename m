@@ -1,41 +1,66 @@
-From: "penguwin" <penguwin@users.noreply.github.com>
+From: "Nicolas M" <penguwin@penguwin.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wishlist: init at 0.4.0
-Date: Fri, 15 Apr 2022 17:30:46 +0000
-Message-ID: <168808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wishlist: init at 0.4.0
+Date: Fri, 15 Apr 2022 17:30:47 +0000
+Message-ID: <168808.patch.9befc1c3d84d@nixpkgs.nixlore.dev>
+In-Reply-To: <168808@nixpkgs.nixlore.dev>
+References: <168808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168808/commits/9befc1c3d84d4db9c0477c5ff910e2864efcd861
 X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bring [wishlist](https://github.com/charmbracelet/wishlist) a single entrypoint for multiple SSH endpoints to the nixpkgs collection
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168808
-base-commit: ac83e58d622dddb4a64c526fe29f9c70c9f5eb62
+ pkgs/servers/wishlist/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/servers/wishlist/default.nix
+
+diff --git a/pkgs/servers/wishlist/default.nix b/pkgs/servers/wishlist/default.nix
+new file mode 100644
+index 000000000000..73a77a7bfc64
+--- /dev/null
++++ b/pkgs/servers/wishlist/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "wishlist";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "charmbracelet";
++    repo = "wishlist";
++    rev = "v${version}";
++    sha256 = "sha256-qXCPxFdwX+z0aaZbqFt7bWPlBJDnr0SDMrBHSALX1aw=";
++  };
++
++  vendorSha256 = "sha256-vLhRZVEiYUCvGqPMtOz/8T6W5AKwkSzPdEglG3AevE8=";
++
++  doCheck = false;
++
++  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
++
++  meta = with lib; {
++    description = "A single entrypoint for multiple SSH endpoints";
++    homepage = "https://github.com/charmbracelet/wishlist";
++    changelog = "https://github.com/charmbracelet/wishlist/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ penguwin ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0f80b57c95d..ca2e22f86390 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22265,6 +22265,8 @@ with pkgs;
+ 
+   webmetro = callPackage ../servers/webmetro { };
+ 
++  wishlist = callPackage ../servers/wishlist { };
++
+   wsdd = callPackage ../servers/wsdd { };
+ 
+   webhook = callPackage ../servers/http/webhook { };
