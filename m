@@ -1,40 +1,30 @@
-From: "wizardwatch" <wizardwatch@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SteamVR does not work
-Date: Fri, 15 Apr 2022 17:43:22 +0000
-Message-ID: <168809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages.cudnn: migrate to redist cuda, fix missing zlib
+Date: Fri, 15 Apr 2022 18:01:52 +0000
+Message-ID: <168748.rc851412579@nixpkgs.nixlore.dev>
+In-Reply-To: <168748.rc851117691@nixpkgs.nixlore.dev>
+References: <168748@nixpkgs.nixlore.dev> <168748.rc851117691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168809
-X-GitHub-Login: wizardwatch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#discussion_r851412579
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On recent builds of NixOS unstable, SteamVR fails with the error "A key component of SteamVR isn't working properly." and the error code 307. Reverting back to an old build with Kernel 5.10 works, so it may be related to the kernel version. I tried updating to the latest kernel, both zen and vanilla based on https://gitlab.freedesktop.org/drm/amd/-/issues/1856, but this did not resolve the issue. I use an amd 5700xt for my GPU.
+> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+> @@ -1,8 +1,13 @@
+>  { stdenv
+>  , lib
+> -, cudatoolkit
+> +, zlib
+> +, cudaVersion
+> +, cudaMajorVersion
+> +, cudatoolkit # only used for .cc
+> +, libcublas
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install Steam from latest unstable
-2. Launch SteamVR with valve index
+- `libcublas` now optional
+- `cudatoolkit` not optional because using passthru `cc`
+- cuda versions are present in cudaPackages_10 too
 
-### Expected behavior
-SteamVR works without issue.
-
-
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.2, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0pre20220411_f7276bc`
- - channels(wyatt): `"nixos-21.05pre281538.9e377a6ce42"`
- - channels(root): `"nixos-21.05pre290427.673aea9f84c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/168809
+I've checked that all `cudaPackgaes_*.cudnn` evaluate into an `outPath`
