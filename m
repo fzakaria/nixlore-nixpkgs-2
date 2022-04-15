@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
-Date: Fri, 15 Apr 2022 12:36:11 +0000
-Message-ID: <167785.c1100080099@nixpkgs.nixlore.dev>
-In-Reply-To: <167785@nixpkgs.nixlore.dev>
-References: <167785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.asn1crypto: 1.4.0 -> 1.5.1
+Date: Fri, 15 Apr 2022 20:08:20 +0000
+Message-ID: <168024.r943715372@nixpkgs.nixlore.dev>
+In-Reply-To: <168024@nixpkgs.nixlore.dev>
+References: <168024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1100080099
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168024#pullrequestreview-943715372
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When updating please remember to rollback your workarounds, especially if you reduced the sandbox level as advised in https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1094071798 or if you disabled the sandbox entirely using `MOZ_DISABLE_CONTENT_SANDBOX`.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
