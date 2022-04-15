@@ -1,16 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "SemMulder" <SemMulder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
-Date: Thu, 14 Apr 2022 11:30:34 +0000
-Message-ID: <141883.c1099092092@nixpkgs.nixlore.dev>
-In-Reply-To: <141883@nixpkgs.nixlore.dev>
-References: <141883@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.clion: `$LD_LIBRARY_PATH` leaks into projects as path to search libraries to link
+Date: Fri, 15 Apr 2022 07:37:09 +0000
+Message-ID: <141593.c1099931893@nixpkgs.nixlore.dev>
+In-Reply-To: <141593@nixpkgs.nixlore.dev>
+References: <141593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#issuecomment-1099092092
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141593#issuecomment-1099931893
+X-GitHub-Login: SemMulder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: `tdesktop` 3.6.3 requires Qt 6 to build now, thus is blocked by this PR.
-https://github.com/telegramdesktop/tdesktop/releases/tag/v3.6.3
+Can confirm, this is an issue when using per-project environments which are on a different channel than my systems'. Shouldn't the "internals" be patched using e.g. `autopatchelf` instead?
