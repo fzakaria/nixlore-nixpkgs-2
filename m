@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop: fix linux build
-Date: Fri, 15 Apr 2022 14:39:25 +0000
-Message-ID: <168653.c1100148563@nixpkgs.nixlore.dev>
-In-Reply-To: <168653@nixpkgs.nixlore.dev>
-References: <168653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spdlog: fix build on aarch64-darwin + update
+Date: Fri, 15 Apr 2022 14:47:09 +0000
+Message-ID: <168586.c1100152818@nixpkgs.nixlore.dev>
+In-Reply-To: <168586@nixpkgs.nixlore.dev>
+References: <168586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168653#issuecomment-1100148563
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168586#issuecomment-1100152818
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, sgtm! Please send a PR backporting these two PRs.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/812
