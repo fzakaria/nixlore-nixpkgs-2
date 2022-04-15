@@ -1,38 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python3Packages.wasm: disable
-Date: Fri, 15 Apr 2022 01:54:07 +0000
-Message-ID: <168737.patch.8e64a0c0d8f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python310Packages.py-radix: disable
+Date: Fri, 15 Apr 2022 01:54:08 +0000
+Message-ID: <168737.patch.c4b104a8508d@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/8e64a0c0d8f32468212f24768e371c611f0e873c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/c4b104a8508dfccf4792670b3086db5776701702
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wasm/default.nix | 3 +++
+ pkgs/development/python-modules/py-radix/default.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/wasm/default.nix b/pkgs/development/python-modules/wasm/default.nix
-index f6c2cc42e387..adc3c958bee1 100644
---- a/pkgs/development/python-modules/wasm/default.nix
-+++ b/pkgs/development/python-modules/wasm/default.nix
+diff --git a/pkgs/development/python-modules/py-radix/default.nix b/pkgs/development/python-modules/py-radix/default.nix
+index 18fff5ec97f6..f4b064d41aac 100644
+--- a/pkgs/development/python-modules/py-radix/default.nix
++++ b/pkgs/development/python-modules/py-radix/default.nix
 @@ -1,5 +1,6 @@
- { buildPythonPackage
- , fetchPypi
+ { lib
+ , buildPythonPackage
 +, pythonAtLeast
- , lib
- }:
+ , fetchFromGitHub
+ , coverage
+ , nose
+@@ -9,6 +10,8 @@ buildPythonPackage rec {
+   pname = "py-radix";
+   version = "0.10.0";
  
-@@ -7,6 +8,8 @@ buildPythonPackage rec {
-   pname = "wasm";
-   version = "1.2";
- 
-+  disabled = pythonAtLeast "3.10"; # project is abandoned, remove we whe move to py310/311
++  disabled = pythonAtLeast "3.10"; # abandoned, remove when we move to py310/py311
 +
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "179xcinfc35xgk0bf9y58kwxzymzk7c1p58w6khmqfiqvb91j3r8";
+   src = fetchFromGitHub {
+     owner = "mjschultz";
+     repo = "py-radix";
