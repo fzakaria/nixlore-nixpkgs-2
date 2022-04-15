@@ -1,16 +1,16 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/ipfs: fix the services.ipfs.autoMigrate option
-Date: Fri, 15 Apr 2022 20:01:26 +0000
-Message-ID: <168824.c1100350152@nixpkgs.nixlore.dev>
+Date: Fri, 15 Apr 2022 20:03:17 +0000
+Message-ID: <168824.c1100352999@nixpkgs.nixlore.dev>
 In-Reply-To: <168824@nixpkgs.nixlore.dev>
 References: <168824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168824#issuecomment-1100350152
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168824#issuecomment-1100352999
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Cc @happysalada
+Strange that nobody noticed this problem before.
