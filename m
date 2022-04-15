@@ -1,59 +1,30 @@
 From: "Giulio De Pasquale" <depasquale+git@giugl.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/31] Apply compiler-rt changes to LLVM10
-Date: Fri, 15 Apr 2022 20:54:39 +0000
-Message-ID: <168830.patch.4554cb6c15e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/31] Backported X86 support patch from LLVM11
+Date: Fri, 15 Apr 2022 20:54:40 +0000
+Message-ID: <168830.patch.a4d5e8c8f7bb@nixpkgs.nixlore.dev>
 In-Reply-To: <168830@nixpkgs.nixlore.dev>
 References: <168830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168830/commits/4554cb6c15e7778511fff4d5d48bb03d052781e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168830/commits/a4d5e8c8f7bb82565c3af47a5f6d03f6b4e95597
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/10/compiler-rt/default.nix      | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/llvm/10/compiler-rt/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
-index d74aa519b769..91a09560626e 100644
+index 91a09560626e..a126537f2aeb 100644
 --- a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
 +++ b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
-@@ -44,9 +44,7 @@ stdenv.mkDerivation {
-   ] ++ lib.optionals (bareMetal) [
-     "-DCOMPILER_RT_OS_DIR=baremetal"
-   ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
--    # The compiler-rt build infrastructure sniffs supported platforms on Darwin
--    # and finds i386;x86_64;x86_64h. We only build for x86_64, so linking fails
--    # when it tries to use libc++ and libc++api for i386.
-+    "-DDARWIN_macosx_OVERRIDE_SDK_VERSION=ON"
-     "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
-     "-DDARWIN_osx_BUILTIN_ARCHS=${stdenv.hostPlatform.darwinArch}"
-   ];
-@@ -68,6 +66,8 @@ stdenv.mkDerivation {
-   postPatch = lib.optionalString (!stdenv.isDarwin) ''
-     substituteInPlace cmake/builtin-config-ix.cmake \
-       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
-+    substituteInPlace cmake/config-ix.cmake \
-+      --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
-   '' + lib.optionalString stdenv.isDarwin ''
-     substituteInPlace cmake/config-ix.cmake \
-       --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
-@@ -86,8 +86,16 @@ stdenv.mkDerivation {
-   '' + lib.optionalString (useLLVM) ''
-     ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
-     ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
-+    ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbeginS.o
-+    ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtendS.o
-     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
-     ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
-+  ''
-+  # See https://reviews.llvm.org/D37278 for why android exception
-+  + lib.optionalString (stdenv.hostPlatform.isx86_32 && !stdenv.hostPlatform.isAndroid) ''
-+    for f in $out/lib/*/*builtins-i?86*; do
-+      ln -s "$f" $(echo "$f" | sed -e 's/builtins-i.86/builtins-i386/')
-+    done
-   '';
+@@ -56,6 +56,7 @@ stdenv.mkDerivation {
+     ./find-darwin-sdk-version.patch # don't test for macOS being >= 10.15
+     ./gnu-install-dirs.patch
+     ../../common/compiler-rt/libsanitizer-no-cyclades-11.patch
++    ./X86-support-extension.patch # backported from LLVM 11
+   ] ++ lib.optional stdenv.hostPlatform.isAarch32 ./armv7l.patch;
  
-   meta = llvm_meta // {
+   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
