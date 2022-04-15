@@ -1,30 +1,24 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cudaPackages.cudnn: migrate to redist cuda, fix missing zlib
-Date: Fri, 15 Apr 2022 18:01:52 +0000
-Message-ID: <168748.rc851412579@nixpkgs.nixlore.dev>
-In-Reply-To: <168748.rc851117691@nixpkgs.nixlore.dev>
-References: <168748@nixpkgs.nixlore.dev> <168748.rc851117691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cudnn: use libcublas if available
+Date: Fri, 15 Apr 2022 18:03:35 +0000
+Message-ID: <168755.rc851413274@nixpkgs.nixlore.dev>
+In-Reply-To: <168755.patch.163a1ddcd21d@nixpkgs.nixlore.dev>
+References: <168755@nixpkgs.nixlore.dev> <168755.patch.163a1ddcd21d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#discussion_r851412579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168755#discussion_r851413274
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-> @@ -1,8 +1,13 @@
+> @@ -1,8 +1,11 @@
 >  { stdenv
 >  , lib
 > -, cudatoolkit
-> +, zlib
-> +, cudaVersion
-> +, cudaMajorVersion
-> +, cudatoolkit # only used for .cc
-> +, libcublas
+> +, cudatoolkit ? null
+> +, libcublas ? null
+> +, zlib ? null
 
-- `libcublas` now optional
-- `cudatoolkit` not optional because using passthru `cc`
-- cuda versions are present in cudaPackages_10 too
-
-I've checked that all `cudaPackgaes_*.cudnn` evaluate into an `outPath`
+Required regardless of which cudatoolkit distribution: cudnn on master _is_ broken
