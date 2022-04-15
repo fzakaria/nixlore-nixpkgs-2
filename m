@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.cudnn: use libcublas if available
-Date: Fri, 15 Apr 2022 06:55:22 +0000
-Message-ID: <168755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.cudnn: use libcublas if available
+Date: Fri, 15 Apr 2022 06:55:23 +0000
+Message-ID: <168755.patch.163a1ddcd21d@nixpkgs.nixlore.dev>
+In-Reply-To: <168755@nixpkgs.nixlore.dev>
+References: <168755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168755/commits/163a1ddcd21d5d6839bb42f0ee81abb8affe7096
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,90 @@ Additionally, perform the patching using hooks.
 
 Note that cudatoolkit is no longer propagated. This may cause some
 breakage.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168755
-base-commit: 0772c92925c208e62d3241248e8052b47268a513
+ .../libraries/science/math/cudnn/generic.nix  | 44 +++++++++----------
+ 1 file changed, 20 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+index 2e53bdcdfc4e..996025eee937 100644
+--- a/pkgs/development/libraries/science/math/cudnn/generic.nix
++++ b/pkgs/development/libraries/science/math/cudnn/generic.nix
+@@ -1,8 +1,11 @@
+ { stdenv
+ , lib
+-, cudatoolkit
++, cudatoolkit ? null
++, libcublas ? null
++, zlib ? null
+ , fetchurl
+-, addOpenGLRunpath
++, autoPatchelfHook
++, autoAddOpenGLRunpathHook
+ , # The distributed version of CUDNN includes both dynamically liked .so files,
+   # as well as statically linked .a files.  However, CUDNN is quite large
+   # (multiple gigabytes), so you can save some space in your nix store by
+@@ -25,6 +28,8 @@ assert (hash != null) || (sha256 != null);
+ let
+   majorMinorPatch = version: lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version));
+   version = majorMinorPatch fullVersion;
++  # Use libcublas if available
++  withoutCudaToolkit = libcublas != null;
+ in stdenv.mkDerivation {
+   name = "cudatoolkit-${cudatoolkit.majorVersion}-cudnn-${version}";
+ 
+@@ -35,7 +40,19 @@ in stdenv.mkDerivation {
+     inherit url hash sha256;
+   };
+ 
+-  nativeBuildInputs = [ addOpenGLRunpath ];
++  nativeBuildInputs = [
++    autoAddOpenGLRunpathHook
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++  ] ++ lib.optionals withoutCudaToolkit [
++    libcublas
++    zlib
++  ] ++ lib.optionals (!withoutCudaToolkit) [
++    cudatoolkit
++  ];
+ 
+   # Some cuDNN libraries depend on things in cudatoolkit, eg.
+   # libcudnn_ops_infer.so.8 tries to load libcublas.so.11. So we need to patch
+@@ -46,15 +63,6 @@ in stdenv.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+ 
+-    function fixRunPath {
+-      p=$(patchelf --print-rpath $1)
+-      patchelf --set-rpath "''${p:+$p:}${lib.makeLibraryPath [ stdenv.cc.cc cudatoolkit.lib ]}:${cudatoolkit}/lib:\$ORIGIN/" $1
+-    }
+-
+-    for sofile in {lib,lib64}/lib*.so; do
+-      fixRunPath $sofile
+-    done
+-
+     mkdir -p $out
+     cp -a include $out/include
+     [ -d "lib/" ] && cp -a lib $out/lib
+@@ -66,18 +74,6 @@ in stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  # Set RUNPATH so that libcuda in /run/opengl-driver(-32)/lib can be found.
+-  # See the explanation in addOpenGLRunpath.
+-  postFixup = ''
+-    for lib in $out/lib/lib*.so; do
+-      addOpenGLRunpath $lib
+-    done
+-  '';
+-
+-  propagatedBuildInputs = [
+-    cudatoolkit
+-  ];
+-
+   passthru = {
+     inherit cudatoolkit;
+     majorVersion = lib.versions.major version;
