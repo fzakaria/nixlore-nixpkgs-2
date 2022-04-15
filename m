@@ -1,66 +1,43 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/31] zsnes: Clean up derivation a bit
-Date: Fri, 15 Apr 2022 20:55:00 +0000
-Message-ID: <168830.patch.634734980599@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/31] zsnes: Use `strictDeps`
+Date: Fri, 15 Apr 2022 20:55:01 +0000
+Message-ID: <168830.patch.02a85b11e969@nixpkgs.nixlore.dev>
 In-Reply-To: <168830@nixpkgs.nixlore.dev>
 References: <168830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168830/commits/63473498059906a1db9d4a3aa9962159f8680e74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168830/commits/02a85b11e969de4ca597cde8fb35dde4e6a28056
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - pkg-config
-
- - parallel building
 ---
- pkgs/applications/emulators/zsnes/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/applications/emulators/zsnes/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/applications/emulators/zsnes/default.nix b/pkgs/applications/emulators/zsnes/default.nix
-index afd04376c7c8..c8a9b5a2bee2 100644
+index c8a9b5a2bee2..56d5bce9fe5c 100644
 --- a/pkgs/applications/emulators/zsnes/default.nix
 +++ b/pkgs/applications/emulators/zsnes/default.nix
-@@ -1,5 +1,8 @@
--{ lib, stdenv, fetchFromGitHub, nasm, SDL, zlib, libpng, ncurses, libGLU, libGL
--, makeDesktopItem }:
-+{ lib, stdenv, fetchFromGitHub
-+, nasm, pkg-config, autoreconfHook
-+, SDL, zlib, libpng, ncurses, libGLU, libGL
-+, makeDesktopItem
-+}:
- 
- let
-   desktopItem = makeDesktopItem {
-@@ -23,7 +26,7 @@ in stdenv.mkDerivation {
-     sha256 = "1gy79d5wdaacph0cc1amw7mqm7i0716n6mvav16p1svi26iz193v";
-   };
- 
--  nativeBuildInputs = [ nasm ];
-+  nativeBuildInputs = [ nasm pkg-config autoreconfHook ];
- 
-   buildInputs = [ SDL zlib libpng ncurses libGLU libGL ];
- 
-@@ -34,14 +37,19 @@ in stdenv.mkDerivation {
-     done
+@@ -41,6 +41,11 @@ in stdenv.mkDerivation {
+     cd src
    '';
  
--  preConfigure = ''
-+  preAutoreconf = ''
-     cd src
-+  '';
++  autoreconfFlags = [
++    "--install" "--force" "--verbose"
++    "-I${lib.getDev SDL}/share/aclocal"
++  ];
 +
-+  preConfigure = ''
+   preConfigure = ''
      sed -i "/^STRIP/d" configure
      sed -i "/\$STRIP/d" configure
-   '';
+@@ -48,6 +53,8 @@ in stdenv.mkDerivation {
  
    configureFlags = [ "--enable-release" ];
  
-+  enableParallelBuilding = true;
++  strictDeps = true;
 +
+   enableParallelBuilding = true;
+ 
    postInstall = ''
-     function installIcon () {
-         mkdir -p $out/share/icons/hicolor/$1/apps/
