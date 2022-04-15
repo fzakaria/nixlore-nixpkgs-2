@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cudaPackages.cudnn: migrate to redist cuda, fix missing zlib
-Date: Fri, 15 Apr 2022 11:27:32 +0000
-Message-ID: <168748.rc851221656@nixpkgs.nixlore.dev>
-In-Reply-To: <168748.rc851118025@nixpkgs.nixlore.dev>
-References: <168748@nixpkgs.nixlore.dev> <168748.rc851118025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinegrow: fix download link
+Date: Fri, 15 Apr 2022 11:30:52 +0000
+Message-ID: <168776.c1100052708@nixpkgs.nixlore.dev>
+In-Reply-To: <168776@nixpkgs.nixlore.dev>
+References: <168776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#discussion_r851221656
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168776#issuecomment-1100052708
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-> @@ -17,44 +22,48 @@
-> [...]
-> +  ];
-> +
-> +  # Used by autoPatchelfHook
-> +  buildInputs = builtins.map lib.getLib [
-> +    cc.cc # libstdc++
-> +    libcublas
-> +    zlib
-> +  ];
-
-Are these versions still being supported once 22.05 is released?
+can we use `fetchFromGitHub`?
