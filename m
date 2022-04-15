@@ -1,38 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.validators: propagate six
-Date: Fri, 15 Apr 2022 01:54:00 +0000
-Message-ID: <168737.patch.7739dfcece87@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.variants: add six to check deps
+Date: Fri, 15 Apr 2022 01:54:01 +0000
+Message-ID: <168737.patch.94fb150cac50@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/7739dfcece87ed23edd5e4cb6d73cf12f159d18b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/94fb150cac50760a4c2f931cd64c72b2ea3dcb06
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/validators/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/variants/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/validators/default.nix b/pkgs/development/python-modules/validators/default.nix
-index 29ec9cd73d73..f83fe801a2a2 100644
---- a/pkgs/development/python-modules/validators/default.nix
-+++ b/pkgs/development/python-modules/validators/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , isPy27
- , decorator
-+, six
+diff --git a/pkgs/development/python-modules/variants/default.nix b/pkgs/development/python-modules/variants/default.nix
+index e23407ab06b3..2b5dccec558a 100644
+--- a/pkgs/development/python-modules/variants/default.nix
++++ b/pkgs/development/python-modules/variants/default.nix
+@@ -4,6 +4,7 @@
+ , pytest-runner
+ , setuptools-scm
  , pytestCheckHook
++, six
+ , lib
  }:
  
-@@ -18,6 +19,7 @@ buildPythonPackage rec {
+@@ -17,12 +18,12 @@ buildPythonPackage rec {
+   };
  
-   propagatedBuildInputs = [
-     decorator
-+    six
+   nativeBuildInputs = [
+-    pytest-runner
+     setuptools-scm
    ];
  
    checkInputs = [
+     pytestCheckHook
++    six
+   ];
+ 
+   meta = with lib; {
