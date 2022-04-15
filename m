@@ -1,39 +1,34 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] archiveopteryx: fix build on gcc11 with extra flags
-Date: Fri, 15 Apr 2022 15:56:12 +0000
-Message-ID: <168797.patch.065409f69705@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] bazel_4: use gcc10Stdenv
+Date: Fri, 15 Apr 2022 15:56:13 +0000
+Message-ID: <168797.patch.89ec69946c16@nixpkgs.nixlore.dev>
 In-Reply-To: <168797@nixpkgs.nixlore.dev>
 References: <168797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168797/commits/065409f697056980c6b8a1e1dcd9e21b58bdd443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168797/commits/89ec69946c1652103349dd3c2c84697828b6b203
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/archiveopteryx/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/mail/archiveopteryx/default.nix b/pkgs/servers/mail/archiveopteryx/default.nix
-index 4cc612ef89a1..85a0756a1188 100644
---- a/pkgs/servers/mail/archiveopteryx/default.nix
-+++ b/pkgs/servers/mail/archiveopteryx/default.nix
-@@ -20,11 +20,14 @@ stdenv.mkDerivation rec {
-     sed -i 's:READMEDIR = $(PREFIX):READMEDIR = '$out'/share/doc/archiveopteryx:' ./Jamsettings
-   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e14f2f0f46d8..25551b466929 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14543,7 +14543,10 @@ with pkgs;
+     buildJdk = jdk11_headless;
+     buildJdkName = "java11";
+     runJdk = jdk11_headless;
+-    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
++    stdenv =
++      if stdenv.cc.isClang then llvmPackages.stdenv
++      else if stdenv.cc.isGNU then gcc10Stdenv
++      else stdenv;
+     bazel_self = bazel_4;
+   };
  
--  # fix build on gcc7+
-+  # fix build on gcc7+ and gcc11+
-   NIX_CFLAGS_COMPILE = builtins.toString [
-+    "-std=c++11" # c++17+ has errors
-     "-Wno-error=builtin-declaration-mismatch"
--    "-Wno-error=implicit-fallthrough"
-     "-Wno-error=deprecated-copy"
-+    "-Wno-error=implicit-fallthrough"
-+    "-Wno-error=mismatched-new-delete"
-+    "-Wno-error=nonnull"
-   ];
- 
-   buildPhase = ''jam "-j$NIX_BUILD_CORES" '';
