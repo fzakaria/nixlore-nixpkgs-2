@@ -1,40 +1,38 @@
-From: "Infinidoge" <infinidoge@doge-inc.net>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-canary: 0.0.134 -> 0.0.135
-Date: Fri, 15 Apr 2022 22:42:14 +0000
-Message-ID: <168840.patch.ebe4780c21c9@nixpkgs.nixlore.dev>
-In-Reply-To: <168840@nixpkgs.nixlore.dev>
-References: <168840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] graalvmXX-ee: remove; graalvmXX-ce: remove Ruby/Python/WASM support
+Date: Fri, 15 Apr 2022 22:46:11 +0000
+Message-ID: <168816.c1100451845@nixpkgs.nixlore.dev>
+In-Reply-To: <168816@nixpkgs.nixlore.dev>
+References: <168816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168840/commits/ebe4780c21c9a93044fb78f50648370d7a9f50a3
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168816#issuecomment-1100451845
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 168816` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index d3416ef58801..287c23401e06 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -4,7 +4,7 @@ let
-   versions = if stdenv.isLinux then {
-     stable = "0.0.17";
-     ptb = "0.0.29";
--    canary = "0.0.134";
-+    canary = "0.0.135";
-   } else {
-     stable = "0.0.264";
-     ptb = "0.0.59";
-@@ -31,7 +31,7 @@ let
-       canary = fetchurl {
-         url =
-           "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        sha256 = "sha256-HyJa6lGcKMPKWffO/pnNcn8fDTJj6O4J8Y5RA23a1kM=";
-+        sha256 = "sha256-dmG+3BWS1BMHHQAv4fsXuObVeAJBeD+TqnyQz69AMac=";
-       };
-     };
-     x86_64-darwin = {
+  1 package marked as broken and skipped:
+
+- graalvm11
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  12 packages built:
+
+- HentaiAtHome
+- babashka
+- clj-kondo
+- clojure-lsp
+- dapl-native
+- dbqn-native
+- graalvm11-ce
+- graalvm17-ce
+- jet
+- neil
+- vscode-extensions.betterthantomorrow.calva
+- zprint
