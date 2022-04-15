@@ -1,26 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mutagen: fix default output not containg code
-Date: Fri, 15 Apr 2022 16:35:48 +0000
-Message-ID: <168738.rc851366743@nixpkgs.nixlore.dev>
-In-Reply-To: <168738.rc851006793@nixpkgs.nixlore.dev>
-References: <168738@nixpkgs.nixlore.dev> <168738.rc851006793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deno: 1.20.5 -> 1.20.6
+Date: Fri, 15 Apr 2022 16:47:23 +0000
+Message-ID: <168740.rc851372503@nixpkgs.nixlore.dev>
+In-Reply-To: <168740.patch.6db79fb69897@nixpkgs.nixlore.dev>
+References: <168740@nixpkgs.nixlore.dev> <168740.patch.6db79fb69897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168738#discussion_r851366743
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168740#discussion_r851372503
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mutagen/default.nix b/pkgs/development/python-modules/mutagen/default.nix
-> @@ -25,10 +25,7 @@ buildPythonPackage rec {
->      sha256 = "6397602efb3c2d7baebd2166ed85731ae1c1d475abca22090b7141ff5034b3e1";
->    };
+> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+> @@ -17,23 +17,24 @@
+> [...]
+>    nativeBuildInputs = [ installShellFiles ];
 >  
-> -  outputs = [
-> -    "doc"
-> -    "out"
-> -  ];
-> +  outputs = [ "out" "doc" ];
+>    buildAndTestSubdir = "cli";
+>  
+>    buildInputs = lib.optionals stdenv.isDarwin
+> -    [ libiconv libobjc Security CoreServices Metal Foundation QuartzCore ];
+> +    [ libiconv libobjc Security CoreServices Metal Foundation QuartzCore ]
+> +  ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [ lld ];
 
-Ah, so it's related to what gets picked for the consumer, understood. Thanks.
+Nice, thanks
+
+
+What about something like
+
+```
+buildInputs = lib.optionals stdenv.isDarwin
+    ([ libiconv libobjc Security CoreServices Metal Foundation QuartzCore ]
+  ++ lib.optionals stdenv.isAarch64 [ lld ]);
+```
