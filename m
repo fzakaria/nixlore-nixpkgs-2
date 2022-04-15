@@ -1,42 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] Revert "python3Packages.regex: 2022.3.2 -> 2022.3.15"
-Date: Fri, 15 Apr 2022 01:54:14 +0000
-Message-ID: <168737.patch.27c0f6efa920@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python3Packages.dateparser: 1.1.0 -> 1.1.1
+Date: Fri, 15 Apr 2022 01:54:15 +0000
+Message-ID: <168737.patch.9628bac85416@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/27c0f6efa9203b1a8ad52f2dfee294dd90962f7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/9628bac854169e9a4ec264910b52bede30176eb5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 1be45287bdedb40f3d070733dc5975f64341c9c9.
-
-Completely breaks dateparser.
 ---
- pkgs/development/python-modules/regex/default.nix | 4 ++--
+ pkgs/development/python-modules/dateparser/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
-index 829dd9e7e6a1..512a7162f0e3 100644
---- a/pkgs/development/python-modules/regex/default.nix
-+++ b/pkgs/development/python-modules/regex/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
+index 467ed5184c11..7f92077c0c73 100644
+--- a/pkgs/development/python-modules/dateparser/default.nix
++++ b/pkgs/development/python-modules/dateparser/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "regex";
--  version = "2022.3.15";
-+  version = "2022.3.2";
-   format = "setuptools";
+   pname = "dateparser";
+-  version = "1.1.0";
++  version = "1.1.1";
  
-   disabled = pythonOlder "3.6";
+   disabled = !isPy3k;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Cnt1zHu0zAM0OABT5GccVg4xJyydLVpsS46a4sm9D4I=";
-+    hash = "sha256-eeWvH/JYvA/gvdb2m8SuM5NaiY48vvu8zyLoiif6BTs=";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "scrapinghub";
+     repo = "dateparser";
+     rev = "v${version}";
+-    sha256 = "sha256-RpQWDsj7vGtfu6wf4yETdswfXDfoTkburTl6aOA03Ww=";
++    sha256 = "sha256-bDup3q93Zq+pvwsy/lQy2byOMjG6C/+7813hWQMbZRU=";
    };
  
-   checkPhase = ''
+   propagatedBuildInputs = [
