@@ -1,17 +1,25 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gnome: be pipewire by default
-Date: Wed, 13 Apr 2022 21:49:32 +0000
-Message-ID: <163075.c1098520131@nixpkgs.nixlore.dev>
-In-Reply-To: <163075@nixpkgs.nixlore.dev>
-References: <163075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] persistent-evdev: init at unstable-2022-01-14
+Date: Fri, 15 Apr 2022 06:20:52 +0000
+Message-ID: <163226.rc851084034@nixpkgs.nixlore.dev>
+In-Reply-To: <163226.patch.3f1ec25f902b@nixpkgs.nixlore.dev>
+References: <163226@nixpkgs.nixlore.dev> <163226.patch.3f1ec25f902b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163075#issuecomment-1098520131
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163226#discussion_r851084034
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think all desktops should enable audio by default and use the implementation that works best (pulseaudio or pipewire).
+> diff --git a/nixos/modules/services/misc/persistent-evdev.nix b/nixos/modules/services/misc/persistent-evdev.nix
+> @@ -0,0 +1,73 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.persistent-evdev;
+> +  configFile = pkgs.writeText "persistent-evdev-config.json" ''
 
-A user could still set `sound.enable = false;` or just _mute_ in the desktop.
+maybe use `pkgs.formats.json` to generate this instead. the json format pretty-prints the resulting text automatically.
