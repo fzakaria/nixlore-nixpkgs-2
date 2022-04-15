@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium: 0.50.2 -> 0.50.3
-Date: Fri, 15 Apr 2022 11:41:11 +0000
-Message-ID: <167984.merged.1650022871@nixpkgs.nixlore.dev>
-In-Reply-To: <167984@nixpkgs.nixlore.dev>
-References: <167984@nixpkgs.nixlore.dev>
+Subject: Re: firefox (all versions): some WebExtensions and first boot landing page crash silently
+Date: Fri, 15 Apr 2022 12:36:11 +0000
+Message-ID: <167785.c1100080099@nixpkgs.nixlore.dev>
+In-Reply-To: <167785@nixpkgs.nixlore.dev>
+References: <167785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167984
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1100080099
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7cf9372e97725eaa6da1e72698af9d23a3ea083.
+When updating please remember to rollback your workarounds, especially if you reduced the sandbox level as advised in https://github.com/NixOS/nixpkgs/issues/167785#issuecomment-1094071798 or if you disabled the sandbox entirely using `MOZ_DISABLE_CONTENT_SANDBOX`.
