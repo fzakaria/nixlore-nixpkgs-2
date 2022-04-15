@@ -1,50 +1,46 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/release-notes: document ncdns incompatible changes
-Date: Fri, 15 Apr 2022 08:24:18 +0000
-Message-ID: <168764.patch.3bb46db14e28@nixpkgs.nixlore.dev>
-In-Reply-To: <168764@nixpkgs.nixlore.dev>
-References: <168764@nixpkgs.nixlore.dev>
+Subject: wire-desktop fails to build
+Date: Fri, 15 Apr 2022 08:47:22 +0000
+Message-ID: <168765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168764/commits/3bb46db14e289d751d5ab06b59fb88d38ad8038c
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168765
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/from_md/release-notes/rl-2205.section.xml | 7 +++++++
- nixos/doc/manual/release-notes/rl-2205.section.md          | 2 ++
- 2 files changed, 9 insertions(+)
+### Describe the bug
+`wire-desktop` fails to build due to a missing shared-object dependency.
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index e5e03ace0942..96dbfd59c83b 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -504,6 +504,13 @@
-           </listitem>
-         </itemizedlist>
-       </listitem>
-+      <listitem>
-+        <para>
-+          In the ncdns module, the default value of
-+          <literal>services.ncdns.address</literal> has been changed to
-+          the IPv6 loopback address (<literal>::1</literal>).
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <literal>openssh</literal> has been update to 8.9p1, changing
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 0a4b43db8fad..a1b0212fafc3 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -160,6 +160,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-       (`services.pdns-recursor.dns.address`, `services.pdns-recursor.dns.allowFrom`);
-     - allow only local connections to the REST API server (`services.pdns-recursor.api.allowFrom`).
- 
-+- In the ncdns module, the default value of `services.ncdns.address` has been changed to the IPv6 loopback address (`::1`).
-+
- - `openssh` has been update to 8.9p1, changing the FIDO security key middleware interface.
- 
- - `services.k3s.enable` no longer implies `systemd.enableUnifiedCgroupHierarchy = false`, and will default to the 'systemd' cgroup driver when using `services.k3s.docker = true`.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have the channel `nixpkgs` pointing to https://nixos.org/channels/nixpkgs-unstable in the user environment
+2. Run `nix-build '<nixpkgs>' -A wire-desktop`
+3. The build will fail with the error `error: auto-patchelf could not satisfy dependency libxshmfence.so.1 wanted by /nix/store/9lzm4sfmwmxa36islpfwzg0lzs4p863a-wire-desktop-3.27.2944/opt/Wire/wire-desktop`
+
+### Expected behavior
+For `wire-desktop` to build successfully.
+
+### Notify maintainers
+
+@arianvp @Kiwi @toonn
+
+### Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/jx971k1cp21nfb842jwy4camssl3k6l6-nix-info
+copying path '/nix/store/jx971k1cp21nfb842jwy4camssl3k6l6-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.109, NixOS, 21.11 (Porcupine), 21.11.20220409.db81927`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(aidan): `"home-manager, nixpkgs-22.05pre369462.d08394e7cd5"`
+ - channels(root): `"nixos-21.11.336755.efea022d6fe, home-manager-21.11.tar.gz"`
+ - nixpkgs: `/home/aidan/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/168765
