@@ -1,21 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki-bin: 2.1.49 -> 2.1.51
-Date: Fri, 15 Apr 2022 21:22:09 +0000
-Message-ID: <168300.r943746486@nixpkgs.nixlore.dev>
-In-Reply-To: <168300@nixpkgs.nixlore.dev>
-References: <168300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pubnub: 6.2.0 -> 6.3.0
+Date: Fri, 15 Apr 2022 22:22:34 +0000
+Message-ID: <168370.r943769586@nixpkgs.nixlore.dev>
+In-Reply-To: <168370@nixpkgs.nixlore.dev>
+References: <168370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168300#pullrequestreview-943746486
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168370#pullrequestreview-943769586
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please update platforms:
+Change looks good to me.
 
-```
-    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
-```
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
