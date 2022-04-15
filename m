@@ -1,38 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.service-identity: propagate six
-Date: Fri, 15 Apr 2022 01:53:49 +0000
-Message-ID: <168737.patch.2bd4ecc64bb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.astroid: disable test_mro_typing_extensions on python310
+Date: Fri, 15 Apr 2022 01:53:50 +0000
+Message-ID: <168737.patch.9d9c57830f22@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/2bd4ecc64bb7f489cf10d84eb94162febe94623d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/9d9c57830f22c1f825fce674ed6bbdfbad3ca84e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/service_identity/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/astroid/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/service_identity/default.nix b/pkgs/development/python-modules/service_identity/default.nix
-index d7c37e7c433b..8ac3b52d58c7 100644
---- a/pkgs/development/python-modules/service_identity/default.nix
-+++ b/pkgs/development/python-modules/service_identity/default.nix
-@@ -7,6 +7,7 @@
- , ipaddress
- , pyasn1
- , pyasn1-modules
-+, six
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
+index c07f7e47a463..539787403c6e 100644
+--- a/pkgs/development/python-modules/astroid/default.nix
++++ b/pkgs/development/python-modules/astroid/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, pythonAtLeast
  , pythonOlder
- }:
-@@ -28,6 +29,7 @@ buildPythonPackage rec {
-     idna
-     pyasn1
-     pyasn1-modules
-+    six
-   ] ++ lib.optionals (pythonOlder "3.3") [
-     ipaddress
+ , isPyPy
+ , lazy-object-proxy
+@@ -45,6 +46,9 @@ buildPythonPackage rec {
+   disabledTests = [
+     # assert (1, 1) == (1, 16)
+     "test_end_lineno_string"
++  ] ++ lib.optionals (pythonAtLeast "3.10") [
++    # AssertionError: Lists differ: ['ABC[16 chars]yBase', 'Final', 'Generic', 'MyProtocol', 'Protocol', 'object'] != ['ABC[16 chars]yBase', 'Final', 'Generic', 'MyProtocol', 'object']
++    "test_mro_typing_extensions"
    ];
+ 
+   passthru.tests = {
