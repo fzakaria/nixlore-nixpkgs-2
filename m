@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] cudaPackages.cudnn: migrate to redist cuda, fix missing zlib
-Date: Fri, 15 Apr 2022 12:27:37 +0000
-Message-ID: <168748.rc851243500@nixpkgs.nixlore.dev>
+Date: Fri, 15 Apr 2022 12:35:13 +0000
+Message-ID: <168748.rc851246667@nixpkgs.nixlore.dev>
 In-Reply-To: <168748.rc851118025@nixpkgs.nixlore.dev>
 References: <168748@nixpkgs.nixlore.dev> <168748.rc851118025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#discussion_r851243500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#discussion_r851246667
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    zlib
 > +  ];
 
-@FRidh were you meaning to backport the zlib fix? Or is it that you want to keep the function's interface compatible with hypothetical out-of-tree overrides?
+I'd much rather add a record in release notes for 22.05 and keep things clean. Those who have out-of-tree overrides would get "called with unexpected arguments" error once and update
