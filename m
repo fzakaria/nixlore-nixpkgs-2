@@ -1,39 +1,56 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyvis: unstable-2021-04-29 -> 0.2.1
-Date: Fri, 15 Apr 2022 19:36:42 +0000
-Message-ID: <168819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyvis: unstable-2021-04-29 -> 0.2.1
+Date: Fri, 15 Apr 2022 19:36:43 +0000
+Message-ID: <168819.patch.87aaadd0f4ea@nixpkgs.nixlore.dev>
+In-Reply-To: <168819@nixpkgs.nixlore.dev>
+References: <168819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168819/commits/87aaadd0f4eadf0231d3e7c897062c593405891f
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168819
-base-commit: 92d1f76186bb974dd90971d7619f8bf0bff23a73
+ .../development/python-modules/pyvis/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyvis/default.nix b/pkgs/development/python-modules/pyvis/default.nix
+index 498dba97b325..f13e1bbac798 100644
+--- a/pkgs/development/python-modules/pyvis/default.nix
++++ b/pkgs/development/python-modules/pyvis/default.nix
+@@ -6,25 +6,25 @@
+ , jinja2
+ , ipython
+ , jsonpickle
+-, numpy }:
++, numpy
++}:
+ 
+ buildPythonPackage rec {
+   pname = "pyvis";
+-  version = "unstable-2021-04-29";
++  version = "0.2.1";
+ 
+-  # We use unstable, as test are failing for 0.1.9
+   src = fetchFromGitHub {
+     owner = "WestHealth";
+     repo = pname;
+-    rev = "4c521302abf9725dcbe7f59962baf85360b2718d";
+-    sha256 = "sha256-DYbHQpxtSfiLbzmBGclym/ChM0WLBzSEC/3phDTtGY8=";
++    rev = "v${version}";
++    sha256 = "sha256-cER5XYxnURzRLtrisWBu2kxtOiRqgaRTJYyaCMh2qqE=";
+   };
+ 
+   patches = [
+-    # Remove when https://github.com/WestHealth/pyvis/pull/101 is merged.
++    # Fix test: https://github.com/WestHealth/pyvis/issues/138
+     (fetchpatch {
+-      url = "https://github.com/WestHealth/pyvis/commit/158a34de45f970b17ffd746c6e705b89128e2445.patch";
+-      sha256 = "sha256-zK72nrnn5YLGNW6PKYUyHry5ORCdt1T1oH6n1X64DKg=";
++      url = "https://github.com/WestHealth/pyvis/commit/eaa24b882401e2e74353efa78bf4e71a880cfc47.patch";
++      sha256 = "sha256-hyDypavoCM36SiuQda1U4FLUPdAjTIMtaeZ0KqfHKzI=";
+     })
+   ];
+ 
