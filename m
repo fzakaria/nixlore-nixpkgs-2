@@ -1,29 +1,40 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/ncdns: listen on IPv6 by default
-Date: Fri, 15 Apr 2022 08:24:15 +0000
-Message-ID: <168764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/ncdns: listen on IPv6 by default
+Date: Fri, 15 Apr 2022 08:24:16 +0000
+Message-ID: <168764.patch.d39a10daa848@nixpkgs.nixlore.dev>
+In-Reply-To: <168764@nixpkgs.nixlore.dev>
+References: <168764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168764/commits/d39a10daa8488cc23ad43d48dd27cd74dff192e1
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-One small step towards deprecating IPv4
-
-###### Things done
-
-- [x] Tested `nixosTests.ncdns`
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168764
-base-commit: 7c610d3755dfe95396a918122aede7e5c9bff26d
+ nixos/modules/services/networking/ncdns.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/ncdns.nix b/nixos/modules/services/networking/ncdns.nix
+index 82c285d05160..c8d1b6718e2e 100644
+--- a/nixos/modules/services/networking/ncdns.nix
++++ b/nixos/modules/services/networking/ncdns.nix
+@@ -58,7 +58,7 @@ in
+ 
+       address = mkOption {
+         type = types.str;
+-        default = "127.0.0.1";
++        default = "[::1]";
+         description = ''
+           The IP address the ncdns resolver will bind to.  Leave this unchanged
+           if you do not wish to directly expose the resolver.
+@@ -202,7 +202,7 @@ in
+   config = mkIf cfg.enable {
+ 
+     services.pdns-recursor = mkIf cfgs.pdns-recursor.resolveNamecoin {
+-      forwardZonesRecurse.bit = "127.0.0.1:${toString cfg.port}";
++      forwardZonesRecurse.bit = "${cfg.address}:${toString cfg.port}";
+       luaConfig =
+         if cfg.dnssec.enable
+           then ''readTrustAnchorsFromFile("${cfg.dnssec.keys.public}")''
