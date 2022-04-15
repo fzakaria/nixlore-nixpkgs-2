@@ -1,38 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.httplib2: drop xdist, prone to race conditions
-Date: Fri, 15 Apr 2022 01:54:32 +0000
-Message-ID: <168737.patch.04cc709898d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.pylint: 2.13.3 -> 2.13.4
+Date: Fri, 15 Apr 2022 01:54:33 +0000
+Message-ID: <168737.patch.8502ec56ec03@nixpkgs.nixlore.dev>
 In-Reply-To: <168737@nixpkgs.nixlore.dev>
 References: <168737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/04cc709898d1f542404283f4811c0cc430c3427b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737/commits/8502ec56ec039186eabbb8f97653092fcb16b55e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/httplib2/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/pylint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
-index 9fc6b4ff1440..6c1304ec9518 100644
---- a/pkgs/development/python-modules/httplib2/default.nix
-+++ b/pkgs/development/python-modules/httplib2/default.nix
-@@ -9,7 +9,6 @@
- , pytest-forked
- , pytest-randomly
- , pytest-timeout
--, pytest-xdist
- , pytestCheckHook
- , six
- }:
-@@ -36,7 +35,6 @@ buildPythonPackage rec {
-     pytest-forked
-     pytest-randomly
-     pytest-timeout
--    pytest-xdist
-     six
-     pytestCheckHook
-   ];
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index 4f6824381b24..f44615df18b1 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -19,7 +19,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pylint";
+-  version = "2.13.3";
++  version = "2.13.4";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "PyCQA";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-m/wmds95+DGHHJvBHU+icFtXUmY7qI+Ga9YmSQagFoc=";
++    sha256 = "sha256-CMbw6D6szQvur+13halZrskSV/9rDaThMGLeGxfjqWo=";
+   };
+ 
+   nativeBuildInputs = [
