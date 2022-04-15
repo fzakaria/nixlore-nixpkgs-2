@@ -1,50 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_glib:_2.72.0_=E2=86=92_2.72.1?=
-Date: Fri, 15 Apr 2022 03:35:18 +0000
-Message-ID: <168747.patch.5979a0a0726e@nixpkgs.nixlore.dev>
-In-Reply-To: <168747@nixpkgs.nixlore.dev>
-References: <168747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.pytorch: migrate to cudaPackages
+Date: Fri, 15 Apr 2022 03:36:30 +0000
+Message-ID: <168745.rc851034791@nixpkgs.nixlore.dev>
+In-Reply-To: <168745.rc851033778@nixpkgs.nixlore.dev>
+References: <168745@nixpkgs.nixlore.dev> <168745.rc851033778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168747/commits/5979a0a0726e9d234c7d64416251ca5a7a6e0527
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168745#discussion_r851034791
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glib/-/compare/2.72.0...2.72.1
-https://gitlab.gnome.org/GNOME/glib/-/blob/2.72.1/NEWS
----
- pkgs/development/libraries/glib/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+> @@ -156,7 +175,7 @@ in buildPythonPackage rec {
+>  
+>    preConfigure = lib.optionalString cudaSupport ''
+>      export TORCH_CUDA_ARCH_LIST="${lib.strings.concatStringsSep ";" final_cudaArchList}"
+> -    export CC=${cudatoolkit.cc}/bin/gcc CXX=${cudatoolkit.cc}/bin/g++
+> +    export CC=${cc}/bin/gcc CXX=${cc}/bin/g++
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 386130cc6224..8c48d142f583 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -45,23 +45,15 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.72.0";
-+  version = "2.72.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "177w1MTnpi4I77jl8lKgE1cAe5WIqH/ytGOjhXAR950=";
-+    sha256 = "wH5XFHslTO+SzoCgN43AwCpDWOfeRwLp9AMGl4EJX+I=";
-   };
- 
-   patches = optionals stdenv.isDarwin [
-     ./darwin-compilation.patch
--
--    # Fix Inkscape compilation with clang++
--    # https://gitlab.gnome.org/GNOME/glib/-/issues/2625
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/glib/-/commit/97d39b745ff1f621424f68a41ce0a7c5bb554c87.patch";
--      sha256 = "wftuyf3ExFfrISngCQpEUpIGfHCCLXeYv/PEb/TE6a8=";
--      revert = true;
--    })
-   ] ++ optionals stdenv.hostPlatform.isMusl [
-     ./quark_init_on_demand.patch
-     ./gobject_init_on_demand.patch
+EDIT: just saw the code comment above. Yeah, this is a little awkward and keeps us tied to cudatoolkit if we need to always be pulling out `cudaPackages.cudatoolkit.cc`, but I agree that issue is out of scope for this particular PR.
