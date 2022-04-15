@@ -1,109 +1,51 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.7.1_=E2=86=92_2.8.0?=
-Date: Fri, 15 Apr 2022 00:23:39 +0000
-Message-ID: <168727.patch.885dbfc7a7f7@nixpkgs.nixlore.dev>
-In-Reply-To: <168727@nixpkgs.nixlore.dev>
-References: <168727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsForQt5.bismuth: 3.1.0 -> 3.1.1
+Date: Fri, 15 Apr 2022 00:34:00 +0000
+Message-ID: <168728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168727/commits/885dbfc7a7f711ac4b763633aaf8cd7ab206b858
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168728
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- pkgs/tools/networking/mozillavpn/default.nix | 35 ++++++++++++++++----
- 1 file changed, 28 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
-index 9e4e7cc29d47..ab03c61a164c 100644
---- a/pkgs/tools/networking/mozillavpn/default.nix
-+++ b/pkgs/tools/networking/mozillavpn/default.nix
-@@ -1,5 +1,6 @@
- { buildGoModule
- , fetchFromGitHub
-+, fetchpatch
- , go
- , lib
- , pkg-config
-@@ -13,6 +14,7 @@
- , qtquickcontrols2
- , qttools
- , qtwebsockets
-+, rustPlatform
- , stdenv
- , which
- , wireguard-tools
-@@ -45,24 +47,34 @@ let
-   };
- 
-   pname = "mozillavpn";
--  version = "2.7.1";
-+  version = "2.8.0";
-   src = fetchFromGitHub {
-     owner = "mozilla-mobile";
-     repo = "mozilla-vpn-client";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-i551UkCOwWnioe1YgCNZAlYiQJ4YDDBMoDZhfbkLTbs=";
-+    hash = "sha256-UmLYs/J6syfMrjA66K33h8ubYqzvmcGf5spIilVVdVk=";
-   };
- 
-+  patches = [
-+    # Rust bridge: Add Cargo.lock file
-+    (fetchpatch {
-+      url = "https://github.com/mozilla-mobile/mozilla-vpn-client/pull/3341/commits/718c7f52756b5a88511da91dafad7af312bb2473.patch";
-+      hash = "sha256-fG+SATbJpGqpCFXSWEiBo4dYx6RLtJYR0yTdBqN6Fww=";
-+    })
-+  ];
-+
-   netfilter-go-modules = (buildGoModule {
--    inherit pname version src;
--    vendorSha256 = "sha256-KFYMim5U8WlJHValvIBQgEN+17SDv0JVbH03IiyfDc0=";
-+    inherit pname version src patches;
-+    vendorSha256 = "KFYMim5U8WlJHValvIBQgEN+17SDv0JVbH03IiyfDc0=";
-     modRoot = "linux/netfilter";
-   }).go-modules;
- 
-+  cargoRoot = "extension/bridge";
-+
- in
- stdenv.mkDerivation {
--  inherit pname version src;
-+  inherit pname version src patches cargoRoot;
- 
-   buildInputs = [
-     polkit
-@@ -81,10 +93,19 @@ stdenv.mkDerivation {
-     python3.pkgs.pyyaml
-     qmake
-     qttools
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.rust.cargo
-     which
-     wrapQtAppsHook
-   ];
- 
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src patches;
-+    name = "${pname}-${version}";
-+    preBuild = "cd ${cargoRoot}";
-+    hash = "sha256-dnbF1hfm3qoZaPrIimhY2bUzlrYaNVUZ+nyp6NbgP3Y=";
-+  };
-+
-   postPatch = ''
-     for file in linux/*.service linux/extra/*.desktop src/platforms/linux/daemon/*.service; do
-       substituteInPlace "$file" --replace /usr/bin/mozillavpn "$out/bin/mozillavpn"
-@@ -93,8 +114,8 @@ stdenv.mkDerivation {
- 
-   preBuild = ''
-     ln -s '${netfilter-go-modules}' linux/netfilter/vendor
--    python3 scripts/generate_glean.py
--    python3 scripts/importLanguages.py
-+    python3 scripts/utils/generate_glean.py
-+    python3 scripts/utils/import_languages.py --qt_path '${lib.getDev qttools}/bin'
-   '';
- 
-   qmakeFlags = [ "USRPATH=$(out)" "ETCPATH=$(out)/etc" ];
+https://github.com/Bismuth-Forge/bismuth/releases/tag/v3.1.1
+
+Fixes important bug causing keyboard shortcuts to be dropped :(.
+
+(Upstream bug 343).
+
+Not sure why didn't happen (notice?) until now, but my shortcuts are
+definitely gone and look forward to them not disappearing in the future
+:).
+
+I have only build-tested this so far.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168728
+base-commit: ccb965342711fc2c7dfb05519a80dfe00d995c25
