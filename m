@@ -1,10 +1,12 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meson: apply patch fixing exception during cross-compilation
-Date: Fri, 15 Apr 2022 06:00:12 +0000
-Message-ID: <168753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meson: apply patch fixing exception during cross-compilation
+Date: Fri, 15 Apr 2022 06:00:13 +0000
+Message-ID: <168753.patch.e91229bf25f2@nixpkgs.nixlore.dev>
+In-Reply-To: <168753@nixpkgs.nixlore.dev>
+References: <168753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168753/commits/e91229bf25f2c21ca0daa5adfe859b211739d475
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,25 @@ Fixes a traceback where you get the following error:
 - AttributeError: 'NoneType' object has no attribute 'get_command'
 
 This happened when cross-compiling e.g. harfbuzz.
-
-I did release this on my hydra and didn't see any new regressions with it, so I'm pretty certain it will only improve meson and not cause further issues.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross-compiled harfbuzz)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168753
-base-commit: 80657d0b2054ffa9abf6187fe3b2142cbb98d2b9
+ pkgs/development/tools/build-managers/meson/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index d8c92bc82d6e..f62bb22314de 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -58,6 +58,13 @@ python3.pkgs.buildPythonApplication rec {
+     # unsandboxed non-NixOS builds, see:
+     # https://github.com/NixOS/nixpkgs/issues/86131#issuecomment-711051774
+     ./boost-Do-not-add-system-paths-on-nix.patch
++
++    # https://github.com/mesonbuild/meson/pull/9841
++    # cross-compilation fix
++    (fetchpatch {
++      url = "https://github.com/mesonbuild/meson/commit/266e8acb5807b38a550cb5145cea0e19545a21d7.patch";
++      sha256 = "sha256-1GdKsm2xvq2GxTNeTyBH5O73hxboL0YI+w2BCoUeWXM=";
++    })
+   ] ++ lib.optionals withDarwinFrameworksGtkDocPatch [
+     # Fix building gtkdoc for GLib
+     # https://github.com/mesonbuild/meson/pull/10186
