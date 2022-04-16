@@ -1,17 +1,17 @@
-From: "GoogleBot42" <GoogleBot42@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: allow overriding package in module
-Date: Sat, 16 Apr 2022 20:21:29 +0000
-Message-ID: <168141.r943884385@nixpkgs.nixlore.dev>
-In-Reply-To: <168141@nixpkgs.nixlore.dev>
-References: <168141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openboard: fix compile with poppler >= 22.01
+Date: Sat, 16 Apr 2022 20:52:12 +0000
+Message-ID: <168347.c1100753203@nixpkgs.nixlore.dev>
+In-Reply-To: <168347@nixpkgs.nixlore.dev>
+References: <168347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168141#pullrequestreview-943884385
-X-GitHub-Login: GoogleBot42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168347#issuecomment-1100753203
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: GoogleBot42 <GoogleBot42@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/813
