@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tests failing for paperless-ng
-Date: Sat, 16 Apr 2022 04:16:50 +0000
-Message-ID: <136626.c1100564479@nixpkgs.nixlore.dev>
+Date: Sat, 16 Apr 2022 09:11:01 +0000
+Message-ID: <136626.c1100615763@nixpkgs.nixlore.dev>
 In-Reply-To: <136626@nixpkgs.nixlore.dev>
 References: <136626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136626#issuecomment-1100564479
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136626#issuecomment-1100615763
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Fixed in #158118.
