@@ -1,48 +1,20 @@
-From: "Builditluc" <37375448+Builditluc@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add builditluc
-Date: Sat, 16 Apr 2022 18:12:22 +0000
-Message-ID: <168948.patch.c17f2305a8b8@nixpkgs.nixlore.dev>
-In-Reply-To: <168948@nixpkgs.nixlore.dev>
-References: <168948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] discourse: 2.9.0.beta3 -> 2.9.0.beta4
+Date: Sat, 16 Apr 2022 18:13:29 +0000
+Message-ID: <168949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168948/commits/c17f2305a8b84d2adc77b6c8c27778e52a8a575a
-X-GitHub-Login: Builditluc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168949
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- pkgs/misc/wiki-tui/default.nix  | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #168705.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1bb79d0c44e6..2f21f2192741 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1794,6 +1794,12 @@
-     githubId = 7214361;
-     name = "Roman Gerasimenko";
-   };
-+  builditluc = {
-+    email = "builditluc@icloud.com";
-+    github = "builditluc";
-+    githubId = 37375448;
-+    name = "Buildit";
-+  };
-   bburdette = {
-     email = "bburdette@protonmail.com";
-     github = "bburdette";
-diff --git a/pkgs/misc/wiki-tui/default.nix b/pkgs/misc/wiki-tui/default.nix
-index a93d814c85c3..1c954de3822e 100644
---- a/pkgs/misc/wiki-tui/default.nix
-+++ b/pkgs/misc/wiki-tui/default.nix
-@@ -24,6 +24,6 @@ rustPlatform.buildRustPackage rec {
-     description = "A simple and easy to use Wikipedia Text User Interface";
-     homepage = "https://github.com/builditluc/wiki-tui";
-     license = licenses.mit;
--    maintainers = with maintainers; [ lom ];
-+    maintainers = with maintainers; [ lom builditluc ];
-   };
- }
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168949
+base-commit: ca0837d2ed10caa2acb2b301ed4fb0e4eb911ac0
