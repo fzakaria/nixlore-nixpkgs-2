@@ -1,41 +1,70 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dgraph: 20.07.3 -> 21.12.0
-Date: Sat, 16 Apr 2022 18:18:32 +0000
-Message-ID: <168950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dgraph: 20.07.3 -> 21.12.0
+Date: Sat, 16 Apr 2022 18:18:33 +0000
+Message-ID: <168950.patch.a08f43a79926@nixpkgs.nixlore.dev>
+In-Reply-To: <168950@nixpkgs.nixlore.dev>
+References: <168950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168950/commits/a08f43a79926ec9255c6d54ceef68939c09ca2f7
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-upstream update https://github.com/dgraph-io/dgraph/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168950
-base-commit: 685cececc239ea57dfa3e148dd6219269c526299
+ pkgs/servers/dgraph/default.nix | 27 +++++++++++++++++----------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/servers/dgraph/default.nix b/pkgs/servers/dgraph/default.nix
+index 3aa7b074848e..723316e50b01 100644
+--- a/pkgs/servers/dgraph/default.nix
++++ b/pkgs/servers/dgraph/default.nix
+@@ -1,30 +1,37 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles, jemalloc, nodejs }:
+ 
+ buildGoModule rec {
+   pname = "dgraph";
+-  version = "20.07.3";
++  version = "21.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dgraph-io";
+     repo = "dgraph";
+     rev = "v${version}";
+-    sha256 = "sha256-yuKXcxewt64T0ToDPid37WUEhwLu+yt4tjhDQobj/Ls=";
++    sha256 = "sha256-OYDWr+wJEIP7raIHsXSjvuFr2ENJOllufO5ff6lxoR4=";
+   };
+ 
+-  vendorSha256 = "sha256-2Ub0qdEaVSHHE5K0bNSXJFukGeSSXNpIBoUldF8jGpI=";
++  vendorSha256 = "sha256-YtU3Yeq/lNeq7cOB+KvHbvlH9g40WuJk1ovHxCQMG60=";
+ 
+   doCheck = false;
+ 
++  ldflags = [
++    "-X github.com/dgraph-io/dgraph/x.dgraphVersion=${version}-oss"
++  ];
++
++  tags = [
++    "oss"
++  ];
++
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  # see licensing
+-  buildPhase = ''
+-    make oss BUILD_VERSION=${version}
+-  '';
++  # todo those dependencies are required in the makefile, but verify how they are used
++  # actually
++  buildInputs = [ jemalloc nodejs ];
+ 
+-  installPhase = ''
+-    install dgraph/dgraph -Dt $out/bin
++  subPackages = [ "dgraph" ];
+ 
++  postInstall = ''
+     for shell in bash zsh; do
+       $out/bin/dgraph completion $shell > dgraph.$shell
+       installShellCompletion dgraph.$shell
