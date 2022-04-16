@@ -1,41 +1,39 @@
-From: "shivamkakkar" <shivamkakkar@users.noreply.github.com>
+From: "Shivam Kakkar" <shivam543@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update raspberrypi packages
-Date: Sat, 16 Apr 2022 11:21:49 +0000
-Message-ID: <168905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libraspberrypi: unstable-2021-10-25 -> unstable-2022-03-23
+Date: Sat, 16 Apr 2022 11:21:50 +0000
+Message-ID: <168905.patch.08f6d0e3a0ec@nixpkgs.nixlore.dev>
+In-Reply-To: <168905@nixpkgs.nixlore.dev>
+References: <168905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168905/commits/08f6d0e3a0ec7bdc4eb3cff3577af4419745be19
 X-GitHub-Login: shivamkakkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update Raspberry Pi kernel and other packages.
-
-###### Things done
-Checked that raspberry pi boots with this kernel.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168905
-base-commit: 077d187a4b37ba81ebe9f6985c1dbd0b19f6d33d
+ pkgs/development/libraries/libraspberrypi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libraspberrypi/default.nix b/pkgs/development/libraries/libraspberrypi/default.nix
+index 2a5b75a7b906..512f1269fc77 100644
+--- a/pkgs/development/libraries/libraspberrypi/default.nix
++++ b/pkgs/development/libraries/libraspberrypi/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libraspberrypi";
+-  version = "unstable-2021-10-25";
++  version = "unstable-2022-03-23";
+ 
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "userland";
+-    rev = "0093675e4aa6e152a3ffc318b51a124e96eb287b";
+-    sha256 = "qpooQy9k2UZ94KaqlFwurV+tt0GrBSRffGdlvMcn1XU=";
++    rev = "c4fd1b8986c6d6d4ae5cd51e65a8bbeb495dfa4e";
++    sha256 = "sha256-sAfpfq7C9HXVS7ym3UFIO6bpEIWFCOfVCSN2n5q1RNg=";
+   };
+ 
+   patches = [
