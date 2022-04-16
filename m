@@ -1,24 +1,17 @@
-From: "zoedsoupe" <zoedsoupe@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] confluent-platform: 7.0.1 -> 7.1.0
-Date: Sat, 16 Apr 2022 21:09:35 +0000
-Message-ID: <168214.c1100755187@nixpkgs.nixlore.dev>
-In-Reply-To: <168214@nixpkgs.nixlore.dev>
-References: <168214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/stdenv/linux: add powerpc64le bootstrap-files
+Date: Sat, 16 Apr 2022 21:11:39 +0000
+Message-ID: <168199.c1100755465@nixpkgs.nixlore.dev>
+In-Reply-To: <168199@nixpkgs.nixlore.dev>
+References: <168199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168214#issuecomment-1100755187
-X-GitHub-Login: zoedsoupe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168199#issuecomment-1100755465
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+@a-m-joseph Can you hop on Matrix and DM me? 
 
-   1 package built:
-- confluent-platform
-
-   zookeeper running
-![image](https://user-images.githubusercontent.com/44469426/163691373-728a9594-f6c3-4eb4-9007-b06a43b873ec.png)
-
-   kafka broker running
-![image](https://user-images.githubusercontent.com/44469426/163691419-1d5d3fde-4e91-4c9f-8075-4a6e135c7373.png)
+I need a bit of help to understand where these should go, since we already have some powerpc bootstrapping files.
