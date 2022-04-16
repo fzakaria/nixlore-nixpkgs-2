@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: make codegen-units configurable
-Date: Sat, 16 Apr 2022 03:15:41 +0000
-Message-ID: <132721.c1100521053@nixpkgs.nixlore.dev>
-In-Reply-To: <132721@nixpkgs.nixlore.dev>
-References: <132721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sd-card: add armv7l rpi4 support, add extraRpiFirmwareConfig option
+Date: Sat, 16 Apr 2022 03:16:01 +0000
+Message-ID: <132677.c1100521145@nixpkgs.nixlore.dev>
+In-Reply-To: <132677@nixpkgs.nixlore.dev>
+References: <132677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132721#issuecomment-1100521053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132677#issuecomment-1100521145
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
