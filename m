@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openai: 0.18.0 -> 0.18.1
-Date: Sat, 16 Apr 2022 12:10:39 +0000
-Message-ID: <168915.patch.4de5a2f79a87@nixpkgs.nixlore.dev>
-In-Reply-To: <168915@nixpkgs.nixlore.dev>
-References: <168915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvmXX-ce: add sourcesPath parameter
+Date: Sat, 16 Apr 2022 12:13:25 +0000
+Message-ID: <168908.rc851621704@nixpkgs.nixlore.dev>
+In-Reply-To: <168908.rc851619677@nixpkgs.nixlore.dev>
+References: <168908@nixpkgs.nixlore.dev> <168908.rc851619677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168915/commits/4de5a2f79a874ee8c71bde69fe52c48c4fe85896
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168908#discussion_r851621704
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
+> @@ -15,8 +15,8 @@ let
+>    */
+>    graalvm11-ce-release-version = "22.0.0.2";
+>    graalvm17-ce-release-version = "22.0.0.2";
+> -  graalvm11-ce-dev-version = "22.2.0-dev-20220401_1942";
+> -  graalvm17-ce-dev-version = "22.2.0-dev-20220401_1942";
+> +  graalvm11-ce-dev-version = "22.2.0-dev-20220415_1945";
+> +  graalvm17-ce-dev-version = "22.2.0-dev-20220415_1945";
 
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index ff0f47965875..b137050ebff8 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "openai";
--  version = "0.18.0";
-+  version = "0.18.1";
- 
-   disabled = pythonOlder "3.7.1";
- 
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "openai";
-     repo = "openai-python";
-     rev = "v${version}";
--    sha256 = "sha256-MC3xTiQJrUyfRbnv7jigIal3/paK08bzy+mJI/j7fxo=";
-+    sha256 = "sha256-ii/w29aRGhuzR6E+kbknsSrVZlOurpy/tTVGeAYKkXo=";
-   };
- 
-   propagatedBuildInputs = [
+BTW, the `graalvm17-ce-dev-version` was updated in PR #168816 however the value here wasn't updated because, as I said, it seems the update script didn't update it automatically.
+
+This is why I changed it here but the `graalvm17-ce-sources.json` has no changes.
