@@ -1,33 +1,35 @@
 From: "Brian Leung" <leungbk@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] spdlog: 1.9.2 -> 1.10.0
-Date: Sat, 16 Apr 2022 01:02:13 +0000
-Message-ID: <168848.patch.8d33d7e7e9c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] spdlog: fix build on aarch64-darwin
+Date: Sat, 16 Apr 2022 01:02:14 +0000
+Message-ID: <168848.patch.2dbb203afebd@nixpkgs.nixlore.dev>
 In-Reply-To: <168848@nixpkgs.nixlore.dev>
 References: <168848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168848/commits/8d33d7e7e9c80f2ae1eb9e79b052b9169a56def3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168848/commits/2dbb203afebd7bca917742cfdd37f3ee59eb9aca
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/spdlog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/spdlog/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
-index d4e0888ffd2f..d129f47cd26e 100644
+index d129f47cd26e..5a21af12e33c 100644
 --- a/pkgs/development/libraries/spdlog/default.nix
 +++ b/pkgs/development/libraries/spdlog/default.nix
-@@ -49,8 +49,8 @@ let
- in
- {
-   spdlog_1 = generic {
--    version = "1.9.2";
--    sha256 = "sha256-GSUdHtvV/97RyDKy8i+ticnSlQCubGGWHg4Oo+YAr8Y=";
-+    version = "1.10.0";
-+    sha256 = "sha256-c6s27lQCXKx6S1FhZ/LiKh14GnXMhZtD1doltU4Avws=";
-   };
+@@ -36,7 +36,11 @@ let
+       '';
  
-   spdlog_0 = generic {
+       doCheck = true;
+-      preCheck = "export LD_LIBRARY_PATH=$(pwd)\${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH";
++      preCheck =  if stdenv.isDarwin then ''
++        export DYLD_LIBRARY_PATH="$(pwd)''${DYLD_LIBRARY_PATH:+:}$DYLD_LIBRARY_PATH"
++      '' else ''
++        export LD_LIBRARY_PATH="$(pwd)''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
++      '';
+ 
+       meta = with lib; {
+         description    = "Very fast, header only, C++ logging library";
