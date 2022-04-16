@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add pandocomatic to ruby-packages (gem)
-Date: Thu, 14 Apr 2022 10:39:57 +0000
-Message-ID: <164545.merged.1649932797@nixpkgs.nixlore.dev>
-In-Reply-To: <164545@nixpkgs.nixlore.dev>
-References: <164545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpscan: 3.8.20 -> 3.8.21
+Date: Sat, 16 Apr 2022 08:58:19 +0000
+Message-ID: <164231.closed.1650099499@nixpkgs.nixlore.dev>
+In-Reply-To: <164231@nixpkgs.nixlore.dev>
+References: <164231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164545
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164231
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67b8f5cfff07c44cdb67b46315e078c6ade02122.
+Closed without merging.
