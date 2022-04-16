@@ -1,16 +1,15 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qtile stops when it receives a restart signal
-Date: Fri, 15 Apr 2022 13:13:38 +0000
-Message-ID: <136709.c1100101869@nixpkgs.nixlore.dev>
-In-Reply-To: <136709@nixpkgs.nixlore.dev>
-References: <136709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchipfs: support api/v0/get
+Date: Sat, 16 Apr 2022 04:15:50 +0000
+Message-ID: <136688.c1100564228@nixpkgs.nixlore.dev>
+In-Reply-To: <136688@nixpkgs.nixlore.dev>
+References: <136688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136709#issuecomment-1100101869
-X-GitHub-Login: Nebucatnetzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136688#issuecomment-1100564228
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this issue.
-What can we do to move it forward?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
