@@ -1,13 +1,13 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: Add basic LUKS support
-Date: Sat, 16 Apr 2022 20:48:27 +0000
-Message-ID: <168554.rc851669599@nixpkgs.nixlore.dev>
+Date: Sat, 16 Apr 2022 23:43:22 +0000
+Message-ID: <168554.rc851682579@nixpkgs.nixlore.dev>
 In-Reply-To: <168554.rc851660564@nixpkgs.nixlore.dev>
 References: <168554@nixpkgs.nixlore.dev> <168554.rc851660564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168554#discussion_r851669599
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168554#discussion_r851682579
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          message = "boot.initrd.luks.reusePassphrases has no effect with systemd stage 1.";
 > +        }
 
-My suggestion was that *these particular* options (`fallbackToPassword`, `preLVM`, `reusePassphrases`) will not prevent your system from booting, so they could be downgraded to warnings, in order to make things a bit easier for someone who wants to flip between the traditional and systemd initrds for testing.
+Disabling `fallbackToPassword` definitely *can* cause your system to fail to boot if the option is just ignored. You expect it to fallback to your password but it doesn't and it fails instead.
