@@ -1,17 +1,18 @@
-From: "ndl" <ndl@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixed `dm-haiku` and `flax` builds
-Date: Sat, 16 Apr 2022 15:38:41 +0000
-Message-ID: <168545.c1100691457@nixpkgs.nixlore.dev>
-In-Reply-To: <168545@nixpkgs.nixlore.dev>
-References: <168545@nixpkgs.nixlore.dev>
+Subject: Re: Feedback wanted: Desktops maturity
+Date: Sat, 16 Apr 2022 17:55:34 +0000
+Message-ID: <168532.c1100720990@nixpkgs.nixlore.dev>
+In-Reply-To: <168532@nixpkgs.nixlore.dev>
+References: <168532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168545#issuecomment-1100691457
-X-GitHub-Login: ndl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168532#issuecomment-1100720990
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you mind marking dm-haiku as disabled on python 3.10 then?
+I used Plasma (X11) for a few weeks, and it works well.
+I have a few minor gripes, for example some "basic" applications like Ark aren't installed by default, plus some stuff like #153983, #164451 and #168320.
 
-SG! I don't have access to the PC with the repo in the next couple of days, so if you need it fixed sooner - feel free to clone / patch / submit yourselves, otherwise I'll add it after 19th April.
+For Plasma Wayland, there are some issues that I think should be a priority: #155291, #155292, #155293.
