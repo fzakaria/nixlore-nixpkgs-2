@@ -1,17 +1,15 @@
-From: "ifd3f" <ifd3f@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxd: Add VMs support
-Date: Sat, 16 Apr 2022 18:24:52 +0000
-Message-ID: <166858.c1100725973@nixpkgs.nixlore.dev>
-In-Reply-To: <166858@nixpkgs.nixlore.dev>
-References: <166858@nixpkgs.nixlore.dev>
+Subject: Re: Noto-fonts: switch to variable fonts
+Date: Sat, 16 Apr 2022 18:41:11 +0000
+Message-ID: <166953.c1100729374@nixpkgs.nixlore.dev>
+In-Reply-To: <166953@nixpkgs.nixlore.dev>
+References: <166953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166858#issuecomment-1100725973
-X-GitHub-Login: ifd3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166953#issuecomment-1100729374
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kellianoy what storage backend are you using? Seems to work fine on ZFS for me. Also, when did you last pull from my fork?
-
-EDIT: Never mind, seems to be btrfs. I'll look into it. In the meantime, if you don't have any data that's too sensitive on that machine, maybe see if deleting and recreating the storage pool works?
+Ah, they were included because KDE says they need Light [for the calendar widget](https://mail.kde.org/pipermail/distributions/2017-November/000706.html). And there's a vague sort of promise that [that's all they'll use](https://mail.kde.org/pipermail/distributions/2017-November/000709.html). So I guess Light stays in. Although, most of the relevant languages have VF's with all weights, so it's kind of a corner case.
