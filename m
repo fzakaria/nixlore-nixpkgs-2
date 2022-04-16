@@ -1,17 +1,31 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coqPackages.trakt: init at 1.0, coqPackages.smtcoq: init at itp22
-Date: Fri, 15 Apr 2022 23:22:09 +0000
-Message-ID: <162265.c1100467765@nixpkgs.nixlore.dev>
-In-Reply-To: <162265@nixpkgs.nixlore.dev>
-References: <162265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ChowPhaser: init at 1.1.1
+Date: Sat, 16 Apr 2022 00:47:20 +0000
+Message-ID: <162097.rc851565737@nixpkgs.nixlore.dev>
+In-Reply-To: <162097.patch.f33c02c4311d@nixpkgs.nixlore.dev>
+References: <162097@nixpkgs.nixlore.dev> <162097.patch.f33c02c4311d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162265#issuecomment-1100467765
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162097#discussion_r851565737
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a bit of testing, it appears as if `fetchGit` is not working correctly with this site. By inspecting the `src` by running `nix build .#cln.src`, the directory structure is much more similar to the [master branch](https://www.ginac.de/CLN/cln.git/?p=cln.git;a=tree;h=refs/heads/master;hb=refs/heads/master) than it is to the [1.3.6 release](https://www.ginac.de/CLN/cln.git/?p=cln.git;a=commit;h=d4ba1cc869be2c647c4ab48ac571b1fc9c2021a9). Notice that the CMakeList.txt file is not present on 1.3.6.
+> diff --git a/pkgs/applications/audio/ChowPhaser/default.nix b/pkgs/applications/audio/ChowPhaser/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  version = "1.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jatinchowdhury18";
+> +    repo = "ChowPhaser";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-9wo7ZFMruG3QNvlpILSvrFh/Sx6J1qnlWc8+aQyS4tQ=";
+> +    fetchSubmodules = true;
 
-I also tried supplying the commit hash, but to no avail
+```suggestion
+    fetchSubmodules = true;
+    sha256 = "sha256-9wo7ZFMruG3QNvlpILSvrFh/Sx6J1qnlWc8+aQyS4tQ=";
+```
+submodules influences the hash nad we usually put it last but more importantly: can we devendor those libraries?
