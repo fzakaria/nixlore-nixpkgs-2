@@ -1,12 +1,12 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Dev agda shellfor
-Date: Sat, 16 Apr 2022 12:58:59 +0000
-Message-ID: <98087.c1100657857@nixpkgs.nixlore.dev>
-In-Reply-To: <98087@nixpkgs.nixlore.dev>
-References: <98087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] junixsocket: 1.3 -> 2.3.4
+Date: Sat, 16 Apr 2022 12:59:14 +0000
+Message-ID: <98130.c1100657931@nixpkgs.nixlore.dev>
+In-Reply-To: <98130@nixpkgs.nixlore.dev>
+References: <98130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98087#issuecomment-1100657857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98130#issuecomment-1100657931
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
