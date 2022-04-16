@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hardware/nvidia: stricter constraints on PCI bus-id.
-Date: Sat, 16 Apr 2022 03:15:42 +0000
-Message-ID: <140539.c1100521055@nixpkgs.nixlore.dev>
-In-Reply-To: <140539@nixpkgs.nixlore.dev>
-References: <140539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] added Kodi elementum plugin(binary)
+Date: Sat, 16 Apr 2022 03:15:47 +0000
+Message-ID: <140386.c1100521084@nixpkgs.nixlore.dev>
+In-Reply-To: <140386@nixpkgs.nixlore.dev>
+References: <140386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140539#issuecomment-1100521055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140386#issuecomment-1100521084
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
