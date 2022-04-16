@@ -1,17 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Connection settings in Plasma's settings application is not working
-Date: Tue, 12 Apr 2022 19:06:13 +0000
-Message-ID: <135551.c1097109925@nixpkgs.nixlore.dev>
-In-Reply-To: <135551@nixpkgs.nixlore.dev>
-References: <135551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {livesplit-core,redtimer}: init
+Date: Sat, 16 Apr 2022 13:01:41 +0000
+Message-ID: <135479.c1100658344@nixpkgs.nixlore.dev>
+In-Reply-To: <135479@nixpkgs.nixlore.dev>
+References: <135479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135551#issuecomment-1097109925
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135479#issuecomment-1100658344
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @arashsm79 For me (and others), the cache for system settings at `~/.cache/systemsettings` needed to be cleared. [credit/readmore](https://github.com/NixOS/nixpkgs/issues/125545#issuecomment-906809973)
+Hi!
 
-Thanks for this, it helped me.
+The marvin-mk2 bot is now [discontinued](https://github.com/timokau/marvin-mk2/issues/34#issuecomment-1100656280). I have removed the relevant tags from this PR. If you still need someone to look at it, one option would be to ask in [this discourse thread](https://discourse.nixos.org/t/prs-ready-for-review/3032).
+
+I am posting this notice to all open PRs with the `marvin` tag. Please understand that following all of these discussions would take too much time, so I will unsubscribe from this PR unless I have already been involved in it before this message.
