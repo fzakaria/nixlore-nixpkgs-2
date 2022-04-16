@@ -1,59 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fast-downward: substitute version, fix buildInputs, minor cleanup
-Date: Sat, 16 Apr 2022 20:53:57 +0000
-Message-ID: <168969.patch.f1189d812e50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.symengine: move patching to right phase
+Date: Sat, 16 Apr 2022 20:53:58 +0000
+Message-ID: <168969.patch.11b544c08493@nixpkgs.nixlore.dev>
 In-Reply-To: <168969@nixpkgs.nixlore.dev>
 References: <168969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168969/commits/f1189d812e5042de9571ce1e0e0f6fca5380ad6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168969/commits/11b544c084934389a89fc9b8d0a0ddb78cb6b366
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/fast-downward/default.nix         | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/symengine/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/logic/fast-downward/default.nix b/pkgs/applications/science/logic/fast-downward/default.nix
-index cfde70315708..1fe770a599d0 100644
---- a/pkgs/applications/science/logic/fast-downward/default.nix
-+++ b/pkgs/applications/science/logic/fast-downward/default.nix
-@@ -7,22 +7,21 @@
- , cplex
- }:
+diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
+index ea85fc23008a..ee2a08738456 100644
+--- a/pkgs/development/python-modules/symengine/default.nix
++++ b/pkgs/development/python-modules/symengine/default.nix
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     })
+   ];
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "fast-downward";
-   version = "21.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "aibasel";
-     repo = "downward";
--    rev = "release-21.12.0";
-+    rev = "release-${version}";
-     sha256 = "sha256-qc+SaUpIYm7bnOZlHH2mdvUaMBB+VRyOCQM/BOoOaPE=";
-   };
- 
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ python3 python3.pkgs.wrapPython osi ];
-+  nativeBuildInputs = [ cmake python3.pkgs.wrapPython ];
-+  buildInputs = [ python3 osi ];
- 
--  cmakeFlags =
--    lib.optional osi.withCplex [ "-DDOWNWARD_CPLEX_ROOT=${cplex}/cplex" ];
-+  cmakeFlags = lib.optional osi.withCplex [ "-DDOWNWARD_CPLEX_ROOT=${cplex}/cplex" ];
- 
-   configurePhase = ''
-     python build.py release
-@@ -62,7 +61,7 @@ stdenv.mkDerivation {
-     description = "A domain-independent planning system";
-     homepage = "https://www.fast-downward.org/";
-     license = licenses.gpl3Plus;
--    platforms = with platforms; (linux ++ darwin);
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ abbradar ];
-   };
- }
+-  postConfigure = ''
++  postPatch = ''
+     substituteInPlace setup.py \
+       --replace "\"cmake\"" "\"${cmake}/bin/cmake\"" \
+       --replace "'cython>=0.29.24'" "'cython'"
