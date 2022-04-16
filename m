@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivaldi: 5.1.2567.73-1 -> 5.2.2623.39-1
-Date: Sat, 16 Apr 2022 13:55:56 +0000
-Message-ID: <168591.merged.1650117356@nixpkgs.nixlore.dev>
-In-Reply-To: <168591@nixpkgs.nixlore.dev>
-References: <168591@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.augmax` build failure on x86_64-linux as of `ccb96534`
+Date: Sat, 16 Apr 2022 14:56:40 +0000
+Message-ID: <168721.c1100682320@nixpkgs.nixlore.dev>
+In-Reply-To: <168721@nixpkgs.nixlore.dev>
+References: <168721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168591
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168721#issuecomment-1100682320
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5c77c7f0d0c6955abf7bbbe50f9009b5054ff1a.
+I'm not seeing any obvious failures in the logs... I'll have to debug some more locally
