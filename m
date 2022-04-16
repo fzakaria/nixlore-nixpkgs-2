@@ -1,16 +1,21 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SebastienWae" <SebastienWae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xprintidle: init at 0.2.4
-Date: Fri, 15 Apr 2022 10:03:03 +0000
-Message-ID: <165968.c1100011396@nixpkgs.nixlore.dev>
-In-Reply-To: <165968@nixpkgs.nixlore.dev>
-References: <165968@nixpkgs.nixlore.dev>
+Subject: Re: broadcom-sta fails to build
+Date: Sat, 16 Apr 2022 07:38:47 +0000
+Message-ID: <166035.c1100596236@nixpkgs.nixlore.dev>
+In-Reply-To: <166035@nixpkgs.nixlore.dev>
+References: <166035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165968#issuecomment-1100011396
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166035#issuecomment-1100596236
+X-GitHub-Login: SebastienWae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> Any idea when this issue will be resolved via the patch? I just failed to compile broadcom_sta when attempting to upgrade to kernel 5.17.1 on a Macbook Pro late 2013.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+It's unlikely to happen anytime soon, since it looks like no one with merging permission has hardware that uses this driver.
+
+Maybe if @teto has some time he could review it since he is already familiar with it, and it seems that the PR is just the patch used by Arch.
+
+In the meantime you can try and [review](https://nixos.org/manual/nixpkgs/stable/#chap-reviewing-contributions) the [PR](https://github.com/NixOS/nixpkgs/pull/166232) made bye X9VoiD.
