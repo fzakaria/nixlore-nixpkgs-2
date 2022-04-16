@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wg-quick doesn't work with systemd-resolved
-Date: Tue, 29 Mar 2022 20:08:32 +0000
-Message-ID: <139526.c1082326316@nixpkgs.nixlore.dev>
-In-Reply-To: <139526@nixpkgs.nixlore.dev>
-References: <139526@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect documentation for networking.wireless.iwd.settings option
+Date: Sat, 16 Apr 2022 03:16:50 +0000
+Message-ID: <139218.c1100521342@nixpkgs.nixlore.dev>
+In-Reply-To: <139218@nixpkgs.nixlore.dev>
+References: <139218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139526#issuecomment-1082326316
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139218#issuecomment-1100521342
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/NixOS/nixpkgs/pull/166308 to finally fix this
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
