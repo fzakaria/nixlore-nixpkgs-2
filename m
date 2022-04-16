@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.11] neomutt: apply patch for CVE-2022-1328
-Date: Sat, 16 Apr 2022 07:09:36 +0000
-Message-ID: <168886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neomutt: apply patch for CVE-2022-1328
+Date: Sat, 16 Apr 2022 07:09:37 +0000
+Message-ID: <168886.patch.db1a3b7d6d61@nixpkgs.nixlore.dev>
+In-Reply-To: <168886@nixpkgs.nixlore.dev>
+References: <168886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168886/commits/db1a3b7d6d61bf836601f68c119db4c75010bb22
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Description of changes
 
 This fixes a buffer overflow in NeoMutt, to quote the original
 report[1]:
@@ -37,29 +36,25 @@ Related to https://github.com/NixOS/nixpkgs/pull/168800.
 [2] https://github.com/advisories/GHSA-qfrq-pp74-gpff
 [3] https://gitlab.com/muttmua/mutt/-/issues/405
 [4] https://github.com/neomutt/neomutt/commit/2bedc9762e2be679a24c8af9c56d16d670aef958:
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168886
-base-commit: 278ecd211a17873905c5de0374fe93e2522ebdb3
+ .../networking/mailreaders/neomutt/default.nix             | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+index 6d5ab96b4edc..2ef9b26e766b 100644
+--- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+@@ -32,6 +32,13 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/neomutt/neomutt/commit/4242a31313e0b600693215c01047bbda8a6dd25a.patch";
+       sha256 = "sha256-fcuNeBkPjqln5QA9VFcfXCQD/VrUoSEMSxQ//Xj+yxY=";
+     })
++
++    # CVE-2022-1328, https://github.com/advisories/GHSA-qfrq-pp74-gpff
++    (fetchpatch {
++      name = "CVE-2022-1328.patch";
++      url = "https://github.com/neomutt/neomutt/commit/ee7cb4e461c1cdf0ac14817b03687d5908b85f84.patch";
++      sha256 = "sha256-PQMXPko/UPlhzmOTsUWjrhVtUQCv22ppmi/u8Xof5d8=";
++    })
+   ];
+ 
+   enableParallelBuilding = true;
