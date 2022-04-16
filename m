@@ -1,15 +1,43 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "duxovni" <duxovni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mechanize: 0.4.7 -> 0.4.8
-Date: Sat, 16 Apr 2022 03:10:56 +0000
-Message-ID: <168788.merged.1650078656@nixpkgs.nixlore.dev>
-In-Reply-To: <168788@nixpkgs.nixlore.dev>
-References: <168788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustCrate: don't try to set CARGO_FEATURE_ variables for `dep:` features
+Date: Sat, 16 Apr 2022 03:12:44 +0000
+Message-ID: <168865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168788
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168865
+X-GitHub-Login: duxovni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e2429381044368549efe4d91d482341db5e59f7.
+###### Description of changes
+
+Filter out `dep:` features (stabilized in Rust 1.60) when identifying features to pass in `--cfg` flags and set `CARGO_FEATURE_` variables for. These features are internal-only, have special characters that bash doesn't support in variable names, and aren't normally passed in `--cfg` flags or given environment variables by cargo as far as I can tell.
+
+Fixes kolloch/crate2nix#222.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168865
+base-commit: 3e2429381044368549efe4d91d482341db5e59f7
