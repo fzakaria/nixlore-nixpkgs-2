@@ -1,16 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsq: pass version to the build
-Date: Sat, 16 Apr 2022 13:22:18 +0000
-Message-ID: <168286.c1100662181@nixpkgs.nixlore.dev>
-In-Reply-To: <168286@nixpkgs.nixlore.dev>
-References: <168286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: add notes on additional drivers or firmware
+Date: Sat, 16 Apr 2022 13:25:25 +0000
+Message-ID: <168306.rc851627669@nixpkgs.nixlore.dev>
+In-Reply-To: <168306.rc847689527@nixpkgs.nixlore.dev>
+References: <168306@nixpkgs.nixlore.dev> <168306.rc847689527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168286#issuecomment-1100662181
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168306#discussion_r851627669
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you!
-I did not know about `testVersion`. Would you be kind enough to document it in https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests in a follow-up PR?
+> diff --git a/nixos/doc/manual/development/building-nixos.chapter.md b/nixos/doc/manual/development/building-nixos.chapter.md
+> @@ -30,6 +30,37 @@ To check the content of an ISO image, mount it like so:
+> [...]
+>  ```
+>  
+> +## Notes on additional drivers or firmware {#sec-building-image-drivers}
+> +
+> +If you need additional (non-distributable) drivers or firmware in the
+> +installer, might want to need to extend these configurations.
+> +
+> +For example, to build the GNOME graphical installer ISO, but with support for
+
+https://github.com/NixOS/nixpkgs/pull/168919
