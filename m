@@ -1,27 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cudaPackages.cudnn: migrate to redist cuda, fix missing zlib
-Date: Sat, 16 Apr 2022 04:49:35 +0000
-Message-ID: <168748.rc851585676@nixpkgs.nixlore.dev>
-In-Reply-To: <168748.rc851566453@nixpkgs.nixlore.dev>
-References: <168748@nixpkgs.nixlore.dev> <168748.rc851566453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ionide.ionide-fsharp: 5.11.0 -> 6.0.1
+Date: Sat, 16 Apr 2022 04:51:01 +0000
+Message-ID: <168874.c1100569099@nixpkgs.nixlore.dev>
+In-Reply-To: <168874@nixpkgs.nixlore.dev>
+References: <168874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#discussion_r851585676
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168874#issuecomment-1100569099
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-> @@ -17,44 +22,48 @@
-> [...]
-> +  inherit (cudatoolkit) cc;
-> +
->    majorMinorPatch = version: lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version));
->    version = majorMinorPatch fullVersion;
-> -in stdenv.mkDerivation {
-> -  name = "cudatoolkit-${cudatoolkit.majorVersion}-cudnn-${version}";
-> +
-> +  useRedist = libcublas != null;
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You probably mean moving (possibly `null`) `libcublas` to `buildInputs`, but the intention here is _not to include `cudatoolkit`_ (which explicitly is not redistributable) for cuda>11 where we have the `redist` packages. Thus "`useRedist`"
+  1 package built:
+
+- vscode-extensions.ionide.ionide-fsharp
