@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ChowPhaser: init at 1.1.1
-Date: Sat, 16 Apr 2022 00:48:09 +0000
-Message-ID: <162097.rc851565834@nixpkgs.nixlore.dev>
-In-Reply-To: <162097.patch.f33c02c4311d@nixpkgs.nixlore.dev>
-References: <162097@nixpkgs.nixlore.dev> <162097.patch.f33c02c4311d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitignore: add .envrc
+Date: Sat, 16 Apr 2022 05:01:37 +0000
+Message-ID: <162462.c1100571767@nixpkgs.nixlore.dev>
+In-Reply-To: <162462@nixpkgs.nixlore.dev>
+References: <162462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162097#discussion_r851565834
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162462#issuecomment-1100571767
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ChowPhaser/default.nix b/pkgs/applications/audio/ChowPhaser/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    cp -r VST3/ChowPhaserStereo.vst3 $out/lib/vst3
-> +    cp Standalone/ChowPhaserStereo  $out/bin
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/jatinchowdhury18/ChowPhaser";
-> +    description =
-> +      "Phaser effect based loosely on the Schulte Compact Phasing 'A'";
+The problem is already solvable with non-committed ignore rules in `.git/info/exclude` or user-level ignore rules.
 
-```suggestion
-    description = "Phaser effect based loosely on the Schulte Compact Phasing 'A'";
-```
+There's nothing to do here and an actual envrc would be better to put in a new PR.
