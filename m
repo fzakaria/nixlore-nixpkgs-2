@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.google-cloud-error-reporting: 1.5.1 -> 1.5.2
-Date: Sat, 16 Apr 2022 17:41:26 +0000
-Message-ID: <168937.c1100717225@nixpkgs.nixlore.dev>
-In-Reply-To: <168937@nixpkgs.nixlore.dev>
-References: <168937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.kexec: better test if we are in a new system
+Date: Sat, 16 Apr 2022 17:41:57 +0000
+Message-ID: <168945.rc851653932@nixpkgs.nixlore.dev>
+In-Reply-To: <168945.rc851651987@nixpkgs.nixlore.dev>
+References: <168945@nixpkgs.nixlore.dev> <168945.rc851651987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168937#issuecomment-1100717225
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168945#discussion_r851653932
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/kexec.nix b/nixos/tests/kexec.nix
+> @@ -18,28 +16,32 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+> [...]
+>      node1.succeed('kexec --load /run/current-system/kernel --initrd /run/current-system/initrd --command-line "$(</proc/cmdline)"')
+>      node1.execute("systemctl kexec >&2 &", check_return=False)
+>      node1.connected = False
+>      node1.connect()
+>      node1.wait_for_unit("multi-user.target")
+> 
+> -    # Check the machine with kexec-boot.nix profile boots up
+> +    # Check if the machine with kexec-boot.nix profile boots up
 
-  2 packages built:
-
-- python310Packages.google-cloud-error-reporting
-- python39Packages.google-cloud-error-reporting
+Added _regular_. If it's not helpful, feel free to ignore it.
