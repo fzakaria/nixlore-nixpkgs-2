@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.adv_cmds: build pkill
-Date: Sat, 16 Apr 2022 03:15:50 +0000
-Message-ID: <141159.c1100521100@nixpkgs.nixlore.dev>
-In-Reply-To: <141159@nixpkgs.nixlore.dev>
-References: <141159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playfair-display: initial at version 1.202
+Date: Sat, 16 Apr 2022 03:15:51 +0000
+Message-ID: <141181.c1100521107@nixpkgs.nixlore.dev>
+In-Reply-To: <141181@nixpkgs.nixlore.dev>
+References: <141181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141159#issuecomment-1100521100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141181#issuecomment-1100521107
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
