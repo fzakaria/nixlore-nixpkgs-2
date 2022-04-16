@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: move "Building NixOS" into "Installation", not "Development"
-Date: Sat, 16 Apr 2022 17:03:54 +0000
-Message-ID: <168919.merged.1650128634@nixpkgs.nixlore.dev>
-In-Reply-To: <168919@nixpkgs.nixlore.dev>
-References: <168919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] archiveopteryx: fix build on aarch64 by conditioning `-Wno-error` flag
+Date: Sat, 16 Apr 2022 17:06:29 +0000
+Message-ID: <168942.c1100710583@nixpkgs.nixlore.dev>
+In-Reply-To: <168942@nixpkgs.nixlore.dev>
+References: <168942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168919
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168942#issuecomment-1100710583
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0779af020acc536549528b5b7e0daf6c092b3bc3.
+@ofborg eval
