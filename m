@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.oasatelematics: init at 0.3
-Date: Sat, 16 Apr 2022 20:50:48 +0000
-Message-ID: <168966.merged.1650142248@nixpkgs.nixlore.dev>
-In-Reply-To: <168966@nixpkgs.nixlore.dev>
-References: <168966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubiomes-viewer: 2.0.0 -> 2.1.1
+Date: Sat, 16 Apr 2022 20:52:14 +0000
+Message-ID: <168964.c1100753210@nixpkgs.nixlore.dev>
+In-Reply-To: <168964@nixpkgs.nixlore.dev>
+References: <168964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168966
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168964#issuecomment-1100753210
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cd04131c97d6131162b474ec8121454c9994d5f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/813
