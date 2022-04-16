@@ -1,15 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cudaPackages.cudnn: migrate to redist cuda, fix missing zlib
-Date: Sat, 16 Apr 2022 17:03:09 +0000
-Message-ID: <168748.c1100709945@nixpkgs.nixlore.dev>
-In-Reply-To: <168748@nixpkgs.nixlore.dev>
-References: <168748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: move "Building NixOS" into "Installation", not "Development"
+Date: Sat, 16 Apr 2022 17:03:47 +0000
+Message-ID: <168919.r943872266@nixpkgs.nixlore.dev>
+In-Reply-To: <168919@nixpkgs.nixlore.dev>
+References: <168919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#issuecomment-1100709945
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168919#pullrequestreview-943872266
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @FRidh would you have any objections now?
+Approved.
+
+Thanks!
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
