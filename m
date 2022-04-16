@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cudaPackages.cudnn: migrate to redist cuda, fix missing zlib
-Date: Sat, 16 Apr 2022 00:54:27 +0000
-Message-ID: <168748.rc851566526@nixpkgs.nixlore.dev>
-In-Reply-To: <168748.patch.3e3e1e26b144@nixpkgs.nixlore.dev>
-References: <168748@nixpkgs.nixlore.dev> <168748.patch.3e3e1e26b144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovide: 2022-02-04 -> 0.8.0
+Date: Sat, 16 Apr 2022 00:58:56 +0000
+Message-ID: <168770.c1100491689@nixpkgs.nixlore.dev>
+In-Reply-To: <168770@nixpkgs.nixlore.dev>
+References: <168770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#discussion_r851566526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168770#issuecomment-1100491689
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-> @@ -17,44 +22,48 @@
-> [...]
-> +    autoAddOpenGLRunpathHook
-> +  ];
->  
-> -  # Some cuDNN libraries depend on things in cudatoolkit, eg.
-> -  # libcudnn_ops_infer.so.8 tries to load libcublas.so.11. So we need to patch
-> -  # cudatoolkit into RPATH. See also https://github.com/NixOS/nixpkgs/blob/88a2ad974692a5c3638fcdc2c772e5770f3f7b21/pkgs/development/python-modules/jaxlib/bin.nix#L78-L98.
-> +  # Used by autoPatchelfHook
-> +  buildInputs = builtins.map lib.getLib [
+> If you test this version of neovide, please run NixOS unstable to avoid following issue #168769
 
-Isn't that done automatically?
+You also need a new libGL library just for neovide.
