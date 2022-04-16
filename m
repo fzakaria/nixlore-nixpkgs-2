@@ -1,15 +1,29 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.qiskit: 0.34.2 -> 0.36.0
-Date: Sat, 16 Apr 2022 01:38:54 +0000
-Message-ID: <168708.merged.1650073134@nixpkgs.nixlore.dev>
-In-Reply-To: <168708@nixpkgs.nixlore.dev>
-References: <168708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdvbcsa: add package
+Date: Sat, 16 Apr 2022 02:22:39 +0000
+Message-ID: <168617.rc851574538@nixpkgs.nixlore.dev>
+In-Reply-To: <168617.patch.d89adda6ea57@nixpkgs.nixlore.dev>
+References: <168617@nixpkgs.nixlore.dev> <168617.patch.d89adda6ea57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168617#discussion_r851574538
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 195733311fe11bfeb39777dbb4207ea049d8f7ba.
+> diff --git a/pkgs/development/libraries/libdvbcsa/default.nix b/pkgs/development/libraries/libdvbcsa/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +  pname = "libdvbcsa";
+> +  version = "1.1.0";
+> +
+> +  src = fetchurl {
+> +    url = "http://get.videolan.org/libdvbcsa/${version}/${pname}-${version}.tar.gz";
+> +    sha256 = "4db78af5cdb2641dfb1136fe3531960a477c9e3e3b6ba19a2754d046af3f456d";
+> +  };
+> +
+
+```suggestion
+  doCheck = true;
+```
