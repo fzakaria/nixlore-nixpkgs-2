@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dabet: init at 2.0.0
-Date: Sat, 16 Apr 2022 07:42:23 +0000
-Message-ID: <168528.merged.1650094943@nixpkgs.nixlore.dev>
-In-Reply-To: <168528@nixpkgs.nixlore.dev>
-References: <168528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixed `dm-haiku` and `flax` builds
+Date: Sat, 16 Apr 2022 15:06:37 +0000
+Message-ID: <168545.c1100684670@nixpkgs.nixlore.dev>
+In-Reply-To: <168545@nixpkgs.nixlore.dev>
+References: <168545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168528
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168545#issuecomment-1100684670
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e5bfe647de809ec361273d2eab25d3cd6919c65.
+@ndl Ah ok, that makes sense. Would you mind marking dm-haiku as disabled on python 3.10 then? we might as well address that while we're fixing the builds.
