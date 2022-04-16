@@ -1,17 +1,19 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 0.44.0 -> 0.44.1
-Date: Sat, 16 Apr 2022 17:31:44 +0000
-Message-ID: <168926.c1100714665@nixpkgs.nixlore.dev>
-In-Reply-To: <168926@nixpkgs.nixlore.dev>
-References: <168926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.25.3 -> 0.26.0
+Date: Sat, 16 Apr 2022 17:33:24 +0000
+Message-ID: <168918.r943874185@nixpkgs.nixlore.dev>
+In-Reply-To: <168918@nixpkgs.nixlore.dev>
+References: <168918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168926#issuecomment-1100714665
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168918#pullrequestreview-943874185
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac can you in return review my PRs?
-- #168553 
-- #167541
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
