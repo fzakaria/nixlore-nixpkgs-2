@@ -1,39 +1,49 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kt: 12.1.0 -> 13.1.0
-Date: Sat, 16 Apr 2022 02:09:07 +0000
-Message-ID: <168860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kt: 12.1.0 -> 13.1.0
+Date: Sat, 16 Apr 2022 02:09:08 +0000
+Message-ID: <168860.patch.f1ae889cc21b@nixpkgs.nixlore.dev>
+In-Reply-To: <168860@nixpkgs.nixlore.dev>
+References: <168860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168860/commits/f1ae889cc21b7cfa5b3c1c5598888f3a73047368
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168860
-base-commit: 195733311fe11bfeb39777dbb4207ea049d8f7ba
+ pkgs/tools/misc/kt/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/kt/default.nix b/pkgs/tools/misc/kt/default.nix
+index e4713890ac40..3e9bac0e09e9 100644
+--- a/pkgs/tools/misc/kt/default.nix
++++ b/pkgs/tools/misc/kt/default.nix
+@@ -1,17 +1,21 @@
+-{ lib, fetchFromGitHub, buildGoPackage }:
++{ lib, fetchFromGitHub, buildGoModule }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "kt";
+-  version = "12.1.0";
++  version = "13.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fgeller";
+     repo = "kt";
+     rev = "v${version}";
+-    sha256 = "014q39bg88vg1xdq1bz6wj982zb148sip3a42hbrinh8qj41y4yg";
++    sha256 = "sha256-1UGsiMMmAyIQZ62hNIi0uzyX2uNL03EWupIazjznqDc=";
+   };
+ 
+-  goPackagePath = "github.com/fgeller/kt";
++  vendorSha256 = "sha256-PeNpDro6G78KLN6B2CDhsTKamRTWQyxPJYWuuv6sUyw=";
++
++  ldflags = [ "-s" "-w" ];
++
++  doCheck = false;
+ 
+   meta = with lib; {
+     description = "Kafka command line tool";
