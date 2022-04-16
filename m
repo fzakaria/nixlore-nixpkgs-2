@@ -1,15 +1,15 @@
-From: "cyounkins" <cyounkins@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Simpler ZFS/ZED enableMail setup
-Date: Sun, 10 Apr 2022 04:12:31 +0000
-Message-ID: <132464.c1094172225@nixpkgs.nixlore.dev>
-In-Reply-To: <132464@nixpkgs.nixlore.dev>
-References: <132464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] WIP: GCC with separated runtime libraries
+Date: Sat, 16 Apr 2022 03:15:56 +0000
+Message-ID: <132343.c1100521125@nixpkgs.nixlore.dev>
+In-Reply-To: <132343@nixpkgs.nixlore.dev>
+References: <132343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132464#issuecomment-1094172225
-X-GitHub-Login: cyounkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132343#issuecomment-1100521125
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's an example configuration here which uses an override: https://gist.github.com/bitonic/78529d3dd007d779d60651db076a321a
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
