@@ -1,45 +1,41 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: golangci-lint does not build on darwin-x86_64 - undefined symbols
-Date: Sat, 16 Apr 2022 23:33:26 +0000
-Message-ID: <168984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qpwgraph: 0.2.2 -> 0.2.5
+Date: Sat, 16 Apr 2022 23:40:56 +0000
+Message-ID: <168985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168984
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168985
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-golangci-lint on unstable does not build on darwin-x86_64. This seems to have been caused by #166801 which switched the go version from 1.17 to 1.18 (to fix another (runtime) bug!)
+###### Description of changes
 
-See hydra: https://hydra.nixos.org/job/nixpkgs/trunk/golangci-lint.x86_64-darwin
+[Changelog](https://gitlab.freedesktop.org/rncbc/qpwgraph/-/blob/v0.2.5/ChangeLog)
 
-```
-/nix/store/gynxiihx8rd89nid1ma8pmj9b3nd3kzz-go-1.18.1/share/go/pkg/tool/darwin_amd64/link: running clang failed: exit status 1
-Undefined symbols for architecture x86_64:
-  "_SecTrustEvaluateWithError", referenced from:
-      _crypto/x509/internal/macos.x509_SecTrustEvaluateWithError_trampoline.abi0 in go.o
-  "_utimensat", referenced from:
-      _syscall.libc_utimensat_trampoline.abi0 in go.o
-ld: symbol(s) not found for architecture x86_64
-clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-```
+###### Things done
 
-FYI (sorry to ping but not really sure who else I would ask)
-@Arriven @siraben - author/merger of #166801
-@Mic92 - arbitrary maintainer
-
-
-```console
-❯ nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.6.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.1`
- - channels(root): `"nixpkgs-22.05pre344086.568e0bc498e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/168984
+GitHub: https://github.com/NixOS/nixpkgs/pull/168985
+base-commit: cb4249e51e347a4b486a0a011e88651d8417e9db
