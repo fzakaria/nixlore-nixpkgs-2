@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eva: 0.2.7 -> 0.3.0
-Date: Sat, 16 Apr 2022 10:35:29 +0000
-Message-ID: <168780.merged.1650105329@nixpkgs.nixlore.dev>
-In-Reply-To: <168780@nixpkgs.nixlore.dev>
-References: <168780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add strikerlulu to maintainers
+Date: Sat, 16 Apr 2022 10:35:41 +0000
+Message-ID: <168880.c1100633729@nixpkgs.nixlore.dev>
+In-Reply-To: <168880@nixpkgs.nixlore.dev>
+References: <168880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168780
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168880#issuecomment-1100633729
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a278bc7ee56f70ac9cb7b80ed96494de3f946a89.
+You should do this in the same pr where you add yourself to a packages maintainers
