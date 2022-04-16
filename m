@@ -1,70 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pipdate: update inputs
-Date: Sat, 16 Apr 2022 16:03:16 +0000
-Message-ID: <168935.patch.106f3ae3e4f1@nixpkgs.nixlore.dev>
-In-Reply-To: <168935@nixpkgs.nixlore.dev>
-References: <168935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-eyes-plugin: 4.5.1 -> 4.6.0
+Date: Sat, 16 Apr 2022 16:05:44 +0000
+Message-ID: <168936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168935/commits/106f3ae3e4f179f55a6187530ce8efa39acfd36c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168936
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add pythonImportsCheck
----
- .../python-modules/pipdate/default.nix            | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pipdate/default.nix b/pkgs/development/python-modules/pipdate/default.nix
-index 378419119c20..7fdb0f51aa03 100644
---- a/pkgs/development/python-modules/pipdate/default.nix
-+++ b/pkgs/development/python-modules/pipdate/default.nix
-@@ -4,6 +4,7 @@
- , pythonOlder
- , appdirs
- , importlib-metadata
-+, packaging
- , requests
- , rich
- , setuptools
-@@ -14,20 +15,24 @@ buildPythonPackage rec {
-   pname = "pipdate";
-   version = "0.5.6";
-   format = "pyproject";
--  disabled = pythonOlder "3.6";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-G2t+wsVGj7cDbsnWss7XqKU421WqygPzAZkhbTu9Jks=";
-+    hash = "sha256-G2t+wsVGj7cDbsnWss7XqKU421WqygPzAZkhbTu9Jks=";
-   };
- 
--  nativeBuildInputs = [ wheel ];
-+  nativeBuildInputs = [
-+    wheel
-+  ];
- 
-   propagatedBuildInputs = [
-     appdirs
-     requests
-     rich
-     setuptools
-+    packaging
-   ] ++ lib.optionals (pythonOlder "3.8") [
-     importlib-metadata
-   ];
-@@ -35,6 +40,10 @@ buildPythonPackage rec {
-   # Tests require network access and pythonImportsCheck requires configuration file
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "pipdate"
-+  ];
-+
-   meta = with lib; {
-     description = "pip update helpers";
-     homepage = "https://github.com/nschloe/pipdate";
+Update to version [4.6.0](https://gitlab.xfce.org/panel-plugins/xfce4-eyes-plugin/-/tags/xfce4-eyes-plugin-4.6.0)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168936
+base-commit: 605a59b341b5a344e42d43fb6bcb6ba062bf6b9b
