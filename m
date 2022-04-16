@@ -1,12 +1,12 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleirc, nixos/teleirc: init
-Date: Sat, 16 Apr 2022 13:02:02 +0000
-Message-ID: <150771.c1100658414@nixpkgs.nixlore.dev>
-In-Reply-To: <150771@nixpkgs.nixlore.dev>
-References: <150771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] liquibase: add support for Amazon Redshift
+Date: Sat, 16 Apr 2022 13:02:22 +0000
+Message-ID: <150966.c1100658481@nixpkgs.nixlore.dev>
+In-Reply-To: <150966@nixpkgs.nixlore.dev>
+References: <150966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150771#issuecomment-1100658414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150966#issuecomment-1100658481
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
