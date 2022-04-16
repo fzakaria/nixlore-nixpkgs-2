@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.casbin: 1.15.4 -> 1.15.5
-Date: Sat, 16 Apr 2022 11:51:04 +0000
-Message-ID: <168909.patch.5c09c15d9201@nixpkgs.nixlore.dev>
-In-Reply-To: <168909@nixpkgs.nixlore.dev>
-References: <168909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvmXX-ce: add sourcesPath parameter
+Date: Sat, 16 Apr 2022 11:51:16 +0000
+Message-ID: <168908.c1100647438@nixpkgs.nixlore.dev>
+In-Reply-To: <168908@nixpkgs.nixlore.dev>
+References: <168908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168909/commits/5c09c15d92012cd1436b3a9564fbeee0115fd7e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168908#issuecomment-1100647438
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/casbin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 168908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/casbin/default.nix b/pkgs/development/python-modules/casbin/default.nix
-index 12ea06a5c4f7..433b7644e7a8 100644
---- a/pkgs/development/python-modules/casbin/default.nix
-+++ b/pkgs/development/python-modules/casbin/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "casbin";
--  version = "1.15.4";
-+  version = "1.15.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -17,8 +17,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "pycasbin";
--    rev = "v${version}";
--    sha256 = "0vczml14dvvrj401r08d6b0rfn5p5kfm1wr0vrfi8rqk2z5x1w0g";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-7q9zTuqdIUAiipA5kh8CwQa/TeiXGsKuGGvYYwTjObw=";
-   };
- 
-   propagatedBuildInputs = [
+No-op, so this seems to be a good sign that I didn't change/break anything.
