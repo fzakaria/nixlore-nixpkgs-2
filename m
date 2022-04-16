@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.jupyterlab: 3.3.3 -> 3.3.4
-Date: Sat, 16 Apr 2022 11:23:44 +0000
-Message-ID: <168906.patch.14898a216181@nixpkgs.nixlore.dev>
-In-Reply-To: <168906@nixpkgs.nixlore.dev>
-References: <168906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [staging-next] several gcc11 fixes
+Date: Sat, 16 Apr 2022 11:27:51 +0000
+Message-ID: <168877.c1100644229@nixpkgs.nixlore.dev>
+In-Reply-To: <168877@nixpkgs.nixlore.dev>
+References: <168877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168906/commits/14898a216181ea4dee91b22b7d2181841c541582
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168877#issuecomment-1100644229
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyterlab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+logger.C: In function 'void log_sync(logline&)':
+logger.C:101:14: warning: ignoring return value of 'ssize_t writev(int, const iovec*, int)' declared with attribute 'warn_unused_result' [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result8;;]
+  101 |       writev (STDERR_FILENO, iov, 2);
+      |       ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+logger.C:103:16: warning: ignoring return value of 'ssize_t writev(int, const iovec*, int)' declared with attribute 'warn_unused_result' [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result8;;]
+  103 |         writev (logfd, iov, 2);
+      |         ~~~~~~~^~~~~~~~~~~~~~~
+make[1]: *** [Makefile:431: logger.o] Error 1
+make[1]: Leaving directory '/build/deliantra-server-3.1/common'
+make: *** [Makefile:390: all-recursive] Error 1
+builder for '/nix/store/b89j3hnqx51kwjyvqsy1zmds1c8z03i6-deliantra-server-3.1.drv' failed with exit code 2
+```
 
-diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
-index 49d345d10743..1a72398f05a4 100644
---- a/pkgs/development/python-modules/jupyterlab/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "jupyterlab";
--  version = "3.3.3";
-+  version = "3.3.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-KU1nEmAVujl/axyAVj3uyGLkfgQmI4Ubvip9hw1p62o=";
-+    sha256 = "sha256-4ENVhIs9kaxNlcLjhGoEKbM+nC7ceWaPtPxNIS8eUQc=";
-   };
- 
-   nativeBuildInputs = [
+The rest looks okay.
