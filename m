@@ -1,15 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS on RISC-V
-Date: Fri, 15 Apr 2022 20:43:33 +0000
-Message-ID: <101651.c1100385424@nixpkgs.nixlore.dev>
-In-Reply-To: <101651@nixpkgs.nixlore.dev>
-References: <101651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] implement fscrypt for PAM
+Date: Sat, 16 Apr 2022 04:15:52 +0000
+Message-ID: <101604.c1100564238@nixpkgs.nixlore.dev>
+In-Reply-To: <101604@nixpkgs.nixlore.dev>
+References: <101604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101651#issuecomment-1100385424
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101604#issuecomment-1100564238
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's some preliminary footwork:  #168826
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
