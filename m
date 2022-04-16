@@ -1,65 +1,75 @@
 From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] gnomeExtensions: update-extensions.py use relative paths
-Date: Sat, 16 Apr 2022 23:00:50 +0000
-Message-ID: <168981.patch.51fdb8f239cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] gnomeExtensions: update-extensions.py improve download
+Date: Sat, 16 Apr 2022 23:00:51 +0000
+Message-ID: <168981.patch.dcb93d0080d1@nixpkgs.nixlore.dev>
 In-Reply-To: <168981@nixpkgs.nixlore.dev>
 References: <168981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168981/commits/51fdb8f239cb69f1e88bf38a5b125d83adff0f22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168981/commits/dcb93d0080d17d9ef94afeaa17d484f6ca882508
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome/extensions/update-extensions.py | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../gnome/extensions/update-extensions.py     | 27 +++++++++++--------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-index 6a3637292f73..c5542f03d8eb 100755
+index c5542f03d8eb..7448864ffa9c 100755
 --- a/pkgs/desktops/gnome/extensions/update-extensions.py
 +++ b/pkgs/desktops/gnome/extensions/update-extensions.py
-@@ -10,6 +10,7 @@ import urllib.error
+@@ -2,13 +2,11 @@
+ #!nix-shell -I nixpkgs=../../../.. -i python3 -p python3
+ 
+ import base64
+-import io
+ import json
+ import logging
+ import subprocess
+ import urllib.error
  import urllib.request
- import zipfile
+-import zipfile
  from operator import itemgetter
-+from pathlib import Path
+ from pathlib import Path
  from typing import List, Dict, Optional, Any, Tuple
+@@ -53,22 +51,29 @@ def fetch_extension_data(uuid: str, version: str) -> Tuple[str, str]:
+     if url == 'https://extensions.gnome.org/extension-data/VitalsCoreCoding.com.v53.shell-extension.zip':
+         url = 'https://extensions.gnome.org/extension-data/VitalsCoreCoding.com.v53.shell-extension_v1BI2FB.zip'
  
- # We don't want all those deprecated legacy extensions
-@@ -35,6 +36,8 @@ package_name_registry: Dict[ShellVersion, Dict[PackageName, List[Uuid]]] = {}
- for shell_version in supported_versions.keys():
-     package_name_registry[shell_version] = {}
+-    # Yes, we download that file three times:
++    # Yes, we download that file two times:
  
-+updater_dir_path = Path(__file__).resolve().parent
+     # The first time is for the maintainer, so they may have a personal backup to fix potential issues
+     # subprocess.run(
+     #     ["wget", url], capture_output=True, text=True
+     # )
+ 
+-    # The second time, we extract the metadata.json because we need it too
+-    with urllib.request.urlopen(url) as response:
+-        data = zipfile.ZipFile(io.BytesIO(response.read()), 'r')
+-        metadata = base64.b64encode(data.read('metadata.json')).decode()
++    # The second time, we add the file to store
++    process = subprocess.run(
++        ["nix-prefetch-url", "--unpack", "--print-path", url], capture_output=True, text=True
++    )
 +
++    lines = process.stdout.splitlines()
++
++    # Get hash from first line of nix-prefetch-url output
++    hash = lines[0].strip()
++
++    # Get path from second line of nix-prefetch-url output
++    path = Path(lines[1].strip())
  
- def fetch_extension_data(uuid: str, version: str) -> Tuple[str, str]:
-     """
-@@ -271,7 +274,7 @@ if __name__ == "__main__":
-         f"Done. Writing results to extensions.json ({len(processed_extensions)} extensions in total)"
-     )
+-    # The third time is to get the file into the store and to get its hash
+-    hash = subprocess.run(
+-        ["nix-prefetch-url", "--unpack", url], capture_output=True, text=True
+-    ).stdout.strip()
++    # Get metadata.json content from nix-store
++    with open(path / "metadata.json", "r") as out:
++        metadata = base64.b64encode(out.read().encode("ascii")).decode()
  
--    with open("extensions.json", "w") as out:
-+    with open(updater_dir_path / "extensions.json", "w") as out:
-         # Manually pretty-print the outer level, but then do one compact line per extension
-         # This allows for the diffs to be manageable (one line of change per extension) despite their quantity
-         for index, extension in enumerate(processed_extensions):
-@@ -283,14 +286,14 @@ if __name__ == "__main__":
-             out.write("\n")
-         out.write("]\n")
+     return hash, metadata
  
--    with open("extensions.json", "r") as out:
-+    with open(updater_dir_path / "extensions.json", "r") as out:
-         # Check that the generated file actually is valid JSON, just to be sure
-         json.load(out)
- 
-     logging.info(
-         "Done. Writing name collisions to collisions.json (please check manually)"
-     )
--    with open("collisions.json", "w") as out:
-+    with open(updater_dir_path / "collisions.json", "w") as out:
-         # Filter out those that are not duplicates
-         package_name_registry_filtered: Dict[ShellVersion, Dict[PackageName, List[Uuid]]] = {
-             # The outer level keys are shell versions
