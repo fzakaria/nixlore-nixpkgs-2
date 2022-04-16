@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.meteofrance-api: init at 1.0.2
-Date: Sat, 16 Apr 2022 20:19:16 +0000
-Message-ID: <168961.c1100748854@nixpkgs.nixlore.dev>
-In-Reply-To: <168961@nixpkgs.nixlore.dev>
-References: <168961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 2.0 -> 2.1.1
+Date: Sat, 16 Apr 2022 20:23:07 +0000
+Message-ID: <168952.merged.1650140587@nixpkgs.nixlore.dev>
+In-Reply-To: <168952@nixpkgs.nixlore.dev>
+References: <168952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168961#issuecomment-1100748854
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168952
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168961` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.meteo_france
-- python310Packages.meteofrance-api
-- python39Packages.meteofrance-api
+Merged into master as 5e8ed18baccff8043c21b47d0f3f2df004193651.
