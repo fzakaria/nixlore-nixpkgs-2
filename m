@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.wifi: init 0.3.5
-Date: Sat, 16 Apr 2022 23:13:21 +0000
-Message-ID: <168917.r943892569@nixpkgs.nixlore.dev>
-In-Reply-To: <168917@nixpkgs.nixlore.dev>
-References: <168917@nixpkgs.nixlore.dev>
+Subject: Re: network_cmds fails to build on unstable and master
+Date: Sat, 16 Apr 2022 23:17:29 +0000
+Message-ID: <168977.c1100769159@nixpkgs.nixlore.dev>
+In-Reply-To: <168977@nixpkgs.nixlore.dev>
+References: <168977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168917#pullrequestreview-943892569
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168977#issuecomment-1100769159
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Since it was using an old version of OpenSSL, could LibreSSL be used as a replacement? Isn’t that what Apple ships anyway?
