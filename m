@@ -1,24 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mailchecker: 4.1.13 -> 4.1.15
-Date: Sat, 16 Apr 2022 21:41:39 +0000
-Message-ID: <168974.c1100759109@nixpkgs.nixlore.dev>
-In-Reply-To: <168974@nixpkgs.nixlore.dev>
-References: <168974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] thunderbird-bin: 91.7.0 -> 91.8.0 [High security fixes]
+Date: Sat, 16 Apr 2022 21:41:48 +0000
+Message-ID: <168975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168974#issuecomment-1100759109
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168975
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #168888.
 
-  6 packages built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- dvc
-- dvc-with-remotes
-- python310Packages.mailchecker
-- python310Packages.python-benedict
-- python39Packages.mailchecker
-- python39Packages.python-benedict
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168975
+base-commit: 0a862f558d4001c62f15f652b1b907002dc1e9b9
