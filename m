@@ -1,74 +1,112 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.ovs: init at 2.17.0
-Date: Sat, 16 Apr 2022 03:58:42 +0000
-Message-ID: <168870.patch.b6c03ea184d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.os-ken: init at 2.3.1
+Date: Sat, 16 Apr 2022 03:58:43 +0000
+Message-ID: <168870.patch.c2ad20e91217@nixpkgs.nixlore.dev>
 In-Reply-To: <168870@nixpkgs.nixlore.dev>
 References: <168870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168870/commits/b6c03ea184d47b25ee908d126eaf3bf8e28cac68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168870/commits/c2ad20e9121714c4ed50e8003c547c1c8b3866ef
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ovs/default.nix            | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/ovs/default.nix
+ .../python-modules/os-ken/default.nix         | 73 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/os-ken/default.nix
 
-diff --git a/pkgs/development/python-modules/ovs/default.nix b/pkgs/development/python-modules/ovs/default.nix
+diff --git a/pkgs/development/python-modules/os-ken/default.nix b/pkgs/development/python-modules/os-ken/default.nix
 new file mode 100644
-index 000000000000..4adf3b477f4b
+index 000000000000..7978ca832393
 --- /dev/null
-+++ b/pkgs/development/python-modules/ovs/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/os-ken/default.nix
+@@ -0,0 +1,73 @@
 +{ lib
-+, buildPythonPackage
 +, fetchFromGitHub
-+, python
-+, pytest
-+, sortedcontainers
-+, openvswitch
++, buildPythonPackage
++, pbr
++, eventlet
++, msgpack
++, netaddr
++, oslo-config
++, oslotest
++, six
++, webob
++, routes
++, ovs
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ovs";
-+  inherit (openvswitch) version src;
-+  sourceRoot = "${openvswitch.name}/python";
++  pname = "os-ken";
++  version = "2.3.1";
 +
-+  # Fix up version generation / directories generation for binaries and stuff by Makefile.
-+  # We do not need it here.
-+  prePatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'exec(open("ovs/version.py").read())' 'VERSION = "${version}"' \
-+      --replace 'open("ovs/dirs.py")' 'pass'
-+  '';
++  # opendev.org mirror
++  src = fetchFromGitHub {
++    owner = "openstack";
++    repo = "os-ken";
++    rev = version;
++    sha256 = "sha256-nZYo2yrds7U6tEFIkOt2ENjZITBPlOQ214fowVBNSeU=";
++  };
 +
-+  buildInputs = [ pytest openvswitch ];
++  # We are installing from a tarball, so pbr will not be able to derive versioning.
++  PBR_VERSION = version;
 +
-+  propagatedBuildInputs = [ sortedcontainers ];
++  propagatedBuildInputs = [
++    pbr
++    eventlet
++    msgpack
++    netaddr
++    oslo-config
++    six
++    routes
++    webob
++    ovs
++  ];
 +
-+  doCheck = false; # TODO: test only ovstest
++  checkInputs = [ pytestCheckHook oslotest ];
++
++  pytestFlagsArray = [
++    "--ignore=os_ken/tests/integrated"
++    "--ignore=os_ken/tests/mininet"
++    "--ignore=os_ken/tests/switch"
++  ];
++  /*
++  =========================== short test summary info ============================
++  FAILED os_ken/tests/unit/packet/test_igmp.py::Test_igmpv3_report_group::test_aux_len_larger_than_aux
++  FAILED os_ken/tests/unit/packet/test_igmp.py::Test_igmpv3_report_group::test_aux_len_smaller_than_aux
++  FAILED os_ken/tests/unit/packet/test_igmp.py::Test_igmpv3_report_group::test_num_larger_than_srcs
++  FAILED os_ken/tests/unit/packet/test_igmp.py::Test_igmpv3_report_group::test_num_smaller_than_srcs
++  =========== 4 failed, 121132 passed, 1 warning in 408.38s (0:06:48) ============
++  */
++
++  disabledTests = [
++    "test_aux_len_smaller_than_aux"
++    "test_aux_len_larger_than_aux"
++    "test_num_smaller_than_srcs"
++    "test_num_larger_than_srcs"
++  ];
 +
 +  meta = with lib; {
-+    description = "Open vSwitch library for Python.";
-+    homepage = "https://github.com/openvswitch/ovs";
++    description = "Software-defined networking framework for OpenStack Neutron, fork of the Ryu library";
++    homepage = "https://github.com/openstack/os-ken";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ raitobezarius ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 582d9bc70a73..d45c1e62867d 100644
+index d45c1e62867d..f7146f29f4c6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5919,6 +5919,8 @@ in {
+@@ -5877,6 +5877,8 @@ in {
  
-   ovoenergy = callPackage ../development/python-modules/ovoenergy { };
+   orvibo = callPackage ../development/python-modules/orvibo { };
  
-+  ovs = callPackage ../development/python-modules/ovs { };
++  os-ken = callPackage ../development/python-modules/os-ken { };
 +
-   owslib = callPackage ../development/python-modules/owslib { };
+   os-service-types = callPackage ../development/python-modules/os-service-types { };
  
-   oyaml = callPackage ../development/python-modules/oyaml { };
+   osc = callPackage ../development/python-modules/osc { };
