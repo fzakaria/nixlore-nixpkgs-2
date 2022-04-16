@@ -1,17 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-04-15
-Date: Sat, 16 Apr 2022 03:38:55 +0000
-Message-ID: <168737.c1100525594@nixpkgs.nixlore.dev>
-In-Reply-To: <168737@nixpkgs.nixlore.dev>
-References: <168737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: apply patch fixing exception during cross-compilation
+Date: Sat, 16 Apr 2022 03:47:00 +0000
+Message-ID: <168753.r943817008@nixpkgs.nixlore.dev>
+In-Reply-To: <168753@nixpkgs.nixlore.dev>
+References: <168753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737#issuecomment-1100525594
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168753#pullrequestreview-943817008
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointer @SuperSandro2000, that was it and the override propagated to qtbase.
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/168869
+168 newly succeeding and zero regression on my hydra.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
