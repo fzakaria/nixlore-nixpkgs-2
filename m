@@ -1,66 +1,87 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] gnomeExtensions: improve update script
-Date: Sat, 16 Apr 2022 23:00:45 +0000
-Message-ID: <168981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] gnomeExtensions: update-extensions.py format
+Date: Sat, 16 Apr 2022 23:00:46 +0000
+Message-ID: <168981.patch.5ce8c3404395@nixpkgs.nixlore.dev>
+In-Reply-To: <168981@nixpkgs.nixlore.dev>
+References: <168981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168981/commits/5ce8c3404395d5b6ef92eb6c456eaeeea1964c67
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Fix some typos
-- Script can be called from any location, `collisions.json` and  `extensions.json` will be created next to it
-- Get `metadata.json` from nix store, so it only has to be downloaded once
-- Fix upstream bug where `metadata.json` missing
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gnome/extensions/update-extensions.py     | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-This extension (<https://extensions.gnome.org/extension/1460/vitals>) version `53` has no `metadata.json`. If you download it throught the web page it has one...
-
-Webpage link: <https://extensions.gnome.org/extension-data/VitalsCoreCoding.com.v53.shell-extension_v1BI2FB.zip>
-Generated link: <https://extensions.gnome.org/extension-data/VitalsCoreCoding.com.v53.shell-extension.zip>
-```
-INFO:root:Processing 'Vitals@CoreCoding.com'
-DEBUG:root:[Vitals@CoreCoding.com] Downloading v53
-Traceback (most recent call last):
-  File "/home/rhoriguchi/Git/nixpkgs/pkgs/desktops/gnome/extensions/update-extensions.py", line 268, in <module>
-    processed_extension = process_extension(raw_extension)
-  File "/home/rhoriguchi/Git/nixpkgs/pkgs/desktops/gnome/extensions/update-extensions.py", line 193, in process_extension
-    shell_version_map: Dict[ShellVersion, Dict[str, str]] = generate_extension_versions(shell_version_map, uuid)  # type: ignore
-  File "/home/rhoriguchi/Git/nixpkgs/pkgs/desktops/gnome/extensions/update-extensions.py", line 111, in generate_extension_versions
-    fetch_extension_data(uuid, str(extension_version))
-  File "/home/rhoriguchi/Git/nixpkgs/pkgs/desktops/gnome/extensions/update-extensions.py", line 70, in fetch_extension_data
-    with open(os.path.join(path, "metadata.json"), "r") as out:
-FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/g9naba5wqzj19alkizj7ah01hmx43y2n-VitalsCoreCoding.com.v53.shell-extension.zip/metadata.json'
-```
-How should that edge case be handled? @jtojnar @piegamesde
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/168981
-base-commit: 10f8f094b8e1012fab9abbe374cf11ca2ce9a098
+diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
+index 581781fb11a8..84eed2093024 100755
+--- a/pkgs/desktops/gnome/extensions/update-extensions.py
++++ b/pkgs/desktops/gnome/extensions/update-extensions.py
+@@ -1,16 +1,16 @@
+ #!/usr/bin/env nix-shell
+ #!nix-shell -I nixpkgs=../../../.. -i python3 -p python3
+ 
++import base64
++import io
+ import json
+-import urllib.request
+-import urllib.error
+-from typing import List, Dict, Optional, Any, Tuple
+ import logging
+-from operator import itemgetter
+ import subprocess
++import urllib.error
++import urllib.request
+ import zipfile
+-import io
+-import base64
++from operator import itemgetter
++from typing import List, Dict, Optional, Any, Tuple
+ 
+ # We don't want all those deprecated legacy extensions
+ # Group extensions by GNOME "major" version for compatibility reasons
+@@ -21,14 +21,12 @@ supported_versions = {
+     "42": "42",
+ }
+ 
+-
+ # Some type alias to increase readility of complex compound types
+ PackageName = str
+ ShellVersion = str
+ Uuid = str
+ ExtensionVersion = int
+ 
+-
+ # Keep track of all names that have been used till now to detect collisions.
+ # This works because we deterministically process all extensions in historical order
+ # The outer dict level is the shell version, as we are tracking duplicates only per same Shell version.
+@@ -69,7 +67,7 @@ def fetch_extension_data(uuid: str, version: str) -> Tuple[str, str]:
+ 
+ 
+ def generate_extension_versions(
+-    extension_version_map: Dict[ShellVersion, ExtensionVersion], uuid: str
++        extension_version_map: Dict[ShellVersion, ExtensionVersion], uuid: str
+ ) -> Dict[ShellVersion, Dict[str, str]]:
+     """
+     Takes in a mapping from shell versions to extension versions and transforms it the way we need it:
+@@ -127,7 +125,7 @@ def pname_from_url(url: str) -> Tuple[str, str]:
+     """
+ 
+     url = url.split("/")  # type: ignore
+-    return (url[3], url[2])
++    return url[3], url[2]
+ 
+ 
+ def process_extension(extension: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+@@ -225,7 +223,7 @@ def scrape_extensions_index() -> List[Dict[str, Any]]:
+         logging.info("Scraping page " + str(page))
+         try:
+             with urllib.request.urlopen(
+-                f"https://extensions.gnome.org/extension-query/?n_per_page=25&page={page}"
++                    f"https://extensions.gnome.org/extension-query/?n_per_page=25&page={page}"
+             ) as response:
+                 data = json.loads(response.read().decode())["extensions"]
+                 responseLength = len(data)
