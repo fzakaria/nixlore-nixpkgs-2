@@ -1,48 +1,76 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] faucet: init at 1.10.3
-Date: Sat, 16 Apr 2022 03:58:40 +0000
-Message-ID: <168870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.beka: init at 0.4.1
+Date: Sat, 16 Apr 2022 03:58:41 +0000
+Message-ID: <168870.patch.e55a7be7fe7a@nixpkgs.nixlore.dev>
+In-Reply-To: <168870@nixpkgs.nixlore.dev>
+References: <168870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168870/commits/e55a7be7fe7adf8f141a14dd4a043c234007a116
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds http://faucet.nz/, a software-defined network controller, supporting OpenFlow ≥ 1.3 and its many dependencies, e.g. chewie (EAPOL/802.1x implementation in Python), os-ken (OpenStack fork of Ryu library for SDN), ovs (Open vSwitch Python library), beka (BGP Speaker in Python).
-
-Here's my TODO list:
-
-- [x] Faucet tests are very slow, investigate why
-- [ ] NixOS tests are very much necessary for some dependencies and Faucet itself
-- [ ] Cleanup styling, double-check licenses
-- [ ] Expose binaries for some Python packages
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168870
-base-commit: 3e2429381044368549efe4d91d482341db5e59f7
+ .../python-modules/beka/default.nix           | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/beka/default.nix
+
+diff --git a/pkgs/development/python-modules/beka/default.nix b/pkgs/development/python-modules/beka/default.nix
+new file mode 100644
+index 000000000000..b7a655e1df0d
+--- /dev/null
++++ b/pkgs/development/python-modules/beka/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, pbr
++, eventlet
++, pytest-cov
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "beka";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "faucetsdn";
++    repo = "beka";
++    rev = version;
++    sha256 = "sha256-rvZjeSmgTG2CxSPHhv1QFM6hVm77v6kIRQiW1TmNlJo=";
++  };
++
++  # We are installing from a tarball, so pbr will not be able to derive versioning.
++  PBR_VERSION = version;
++
++  propagatedBuildInputs = [
++    pbr
++    eventlet
++  ];
++
++  checkInputs = [ pytestCheckHook pytest-cov ];
++
++  meta = with lib; {
++    description = "Basic BGP speaker Python module, can send/receive unicast routes in IPv(4|6)";
++    homepage = "https://github.com/faucetsdn/beka";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ raitobezarius ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 956b8a9e99d1..582d9bc70a73 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1189,6 +1189,8 @@ in {
+ 
+   behave = callPackage ../development/python-modules/behave { };
+ 
++  beka = callPackage ../development/python-modules/beka { };
++
+   bellows = callPackage ../development/python-modules/bellows { };
+ 
+   beniget = callPackage ../development/python-modules/beniget { };
