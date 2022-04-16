@@ -1,13 +1,13 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] starfetch: init at 0.0.2
-Date: Sat, 16 Apr 2022 21:48:59 +0000
-Message-ID: <167541.rc851674396@nixpkgs.nixlore.dev>
+Date: Sat, 16 Apr 2022 22:13:58 +0000
+Message-ID: <167541.rc851676524@nixpkgs.nixlore.dev>
 In-Reply-To: <167541.rc851672304@nixpkgs.nixlore.dev>
 References: <167541@nixpkgs.nixlore.dev> <167541.rc851672304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167541#discussion_r851674396
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167541#discussion_r851676524
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    substituteInPlace ./src/starfetch.cpp --replace /usr/local/starfetch $out
 
-What does `makeFlags` have to do with the paths inside the source code? If `starship.cpp` is hardcoded to `/usr/local` how is `makeFlags` gonna change that?
+Ah its the cpp files.
+
+
+If its the res dir it shouldn't be at the root of the $out
