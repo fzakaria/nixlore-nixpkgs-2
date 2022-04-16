@@ -1,19 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] liquibase: add support for Amazon Redshift
-Date: Sat, 16 Apr 2022 13:02:22 +0000
-Message-ID: <150966.c1100658481@nixpkgs.nixlore.dev>
-In-Reply-To: <150966@nixpkgs.nixlore.dev>
-References: <150966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Support create database locally
+Date: Sat, 16 Apr 2022 15:13:17 +0000
+Message-ID: <150858.c1100686390@nixpkgs.nixlore.dev>
+In-Reply-To: <150858@nixpkgs.nixlore.dev>
+References: <150858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150966#issuecomment-1100658481
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150858#issuecomment-1100686390
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi!
-
-The marvin-mk2 bot is now [discontinued](https://github.com/timokau/marvin-mk2/issues/34#issuecomment-1100656280). I have removed the relevant tags from this PR. If you still need someone to look at it, one option would be to ask in [this discourse thread](https://discourse.nixos.org/t/prs-ready-for-review/3032).
-
-I am posting this notice to all open PRs with the `marvin` tag. Please understand that following all of these discussions would take too much time, so I will unsubscribe from this PR unless I have already been involved in it before this message.
+@Ma27 I would like to use this feature, do you think it is possible to add this?
