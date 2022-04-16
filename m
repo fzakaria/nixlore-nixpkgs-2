@@ -1,29 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [staging-next] several gcc11 fixes
-Date: Sat, 16 Apr 2022 11:27:51 +0000
-Message-ID: <168877.c1100644229@nixpkgs.nixlore.dev>
-In-Reply-To: <168877@nixpkgs.nixlore.dev>
-References: <168877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] herbstluftwm: 0.9.3 -> 0.9.4
+Date: Sat, 16 Apr 2022 11:28:39 +0000
+Message-ID: <168907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168877#issuecomment-1100644229
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168907
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-logger.C: In function 'void log_sync(logline&)':
-logger.C:101:14: warning: ignoring return value of 'ssize_t writev(int, const iovec*, int)' declared with attribute 'warn_unused_result' [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result8;;]
-  101 |       writev (STDERR_FILENO, iov, 2);
-      |       ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
-logger.C:103:16: warning: ignoring return value of 'ssize_t writev(int, const iovec*, int)' declared with attribute 'warn_unused_result' [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result8;;]
-  103 |         writev (logfd, iov, 2);
-      |         ~~~~~~~^~~~~~~~~~~~~~~
-make[1]: *** [Makefile:431: logger.o] Error 1
-make[1]: Leaving directory '/build/deliantra-server-3.1/common'
-make: *** [Makefile:390: all-recursive] Error 1
-builder for '/nix/store/b89j3hnqx51kwjyvqsy1zmds1c8z03i6-deliantra-server-3.1.drv' failed with exit code 2
-```
+###### Description of changes
 
-The rest looks okay.
+[Release 0.9.4](https://herbstluftwm.org/news.html#_release_0_9_4_on_2022_03_16)
+A few tests do not pass in a sandboxed build, I gave up trying to fix the build environment and disabled them.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168907
+base-commit: 077d187a4b37ba81ebe9f6985c1dbd0b19f6d33d
