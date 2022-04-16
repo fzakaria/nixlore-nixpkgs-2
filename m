@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zesarux: fix build for libcaca-0.99.beta20
-Date: Fri, 15 Apr 2022 23:59:48 +0000
-Message-ID: <168823.merged.1650067188@nixpkgs.nixlore.dev>
-In-Reply-To: <168823@nixpkgs.nixlore.dev>
-References: <168823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] *: riscv fixes/changes
+Date: Sat, 16 Apr 2022 00:00:16 +0000
+Message-ID: <168826.c1100475898@nixpkgs.nixlore.dev>
+In-Reply-To: <168826@nixpkgs.nixlore.dev>
+References: <168826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168823
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#issuecomment-1100475898
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc92e5fca2c629a04e0b33a899f54944f0dacfd0.
+...Now that I think about it, should probably be targeting staging as this is a HUGE rebuild for hydra lol.
