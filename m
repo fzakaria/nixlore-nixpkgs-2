@@ -1,87 +1,31 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 0.44.0 -> 0.44.1
-Date: Sat, 16 Apr 2022 17:26:39 +0000
-Message-ID: <168926.c1100713960@nixpkgs.nixlore.dev>
-In-Reply-To: <168926@nixpkgs.nixlore.dev>
-References: <168926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kabeljau: init at 1.0.1
+Date: Sat, 16 Apr 2022 17:26:52 +0000
+Message-ID: <168930.rc851652495@nixpkgs.nixlore.dev>
+In-Reply-To: <168930.patch.6fc05a99c87b@nixpkgs.nixlore.dev>
+References: <168930@nixpkgs.nixlore.dev> <168930.patch.6fc05a99c87b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168926#issuecomment-1100713960
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168930#discussion_r851652495
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/kabeljau/default.nix b/pkgs/games/kabeljau/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    wrapProgram $out/bin/${pname} --prefix PATH : ${
+> +      lib.makeBinPath [ bash dialog ]
+> +    }
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Survive as a stray cat in an ncurses game";
+> +    homepage = "https://codeberg.org/papojari/${pname}";
 
-  1 package built:
-
-- syft
-
-##### Reviewed points
-
-- [X] package name fits guidelines
-- [X] package version fits guidelines
-- [X] package build on x86_64-linux
-- [X] executables tested on x86_64-linux
-- [X] all depending packages build
+```suggestion
+    homepage = "https://codeberg.org/papojari/kabeljau";
 ```
-Generate a packaged-based Software Bill Of Materials (SBOM) from container images and filesystems
 
-Usage:
-   [flags]
-   [command]
-
-Examples:
-  syft packages alpine:latest                    a summary of discovered packages
-  syft packages alpine:latest -o json            show all possible cataloging details
-  syft packages alpine:latest -o cyclonedx       show a CycloneDX formatted SBOM
-  syft packages alpine:latest -o cyclonedx-json  show a CycloneDX JSON formatted SBOM
-  syft packages alpine:latest -o spdx            show a SPDX 2.2 Tag-Value formatted SBOM
-  syft packages alpine:latest -o spdx-json       show a SPDX 2.2 JSON formatted SBOM
-  syft packages alpine:latest -vv                show verbose debug information
-
-  Supports the following image sources:
-    syft packages yourrepo/yourimage:tag     defaults to using images from a Docker daemon. If Docker is not present, the image is pulled directly from the registry.
-    syft packages path/to/a/file/or/dir      a Docker tar, OCI tar, OCI directory, or generic filesystem directory
-
-  You can also explicitly specify the scheme to use:
-    syft packages docker:yourrepo/yourimage:tag          explicitly use the Docker daemon
-    syft packages podman:yourrepo/yourimage:tag        	explicitly use the Podman daemon
-    syft packages registry:yourrepo/yourimage:tag        pull image directly from a registry (no container runtime required)
-    syft packages docker-archive:path/to/yourimage.tar   use a tarball from disk for archives created from "docker save"
-    syft packages oci-archive:path/to/yourimage.tar      use a tarball from disk for OCI archives (from Skopeo or otherwise)
-    syft packages oci-dir:path/to/yourimage              read directly from a path on disk for OCI layout directories (from Skopeo or otherwise)
-    syft packages dir:path/to/yourproject                read directly from a path on disk (any directory)
-    syft packages file:path/to/yourproject/file          read directly from a path on disk (any single file)
-
-
-Available Commands:
-  attest      Generate a package SBOM as an attestation for the given [SOURCE] container image
-  completion  Generate a shell completion for Syft (listing local docker images)
-  help        Help about any command
-  packages    Generate a package SBOM
-  version     show the version
-
-Flags:
-  -c, --config string              application config file
-  -d, --dockerfile string          include dockerfile for upload to Anchore Enterprise
-      --exclude stringArray        exclude paths from being scanned using a glob expression
-      --file string                file to write the default report output to (default is STDOUT)
-  -h, --help                       help for this command
-  -H, --host string                the hostname or URL of the Anchore Enterprise instance to upload to
-      --import-timeout uint        set a timeout duration (in seconds) for the upload to Anchore Enterprise (default 30)
-  -o, --output stringArray         report output format, options=[syft-json cyclonedx-xml cyclonedx-json github github-json spdx-tag-value spdx-json table text] (default [table])
-      --overwrite-existing-image   overwrite an existing image during the upload to Anchore Enterprise
-  -p, --password string            the password to authenticate against Anchore Enterprise
-      --platform string            an optional platform specifier for container image sources (e.g. 'linux/arm64', 'linux/arm64/v8', 'arm64', 'linux')
-  -q, --quiet                      suppress all logging output
-  -s, --scope string               selection of layers to catalog, options=[Squashed AllLayers] (default "Squashed")
-  -u, --username string            the username to authenticate against Anchore Enterprise
-  -v, --verbose count              increase verbosity (-v = info, -vv = debug)
-      --version                    version for this command
-
-Use " [command] --help" for more information about a command.
-an image/directory argument is required
-```
-Looks good!
+So it can be clicked
