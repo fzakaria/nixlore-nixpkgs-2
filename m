@@ -1,32 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sat, 16 Apr 2022 20:23:41 +0000
-Message-ID: <168963.patch.ed778189c96f@nixpkgs.nixlore.dev>
-In-Reply-To: <168963@nixpkgs.nixlore.dev>
-References: <168963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmus: fix build on aarch64-darwin
+Date: Sat, 16 Apr 2022 20:24:15 +0000
+Message-ID: <168958.merged.1650140655@nixpkgs.nixlore.dev>
+In-Reply-To: <168958@nixpkgs.nixlore.dev>
+References: <168958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168963/commits/ed778189c96fa0a2b1057b1a24256992520f5171
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168958
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 7017331af86d..c542eeadb677 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2189,7 +2189,8 @@
-       boto3
-     ];
-     "rova" = ps: with ps; [
--    ]; # missing inputs: rova
-+      rova
-+    ];
-     "rpi_camera" = ps: with ps; [
-     ];
-     "rpi_gpio" = ps: with ps; [
+Merged into master as b5eaa38c5db342621f87e08f40350dcbbaeadd38.
