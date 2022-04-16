@@ -1,13 +1,13 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: Add basic LUKS support
-Date: Sat, 16 Apr 2022 20:20:03 +0000
-Message-ID: <168554.rc851667380@nixpkgs.nixlore.dev>
+Date: Sat, 16 Apr 2022 20:48:27 +0000
+Message-ID: <168554.rc851669599@nixpkgs.nixlore.dev>
 In-Reply-To: <168554.rc851660564@nixpkgs.nixlore.dev>
 References: <168554@nixpkgs.nixlore.dev> <168554.rc851660564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168554#discussion_r851667380
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168554#discussion_r851669599
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          message = "boot.initrd.luks.reusePassphrases has no effect with systemd stage 1.";
 > +        }
 
-Yeah, that's exactly the motivation. If you set something that is not processed by the new initrd, it might prevent your system from booting.
+My suggestion was that *these particular* options (`fallbackToPassword`, `preLVM`, `reusePassphrases`) will not prevent your system from booting, so they could be downgraded to warnings, in order to make things a bit easier for someone who wants to flip between the traditional and systemd initrds for testing.
