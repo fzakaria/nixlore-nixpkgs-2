@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/auto-upgrade: add persistent option
-Date: Sat, 16 Apr 2022 22:06:12 +0000
-Message-ID: <107957.r943889694@nixpkgs.nixlore.dev>
+Date: Sat, 16 Apr 2022 22:06:17 +0000
+Message-ID: <107957.merged.1650146777@nixpkgs.nixlore.dev>
 In-Reply-To: <107957@nixpkgs.nixlore.dev>
 References: <107957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957#pullrequestreview-943889694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107957
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as 99b20f55806e6afe38d2bf5c67bfb3522536f7f7.
