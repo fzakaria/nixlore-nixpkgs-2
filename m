@@ -1,19 +1,15 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: init at 17.4.3
-Date: Fri, 15 Apr 2022 15:57:34 +0000
-Message-ID: <152113.c1100194840@nixpkgs.nixlore.dev>
-In-Reply-To: <152113@nixpkgs.nixlore.dev>
-References: <152113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add/fix darwin support for various virt-manager dependencies
+Date: Sat, 16 Apr 2022 12:24:41 +0000
+Message-ID: <152348.c1100652564@nixpkgs.nixlore.dev>
+In-Reply-To: <152348@nixpkgs.nixlore.dev>
+References: <152348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#issuecomment-1100194840
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152348#issuecomment-1100652564
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> JFYI: I needed to disable Pipewire to get audio working properly in Resolve.
-
-same
-
-may be https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/2055
+I give up
