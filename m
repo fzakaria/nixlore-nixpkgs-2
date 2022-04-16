@@ -1,21 +1,42 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: fix warning in pkg-config for gio-2.0
-Date: Sat, 16 Apr 2022 03:27:38 +0000
-Message-ID: <168822.c1100524149@nixpkgs.nixlore.dev>
-In-Reply-To: <168822@nixpkgs.nixlore.dev>
-References: <168822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dune_3: 3.0.3 -> 3.1.0
+Date: Sat, 16 Apr 2022 03:35:24 +0000
+Message-ID: <168867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168822#issuecomment-1100524149
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168867
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since `nix-shell -I nixpkgs=$PWD --pure -p pkg-config glib --run 'pkg-config gio-2.0 --libs'` works just fine, that warning probably has more to do with [CMake’s pkg-config module](https://gitlab.kitware.com/cmake/cmake/-/blob/6453bd046ef23798c64333042d76851f15eff2fc/Modules/FindPkgConfig.cmake) – maybe it is calling `pkg-config` somewhat idiosyncratically allowing it to bypass our [pkg-config patch](https://github.com/NixOS/nixpkgs/blob/75ad56bdc927f3a9f9e05e3c3614c4c1fcd99fcb/pkgs/development/tools/misc/pkg-config/requires-private.patch)?
 
-Furthermore, `glib` contains multiple libraries, of which only `gio-2.0` (and transitively `gio-unix-2.0`) require `mount`. So having `util-linux` propagated would add more dependencies than necessary to those projects that only depend e.g. on `glib-2.0`. (Though this is mostly a trivial concern, since majority of projects will probably depend on `gio-2.0`.)
+###### Description of changes
 
-But really, stuff in `Requires.private`, according to our interpretation of pkg-config, should not be needed unless statically linking, and there, we [propagate the dependencies automatically](https://github.com/NixOS/nixpkgs/blob/3e2429381044368549efe4d91d482341db5e59f7/pkgs/stdenv/adapters.nix#L115).
+https://github.com/ocaml/dune/releases/tag/3.1.0
 
-So I would either continue ignoring the warning or try to patch CMake (and any packages that vendor the CMake module.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168867
+base-commit: 3e2429381044368549efe4d91d482341db5e59f7
