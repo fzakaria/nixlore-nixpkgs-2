@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvm-config-native --libs --link-shared fails because it can't find libLLVM-9.so
-Date: Tue, 05 Apr 2022 11:06:42 +0000
-Message-ID: <127505.closed.1649156802@nixpkgs.nixlore.dev>
-In-Reply-To: <127505@nixpkgs.nixlore.dev>
-References: <127505@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild build --flake` no longer leaves `result`
+Date: Sat, 16 Apr 2022 03:17:07 +0000
+Message-ID: <127447.c1100521440@nixpkgs.nixlore.dev>
+In-Reply-To: <127447@nixpkgs.nixlore.dev>
+References: <127447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127505
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127447#issuecomment-1100521440
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
