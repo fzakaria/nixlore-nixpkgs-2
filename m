@@ -1,102 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haste-server: 3dcc43578b99dbafac35dece9d774ff2af39e8d0 -> 72863858338a57d54eb9dee55530e90ebbc22453
-Date: Sat, 16 Apr 2022 04:42:28 +0000
-Message-ID: <168873.patch.11aa76540c10@nixpkgs.nixlore.dev>
-In-Reply-To: <168873@nixpkgs.nixlore.dev>
-References: <168873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ionide.ionide-fsharp: 5.11.0 -> 6.0.1
+Date: Sat, 16 Apr 2022 04:42:54 +0000
+Message-ID: <168874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168873/commits/11aa76540c10a85759a1d4b7d4ebe03a51136c93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168874
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/haste-server/default.nix   |  4 ++--
- pkgs/servers/haste-server/node-deps.nix | 22 +++++++++++-----------
- 2 files changed, 13 insertions(+), 13 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/haste-server/default.nix b/pkgs/servers/haste-server/default.nix
-index 998d9c4235de..80f06bf4fa43 100644
---- a/pkgs/servers/haste-server/default.nix
-+++ b/pkgs/servers/haste-server/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "haste-server";
--  version = "3dcc43578b99dbafac35dece9d774ff2af39e8d0";
-+  version = "72863858338a57d54eb9dee55530e90ebbc22453";
- 
-   src = fetchFromGitHub {
-     owner = "toptal";
-     repo = "haste-server";
-     rev = version;
--    hash = "sha256-srSPRlG+gXSIwgVFLyfzRex97tCbV9FZXYpLD0KFRfw=";
-+    hash = "sha256-MoEqpfihI3ZqSTHOxFbGziDv8khgq2Nd44YuKYDGflc=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/servers/haste-server/node-deps.nix b/pkgs/servers/haste-server/node-deps.nix
-index df902e8e18cd..fbb33a90c73f 100644
---- a/pkgs/servers/haste-server/node-deps.nix
-+++ b/pkgs/servers/haste-server/node-deps.nix
-@@ -22,13 +22,13 @@ let
-         sha512 = "JoX0apGbHaUJBNl6yF+p6JAFYZ666/hhCGKN5t9QFjbJQKUU/g8MNbFDbvfrgKXvI1QpZplPOnwIo99lX/AAmA==";
-       };
-     };
--    "ansi-regex-3.0.0" = {
-+    "ansi-regex-3.0.1" = {
-       name = "ansi-regex";
-       packageName = "ansi-regex";
--      version = "3.0.0";
-+      version = "3.0.1";
-       src = fetchurl {
--        url = "https://registry.npmjs.org/ansi-regex/-/ansi-regex-3.0.0.tgz";
--        sha1 = "ed0317c322064f79466c02966bddb605ab37d998";
-+        url = "https://registry.npmjs.org/ansi-regex/-/ansi-regex-3.0.1.tgz";
-+        sha512 = "+O9Jct8wf++lXxxFc4hc8LsjaSq0HFzzL7cVsw8pRDIPdjKD2mT4ytDZlLuSBZ4cLKZFXIrMGO7DbQCtMJJMKw==";
-       };
-     };
-     "ansi-regex-5.0.1" = {
-@@ -499,13 +499,13 @@ let
-         sha512 = "AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==";
-       };
-     };
--    "graceful-fs-4.2.9" = {
-+    "graceful-fs-4.2.10" = {
-       name = "graceful-fs";
-       packageName = "graceful-fs";
--      version = "4.2.9";
-+      version = "4.2.10";
-       src = fetchurl {
--        url = "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.9.tgz";
--        sha512 = "NtNxqUcXgpW2iMrfqSfR73Glt39K+BLwWsPs94yR63v45T0Wbej7eRmL5cWfwEgqXnmjQp3zaJTshdRW/qC2ZQ==";
-+        url = "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.10.tgz";
-+        sha512 = "9ByhssR2fPVsNZj478qUUbKfmL0+t5BDVyjShtyZZLiK7ZDAArFFfopyOTj0M05wE2tJPisA4iTnnXl2YoPvOA==";
-       };
-     };
-     "growl-1.10.5" = {
-@@ -1341,11 +1341,11 @@ let
-     name = "haste";
-     packageName = "haste";
-     version = "0.1.0";
--    src = ../../../../../../../../nix/store/5pfi6mmmdlqm2ixww08p7mlqj9a2dwbz-source;
-+    src = ../../../../../../../../../nix/store/jmii2np1kr78g0pnyf2y8wvj09nc1pr0-source;
-     dependencies = [
-       sources."@ungap/promise-all-settled-1.1.2"
-       sources."ansi-colors-4.1.1"
--      sources."ansi-regex-3.0.0"
-+      sources."ansi-regex-3.0.1"
-       sources."ansi-styles-4.3.0"
-       sources."anymatch-3.1.2"
-       sources."argparse-2.0.1"
-@@ -1412,7 +1412,7 @@ let
-       sources."get-caller-file-2.0.5"
-       sources."glob-7.1.6"
-       sources."glob-parent-5.1.2"
--      sources."graceful-fs-4.2.9"
-+      sources."graceful-fs-4.2.10"
-       sources."growl-1.10.5"
-       sources."has-flag-4.0.0"
-       sources."he-1.2.0"
+New major upstream release: https://github.com/ionide/ionide-vscode-fsharp/releases/tag/6.0.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168874
+base-commit: 3e2429381044368549efe4d91d482341db5e59f7
