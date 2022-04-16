@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: fix blkdeactive
-Date: Mon, 11 Apr 2022 10:18:21 +0000
-Message-ID: <123743.merged.1649672301@nixpkgs.nixlore.dev>
-In-Reply-To: <123743@nixpkgs.nixlore.dev>
-References: <123743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unscd: init at 0.53
+Date: Sat, 16 Apr 2022 18:37:36 +0000
+Message-ID: <124019.c1100728441@nixpkgs.nixlore.dev>
+In-Reply-To: <124019@nixpkgs.nixlore.dev>
+References: <124019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123743
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124019#issuecomment-1100728441
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6ae99b5677d2baac5fe2bf8a934ed62288835e08.
+Can we merge this? Even if `unscd` isn't such a good option in practice for many things, it is good to un-hard-code the option.
