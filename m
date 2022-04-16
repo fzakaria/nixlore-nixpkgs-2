@@ -1,38 +1,22 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] gnomeExtensions: update-extensions.py remove debug code
-Date: Sat, 16 Apr 2022 23:00:54 +0000
-Message-ID: <168981.patch.d4268e79530b@nixpkgs.nixlore.dev>
-In-Reply-To: <168981@nixpkgs.nixlore.dev>
-References: <168981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitmask-vpn: install the app's icon
+Date: Sat, 16 Apr 2022 23:03:27 +0000
+Message-ID: <168904.rc851680005@nixpkgs.nixlore.dev>
+In-Reply-To: <168904.patch.c3a4fdcac233@nixpkgs.nixlore.dev>
+References: <168904@nixpkgs.nixlore.dev> <168904.patch.c3a4fdcac233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168981/commits/d4268e79530b7e4b228216fefe233586edfcb575
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168904#discussion_r851680005
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/extensions/update-extensions.py | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+> diff --git a/pkgs/tools/networking/bitmask-vpn/default.nix b/pkgs/tools/networking/bitmask-vpn/default.nix
+> @@ -78,6 +78,9 @@ buildGoModule rec {
+>      substituteInPlace providers/vendor.conf \
+>        --replace "provider = riseup" "provider = ${provider}"
+>  
+> +    substituteInPlace $out/share/applications/${provider}-vpn.desktop \
 
-diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-index f6e831c7b536..a2f42be06258 100755
---- a/pkgs/desktops/gnome/extensions/update-extensions.py
-+++ b/pkgs/desktops/gnome/extensions/update-extensions.py
-@@ -51,14 +51,7 @@ def fetch_extension_data(uuid: str, version: str) -> Tuple[str, str]:
-     if url == 'https://extensions.gnome.org/extension-data/VitalsCoreCoding.com.v53.shell-extension.zip':
-         url = 'https://extensions.gnome.org/extension-data/VitalsCoreCoding.com.v53.shell-extension_v1BI2FB.zip'
- 
--    # Yes, we download that file two times:
--
--    # The first time is for the maintainer, so they may have a personal backup to fix potential issues
--    # subprocess.run(
--    #     ["wget", url], capture_output=True, text=True
--    # )
--
--    # The second time, we add the file to store
-+    # Download extension and add the zip content to nix-store
-     process = subprocess.run(
-         ["nix-prefetch-url", "--unpack", "--print-path", url], capture_output=True, text=True
-     )
+`$out` is not created yet when in `postPatch`, so this does not work, instead try to substitute in `branding/templates/debian/app.desktop-template`
