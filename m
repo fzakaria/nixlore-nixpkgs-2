@@ -1,55 +1,47 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.os-ken: init at 2.3.1
-Date: Sat, 16 Apr 2022 03:58:43 +0000
-Message-ID: <168870.patch.c2ad20e91217@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.chewie: init at 0.0.24
+Date: Sat, 16 Apr 2022 03:58:44 +0000
+Message-ID: <168870.patch.5ccbdb9dea68@nixpkgs.nixlore.dev>
 In-Reply-To: <168870@nixpkgs.nixlore.dev>
 References: <168870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168870/commits/c2ad20e9121714c4ed50e8003c547c1c8b3866ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168870/commits/5ccbdb9dea68f9aa3774f3ccb355efac78718ba4
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/os-ken/default.nix         | 73 +++++++++++++++++++
+ .../python-modules/chewie/default.nix         | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/python-modules/os-ken/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/chewie/default.nix
 
-diff --git a/pkgs/development/python-modules/os-ken/default.nix b/pkgs/development/python-modules/os-ken/default.nix
+diff --git a/pkgs/development/python-modules/chewie/default.nix b/pkgs/development/python-modules/chewie/default.nix
 new file mode 100644
-index 000000000000..7978ca832393
+index 000000000000..c64fe1b9f52e
 --- /dev/null
-+++ b/pkgs/development/python-modules/os-ken/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/development/python-modules/chewie/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
 +, fetchFromGitHub
 +, buildPythonPackage
 +, pbr
 +, eventlet
-+, msgpack
-+, netaddr
-+, oslo-config
-+, oslotest
-+, six
-+, webob
-+, routes
-+, ovs
++, transitions
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "os-ken";
-+  version = "2.3.1";
++  pname = "chewie";
++  version = "0.0.24";
 +
-+  # opendev.org mirror
 +  src = fetchFromGitHub {
-+    owner = "openstack";
-+    repo = "os-ken";
++    owner = "faucetsdn";
++    repo = "chewie";
 +    rev = version;
-+    sha256 = "sha256-nZYo2yrds7U6tEFIkOt2ENjZITBPlOQ214fowVBNSeU=";
++    sha256 = "sha256-ppv72wA2LvbnrJNRuOA7eZMqXjrZx4nbP+Gn02IwL9U=";
 +  };
 +
 +  # We are installing from a tarball, so pbr will not be able to derive versioning.
@@ -58,55 +50,48 @@ index 000000000000..7978ca832393
 +  propagatedBuildInputs = [
 +    pbr
 +    eventlet
-+    msgpack
-+    netaddr
-+    oslo-config
-+    six
-+    routes
-+    webob
-+    ovs
++    transitions
 +  ];
-+
-+  checkInputs = [ pytestCheckHook oslotest ];
 +
 +  pytestFlagsArray = [
-+    "--ignore=os_ken/tests/integrated"
-+    "--ignore=os_ken/tests/mininet"
-+    "--ignore=os_ken/tests/switch"
++    "--ignore=test/integration"
++    "--ignore=test/fuzzer"
 +  ];
++
 +  /*
-+  =========================== short test summary info ============================
-+  FAILED os_ken/tests/unit/packet/test_igmp.py::Test_igmpv3_report_group::test_aux_len_larger_than_aux
-+  FAILED os_ken/tests/unit/packet/test_igmp.py::Test_igmpv3_report_group::test_aux_len_smaller_than_aux
-+  FAILED os_ken/tests/unit/packet/test_igmp.py::Test_igmpv3_report_group::test_num_larger_than_srcs
-+  FAILED os_ken/tests/unit/packet/test_igmp.py::Test_igmpv3_report_group::test_num_smaller_than_srcs
-+  =========== 4 failed, 121132 passed, 1 warning in 408.38s (0:06:48) ============
++  Flaky tests due to state machine issues, ref https://github.com/faucetsdn/chewie/blob/master/test/unit/test_chewie.py#L27-L29
++
++        > =========================== short test summary info ============================
++       > FAILED test/unit/test_chewie.py::ChewieTestCase::test_logoff_dot1x - Assertio...
++       > FAILED test/unit/test_chewie.py::ChewieTestCase::test_success_dot1x - Asserti...
++       > ======================== 2 failed, 104 passed in 39.43s ========================
 +  */
 +
 +  disabledTests = [
-+    "test_aux_len_smaller_than_aux"
-+    "test_aux_len_larger_than_aux"
-+    "test_num_smaller_than_srcs"
-+    "test_num_larger_than_srcs"
++    "test_logoff_dot1x"
++    "test_success_dot1x"
 +  ];
 +
++
++  checkInputs = [ pytestCheckHook ];
++
 +  meta = with lib; {
-+    description = "Software-defined networking framework for OpenStack Neutron, fork of the Ryu library";
-+    homepage = "https://github.com/openstack/os-ken";
++    description = "EAPOL/802.1x implementation in Python, designed to serve as a library for the Faucet SDN project.";
++    homepage = "https://github.com/faucetsdn/chewie";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ raitobezarius ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d45c1e62867d..f7146f29f4c6 100644
+index f7146f29f4c6..caa3a4f2585f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5877,6 +5877,8 @@ in {
+@@ -1607,6 +1607,8 @@ in {
  
-   orvibo = callPackage ../development/python-modules/orvibo { };
+   chevron = callPackage ../development/python-modules/chevron { };
  
-+  os-ken = callPackage ../development/python-modules/os-ken { };
++  chewie = callPackage ../development/python-modules/chewie { };
 +
-   os-service-types = callPackage ../development/python-modules/os-service-types { };
+   chex = callPackage ../development/python-modules/chex { };
  
-   osc = callPackage ../development/python-modules/osc { };
+   chiabip158 = callPackage ../development/python-modules/chiabip158 { };
