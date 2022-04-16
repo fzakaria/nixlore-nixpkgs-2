@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud: fix logging parameter
-Date: Sat, 16 Apr 2022 04:16:00 +0000
-Message-ID: <130434.c1100564268@nixpkgs.nixlore.dev>
-In-Reply-To: <130434@nixpkgs.nixlore.dev>
-References: <130434@nixpkgs.nixlore.dev>
+Subject: Re: localtime: Failed to start GeoClue2 Client
+Date: Sat, 16 Apr 2022 04:16:43 +0000
+Message-ID: <130555.c1100564443@nixpkgs.nixlore.dev>
+In-Reply-To: <130555@nixpkgs.nixlore.dev>
+References: <130555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130434#issuecomment-1100564268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130555#issuecomment-1100564443
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
