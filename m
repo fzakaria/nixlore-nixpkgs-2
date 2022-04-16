@@ -1,19 +1,28 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-initrd: fix reproducibility problems
-Date: Sat, 16 Apr 2022 18:38:19 +0000
-Message-ID: <165892.r943878260@nixpkgs.nixlore.dev>
-In-Reply-To: <165892@nixpkgs.nixlore.dev>
-References: <165892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unigine-valley: add desktop icon and change libGL to libglvnd
+Date: Sat, 16 Apr 2022 20:28:06 +0000
+Message-ID: <165743.rc851668013@nixpkgs.nixlore.dev>
+In-Reply-To: <165743.patch.b7642726f983@nixpkgs.nixlore.dev>
+References: <165743@nixpkgs.nixlore.dev> <165743.patch.b7642726f983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165892#pullrequestreview-943878260
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165743#discussion_r851668013
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/unigine-valley/default.nix b/pkgs/applications/graphics/unigine-valley/default.nix
+> @@ -1,115 +1,136 @@
+> [...]
+> +    ./extractor.run --target $sourceRoot
+> +
+> +    runHook postUnpack
+> +  '';
+> +
+> +  postPatch = ''
+> +    runHook prePatch
+> +
 
-tested by applying onto unstable and rebuilding and rebooting
-
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+```suggestion
+```
