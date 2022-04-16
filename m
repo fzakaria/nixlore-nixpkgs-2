@@ -1,17 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] graalvmXX-ee: remove; graalvmXX-ce: remove Ruby/Python/WASM support
-Date: Sat, 16 Apr 2022 10:24:09 +0000
-Message-ID: <168816.c1100631203@nixpkgs.nixlore.dev>
-In-Reply-To: <168816@nixpkgs.nixlore.dev>
-References: <168816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 2022-04-12 -> 1.6.2
+Date: Sat, 16 Apr 2022 10:28:17 +0000
+Message-ID: <168868.c1100632170@nixpkgs.nixlore.dev>
+In-Reply-To: <168868@nixpkgs.nixlore.dev>
+References: <168868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168816#issuecomment-1100631203
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168868#issuecomment-1100632170
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems that `graalvm17-ce` is working fine with Native Image in aarch64-linux, so it seems ready to merge.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Nice that we got to remove most of those TODOs from the code (ok, some of them is not because they're fixed but just because we are not building Ruby/Python/WASM anymore). The code seems in a much better state now.
+Result of `nixpkgs-review pr 168868` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- starship
