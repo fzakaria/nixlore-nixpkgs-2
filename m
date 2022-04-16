@@ -1,35 +1,29 @@
-From: "Strikerlulu" <38893265+strikerlulu@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add strikerlulu to maintainers
-Date: Sat, 16 Apr 2022 05:52:23 +0000
-Message-ID: <168880.patch.66fd0f307a4f@nixpkgs.nixlore.dev>
-In-Reply-To: <168880@nixpkgs.nixlore.dev>
-References: <168880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cudnn: use libcublas if available
+Date: Sat, 16 Apr 2022 05:58:12 +0000
+Message-ID: <168755.rc851590949@nixpkgs.nixlore.dev>
+In-Reply-To: <168755.rc851499283@nixpkgs.nixlore.dev>
+References: <168755@nixpkgs.nixlore.dev> <168755.rc851499283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168880/commits/66fd0f307a4f16739f7040e237ce7a0ab4772c41
-X-GitHub-Login: strikerlulu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168755#discussion_r851590949
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+> @@ -25,6 +28,8 @@ assert (hash != null) || (sha256 != null);
+>  let
+>    majorMinorPatch = version: lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version));
+>    version = majorMinorPatch fullVersion;
+> +  # Use libcublas if available
+> +  withoutCudaToolkit = libcublas != null;
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1bb79d0c44e6..37fe1aaf6310 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11989,6 +11989,12 @@
-     githubId = 1694705;
-     name = "Sam Stites";
-   };
-+  strikerlulu = {
-+    email = "strikerlulu7@gmail.com";
-+    github = "strikerlulu";
-+    githubId = 38893265;
-+    name = "StrikerLulu";
-+  };
-   stumoss = {
-     email = "samoss@gmail.com";
-     github = "stumoss";
+> @FRidh is there a reason that we don't have redist packages for CUDA 11.0-11.3 as well as 11.4-11.6?
+
+there are unfortunately only manifest files for 11.4 to 11.6
+
+> Can we move this boolean flag to the top-level? We shouldn't introduce more ? null bug-hiding traps.
+
+@SuperSandro2000 could you stop this nonsense. There is nothing wrong with adding `? null` if you handle it. This boolean isn't an option, and is only there because this function is called for several versions, and for older versions the required attribute *does not exist*.
