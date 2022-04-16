@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ipfs: add pinContentIDList option
-Date: Fri, 15 Apr 2022 19:41:34 +0000
-Message-ID: <147050.closed.1650051694@nixpkgs.nixlore.dev>
+Date: Sat, 16 Apr 2022 13:24:45 +0000
+Message-ID: <147050.c1100662633@nixpkgs.nixlore.dev>
 In-Reply-To: <147050@nixpkgs.nixlore.dev>
 References: <147050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147050
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147050#issuecomment-1100662633
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@flokli That's fair.
