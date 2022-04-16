@@ -1,17 +1,32 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitmask-vpn: install the app's icon
-Date: Sat, 16 Apr 2022 23:10:13 +0000
-Message-ID: <168904.r943892168@nixpkgs.nixlore.dev>
-In-Reply-To: <168904@nixpkgs.nixlore.dev>
-References: <168904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.wifi: init 0.3.5
+Date: Sat, 16 Apr 2022 23:12:00 +0000
+Message-ID: <168917.rc851680619@nixpkgs.nixlore.dev>
+In-Reply-To: <168917.patch.515b89802eea@nixpkgs.nixlore.dev>
+References: <168917@nixpkgs.nixlore.dev> <168917.patch.515b89802eea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168904#pullrequestreview-943892168
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168917#discussion_r851680619
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/wifi/default.nix b/pkgs/development/python-modules/wifi/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  disabled = pythonOlder "2.6";
+> +
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./iwlist-path.patch;
+> +      inherit wirelesstools;
+> +    })
+> +  ];
 
-Hi @hyphenrf, thanks for submitting this change. Could you please fix the `substituteInPlace` and tell us where do you expect this icon to appear? In a launching menu?
+```suggestion
+  postPatch = ''
+    substituteInPlace \
+      --replace "/sbin/iwlist" "${wirelesstools}/bin/iwlist"
+  '';
+```
