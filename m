@@ -1,85 +1,85 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsWrapper: preload autoloads
-Date: Sat, 16 Apr 2022 18:48:45 +0000
-Message-ID: <168954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsWrapper: preload autoloads
+Date: Sat, 16 Apr 2022 18:48:46 +0000
+Message-ID: <168954.patch.4489718d8ff8@nixpkgs.nixlore.dev>
+In-Reply-To: <168954@nixpkgs.nixlore.dev>
+References: <168954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168954/commits/4489718d8ff8c5f584160113d8482f8546c14804
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This commits changes the Emacs wrapper, in order to preload all autoload
+definitions when built with additional packages. The list of all
+definitions is generated at build-time. Packages do not need to
+be (require)d for them to work.
 
-This commits changes the wrapper, that is being constructed for Emacs, when built with additional packages, to preload all autoload definitions. The list of all definitions is generated at build-time. Packages do not need to be `(require)`d for them to work.
-
-With this commit it is now possible to do:
+Before this change, a code like
 
 ```sh
 nix-shell -I "nixpkgs=$PWD" -p "emacs.pkgs.withPackages(e:[e.magit])" \
           --run "emacs -Q -nw -f magit"
 ```
 
-Magit opens.  Without this commit:
+will fail with the message `Symbol’s function definition is void: magit`
 
-```sh
-nix-shell -p "emacs.pkgs.withPackages(e:[e.magit])" \
-          --run "emacs -Q -nw -f magit"
-```
+After the change, the same code above will open Emacs with magit
+enabled.
 
-> Error: "Symbol’s function definition is void: magit"
-
-On a slight downside, this commit adds 10ms to the startup of Emacs.
-
-Before:
-```sh
-$ nix-shell -p "emacs.pkgs.withPackages(e:[])" \
-            --run "time emacs -Q --batch -f kill-emacs"
-
-real	0m0.069s
-user	0m0.045s
-sys	0m0.024s
-```
-
-After:
-```sh
-$ nix-shell -I nixpkgs=$PWD -p "emacs.pkgs.withPackages(e:[])" \
-            --run "time emacs -Q --batch -f kill-emacs"
-real	0m0.078s
-user	0m0.055s
-sys	0m0.023s
-```
+A slightly longer startup time of ~10ms was detected in local, informal
+experiments.
 
 More information on autoloading:
 https://www.gnu.org/software/emacs/manual/html_node/eintr/Autoload.html
-
-@adisbladis @AndersonTorres What do you think?
-
-@ParetoOptimalDev This may also address the issue https://github.com/nix-community/emacs-overlay/issues/212 that you opened.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168954
-base-commit: 671960c87803041390c4205f7f5ceb3b29a86c23
+ pkgs/build-support/emacs/wrapper.nix | 9 +++++++--
+ pkgs/build-support/emacs/wrapper.sh  | 2 +-
+ 2 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
+index 2aa61d6d2f62..207908fb606f 100644
+--- a/pkgs/build-support/emacs/wrapper.nix
++++ b/pkgs/build-support/emacs/wrapper.nix
+@@ -135,9 +135,14 @@ runCommand
+           ''}
+         }
+ 
++        siteAutoloads="$out/share/emacs/site-lisp/nix-generated-autoload.el"
++        touch $siteAutoloads
++
+         # Iterate over the array of inputs (avoiding nix's own interpolation)
+         for pkg in "''${requires[@]}"; do
+           linkEmacsPackage $pkg
++          find $pkg -name "*-autoloads.el" \
++              -exec echo \(load \"{}\" \'noerror \'nomessage\) \; >> $siteAutoloads
+         done
+ 
+         siteStart="$out/share/emacs/site-lisp/site-start.el"
+@@ -174,12 +179,12 @@ runCommand
+           > "$subdirs"
+ 
+         # Byte-compiling improves start-up time only slightly, but costs nothing.
+-        $emacs/bin/emacs --batch -f batch-byte-compile "$siteStart" "$subdirs"
++        $emacs/bin/emacs --batch -f batch-byte-compile "$siteStart" "$subdirs" "$siteAutoloads"
+ 
+         ${optionalString nativeComp ''
+           $emacs/bin/emacs --batch \
+             --eval "(add-to-list 'native-comp-eln-load-path \"$out/share/emacs/native-lisp/\")" \
+-            -f batch-native-compile "$siteStart" "$subdirs"
++            -f batch-native-compile "$siteStart" "$subdirs" "$siteAutoloads"
+         ''}
+       '';
+ 
+diff --git a/pkgs/build-support/emacs/wrapper.sh b/pkgs/build-support/emacs/wrapper.sh
+index e8eecb8c8696..6c5a5aee2a8f 100644
+--- a/pkgs/build-support/emacs/wrapper.sh
++++ b/pkgs/build-support/emacs/wrapper.sh
+@@ -44,4 +44,4 @@ export emacsWithPackages_siteLisp=@wrapperSiteLisp@
+ export EMACSNATIVELOADPATH="${newNativeLoadPath[*]}"
+ export emacsWithPackages_siteLispNative=@wrapperSiteLispNative@
+ 
+-exec @prog@ "$@"
++exec @prog@ -l cl-loaddefs -l nix-generated-autoload "$@"
