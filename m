@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us does not accept dead keys
-Date: Sat, 16 Apr 2022 12:05:29 +0000
-Message-ID: <140786.c1100649553@nixpkgs.nixlore.dev>
-In-Reply-To: <140786@nixpkgs.nixlore.dev>
-References: <140786@nixpkgs.nixlore.dev>
+Subject: Re: Cross compiling Clang_12 for aarch64
+Date: Sat, 16 Apr 2022 12:31:55 +0000
+Message-ID: <140813.c1100653590@nixpkgs.nixlore.dev>
+In-Reply-To: <140813@nixpkgs.nixlore.dev>
+References: <140813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140786#issuecomment-1100649553
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140813#issuecomment-1100653590
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue.
+Still important, didn't check this yet on latest master tho
