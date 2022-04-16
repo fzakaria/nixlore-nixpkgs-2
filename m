@@ -1,39 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymazda: 0.3.2 -> 0.3.3
-Date: Sat, 16 Apr 2022 08:38:47 +0000
-Message-ID: <168894.patch.a86ec5d4d60b@nixpkgs.nixlore.dev>
-In-Reply-To: <168894@nixpkgs.nixlore.dev>
-References: <168894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] graalvmXX-ee: remove; graalvmXX-ce: remove Ruby/Python/WASM support
+Date: Sat, 16 Apr 2022 08:39:37 +0000
+Message-ID: <168816.rc851603826@nixpkgs.nixlore.dev>
+In-Reply-To: <168816.rc851603402@nixpkgs.nixlore.dev>
+References: <168816@nixpkgs.nixlore.dev> <168816.rc851603402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168894/commits/a86ec5d4d60b7aebd07e3d465423430e93d985dd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168816#discussion_r851603826
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymazda/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
+> @@ -32,54 +30,52 @@ in
+> [...]
+> +        # TODO: error with native-image-installable-svm in aarch64-linux:
+> +        # "Caused by: java.io.IOException: Cannot run program
+> +        # "/nix/store/00000000000000000000000000000000-gcc-wrapper-9.3.0/bin/gcc" (in
+> +        # directory"/tmp/SVM-0000000000000000000"): error=0, Failed to exec spawn
+> +        # helper: pid: 19865, exit value: 1"
+> +        products = [ "graalvm-ce" ];
+> +        arch = "linux-aarch64";
+> +      };
 
-diff --git a/pkgs/development/python-modules/pymazda/default.nix b/pkgs/development/python-modules/pymazda/default.nix
-index fdc7e1f67873..5ee3234b70d8 100644
---- a/pkgs/development/python-modules/pymazda/default.nix
-+++ b/pkgs/development/python-modules/pymazda/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pymazda";
--  version = "0.3.2";
-+  version = "0.3.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d51619cfbd90f4bb4e8fbfe1bccd58d4f5ece9bdb78d8f33fed1776d749d5fa9";
-+    sha256 = "sha256-jvDjitS8r0oyANxUGbYksX7O7dbEqZeWEpYc9gABb78=";
-   };
- 
-   propagatedBuildInputs = [
+@thiagokokada This built in my vm successfully. Can we push these changes and double check with ofborg?
+
+Don't forget to run the update-script to update the sources:smiley:.
