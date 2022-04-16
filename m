@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] starfetch: init at 0.0.2
-Date: Sat, 16 Apr 2022 22:13:58 +0000
-Message-ID: <167541.rc851676524@nixpkgs.nixlore.dev>
+Date: Sat, 16 Apr 2022 23:25:13 +0000
+Message-ID: <167541.rc851681478@nixpkgs.nixlore.dev>
 In-Reply-To: <167541.rc851672304@nixpkgs.nixlore.dev>
 References: <167541@nixpkgs.nixlore.dev> <167541.rc851672304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167541#discussion_r851676524
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167541#discussion_r851681478
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    substituteInPlace ./src/starfetch.cpp --replace /usr/local/starfetch $out
 
-Ah its the cpp files.
-
-
-If its the res dir it shouldn't be at the root of the $out
+I asked the developer about that too: https://github.com/Haruno19/starfetch/issues/2
