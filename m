@@ -1,25 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "strikerlulu" <strikerlulu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-lint-js: 2.3.1 -> 2.4.0
-Date: Sat, 16 Apr 2022 05:50:46 +0000
-Message-ID: <168852.c1100580637@nixpkgs.nixlore.dev>
-In-Reply-To: <168852@nixpkgs.nixlore.dev>
-References: <168852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add strikerlulu to maintainers
+Date: Sat, 16 Apr 2022 05:52:22 +0000
+Message-ID: <168880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168852#issuecomment-1100580637
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168880
+X-GitHub-Login: strikerlulu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Reviewed points
+Add myself as maintainer
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64
-- [x] executables tested on x86_64
-- [x] all depending packages build
-
-##### Possible improvements
-
-##### Comments
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168880
+base-commit: 4f0ec2c783fe2637daed9139b3069d265acd54ee
