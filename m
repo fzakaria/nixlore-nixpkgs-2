@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tzlocal: 4.1 -> 4.2
-Date: Sat, 16 Apr 2022 20:46:27 +0000
-Message-ID: <167812.merged.1650141987@nixpkgs.nixlore.dev>
-In-Reply-To: <167812@nixpkgs.nixlore.dev>
-References: <167812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] openstack-image: init, make-single-disk-zfs-image: init
+Date: Sat, 16 Apr 2022 23:44:53 +0000
+Message-ID: <167902.merged.1650152693@nixpkgs.nixlore.dev>
+In-Reply-To: <167902@nixpkgs.nixlore.dev>
+References: <167902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167812
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167902
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e886424f51883fc54c01ae3ef82a0cb4e49fb55.
+Merged into master as d65eff4fb6aec2fe45b4f0dce87d88fb32c1e635.
