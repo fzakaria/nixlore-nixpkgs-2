@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add strikerlulu to maintainers
-Date: Sat, 16 Apr 2022 10:35:41 +0000
-Message-ID: <168880.closed.1650105341@nixpkgs.nixlore.dev>
-In-Reply-To: <168880@nixpkgs.nixlore.dev>
-References: <168880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] graalvmXX-ee: remove; graalvmXX-ce: remove Ruby/Python/WASM support
+Date: Sat, 16 Apr 2022 10:36:41 +0000
+Message-ID: <168816.merged.1650105401@nixpkgs.nixlore.dev>
+In-Reply-To: <168816@nixpkgs.nixlore.dev>
+References: <168816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168880
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168816
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 113a29b1078a4434204b5468d742753d08f06265.
