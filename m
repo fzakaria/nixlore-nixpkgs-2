@@ -1,25 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cudnn: use libcublas if available
-Date: Sat, 16 Apr 2022 20:26:10 +0000
-Message-ID: <168755.rc851667856@nixpkgs.nixlore.dev>
-In-Reply-To: <168755.rc851499283@nixpkgs.nixlore.dev>
-References: <168755@nixpkgs.nixlore.dev> <168755.rc851499283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rova: init at 0.3.0
+Date: Sat, 16 Apr 2022 20:28:23 +0000
+Message-ID: <168963.c1100749944@nixpkgs.nixlore.dev>
+In-Reply-To: <168963@nixpkgs.nixlore.dev>
+References: <168963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168755#discussion_r851667856
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168963#issuecomment-1100749944
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-> @@ -25,6 +28,8 @@ assert (hash != null) || (sha256 != null);
->  let
->    majorMinorPatch = version: lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version));
->    version = majorMinorPatch fullVersion;
-> +  # Use libcublas if available
-> +  withoutCudaToolkit = libcublas != null;
+Result of `nixpkgs-review pr 168963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> There is nothing wrong with adding ? null if you handle it.
+  2 packages built:
 
-It is playing with fire. It is very easy to get things wrong and don't even notice it.
+- python310Packages.rova
+- python39Packages.rova
