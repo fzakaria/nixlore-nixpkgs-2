@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.37.113 -> 1.37.116
-Date: Sat, 16 Apr 2022 10:53:05 +0000
-Message-ID: <168855.c1100636964@nixpkgs.nixlore.dev>
-In-Reply-To: <168855@nixpkgs.nixlore.dev>
-References: <168855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: don't try to set CARGO_FEATURE_ variables for `dep:` features
+Date: Sat, 16 Apr 2022 10:53:41 +0000
+Message-ID: <168865.c1100637070@nixpkgs.nixlore.dev>
+In-Reply-To: <168865@nixpkgs.nixlore.dev>
+References: <168865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168855#issuecomment-1100636964
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168865#issuecomment-1100637070
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #168903 for `release-21.11`.
+This looks good to me, thank you!
