@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsmu: init at 1.0.3
-Date: Sat, 16 Apr 2022 03:16:04 +0000
-Message-ID: <140185.c1100521153@nixpkgs.nixlore.dev>
-In-Reply-To: <140185@nixpkgs.nixlore.dev>
-References: <140185@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: git-of-theseus
+Date: Sat, 16 Apr 2022 03:17:02 +0000
+Message-ID: <140211.c1100521410@nixpkgs.nixlore.dev>
+In-Reply-To: <140211@nixpkgs.nixlore.dev>
+References: <140211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140185#issuecomment-1100521153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140211#issuecomment-1100521410
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
