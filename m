@@ -1,49 +1,48 @@
 From: "Builditluc" <37375448+Builditluc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wiki-tui: 0.4.5 -> 0.4.7
-Date: Sat, 16 Apr 2022 18:12:21 +0000
-Message-ID: <168948.patch.b46d72318591@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add builditluc
+Date: Sat, 16 Apr 2022 18:12:22 +0000
+Message-ID: <168948.patch.c17f2305a8b8@nixpkgs.nixlore.dev>
 In-Reply-To: <168948@nixpkgs.nixlore.dev>
 References: <168948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168948/commits/b46d7231859156b75be3b82b8a6a8fe6fb381fe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168948/commits/c17f2305a8b84d2adc77b6c8c27778e52a8a575a
 X-GitHub-Login: Builditluc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/wiki-tui/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ pkgs/misc/wiki-tui/default.nix  | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1bb79d0c44e6..2f21f2192741 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1794,6 +1794,12 @@
+     githubId = 7214361;
+     name = "Roman Gerasimenko";
+   };
++  builditluc = {
++    email = "builditluc@icloud.com";
++    github = "builditluc";
++    githubId = 37375448;
++    name = "Buildit";
++  };
+   bburdette = {
+     email = "bburdette@protonmail.com";
+     github = "bburdette";
 diff --git a/pkgs/misc/wiki-tui/default.nix b/pkgs/misc/wiki-tui/default.nix
-index 4ff3262d27a5..a93d814c85c3 100644
+index a93d814c85c3..1c954de3822e 100644
 --- a/pkgs/misc/wiki-tui/default.nix
 +++ b/pkgs/misc/wiki-tui/default.nix
-@@ -2,20 +2,23 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wiki-tui";
--  version = "0.4.5";
-+  version = "0.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "Builditluc";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-IMNHsmL1L+zfGxfdTxJ4HBGiQOzWmYVE0P3ZInbMVl0=";
-+    sha256 = "sha256-qoj5rg0YeBWQuU/HU84wOSG9y9p4Q1DFbqsh61mYnUc=";
-   };
- 
-   buildInputs = [ ncurses openssl ] ++ lib.optional stdenv.isDarwin Security;
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  cargoSha256 = "sha256-Q8Xl6L41cDeDN370owAAL9xZhdyUuDKrPlZxG3eg87c=";
-+  cargoSha256 = "sha256-btSWvlObvn08cAWVMM4R0aciYz8swRFZjX+WDhALj3M=";
-+
-+  # Tests fail with this error: `found argument --test-threads which was not expected`
-+  doCheck = false;
- 
-   meta = with lib; {
+@@ -24,6 +24,6 @@ rustPlatform.buildRustPackage rec {
      description = "A simple and easy to use Wikipedia Text User Interface";
+     homepage = "https://github.com/builditluc/wiki-tui";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ lom ];
++    maintainers = with maintainers; [ lom builditluc ];
+   };
+ }
