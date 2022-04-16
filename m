@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.vertica-python: 1.0.4 -> 1.0.5
-Date: Sat, 16 Apr 2022 07:38:42 +0000
-Message-ID: <168333.merged.1650094722@nixpkgs.nixlore.dev>
-In-Reply-To: <168333@nixpkgs.nixlore.dev>
-References: <168333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element{-desktop,}: 1.10.8 -> 1.10.9
+Date: Sat, 16 Apr 2022 09:07:46 +0000
+Message-ID: <168385.c1100615072@nixpkgs.nixlore.dev>
+In-Reply-To: <168385@nixpkgs.nixlore.dev>
+References: <168385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168333
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168385#issuecomment-1100615072
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d99e59b300b40c39cf4121bdceb0044c7c47f4d.
+@sumnerevans any reason you didn't add a backport label in the first place?
