@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvmXX-ce: add sourcesPath parameter
-Date: Sat, 16 Apr 2022 12:39:26 +0000
-Message-ID: <168908.c1100654733@nixpkgs.nixlore.dev>
-In-Reply-To: <168908@nixpkgs.nixlore.dev>
-References: <168908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] xprintidle: init at 0.2.4
+Date: Sat, 16 Apr 2022 12:51:22 +0000
+Message-ID: <168914.r943853438@nixpkgs.nixlore.dev>
+In-Reply-To: <168914@nixpkgs.nixlore.dev>
+References: <168914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168908#issuecomment-1100654733
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168914#pullrequestreview-943853438
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It probably deserves a section in https://nixos.org/manual/nixpkgs/unstable/#chap-language-support but a comment is better than nothing.
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
