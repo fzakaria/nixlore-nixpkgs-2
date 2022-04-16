@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect documentation for networking.wireless.iwd.settings option
-Date: Sat, 16 Apr 2022 03:16:50 +0000
-Message-ID: <139218.c1100521342@nixpkgs.nixlore.dev>
-In-Reply-To: <139218@nixpkgs.nixlore.dev>
-References: <139218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sssd: Add secrets handling
+Date: Sat, 16 Apr 2022 04:15:41 +0000
+Message-ID: <139466.c1100564172@nixpkgs.nixlore.dev>
+In-Reply-To: <139466@nixpkgs.nixlore.dev>
+References: <139466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139218#issuecomment-1100521342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139466#issuecomment-1100564172
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
