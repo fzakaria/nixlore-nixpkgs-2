@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/logrotate:_use_packages_from_buildPackage?= =?utf-8?q?s_in_configuration_che=E2=80=A6?=
-Date: Sat, 16 Apr 2022 02:09:47 +0000
-Message-ID: <166992.c1100508904@nixpkgs.nixlore.dev>
-In-Reply-To: <166992@nixpkgs.nixlore.dev>
-References: <166992@nixpkgs.nixlore.dev>
+Subject: Re: 22.05 Feature Freeze
+Date: Sat, 16 Apr 2022 02:21:20 +0000
+Message-ID: <167025.c1100511566@nixpkgs.nixlore.dev>
+In-Reply-To: <167025@nixpkgs.nixlore.dev>
+References: <167025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166992#issuecomment-1100508904
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1100511566
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw, it appears this fixes building `logrotate.conf` in a  cross-compile scenario.
+We should probably ensure that #168303 is in 22.05, as it's a blocker for cross-compilation, in my case riscv64.
