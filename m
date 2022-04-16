@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: add proxy and php nixos tests to passthru.tests
-Date: Tue, 16 Nov 2021 16:05:35 +0000
-Message-ID: <141047.merged.1637078735@nixpkgs.nixlore.dev>
-In-Reply-To: <141047@nixpkgs.nixlore.dev>
-References: <141047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support: Fix error when building images with many layers
+Date: Sat, 16 Apr 2022 03:15:53 +0000
+Message-ID: <141050.c1100521114@nixpkgs.nixlore.dev>
+In-Reply-To: <141050@nixpkgs.nixlore.dev>
+References: <141050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141047
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141050#issuecomment-1100521114
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b964655a7d2ab1dcff46aa73d5510239bd193c88.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
