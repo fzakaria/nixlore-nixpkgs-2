@@ -1,12 +1,12 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nextcloud-client: build man pages
-Date: Sat, 16 Apr 2022 03:14:48 +0000
-Message-ID: <168866.patch.e532f3ecf44d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nextcloud-client: place vfs plugins in correct directory
+Date: Sat, 16 Apr 2022 03:14:49 +0000
+Message-ID: <168866.patch.3bc98d3bc10f@nixpkgs.nixlore.dev>
 In-Reply-To: <168866@nixpkgs.nixlore.dev>
 References: <168866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168866/commits/e532f3ecf44d0bbb7b6ae45a0e3e87ec4dc40b8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168866/commits/3bc98d3bc10f7bd4fd2df3b31b2eefb7fe26410c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,41 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index 4b3a68352416..5454765ad25c 100644
+index 5454765ad25c..018080e9efc0 100644
 --- a/pkgs/applications/networking/nextcloud-client/default.nix
 +++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -4,6 +4,7 @@
- , cmake
- , extra-cmake-modules
- , inotify-tools
-+, installShellFiles
- , libcloudproviders
- , libsecret
- , openssl
-@@ -17,6 +18,7 @@
- , qtquickcontrols2
- , qtgraphicaleffects
- , plasma5Packages
-+, sphinx
- , sqlite
- , inkscape
- , xdg-utils
-@@ -44,6 +46,7 @@ mkDerivation rec {
-     cmake
-     extra-cmake-modules
-     inkscape
-+    sphinx
+@@ -41,6 +41,13 @@ mkDerivation rec {
+     ./0001-When-creating-the-autostart-entry-do-not-use-an-abso.patch
    ];
  
-   buildInputs = [
-@@ -75,6 +78,10 @@ mkDerivation rec {
-     "-DNO_SHIBBOLETH=1" # allows to compile without qtwebkit
-   ];
- 
-+  postBuild = ''
-+    make doc-man
++  postPatch = ''
++    for file in src/libsync/vfs/*/CMakeLists.txt; do
++      substituteInPlace $file \
++        --replace "PLUGINDIR" "KDE_INSTALL_PLUGINDIR"
++    done
 +  '';
 +
-   meta = with lib; {
-     description = "Nextcloud themed desktop client";
-     homepage = "https://nextcloud.com";
+   nativeBuildInputs = [
+     pkg-config
+     cmake
