@@ -1,15 +1,19 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncoid: split in multiple systemd services and harden them
-Date: Sun, 20 Feb 2022 08:14:39 +0000
-Message-ID: <98455.c1046185642@nixpkgs.nixlore.dev>
-In-Reply-To: <98455@nixpkgs.nixlore.dev>
-References: <98455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Dev agda shellfor
+Date: Sat, 16 Apr 2022 12:58:59 +0000
+Message-ID: <98087.c1100657857@nixpkgs.nixlore.dev>
+In-Reply-To: <98087@nixpkgs.nixlore.dev>
+References: <98087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98455#issuecomment-1046185642
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98087#issuecomment-1100657857
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phryneas , note that you would usually reach `serviceConfig` through something like `config.systemd.services.${serviceName}.serviceConfig` but because in the case of `syncoid.service` many `systemd` services are generated this convenient option enables to easily set common settings for all those `systemd` services.
+Hi!
+
+The marvin-mk2 bot is now [discontinued](https://github.com/timokau/marvin-mk2/issues/34#issuecomment-1100656280). I have removed the relevant tags from this PR. If you still need someone to look at it, one option would be to ask in [this discourse thread](https://discourse.nixos.org/t/prs-ready-for-review/3032).
+
+I am posting this notice to all open PRs with the `marvin` tag. Please understand that following all of these discussions would take too much time, so I will unsubscribe from this PR unless I have already been involved in it before this message.
