@@ -1,50 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.google-cloud-error-reporting: disable on older Python releases
-Date: Sat, 16 Apr 2022 16:17:19 +0000
-Message-ID: <168937.patch.6961aae3da2d@nixpkgs.nixlore.dev>
-In-Reply-To: <168937@nixpkgs.nixlore.dev>
-References: <168937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taplo-cli: 0.5.0 -> 0.6.1
+Date: Sat, 16 Apr 2022 16:17:26 +0000
+Message-ID: <168938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168937/commits/6961aae3da2d00a17f7a410eb4f5a95afe21570a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168938
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-error-reporting/default.nix          | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-index 767f93f92269..7ae7babaebf5 100644
---- a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-@@ -8,22 +8,21 @@
- , mock
- , proto-plus
- , pytest-asyncio
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-error-reporting";
-   version = "1.5.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-wjRUPBZwyGP+2528vZ/x4EqiZwqH+9ZvK5rx4ISklHE=";
-+    hash = "sha256-wjRUPBZwyGP+2528vZ/x4EqiZwqH+9ZvK5rx4ISklHE=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace 'google-cloud-logging>=1.14.0, <2.4' 'google-cloud-logging>=1.14.0'
--  '';
--
-   propagatedBuildInputs = [
-     google-cloud-logging
-     libcst
+https://github.com/tamasfe/taplo/releases/tag/release-cli-0.6.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168938
+base-commit: c81321c7f90eef6bedf0685d402294497af3e187
