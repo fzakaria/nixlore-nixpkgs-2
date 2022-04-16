@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] chromium: 100.0.4896.88 -> 100.0.4896.127
-Date: Sat, 16 Apr 2022 21:07:41 +0000
-Message-ID: <168959.merged.1650143261@nixpkgs.nixlore.dev>
-In-Reply-To: <168959@nixpkgs.nixlore.dev>
-References: <168959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 2.6.7 -> 2.6.8
+Date: Sat, 16 Apr 2022 21:07:55 +0000
+Message-ID: <168970.c1100755010@nixpkgs.nixlore.dev>
+In-Reply-To: <168970@nixpkgs.nixlore.dev>
+References: <168970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168959
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168970#issuecomment-1100755010
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 0a862f558d4001c62f15f652b1b907002dc1e9b9.
+Result of `nixpkgs-review pr 168970` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nuclei
