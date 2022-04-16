@@ -1,60 +1,19 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxStable: add patch for CVE-2021-3618
-Date: Sat, 16 Apr 2022 16:22:07 +0000
-Message-ID: <168941.patch.6951ba02f4c7@nixpkgs.nixlore.dev>
-In-Reply-To: <168941@nixpkgs.nixlore.dev>
-References: <168941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taplo-cli: 0.5.0 -> 0.6.1
+Date: Sat, 16 Apr 2022 16:24:44 +0000
+Message-ID: <168938.c1100700835@nixpkgs.nixlore.dev>
+In-Reply-To: <168938@nixpkgs.nixlore.dev>
+References: <168938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168941/commits/6951ba02f4c7cef6cd38825ae8fc5f51be05205d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168938#issuecomment-1100700835
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/generic.nix | 4 +++-
- pkgs/servers/http/nginx/stable.nix  | 9 ++++++++-
- 2 files changed, 11 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 168938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index fa711d1dff4f..9d0737a8f32c 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -18,6 +18,7 @@
- , sha256 ? null # when not specifying src
- , configureFlags ? []
- , buildInputs ? []
-+, extraPatches ? []
- , fixPatch ? p: p
- , preConfigure ? ""
- , postInstall ? null
-@@ -134,7 +135,8 @@ stdenv.mkDerivation {
-       url = "https://raw.githubusercontent.com/openwrt/packages/c057dfb09c7027287c7862afab965a4cd95293a3/net/nginx/patches/103-sys_nerr.patch";
-       sha256 = "0s497x6mkz947aw29wdy073k8dyjq8j99lax1a1mzpikzr4rxlmd";
-     })
--  ] ++ mapModules "patches");
-+  ] ++ mapModules "patches")
-+    ++ extraPatches;
- 
-   hardeningEnable = optional (!stdenv.isDarwin) "pie";
- 
-diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
-index 5db7c65daa40..c219b01fbb31 100644
---- a/pkgs/servers/http/nginx/stable.nix
-+++ b/pkgs/servers/http/nginx/stable.nix
-@@ -1,6 +1,13 @@
--{ callPackage, ... } @ args:
-+{ callPackage, fetchpatch, ... } @ args:
- 
- callPackage ./generic.nix args {
-   version = "1.20.2";
-   sha256 = "0hjsyjzd35qyw49w210f67g678kvzinw4kg1acb0l6c2fxspd24m";
-+  extraPatches = [
-+    (fetchpatch {
-+      name = "CVE-2021-3618.patch";
-+      url = "https://github.com/nginx/nginx/commit/173f16f736c10eae46cd15dd861b04b82d91a37a.patch";
-+      sha256 = "0cnxmbkp6ip61w7y1ihhnvziiwzz3p3wi2vpi5c7yaj5m964k5db";
-+    })
-+  ];
- }
+  1 package built:
+
+- taplo-cli
