@@ -1,15 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nifi: init at 1.16.0
-Date: Mon, 11 Apr 2022 15:21:23 +0000
-Message-ID: <143878.c1095189635@nixpkgs.nixlore.dev>
-In-Reply-To: <143878@nixpkgs.nixlore.dev>
-References: <143878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv: Disallow output changes in installCheck
+Date: Sat, 16 Apr 2022 13:05:14 +0000
+Message-ID: <143862.c1100658955@nixpkgs.nixlore.dev>
+In-Reply-To: <143862@nixpkgs.nixlore.dev>
+References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878#issuecomment-1095189635
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862#issuecomment-1100658955
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Hi!
+
+The marvin-mk2 bot is now [discontinued](https://github.com/timokau/marvin-mk2/issues/34#issuecomment-1100656280). I have removed the relevant tags from this PR. If you still need someone to look at it, one option would be to ask in [this discourse thread](https://discourse.nixos.org/t/prs-ready-for-review/3032).
+
+I am posting this notice to all open PRs with the `marvin` tag. Please understand that following all of these discussions would take too much time, so I will unsubscribe from this PR unless I have already been involved in it before this message.
