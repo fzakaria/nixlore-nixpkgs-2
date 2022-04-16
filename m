@@ -1,27 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.kexec: better test if we are in a new system
-Date: Sat, 16 Apr 2022 17:30:54 +0000
-Message-ID: <168945.rc851652845@nixpkgs.nixlore.dev>
-In-Reply-To: <168945.rc851651987@nixpkgs.nixlore.dev>
-References: <168945@nixpkgs.nixlore.dev> <168945.rc851651987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.44.0 -> 0.44.1
+Date: Sat, 16 Apr 2022 17:31:44 +0000
+Message-ID: <168926.c1100714665@nixpkgs.nixlore.dev>
+In-Reply-To: <168926@nixpkgs.nixlore.dev>
+References: <168926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168945#discussion_r851652845
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168926#issuecomment-1100714665
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/kexec.nix b/nixos/tests/kexec.nix
-> @@ -18,28 +16,32 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-> [...]
->      node1.succeed('kexec --load /run/current-system/kernel --initrd /run/current-system/initrd --command-line "$(</proc/cmdline)"')
->      node1.execute("systemctl kexec >&2 &", check_return=False)
->      node1.connected = False
->      node1.connect()
->      node1.wait_for_unit("multi-user.target")
-> 
-> -    # Check the machine with kexec-boot.nix profile boots up
-> +    # Check if the machine with kexec-boot.nix profile boots up
-
-I do not really understand that comment.
+@06kellyjac can you in return review my PRs?
+- #168553 
+- #167541
