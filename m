@@ -1,27 +1,17 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: Add basic LUKS support
-Date: Sat, 16 Apr 2022 18:58:27 +0000
-Message-ID: <168554.rc851660564@nixpkgs.nixlore.dev>
-In-Reply-To: <168554.patch.1bea49d3bf33@nixpkgs.nixlore.dev>
-References: <168554@nixpkgs.nixlore.dev> <168554.patch.1bea49d3bf33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixed `dm-haiku` and `flax` builds
+Date: Sat, 16 Apr 2022 19:26:14 +0000
+Message-ID: <168545.c1100738180@nixpkgs.nixlore.dev>
+In-Reply-To: <168545@nixpkgs.nixlore.dev>
+References: <168545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168554#discussion_r851660564
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168545#issuecomment-1100738180
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-> @@ -853,6 +876,31 @@ in
-> [...]
-> +          message = "boot.initrd.luks.devices.<name>.fallbackToPassword is implied by systemd stage 1.";
-> +        }
-> +        { assertion = config.boot.initrd.systemd.enable -> all (dev: dev.preLVM) (attrValues luks.devices);
-> +          message = "boot.initrd.luks.devices.<name>.preLVM is not used by systemd stage 1.";
-> +        }
-> +        { assertion = config.boot.initrd.systemd.enable -> options.boot.initrd.luks.reusePassphrases.highestPrio == defaultPrio;
-> +          message = "boot.initrd.luks.reusePassphrases has no effect with systemd stage 1.";
-> +        }
+> SG! I don't have access to the PC with the repo in the next couple of days, so if you need it fixed sooner - feel free to clone / patch / submit yourselves, otherwise I'll add it after 19th April.
 
-Should these three be [warnings](https://nixos.org/manual/nixos/stable/index.html#sec-assertions-warnings)?
+Ok, thanks for the heads up! I say we just merge it as is then, and we can address that stuff in the future. Have fun on vacation!
