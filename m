@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Algram" <Algram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib-purple: init at 0.7.6
-Date: Fri, 15 Apr 2022 19:00:32 +0000
-Message-ID: <108181.closed.1650049232@nixpkgs.nixlore.dev>
-In-Reply-To: <108181@nixpkgs.nixlore.dev>
-References: <108181@nixpkgs.nixlore.dev>
+Subject: Re: Hyperion packaging request
+Date: Sat, 16 Apr 2022 09:27:42 +0000
+Message-ID: <108333.c1100619237@nixpkgs.nixlore.dev>
+In-Reply-To: <108333@nixpkgs.nixlore.dev>
+References: <108333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108181
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108333#issuecomment-1100619237
+X-GitHub-Login: Algram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Split7fire and @breuerfelix would you mind checking this PR here if hyperion is working for you correctly?
+
+https://github.com/NixOS/nixpkgs/pull/168897
