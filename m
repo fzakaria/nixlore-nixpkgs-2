@@ -1,16 +1,15 @@
-From: "workflow" <workflow@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins.coc-flutter: init
-Date: Fri, 15 Apr 2022 09:32:05 +0000
-Message-ID: <132019.c1099996474@nixpkgs.nixlore.dev>
+Date: Sat, 16 Apr 2022 00:28:00 +0000
+Message-ID: <132019.merged.1650068880@nixpkgs.nixlore.dev>
 In-Reply-To: <132019@nixpkgs.nixlore.dev>
 References: <132019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132019#issuecomment-1099996474
-X-GitHub-Login: workflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132019
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for catching, auto-format. Fixing and rebasing.
-Would be helpful to have a nix formatter catch this in CI :)
+Merged into master as c6f16a2de13c35f2b8e3676256d5fc288d3bbd88.
