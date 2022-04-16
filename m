@@ -1,61 +1,27 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] megacmd: autoreconfHook and enableParallelBuilding
-Date: Sat, 16 Apr 2022 17:56:04 +0000
-Message-ID: <168947.patch.b16749039a6d@nixpkgs.nixlore.dev>
-In-Reply-To: <168947@nixpkgs.nixlore.dev>
-References: <168947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.kexec: better test if we are in a new system
+Date: Sat, 16 Apr 2022 18:05:20 +0000
+Message-ID: <168945.rc851655980@nixpkgs.nixlore.dev>
+In-Reply-To: <168945.rc851651987@nixpkgs.nixlore.dev>
+References: <168945@nixpkgs.nixlore.dev> <168945.rc851651987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168947/commits/b16749039a6dc396ce43d8c3a368117b000d229c
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168945#discussion_r851655980
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5m 14s -> 1m 16s
----
- pkgs/applications/misc/megacmd/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+> diff --git a/nixos/tests/kexec.nix b/nixos/tests/kexec.nix
+> @@ -18,28 +16,32 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+> [...]
+>      node1.succeed('kexec --load /run/current-system/kernel --initrd /run/current-system/initrd --command-line "$(</proc/cmdline)"')
+>      node1.execute("systemctl kexec >&2 &", check_return=False)
+>      node1.connected = False
+>      node1.connect()
+>      node1.wait_for_unit("multi-user.target")
+> 
+> -    # Check the machine with kexec-boot.nix profile boots up
+> +    # Check if the machine with kexec-boot.nix profile boots up
 
-diff --git a/pkgs/applications/misc/megacmd/default.nix b/pkgs/applications/misc/megacmd/default.nix
-index 8ca4ec418957..698925220aaf 100644
---- a/pkgs/applications/misc/megacmd/default.nix
-+++ b/pkgs/applications/misc/megacmd/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
--, autoconf
--, automake
-+, autoreconfHook
- , c-ares
- , cryptopp
- , curl
-@@ -14,7 +13,6 @@
- , libmediainfo
- , libraw
- , libsodium
--, libtool
- , libuv
- , libzen
- , pcre-cpp
-@@ -35,7 +33,8 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ autoconf automake libtool pkg-config ];
-+  enableParallelBuilding = true;
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
-   buildInputs = [
-     c-ares
-@@ -54,10 +53,6 @@ stdenv.mkDerivation rec {
-     sqlite
-   ];
- 
--  preConfigure = ''
--    ./autogen.sh
--  '';
--
-   configureFlags = [
-     "--disable-curl-checks"
-     "--disable-examples"
+not sure whats the `regular` config is? node1? since we just bootup node2 and shut it down again if it actually works. not sure what we would be replacing
