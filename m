@@ -1,45 +1,60 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginxStable: add patch for CVE-2021-3618
-Date: Sat, 16 Apr 2022 16:22:06 +0000
-Message-ID: <168941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginxStable: add patch for CVE-2021-3618
+Date: Sat, 16 Apr 2022 16:22:07 +0000
+Message-ID: <168941.patch.6951ba02f4c7@nixpkgs.nixlore.dev>
+In-Reply-To: <168941@nixpkgs.nixlore.dev>
+References: <168941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168941/commits/6951ba02f4c7cef6cd38825ae8fc5f51be05205d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://nvd.nist.gov/vuln/detail/CVE-2021-3618
-It look like nginx only think their mail handling server is error-tolerant enough to be vulnerable to this. This makes it less tolerant in case it's an attack.
-
-The code here is mostly over a decade old, and the way the variables and functions are used don't seem to have changed much, so am comfortable applying this patch.
-
-1.21.x is not vulnerable.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168941
-base-commit: 605a59b341b5a344e42d43fb6bcb6ba062bf6b9b
+ pkgs/servers/http/nginx/generic.nix | 4 +++-
+ pkgs/servers/http/nginx/stable.nix  | 9 ++++++++-
+ 2 files changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index fa711d1dff4f..9d0737a8f32c 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -18,6 +18,7 @@
+ , sha256 ? null # when not specifying src
+ , configureFlags ? []
+ , buildInputs ? []
++, extraPatches ? []
+ , fixPatch ? p: p
+ , preConfigure ? ""
+ , postInstall ? null
+@@ -134,7 +135,8 @@ stdenv.mkDerivation {
+       url = "https://raw.githubusercontent.com/openwrt/packages/c057dfb09c7027287c7862afab965a4cd95293a3/net/nginx/patches/103-sys_nerr.patch";
+       sha256 = "0s497x6mkz947aw29wdy073k8dyjq8j99lax1a1mzpikzr4rxlmd";
+     })
+-  ] ++ mapModules "patches");
++  ] ++ mapModules "patches")
++    ++ extraPatches;
+ 
+   hardeningEnable = optional (!stdenv.isDarwin) "pie";
+ 
+diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
+index 5db7c65daa40..c219b01fbb31 100644
+--- a/pkgs/servers/http/nginx/stable.nix
++++ b/pkgs/servers/http/nginx/stable.nix
+@@ -1,6 +1,13 @@
+-{ callPackage, ... } @ args:
++{ callPackage, fetchpatch, ... } @ args:
+ 
+ callPackage ./generic.nix args {
+   version = "1.20.2";
+   sha256 = "0hjsyjzd35qyw49w210f67g678kvzinw4kg1acb0l6c2fxspd24m";
++  extraPatches = [
++    (fetchpatch {
++      name = "CVE-2021-3618.patch";
++      url = "https://github.com/nginx/nginx/commit/173f16f736c10eae46cd15dd861b04b82d91a37a.patch";
++      sha256 = "0cnxmbkp6ip61w7y1ihhnvziiwzz3p3wi2vpi5c7yaj5m964k5db";
++    })
++  ];
+ }
