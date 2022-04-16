@@ -1,30 +1,20 @@
-From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpostal: mark supported on darwin
-Date: Sat, 16 Apr 2022 12:06:05 +0000
-Message-ID: <168913.patch.9f4b7f2952d7@nixpkgs.nixlore.dev>
-In-Reply-To: <168913@nixpkgs.nixlore.dev>
-References: <168913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] xprintidle: init at 0.2.4
+Date: Sat, 16 Apr 2022 12:10:20 +0000
+Message-ID: <168914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168913/commits/9f4b7f2952d71eb2a8abd99d3d15c7e4ccd90aee
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168914
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpostal/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #165968.
 
-diff --git a/pkgs/development/libraries/libpostal/default.nix b/pkgs/development/libraries/libpostal/default.nix
-index d32cb2731a11..6b616a61d517 100644
---- a/pkgs/development/libraries/libpostal/default.nix
-+++ b/pkgs/development/libraries/libpostal/default.nix
-@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/openvenues/libpostal";
-     license = licenses.mit;
-     maintainers = [ maintainers.Thra11 ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/168914
+base-commit: 6d857c657a49ce32c72847751ef6e39d62a5e41b
