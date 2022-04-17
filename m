@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improved error message on disabling NSS modules when disabling nscd
-Date: Sat, 16 Apr 2022 20:55:40 +0000
-Message-ID: <118387.merged.1650142540@nixpkgs.nixlore.dev>
-In-Reply-To: <118387@nixpkgs.nixlore.dev>
-References: <118387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/nextcloud: add extraOptions and secretFile options
+Date: Sun, 17 Apr 2022 07:16:05 +0000
+Message-ID: <118093.c1100820582@nixpkgs.nixlore.dev>
+In-Reply-To: <118093@nixpkgs.nixlore.dev>
+References: <118093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118387
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118093#issuecomment-1100820582
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6df0dae4f9a0a96369e89913fa6e6845f54c8f0f.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
