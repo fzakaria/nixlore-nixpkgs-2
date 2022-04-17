@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] man-db: add support for zstd + fix undeclared runtime deps
-Date: Sun, 17 Apr 2022 07:16:08 +0000
-Message-ID: <121147.c1100820596@nixpkgs.nixlore.dev>
-In-Reply-To: <121147@nixpkgs.nixlore.dev>
-References: <121147@nixpkgs.nixlore.dev>
+Subject: Re: Bring the Haskell documentation back into nixpkgs
+Date: Sun, 17 Apr 2022 07:16:58 +0000
+Message-ID: <121403.c1100820747@nixpkgs.nixlore.dev>
+In-Reply-To: <121403@nixpkgs.nixlore.dev>
+References: <121403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121147#issuecomment-1100820596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121403#issuecomment-1100820747
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
