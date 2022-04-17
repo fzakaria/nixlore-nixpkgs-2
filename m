@@ -1,20 +1,24 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.nbd.server generates broken configuration
-Date: Sun, 17 Apr 2022 22:06:27 +0000
-Message-ID: <169103.c1100956712@nixpkgs.nixlore.dev>
-In-Reply-To: <169103@nixpkgs.nixlore.dev>
-References: <169103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: Installer tests for systemd stage 1
+Date: Sun, 17 Apr 2022 22:06:43 +0000
+Message-ID: <169113.rc851809119@nixpkgs.nixlore.dev>
+In-Reply-To: <169113.patch.f3f2e55e594f@nixpkgs.nixlore.dev>
+References: <169113@nixpkgs.nixlore.dev> <169113.patch.f3f2e55e594f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169103#issuecomment-1100956712
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169113#discussion_r851809119
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, the error looks like this:
+> diff --git a/nixos/modules/installer/cd-dvd/channel.nix b/nixos/modules/installer/cd-dvd/channel.nix
+> @@ -39,7 +39,8 @@ in
+>          echo "unpacking the NixOS/Nixpkgs sources..."
+>          mkdir -p /nix/var/nix/profiles/per-user/root
+>          ${config.nix.package.out}/bin/nix-env -p /nix/var/nix/profiles/per-user/root/channels \
+> -          -i ${channelSources} --quiet --option build-use-substitutes false
+> +          -i ${channelSources} --quiet --option build-use-substitutes false \
+> +          ${optionalString config.boot.initrd.systemd.enable "--option sandbox false"} # There's an issue with pivot_root
 
-```
-server # [   10.878108] nbd-server[890]: ** (process:890): WARNING **: 22:04:53.436: Could not parse config file: Config file does not contain the [generic] group!
-server # [   10.881222] nbd-server[890]: ** Message: 22:04:53.454: No configured exports; quitting.
-```
+Also commit-worthy.
