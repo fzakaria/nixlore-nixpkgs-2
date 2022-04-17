@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: allow overriding package in module
-Date: Sun, 17 Apr 2022 22:42:44 +0000
-Message-ID: <168141.rc851812103@nixpkgs.nixlore.dev>
-In-Reply-To: <168141.patch.0c0be749646c@nixpkgs.nixlore.dev>
-References: <168141@nixpkgs.nixlore.dev> <168141.patch.0c0be749646c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openboard: fix compile with poppler >= 22.01
+Date: Sun, 17 Apr 2022 22:58:27 +0000
+Message-ID: <168347.merged.1650236307@nixpkgs.nixlore.dev>
+In-Reply-To: <168347@nixpkgs.nixlore.dev>
+References: <168347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168141#discussion_r851812103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168347
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/radarr.nix b/nixos/modules/services/misc/radarr.nix
-> @@ -11,6 +11,13 @@ in
->      services.radarr = {
->        enable = mkEnableOption "Radarr";
->  
-> +      package = mkOption {
-> +        description = "Radarr package to use";
-> +        default = pkgs.radarr;
-
-```suggestion
-        default = pkgs.radarr;
-        defaultText = literalExpression "pkgs.radarr
-```
+Merged into master as 36b4622299c20344776e2a2e17fee5c197e20519.
