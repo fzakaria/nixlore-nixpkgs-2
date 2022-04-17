@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild build --flake` no longer leaves `result`
-Date: Sat, 16 Apr 2022 03:17:07 +0000
-Message-ID: <127447.c1100521440@nixpkgs.nixlore.dev>
-In-Reply-To: <127447@nixpkgs.nixlore.dev>
-References: <127447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/desktop-manager/none: add option to run XDG autostart files
+Date: Sun, 17 Apr 2022 07:15:59 +0000
+Message-ID: <127367.c1100820562@nixpkgs.nixlore.dev>
+In-Reply-To: <127367@nixpkgs.nixlore.dev>
+References: <127367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127447#issuecomment-1100521440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127367#issuecomment-1100820562
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
