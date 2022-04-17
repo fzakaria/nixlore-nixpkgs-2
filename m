@@ -1,41 +1,56 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jeepney: 0.7.1 -> 0.8.0
-Date: Sun, 17 Apr 2022 18:50:20 +0000
-Message-ID: <169094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jeepney: 0.7.1 -> 0.8.0
+Date: Sun, 17 Apr 2022 18:50:21 +0000
+Message-ID: <169094.patch.f931e6ef72b3@nixpkgs.nixlore.dev>
+In-Reply-To: <169094@nixpkgs.nixlore.dev>
+References: <169094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169094/commits/f931e6ef72b38f3c60290cde30ff9a1740eb7b9e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://gitlab.com/takluyver/jeepney/-/blob/0.8/docs/release-notes.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169094
-base-commit: 95af2245a32f8e1310ad4e3bf50b76d86ddbbc0a
+ pkgs/development/python-modules/jeepney/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jeepney/default.nix b/pkgs/development/python-modules/jeepney/default.nix
+index 3079f152e444..6ec1fb811cf0 100644
+--- a/pkgs/development/python-modules/jeepney/default.nix
++++ b/pkgs/development/python-modules/jeepney/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
++, flit-core
+ , async-timeout
+ , dbus
+ , pytest
+@@ -13,15 +14,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "jeepney";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
++
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "fa9e232dfa0c498bd0b8a3a73b8d8a31978304dcef0515adc859d4e096f96f4f";
++    sha256 = "5efe48d255973902f6badc3ce55e2aa6c5c3b3bc642059ef3a91247bcfcc5806";
+   };
+ 
++  nativeBuildInputs = [
++    flit-core
++  ];
++
+   checkInputs = [
+     async-timeout
+     dbus
