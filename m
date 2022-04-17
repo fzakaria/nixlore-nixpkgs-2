@@ -1,22 +1,17 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: allow overriding package in module
-Date: Sun, 17 Apr 2022 12:52:30 +0000
-Message-ID: <168141.rc851751943@nixpkgs.nixlore.dev>
-In-Reply-To: <168141.rc851683221@nixpkgs.nixlore.dev>
-References: <168141@nixpkgs.nixlore.dev> <168141.rc851683221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems: remove supported, replace with flakeExposed
+Date: Sun, 17 Apr 2022 13:07:08 +0000
+Message-ID: <168316.c1100872010@nixpkgs.nixlore.dev>
+In-Reply-To: <168316@nixpkgs.nixlore.dev>
+References: <168316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168141#discussion_r851751943
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168316#issuecomment-1100872010
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-> @@ -642,6 +642,8 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - `services.xserver.desktopManager.xfce` now includes Xfce's screen locker, `xfce4-screensaver`.
->  
-> +- The `radarr` service has a new option `package` to override the default package of Radarr.
+I like your idea. Platform tiers and hydra support aren't entirely relevant.
 
-removed docs in https://github.com/NixOS/nixpkgs/pull/168141/commits/07f2a0ade4878d10929bb6076589b66382d349e4
+What matters to the flake is that the platform has enough of a stdenv that the packages *might* build. Given that the list of systems is not extensible from the outside, it's better to be a bit wider here.
