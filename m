@@ -1,15 +1,16 @@
-From: "AnatolyPopov" <AnatolyPopov@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Jetbrains update script fixes
-Date: Sun, 17 Apr 2022 14:42:00 +0000
-Message-ID: <167862.c1100892760@nixpkgs.nixlore.dev>
+Date: Sun, 17 Apr 2022 15:18:57 +0000
+Message-ID: <167862.c1100898834@nixpkgs.nixlore.dev>
 In-Reply-To: <167862@nixpkgs.nixlore.dev>
 References: <167862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167862#issuecomment-1100892760
-X-GitHub-Login: AnatolyPopov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167862#issuecomment-1100898834
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And current version of script from this branch has almost exactly the same features as old Perl script.
+But it seems we all cannot read that Perl code...
+i think refactor to Python is a good choice for future changes : )
