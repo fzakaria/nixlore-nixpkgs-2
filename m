@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make epmd optionnal with Pleroma service
-Date: Sun, 17 Apr 2022 07:16:01 +0000
-Message-ID: <136405.c1100820566@nixpkgs.nixlore.dev>
-In-Reply-To: <136405@nixpkgs.nixlore.dev>
-References: <136405@nixpkgs.nixlore.dev>
+Subject: Re: Steam: Half-Life: Seg-fault
+Date: Sun, 17 Apr 2022 07:16:54 +0000
+Message-ID: <136352.c1100820722@nixpkgs.nixlore.dev>
+In-Reply-To: <136352@nixpkgs.nixlore.dev>
+References: <136352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136405#issuecomment-1100820566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136352#issuecomment-1100820722
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
