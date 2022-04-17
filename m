@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: patching out runtime variant detection, fix #114993
-Date: Sun, 24 Oct 2021 21:22:59 +0000
-Message-ID: <118490.merged.1635110579@nixpkgs.nixlore.dev>
-In-Reply-To: <118490@nixpkgs.nixlore.dev>
-References: <118490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactor julia 1.6
+Date: Sun, 17 Apr 2022 07:16:04 +0000
+Message-ID: <118483.c1100820578@nixpkgs.nixlore.dev>
+In-Reply-To: <118483@nixpkgs.nixlore.dev>
+References: <118483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118490
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118483#issuecomment-1100820578
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b23e8fc7820366e489377b5b00890f088f36a01.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
