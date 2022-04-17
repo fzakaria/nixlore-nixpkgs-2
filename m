@@ -1,13 +1,13 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: remove various packages from nativeBuildInputs
-Date: Sun, 17 Apr 2022 22:54:39 +0000
-Message-ID: <166605.rc851812981@nixpkgs.nixlore.dev>
+Date: Sun, 17 Apr 2022 23:14:00 +0000
+Message-ID: <166605.rc851814521@nixpkgs.nixlore.dev>
 In-Reply-To: <166605.rc851681525@nixpkgs.nixlore.dev>
 References: <166605@nixpkgs.nixlore.dev> <166605.rc851681525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166605#discussion_r851812981
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166605#discussion_r851814521
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  nativeBuildInputs = [ makeWrapper patchelf coreutils ];
 > +  nativeBuildInputs = [ makeWrapper patchelf ];
 
-Only on linux stdenv, not darwin.
+Darwin isn't using elf objects. So you shouldn't require it there or am I missing something?
