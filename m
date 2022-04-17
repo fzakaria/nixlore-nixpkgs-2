@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `rescursiveUpdateUntil` tries to merge non-set types
-Date: Sun, 17 Apr 2022 16:17:17 +0000
-Message-ID: <169044.c1100909208@nixpkgs.nixlore.dev>
-In-Reply-To: <169044@nixpkgs.nixlore.dev>
-References: <169044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 2.6.7 -> 3.1.0
+Date: Sun, 17 Apr 2022 16:23:37 +0000
+Message-ID: <168929.c1100910250@nixpkgs.nixlore.dev>
+In-Reply-To: <168929@nixpkgs.nixlore.dev>
+References: <168929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169044#issuecomment-1100909208
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168929#issuecomment-1100910250
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that since recently there's also [the new `lib.updateManyAttrsByPath`](https://github.com/NixOS/nixpkgs/pull/147077) which imo is often a better alternative to many of these other set updating functions. For your motivating use case that might be a better option
+@marsam Thanks!
