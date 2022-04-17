@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove various packages from nativeBuildInputs
-Date: Sat, 16 Apr 2022 23:25:49 +0000
-Message-ID: <166605.rc851681525@nixpkgs.nixlore.dev>
-In-Reply-To: <166605.patch.259fa13d5300@nixpkgs.nixlore.dev>
-References: <166605@nixpkgs.nixlore.dev> <166605.patch.259fa13d5300@nixpkgs.nixlore.dev>
+Subject: Re: Noto-fonts: switch to variable fonts
+Date: Sun, 17 Apr 2022 06:15:27 +0000
+Message-ID: <166953.c1100812824@nixpkgs.nixlore.dev>
+In-Reply-To: <166953@nixpkgs.nixlore.dev>
+References: <166953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166605#discussion_r851681525
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166953#issuecomment-1100812824
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/sane/backends/brscan5/default.nix b/pkgs/applications/graphics/sane/backends/brscan5/default.nix
-> @@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
->      tar xfv data.tar.xz
->    '';
->  
-> -  nativeBuildInputs = [ makeWrapper patchelf coreutils ];
-> +  nativeBuildInputs = [ makeWrapper patchelf ];
-
-Isn't patchelf also part of the stdenv?
+Alright, the status now is to wait a few days to see if Google fixes https://github.com/googlefonts/noto-fonts/issues/2315, https://github.com/googlefonts/noto-fonts/issues/2316, https://github.com/googlefonts/noto-fonts/issues/2317, and https://github.com/googlefonts/noto-fonts/issues/2326, as fixing those will simplify the packaging. Worst case I'll have to special-case exclude the buggy fonts.
