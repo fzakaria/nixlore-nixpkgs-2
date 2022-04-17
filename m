@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems: remove supported, replace with flakeExposed
-Date: Sun, 17 Apr 2022 19:15:28 +0000
-Message-ID: <168316.c1100934984@nixpkgs.nixlore.dev>
-In-Reply-To: <168316@nixpkgs.nixlore.dev>
-References: <168316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jax: 0.3.5 -> 0.3.6
+Date: Sun, 17 Apr 2022 19:33:59 +0000
+Message-ID: <168452.merged.1650224039@nixpkgs.nixlore.dev>
+In-Reply-To: <168452@nixpkgs.nixlore.dev>
+References: <168452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168316#issuecomment-1100934984
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168452
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, we got native stdenv (if I get what you mean) for a new platform recently: https://github.com/NixOS/nixpkgs/pull/168199
+Merged into master as 56d7a75ad762b35bab96d75393779643436ebf23.
