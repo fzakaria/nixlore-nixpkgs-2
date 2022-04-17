@@ -1,391 +1,370 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] systemd-initrd: networkd
-Date: Sun, 17 Apr 2022 22:10:42 +0000
-Message-ID: <169116.patch.dd392d7c7694@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] systemd-initrd: Automatically configure networking.interfaces
+Date: Sun, 17 Apr 2022 22:10:43 +0000
+Message-ID: <169116.patch.748f1329fcee@nixpkgs.nixlore.dev>
 In-Reply-To: <169116@nixpkgs.nixlore.dev>
 References: <169116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116/commits/dd392d7c7694c762812f84b4d0a3ba8157ac8a73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116/commits/748f1329fcee7db22be526677089719a5276ba30
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/udev.nix     |  11 --
- nixos/modules/system/boot/networkd.nix       | 132 +++++++++++++++----
- nixos/modules/system/boot/systemd/initrd.nix |   9 --
- nixos/tests/all-tests.nix                    |   1 +
- nixos/tests/predictable-interface-names.nix  |  39 ++++--
- nixos/tests/systemd-initrd-networkd.nix      |  45 +++++++
- 6 files changed, 184 insertions(+), 53 deletions(-)
- create mode 100644 nixos/tests/systemd-initrd-networkd.nix
+ .../tasks/network-interfaces-systemd.nix      | 302 +++++++++---------
+ nixos/tests/systemd-initrd-networkd.nix       |   7 +-
+ 2 files changed, 161 insertions(+), 148 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index d95261332419..95c2a4fc5c3e 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -16,16 +16,6 @@ let
-   '';
+diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+index b24b29c32d4a..0fcd3c10219c 100644
+--- a/nixos/modules/tasks/network-interfaces-systemd.nix
++++ b/nixos/modules/tasks/network-interfaces-systemd.nix
+@@ -28,11 +28,164 @@ let
+     # TODO: warn the user that any address configured on those interfaces will be useless
+     ++ concatMap (i: attrNames (filterAttrs (_: config: config.type != "internal") i.interfaces)) (attrValues cfg.vswitches);
  
- 
--  # networkd link files are used early by udev to set up interfaces early.
--  # This must be done in stage 1 to avoid race conditions between udev and
--  # network daemons.
--  # TODO move this into the initrd-network module when it exists
--  initrdLinkUnits = pkgs.runCommand "initrd-link-units" {} ''
--    mkdir -p $out
--    ln -s ${udev}/lib/systemd/network/*.link $out/
--    ${lib.concatMapStringsSep "\n" (file: "ln -s ${file} $out/") (lib.mapAttrsToList (n: v: "${v.unit}/${n}") (lib.filterAttrs (n: _: hasSuffix ".link" n) config.systemd.network.units))}
--  '';
--
-   extraUdevRules = pkgs.writeTextFile {
-     name = "extra-udev-rules";
-     text = cfg.extraRules;
-@@ -398,7 +388,6 @@ in
-         systemd = config.boot.initrd.systemd.package;
-         binPackages = config.boot.initrd.services.udev.binPackages ++ [ config.boot.initrd.systemd.contents."/bin".source ];
-       };
--      "/etc/systemd/network".source = initrdLinkUnits;
-     };
-     # Insert initrd rules
-     boot.initrd.services.udev.packages = [
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 05a667a09efc..e325a33a9e37 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -6,8 +6,6 @@ with lib;
- 
- let
- 
--  cfg = config.systemd.network;
--
-   check = {
- 
-     global = {
-@@ -2941,14 +2939,12 @@ let
-         + def.extraConfig;
-     };
- 
--  unitFiles = listToAttrs (map (name: {
--    name = "systemd/network/${name}";
-+  mkUnitFiles = prefix: cfg: listToAttrs (map (name: {
-+    name = "${prefix}systemd/network/${name}";
-     value.source = "${cfg.units.${name}.unit}/${name}";
-   }) (attrNames cfg.units));
--in
- 
--{
--  options = {
-+  commonOptions = {
- 
-     systemd.network.enable = mkOption {
-       default = false;
-@@ -3051,12 +3047,11 @@ in
- 
-   };
- 
--  config = mkMerge [
-+  commonConfig = config: let cfg = config.systemd.network; in mkMerge [
- 
-     # .link units are honored by udev, no matter if systemd-networkd is enabled or not.
-     {
-       systemd.network.units = mapAttrs' (n: v: nameValuePair "${n}.link" (linkToUnit n v)) cfg.links;
--      environment.etc = unitFiles;
- 
-       systemd.network.wait-online.extraArgs =
-         [ "--timeout=${toString cfg.wait-online.timeout}" ]
-@@ -3066,14 +3061,6 @@ in
- 
-     (mkIf config.systemd.network.enable {
- 
--      users.users.systemd-network.group = "systemd-network";
--
--      systemd.additionalUpstreamSystemUnits = [
--        "systemd-networkd-wait-online.service"
--        "systemd-networkd.service"
--        "systemd-networkd.socket"
--      ];
--
-       systemd.network.units = mapAttrs' (n: v: nameValuePair "${n}.netdev" (netdevToUnit n v)) cfg.netdevs
-         // mapAttrs' (n: v: nameValuePair "${n}.network" (networkToUnit n v)) cfg.networks;
- 
-@@ -3082,14 +3069,6 @@ in
-       # networkd.
-       systemd.sockets.systemd-networkd.wantedBy = [ "sockets.target" ];
- 
--      systemd.services.systemd-networkd = {
--        wantedBy = [ "multi-user.target" ];
--        aliases = [ "dbus-org.freedesktop.network1.service" ];
--        restartTriggers = map (x: x.source) (attrValues unitFiles) ++ [
--          config.environment.etc."systemd/networkd.conf".source
--        ];
--      };
--
-       systemd.services.systemd-networkd-wait-online = {
-         inherit (cfg.wait-online) enable;
-         wantedBy = [ "network-online.target" ];
-@@ -3111,8 +3090,37 @@ in
-         };
-       };
- 
-+    })
-+  ];
-+
-+  stage2Config = let
-+    cfg = config.systemd.network;
-+    unitFiles = mkUnitFiles "" cfg;
-+  in mkMerge [
-+    (commonConfig config)
-+
-+    { environment.etc = unitFiles; }
-+
-+    (mkIf config.systemd.network.enable {
-+
-+      users.users.systemd-network.group = "systemd-network";
-+
-+      systemd.additionalUpstreamSystemUnits = [
-+        "systemd-networkd-wait-online.service"
-+        "systemd-networkd.service"
-+        "systemd-networkd.socket"
-+      ];
-+
-       environment.etc."systemd/networkd.conf" = renderConfig cfg.config;
- 
-+      systemd.services.systemd-networkd = {
-+        wantedBy = [ "multi-user.target" ];
-+        restartTriggers = map (x: x.source) (attrValues unitFiles) ++ [
-+          config.environment.etc."systemd/networkd.conf".source
-+        ];
-+        aliases = [ "dbus-org.freedesktop.network1.service" ];
-+      };
-+
-       networking.iproute2 = mkIf (cfg.config.addRouteTablesToIPRoute2 && cfg.config.routeTables != { }) {
-         enable = mkDefault true;
-         rttablesExtraConfig = ''
-@@ -3123,6 +3131,80 @@ in
-       };
- 
-       services.resolved.enable = mkDefault true;
-+
-+    })
-+  ];
-+
-+  stage1Config = let
-+    cfg = config.boot.initrd.systemd.network;
-+  in mkMerge [
-+    (commonConfig config.boot.initrd)
-+
-+    {
-+      systemd.network.enable = mkDefault config.boot.initrd.network.enable;
-+      systemd.contents = mkUnitFiles "/etc/" cfg;
-+
-+      # Networkd link files are used early by udev to set up interfaces early.
-+      # This must be done in stage 1 to avoid race conditions between udev and
-+      # network daemons.
-+      systemd.network.units = lib.filterAttrs (n: _: hasSuffix ".link" n) config.systemd.network.units;
-+      systemd.storePaths = ["${config.boot.initrd.systemd.package}/lib/systemd/network/99-default.link"];
-+    }
-+
-+    (mkIf cfg.enable {
-+
-+      systemd.package = pkgs.systemdStage1Network;
-+
-+      systemd.additionalUpstreamUnits = [
-+        "systemd-networkd-wait-online.service"
-+        "systemd-networkd.service"
-+        "systemd-networkd.socket"
-+        "systemd-network-generator.service"
-+        "network-online.target"
-+        "network-pre.target"
-+        "network.target"
-+        "nss-lookup.target"
-+        "nss-user-lookup.target"
-+        "remote-fs-pre.target"
-+        "remote-fs.target"
-+      ];
-+      systemd.users.systemd-network = {};
-+      systemd.groups.systemd-network = {};
-+
-+      systemd.contents."/etc/systemd/networkd.conf" = renderConfig cfg.config;
-+
-+      systemd.services.systemd-networkd.wantedBy = [ "initrd.target" ];
-+      systemd.services.systemd-network-generator.wantedBy = [ "sysinit.target" ];
-+
-+      systemd.storePaths = [
-+        "${config.boot.initrd.systemd.package}/lib/systemd/systemd-networkd"
-+        "${config.boot.initrd.systemd.package}/lib/systemd/systemd-networkd-wait-online"
-+        "${config.boot.initrd.systemd.package}/lib/systemd/systemd-network-generator"
-+      ];
-+      kernelModules = [ "af_packet" ];
-+
-+    })
-+  ];
-+
-+in
-+
-+{
-+  options = commonOptions // {
-+    boot.initrd = commonOptions;
-+  };
-+
-+  config = mkMerge [
-+    stage2Config
-+    (mkIf config.boot.initrd.systemd.enable {
-+      assertions = [{
-+        assertion = config.boot.initrd.network.udhcpc.extraArgs == [];
-+        message = ''
-+          boot.initrd.network.udhcpc.extraArgs is not supported when
-+          boot.initrd.systemd.enable is enabled
-+        '';
-+      }];
-+
-+      boot.initrd = stage1Config;
-     })
-   ];
- }
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index e11ab5c824d2..d623eddf699f 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -72,15 +72,6 @@ let
-     "systemd-tmpfiles-setup.service"
-     "timers.target"
-     "umount.target"
--
--    # TODO: Networking
--    # "network-online.target"
--    # "network-pre.target"
--    # "network.target"
--    # "nss-lookup.target"
--    # "nss-user-lookup.target"
--    # "remote-fs-pre.target"
--    # "remote-fs.target"
-   ] ++ cfg.additionalUpstreamUnits;
- 
-   upstreamWants = [
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 0783f3bf68e2..00a637b460f5 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -677,6 +677,7 @@ in {
-   systemd-initrd-simple = handleTest ./systemd-initrd-simple.nix {};
-   systemd-initrd-swraid = handleTest ./systemd-initrd-swraid.nix {};
-   systemd-initrd-vconsole = handleTest ./systemd-initrd-vconsole.nix {};
-+  systemd-initrd-networkd = handleTest ./systemd-initrd-networkd.nix {};
-   systemd-journal = handleTest ./systemd-journal.nix {};
-   systemd-machinectl = handleTest ./systemd-machinectl.nix {};
-   systemd-networkd = handleTest ./systemd-networkd.nix {};
-diff --git a/nixos/tests/predictable-interface-names.nix b/nixos/tests/predictable-interface-names.nix
-index 684df9c39246..42183625c7c9 100644
---- a/nixos/tests/predictable-interface-names.nix
-+++ b/nixos/tests/predictable-interface-names.nix
-@@ -8,25 +8,48 @@ let
-   testCombinations = pkgs.lib.cartesianProductOfSets {
-     predictable = [true false];
-     withNetworkd = [true false];
-+    systemdStage1 = [true false];
-   };
--in pkgs.lib.listToAttrs (builtins.map ({ predictable, withNetworkd }: {
-+in pkgs.lib.listToAttrs (builtins.map ({ predictable, withNetworkd, systemdStage1 }: {
-   name = pkgs.lib.optionalString (!predictable) "un" + "predictable"
--       + pkgs.lib.optionalString withNetworkd "Networkd";
-+       + pkgs.lib.optionalString withNetworkd "Networkd"
-+       + pkgs.lib.optionalString systemdStage1 "SystemdStage1";
-   value = makeTest {
--    name = "${pkgs.lib.optionalString (!predictable) "un"}predictableInterfaceNames${pkgs.lib.optionalString withNetworkd "-with-networkd"}";
-+    name = pkgs.lib.optionalString (!predictable) "un" + "predictableInterfaceNames"
-+         + pkgs.lib.optionalString withNetworkd "-with-networkd"
-+         + pkgs.lib.optionalString systemdStage1 "-systemd-stage-1";
-     meta = {};
- 
--    nodes.machine = { lib, ... }: {
-+    nodes.machine = { lib, ... }: let
-+      script = ''
-+        ip link
-+        if ${lib.optionalString predictable "!"} ip link show eth0; then
-+          echo Success
-+        else
-+          exit 1
-+        fi
-+      '';
-+    in {
-       networking.usePredictableInterfaceNames = lib.mkForce predictable;
-       networking.useNetworkd = withNetworkd;
-       networking.dhcpcd.enable = !withNetworkd;
-       networking.useDHCP = !withNetworkd;
- 
-       # Check if predictable interface names are working in stage-1
--      boot.initrd.postDeviceCommands = ''
--        ip link
--        ip link show eth0 ${if predictable then "&&" else "||"} exit 1
--      '';
-+      boot.initrd.postDeviceCommands = script;
-+
-+      boot.initrd.systemd = lib.mkIf systemdStage1 {
-+        enable = true;
-+        initrdBin = [ pkgs.iproute2 ];
-+        services.systemd-udev-settle.wantedBy = ["initrd.target"];
-+        services.check-interfaces = {
-+          requiredBy = ["initrd.target"];
-+          after = ["systemd-udev-settle.service"];
-+          serviceConfig.Type = "oneshot";
-+          path = [ pkgs.iproute2 ];
-+          inherit script;
-+        };
-+      };
-     };
- 
-     testScript = ''
-diff --git a/nixos/tests/systemd-initrd-networkd.nix b/nixos/tests/systemd-initrd-networkd.nix
-new file mode 100644
-index 000000000000..872a8cd64b25
---- /dev/null
-+++ b/nixos/tests/systemd-initrd-networkd.nix
-@@ -0,0 +1,45 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... }: {
-+  name = "systemd-initrd-network";
-+  meta.maintainers = [ lib.maintainers.elvishjerricco ];
-+
-+  nodes = {
-+    basic = { ... }: {
-+      boot.initrd.network.enable = true;
-+
-+      boot.initrd.systemd = {
-+        enable = true;
-+        network.networks."99-eth0" = {
-+          matchConfig.Name = "eth0";
-+          DHCP = "yes";
-+        };
-+        network.wait-online.timeout = 10;
-+        # Drop the boot into emergency mode if we timeout
-+        targets.network-online.requiredBy = [ "initrd.target" ];
-+        services.systemd-networkd-wait-online.requiredBy =
-+          [ "network-online.target" ];
-+
-+          initrdBin = [ pkgs.iproute2 pkgs.iputils pkgs.gnugrep ];
-+          services.check = {
-+            requiredBy = [ "initrd.target" ];
-+            before = [ "initrd.target" ];
-+            after = [ "network-online.target" ];
-+            serviceConfig.Type = "oneshot";
-+            path = [ pkgs.iproute2 pkgs.iputils pkgs.gnugrep ];
-+            script = ''
-+              ip addr | grep 10.0.2.15 || exit 1
-+              ping -c1 10.0.2.2 || exit 1
-+            '';
++  domains = cfg.search ++ (optional (cfg.domain != null) cfg.domain);
++  genericNetwork = override:
++    let gateway = optional (cfg.defaultGateway != null && (cfg.defaultGateway.address or "") != "") cfg.defaultGateway.address
++      ++ optional (cfg.defaultGateway6 != null && (cfg.defaultGateway6.address or "") != "") cfg.defaultGateway6.address;
++        makeGateway = gateway: {
++          routeConfig = {
++            Gateway = gateway;
++            GatewayOnLink = false;
 +          };
-+      };
++        };
++    in optionalAttrs (gateway != [ ]) {
++      routes = override (map makeGateway gateway);
++    } // optionalAttrs (domains != [ ]) {
++      domains = override domains;
++    };
++
++  genericDhcpNetworks = initrd: mkIf cfg.useDHCP {
++    networks."99-ethernet-default-dhcp" = {
++      # We want to match physical ethernet interfaces as commonly
++      # found on laptops, desktops and servers, to provide an
++      # "out-of-the-box" setup that works for common cases.  This
++      # heuristic isn't perfect (it could match interfaces with
++      # custom names that _happen_ to start with en or eth), but
++      # should be good enough to make the common case easy and can
++      # be overridden on a case-by-case basis using
++      # higher-priority networks or by disabling useDHCP.
++
++      # Type=ether matches veth interfaces as well, and this is
++      # more likely to result in interfaces being configured to
++      # use DHCP when they shouldn't.
++
++      # When wait-online.anyInterface is enabled, RequiredForOnline really
++      # means "sufficient for online", so we can enable it.
++      # Otherwise, don't block the network coming online because of default networks.
++      matchConfig.Name = ["en*" "eth*"];
++      DHCP = "yes";
++      linkConfig.RequiredForOnline =
++        lib.mkDefault (if initrd
++        then config.boot.initrd.systemd.network.wait-online.anyInterface
++        else config.systemd.network.wait-online.anyInterface);
++      networkConfig.IPv6PrivacyExtensions = "kernel";
++    };
++    networks."99-wireless-client-dhcp" = {
++      # Like above, but this is much more likely to be correct.
++      matchConfig.WLANInterfaceType = "station";
++      DHCP = "yes";
++      linkConfig.RequiredForOnline =
++        lib.mkDefault config.systemd.network.wait-online.anyInterface;
++      networkConfig.IPv6PrivacyExtensions = "kernel";
++      # We also set the route metric to one more than the default
++      # of 1024, so that Ethernet is preferred if both are
++      # available.
++      dhcpV4Config.RouteMetric = 1025;
++      ipv6AcceptRAConfig.RouteMetric = 1025;
 +    };
 +  };
 +
-+  testScript = ''
-+    start_all()
-+    basic.wait_for_unit("multi-user.target")
-+    # Make sure the systemd-network user was set correctly in initrd
-+    basic.succeed("[ $(stat -c '%U,%G' /run/systemd/netif/links) = systemd-network,systemd-network ]")
-+    basic.succeed("ip addr show >&2")
-+    basic.succeed("ip route show >&2")
-+  '';
-+})
++
++  interfaceNetworks = mkMerge (forEach interfaces (i: {
++    netdevs = mkIf i.virtual ({
++      "40-${i.name}" = {
++        netdevConfig = {
++          Name = i.name;
++          Kind = i.virtualType;
++        };
++        "${i.virtualType}Config" = optionalAttrs (i.virtualOwner != null) {
++          User = i.virtualOwner;
++        };
++      };
++    });
++    networks."40-${i.name}" = mkMerge [ (genericNetwork id) {
++      name = mkDefault i.name;
++      DHCP = mkForce (dhcpStr
++        (if i.useDHCP != null then i.useDHCP else false));
++      address = forEach (interfaceIps i)
++        (ip: "${ip.address}/${toString ip.prefixLength}");
++      routes = forEach (interfaceRoutes i)
++        (route: {
++          # Most of these route options have not been tested.
++          # Please fix or report any mistakes you may find.
++          routeConfig =
++            optionalAttrs (route.address != null && route.prefixLength != null) {
++              Destination = "${route.address}/${toString route.prefixLength}";
++            } //
++            optionalAttrs (route.options ? fastopen_no_cookie) {
++              FastOpenNoCookie = route.options.fastopen_no_cookie;
++            } //
++            optionalAttrs (route.via != null) {
++              Gateway = route.via;
++            } //
++            optionalAttrs (route.type != null) {
++              Type = route.type;
++            } //
++            optionalAttrs (route.options ? onlink) {
++              GatewayOnLink = true;
++            } //
++            optionalAttrs (route.options ? initrwnd) {
++              InitialAdvertisedReceiveWindow = route.options.initrwnd;
++            } //
++            optionalAttrs (route.options ? initcwnd) {
++              InitialCongestionWindow = route.options.initcwnd;
++            } //
++            optionalAttrs (route.options ? pref) {
++              IPv6Preference = route.options.pref;
++            } //
++            optionalAttrs (route.options ? mtu) {
++              MTUBytes = route.options.mtu;
++            } //
++            optionalAttrs (route.options ? metric) {
++              Metric = route.options.metric;
++            } //
++            optionalAttrs (route.options ? src) {
++              PreferredSource = route.options.src;
++            } //
++            optionalAttrs (route.options ? protocol) {
++              Protocol = route.options.protocol;
++            } //
++            optionalAttrs (route.options ? quickack) {
++              QuickAck = route.options.quickack;
++            } //
++            optionalAttrs (route.options ? scope) {
++              Scope = route.options.scope;
++            } //
++            optionalAttrs (route.options ? from) {
++              Source = route.options.from;
++            } //
++            optionalAttrs (route.options ? table) {
++              Table = route.options.table;
++            } //
++            optionalAttrs (route.options ? advmss) {
++              TCPAdvertisedMaximumSegmentSize = route.options.advmss;
++            } //
++            optionalAttrs (route.options ? ttl-propagate) {
++              TTLPropagate = route.options.ttl-propagate == "enabled";
++            };
++        });
++      networkConfig.IPv6PrivacyExtensions = "kernel";
++      linkConfig = optionalAttrs (i.macAddress != null) {
++        MACAddress = i.macAddress;
++      } // optionalAttrs (i.mtu != null) {
++        MTUBytes = toString i.mtu;
++      };
++    }];
++  }));
++
+ in
+ 
+ {
++  config = mkMerge [
+ 
+-  config = mkIf cfg.useNetworkd {
++  (mkIf config.boot.initrd.network.enable {
++    # Note this is if initrd.network.enable, not if
++    # initrd.systemd.network.enable. By setting the latter and not the
++    # former, the user retains full control over the configuration.
++    boot.initrd.systemd.network = mkMerge [(genericDhcpNetworks true) interfaceNetworks];
++  })
++
++  (mkIf cfg.useNetworkd {
+ 
+     assertions = [ {
+       assertion = cfg.defaultGatewayWindowSize == null;
+@@ -54,149 +207,11 @@ in
+     networking.dhcpcd.enable = mkDefault false;
+ 
+     systemd.network =
+-      let
+-        domains = cfg.search ++ (optional (cfg.domain != null) cfg.domain);
+-        genericNetwork = override:
+-          let gateway = optional (cfg.defaultGateway != null && (cfg.defaultGateway.address or "") != "") cfg.defaultGateway.address
+-            ++ optional (cfg.defaultGateway6 != null && (cfg.defaultGateway6.address or "") != "") cfg.defaultGateway6.address;
+-              makeGateway = gateway: {
+-                routeConfig = {
+-                  Gateway = gateway;
+-                  GatewayOnLink = false;
+-                };
+-              };
+-          in optionalAttrs (gateway != [ ]) {
+-            routes = override (map makeGateway gateway);
+-          } // optionalAttrs (domains != [ ]) {
+-            domains = override domains;
+-          };
+-      in mkMerge [ {
++      mkMerge [ {
+         enable = true;
+       }
+-      (mkIf cfg.useDHCP {
+-        networks."99-ethernet-default-dhcp" = lib.mkIf cfg.useDHCP {
+-          # We want to match physical ethernet interfaces as commonly
+-          # found on laptops, desktops and servers, to provide an
+-          # "out-of-the-box" setup that works for common cases.  This
+-          # heuristic isn't perfect (it could match interfaces with
+-          # custom names that _happen_ to start with en or eth), but
+-          # should be good enough to make the common case easy and can
+-          # be overridden on a case-by-case basis using
+-          # higher-priority networks or by disabling useDHCP.
+-
+-          # Type=ether matches veth interfaces as well, and this is
+-          # more likely to result in interfaces being configured to
+-          # use DHCP when they shouldn't.
+-
+-          # When wait-online.anyInterface is enabled, RequiredForOnline really
+-          # means "sufficient for online", so we can enable it.
+-          # Otherwise, don't block the network coming online because of default networks.
+-          matchConfig.Name = ["en*" "eth*"];
+-          DHCP = "yes";
+-          linkConfig.RequiredForOnline =
+-            lib.mkDefault config.systemd.network.wait-online.anyInterface;
+-          networkConfig.IPv6PrivacyExtensions = "kernel";
+-        };
+-        networks."99-wireless-client-dhcp" = lib.mkIf cfg.useDHCP {
+-          # Like above, but this is much more likely to be correct.
+-          matchConfig.WLANInterfaceType = "station";
+-          DHCP = "yes";
+-          linkConfig.RequiredForOnline =
+-            lib.mkDefault config.systemd.network.wait-online.anyInterface;
+-          networkConfig.IPv6PrivacyExtensions = "kernel";
+-          # We also set the route metric to one more than the default
+-          # of 1024, so that Ethernet is preferred if both are
+-          # available.
+-          dhcpV4Config.RouteMetric = 1025;
+-          ipv6AcceptRAConfig.RouteMetric = 1025;
+-        };
+-      })
+-      (mkMerge (forEach interfaces (i: {
+-        netdevs = mkIf i.virtual ({
+-          "40-${i.name}" = {
+-            netdevConfig = {
+-              Name = i.name;
+-              Kind = i.virtualType;
+-            };
+-            "${i.virtualType}Config" = optionalAttrs (i.virtualOwner != null) {
+-              User = i.virtualOwner;
+-            };
+-          };
+-        });
+-        networks."40-${i.name}" = mkMerge [ (genericNetwork id) {
+-          name = mkDefault i.name;
+-          DHCP = mkForce (dhcpStr
+-            (if i.useDHCP != null then i.useDHCP else false));
+-          address = forEach (interfaceIps i)
+-            (ip: "${ip.address}/${toString ip.prefixLength}");
+-          routes = forEach (interfaceRoutes i)
+-            (route: {
+-              # Most of these route options have not been tested.
+-              # Please fix or report any mistakes you may find.
+-              routeConfig =
+-                optionalAttrs (route.address != null && route.prefixLength != null) {
+-                  Destination = "${route.address}/${toString route.prefixLength}";
+-                } //
+-                optionalAttrs (route.options ? fastopen_no_cookie) {
+-                  FastOpenNoCookie = route.options.fastopen_no_cookie;
+-                } //
+-                optionalAttrs (route.via != null) {
+-                  Gateway = route.via;
+-                } //
+-                optionalAttrs (route.type != null) {
+-                  Type = route.type;
+-                } //
+-                optionalAttrs (route.options ? onlink) {
+-                  GatewayOnLink = true;
+-                } //
+-                optionalAttrs (route.options ? initrwnd) {
+-                  InitialAdvertisedReceiveWindow = route.options.initrwnd;
+-                } //
+-                optionalAttrs (route.options ? initcwnd) {
+-                  InitialCongestionWindow = route.options.initcwnd;
+-                } //
+-                optionalAttrs (route.options ? pref) {
+-                  IPv6Preference = route.options.pref;
+-                } //
+-                optionalAttrs (route.options ? mtu) {
+-                  MTUBytes = route.options.mtu;
+-                } //
+-                optionalAttrs (route.options ? metric) {
+-                  Metric = route.options.metric;
+-                } //
+-                optionalAttrs (route.options ? src) {
+-                  PreferredSource = route.options.src;
+-                } //
+-                optionalAttrs (route.options ? protocol) {
+-                  Protocol = route.options.protocol;
+-                } //
+-                optionalAttrs (route.options ? quickack) {
+-                  QuickAck = route.options.quickack;
+-                } //
+-                optionalAttrs (route.options ? scope) {
+-                  Scope = route.options.scope;
+-                } //
+-                optionalAttrs (route.options ? from) {
+-                  Source = route.options.from;
+-                } //
+-                optionalAttrs (route.options ? table) {
+-                  Table = route.options.table;
+-                } //
+-                optionalAttrs (route.options ? advmss) {
+-                  TCPAdvertisedMaximumSegmentSize = route.options.advmss;
+-                } //
+-                optionalAttrs (route.options ? ttl-propagate) {
+-                  TTLPropagate = route.options.ttl-propagate == "enabled";
+-                };
+-            });
+-          networkConfig.IPv6PrivacyExtensions = "kernel";
+-          linkConfig = optionalAttrs (i.macAddress != null) {
+-            MACAddress = i.macAddress;
+-          } // optionalAttrs (i.mtu != null) {
+-            MTUBytes = toString i.mtu;
+-          };
+-        }];
+-      })))
++      (genericDhcpNetworks false)
++      interfaceNetworks
+       (mkMerge (flip mapAttrsToList cfg.bridges (name: bridge: {
+         netdevs."40-${name}" = {
+           netdevConfig = {
+@@ -437,6 +452,7 @@ in
+               bindsTo = [ "systemd-networkd.service" ];
+           };
+       };
+-  };
++  })
+ 
++  ];
+ }
+diff --git a/nixos/tests/systemd-initrd-networkd.nix b/nixos/tests/systemd-initrd-networkd.nix
+index 872a8cd64b25..1656f5d5e189 100644
+--- a/nixos/tests/systemd-initrd-networkd.nix
++++ b/nixos/tests/systemd-initrd-networkd.nix
+@@ -8,12 +8,9 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+ 
+       boot.initrd.systemd = {
+         enable = true;
+-        network.networks."99-eth0" = {
+-          matchConfig.Name = "eth0";
+-          DHCP = "yes";
+-        };
++        # Enable network-online to fail the test in case of timeout
+         network.wait-online.timeout = 10;
+-        # Drop the boot into emergency mode if we timeout
++        network.wait-online.anyInterface = true;
+         targets.network-online.requiredBy = [ "initrd.target" ];
+         services.systemd-networkd-wait-online.requiredBy =
+           [ "network-online.target" ];
