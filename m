@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib389 (from 389-ds-base)
-Date: Sun, 17 Apr 2022 11:31:59 +0000
-Message-ID: <140637.closed.1650195119@nixpkgs.nixlore.dev>
-In-Reply-To: <140637@nixpkgs.nixlore.dev>
-References: <140637@nixpkgs.nixlore.dev>
+Subject: Re: pkg request: poweralertd: "UPower-powered power alerter"
+Date: Sun, 17 Apr 2022 14:07:00 +0000
+Message-ID: <140842.c1100884796@nixpkgs.nixlore.dev>
+In-Reply-To: <140842@nixpkgs.nixlore.dev>
+References: <140842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140637
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140842#issuecomment-1100884796
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/pkgs/tools/misc/poweralertd/default.nix
