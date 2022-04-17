@@ -1,19 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stdenv: Disallow output changes in installCheck
-Date: Sat, 16 Apr 2022 13:05:14 +0000
-Message-ID: <143862.c1100658955@nixpkgs.nixlore.dev>
-In-Reply-To: <143862@nixpkgs.nixlore.dev>
-References: <143862@nixpkgs.nixlore.dev>
+Subject: Re: `smesh` will fail the build with gcc-11: error: ISO C++17 does not allow dynamic exception specifications
+Date: Sun, 17 Apr 2022 08:05:15 +0000
+Message-ID: <143973.c1100827779@nixpkgs.nixlore.dev>
+In-Reply-To: <143973@nixpkgs.nixlore.dev>
+References: <143973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862#issuecomment-1100658955
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143973#issuecomment-1100827779
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi!
-
-The marvin-mk2 bot is now [discontinued](https://github.com/timokau/marvin-mk2/issues/34#issuecomment-1100656280). I have removed the relevant tags from this PR. If you still need someone to look at it, one option would be to ask in [this discourse thread](https://discourse.nixos.org/t/prs-ready-for-review/3032).
-
-I am posting this notice to all open PRs with the `marvin` tag. Please understand that following all of these discussions would take too much time, so I will unsubscribe from this PR unless I have already been involved in it before this message.
+Switching to gcc 11 again.  Fixed in 1ca464f98f.
