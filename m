@@ -1,12 +1,12 @@
 From: "Philipp Woelfel" <woelfel@ucalgary.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pdfstudio/pdfstudioviewer: 2021.1.2 -> 201.1.3
-Date: Sun, 17 Apr 2022 23:35:07 +0000
-Message-ID: <169125.patch.be923094fb06@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pdfstudio/pdfstudioviewer: 2021.1.2 -> 201.1.3
+Date: Sun, 17 Apr 2022 23:35:08 +0000
+Message-ID: <169125.patch.056df855d99a@nixpkgs.nixlore.dev>
 In-Reply-To: <169125@nixpkgs.nixlore.dev>
 References: <169125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169125/commits/be923094fb06128364c15df5da52915bd19ac439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169125/commits/056df855d99aeec113f0ffc9862424fe9de10054
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
