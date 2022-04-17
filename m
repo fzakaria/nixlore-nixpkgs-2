@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "rustfmt: actually fix the failing test"
-Date: Sun, 17 Apr 2022 07:50:23 +0000
-Message-ID: <169023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "rustfmt: actually fix the failing test"
+Date: Sun, 17 Apr 2022 07:50:24 +0000
+Message-ID: <169023.patch.9574ef6d742e@nixpkgs.nixlore.dev>
+In-Reply-To: <169023@nixpkgs.nixlore.dev>
+References: <169023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169023/commits/9574ef6d742e54ce7586796b92b3532080da8e0a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,42 @@ Content-Transfer-Encoding: 8bit
 This reverts commit 6eb00a41a0850e10e6a12021332a147dd97578a5.
 
 fixed in 1.60.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169023
-base-commit: 9a96bf85309d70a4c21b629bca0ced3876fb891e
+ .../compilers/rust/rustfmt-fix-self-tests.patch     | 13 -------------
+ pkgs/development/compilers/rust/rustfmt.nix         |  3 ---
+ 2 files changed, 16 deletions(-)
+ delete mode 100644 pkgs/development/compilers/rust/rustfmt-fix-self-tests.patch
+
+diff --git a/pkgs/development/compilers/rust/rustfmt-fix-self-tests.patch b/pkgs/development/compilers/rust/rustfmt-fix-self-tests.patch
+deleted file mode 100644
+index b60332daef44..000000000000
+--- a/pkgs/development/compilers/rust/rustfmt-fix-self-tests.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+---- a/src/tools/rustfmt/src/ignore_path.rs
+-+++ b/src/tools/rustfmt/src/ignore_path.rs
+-@@ -37,9 +37,9 @@
+-     #[nightly_only_test]
+-     #[test]
+-     fn test_ignore_path_set() {
+--        use std::path::{Path, PathBuf};
+-         use crate::config::{Config, FileName};
+-         use crate::ignore_path::IgnorePathSet;
+-+        use std::path::{Path, PathBuf};
+- 
+-         let config =
+-             Config::from_toml(r#"ignore = ["foo.rs", "bar_dir/*"]"#, Path::new("")).unwrap();
+diff --git a/pkgs/development/compilers/rust/rustfmt.nix b/pkgs/development/compilers/rust/rustfmt.nix
+index 5916b6c07fb5..2c2a14460931 100644
+--- a/pkgs/development/compilers/rust/rustfmt.nix
++++ b/pkgs/development/compilers/rust/rustfmt.nix
+@@ -21,9 +21,6 @@ rustPlatform.buildRustPackage rec {
+   CFG_RELEASE = rustPlatform.rust.rustc.version;
+   CFG_RELEASE_CHANNEL = if asNightly then "nightly" else "stable";
+ 
+-  # FIXME: seems fixed upstream, remove after the next update
+-  patches = [ ./rustfmt-fix-self-tests.patch ];
+-
+   meta = with lib; {
+     description = "A tool for formatting Rust code according to style guidelines";
+     homepage = "https://github.com/rust-lang-nursery/rustfmt";
