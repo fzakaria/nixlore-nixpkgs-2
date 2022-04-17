@@ -1,36 +1,36 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "wyndon" <wyndon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mathematica: Support specifying a version via override
-Date: Sun, 17 Apr 2022 03:04:15 +0000
-Message-ID: <167383.c1100793209@nixpkgs.nixlore.dev>
-In-Reply-To: <167383@nixpkgs.nixlore.dev>
-References: <167383@nixpkgs.nixlore.dev>
+Subject: Re: Tor never finishes bootstrapping in the systemd service
+Date: Sun, 17 Apr 2022 05:46:20 +0000
+Message-ID: <167463.c1100809446@nixpkgs.nixlore.dev>
+In-Reply-To: <167463@nixpkgs.nixlore.dev>
+References: <167463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167383#issuecomment-1100793209
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167463#issuecomment-1100809446
+X-GitHub-Login: wyndon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about we allow to specify the full version as an argument? E.g.
+Okay, I've made some tests.
+
+> alright this is a minimal config that works now @wyndon
 > 
 > ```
-> mathematica_my = mathematica.override {
->   version = "13.0.0";
-> };
-> ```
+>   services.tor = {
+>     enable = true;
+>     settings = {
+>       # socksListenAddress sets 9050 by default
+>       # SOCKSPort = [{ port = 9050; }];
+>       ControlPort = [{ port = 9051; }];
+>     };
 > 
-> It looks more straightforward to me this way.
+>     client.enable = true;
+>   };
+> ```
 
-This also proposes changes to the way we handle multiple versions. Currently, we have
+Your solution didn't work for me.
 
-```
-mathematica = ...;
-mathematica9 = ...;
-mathematica10 = ...;
-mathematica11 = ...;
-```
+So I took the configuration used by the service, used it manually with `sudo -u tor tor -f torrc`, and removed lines from the config file to see which part was causing the problem.
 
-As the user interface, we can then leave a single derivative, i.e., `mathematica`, at the top level. At the same time, the other `mathematica*` entries can be defined as derivatives with the `version` argument supplied for compatibility reasons.
-
-Behind the scenes, we may call the old definitions, e.g. `9.nix`, `10.nix` etc, for older versions.
+It turned out that, after removing `DataDirectory /var/lib/tor`, Tor worked as expected. So I simply deleted `/var/lib/tor` and restarted the systemd service, and everything was reworking. :shrug:
