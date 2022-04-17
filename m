@@ -1,15 +1,15 @@
-From: "elizagamedev" <elizagamedev@users.noreply.github.com>
+From: "arriven" <arriven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `libcap` fails to cross-compile from `gnu64` to `aarch64-multiplatform` on unstable
-Date: Sun, 17 Apr 2022 05:50:53 +0000
-Message-ID: <169010.closed.1650174653@nixpkgs.nixlore.dev>
-In-Reply-To: <169010@nixpkgs.nixlore.dev>
-References: <169010@nixpkgs.nixlore.dev>
+Subject: Re: golangci-lint does not build on darwin-x86_64 - undefined symbols
+Date: Sun, 17 Apr 2022 05:51:49 +0000
+Message-ID: <168984.c1100810020@nixpkgs.nixlore.dev>
+In-Reply-To: <168984@nixpkgs.nixlore.dev>
+References: <168984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169010
-X-GitHub-Login: elizagamedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168984#issuecomment-1100810020
+X-GitHub-Login: arriven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@zowoq I'm a bit new to nixos, is that `broken` declaration used just for the documentation purposes or it may force `nixos-rebuild` to build the derivation locally if conditions are met?
