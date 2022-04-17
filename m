@@ -1,40 +1,64 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] init ocamlPackages.xmlplaylist, init ocamlPackages.lastfm
-Date: Sun, 17 Apr 2022 15:51:35 +0000
-Message-ID: <169067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.xmlplaylist: init at 0.1.5
+Date: Sun, 17 Apr 2022 15:51:36 +0000
+Message-ID: <169067.patch.ade72174f0c4@nixpkgs.nixlore.dev>
+In-Reply-To: <169067@nixpkgs.nixlore.dev>
+References: <169067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169067/commits/ade72174f0c4539adc055f270b7e978c3d2733aa
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Part of splitting out https://github.com/NixOS/nixpkgs/pull/140777 for easier review
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169067
-base-commit: 34b15bb8350943c1652082fe58dcc99884193a0d
+ .../ocaml-modules/xmlplaylist/default.nix     | 25 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/xmlplaylist/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/xmlplaylist/default.nix b/pkgs/development/ocaml-modules/xmlplaylist/default.nix
+new file mode 100644
+index 000000000000..a30172573506
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/xmlplaylist/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, xmlm }:
++
++buildDunePackage rec {
++  pname = "xmlplaylist";
++  version = "0.1.5";
++
++  useDune2 = true;
++
++  src = fetchFromGitHub {
++    owner = "savonet";
++    repo = "ocaml-xmlplaylist";
++    rev = "v${version}";
++    sha256 = "1x5lbwkr2ip00x8vyfbl8936yy79j138vx8a16ix7g9p2j5qsfcq";
++  };
++
++  buildInputs = [ dune-configurator ];
++  propagatedBuildInputs = [ xmlm ];
++
++  meta = with lib; {
++    homepage = "https://github.com/savonet/ocaml-xmlplaylist";
++    description = "Module to parse various RSS playlist formats";
++    license = licenses.lgpl21Only;
++    maintainers = with maintainers; [ dandellion ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 17015119cd92..ec53f17382ea 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1455,6 +1455,8 @@ let
+ 
+     xmlm = callPackage ../development/ocaml-modules/xmlm { };
+ 
++    xmlplaylist = callPackage ../development/ocaml-modules/xmlplaylist { };
++
+     xml-light = callPackage ../development/ocaml-modules/xml-light { };
+ 
+     xtmpl = callPackage ../development/ocaml-modules/xtmpl { };
