@@ -1,40 +1,26 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: support stookalert component
-Date: Sun, 17 Apr 2022 17:23:39 +0000
-Message-ID: <169082.patch.f613f4648899@nixpkgs.nixlore.dev>
-In-Reply-To: <169082@nixpkgs.nixlore.dev>
-References: <169082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ffmpeg: 1.1.0 -> 1.1.3
+Date: Sun, 17 Apr 2022 17:25:47 +0000
+Message-ID: <169077.c1100919706@nixpkgs.nixlore.dev>
+In-Reply-To: <169077@nixpkgs.nixlore.dev>
+References: <169077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169082/commits/f613f4648899a0fca1455eccc7b10b20dc3557b2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169077#issuecomment-1100919706
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 169077` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 3088fd368c28..c0d991e3afce 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2518,7 +2518,8 @@
-       pymodbus
-     ]; # missing inputs: pystiebeleltron
-     "stookalert" = ps: with ps; [
--    ]; # missing inputs: stookalert
-+      stookalert
-+    ];
-     "stream" = ps: with ps; [
-       pyturbojpeg
-       aiohttp-cors
-@@ -3607,6 +3608,7 @@
-     "statistics"
-     "statsd"
-     "steamist"
-+    "stookalert"
-     "stream"
-     "stt"
-     "subaru"
+  8 packages built:
+
+- ocamlPackages.ffmpeg
+- ocamlPackages.ffmpeg-av
+- ocamlPackages.ffmpeg-avcodec
+- ocamlPackages.ffmpeg-avdevice
+- ocamlPackages.ffmpeg-avfilter
+- ocamlPackages.ffmpeg-avutil
+- ocamlPackages.ffmpeg-swresample
+- ocamlPackages.ffmpeg-swscale
