@@ -1,71 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 17 Apr 2022 17:07:37 +0000
-Message-ID: <169081.patch.ab62ad49ec68@nixpkgs.nixlore.dev>
-In-Reply-To: <169081@nixpkgs.nixlore.dev>
-References: <169081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.stookalert: init at 0.1.4
+Date: Sun, 17 Apr 2022 17:23:37 +0000
+Message-ID: <169082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169081/commits/ab62ad49ec68ce4412dc40adf348f680644a55df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169082
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 8 ++++++--
- pkgs/servers/home-assistant/tests.nix              | 1 +
- 2 files changed, 7 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 3088fd368c28..ca1fd3f5c6d4 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -382,7 +382,8 @@
-     ];
-     "climacell" = ps: with ps; [
-       pyclimacell
--    ]; # missing inputs: pytomorrowio
-+      pytomorrowio
-+    ];
-     "climate" = ps: with ps; [
-     ];
-     "cloud" = ps: with ps; [
-@@ -2696,7 +2697,8 @@
-     "tomato" = ps: with ps; [
-     ];
-     "tomorrowio" = ps: with ps; [
--    ]; # missing inputs: pytomorrowio
-+      pytomorrowio
-+    ];
-     "toon" = ps: with ps; [
-       pyturbojpeg
-       aiohttp-cors
-@@ -3191,6 +3193,7 @@
-     "canary"
-     "cast"
-     "cert_expiry"
-+    "climacell"
-     "climate"
-     "cloud"
-     "cloudflare"
-@@ -3642,6 +3645,7 @@
-     "todoist"
-     "tolo"
-     "tomato"
-+    "tomorrowio"
-     "toon"
-     "totalconnect"
-     "tplink"
-diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
-index 58bb1670e5a0..720f3bf2d3c4 100644
---- a/pkgs/servers/home-assistant/tests.nix
-+++ b/pkgs/servers/home-assistant/tests.nix
-@@ -14,6 +14,7 @@ let
-     lovelace = [ PyChromecast ];
-     nest = [ av ];
-     onboarding = [ pymetno radios rpi-bad-power ];
-+    tomorrowio = [ pyclimacell ];
-     version = [ aioaseko ];
-     voicerss = [ mutagen ];
-     yandextts = [ mutagen ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169082
+base-commit: 4de6cbc904706b35d38174f66e286dc453274471
