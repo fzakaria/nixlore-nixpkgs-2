@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc865Binary: add powerpc64le bootstrap
-Date: Sun, 17 Apr 2022 16:18:22 +0000
-Message-ID: <168213.c1100909377@nixpkgs.nixlore.dev>
-In-Reply-To: <168213@nixpkgs.nixlore.dev>
-References: <168213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems: remove supported, replace with flakeExposed
+Date: Sun, 17 Apr 2022 19:15:28 +0000
+Message-ID: <168316.c1100934984@nixpkgs.nixlore.dev>
+In-Reply-To: <168316@nixpkgs.nixlore.dev>
+References: <168316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168213#issuecomment-1100909377
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168316#issuecomment-1100934984
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How should we procede here? IUIC you'd not be able to reach this yet due to some compilation failure in `stdenv` bootstrap?
+FYI, we got native stdenv (if I get what you mean) for a new platform recently: https://github.com/NixOS/nixpkgs/pull/168199
