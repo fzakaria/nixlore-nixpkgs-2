@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ifurther" <ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-tabulate: 0.8.6 -> 0.8.7
-Date: Sun, 17 Apr 2022 16:19:33 +0000
-Message-ID: <169072.patch.da0be8f6e5fd@nixpkgs.nixlore.dev>
-In-Reply-To: <169072@nixpkgs.nixlore.dev>
-References: <169072@nixpkgs.nixlore.dev>
+Subject: Pipenv: No module named 'jnius'
+Date: Sun, 17 Apr 2022 16:26:39 +0000
+Message-ID: <169073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169072/commits/da0be8f6e5fd6c65ace972cbd42748a7e27df4ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169073
+X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-tabulate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+`Traceback (most recent call last):
+  File "/nix/store/z4sd700l05shq1z72g21w0fav2xs955d-pipenv-2022.1.8/lib/python3.9/site-packages/pipenv/vendor/platformdirs/android.py", line 83, in _android_folder
+    from jnius import autoclass  # noqa: SC200
+ModuleNotFoundError: No module named 'jnius'`
 
-diff --git a/pkgs/development/python-modules/types-tabulate/default.nix b/pkgs/development/python-modules/types-tabulate/default.nix
-index 6d7ceade85c9..1fc11aeede94 100644
---- a/pkgs/development/python-modules/types-tabulate/default.nix
-+++ b/pkgs/development/python-modules/types-tabulate/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "types-tabulate";
--  version = "0.8.6";
-+  version = "0.8.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-P037eVRJwheO1cIU7FEUwESx7t1xrQoQA7xnDwnYcQo=";
-+    hash = "sha256-Cs0ClYZuXy3i6Qc4/wvBIBdR4d0Ci9MMv6Qap6Zpkp4=";
-   };
- 
-   # Module doesn't have tests
+### Expected behavior
+The error is belong in pipenv using jnius on Android.
+
+### Notify maintainers
+
+### Metadata
+ - system: `"aarch64-linux"`
+ - host os: `Linux 3.10.84-perf-g39a29a8`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(nix-on-droid): `"home-manager-21.11, nix-on-droid-21.11, nixpkgs-21.11.337090.0a862f558d4"`
+ - nixpkgs: `/data/data/com.termux.nix/files/home/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169073
