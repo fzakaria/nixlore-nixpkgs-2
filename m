@@ -1,115 +1,91 @@
 From: "Alex Winter" <git@alexwinter.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] dab_lib: init at 20211228
-Date: Sun, 17 Apr 2022 16:52:06 +0000
-Message-ID: <169078.patch.f620a76e02ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] dsdcc: init at 1.9.3
+Date: Sun, 17 Apr 2022 16:52:07 +0000
+Message-ID: <169078.patch.f880d2d9f1a4@nixpkgs.nixlore.dev>
 In-Reply-To: <169078@nixpkgs.nixlore.dev>
 References: <169078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169078/commits/f620a76e02ceaa89d2826ed92b42814b61abe07d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169078/commits/f880d2d9f1a49d88d4d0d3211387d8de2b048827
 X-GitHub-Login: lxwntr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added dab_lib dependency to sdrangel
+Added dsdcc dependency to sdrangel
 ---
- maintainers/maintainer-list.nix               |  6 ++++
- pkgs/applications/radio/sdrangel/default.nix  |  3 ++
- .../development/libraries/dab_lib/default.nix | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 4 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/libraries/dab_lib/default.nix
+ pkgs/applications/radio/sdrangel/default.nix |  2 ++
+ pkgs/development/libraries/dsdcc/default.nix | 30 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 3 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/libraries/dsdcc/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a28165c3e298..b382c553d9a6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -536,6 +536,12 @@
-     githubId = 782180;
-     name = "Alex Vorobiev";
-   };
-+  alexwinter = {
-+    email = "git@alexwinter.net";
-+    github = "lxwntr";
-+    githubId = 50754358;
-+    name = "Alex Winter";
-+  };
-   alexeyre = {
-     email = "A.Eyre@sms.ed.ac.uk";
-     github = "alexeyre";
 diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-index dd9cb5f758bb..115a0625ad18 100644
+index 115a0625ad18..bb29efec7d24 100644
 --- a/pkgs/applications/radio/sdrangel/default.nix
 +++ b/pkgs/applications/radio/sdrangel/default.nix
-@@ -4,6 +4,7 @@
- , cm256cc
+@@ -5,6 +5,7 @@
  , cmake
  , codec2
-+, dab_lib
+ , dab_lib
++, dsdcc
  , faad2
  , fetchFromGitHub
  , fetchpatch
-@@ -67,6 +68,7 @@ mkDerivation rec {
-     boost
+@@ -69,6 +70,7 @@ mkDerivation rec {
      cm256cc
      codec2
-+    dab_lib
+     dab_lib
++    dsdcc
      faad2
      ffmpeg
      fftwFloat
-@@ -98,6 +100,7 @@ mkDerivation rec {
-   cmakeFlags = [
-     "-DDEBUG_OUTPUT=ON"
-     "-DRX_SAMPLE_24BIT=ON"
-+    "-DDAB_DIR=${dab_lib}"
-     "-DLIBSERIALDV_INCLUDE_DIR:PATH=${serialdv}/include/serialdv"
-     "-DLIMESUITE_INCLUDE_DIR:PATH=${limesuite}/include"
-     "-DLIMESUITE_LIBRARY:FILEPATH=${limesuite}/lib/libLimeSuite.so"
-diff --git a/pkgs/development/libraries/dab_lib/default.nix b/pkgs/development/libraries/dab_lib/default.nix
+diff --git a/pkgs/development/libraries/dsdcc/default.nix b/pkgs/development/libraries/dsdcc/default.nix
 new file mode 100644
-index 000000000000..5120f7cc99ec
+index 000000000000..92c957c6fe23
 --- /dev/null
-+++ b/pkgs/development/libraries/dab_lib/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/libraries/dsdcc/default.nix
+@@ -0,0 +1,30 @@
 +{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
-+, faad2, fftwFloat, zlib
++, mbelib, serialdv
 +} :
 +
-+stdenv.mkDerivation {
-+  pname = "dab_lib";
-+  version = "20211228";
++stdenv.mkDerivation rec {
++  pname = "dsdcc";
++  version = "1.9.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "JvanKatwijk";
-+    repo = "dab-cmdline";
-+    rev = "d23adb3616bb11d98a909aceecb5a3b9507a674c";
-+    sha256 = "sha256-n/mgsldgXEOLHZEL1cmsqXgFXByWoMeNXNoDWqPpipA=";
++    owner = "f4exb";
++    repo = "dsdcc";
++    rev = "v${version}";
++    sha256 = "sha256-8lO2c4fkQCaVO8IM05+Rdpo6oMxoEIObBm0y08i+/0k=";
 +  };
 +
-+  sourceRoot = "source/library/";
-+
 +  nativeBuildInputs = [ cmake pkg-config ];
-+  buildInputs = [ faad2 fftwFloat zlib ];
++  buildInputs = [ mbelib serialdv ];
++
++  cmakeFlags = [
++    "-DUSE_MBELIB=ON"
++  ];
 +
 +  meta = with lib; {
-+    description = "DAB/DAB+ decoding library";
-+    homepage = "https://github.com/JvanKatwijk/dab-cmdline";
-+    license = licenses.gpl2;
++    description = "Digital Speech Decoder (DSD) rewritten as a C++ library";
++    homepage = "https://github.com/f4exb/dsdcc";
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ alexwinter ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ce6d217dd35..553e7068ac8a 100644
+index 553e7068ac8a..6026f36010c4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3209,6 +3209,8 @@ with pkgs;
+@@ -3369,6 +3369,8 @@ with pkgs;
  
-   cucumber = callPackage ../development/tools/cucumber {};
+   dpic = callPackage ../tools/graphics/dpic { };
  
-+  dab_lib = callPackage ../development/libraries/dab_lib {};
++  dsdcc = callPackage ../development/libraries/dsdcc {};
 +
-   dabet = callPackage ../tools/misc/dabet { };
+   dstp = callPackage ../development/tools/dstp { };
  
-   dabtools = callPackage ../applications/radio/dabtools { };
+   dsvpn = callPackage ../applications/networking/dsvpn { };
