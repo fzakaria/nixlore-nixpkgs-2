@@ -1,47 +1,48 @@
-From: "Madoura" <madouura@gmail.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydron: 3.0.4 -> 3.3.5
-Date: Sun, 17 Apr 2022 21:17:10 +0000
-Message-ID: <169110.patch.d497bc834ea5@nixpkgs.nixlore.dev>
-In-Reply-To: <169110@nixpkgs.nixlore.dev>
-References: <169110@nixpkgs.nixlore.dev>
+Subject: Some packages installed with environment.systemPackages do not have their binaries in PATH
+Date: Sun, 17 Apr 2022 21:24:02 +0000
+Message-ID: <169111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169110/commits/d497bc834ea592c3adf7d6b824447c07ca8b3020
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169111
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/hydron/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+### Describe the bug
+I have included `gettext` into `environment.systemPackages`, but I cannot use it from command line, i get the error:
+```console
+$ gettext
+The program 'gettext' is not in your PATH. You can make it available in an ephemeral shell by typing:
+  nix-shell -p gettext
+```
+The same with `msgfmt`.
 
-diff --git a/pkgs/servers/hydron/default.nix b/pkgs/servers/hydron/default.nix
-index ba163a719b10..0e62848813eb 100644
---- a/pkgs/servers/hydron/default.nix
-+++ b/pkgs/servers/hydron/default.nix
-@@ -2,20 +2,18 @@
- 
- buildGoModule rec {
-   pname = "hydron";
--  version = "3.0.4";
-+  version = "3.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "bakape";
-     repo = "hydron";
-     rev = "v${version}";
--    sha256 = "BfMkKwz7ITEnAIMGUHlBH/Dn9yLjWKoqFWupPo1s2cs=";
-+    sha256 = "0c958dsw5pq9z8n1b9q9j8y6vgiqf6mmlsf77ncb7yrlilhbrz6s";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
--
--  vendorSha256 = "sha256-hvmIOCqVZTfV7EnkDUWiChynGkwTpHClMbW4LpbdAgo=";
-+  vendorSha256 = "0cc8ar8p7lgg6rj76vhfp6bzrxyn5yaqjwj8i1bn0zp6sj6zcfam";
-   proxyVendor = true;
--
-+  nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ ffmpeg ];
- 
-   meta = with lib; {
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Include `pkgs.gettext` into `environment.systemPackages`.
+2. Try to execute `gettext` from command line.
+
+### Expected behavior
+Either the installed binaries should be in `PATH`, or there should be a simple and well documented method to put them in `PATH`.
+
+### Additional context
+
+### Notify maintainers
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.111, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(alexey): `""`
+ - channels(root): `"nixos-21.11.337090.0a862f558d4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169111
