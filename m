@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PySide2 cannot use material style, import URI contains nix store path
-Date: Sat, 16 Apr 2022 03:16:55 +0000
-Message-ID: <111501.c1100521371@nixpkgs.nixlore.dev>
-In-Reply-To: <111501@nixpkgs.nixlore.dev>
-References: <111501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arm-embedded: make gcc multi-lib (arm32 + thumb)
+Date: Sun, 17 Apr 2022 07:15:47 +0000
+Message-ID: <111321.c1100820524@nixpkgs.nixlore.dev>
+In-Reply-To: <111321@nixpkgs.nixlore.dev>
+References: <111321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111501#issuecomment-1100521371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111321#issuecomment-1100820524
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
