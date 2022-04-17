@@ -1,16 +1,15 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qpwgraph: 0.2.2 -> 0.2.5
-Date: Sun, 17 Apr 2022 18:11:43 +0000
-Message-ID: <168985.c1100926293@nixpkgs.nixlore.dev>
-In-Reply-To: <168985@nixpkgs.nixlore.dev>
-References: <168985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 2.6.7 -> 2.6.8
+Date: Sun, 17 Apr 2022 18:14:48 +0000
+Message-ID: <168970.merged.1650219288@nixpkgs.nixlore.dev>
+In-Reply-To: <168970@nixpkgs.nixlore.dev>
+References: <168970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168985#issuecomment-1100926293
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168970
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer no idea who from the wider nixpkgs community could help here but since the current maintainer is from ukraine, I don't think he can review this.
-I added myself as the maintainer to help out.
+Merged into master as 705e1975d709a5b60b6b795669e965ab84cd70d9.
