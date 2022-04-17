@@ -1,56 +1,20 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: github-cli writes absoloute executable store path to gitconfig
-Date: Sun, 17 Apr 2022 22:01:08 +0000
-Message-ID: <169115@nixpkgs.nixlore.dev>
+Subject: Re: services.nbd.server generates broken configuration
+Date: Sun, 17 Apr 2022 22:06:27 +0000
+Message-ID: <169103.c1100956712@nixpkgs.nixlore.dev>
+In-Reply-To: <169103@nixpkgs.nixlore.dev>
+References: <169103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169115
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169103#issuecomment-1100956712
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Using `gh` to authenticate and pull via HTTPS installs credential helpers
-containing absoloute `/nix/store/.../bin/gh` in my `~/.gitconfig`:
-```console
-[credential "https://github.com"]
-	helper = 
-	helper = !/nix/store/0zbc2qcqiy332bd25y2cmj3mwv0gzdhv-gh-2.6.0/bin/gh auth git-credential
-[credential "https://gist.github.com"]
-	helper = 
-	helper = !/nix/store/0zbc2qcqiy332bd25y2cmj3mwv0gzdhv-gh-2.6.0/bin/gh auth git-credential
+For reference, the error looks like this:
+
 ```
-
-This will work until I garbage collect version 2.6.0.
-```console
-(set -x; readlink `which gh`)
-++ which gh
-+ readlink /run/current-system/sw/bin/gh
-/nix/store/ib0k4ghxrxrrb34wfxxwinp3rzp3z175-gh-2.7.0/bin/gh
+server # [   10.878108] nbd-server[890]: ** (process:890): WARNING **: 22:04:53.436: Could not parse config file: Config file does not contain the [generic] group!
+server # [   10.881222] nbd-server[890]: ** Message: 22:04:53.454: No configured exports; quitting.
 ```
-
-### Steps To Reproduce
-1. Run `$ gh auth login` and successfully login (via HTTPS)
-
-### Expected behavior
-Store paths must not be used, instead `PATH` lookup or perhaps some "constant"
-absoloute path should be used.
-
-### Notify maintainers
-@zowoq
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.32, NixOS, 22.05 (Quokka), 22.05pre368234.fd364d26885`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixos"`
- - channels(kn): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/169115
