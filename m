@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: Add basic LUKS support
-Date: Sun, 17 Apr 2022 21:28:44 +0000
-Message-ID: <168554.rc851805857@nixpkgs.nixlore.dev>
+Date: Sun, 17 Apr 2022 21:47:30 +0000
+Message-ID: <168554.rc851807557@nixpkgs.nixlore.dev>
 In-Reply-To: <168554.rc851660564@nixpkgs.nixlore.dev>
 References: <168554@nixpkgs.nixlore.dev> <168554.rc851660564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168554#discussion_r851805857
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168554#discussion_r851807557
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          message = "boot.initrd.luks.reusePassphrases has no effect with systemd stage 1.";
 > +        }
 
-"need" was too strong a word. I don't think we really need to worry about this concern very much in the first place TBH.
+> @andersk I'm suggesting that if a user writes `fallbackToPassword = false;` in their nixos configuration, we need that to be an error, not a warning, because it will not behave as expected.
+
+That would be a reasonable check. It is not, however, the check performed by this code. This code throws an error on `fallbackToPassword = true`.
