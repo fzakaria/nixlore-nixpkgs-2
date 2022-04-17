@@ -1,41 +1,35 @@
-From: "charlie-collard" <charlie-collard@users.noreply.github.com>
+From: "Charlie Collard" <charlie.collard@marshmallow.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.datasette-leaflet: init at 0.2.2
-Date: Sun, 17 Apr 2022 08:25:50 +0000
-Message-ID: <169025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.datasette-leaflet: add bspammer as maintainer
+Date: Sun, 17 Apr 2022 08:25:51 +0000
+Message-ID: <169025.patch.260e8a5b639d@nixpkgs.nixlore.dev>
+In-Reply-To: <169025@nixpkgs.nixlore.dev>
+References: <169025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169025/commits/260e8a5b639d7d851b91ce57d61d0d8ee7afb199
 X-GitHub-Login: charlie-collard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add the datasette-leaflet plugin, which is a dependency of several other datasette plugins.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169025
-base-commit: 04b5d464ba44d9744a4b83a22a367623fdd8e583
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2f21f2192741..94e4f1166658 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1722,6 +1722,12 @@
+     githubId = 200617;
+     name = "Ben Sima";
+   };
++  bspammer = {
++    name = "Charlie Collard";
++    email = "charliecollard0@gmail.com";
++    github = "bspammer";
++    githubId = 11244353;
++  };
+   bstrik = {
+     email = "dutchman55@gmx.com";
+     github = "bstrik";
