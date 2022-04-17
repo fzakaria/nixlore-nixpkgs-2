@@ -1,64 +1,41 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.bjack: init at 0.1.6
-Date: Sun, 17 Apr 2022 15:25:38 +0000
-Message-ID: <169063.patch.9d227c276ff4@nixpkgs.nixlore.dev>
-In-Reply-To: <169063@nixpkgs.nixlore.dev>
-References: <169063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flyctl: 0.0.316 -> 0.0.320
+Date: Sun, 17 Apr 2022 15:29:58 +0000
+Message-ID: <169064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169063/commits/9d227c276ff47118c401c87e64e21c9716b455e5
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169064
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/bjack/default.nix           | 25 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/bjack/default.nix
+flyctl: 0.0.316 -> 0.0.320
 
-diff --git a/pkgs/development/ocaml-modules/bjack/default.nix b/pkgs/development/ocaml-modules/bjack/default.nix
-new file mode 100644
-index 000000000000..fa03194bde4a
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/bjack/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, libsamplerate, libjack2 }:
-+
-+buildDunePackage rec {
-+  pname = "bjack";
-+  version = "0.1.6";
-+
-+  useDune2 = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "savonet";
-+    repo = "ocaml-bjack";
-+    rev = "v${version}";
-+    sha256 = "1gf31a8i9byp6npn0x6gydcickn6sf5dnzmqr2c1b9jn2nl7334c";
-+  };
-+
-+  buildInputs = [ dune-configurator ];
-+  propagatedBuildInputs = [ libsamplerate libjack2 ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/savonet/ocaml-bjack";
-+    description = "Blocking API for the jack audio connection kit";
-+    license = licenses.lgpl21Only;
-+    maintainers = with maintainers; [ dandellion ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 17015119cd92..d031542ff86d 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -78,6 +78,8 @@ let
- 
-     bitv = callPackage ../development/ocaml-modules/bitv { };
- 
-+    bjack = callPackage ../development/ocaml-modules/bjack { };
-+
-     bls12-381 = callPackage ../development/ocaml-modules/bls12-381 { };
-     bls12-381-gen = callPackage ../development/ocaml-modules/bls12-381/gen.nix { };
-     bls12-381-unix = callPackage ../development/ocaml-modules/bls12-381/unix.nix { };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169064
+base-commit: 34b15bb8350943c1652082fe58dcc99884193a0d
