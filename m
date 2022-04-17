@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/desktop-manager/none: add option to run XDG autostart files
-Date: Sun, 17 Apr 2022 17:27:13 +0000
-Message-ID: <127367.rc851783374@nixpkgs.nixlore.dev>
-In-Reply-To: <127367.patch.d67d4ee6a197@nixpkgs.nixlore.dev>
-References: <127367@nixpkgs.nixlore.dev> <127367.patch.d67d4ee6a197@nixpkgs.nixlore.dev>
+Date: Sun, 17 Apr 2022 18:02:24 +0000
+Message-ID: <127367.rc851786743@nixpkgs.nixlore.dev>
+In-Reply-To: <127367.rc851783374@nixpkgs.nixlore.dev>
+References: <127367@nixpkgs.nixlore.dev> <127367.rc851783374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127367#discussion_r851783374
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127367#discussion_r851786743
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          autostart files to start and work properly in your desktop
 > +          seesions. If your are using only a window manager without a
 
-```suggestion
-          sessions. If you are using only a window manager without a
-```
+Sorry @oxalica. Can you also fix those typos?
