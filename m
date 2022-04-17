@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: 3.0.3 -> 3.2.0
-Date: Sun, 17 Apr 2022 18:05:26 +0000
-Message-ID: <167940.c1100925334@nixpkgs.nixlore.dev>
-In-Reply-To: <167940@nixpkgs.nixlore.dev>
-References: <167940@nixpkgs.nixlore.dev>
+Subject: Re: golint package doesn't build
+Date: Sun, 17 Apr 2022 18:38:22 +0000
+Message-ID: <167717.closed.1650220702@nixpkgs.nixlore.dev>
+In-Reply-To: <167717@nixpkgs.nixlore.dev>
+References: <167717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167940#issuecomment-1100925334
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167717
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat #169085 should fix it. Haven't looked into why this used to work, but don't really have the time rn.
+Closed.
