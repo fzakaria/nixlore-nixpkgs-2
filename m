@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-tweaks: "Suspend when lid closed" option leaks store path in home directory
-Date: Sun, 17 Apr 2022 07:17:05 +0000
-Message-ID: <140336.c1100820780@nixpkgs.nixlore.dev>
-In-Reply-To: <140336@nixpkgs.nixlore.dev>
-References: <140336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hardware/nvidia: stricter constraints on PCI bus-id.
+Date: Sun, 17 Apr 2022 11:10:39 +0000
+Message-ID: <140539.merged.1650193839@nixpkgs.nixlore.dev>
+In-Reply-To: <140539@nixpkgs.nixlore.dev>
+References: <140539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140336#issuecomment-1100820780
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140539
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Merged into master as d5438d2b958b508da68b30ab8c9e7500d74ac8ff.
