@@ -1,39 +1,556 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lm-sensors: rename from lm_sensors to match the package's name
-Date: Sun, 17 Apr 2022 01:18:48 +0000
-Message-ID: <168998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lm-sensors: rename from lm_sensors to match the package's name
+Date: Sun, 17 Apr 2022 01:18:49 +0000
+Message-ID: <168998.patch.80a2b36c1918@nixpkgs.nixlore.dev>
+In-Reply-To: <168998@nixpkgs.nixlore.dev>
+References: <168998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168998/commits/80a2b36c19185b94f9f355568131f21d20a47283
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/168998
-base-commit: 0f0ce596d25c8865303ad8d85cb83e9712345269
+ nixos/modules/services/hardware/fancontrol.nix              | 6 +++---
+ .../misc/cubocore-packages/corestats/default.nix            | 4 ++--
+ pkgs/applications/networking/sniffers/kismet/default.nix    | 4 ++--
+ pkgs/applications/window-managers/i3/status-rust.nix        | 4 ++--
+ pkgs/desktops/gnome/extensions/extensionOverrides.nix       | 4 ++--
+ .../freon_at_UshakovVasilii_Github.yahoo.com.patch          | 2 +-
+ pkgs/desktops/lxqt/lxqt-panel/default.nix                   | 4 ++--
+ pkgs/desktops/mate/mate-sensors-applet/default.nix          | 4 ++--
+ pkgs/desktops/plasma-5/ksystemstats.nix                     | 4 ++--
+ pkgs/desktops/plasma-5/libksysguard/default.nix             | 4 ++--
+ .../panel-plugins/xfce4-hardware-monitor-plugin/default.nix | 4 ++--
+ .../xfce/panel-plugins/xfce4-sensors-plugin/default.nix     | 6 +++---
+ pkgs/development/python-modules/py3status/default.nix       | 4 ++--
+ pkgs/development/python-modules/pysensors/default.nix       | 4 ++--
+ pkgs/os-specific/linux/lm-sensors/default.nix               | 2 +-
+ pkgs/os-specific/linux/xsensors/default.nix                 | 4 ++--
+ pkgs/servers/ldap/389/default.nix                           | 4 ++--
+ pkgs/servers/monitoring/plugins/default.nix                 | 4 ++--
+ pkgs/tools/system/collectd/plugins.nix                      | 4 ++--
+ pkgs/tools/system/htop/default.nix                          | 6 +++---
+ pkgs/tools/system/inxi/default.nix                          | 4 ++--
+ pkgs/tools/system/netdata/default.nix                       | 4 ++--
+ pkgs/tools/system/psensor/default.nix                       | 4 ++--
+ pkgs/top-level/aliases.nix                                  | 1 +
+ pkgs/top-level/all-packages.nix                             | 2 +-
+ 25 files changed, 49 insertions(+), 48 deletions(-)
+
+diff --git a/nixos/modules/services/hardware/fancontrol.nix b/nixos/modules/services/hardware/fancontrol.nix
+index 861b70970b87..6507589567f8 100644
+--- a/nixos/modules/services/hardware/fancontrol.nix
++++ b/nixos/modules/services/hardware/fancontrol.nix
+@@ -13,7 +13,7 @@ in
+ 
+     config = mkOption {
+       type = types.lines;
+-      description = "Required fancontrol configuration file content. See <citerefentry><refentrytitle>pwmconfig</refentrytitle><manvolnum>8</manvolnum></citerefentry> from the lm_sensors package.";
++      description = "Required fancontrol configuration file content. See <citerefentry><refentrytitle>pwmconfig</refentrytitle><manvolnum>8</manvolnum></citerefentry> from the lm-sensors package.";
+       example = ''
+         # Configuration file generated by pwmconfig
+         INTERVAL=10
+@@ -35,11 +35,11 @@ in
+       documentation = [ "man:fancontrol(8)" ];
+       description = "software fan control";
+       wantedBy = [ "multi-user.target" ];
+-      after = [ "lm_sensors.service" ];
++      after = [ "lm-sensors.service" ];
+ 
+       serviceConfig = {
+         Restart = "on-failure";
+-        ExecStart = "${pkgs.lm_sensors}/sbin/fancontrol ${configFile}";
++        ExecStart = "${pkgs.lm-sensors}/sbin/fancontrol ${configFile}";
+       };
+     };
+   };
+diff --git a/pkgs/applications/misc/cubocore-packages/corestats/default.nix b/pkgs/applications/misc/cubocore-packages/corestats/default.nix
+index ac3f7280aa76..d2cb30f17770 100644
+--- a/pkgs/applications/misc/cubocore-packages/corestats/default.nix
++++ b/pkgs/applications/misc/cubocore-packages/corestats/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, fetchFromGitLab, qtbase, lm_sensors, cmake, ninja, libcprime, libcsys }:
++{ mkDerivation, lib, fetchFromGitLab, qtbase, lm-sensors, cmake, ninja, libcprime, libcsys }:
+ 
+ mkDerivation rec {
+   pname = "corestats";
+@@ -18,7 +18,7 @@ mkDerivation rec {
+ 
+   buildInputs = [
+     qtbase
+-    lm_sensors
++    lm-sensors
+     libcprime
+     libcsys
+   ];
+diff --git a/pkgs/applications/networking/sniffers/kismet/default.nix b/pkgs/applications/networking/sniffers/kismet/default.nix
+index ad1ee0a0b302..6a1688b8cf74 100644
+--- a/pkgs/applications/networking/sniffers/kismet/default.nix
++++ b/pkgs/applications/networking/sniffers/kismet/default.nix
+@@ -2,7 +2,7 @@
+ , sqlite, protobuf, protobufc, libusb1, libcap, binutils, elfutils
+ , withNetworkManager ? false, glib, networkmanager
+ , withPython ? false, python3
+-, withSensors ? false, lm_sensors}:
++, withSensors ? false, lm-sensors}:
+ 
+ # couldn't get python modules to build correctly,
+ # waiting for some other volunteer to fix it
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     libpcap pcre libmicrohttpd libnl zlib sqlite protobuf protobufc
+     libusb1 libcap binutils elfutils
+   ] ++ lib.optionals withNetworkManager [ networkmanager glib ]
+-    ++ lib.optional withSensors lm_sensors
++    ++ lib.optional withSensors lm-sensors
+     ++ lib.optional withPython (python3.withPackages(ps: [ ps.setuptools ps.protobuf
+                                                                   ps.numpy ps.pyserial ]));
+ 
+diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
+index 83406d33961c..f7cef759f464 100644
+--- a/pkgs/applications/window-managers/i3/status-rust.nix
++++ b/pkgs/applications/window-managers/i3/status-rust.nix
+@@ -8,7 +8,7 @@
+ , notmuch
+ , openssl
+ , ethtool
+-, lm_sensors
++, lm-sensors
+ , iw
+ , iproute2
+ }:
+@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config makeWrapper ];
+ 
+-  buildInputs = [ dbus libpulseaudio notmuch openssl lm_sensors ];
++  buildInputs = [ dbus libpulseaudio notmuch openssl lm-sensors ];
+ 
+   buildFeatures = [
+     "notmuch"
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+index b1c762a018f4..aa20db050df4 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
++++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+@@ -5,7 +5,7 @@
+ , gobject-introspection
+ , hddtemp
+ , liquidctl
+-, lm_sensors
++, lm-sensors
+ , netcat-gnu
+ , nvme-cli
+ , procps
+@@ -62,7 +62,7 @@ super: lib.trivial.pipe super [
+     patches = [
+       (substituteAll {
+         src = ./extensionOverridesPatches/freon_at_UshakovVasilii_Github.yahoo.com.patch;
+-        inherit hddtemp liquidctl lm_sensors procps smartmontools;
++        inherit hddtemp liquidctl lm-sensors procps smartmontools;
+         netcat = netcat-gnu;
+         nvmecli = nvme-cli;
+       })
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/freon_at_UshakovVasilii_Github.yahoo.com.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/freon_at_UshakovVasilii_Github.yahoo.com.patch
+index da2e940ba017..8411c79b1b08 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/freon_at_UshakovVasilii_Github.yahoo.com.patch
++++ b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/freon_at_UshakovVasilii_Github.yahoo.com.patch
+@@ -66,7 +66,7 @@ index 62fa580..c017748 100644
+      constructor() {
+          super();
+ -        let path = GLib.find_program_in_path('sensors');
+-+        let path = GLib.find_program_in_path('@lm_sensors@/bin/sensors');
+++        let path = GLib.find_program_in_path('@lm-sensors@/bin/sensors');
+          // -A: Do not show adapter -j: JSON output
+          this._argv = path ? [path, '-A', '-j'] : null;
+      }
+diff --git a/pkgs/desktops/lxqt/lxqt-panel/default.nix b/pkgs/desktops/lxqt/lxqt-panel/default.nix
+index b9b9936893fb..3199d3d633b3 100644
+--- a/pkgs/desktops/lxqt/lxqt-panel/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-panel/default.nix
+@@ -13,7 +13,7 @@
+ , libqtxdg
+ , libstatgrab
+ , libsysstat
+-, lm_sensors
++, lm-sensors
+ , lxmenu-data
+ , lxqt-build-tools
+ , lxqt-globalkeys
+@@ -56,7 +56,7 @@ mkDerivation rec {
+     libqtxdg
+     libstatgrab
+     libsysstat
+-    lm_sensors
++    lm-sensors
+     lxmenu-data
+     lxqt-globalkeys
+     menu-cache
+diff --git a/pkgs/desktops/mate/mate-sensors-applet/default.nix b/pkgs/desktops/mate/mate-sensors-applet/default.nix
+index 6faceee002e9..b6c2dfb92d02 100644
+--- a/pkgs/desktops/mate/mate-sensors-applet/default.nix
++++ b/pkgs/desktops/mate/mate-sensors-applet/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, pkg-config, gettext, itstool, gtk3, libxml2, libxslt, libatasmart, libnotify
+-, lm_sensors, mate, hicolor-icon-theme, wrapGAppsHook, mateUpdateScript }:
++, lm-sensors, mate, hicolor-icon-theme, wrapGAppsHook, mateUpdateScript }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mate-sensors-applet";
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     libxslt
+     libatasmart
+     libnotify
+-    lm_sensors
++    lm-sensors
+     mate.mate-panel
+     hicolor-icon-theme
+   ];
+diff --git a/pkgs/desktops/plasma-5/ksystemstats.nix b/pkgs/desktops/plasma-5/ksystemstats.nix
+index d5f96e42981b..62144945cf87 100644
+--- a/pkgs/desktops/plasma-5/ksystemstats.nix
++++ b/pkgs/desktops/plasma-5/ksystemstats.nix
+@@ -1,11 +1,11 @@
+ { mkDerivation, lib
+ , extra-cmake-modules
+-, libksysguard, libnl, lm_sensors, networkmanager-qt
++, libksysguard, libnl, lm-sensors, networkmanager-qt
+ }:
+ 
+ mkDerivation {
+   pname = "ksystemstats";
+   NIX_CFLAGS_COMPILE = [ "-I${lib.getBin libksysguard}/share" ];
+   nativeBuildInputs = [ extra-cmake-modules ];
+-  buildInputs = [ libksysguard libnl lm_sensors networkmanager-qt ];
++  buildInputs = [ libksysguard libnl lm-sensors networkmanager-qt ];
+ }
+diff --git a/pkgs/desktops/plasma-5/libksysguard/default.nix b/pkgs/desktops/plasma-5/libksysguard/default.nix
+index ef4e44384448..85d8a20f22fd 100644
+--- a/pkgs/desktops/plasma-5/libksysguard/default.nix
++++ b/pkgs/desktops/plasma-5/libksysguard/default.nix
+@@ -3,7 +3,7 @@
+   extra-cmake-modules,
+   kauth, kcompletion, kconfig, kconfigwidgets, kcoreaddons, ki18n, kiconthemes,
+   knewstuff, kservice, kwidgetsaddons, kwindowsystem, plasma-framework,
+-  qtbase, qtscript, qtwebengine, qtx11extras, libnl, libpcap, qtsensors, lm_sensors,
++  qtbase, qtscript, qtwebengine, qtx11extras, libnl, libpcap, qtsensors, lm-sensors,
+ }:
+ 
+ mkDerivation {
+@@ -15,7 +15,7 @@ mkDerivation {
+   buildInputs = [
+     kauth kconfig ki18n kiconthemes kwindowsystem kcompletion kconfigwidgets
+     kcoreaddons kservice kwidgetsaddons plasma-framework qtscript qtx11extras
+-    qtwebengine knewstuff libnl libpcap qtsensors lm_sensors
++    qtwebengine knewstuff libnl libpcap qtsensors lm-sensors
+   ];
+   outputs = [ "bin" "dev" "out" ];
+ }
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
+index 3f1f9c25c509..723f85b8c971 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, pkg-config, intltool, autoreconfHook, gnome2, gtkmm2,
+-  libgtop, libxfce4ui, libxfce4util, xfce4-panel, lm_sensors, xfce
++  libgtop, libxfce4ui, libxfce4util, xfce4-panel, lm-sensors, xfce
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     libxfce4ui
+     libxfce4util
+     xfce4-panel
+-    lm_sensors
++    lm-sensors
+    ];
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
+index 22b4d8c4f40f..fa33e2b29f3a 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, pkg-config, intltool, gtk3, libxfce4ui,
+-  libxfce4util, xfce4-panel, libnotify, lm_sensors, hddtemp, netcat-gnu, xfce
++  libxfce4util, xfce4-panel, libnotify, lm-sensors, hddtemp, netcat-gnu, xfce
+ }:
+ 
+ let
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     libxfce4util
+     xfce4-panel
+     libnotify
+-    lm_sensors
++    lm-sensors
+     hddtemp
+     netcat-gnu
+    ];
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     homepage = "https://docs.xfce.org/panel-plugins/xfce4-sensors-plugin";
+-    description = "A panel plug-in for different sensors using acpi, lm_sensors and hddtemp";
++    description = "A panel plug-in for different sensors using acpi, lm-sensors and hddtemp";
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ ] ++ teams.xfce.members;
+diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
+index 73bdc1258628..2e840d824771 100644
+--- a/pkgs/development/python-modules/py3status/default.nix
++++ b/pkgs/development/python-modules/py3status/default.nix
+@@ -17,7 +17,7 @@
+ , alsa-utils
+ , i3
+ , procps
+-, lm_sensors
++, lm-sensors
+ , libnotify
+ , xorg
+ }:
+@@ -43,7 +43,7 @@ buildPythonPackage rec {
+     sed -i -e "s|'amixer|'${alsa-utils}/bin/amixer|" py3status/modules/volume_status.py
+     sed -i -e "s|'i3-nagbar|'${i3}/bin/i3-nagbar|" py3status/modules/pomodoro.py
+     sed -i -e "s|'free|'${procps}/bin/free|" py3status/modules/sysdata.py
+-    sed -i -e "s|'sensors|'${lm_sensors}/bin/sensors|" py3status/modules/sysdata.py
++    sed -i -e "s|'sensors|'${lm-sensors}/bin/sensors|" py3status/modules/sysdata.py
+     sed -i -e "s|'setxkbmap|'${xorg.setxkbmap}/bin/setxkbmap|" py3status/modules/keyboard_layout.py
+     sed -i -e "s|'xset|'${xorg.xset}/bin/xset|" py3status/modules/keyboard_layout.py
+   '';
+diff --git a/pkgs/development/python-modules/pysensors/default.nix b/pkgs/development/python-modules/pysensors/default.nix
+index 8cff62b89c1f..71a50ee2f5d9 100644
+--- a/pkgs/development/python-modules/pysensors/default.nix
++++ b/pkgs/development/python-modules/pysensors/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, python, fetchFromGitHub, lm_sensors }:
++{ lib, buildPythonPackage, python, fetchFromGitHub, lm-sensors }:
+ buildPythonPackage {
+   version = "2017-07-13";
+   pname = "pysensors";
+@@ -11,7 +11,7 @@ buildPythonPackage {
+     sha256 = "1xvbxnkz55fk5fpr514263c7s7s9r8hgrw4ybfaj5a0mligmmrfm";
+   };
+ 
+-  buildInputs = [ lm_sensors ];
++  buildInputs = [ lm-sensors ];
+ 
+   # Tests are disable because they fail on `aarch64-linux`, probably
+   # due to sandboxing
+diff --git a/pkgs/os-specific/linux/lm-sensors/default.nix b/pkgs/os-specific/linux/lm-sensors/default.nix
+index c40a37940543..91de14118666 100644
+--- a/pkgs/os-specific/linux/lm-sensors/default.nix
++++ b/pkgs/os-specific/linux/lm-sensors/default.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://hwmon.wiki.kernel.org/lm_sensors";
++    homepage = "https://hwmon.wiki.kernel.org/lm-sensors";
+     changelog = "https://raw.githubusercontent.com/lm-sensors/lm-sensors/V${dashedVersion}/CHANGES";
+     description = "Tools for reading hardware sensors";
+     license = with licenses; [ lgpl21Plus gpl2Plus ];
+diff --git a/pkgs/os-specific/linux/xsensors/default.nix b/pkgs/os-specific/linux/xsensors/default.nix
+index 02ce560d8a94..e21ac752ef84 100644
+--- a/pkgs/os-specific/linux/xsensors/default.nix
++++ b/pkgs/os-specific/linux/xsensors/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, gtk2, pkg-config, lm_sensors }:
++{ stdenv, lib, fetchurl, gtk2, pkg-config, lm-sensors }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xsensors";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+   };
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+-    gtk2 lm_sensors
++    gtk2 lm-sensors
+   ];
+   patches = [
+     ./remove-unused-variables.patch
+diff --git a/pkgs/servers/ldap/389/default.nix b/pkgs/servers/ldap/389/default.nix
+index aa46426142bd..1239223b29a0 100644
+--- a/pkgs/servers/ldap/389/default.nix
++++ b/pkgs/servers/ldap/389/default.nix
+@@ -12,7 +12,7 @@
+ , icu
+ , libevent
+ , libkrb5
+-, lm_sensors
++, lm-sensors
+ , net-snmp
+ , nspr
+ , nss
+@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+     icu
+     libevent
+     libkrb5
+-    lm_sensors
++    lm-sensors
+     net-snmp
+     nspr
+     nss
+diff --git a/pkgs/servers/monitoring/plugins/default.nix b/pkgs/servers/monitoring/plugins/default.nix
+index c7823789081b..6f4a0d72675e 100644
+--- a/pkgs/servers/monitoring/plugins/default.nix
++++ b/pkgs/servers/monitoring/plugins/default.nix
+@@ -8,7 +8,7 @@
+ , coreutils
+ , gnugrep
+ , gnused
+-, lm_sensors
++, lm-sensors
+ , net-snmp
+ , openssh
+ , openssl
+@@ -30,7 +30,7 @@ let
+     coreutils
+     gnugrep
+     gnused
+-    lm_sensors
++    lm-sensors
+     net-snmp
+     procps
+   ];
+diff --git a/pkgs/tools/system/collectd/plugins.nix b/pkgs/tools/system/collectd/plugins.nix
+index 1455feb1c32f..a1114deb2c18 100644
+--- a/pkgs/tools/system/collectd/plugins.nix
++++ b/pkgs/tools/system/collectd/plugins.nix
+@@ -22,7 +22,7 @@
+ , libapparmor, libcap_ng, numactl
+ , lua
+ , lvm2
+-, lm_sensors
++, lm-sensors
+ , mongoc
+ , mosquitto
+ , net-snmp
+@@ -106,7 +106,7 @@ let
+     redis.buildInputs = [ hiredis ];
+     rrdcached.buildInputs = [ rrdtool libxml2 ];
+     rrdtool.buildInputs = [ rrdtool libxml2 ];
+-    sensors.buildInputs = lib.optionals stdenv.isLinux [ lm_sensors ];
++    sensors.buildInputs = lib.optionals stdenv.isLinux [ lm-sensors ];
+     sigrok.buildInputs = lib.optionals stdenv.isLinux [ libsigrok udev ];
+     smart.buildInputs = lib.optionals stdenv.isLinux [ libatasmart udev ];
+     snmp.buildInputs = lib.optionals stdenv.isLinux [ net-snmp ];
+diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
+index 26d10d1278da..78cb208d4a49 100644
+--- a/pkgs/tools/system/htop/default.nix
++++ b/pkgs/tools/system/htop/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchFromGitHub, stdenv, autoreconfHook
+ , ncurses
+ , IOKit
+-, sensorsSupport ? stdenv.isLinux, lm_sensors
++, sensorsSupport ? stdenv.isLinux, lm-sensors
+ , systemdSupport ? stdenv.isLinux, systemd
+ }:
+ 
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ ncurses ]
+     ++ optional stdenv.isDarwin IOKit
+-    ++ optional sensorsSupport lm_sensors
++    ++ optional sensorsSupport lm-sensors
+     ++ optional systemdSupport systemd
+   ;
+ 
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+       optionalPatch = pred: so: optionalString pred "patchelf --add-needed ${so} $out/bin/htop";
+     in
+     ''
+-      ${optionalPatch sensorsSupport "${lm_sensors}/lib/libsensors.so"}
++      ${optionalPatch sensorsSupport "${lm-sensors}/lib/libsensors.so"}
+       ${optionalPatch systemdSupport "${systemd}/lib/libsystemd.so"}
+     '';
+ 
+diff --git a/pkgs/tools/system/inxi/default.nix b/pkgs/tools/system/inxi/default.nix
+index b03a7c14a7d6..706e88518faf 100644
+--- a/pkgs/tools/system/inxi/default.nix
++++ b/pkgs/tools/system/inxi/default.nix
+@@ -2,7 +2,7 @@
+ , ps, dnsutils # dig is recommended for multiple categories
+ , withRecommends ? false # Install (almost) all recommended tools (see --recommends)
+ , withRecommendedSystemPrograms ? withRecommends, util-linuxMinimal, dmidecode
+-, file, hddtemp, iproute2, ipmitool, usbutils, kmod, lm_sensors, smartmontools
++, file, hddtemp, iproute2, ipmitool, usbutils, kmod, lm-sensors, smartmontools
+ , binutils, tree, upower, pciutils
+ , withRecommendedDisplayInformationPrograms ? withRecommends, glxinfo, xorg
+ }:
+@@ -12,7 +12,7 @@ let
+     "--prefix PATH ':' '${lib.makeBinPath programs}'";
+   recommendedSystemPrograms = lib.optionals withRecommendedSystemPrograms [
+     util-linuxMinimal dmidecode file hddtemp iproute2 ipmitool usbutils kmod
+-    lm_sensors smartmontools binutils tree upower pciutils
++    lm-sensors smartmontools binutils tree upower pciutils
+   ];
+   recommendedDisplayInformationPrograms = lib.optionals
+     withRecommendedDisplayInformationPrograms
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index d1e3065efd2a..686a64e97955 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, callPackage, fetchFromGitHub, autoreconfHook, pkg-config, makeWrapper
+ , CoreFoundation, IOKit, libossp_uuid
+ , nixosTests
+-, curl, libcap, libuuid, lm_sensors, zlib, protobuf
++, curl, libcap, libuuid, lm-sensors, zlib, protobuf
+ , withCups ? false, cups
+ , withDBengine ? true, libuv, lz4, judy
+ , withIpmi ? (!stdenv.isDarwin), freeipmi
+@@ -74,7 +74,7 @@ in stdenv.mkDerivation rec {
+ 
+   preConfigure = optionalString (!stdenv.isDarwin) ''
+     substituteInPlace collectors/python.d.plugin/python_modules/third_party/lm_sensors.py \
+-      --replace 'ctypes.util.find_library("sensors")' '"${lm_sensors.out}/lib/libsensors${stdenv.hostPlatform.extensions.sharedLibrary}"'
++      --replace 'ctypes.util.find_library("sensors")' '"${lm-sensors.out}/lib/libsensors${stdenv.hostPlatform.extensions.sharedLibrary}"'
+   '';
+ 
+   configureFlags = [
+diff --git a/pkgs/tools/system/psensor/default.nix b/pkgs/tools/system/psensor/default.nix
+index 079055bd3bae..5ea1f3cdbd6e 100644
+--- a/pkgs/tools/system/psensor/default.nix
++++ b/pkgs/tools/system/psensor/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, pkg-config, lm_sensors, libgtop, libatasmart, gtk3
++{ stdenv, lib, fetchurl, pkg-config, lm-sensors, libgtop, libatasmart, gtk3
+ , libnotify, udisks2, libXNVCtrl, wrapGAppsHook
+ }:
+ 
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config wrapGAppsHook ];
+ 
+   buildInputs = [
+-    lm_sensors libgtop libatasmart gtk3 libnotify udisks2
++    lm-sensors libgtop libatasmart gtk3 libnotify udisks2
+   ];
+ 
+   preConfigure = ''
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d90bb0cc1997..fe1aa6e6b684 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -745,6 +745,7 @@ mapAliases ({
+ 
+   linux-steam-integration = throw "linux-steam-integration has been removed, as the upstream project has been abandoned"; # Added 2020-05-22
+ 
++  lm_sensors = lm-sensors; # Added 2022-04-16
+   loadcaffe = throw "loadcaffe has been removed, as the upstream project has been abandoned"; # Added 2020-03-28
+   lobster-two = google-fonts; # Added 2021-07-22
+   love_0_7 = throw "love_0_7 was removed because it is a very old version and no longer used by any package in nixpkgs"; # Added 2022-01-15
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d9280199325..07fc7ee7e9fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22888,7 +22888,7 @@ with pkgs;
+ 
+   libsurvive = callPackage ../development/libraries/libsurvive { };
+ 
+-  lm_sensors = callPackage ../os-specific/linux/lm-sensors { };
++  lm-sensors = callPackage ../os-specific/linux/lm-sensors { };
+ 
+   lockdep = callPackage ../os-specific/linux/lockdep { };
+ 
