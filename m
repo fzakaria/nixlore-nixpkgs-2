@@ -1,41 +1,47 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydron: 3.0.4 -> 3.3.5
-Date: Sun, 17 Apr 2022 21:17:09 +0000
-Message-ID: <169110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydron: 3.0.4 -> 3.3.5
+Date: Sun, 17 Apr 2022 21:17:10 +0000
+Message-ID: <169110.patch.d497bc834ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <169110@nixpkgs.nixlore.dev>
+References: <169110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169110/commits/d497bc834ea592c3adf7d6b824447c07ca8b3020
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Version update.
-Related: #169096
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169110
-base-commit: 63f81838e2c858d8c6ca330483421ac0b62526a3
+ pkgs/servers/hydron/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/hydron/default.nix b/pkgs/servers/hydron/default.nix
+index ba163a719b10..0e62848813eb 100644
+--- a/pkgs/servers/hydron/default.nix
++++ b/pkgs/servers/hydron/default.nix
+@@ -2,20 +2,18 @@
+ 
+ buildGoModule rec {
+   pname = "hydron";
+-  version = "3.0.4";
++  version = "3.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "bakape";
+     repo = "hydron";
+     rev = "v${version}";
+-    sha256 = "BfMkKwz7ITEnAIMGUHlBH/Dn9yLjWKoqFWupPo1s2cs=";
++    sha256 = "0c958dsw5pq9z8n1b9q9j8y6vgiqf6mmlsf77ncb7yrlilhbrz6s";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  vendorSha256 = "sha256-hvmIOCqVZTfV7EnkDUWiChynGkwTpHClMbW4LpbdAgo=";
++  vendorSha256 = "0cc8ar8p7lgg6rj76vhfp6bzrxyn5yaqjwj8i1bn0zp6sj6zcfam";
+   proxyVendor = true;
+-
++  nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ ffmpeg ];
+ 
+   meta = with lib; {
