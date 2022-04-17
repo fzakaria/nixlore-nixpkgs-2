@@ -1,83 +1,54 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] systemd-initrd: Support secrets when boot loader doesn't
-Date: Sun, 17 Apr 2022 22:10:39 +0000
-Message-ID: <169116.patch.fef26d88e20c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] systemd-initrd: Fix up root directory mode
+Date: Sun, 17 Apr 2022 22:10:40 +0000
+Message-ID: <169116.patch.762b69f2ff4a@nixpkgs.nixlore.dev>
 In-Reply-To: <169116@nixpkgs.nixlore.dev>
 References: <169116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116/commits/fef26d88e20cc4045768071421bf495871506b7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116/commits/762b69f2ff4a7e843a7e9690a0bed741f229229d
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-initrd-secrets: Fix service config with systemd-stage-1
 ---
- nixos/modules/system/boot/systemd/initrd-secrets.nix | 4 ++--
- nixos/modules/virtualisation/qemu-vm.nix             | 2 ++
- nixos/tests/initrd-network-openvpn/default.nix       | 2 +-
- nixos/tests/initrd-network-ssh/default.nix           | 4 ----
- 4 files changed, 5 insertions(+), 7 deletions(-)
+ nixos/modules/system/boot/stage-1.nix        | 3 ++-
+ pkgs/build-support/kernel/make-initrd-ng.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd/initrd-secrets.nix b/nixos/modules/system/boot/systemd/initrd-secrets.nix
-index bc65880719d7..7b59c0cbe7b8 100644
---- a/nixos/modules/system/boot/systemd/initrd-secrets.nix
-+++ b/nixos/modules/system/boot/systemd/initrd-secrets.nix
-@@ -19,13 +19,13 @@
-       # drop this service, we'd mount the /run tmpfs over the secret, making it
-       # invisible in stage 2.
-       script = ''
--        for secret in $(cd /.initrd-secrets; find . -type f); do
-+        for secret in $(cd /.initrd-secrets; find . -type f -o -type l); do
-           mkdir -p "$(dirname "/$secret")"
-           cp "/.initrd-secrets/$secret" "/$secret"
-         done
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index d26ea7597c45..1229f6357523 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -445,7 +445,8 @@ let
+           ) config.boot.initrd.secrets)
+          }
+ 
+-        (cd "$tmp" && find . -print0 | sort -z | bsdtar --uid 0 --gid 0 -cnf - -T - | bsdtar --null -cf - --format=newc @-) | \
++        # mindepth 1 so that we don't change the mode of /
++        (cd "$tmp" && find . -mindepth 1 -print0 | sort -z | bsdtar --uid 0 --gid 0 -cnf - -T - | bsdtar --null -cf - --format=newc @-) | \
+           ${compressorExe} ${lib.escapeShellArgs initialRamdisk.compressorArgs} >> "$1"
        '';
  
--      unitConfig = {
-+      serviceConfig = {
-         Type = "oneshot";
-         RemainAfterExit = true;
-       };
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index a55a21a46a53..727dca36fe01 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -880,6 +880,8 @@ in
+diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
+index dc0e9b87db2a..f3cf3d59f92b 100644
+--- a/pkgs/build-support/kernel/make-initrd-ng.nix
++++ b/pkgs/build-support/kernel/make-initrd-ng.nix
+@@ -78,14 +78,14 @@ in
  
-     boot.initrd.kernelModules = optionals (cfg.useNixStoreImage && !cfg.writableStore) [ "erofs" ];
+   STRIP = if strip then "${pkgsBuildHost.binutils.targetPrefix}strip" else null;
+ }) ''
+-  mkdir ./root
++  mkdir -p ./root/var/empty
+   make-initrd-ng "$contentsPath" ./root
+   mkdir "$out"
+   (cd root && find * .[^.*] -exec touch -h -d '@1' '{}' +)
+   for PREP in $prepend; do
+     cat $PREP >> $out/initrd
+   done
+-  (cd root && find * .[^.*] -print0 | sort -z | cpio -o -H newc -R +0:+0 --reproducible --null | eval -- $compress >> "$out/initrd")
++  (cd root && find . -print0 | sort -z | cpio -o -H newc -R +0:+0 --reproducible --null | eval -- $compress >> "$out/initrd")
  
-+    boot.loader.supportsInitrdSecrets = mkIf (!cfg.useBootLoader) (mkVMOverride false);
-+
-     boot.initrd.extraUtilsCommands = lib.mkIf (cfg.useDefaultFilesystems && !config.boot.initrd.systemd.enable)
-       ''
-         # We need mke2fs in the initrd.
-diff --git a/nixos/tests/initrd-network-openvpn/default.nix b/nixos/tests/initrd-network-openvpn/default.nix
-index dbb34c28eea7..1150e2dc5b0d 100644
---- a/nixos/tests/initrd-network-openvpn/default.nix
-+++ b/nixos/tests/initrd-network-openvpn/default.nix
-@@ -26,7 +26,7 @@ import ../make-test-python.nix ({ lib, ...}:
-             enable = true;
-             openvpn = {
-               enable = true;
--              configuration = "/dev/null";
-+              configuration = builtins.toFile "initrd.ovpn" "";
-             };
-           };
-         };
-diff --git a/nixos/tests/initrd-network-ssh/default.nix b/nixos/tests/initrd-network-ssh/default.nix
-index 0ad0563b0ce1..017de6882081 100644
---- a/nixos/tests/initrd-network-ssh/default.nix
-+++ b/nixos/tests/initrd-network-ssh/default.nix
-@@ -22,10 +22,6 @@ import ../make-test-python.nix ({ lib, ... }:
-             hostKeys = [ ./ssh_host_ed25519_key ];
-           };
-         };
--        boot.initrd.extraUtilsCommands = ''
--          mkdir -p $out/secrets/etc/ssh
--          cat "${./ssh_host_ed25519_key}" > $out/secrets/etc/ssh/sh_host_ed25519_key
--        '';
-         boot.initrd.preLVMCommands = ''
-           while true; do
-             if [ -f fnord ]; then
+   if [ -n "$makeUInitrd" ]; then
+       mkimage -A "$uInitrdArch" -O linux -T ramdisk -C "$uInitrdCompression" -d "$out/initrd" $out/initrd.img
