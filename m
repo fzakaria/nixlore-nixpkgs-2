@@ -1,47 +1,41 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] popeye: 0.9.8 -> 0.10.0
-Date: Sun, 17 Apr 2022 10:07:27 +0000
-Message-ID: <169035.patch.b9121c70d830@nixpkgs.nixlore.dev>
-In-Reply-To: <169035@nixpkgs.nixlore.dev>
-References: <169035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongodb-compass: 1.31.1 -> 1.31.2
+Date: Sun, 17 Apr 2022 10:09:19 +0000
+Message-ID: <169036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169035/commits/b9121c70d830d308be69f107614c51c05ab1a7d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169036
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/popeye/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/popeye/default.nix b/pkgs/applications/networking/cluster/popeye/default.nix
-index 25fa2c4adc55..08e55ec6693f 100644
---- a/pkgs/applications/networking/cluster/popeye/default.nix
-+++ b/pkgs/applications/networking/cluster/popeye/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "popeye";
--  version = "0.9.8";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "derailed";
-     repo = "popeye";
--    sha256 = "sha256-uGy2BbZS4SGT0w9ICYPUIfFawSvIVMsEezPfPAPQU/Q=";
-+    sha256 = "sha256-iCsEYbEENDOg69wdWu9QQ8tTGxvaY2i/Hboc6XSYyEM=";
-   };
- 
-   ldflags = [
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     "-X github.com/derailed/popeye/cmd.commit=${version}"
-   ];
- 
--  vendorSha256 = "sha256-vUUDLMicop5QzZmAHi5qrc0hx8oV2xWNFHvCWioLhl8=";
-+  vendorSha256 = "sha256-aLTzhBMwQHa6twzBC3FyMsZa1vQsBDdg4MpzJWZz3n4=";
- 
-   doCheck = true;
- 
+Bump version.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169036
+base-commit: 6a289abddde4065a9e14ab0450bfab10a822e2ad
