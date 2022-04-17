@@ -1,370 +1,253 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] systemd-initrd: Automatically configure networking.interfaces
-Date: Sun, 17 Apr 2022 22:10:43 +0000
-Message-ID: <169116.patch.748f1329fcee@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] systemd-initrd: sshd
+Date: Sun, 17 Apr 2022 22:10:44 +0000
+Message-ID: <169116.patch.0698a1cf0439@nixpkgs.nixlore.dev>
 In-Reply-To: <169116@nixpkgs.nixlore.dev>
 References: <169116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116/commits/748f1329fcee7db22be526677089719a5276ba30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116/commits/0698a1cf04392a24f740b4b5e16c5bd33642b6df
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tasks/network-interfaces-systemd.nix      | 302 +++++++++---------
- nixos/tests/systemd-initrd-networkd.nix       |   7 +-
- 2 files changed, 161 insertions(+), 148 deletions(-)
+ nixos/modules/system/boot/initrd-ssh.nix    | 64 +++++++++++++---
+ nixos/tests/all-tests.nix                   |  1 +
+ nixos/tests/systemd-initrd-networkd-ssh.nix | 82 +++++++++++++++++++++
+ 3 files changed, 137 insertions(+), 10 deletions(-)
+ create mode 100644 nixos/tests/systemd-initrd-networkd-ssh.nix
 
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index b24b29c32d4a..0fcd3c10219c 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -28,11 +28,164 @@ let
-     # TODO: warn the user that any address configured on those interfaces will be useless
-     ++ concatMap (i: attrNames (filterAttrs (_: config: config.type != "internal") i.interfaces)) (attrValues cfg.vswitches);
+diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
+index 125f75d66706..60c5ff62ffff 100644
+--- a/nixos/modules/system/boot/initrd-ssh.nix
++++ b/nixos/modules/system/boot/initrd-ssh.nix
+@@ -5,6 +5,10 @@ with lib;
+ let
  
-+  domains = cfg.search ++ (optional (cfg.domain != null) cfg.domain);
-+  genericNetwork = override:
-+    let gateway = optional (cfg.defaultGateway != null && (cfg.defaultGateway.address or "") != "") cfg.defaultGateway.address
-+      ++ optional (cfg.defaultGateway6 != null && (cfg.defaultGateway6.address or "") != "") cfg.defaultGateway6.address;
-+        makeGateway = gateway: {
-+          routeConfig = {
-+            Gateway = gateway;
-+            GatewayOnLink = false;
+   cfg = config.boot.initrd.network.ssh;
++  shell = if cfg.shell == null then "/bin/ash" else cfg.shell;
++  inherit (config.programs.ssh) package;
++
++  enabled = let initrd = config.boot.initrd; in (initrd.network.enable || initrd.systemd.network.enable) && cfg.enable;
+ 
+ in
+ 
+@@ -33,8 +37,9 @@ in
+     };
+ 
+     shell = mkOption {
+-      type = types.str;
+-      default = "/bin/ash";
++      type = types.nullOr types.str;
++      default = null;
++      defaultText = ''"/bin/ash"'';
+       description = lib.mdDoc ''
+         Login shell of the remote user. Can be used to limit actions user can do.
+       '';
+@@ -119,9 +124,11 @@ in
+     sshdCfg = config.services.openssh;
+ 
+     sshdConfig = ''
++      UsePAM no
+       Port ${toString cfg.port}
+ 
+       PasswordAuthentication no
++      AuthorizedKeysFile %h/.ssh/authorized_keys %h/.ssh/authorized_keys2 /etc/ssh/authorized_keys.d/%u
+       ChallengeResponseAuthentication no
+ 
+       ${flip concatMapStrings cfg.hostKeys (path: ''
+@@ -142,7 +149,7 @@ in
+ 
+       ${cfg.extraConfig}
+     '';
+-  in mkIf (config.boot.initrd.network.enable && cfg.enable) {
++  in mkIf enabled {
+     assertions = [
+       {
+         assertion = cfg.authorizedKeys != [];
+@@ -157,14 +164,19 @@ in
+           for instructions.
+         '';
+       }
++
++      {
++        assertion = config.boot.initrd.systemd.enable -> cfg.shell == null;
++        message = "systemd stage 1 does not support boot.initrd.network.ssh.shell";
++      }
+     ];
+ 
+-    boot.initrd.extraUtilsCommands = ''
+-      copy_bin_and_libs ${pkgs.openssh}/bin/sshd
++    boot.initrd.extraUtilsCommands = mkIf (!config.boot.initrd.systemd.enable) ''
++      copy_bin_and_libs ${package}/bin/sshd
+       cp -pv ${pkgs.glibc.out}/lib/libnss_files.so.* $out/lib
+     '';
+ 
+-    boot.initrd.extraUtilsCommandsTest = ''
++    boot.initrd.extraUtilsCommandsTest = mkIf (!config.boot.initrd.systemd.enable) ''
+       # sshd requires a host key to check config, so we pass in the test's
+       tmpkey="$(mktemp initrd-ssh-testkey.XXXXXXXXXX)"
+       cp "${../../../tests/initrd-network-ssh/ssh_host_ed25519_key}" "$tmpkey"
+@@ -176,9 +188,9 @@ in
+       rm "$tmpkey"
+     '';
+ 
+-    boot.initrd.network.postCommands = ''
+-      echo '${cfg.shell}' > /etc/shells
+-      echo 'root:x:0:0:root:/root:${cfg.shell}' > /etc/passwd
++    boot.initrd.network.postCommands = mkIf (!config.boot.initrd.systemd.enable) ''
++      echo '${shell}' > /etc/shells
++      echo 'root:x:0:0:root:/root:${shell}' > /etc/passwd
+       echo 'sshd:x:1:1:sshd:/var/empty:/bin/nologin' >> /etc/passwd
+       echo 'passwd: files' > /etc/nsswitch.conf
+ 
+@@ -204,7 +216,7 @@ in
+       /bin/sshd -e
+     '';
+ 
+-    boot.initrd.postMountCommands = ''
++    boot.initrd.postMountCommands = mkIf (!config.boot.initrd.systemd.enable) ''
+       # Stop sshd cleanly before stage 2.
+       #
+       # If you want to keep it around to debug post-mount SSH issues,
+@@ -217,6 +229,38 @@ in
+ 
+     boot.initrd.secrets = listToAttrs
+       (map (path: nameValuePair (initrdKeyPath path) path) cfg.hostKeys);
++
++    # Systemd initrd stuff
++    boot.initrd.systemd = mkIf config.boot.initrd.systemd.enable {
++      users.sshd = { uid = 1; group = "sshd"; };
++      groups.sshd = { gid = 1; };
++
++      contents."/etc/ssh/authorized_keys.d/root".text =
++        concatStringsSep "\n" config.boot.initrd.network.ssh.authorizedKeys;
++      contents."/etc/ssh/sshd_config".text = sshdConfig;
++      storePaths = ["${package}/bin/sshd"];
++
++      services.sshd = {
++        description = "SSH Daemon";
++        wantedBy = ["initrd.target"];
++        after = ["network.target" "initrd-nixos-copy-secrets.service"];
++
++        # Keys from Nix store are world-readable, which sshd doesn't
++        # like. If this were a real nix store and not the initrd, we
++        # neither would nor could do this
++        preStart = flip concatMapStrings cfg.hostKeys (path: ''
++          /bin/chmod 0600 "${initrdKeyPath path}"
++        '');
++        unitConfig.DefaultDependencies = false;
++        serviceConfig = {
++          ExecStart = "${package}/bin/sshd -D -f /etc/ssh/sshd_config";
++          Type = "simple";
++          KillMode = "process";
++          Restart = "on-failure";
++        };
++      };
++    };
++
+   };
+ 
+ }
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 00a637b460f5..5771d1c3bc96 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -678,6 +678,7 @@ in {
+   systemd-initrd-swraid = handleTest ./systemd-initrd-swraid.nix {};
+   systemd-initrd-vconsole = handleTest ./systemd-initrd-vconsole.nix {};
+   systemd-initrd-networkd = handleTest ./systemd-initrd-networkd.nix {};
++  systemd-initrd-networkd-ssh = handleTest ./systemd-initrd-networkd-ssh.nix {};
+   systemd-journal = handleTest ./systemd-journal.nix {};
+   systemd-machinectl = handleTest ./systemd-machinectl.nix {};
+   systemd-networkd = handleTest ./systemd-networkd.nix {};
+diff --git a/nixos/tests/systemd-initrd-networkd-ssh.nix b/nixos/tests/systemd-initrd-networkd-ssh.nix
+new file mode 100644
+index 000000000000..943552613be9
+--- /dev/null
++++ b/nixos/tests/systemd-initrd-networkd-ssh.nix
+@@ -0,0 +1,82 @@
++import ./make-test-python.nix ({ lib, ... }: {
++  name = "systemd-initrd-network-ssh";
++  meta.maintainers = [ lib.maintainers.elvishjerricco ];
++
++  nodes = with lib; {
++    server = { config, pkgs, ... }: {
++      environment.systemPackages = [pkgs.cryptsetup];
++      boot.loader.systemd-boot.enable = true;
++      boot.loader.timeout = 0;
++      virtualisation = {
++        emptyDiskImages = [ 4096 ];
++        useBootLoader = true;
++        useEFIBoot = true;
++      };
++
++      specialisation.encrypted-root.configuration = {
++        virtualisation.bootDevice = "/dev/mapper/root";
++        boot.initrd.luks.devices = lib.mkVMOverride {
++          root.device = "/dev/vdc";
++        };
++        boot.initrd.systemd.enable = true;
++        boot.initrd.network = {
++          enable = true;
++          ssh = {
++            enable = true;
++            authorizedKeys = [ (readFile ./initrd-network-ssh/id_ed25519.pub) ];
++            port = 22;
++            # Terrible hack so it works with useBootLoader
++            hostKeys = [ { outPath = "${./initrd-network-ssh/ssh_host_ed25519_key}"; } ];
 +          };
 +        };
-+    in optionalAttrs (gateway != [ ]) {
-+      routes = override (map makeGateway gateway);
-+    } // optionalAttrs (domains != [ ]) {
-+      domains = override domains;
++      };
 +    };
 +
-+  genericDhcpNetworks = initrd: mkIf cfg.useDHCP {
-+    networks."99-ethernet-default-dhcp" = {
-+      # We want to match physical ethernet interfaces as commonly
-+      # found on laptops, desktops and servers, to provide an
-+      # "out-of-the-box" setup that works for common cases.  This
-+      # heuristic isn't perfect (it could match interfaces with
-+      # custom names that _happen_ to start with en or eth), but
-+      # should be good enough to make the common case easy and can
-+      # be overridden on a case-by-case basis using
-+      # higher-priority networks or by disabling useDHCP.
-+
-+      # Type=ether matches veth interfaces as well, and this is
-+      # more likely to result in interfaces being configured to
-+      # use DHCP when they shouldn't.
-+
-+      # When wait-online.anyInterface is enabled, RequiredForOnline really
-+      # means "sufficient for online", so we can enable it.
-+      # Otherwise, don't block the network coming online because of default networks.
-+      matchConfig.Name = ["en*" "eth*"];
-+      DHCP = "yes";
-+      linkConfig.RequiredForOnline =
-+        lib.mkDefault (if initrd
-+        then config.boot.initrd.systemd.network.wait-online.anyInterface
-+        else config.systemd.network.wait-online.anyInterface);
-+      networkConfig.IPv6PrivacyExtensions = "kernel";
-+    };
-+    networks."99-wireless-client-dhcp" = {
-+      # Like above, but this is much more likely to be correct.
-+      matchConfig.WLANInterfaceType = "station";
-+      DHCP = "yes";
-+      linkConfig.RequiredForOnline =
-+        lib.mkDefault config.systemd.network.wait-online.anyInterface;
-+      networkConfig.IPv6PrivacyExtensions = "kernel";
-+      # We also set the route metric to one more than the default
-+      # of 1024, so that Ethernet is preferred if both are
-+      # available.
-+      dhcpV4Config.RouteMetric = 1025;
-+      ipv6AcceptRAConfig.RouteMetric = 1025;
++    client = { config, ... }: {
++      environment.etc = {
++        knownHosts = {
++          text = concatStrings [
++            "server,"
++            "${
++              toString (head (splitString " " (toString
++                (elemAt (splitString "\n" config.networking.extraHosts) 2))))
++            } "
++            "${readFile ./initrd-network-ssh/ssh_host_ed25519_key.pub}"
++          ];
++        };
++        sshKey = {
++          source = ./initrd-network-ssh/id_ed25519;
++          mode = "0600";
++        };
++      };
 +    };
 +  };
 +
++  testScript = ''
++    start_all()
 +
-+  interfaceNetworks = mkMerge (forEach interfaces (i: {
-+    netdevs = mkIf i.virtual ({
-+      "40-${i.name}" = {
-+        netdevConfig = {
-+          Name = i.name;
-+          Kind = i.virtualType;
-+        };
-+        "${i.virtualType}Config" = optionalAttrs (i.virtualOwner != null) {
-+          User = i.virtualOwner;
-+        };
-+      };
-+    });
-+    networks."40-${i.name}" = mkMerge [ (genericNetwork id) {
-+      name = mkDefault i.name;
-+      DHCP = mkForce (dhcpStr
-+        (if i.useDHCP != null then i.useDHCP else false));
-+      address = forEach (interfaceIps i)
-+        (ip: "${ip.address}/${toString ip.prefixLength}");
-+      routes = forEach (interfaceRoutes i)
-+        (route: {
-+          # Most of these route options have not been tested.
-+          # Please fix or report any mistakes you may find.
-+          routeConfig =
-+            optionalAttrs (route.address != null && route.prefixLength != null) {
-+              Destination = "${route.address}/${toString route.prefixLength}";
-+            } //
-+            optionalAttrs (route.options ? fastopen_no_cookie) {
-+              FastOpenNoCookie = route.options.fastopen_no_cookie;
-+            } //
-+            optionalAttrs (route.via != null) {
-+              Gateway = route.via;
-+            } //
-+            optionalAttrs (route.type != null) {
-+              Type = route.type;
-+            } //
-+            optionalAttrs (route.options ? onlink) {
-+              GatewayOnLink = true;
-+            } //
-+            optionalAttrs (route.options ? initrwnd) {
-+              InitialAdvertisedReceiveWindow = route.options.initrwnd;
-+            } //
-+            optionalAttrs (route.options ? initcwnd) {
-+              InitialCongestionWindow = route.options.initcwnd;
-+            } //
-+            optionalAttrs (route.options ? pref) {
-+              IPv6Preference = route.options.pref;
-+            } //
-+            optionalAttrs (route.options ? mtu) {
-+              MTUBytes = route.options.mtu;
-+            } //
-+            optionalAttrs (route.options ? metric) {
-+              Metric = route.options.metric;
-+            } //
-+            optionalAttrs (route.options ? src) {
-+              PreferredSource = route.options.src;
-+            } //
-+            optionalAttrs (route.options ? protocol) {
-+              Protocol = route.options.protocol;
-+            } //
-+            optionalAttrs (route.options ? quickack) {
-+              QuickAck = route.options.quickack;
-+            } //
-+            optionalAttrs (route.options ? scope) {
-+              Scope = route.options.scope;
-+            } //
-+            optionalAttrs (route.options ? from) {
-+              Source = route.options.from;
-+            } //
-+            optionalAttrs (route.options ? table) {
-+              Table = route.options.table;
-+            } //
-+            optionalAttrs (route.options ? advmss) {
-+              TCPAdvertisedMaximumSegmentSize = route.options.advmss;
-+            } //
-+            optionalAttrs (route.options ? ttl-propagate) {
-+              TTLPropagate = route.options.ttl-propagate == "enabled";
-+            };
-+        });
-+      networkConfig.IPv6PrivacyExtensions = "kernel";
-+      linkConfig = optionalAttrs (i.macAddress != null) {
-+        MACAddress = i.macAddress;
-+      } // optionalAttrs (i.mtu != null) {
-+        MTUBytes = toString i.mtu;
-+      };
-+    }];
-+  }));
++    def ssh_is_up(_) -> bool:
++        status, _ = client.execute("nc -z server 22")
++        return status == 0
 +
- in
- 
- {
-+  config = mkMerge [
- 
--  config = mkIf cfg.useNetworkd {
-+  (mkIf config.boot.initrd.network.enable {
-+    # Note this is if initrd.network.enable, not if
-+    # initrd.systemd.network.enable. By setting the latter and not the
-+    # former, the user retains full control over the configuration.
-+    boot.initrd.systemd.network = mkMerge [(genericDhcpNetworks true) interfaceNetworks];
-+  })
++    server.wait_for_unit("multi-user.target")
++    server.succeed(
++        "echo somepass | cryptsetup luksFormat --type=luks2 /dev/vdc",
++        "bootctl set-default nixos-generation-1-specialisation-encrypted-root.conf",
++        "sync",
++    )
++    server.shutdown()
++    server.start()
 +
-+  (mkIf cfg.useNetworkd {
- 
-     assertions = [ {
-       assertion = cfg.defaultGatewayWindowSize == null;
-@@ -54,149 +207,11 @@ in
-     networking.dhcpcd.enable = mkDefault false;
- 
-     systemd.network =
--      let
--        domains = cfg.search ++ (optional (cfg.domain != null) cfg.domain);
--        genericNetwork = override:
--          let gateway = optional (cfg.defaultGateway != null && (cfg.defaultGateway.address or "") != "") cfg.defaultGateway.address
--            ++ optional (cfg.defaultGateway6 != null && (cfg.defaultGateway6.address or "") != "") cfg.defaultGateway6.address;
--              makeGateway = gateway: {
--                routeConfig = {
--                  Gateway = gateway;
--                  GatewayOnLink = false;
--                };
--              };
--          in optionalAttrs (gateway != [ ]) {
--            routes = override (map makeGateway gateway);
--          } // optionalAttrs (domains != [ ]) {
--            domains = override domains;
--          };
--      in mkMerge [ {
-+      mkMerge [ {
-         enable = true;
-       }
--      (mkIf cfg.useDHCP {
--        networks."99-ethernet-default-dhcp" = lib.mkIf cfg.useDHCP {
--          # We want to match physical ethernet interfaces as commonly
--          # found on laptops, desktops and servers, to provide an
--          # "out-of-the-box" setup that works for common cases.  This
--          # heuristic isn't perfect (it could match interfaces with
--          # custom names that _happen_ to start with en or eth), but
--          # should be good enough to make the common case easy and can
--          # be overridden on a case-by-case basis using
--          # higher-priority networks or by disabling useDHCP.
--
--          # Type=ether matches veth interfaces as well, and this is
--          # more likely to result in interfaces being configured to
--          # use DHCP when they shouldn't.
--
--          # When wait-online.anyInterface is enabled, RequiredForOnline really
--          # means "sufficient for online", so we can enable it.
--          # Otherwise, don't block the network coming online because of default networks.
--          matchConfig.Name = ["en*" "eth*"];
--          DHCP = "yes";
--          linkConfig.RequiredForOnline =
--            lib.mkDefault config.systemd.network.wait-online.anyInterface;
--          networkConfig.IPv6PrivacyExtensions = "kernel";
--        };
--        networks."99-wireless-client-dhcp" = lib.mkIf cfg.useDHCP {
--          # Like above, but this is much more likely to be correct.
--          matchConfig.WLANInterfaceType = "station";
--          DHCP = "yes";
--          linkConfig.RequiredForOnline =
--            lib.mkDefault config.systemd.network.wait-online.anyInterface;
--          networkConfig.IPv6PrivacyExtensions = "kernel";
--          # We also set the route metric to one more than the default
--          # of 1024, so that Ethernet is preferred if both are
--          # available.
--          dhcpV4Config.RouteMetric = 1025;
--          ipv6AcceptRAConfig.RouteMetric = 1025;
--        };
--      })
--      (mkMerge (forEach interfaces (i: {
--        netdevs = mkIf i.virtual ({
--          "40-${i.name}" = {
--            netdevConfig = {
--              Name = i.name;
--              Kind = i.virtualType;
--            };
--            "${i.virtualType}Config" = optionalAttrs (i.virtualOwner != null) {
--              User = i.virtualOwner;
--            };
--          };
--        });
--        networks."40-${i.name}" = mkMerge [ (genericNetwork id) {
--          name = mkDefault i.name;
--          DHCP = mkForce (dhcpStr
--            (if i.useDHCP != null then i.useDHCP else false));
--          address = forEach (interfaceIps i)
--            (ip: "${ip.address}/${toString ip.prefixLength}");
--          routes = forEach (interfaceRoutes i)
--            (route: {
--              # Most of these route options have not been tested.
--              # Please fix or report any mistakes you may find.
--              routeConfig =
--                optionalAttrs (route.address != null && route.prefixLength != null) {
--                  Destination = "${route.address}/${toString route.prefixLength}";
--                } //
--                optionalAttrs (route.options ? fastopen_no_cookie) {
--                  FastOpenNoCookie = route.options.fastopen_no_cookie;
--                } //
--                optionalAttrs (route.via != null) {
--                  Gateway = route.via;
--                } //
--                optionalAttrs (route.type != null) {
--                  Type = route.type;
--                } //
--                optionalAttrs (route.options ? onlink) {
--                  GatewayOnLink = true;
--                } //
--                optionalAttrs (route.options ? initrwnd) {
--                  InitialAdvertisedReceiveWindow = route.options.initrwnd;
--                } //
--                optionalAttrs (route.options ? initcwnd) {
--                  InitialCongestionWindow = route.options.initcwnd;
--                } //
--                optionalAttrs (route.options ? pref) {
--                  IPv6Preference = route.options.pref;
--                } //
--                optionalAttrs (route.options ? mtu) {
--                  MTUBytes = route.options.mtu;
--                } //
--                optionalAttrs (route.options ? metric) {
--                  Metric = route.options.metric;
--                } //
--                optionalAttrs (route.options ? src) {
--                  PreferredSource = route.options.src;
--                } //
--                optionalAttrs (route.options ? protocol) {
--                  Protocol = route.options.protocol;
--                } //
--                optionalAttrs (route.options ? quickack) {
--                  QuickAck = route.options.quickack;
--                } //
--                optionalAttrs (route.options ? scope) {
--                  Scope = route.options.scope;
--                } //
--                optionalAttrs (route.options ? from) {
--                  Source = route.options.from;
--                } //
--                optionalAttrs (route.options ? table) {
--                  Table = route.options.table;
--                } //
--                optionalAttrs (route.options ? advmss) {
--                  TCPAdvertisedMaximumSegmentSize = route.options.advmss;
--                } //
--                optionalAttrs (route.options ? ttl-propagate) {
--                  TTLPropagate = route.options.ttl-propagate == "enabled";
--                };
--            });
--          networkConfig.IPv6PrivacyExtensions = "kernel";
--          linkConfig = optionalAttrs (i.macAddress != null) {
--            MACAddress = i.macAddress;
--          } // optionalAttrs (i.mtu != null) {
--            MTUBytes = toString i.mtu;
--          };
--        }];
--      })))
-+      (genericDhcpNetworks false)
-+      interfaceNetworks
-       (mkMerge (flip mapAttrsToList cfg.bridges (name: bridge: {
-         netdevs."40-${name}" = {
-           netdevConfig = {
-@@ -437,6 +452,7 @@ in
-               bindsTo = [ "systemd-networkd.service" ];
-           };
-       };
--  };
-+  })
- 
-+  ];
- }
-diff --git a/nixos/tests/systemd-initrd-networkd.nix b/nixos/tests/systemd-initrd-networkd.nix
-index 872a8cd64b25..1656f5d5e189 100644
---- a/nixos/tests/systemd-initrd-networkd.nix
-+++ b/nixos/tests/systemd-initrd-networkd.nix
-@@ -8,12 +8,9 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
- 
-       boot.initrd.systemd = {
-         enable = true;
--        network.networks."99-eth0" = {
--          matchConfig.Name = "eth0";
--          DHCP = "yes";
--        };
-+        # Enable network-online to fail the test in case of timeout
-         network.wait-online.timeout = 10;
--        # Drop the boot into emergency mode if we timeout
-+        network.wait-online.anyInterface = true;
-         targets.network-online.requiredBy = [ "initrd.target" ];
-         services.systemd-networkd-wait-online.requiredBy =
-           [ "network-online.target" ];
++    client.wait_for_unit("network.target")
++    with client.nested("waiting for SSH server to come up"):
++        retry(ssh_is_up)
++
++    client.succeed(
++        "echo somepass | ssh -i /etc/sshKey -o UserKnownHostsFile=/etc/knownHosts server 'systemd-tty-ask-password-agent' & exit"
++    )
++
++    server.wait_for_unit("multi-user.target")
++    server.succeed("mount | grep '/dev/mapper/root on /'")
++  '';
++})
