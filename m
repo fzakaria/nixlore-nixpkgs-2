@@ -1,15 +1,27 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evolution crashes when closing the message compose window
-Date: Sun, 17 Apr 2022 04:44:24 +0000
-Message-ID: <168939.c1100802624@nixpkgs.nixlore.dev>
-In-Reply-To: <168939@nixpkgs.nixlore.dev>
-References: <168939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pathvector: init at 5.11.1
+Date: Sun, 17 Apr 2022 04:49:22 +0000
+Message-ID: <168992.rc851702356@nixpkgs.nixlore.dev>
+In-Reply-To: <168992.patch.056fd0af5e40@nixpkgs.nixlore.dev>
+References: <168992@nixpkgs.nixlore.dev> <168992.patch.056fd0af5e40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168939#issuecomment-1100802624
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168992#discussion_r851702356
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And here is the new bug: https://bugs.webkit.org/show_bug.cgi?id=239429
+> diff --git a/pkgs/tools/networking/pathvector/default.nix b/pkgs/tools/networking/pathvector/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  vendorSha256 = "sha256-R3o1L34FXbtRzJ1I2Xj4iWsiFJJWexGWYv2TmvhINe0=";
+> +
+> +  excludedPackages = [ "tests" ];
+> +
+> +  CGO_ENABLED = 0;
+> +
+> +  ldflags = [ "-X main.version=${version}" "-X main.commit=${src.rev}" "-X main.date=unknown" ];
+
+Missing -s -w
