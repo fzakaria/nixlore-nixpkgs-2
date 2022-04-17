@@ -1,41 +1,199 @@
-From: "raymens" <raymens@users.noreply.github.com>
+From: "Raymen Scholten" <raymenscholten@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Init maui desktop
-Date: Sun, 17 Apr 2022 14:22:37 +0000
-Message-ID: <169055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Another try
+Date: Sun, 17 Apr 2022 14:22:38 +0000
+Message-ID: <169055.patch.704d56ad310a@nixpkgs.nixlore.dev>
+In-Reply-To: <169055@nixpkgs.nixlore.dev>
+References: <169055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169055/commits/704d56ad310afd19c68827f35f5e49d7e5bd3c99
 X-GitHub-Login: raymens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Implements #153657
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169055
-base-commit: 5bd659fb4d2d6f7eea844fa2d5d44c614cdd6190
+ pkgs/desktops/maui/maui-shell.nix           | 64 +++++++++++++++++++++
+ pkgs/desktops/maui/mauikit-filebrowsing.nix | 56 ++++++++++++++++++
+ pkgs/desktops/maui/mauikit.nix              | 38 ++++++++++++
+ 3 files changed, 158 insertions(+)
+ create mode 100644 pkgs/desktops/maui/maui-shell.nix
+ create mode 100644 pkgs/desktops/maui/mauikit-filebrowsing.nix
+ create mode 100644 pkgs/desktops/maui/mauikit.nix
+
+diff --git a/pkgs/desktops/maui/maui-shell.nix b/pkgs/desktops/maui/maui-shell.nix
+new file mode 100644
+index 000000000000..db1a88426fbe
+--- /dev/null
++++ b/pkgs/desktops/maui/maui-shell.nix
+@@ -0,0 +1,64 @@
++let
++  nixpkgs = import <nixpkgs> {};
++
++  inherit (nixpkgs) libsForQt5 pkgs stdenv lib polkit;
++/*
++  mauikit = stdenv.mkDerivation rec {
++    pname = "mauikit";
++    version = "2.1.1";
++
++    src = builtins.fetchGit {
++      url = "https://invent.kde.org/maui/mauikit.git";
++      ref = "refs/tags/v${version}";
++      rev = "6cdccd562f657e6c397e0eddbadaf3a6be395603";
++    };
++
++    nativeBuildInputs = with pkgs; [ cmake libsForQt5.wrapQtAppsHook ];
++    buildInputs = with pkgs; [ extra-cmake-modules libsForQt5.kwindowsystem qt5.full libsForQt5.kconfig libsForQt5.knotifications libsForQt5.ki18n ];
++
++    enableParallelBuilding = true;
++  };
++
++  mauikit-filebrowsing = stdenv.mkDerivation rec {
++    pname = "mauikit-filebrowsing";
++    version = "2.1.1";
++
++    src = builtins.fetchGit {
++      url = "https://invent.kde.org/maui/mauikit-filebrowsing.git";
++      ref = "refs/tags/v${version}";
++      rev = "aca5421777b2c49e221ceddc8afc6e8e52a40318";
++    };
++
++    nativeBuildInputs = with pkgs; [ cmake libsForQt5.wrapQtAppsHook ];
++
++    buildInputs = with pkgs; [ extra-cmake-modules libsForQt5.kwindowsystem qt5.full libsForQt5.kconfig libsForQt5.knotifications libsForQt5.ki18n libsForQt5.kio mauikit ];
++
++    enableParallelBuilding = true;
++  };
++*/
++  maui-shell = mkDerivation rec {
++    pname = "maui-shell";
++    version = "0.5.0";
++
++    src = builtins.fetchGit {
++      url = "https://github.com/Nitrux/maui-shell.git";
++      ref = "refs/tags/v${version}";
++      rev = "61ae7f296097700359efc96ad91b7d984434c543";
++    };
++
++    nativeBuildInputs = with pkgs; [ cmake libsForQt5.wrapQtAppsHook ];
++
++    buildInputs = with pkgs; [ extra-cmake-modules libsForQt5.kwindowsystem qt5.full 
++      libsForQt5.kconfig libsForQt5.knotifications libsForQt5.ki18n libsForQt5.kio 
++      libsForQt5.krunner libsForQt5.kactivities 
++      libsForQt5.kwayland libsForQt5.prison libsForQt5.kpackage libsForQt5.knotifyconfig libsForQt5.kidletime 
++      libsForQt5.kpeople libsForQt5.kdesu libsForQt5.kactivities-stats
++      libsForQt5.ktexteditor libsForQt5.kinit libsForQt5.kunitconversion
++      libsForQt5.kitemmodels libsForQt5.phonon libsForQt5.polkit-qt libsForQt5.kauth
++      libsForQt5.polkit-kde-agent polkit libsForQt5.mauikit libsForQt5.mauikit-filebrowsing
++    ];
++
++    enableParallelBuilding = true;
++  };
++
++in maui-shell
+diff --git a/pkgs/desktops/maui/mauikit-filebrowsing.nix b/pkgs/desktops/maui/mauikit-filebrowsing.nix
+new file mode 100644
+index 000000000000..5a5ffd384f8e
+--- /dev/null
++++ b/pkgs/desktops/maui/mauikit-filebrowsing.nix
+@@ -0,0 +1,56 @@
++let
++  nixpkgs = import <nixpkgs> {};
++
++  inherit (nixpkgs) libsForQt5 pkgs;
++
++  mauikit = libsForQt5.mkDerivation rec {
++    pname = "mauikit";
++    version = "2.1.1";
++
++    src = builtins.fetchGit {
++      url = "https://invent.kde.org/maui/mauikit.git";
++      ref = "refs/tags/v${version}";
++      rev = "6cdccd562f657e6c397e0eddbadaf3a6be395603";
++    };
++
++    nativeBuildInputs = with pkgs; [ cmake ];
++    buildInputs = with pkgs; [ extra-cmake-modules libsForQt5.kwindowsystem qt5.full libsForQt5.kconfig libsForQt5.knotifications libsForQt5.ki18n ];
++
++    enableParallelBuilding = true;
++  };
++
++  mauikit-filebrowsing = libsForQt5.mkDerivation rec {
++    pname = "mauikit-filebrowsing";
++    version = "2.1.1";
++
++    src = builtins.fetchGit {
++      url = "https://invent.kde.org/maui/mauikit-filebrowsing.git";
++      ref = "refs/tags/v${version}";
++      rev = "aca5421777b2c49e221ceddc8afc6e8e52a40318";
++    };
++
++    nativeBuildInputs = with pkgs; [ cmake ];
++
++    buildInputs = with pkgs; [ extra-cmake-modules libsForQt5.kwindowsystem qt5.full libsForQt5.kconfig libsForQt5.knotifications libsForQt5.ki18n libsForQt5.kio mauikit ];
++
++    enableParallelBuilding = true;
++  };
++
++  mau-shell = libsForQt5.mkDerivation rec {
++    pname = "maui-shell";
++    version = "0.5.0";
++
++    src = builtins.fetchGit {
++      url = "https://github.com/Nitrux/maui-shell.git";
++      ref = "refs/tags/v${version}";
++      rev = "61ae7f296097700359efc96ad91b7d984434c543";
++    };
++
++    nativeBuildInputs = with pkgs; [ cmake ];
++
++    buildInputs = with pkgs; [ extra-cmake-modules libsForQt5.kwindowsystem qt5.full libsForQt5.kconfig libsForQt5.knotifications libsForQt5.ki18n libsForQt5.kio mauikit mauikit-filebrowsing ];
++
++    enableParallelBuilding = true;
++  };
++
++in maui-shell
+diff --git a/pkgs/desktops/maui/mauikit.nix b/pkgs/desktops/maui/mauikit.nix
+new file mode 100644
+index 000000000000..8c2581ae3278
+--- /dev/null
++++ b/pkgs/desktops/maui/mauikit.nix
+@@ -0,0 +1,38 @@
++#{ lib, stdenv, fetchFromGitHub, autoconf, libtool, automake, pkg-config, git
++#, flex, ripgrep, gettext }:
++
++with import <nixpkgs> {};
++
++libsForQt5.mkDerivation rec {
++  pname = "mauikit";
++  version = "2.1.1";
++
++  src = builtins.fetchGit {
++    url = "https://invent.kde.org/maui/mauikit.git";
++    ref = "refs/tags/v${version}";
++    rev = "6cdccd562f657e6c397e0eddbadaf3a6be395603";
++  };
++
++  nativeBuildInputs = with pkgs; [ cmake ];
++#dontUseCmakeConfigure = true;
++  buildInputs = with pkgs; [ extra-cmake-modules libsForQt5.kwindowsystem qt5.full libsForQt5.kconfig libsForQt5.knotifications libsForQt5.ki18n ];
++
++  #dontWrapQtApps = true;
++  enableParallelBuilding = true;
++  
++  #cmakeFlags = [ ];
++
++  meta = with lib; {
++    description = "Implements the Stellar Consensus Protocol, a federated consensus protocol";
++    longDescription = ''
++      Stellar-core is the backbone of the Stellar network. It maintains a
++      local copy of the ledger, communicating and staying in sync with other
++      instances of stellar-core on the network. Optionally, stellar-core can
++      store historical records of the ledger and participate in consensus.
++    '';
++    homepage = "https://www.stellar.org/";
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ ];
++    license = licenses.asl20;
++  };
++}
