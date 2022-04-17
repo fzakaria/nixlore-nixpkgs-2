@@ -1,24 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A bug in mutter is causing issues with window previews in some extensions
-Date: Sun, 17 Apr 2022 03:26:02 +0000
-Message-ID: <169002.c1100795180@nixpkgs.nixlore.dev>
-In-Reply-To: <169002@nixpkgs.nixlore.dev>
-References: <169002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fclones: 0.19.0 -> 0.20.1
+Date: Sun, 17 Apr 2022 03:33:59 +0000
+Message-ID: <168781.c1100795950@nixpkgs.nixlore.dev>
+In-Reply-To: <168781@nixpkgs.nixlore.dev>
+References: <168781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169002#issuecomment-1100795180
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168781#issuecomment-1100795950
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it bothers you enough, you can open a PR against mutter, adding the commits using `fetchpatch`:
+I'm very puzzled that when testing with "nix-review wip" (these changes applied as WIP locally), under `fetchFromGithub`:
 
-https://github.com/NixOS/nixpkgs/blob/1ffba9f2f683063c2b14c9f4d12c55ad5f4ed887/pkgs/desktops/gnome/core/mutter/default.nix#L66 
-https://github.com/NixOS/nixpkgs/blob/1ffba9f2f683063c2b14c9f4d12c55ad5f4ed887/pkgs/desktops/gnome/core/gnome-shell/default.nix#L96
+`hash = "sha256-3xIJkV/BC+qdMP2vsUr5wIwqzaz2uCV/j6VdC6uvzgY=";` works as expected. This is the hash in the PR.
 
-Hopefully, the patch will apply without any changes.
+`hash = "sha256-3xIJkV/BC+qdMP2vsUr5wIwqzaz2uCV/j6VdC6uvzgZ=";` also works! Note that the last letter is different. Huh???
 
-Otherwise, you can wait for 42.1 release, for which tarballs should be available on Saturday, April 23:
-
-https://wiki.gnome.org/FortyTwo
+`hash = "sha256-3xIJkV/BC+qdMP2vsUr5wIwqzaz2uCV/j6VdC6uvzgA=";` fails and complains about the mismatch in hex, not base64 SRI.
