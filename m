@@ -1,15 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bring the Haskell documentation back into nixpkgs
-Date: Sun, 17 Apr 2022 07:24:50 +0000
-Message-ID: <121403.c1100821896@nixpkgs.nixlore.dev>
-In-Reply-To: <121403@nixpkgs.nixlore.dev>
-References: <121403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] man-db: add support for zstd + fix undeclared runtime deps
+Date: Sun, 17 Apr 2022 17:22:04 +0000
+Message-ID: <121147.c1100919215@nixpkgs.nixlore.dev>
+In-Reply-To: <121147@nixpkgs.nixlore.dev>
+References: <121147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121403#issuecomment-1100821896
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121147#issuecomment-1100919215
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'd still like to do this.
+alright just tested on darwin, and zstd does end up in the dependents.
+looks good to me.
+Thanks!
