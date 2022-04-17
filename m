@@ -1,31 +1,42 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] headscale: Fix typo as per systemd.exec(5)
-Date: Sun, 17 Apr 2022 20:31:55 +0000
-Message-ID: <169106.patch.4a973081b32e@nixpkgs.nixlore.dev>
-In-Reply-To: <169106@nixpkgs.nixlore.dev>
-References: <169106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] easyjson: unstable-2019-06-26 -> 0.7.7
+Date: Sun, 17 Apr 2022 20:49:33 +0000
+Message-ID: <169107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169106/commits/4a973081b32e547524a0cce7d65f64beee5f459b
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169107
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/headscale.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
+Version update.
+I did attempt to use ``buildGoModule``, however no matter what I tried, it simply would not generate a binary.
+Related: #169096
 
-diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-index 091d2a938cd4..5b07beadb45f 100644
---- a/nixos/modules/services/networking/headscale.nix
-+++ b/nixos/modules/services/networking/headscale.nix
-@@ -479,7 +479,7 @@ in
-           NoNewPrivileges = true;
-           LockPersonality = true;
-           RestrictRealtime = true;
--          SystemCallFilter = [ "@system-service" "~@priviledged" "@chown" ];
-+          SystemCallFilter = [ "@system-service" "~@privileged" "@chown" ];
-           SystemCallArchitectures = "native";
-           RestrictAddressFamilies = "AF_INET AF_INET6 AF_UNIX";
-         };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169107
+base-commit: 63f81838e2c858d8c6ca330483421ac0b62526a3
