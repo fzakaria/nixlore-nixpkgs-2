@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] xfce.xfce4-vala-panel-appmenu-plugin: 0.7.3.0 -> 0.7.3.2
-Date: Fri, 25 Feb 2022 11:17:31 +0000
-Message-ID: <94903.closed.1645787851@nixpkgs.nixlore.dev>
-In-Reply-To: <94903@nixpkgs.nixlore.dev>
-References: <94903@nixpkgs.nixlore.dev>
+Subject: Re: tinygo does not contain files from gen-device
+Date: Sun, 17 Apr 2022 21:45:01 +0000
+Message-ID: <94793.c1100953980@nixpkgs.nixlore.dev>
+In-Reply-To: <94793@nixpkgs.nixlore.dev>
+References: <94793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94903
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94793#issuecomment-1100953980
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this still relevant @yvesf?
