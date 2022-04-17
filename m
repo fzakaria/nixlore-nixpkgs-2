@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonixd: init at 0.14.0
-Date: Tue, 12 Apr 2022 00:08:14 +0000
-Message-ID: <148714.merged.1649722094@nixpkgs.nixlore.dev>
-In-Reply-To: <148714@nixpkgs.nixlore.dev>
-References: <148714@nixpkgs.nixlore.dev>
+Subject: Re: Installing `steam` on 21.05 results in getting a `package is broken` message
+Date: Sun, 17 Apr 2022 22:49:58 +0000
+Message-ID: <148628.c1100962087@nixpkgs.nixlore.dev>
+In-Reply-To: <148628@nixpkgs.nixlore.dev>
+References: <148628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148714
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148628#issuecomment-1100962087
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a6544aa97c4351a6baf93a2907be365e4044b96.
+The reason it was broken is probably because of `nativeOnly`.
+Now it's not an option anymore, if that was the case then this can be closed.
