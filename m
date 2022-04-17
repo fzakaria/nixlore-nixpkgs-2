@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixosTest closure too big for headless tests
-Date: Sat, 16 Apr 2022 03:16:43 +0000
-Message-ID: <142036.c1100521314@nixpkgs.nixlore.dev>
-In-Reply-To: <142036@nixpkgs.nixlore.dev>
-References: <142036@nixpkgs.nixlore.dev>
+Subject: Re: Package request: purple-libnotify
+Date: Sun, 17 Apr 2022 07:16:42 +0000
+Message-ID: <142043.c1100820676@nixpkgs.nixlore.dev>
+In-Reply-To: <142043@nixpkgs.nixlore.dev>
+References: <142043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142036#issuecomment-1100521314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142043#issuecomment-1100820676
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
