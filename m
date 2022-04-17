@@ -1,13 +1,13 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/desktop-manager/none: add option to run XDG autostart files
-Date: Sun, 17 Apr 2022 17:10:55 +0000
-Message-ID: <127367.rc851781873@nixpkgs.nixlore.dev>
+Date: Sun, 17 Apr 2022 17:13:12 +0000
+Message-ID: <127367.rc851782087@nixpkgs.nixlore.dev>
 In-Reply-To: <127367.rc851762694@nixpkgs.nixlore.dev>
 References: <127367@nixpkgs.nixlore.dev> <127367.rc851762694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127367#discussion_r851781873
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127367#discussion_r851782087
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +- When setting `i18n.inputMethod.enavled` to `fcitx5`, it no longer creates coresponding systemd user services.
 
-> Also, could you change all those literal to the link to the option?
+> Seems it's not enforced in the file. There is only little usage of this syntax.
 
-Seems it's not enforced in the file. There is only little usage of this syntax.
+Still would be better since this makes it easier to switch between the release notes/option description. But your choice.
+
+Anyway, please fix at least the typo.
