@@ -1,96 +1,44 @@
-From: "elizagamedev" <elizagamedev@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `libcap` fails to cross-compile from `gnu64` to `aarch64-multiplatform` on unstable
-Date: Sun, 17 Apr 2022 05:15:07 +0000
-Message-ID: <169010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-shell-pomodoro: 0.20.0 -> 0.21.0
+Date: Sun, 17 Apr 2022 05:20:58 +0000
+Message-ID: <169011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169010
-X-GitHub-Login: elizagamedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169011
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When attempting to build an aarch64 sdcard image with the below configuration, libcap fails to build with the following error:
-```console
-error: builder for '/nix/store/wi4g5zqg5y1m29z0g9ryg6jkmb9nsl98-libcap-aarch64-unknown-linux-gnu-2.63.drv' failed with exit code 2;
-       last 10 log lines:
-       > make libcap.so
-       > make[2]: Entering directory '/build/libcap-2.63/libcap'
-       > aarch64-unknown-linux-gnu-gcc -O2  -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/build/libcap-2.63/libcap/../libcap/include/uapi -I/build/libcap-2.63/libcap/../libcap/include   empty.c   -o empty
-       > objcopy --dump-section .interp=loader.txt empty /dev/null
-       > objcopy: Unable to recognise the format of the input file `empty'
-       > make[2]: *** [Makefile:112: loader.txt] Error 1
-       > make[2]: Leaving directory '/build/libcap-2.63/libcap'
-       > make[1]: *** [Makefile:41: all] Error 2
-       > make[1]: Leaving directory '/build/libcap-2.63/libcap'
-       > make: *** [Makefile:12: all] Error 2
-       For full logs, run 'nix log /nix/store/wi4g5zqg5y1m29z0g9ryg6jkmb9nsl98-libcap-aarch64-unknown-linux-gnu-2.63.drv'.
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
+###### Description of changes
 
-1. Create flake.nix.
-```nix
-{
-  description = "Base aarch64 system";
+Update gnome-shell-pomodoro 0.20.0 -> 0.21.0.
 
-  inputs = {
-    nixpkgs.url = "nixpkgs/nixos-unstable";
-  };
+- Remove the patch from gnome-pomodoro/gnome-pomodoro/pull/591 since it had been merged to upstream.
+- Add cairo, json-glib as dependencies (See [here](https://github.com/gnome-pomodoro/gnome-pomodoro/blob/b1173f4036a0a946ffa3ef890920f8b4cc8da155/NEWS#L7))
 
-  outputs = { self, nixpkgs }: rec {
-    nixosConfigurations.system = nixpkgs.lib.nixosSystem {
-      system = "aarch64-linux";
-      modules = [
-        "${nixpkgs}/nixos/modules/installer/sd-card/sd-image-aarch64.nix"
-        {
-          nixpkgs = {
-            config.allowUnfree = true;
-            crossSystem = nixpkgs.lib.systems.examples.aarch64-multiplatform;
-            localSystem = nixpkgs.lib.systems.examples.gnu64;
-          };
-        }
-      ];
-    };
+###### Things done
 
-    images.sdcard = nixosConfigurations.system.config.system.build.sdImage;
-  };
-}
-```
-2. Run `nix build '.#images.sdcard'`
-3. Build eventually fails with the above error.
-
-### Expected behavior
-Working build.
-
-### Screenshots
-N/A
-
-### Additional context
-I'm not 100% confident that I'm doing this cross compilation correctly. I've been working on this problem all evening and the above flake code is more or less the sum of my knowledge on the subject so far.
-
-### Notify maintainers
-
-Nobody was in meta.maintainers, so I added some folks from git blame. I apologize if I @'d anyone who is not relevant. I would tag someone experienced with cross compilation but I'm not sure how to find one of the owners of such a feature.
-
-@Ericson2314
-@siraben
-@orivej
-@zowoq
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.32, NixOS, 22.05 (Quokka), 22.05.20220406.b6966d9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixos"`
- - channels(eliza): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/169010
+GitHub: https://github.com/NixOS/nixpkgs/pull/169011
+base-commit: 7a05dabd70a3aed5040c9a95a44c698631c55c21
