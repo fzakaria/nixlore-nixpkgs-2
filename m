@@ -1,48 +1,41 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Some packages installed with environment.systemPackages do not have their binaries in PATH
-Date: Sun, 17 Apr 2022 21:24:02 +0000
-Message-ID: <169111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quicktemplate: 1.6.3 -> 1.7.0
+Date: Sun, 17 Apr 2022 21:26:13 +0000
+Message-ID: <169112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169111
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169112
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I have included `gettext` into `environment.systemPackages`, but I cannot use it from command line, i get the error:
-```console
-$ gettext
-The program 'gettext' is not in your PATH. You can make it available in an ephemeral shell by typing:
-  nix-shell -p gettext
-```
-The same with `msgfmt`.
+###### Description of changes
+Version update.
+Related: #169096
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Include `pkgs.gettext` into `environment.systemPackages`.
-2. Try to execute `gettext` from command line.
+###### Things done
 
-### Expected behavior
-Either the installed binaries should be in `PATH`, or there should be a simple and well documented method to put them in `PATH`.
-
-### Additional context
-
-### Notify maintainers
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.111, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(alexey): `""`
- - channels(root): `"nixos-21.11.337090.0a862f558d4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/169111
+GitHub: https://github.com/NixOS/nixpkgs/pull/169112
+base-commit: 63f81838e2c858d8c6ca330483421ac0b62526a3
