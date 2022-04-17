@@ -1,39 +1,78 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zulip: 0.8.1 -> 0.8.2
-Date: Sun, 17 Apr 2022 18:06:50 +0000
-Message-ID: <169086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zulip: 0.8.1 -> 0.8.2
+Date: Sun, 17 Apr 2022 18:06:51 +0000
+Message-ID: <169086.patch.966aab323cc3@nixpkgs.nixlore.dev>
+In-Reply-To: <169086@nixpkgs.nixlore.dev>
+References: <169086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169086/commits/966aab323cc3be2071ab4c5e4eafe347aa5a9820
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169086
-base-commit: 922b4c92d0c6857130f580daef4505f4d6f6b1b6
+ .../python-modules/zulip/default.nix          | 20 ++++++-------------
+ 1 file changed, 6 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zulip/default.nix b/pkgs/development/python-modules/zulip/default.nix
+index 55f2180ebf44..fc0a49687e34 100644
+--- a/pkgs/development/python-modules/zulip/default.nix
++++ b/pkgs/development/python-modules/zulip/default.nix
+@@ -1,28 +1,27 @@
+ { lib
+ , buildPythonPackage
+-, isPy3k
++, pythonOlder
+ , fetchFromGitHub
+ , requests
+ , matrix-client
+ , distro
+ , click
+-, cryptography
+-, pyopenssl
++, typing-extensions
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "zulip";
+-  version = "0.8.1";
++  version = "0.8.2";
+ 
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.6";
+ 
+   # no sdist on PyPI
+   src = fetchFromGitHub {
+     owner = "zulip";
+     repo = "python-zulip-api";
+     rev = version;
+-    sha256 = "sha256-vYeZEz8nuZYL1stHLa595IbhyNbqqxH4mx7ISbqRAlA=";
++    hash = "sha256-Z5WrV/RDQwdKUBF86M5/xWhXn3fGNqJtqO5PTd7s5ME=";
+   };
+   sourceRoot = "${src.name}/zulip";
+ 
+@@ -31,20 +30,13 @@ buildPythonPackage rec {
+     matrix-client
+     distro
+     click
+-
+-    # from requests[security]
+-    cryptography
+-    pyopenssl
++    typing-extensions
+   ];
+ 
+   checkInputs = [
+     pytestCheckHook
+   ];
+ 
+-  preCheck = ''
+-    export COLUMNS=80
+-  '';
+-
+   pythonImportsCheck = [ "zulip" ];
+ 
+   meta = with lib; {
