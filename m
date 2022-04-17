@@ -1,15 +1,15 @@
-From: "GoogleBot42" <GoogleBot42@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cloudflared: init
-Date: Sun, 17 Apr 2022 23:25:35 +0000
-Message-ID: <123432.c1100967336@nixpkgs.nixlore.dev>
+Date: Sun, 17 Apr 2022 23:28:53 +0000
+Message-ID: <123432.c1100967782@nixpkgs.nixlore.dev>
 In-Reply-To: <123432@nixpkgs.nixlore.dev>
 References: <123432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123432#issuecomment-1100967336
-X-GitHub-Login: GoogleBot42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123432#issuecomment-1100967782
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bbigras Do you still have this module somewhere?  I would like to use it but it seems to be gone unfortunately.
+I'll check. By the way, I heard that CloudFlare now has a ui to configure tunnels so maybe the module is not needed anymore. I haven't tried it yet.
