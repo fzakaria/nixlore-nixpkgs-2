@@ -1,54 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytradfri: 9.0.0 -> 10.0.1
-Date: Sun, 17 Apr 2022 16:53:28 +0000
-Message-ID: <169079.patch.1250a05ac5ad@nixpkgs.nixlore.dev>
-In-Reply-To: <169079@nixpkgs.nixlore.dev>
-References: <169079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive: improve reproducibility
+Date: Sun, 17 Apr 2022 17:03:43 +0000
+Message-ID: <169080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169079/commits/1250a05ac5ad0d85493cced5d981c3c1d8d08b0b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169080
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytradfri/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pytradfri/default.nix b/pkgs/development/python-modules/pytradfri/default.nix
-index 70f9acd0380f..d83da9714408 100644
---- a/pkgs/development/python-modules/pytradfri/default.nix
-+++ b/pkgs/development/python-modules/pytradfri/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-+, pydantic
- , aiocoap
- , dtlssocket
- , pytestCheckHook
-@@ -9,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytradfri";
--  version = "9.0.0";
-+  version = "10.0.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -18,9 +19,13 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "pytradfri";
-     rev = version;
--    hash = "sha256-12ol+2CnoPfkxmDGJJAkoafHGpQuWC4lh0N7lSvx2DE=";
-+    hash = "sha256-pEPWKIMooEScQSzhHt0/1UPU1wXP4jbVPPOJkU48fYA=";
-   };
- 
-+  propagatedBuildInputs = [
-+    pydantic
-+  ];
-+
-   passthru.extras-require = {
-     async = [
-       aiocoap
+Issue #102917 documents that our current texlive build is not reproducible. There are three related problems, two of which are resolved by this pull request:
+
+1. ordering of the entries in `updmap.cfg` (determined by filesystem)
+2. timestamps in generated `fmt` files
+3. ordering of hyphenations (lua only)
+
+The first problem is resolved by a manual in-place `sort`. The second by `FORCE_SOURCE_DATE=1`. The third is not tackled by this pull request; a discussion is currently ongoing [over at the Debian bugtracker](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1009196).
+
+I tested this locally, of course; but before merging, this should be tested by other people.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169080
+base-commit: 724be2adc1219737ad2b60d6d96eaed103b07a8e
