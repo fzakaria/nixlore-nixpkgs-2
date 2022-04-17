@@ -1,15 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftctl: 0.28.0 -> 0.28.1
-Date: Sun, 17 Apr 2022 02:14:46 +0000
-Message-ID: <168922.merged.1650161686@nixpkgs.nixlore.dev>
-In-Reply-To: <168922@nixpkgs.nixlore.dev>
-References: <168922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fclones: 0.19.0 -> 0.20.1
+Date: Sun, 17 Apr 2022 02:44:10 +0000
+Message-ID: <168781.c1100791331@nixpkgs.nixlore.dev>
+In-Reply-To: <168781@nixpkgs.nixlore.dev>
+References: <168781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168922
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168781#issuecomment-1100791331
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ffba9f2f683063c2b14c9f4d12c55ad5f4ed887.
+In a previous upgrade I had trouble getting the SRI hash. `nix hash` seems to only do SHA256. IIRC running `nix-build` with a bogus SRI hash dumped the correct hexadecimal SHA256 instead of the base64-encoded SRI.
+
+The nixpkgs manual's rust section says:
+> cargoHash256 is used for traditional Nix SHA-256 hashes... cargoHash should instead be used for [SRI](https://www.w3.org/TR/SRI/) hashes.
+
+and the section on fetchFromGithub:
+> Again, other hash algorithms are also available but sha256 is currently preferred. 
+
+So for fetchFromGithub it's not clear if there is a `hash` attribute.
+
+I think we should use plain sha256 for ease of use right now, but if SRI is The Way, let's change to the `hash` attributes?
