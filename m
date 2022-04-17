@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.policyuniverse: 1.5.0.20220414 -> 1.5.0.20220416
-Date: Sun, 17 Apr 2022 18:19:54 +0000
-Message-ID: <169027.merged.1650219594@nixpkgs.nixlore.dev>
-In-Reply-To: <169027@nixpkgs.nixlore.dev>
-References: <169027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: enable tests
+Date: Sun, 17 Apr 2022 18:21:46 +0000
+Message-ID: <169051.c1100927772@nixpkgs.nixlore.dev>
+In-Reply-To: <169051@nixpkgs.nixlore.dev>
+References: <169051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169027
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169051#issuecomment-1100927772
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da8f5dc59aaa0002a53831e97b35da6a39b99362.
+Huh, looks like we also can't rely on the builder having a sparse-capable filesystem?
