@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-04-15
-Date: Sun, 17 Apr 2022 18:38:17 +0000
-Message-ID: <168737.merged.1650220697@nixpkgs.nixlore.dev>
-In-Reply-To: <168737@nixpkgs.nixlore.dev>
-References: <168737@nixpkgs.nixlore.dev>
+Subject: Re: `libcap` fails to cross-compile from `gnu64` to `aarch64-multiplatform` on unstable
+Date: Sun, 17 Apr 2022 19:03:33 +0000
+Message-ID: <169010.c1100933264@nixpkgs.nixlore.dev>
+In-Reply-To: <169010@nixpkgs.nixlore.dev>
+References: <169010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168737
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169010#issuecomment-1100933264
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95af2245a32f8e1310ad4e3bf50b76d86ddbbc0a.
+It's normal that GitHub search does not yield the best results.
