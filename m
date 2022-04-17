@@ -1,82 +1,76 @@
-From: "Seong Yong-ju" <sei40kr@gmail.com>
+From: "elizagamedev" <elizagamedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-shell-pomodoro: 0.20.0 -> 0.21.0
-Date: Sun, 17 Apr 2022 05:20:59 +0000
-Message-ID: <169011.patch.4dc6657c29c4@nixpkgs.nixlore.dev>
-In-Reply-To: <169011@nixpkgs.nixlore.dev>
-References: <169011@nixpkgs.nixlore.dev>
+Subject: Re: `libcap` fails to cross-compile from `gnu64` to `aarch64-multiplatform` on unstable
+Date: Sun, 17 Apr 2022 05:23:45 +0000
+Message-ID: <169010.c1100807038@nixpkgs.nixlore.dev>
+In-Reply-To: <169010@nixpkgs.nixlore.dev>
+References: <169010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169011/commits/4dc6657c29c4b92350e0420b15504ee15b8dea96
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169010#issuecomment-1100807038
+X-GitHub-Login: elizagamedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/misc/pomodoro/default.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+Full log:
 
-diff --git a/pkgs/desktops/gnome/misc/pomodoro/default.nix b/pkgs/desktops/gnome/misc/pomodoro/default.nix
-index 245a52293432..8c7205e13e80 100644
---- a/pkgs/desktops/gnome/misc/pomodoro/default.nix
-+++ b/pkgs/desktops/gnome/misc/pomodoro/default.nix
-@@ -2,7 +2,6 @@
- , stdenv
- , fetchFromGitHub
- , substituteAll
--, fetchpatch
- , meson
- , ninja
- , pkg-config
-@@ -20,17 +19,19 @@
- , libpeas
- , gsettings-desktop-schemas
- , gettext
-+, cairo
-+, json-glib
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-pomodoro";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "gnome-pomodoro";
-     repo = "gnome-pomodoro";
-     rev = version;
--    sha256 = "sha256-USzLHoBM0QbBPtbTzJJY02cOSDtmlxPGYhMj7M1FJic=";
-+    sha256 = "sha256-LJpS6eAlfeDIehRCD9jBjzd5zjlRhBn8Oc6ZREkwOkA=";
-   };
- 
-   patches = [
-@@ -40,13 +41,6 @@ stdenv.mkDerivation rec {
-       src = ./fix-schema-path.patch;
-       inherit pname version;
-     })
--
--    # Fix error reporting code.
--    # https://github.com/gnome-pomodoro/gnome-pomodoro/pull/591
--    (fetchpatch {
--      url = "https://github.com/gnome-pomodoro/gnome-pomodoro/commit/133bd62f15653856d9705b66188b42c20d81719e.patch";
--      sha256 = "A20K+57A6/lYH2Buri2+wrCQgz6EGBdYg2xQbHPSkYc=";
--    })
-   ];
- 
-   nativeBuildInputs = [
-@@ -62,6 +56,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    cairo
-     glib
-     gom
-     gsettings-desktop-schemas
-@@ -69,6 +64,7 @@ stdenv.mkDerivation rec {
-     gst_all_1.gst-plugins-good
-     gst_all_1.gstreamer
-     gtk3
-+    json-glib
-     libcanberra
-     libpeas
-     sqlite
+```console
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/aiy19m5vjgwn7djzqy5mq8700cp41wy9-libcap-2.63.tar.xz
+source root is libcap-2.63
+setting SOURCE_DATE_EPOCH to timestamp 1642985125 of file libcap-2.63/libcap/include/uapi/linux/capability.h
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+patching script interpreter paths in ./progs/mkcapshdoc.sh
+./progs/mkcapshdoc.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/30j23057fqnnc1p4jqmq73p0gxgn0frq-bash-5.1-p16/bin/bash"
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+build flags: SHELL=/nix/store/30j23057fqnnc1p4jqmq73p0gxgn0frq-bash-5.1-p16/bin/bash lib=lib PAM_CAP=yes BUILD_CC=\$\(CC_FOR_BUILD\) CC:=\$\(CC\)
+make -C libcap all
+make[1]: Entering directory '/build/libcap-2.63/libcap'
+sed -e 's,@prefix@,/nix/store/271s2bbkc9n2wfp3nzb7mhd30arxbdpa-libcap-aarch64-unknown-linux-gnu-2.63-lib,' \
+	-e 's,@exec_prefix@,/nix/store/9lsndn814c9yd71blccrdj9yfamc5fdd-libcap-aarch64-unknown-linux-gnu-2.63,' \
+	-e 's,@libdir@,/nix/store/271s2bbkc9n2wfp3nzb7mhd30arxbdpa-libcap-aarch64-unknown-linux-gnu-2.63-lib/lib,' \
+	-e 's,@includedir@,/nix/store/j9qs96r6ciyfcrp397hlk2j7x5773dww-libcap-aarch64-unknown-linux-gnu-2.63-dev/include,' \
+	-e 's,@VERSION@,2.63,' \
+	-e 's,@deps@,,' \
+	libcap.pc.in >libcap.pc
+make libpsx.pc
+make[2]: Entering directory '/build/libcap-2.63/libcap'
+sed -e 's,@prefix@,/nix/store/271s2bbkc9n2wfp3nzb7mhd30arxbdpa-libcap-aarch64-unknown-linux-gnu-2.63-lib,' \
+	-e 's,@exec_prefix@,/nix/store/9lsndn814c9yd71blccrdj9yfamc5fdd-libcap-aarch64-unknown-linux-gnu-2.63,' \
+	-e 's,@libdir@,/nix/store/271s2bbkc9n2wfp3nzb7mhd30arxbdpa-libcap-aarch64-unknown-linux-gnu-2.63-lib/lib,' \
+	-e 's,@includedir@,/nix/store/j9qs96r6ciyfcrp397hlk2j7x5773dww-libcap-aarch64-unknown-linux-gnu-2.63-dev/include,' \
+	-e 's,@VERSION@,2.63,' \
+	-e 's,@deps@,,' \
+	libpsx.pc.in >libpsx.pc
+make[2]: Leaving directory '/build/libcap-2.63/libcap'
+=> making cap_names.list.h from /build/libcap-2.63/libcap/../libcap/include/uapi/linux/capability.h
+grep -E '^#define\s+CAP_([^\s]+)\s+[0-9]+\s*$' include/uapi/linux/capability.h | sed -e 's/^#define\s\+/{"/' -e 's/\s*$/},/' -e 's/\s\+/",/' -e 'y/ABCDEFGHIJKLMNOPQRSTUVWXYZ/abcdefghijklmnopqrstuvwxyz/' > cap_names.list.h
+gcc -O2 -Dlinux -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code  -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/build/libcap-2.63/libcap/../libcap/include/uapi -I/build/libcap-2.63/libcap/../libcap/include _makenames.c -o _makenames
+./_makenames > cap_names.h
+aarch64-unknown-linux-gnu-gcc -O2  -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/build/libcap-2.63/libcap/../libcap/include/uapi -I/build/libcap-2.63/libcap/../libcap/include -c cap_alloc.c -o cap_alloc.o
+aarch64-unknown-linux-gnu-gcc -O2  -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/build/libcap-2.63/libcap/../libcap/include/uapi -I/build/libcap-2.63/libcap/../libcap/include -c cap_proc.c -o cap_proc.o
+aarch64-unknown-linux-gnu-gcc -O2  -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/build/libcap-2.63/libcap/../libcap/include/uapi -I/build/libcap-2.63/libcap/../libcap/include -c cap_extint.c -o cap_extint.o
+aarch64-unknown-linux-gnu-gcc -O2  -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/build/libcap-2.63/libcap/../libcap/include/uapi -I/build/libcap-2.63/libcap/../libcap/include -c cap_flag.c -o cap_flag.o
+aarch64-unknown-linux-gnu-gcc -O2  -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/build/libcap-2.63/libcap/../libcap/include/uapi -I/build/libcap-2.63/libcap/../libcap/include  -c cap_text.c -o cap_text.o
+aarch64-unknown-linux-gnu-gcc -O2  -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/build/libcap-2.63/libcap/../libcap/include/uapi -I/build/libcap-2.63/libcap/../libcap/include -c cap_file.c -o cap_file.o
+ar rcs libcap.a cap_alloc.o cap_proc.o cap_extint.o cap_flag.o cap_text.o cap_file.o
+ranlib libcap.a
+make libcap.so
+make[2]: Entering directory '/build/libcap-2.63/libcap'
+aarch64-unknown-linux-gnu-gcc -O2  -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/build/libcap-2.63/libcap/../libcap/include/uapi -I/build/libcap-2.63/libcap/../libcap/include   empty.c   -o empty
+objcopy --dump-section .interp=loader.txt empty /dev/null
+objcopy: Unable to recognise the format of the input file `empty'
+make[2]: *** [Makefile:112: loader.txt] Error 1
+make[2]: Leaving directory '/build/libcap-2.63/libcap'
+make[1]: *** [Makefile:41: all] Error 2
+make[1]: Leaving directory '/build/libcap-2.63/libcap'
+make: *** [Makefile:12: all] Error 2
+```
