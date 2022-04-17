@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl534Packages.IOTty doesn't cross-compile
-Date: Sun, 17 Apr 2022 07:16:41 +0000
-Message-ID: <142122.c1100820672@nixpkgs.nixlore.dev>
-In-Reply-To: <142122@nixpkgs.nixlore.dev>
-References: <142122@nixpkgs.nixlore.dev>
+Subject: Re: gnostic tool for generating OpenAPI spec from protobuf
+Date: Sun, 17 Apr 2022 07:16:44 +0000
+Message-ID: <142070.c1100820681@nixpkgs.nixlore.dev>
+In-Reply-To: <142070@nixpkgs.nixlore.dev>
+References: <142070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142122#issuecomment-1100820672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142070#issuecomment-1100820681
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
