@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] alan: init at 3.0beta8
-Date: Sun, 17 Apr 2022 22:36:15 +0000
-Message-ID: <164982.rc851811569@nixpkgs.nixlore.dev>
+Date: Sun, 17 Apr 2022 23:25:24 +0000
+Message-ID: <164982.rc851815403@nixpkgs.nixlore.dev>
 In-Reply-To: <164982.rc835881545@nixpkgs.nixlore.dev>
 References: <164982@nixpkgs.nixlore.dev> <164982.rc835881545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164982#discussion_r851811569
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164982#discussion_r851815403
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "alan";
 > +    rev = "62c01513a74a52b9d3684dbfdb956202db2ae37e";
 
-> It's currently in a pull request and can be fetched
+Useful to know. Thanks.
 
-GitHub allows fetching every commit of every fork. Just change the owner to your fork and everything is fine.
+In this case, though, the PR has now been merged so there's no need to mention a fork. I changed the ref to point to the merge commit on the `v2_x_branch` in the original repo.
