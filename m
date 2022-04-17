@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_syncserver:_1.8.0_=E2=86=92_1.9.1?=
-Date: Sat, 16 Apr 2022 04:16:02 +0000
-Message-ID: <136435.c1100564275@nixpkgs.nixlore.dev>
-In-Reply-To: <136435@nixpkgs.nixlore.dev>
-References: <136435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install-tools: Fix handling of the -I flag
+Date: Sun, 17 Apr 2022 07:15:46 +0000
+Message-ID: <136124.c1100820521@nixpkgs.nixlore.dev>
+In-Reply-To: <136124@nixpkgs.nixlore.dev>
+References: <136124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136435#issuecomment-1100564275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136124#issuecomment-1100820521
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
