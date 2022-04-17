@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pixcat: init at 0.1.4
-Date: Sat, 16 Apr 2022 01:02:29 +0000
-Message-ID: <162556.rc851567377@nixpkgs.nixlore.dev>
-In-Reply-To: <162556.patch.c41cd4c1e55a@nixpkgs.nixlore.dev>
-References: <162556@nixpkgs.nixlore.dev> <162556.patch.c41cd4c1e55a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roundcubePlugins.carddav: v3.0.3 -> v4.3.0
+Date: Sun, 17 Apr 2022 11:04:45 +0000
+Message-ID: <162559.c1100853821@nixpkgs.nixlore.dev>
+In-Reply-To: <162559@nixpkgs.nixlore.dev>
+References: <162559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162556#discussion_r851567377
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162559#issuecomment-1100853821
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pixcat/default.nix b/pkgs/development/python-modules/pixcat/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    blessed
-> +    docopt
-> +    pillow
-> +    requests
-> +  ];
-> +
-
-Please add a pythonImportsCheck
+@Lassulus thanks for merging
