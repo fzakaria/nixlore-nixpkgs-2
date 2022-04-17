@@ -1,43 +1,126 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osdlyrics: init at 0.5.10
-Date: Sun, 17 Apr 2022 09:20:34 +0000
-Message-ID: <169028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osdlyrics: init at 0.5.10
+Date: Sun, 17 Apr 2022 09:20:35 +0000
+Message-ID: <169028.patch.753493028426@nixpkgs.nixlore.dev>
+In-Reply-To: <169028@nixpkgs.nixlore.dev>
+References: <169028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169028/commits/753493028426ff4d79389caf404b3aa03f2200da
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/osdlyrics/osdlyrics
-
-cc @dasj19
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169028
-base-commit: 6a289abddde4065a9e14ab0450bfab10a822e2ad
+ pkgs/applications/audio/osdlyrics/default.nix | 87 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 89 insertions(+)
+ create mode 100644 pkgs/applications/audio/osdlyrics/default.nix
+
+diff --git a/pkgs/applications/audio/osdlyrics/default.nix b/pkgs/applications/audio/osdlyrics/default.nix
+new file mode 100644
+index 000000000000..0c14b8be2b6b
+--- /dev/null
++++ b/pkgs/applications/audio/osdlyrics/default.nix
+@@ -0,0 +1,87 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++
++, autoreconfHook
++, pkg-config
++, intltool
++
++, glib
++, gtk2
++, dbus-glib
++, libappindicator-gtk2
++, libnotify
++, python3
++, runtimeShell
++}:
++
++stdenv.mkDerivation rec {
++  pname = "osdlyrics";
++  version = "0.5.10";
++
++  src = fetchFromGitHub {
++    owner = "osdlyrics";
++    repo = "osdlyrics";
++    rev = version;
++    sha256 = "sha256-x9gIT1JkfPIc4RmmQJLv9rOG2WqAftoTK5uiRlS65zU=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    intltool
++  ];
++
++  buildInputs = [
++    glib
++    gtk2
++    dbus-glib
++    libappindicator-gtk2
++    libnotify
++    python3.pkgs.wrapPython
++    (python3.withPackages (pp: with pp; [
++      chardet
++      dbus-python
++      future
++      pycurl
++      pygobject3
++    ]))
++  ];
++
++  postFixup = ''
++    extractExecLine() {
++      serviceFile=$1
++      program=$2
++
++      execLine=$(grep --only-matching --perl-regexp 'Exec=\K(.+)' "$serviceFile")
++      echo "#!${runtimeShell}" > "$program"
++      echo "exec $execLine" >> "$program"
++      chmod +x "$program"
++
++      substituteInPlace "$serviceFile" \
++        --replace "Exec=$execLine" "Exec=$program"
++    }
++
++    # Extract the exec line into a separate program so that it can be wrapped.
++    mkdir -p "$out/libexec/osdlyrics/"
++    for svcFile in "$out/share/dbus-1/services"/*; do
++      svc=$(basename "$svcFile" ".service")
++      if grep "python" "$svcFile"; then
++        extractExecLine "$svcFile" "$out/libexec/osdlyrics/$svc"
++      fi
++    done
++
++    for p in "$out/bin/osdlyrics-create-lyricsource" "$out/bin/osdlyrics-daemon" "$out/libexec/osdlyrics"/*; do
++      wrapProgram "$p" \
++        --prefix PYTHONPATH : "$out/${python3.sitePackages}"
++    done
++  '';
++
++  meta = with lib; {
++    description = "Standalone lyrics fetcher/displayer";
++    homepage = "https://github.com/osdlyrics/osdlyrics";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ jtojnar ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 22d842be9220..d9645abeae28 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3718,6 +3718,8 @@ with pkgs;
+ 
+   oil-buku = callPackage ../applications/misc/oil-buku { };
+ 
++  osdlyrics = callPackage ../applications/audio/osdlyrics { };
++
+   ossutil = callPackage ../tools/admin/ossutil {};
+ 
+   pastel = callPackage ../applications/misc/pastel {
