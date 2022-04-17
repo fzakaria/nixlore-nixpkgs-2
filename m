@@ -1,38 +1,33 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tpm2-abrmd: 2.3.3 -> 2.4.1
-Date: Sun, 17 Apr 2022 18:02:48 +0000
-Message-ID: <169085.patch.9a724bde60b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tpm2-tss: fix version detection
+Date: Sun, 17 Apr 2022 18:02:49 +0000
+Message-ID: <169085.patch.779cca1bd152@nixpkgs.nixlore.dev>
 In-Reply-To: <169085@nixpkgs.nixlore.dev>
 References: <169085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169085/commits/9a724bde60b2e61cea1e892861e042780d4e9f39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169085/commits/779cca1bd152b2d25ff8bbfcafcc30d1aad7fa6e
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+without this, the version field in the .pc files is empty
+leading to tpm2-abrmd failing to build
 ---
- pkgs/tools/security/tpm2-abrmd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/tpm2-tss/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/security/tpm2-abrmd/default.nix b/pkgs/tools/security/tpm2-abrmd/default.nix
-index a3352c5abfdc..b3efb6c542e9 100644
---- a/pkgs/tools/security/tpm2-abrmd/default.nix
-+++ b/pkgs/tools/security/tpm2-abrmd/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index caf00dcca77d..34a545d7996a 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -59,6 +59,8 @@ stdenv.mkDerivation rec {
+       --replace '@PREFIX@' $out/lib/
+     substituteInPlace ./test/unit/tctildr-dl.c \
+       --replace '@PREFIX@' $out/lib
++    substituteInPlace ./configure.ac \
++      --replace 'm4_esyscmd_s([git describe --tags --always --dirty])' '${version}'
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "tpm2-abrmd";
--  version = "2.3.3";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "tpm2-software";
-     repo = pname;
-     rev = version;
--    sha256 = "17nv50w1yh6fg7393vfvys9y13lp0gvxx9vcw2pb87ky551d7xkf";
-+    sha256 = "0lsng4sb9ikfpp0scvl9wmh0zpjdmdf5bqbjnpfyh4gk25qxn9mw";
-   };
- 
-   nativeBuildInputs = [ pkg-config makeWrapper autoreconfHook autoconf-archive which ];
+   configureFlags = lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
