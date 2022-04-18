@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.gen_js_api: init at 1.0.9
-Date: Mon, 18 Apr 2022 13:28:50 +0000
-Message-ID: <167477.merged.1650288530@nixpkgs.nixlore.dev>
-In-Reply-To: <167477@nixpkgs.nixlore.dev>
-References: <167477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.commoncode: 30.0.0 -> 30.1.0
+Date: Mon, 18 Apr 2022 17:13:52 +0000
+Message-ID: <167498.c1101577232@nixpkgs.nixlore.dev>
+In-Reply-To: <167498@nixpkgs.nixlore.dev>
+References: <167498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167477
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167498#issuecomment-1101577232
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd0b06056033fd45dd40edd71173afdd082fc692.
+Superceded by https://github.com/NixOS/nixpkgs/pull/169192.
