@@ -1,27 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] didyoumean: init at 1.1.0
-Date: Mon, 18 Apr 2022 02:12:41 +0000
-Message-ID: <169146.r944020774@nixpkgs.nixlore.dev>
-In-Reply-To: <169146@nixpkgs.nixlore.dev>
-References: <169146@nixpkgs.nixlore.dev>
+Subject: Re: wireguard: peer endpoints are set after the opportunities to set DNS configuration
+Date: Mon, 18 Apr 2022 02:14:02 +0000
+Message-ID: <169128.c1101027253@nixpkgs.nixlore.dev>
+In-Reply-To: <169128@nixpkgs.nixlore.dev>
+References: <169128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169146#pullrequestreview-944020774
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169128#issuecomment-1101027253
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-`nixpkgs-review` happy, code needs to be formatted, otherwise good:
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-169146]$ dym subcutaenous
-Did you mean?
-1. subcutaneous
-2. subcyaneous
-3. subcutaneously
-4. subitaneous
-5. cuscutaceous
-```
-(subcutaneous, adjective: being, living, occurring, or administered under the skin)
+Why not have `wg.example.com` be resolvable by `192.168.2.1`?
