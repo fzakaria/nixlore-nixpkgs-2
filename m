@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] submitting-changes.chapter.md: explain that purple arrows are manual
-Date: Mon, 18 Apr 2022 19:31:30 +0000
-Message-ID: <162960.c1101693551@nixpkgs.nixlore.dev>
-In-Reply-To: <162960@nixpkgs.nixlore.dev>
-References: <162960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimpPlugins.bimp: init at 2.6
+Date: Mon, 18 Apr 2022 21:03:22 +0000
+Message-ID: <163031.c1101765586@nixpkgs.nixlore.dev>
+In-Reply-To: <163031@nixpkgs.nixlore.dev>
+References: <163031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162960#issuecomment-1101693551
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163031#issuecomment-1101765586
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The description is technically correct. I will leave the specific wording to others.
+Result of `nixpkgs-review pr 163031` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- gimp-with-plugins
+- gimpPlugins.bimp
+- glimpse-with-plugins
+- glimpsePlugins.bimp
