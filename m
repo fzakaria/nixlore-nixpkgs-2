@@ -1,47 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batman-adv: 2021.4 -> 2022.0
-Date: Mon, 18 Apr 2022 12:02:38 +0000
-Message-ID: <169124.c1101346097@nixpkgs.nixlore.dev>
-In-Reply-To: <169124@nixpkgs.nixlore.dev>
-References: <169124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.enaml: 0.14.1 -> 0.15.0
+Date: Mon, 18 Apr 2022 12:15:52 +0000
+Message-ID: <169181.c1101353529@nixpkgs.nixlore.dev>
+In-Reply-To: <169181@nixpkgs.nixlore.dev>
+References: <169181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169124#issuecomment-1101346097
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169181#issuecomment-1101353529
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169124` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- linuxKernel.packages.hardkernel_4_14.batman_adv
-- linuxPackages_hardkernel_latest.batman_adv
-
-  3 packages failed to build:
-
-- linuxPackages_4_14_hardened.batman_adv (linuxKernel.packages.linux_4_14_hardened.batman_adv)
-- linuxPackages_4_19_hardened.batman_adv (linuxKernel.packages.linux_4_19_hardened.batman_adv)
-- linuxPackages_5_4_hardened.batman_adv (linuxKernel.packages.linux_5_4_hardened.batman_adv)
-
-  18 packages built:
-
-- alfred
-- batctl
-- linuxKernel.packages.linux_4_14.batman_adv
-- linuxKernel.packages.linux_4_19.batman_adv
-- linuxKernel.packages.linux_4_9.batman_adv
-- linuxKernel.packages.linux_5_10.batman_adv
-- linuxPackages_5_10_hardened.batman_adv (linuxKernel.packages.linux_5_10_hardened.batman_adv)
-- linuxPackages.batman_adv (linuxKernel.packages.linux_5_15.batman_adv)
-- linuxPackages_hardened.batman_adv (linuxPackages_5_15_hardened.batman_adv)
-- linuxKernel.packages.linux_5_16.batman_adv
-- linuxPackages_latest.batman_adv (linuxKernel.packages.linux_5_17.batman_adv)
-- linuxKernel.packages.linux_5_4.batman_adv
-- linuxPackages_latest-libre.batman_adv (linuxKernel.packages.linux_latest_libre.batman_adv)
-- linuxPackages-libre.batman_adv (linuxKernel.packages.linux_libre.batman_adv)
-- linuxPackages_lqx.batman_adv (linuxKernel.packages.linux_lqx.batman_adv)
-- linuxPackages_testing_bcachefs.batman_adv (linuxKernel.packages.linux_testing_bcachefs.batman_adv)
-- linuxPackages_xanmod.batman_adv (linuxKernel.packages.linux_xanmod.batman_adv)
-- linuxPackages_zen.batman_adv (linuxKernel.packages.linux_zen.batman_adv)
+ok, 0.15 has `/lib/python3.9/site-packages/enaml-0.0.0.dist-info` vs previously `/lib/python3.9/site-packages/enaml-0.14.1.dist-info`. Looks like that was due to the switch to setuptools-scm (probably in https://github.com/nucleic/enaml/commit/7158ae310c1902da85f710736bca60922244071b?), applied one of the suggestions from https://github.com/NixOS/nixpkgs/issues/41136
