@@ -1,42 +1,66 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] f2: init at 1.8.0
-Date: Mon, 18 Apr 2022 00:28:56 +0000
-Message-ID: <169133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] F2: init at 1.8.0
+Date: Mon, 18 Apr 2022 00:28:57 +0000
+Message-ID: <169133.patch.2034eb4a273e@nixpkgs.nixlore.dev>
+In-Reply-To: <169133@nixpkgs.nixlore.dev>
+References: <169133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169133/commits/2034eb4a273e4864c2157b540e45cd3ae57c9244
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-f2 is a cross-platform command-line tool for batch renaming files and directories quickly and safely. Written in Go!
-
-https://github.com/ayoisaiah/f2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169133
-base-commit: 891d0226de6e281422a8d0d99814925fd7aed8d0
+ pkgs/tools/misc/f2/default.nix  | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/misc/f2/default.nix
+
+diff --git a/pkgs/tools/misc/f2/default.nix b/pkgs/tools/misc/f2/default.nix
+new file mode 100644
+index 000000000000..943ce72cc6ce
+--- /dev/null
++++ b/pkgs/tools/misc/f2/default.nix
+@@ -0,0 +1,27 @@
++{ lib, fetchFromGitHub, buildGoModule }:
++
++buildGoModule rec {
++  pname = "f2";
++  version = "1.8.0";
++
++  src = fetchFromGitHub {
++    owner = "ayoisaiah";
++    repo = "f2";
++    rev = "v${version}";
++    sha256 = "sha256-bNcPzvjVBH7x60kNjlUILiQGG3GDmqIB5T2WP3+nZ+s=";
++  };
++
++  vendorSha256 = "sha256-Cahqk+7jDMUtZq0zhBll1Tfryu2zSPBN7JKscV38360=";
++
++  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
++
++  # has no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Command-line batch renaming tool";
++    homepage = "https://github.com/ayoisaiah/f2";
++    license = licenses.mit;
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e6aadc95f12..6286f315cc31 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3132,6 +3132,8 @@ with pkgs;
+ 
+   extrude = callPackage ../tools/security/extrude { };
+ 
++  f2 = callPackage ../tools/misc/f2 {};
++
+   f3 = callPackage ../tools/filesystems/f3 { };
+ 
+   f3d = callPackage ../applications/graphics/f3d {
