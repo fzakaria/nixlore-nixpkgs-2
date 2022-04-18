@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: 2.2.3 -> 2.2.5
-Date: Mon, 18 Apr 2022 21:11:51 +0000
-Message-ID: <161789.merged.1650316311@nixpkgs.nixlore.dev>
-In-Reply-To: <161789@nixpkgs.nixlore.dev>
-References: <161789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
+Date: Mon, 18 Apr 2022 21:25:29 +0000
+Message-ID: <161788.c1101781416@nixpkgs.nixlore.dev>
+In-Reply-To: <161788@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161789
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1101781416
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 15a955260a0a30949a6300abaee67ac9fa3ea153.
+Thanks! I was able to add some code that iterates through all the packages in `boot.extraModulePackages` and checks if they are unfree or not, removing them if they are, now just finishing up running without root, and then I'll upload new ISOs for testing
