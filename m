@@ -1,17 +1,17 @@
-From: "hyphenrf" <hyphenrf@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME 42: gnome-online-accounts fails to load any webkit view after upgrade
-Date: Mon, 18 Apr 2022 19:01:45 +0000
-Message-ID: <169201.c1101663881@nixpkgs.nixlore.dev>
-In-Reply-To: <169201@nixpkgs.nixlore.dev>
-References: <169201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.35.3 -> 2.36.0
+Date: Mon, 18 Apr 2022 19:03:25 +0000
+Message-ID: <169223.c1101665267@nixpkgs.nixlore.dev>
+In-Reply-To: <169223@nixpkgs.nixlore.dev>
+References: <169223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169201#issuecomment-1101663881
-X-GitHub-Login: hyphenrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169223#issuecomment-1101665267
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-minimally, `env XDG_DATA_DIRS= gnome-control-center online-accounts` still produces the nullptr dereference and breaks webkit.
+> This will certainly have to target staging
 
-here's [strace.log](https://github.com/NixOS/nixpkgs/files/8507540/strace.log) with 20k string limit
+@lovesegfault rebased onto staging :)
