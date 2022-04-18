@@ -1,15 +1,21 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.coin:_0.1.3_=E2=86=92_0.1.4?=
-Date: Mon, 18 Apr 2022 13:00:12 +0000
-Message-ID: <167830.merged.1650286812@nixpkgs.nixlore.dev>
-In-Reply-To: <167830@nixpkgs.nixlore.dev>
-References: <167830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.bap: 2.2.0 -> 2.4.0
+Date: Mon, 18 Apr 2022 14:16:47 +0000
+Message-ID: <167615.c1101443361@nixpkgs.nixlore.dev>
+In-Reply-To: <167615@nixpkgs.nixlore.dev>
+References: <167615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167615#issuecomment-1101443361
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73a22ba300583b1e5247bac9778d7653d21e6ad3.
+> […] should I be attempting to build each upgraded package at all OCaml versions to see if there are any regressions
+
+This is the best way I know of.
+
+> Done, and seems to work fine.
+
+Thanks.
