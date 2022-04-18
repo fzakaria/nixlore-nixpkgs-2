@@ -1,38 +1,38 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/30] lxqt.qps: 2.4.0 -> 2.5.0
-Date: Mon, 18 Apr 2022 01:46:20 +0000
-Message-ID: <169144.patch.fd8f1024d022@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/30] lxqt.qterminal: 1.0.0 -> 1.1.0
+Date: Mon, 18 Apr 2022 01:46:21 +0000
+Message-ID: <169144.patch.86000d0e1861@nixpkgs.nixlore.dev>
 In-Reply-To: <169144@nixpkgs.nixlore.dev>
 References: <169144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169144/commits/fd8f1024d02238677ba8b2095f0b3d28c3dad608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169144/commits/86000d0e1861cc398602b9a2a3a85b9c526f2ed6
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/qps/default.nix | 4 ++--
+ pkgs/desktops/lxqt/qterminal/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/qps/default.nix b/pkgs/desktops/lxqt/qps/default.nix
-index f8f134037755..bf6e4cf22045 100644
---- a/pkgs/desktops/lxqt/qps/default.nix
-+++ b/pkgs/desktops/lxqt/qps/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/desktops/lxqt/qterminal/default.nix b/pkgs/desktops/lxqt/qterminal/default.nix
+index 9412506385b3..6858acecf047 100644
+--- a/pkgs/desktops/lxqt/qterminal/default.nix
++++ b/pkgs/desktops/lxqt/qterminal/default.nix
+@@ -13,13 +13,13 @@
  
  mkDerivation rec {
-   pname = "qps";
--  version = "2.4.0";
-+  version = "2.5.0";
+   pname = "qterminal";
+-  version = "1.0.0";
++  version = "1.1.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    sha256 = "11mbzn4syfghb3zvdrw2011njagcw206ng6c8l9z9h3zlhmhcd57";
-+    sha256 = "hkcl9bBQP994TGr4CQQlRZR88IZiRdcbUNOXXf4kXdg=";
+-    sha256 = "12p3fnbkpj6z0iplg75304l8kvnn145iq6bpw30n9bwflxrd6yhd";
++    sha256 = "x+rgDrijDsMMdpU7afkn0dsSQbuBbEI9agoaLVsR/q8=";
    };
  
    nativeBuildInputs = [
