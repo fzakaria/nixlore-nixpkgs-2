@@ -1,15 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.enaml: 0.14.1 -> 0.15.0
-Date: Mon, 18 Apr 2022 11:22:58 +0000
-Message-ID: <169181.c1101326352@nixpkgs.nixlore.dev>
-In-Reply-To: <169181@nixpkgs.nixlore.dev>
-References: <169181@nixpkgs.nixlore.dev>
+Subject: Re: failure to build `lazy-options.json` on the main branch on x86_64-linux
+Date: Mon, 18 Apr 2022 11:23:46 +0000
+Message-ID: <169157.c1101326782@nixpkgs.nixlore.dev>
+In-Reply-To: <169157@nixpkgs.nixlore.dev>
+References: <169157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169181#issuecomment-1101326352
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169157#issuecomment-1101326782
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce `inkcut` no longer building after this change, looking into it
+> Unsure what went wrong with the merge commit or merge request: b6f5bf2
+
+I'm guessing it would be the missing `defaultText`.
