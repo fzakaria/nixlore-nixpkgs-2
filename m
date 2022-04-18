@@ -1,72 +1,49 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hqplayerd: use fc35 rpm
-Date: Mon, 18 Apr 2022 06:59:23 +0000
-Message-ID: <169169.patch.b3e86b6bcbbe@nixpkgs.nixlore.dev>
-In-Reply-To: <169169@nixpkgs.nixlore.dev>
-References: <169169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.11] evolution: disable hardware accelerated HTML rendering
+Date: Mon, 18 Apr 2022 07:09:55 +0000
+Message-ID: <169170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169169/commits/b3e86b6bcbbe0f36b1d9c075ea3cab642ce02242
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169170
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/hqplayerd/default.nix | 31 ++++--------------------------
- 1 file changed, 4 insertions(+), 27 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/hqplayerd/default.nix b/pkgs/servers/hqplayerd/default.nix
-index 64a5fd183813..e2b3abc6c0a6 100644
---- a/pkgs/servers/hqplayerd/default.nix
-+++ b/pkgs/servers/hqplayerd/default.nix
-@@ -21,36 +21,13 @@
- , meson
- , ninja
- }:
--let
--  # hqplayerd relies on some package versions available for the fc34 release,
--  # which has out-of-date pkgs compared to nixpkgs. The following drvs
--  # can/should be removed when the fc35 hqplayer rpm is made available.
--  gupnp_1_2 = gupnp.overrideAttrs (old: rec {
--    pname = "gupnp";
--    version = "1.2.7";
--    src = fetchurl {
--      url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--      sha256 = "sha256-hEEnbxr9AXbm9ZUCajpQfu0YCav6BAJrrT8hYis1I+w=";
--    };
--  });
--
--  gupnp-av_0_12 = gupnp-av.overrideAttrs (old: rec {
--    pname = "gupnp-av";
--    version = "0.12.11";
--    src = fetchurl {
--      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--      sha256 = "sha256-aJ3PFJKriZHa6ikTZaMlSKd9GiKU2FszYitVzKnOb9w=";
--    };
--    nativeBuildInputs = lib.subtractLists [ meson ninja ] old.nativeBuildInputs;
--  });
--in
- stdenv.mkDerivation rec {
-   pname = "hqplayerd";
-   version = "4.30.3-87";
- 
-   src = fetchurl {
--    url = "https://www.signalyst.eu/bins/${pname}/fc34/${pname}-${version}sse42.fc34.x86_64.rpm";
--    hash = "sha256-RX9KI+4HGDUJ3y3An1zTMJTz28Of2Awn7COeX6EQc38=";
-+    url = "https://www.signalyst.eu/bins/${pname}/fc35/${pname}-${version}.fc35.x86_64.rpm";
-+    hash = "sha256-fEze4aScWDwHDTXU0GatdopQf6FWcywWCGhR/7zXK7A=";
-   };
- 
-   unpackPhase = ''
-@@ -66,8 +43,8 @@ stdenv.mkDerivation rec {
-     gcc11.cc.lib
-     gnome.rygel
-     gssdp
--    gupnp_1_2
--    gupnp-av_0_12
-+    gupnp
-+    gupnp-av
-     lame
-     libgmpris
-     llvmPackages_10.openmp
+Since the update to webkitgtk 2.36 in #167920, webkitgtk enables hardware acceleration by default. This fully breaks GNOME Evolution for me, because the email compose window becomes unusable.
+
+This PR disables accelerated rendering via the environment variable WEBKIT_DISABLE_COMPOSITING_MODE=1. This is the default from before the webkitgtk update.
+
+I've tested this on my daily driver email setup.
+
+Fixes #168645. Relates to #168532.
+
+@NixOS/gnome
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169170
+base-commit: 7b38b03d76ab71bdc8dc325e3f6338d984cc35ca
