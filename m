@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "unscd: init at 0.53"
-Date: Mon, 18 Apr 2022 11:50:18 +0000
-Message-ID: <169190.c1101340227@nixpkgs.nixlore.dev>
+Date: Mon, 18 Apr 2022 11:55:33 +0000
+Message-ID: <169190.c1101342552@nixpkgs.nixlore.dev>
 In-Reply-To: <169190@nixpkgs.nixlore.dev>
 References: <169190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169190#issuecomment-1101340227
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169190#issuecomment-1101342552
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a fairly recent change.
+> It's a fairly recent change.
+
+Huh... nice to know them.
