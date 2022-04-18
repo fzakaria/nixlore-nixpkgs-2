@@ -1,18 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: fix build with kwayland 5.94
-Date: Mon, 18 Apr 2022 08:49:39 +0000
-Message-ID: <169180.c1101230926@nixpkgs.nixlore.dev>
-In-Reply-To: <169180@nixpkgs.nixlore.dev>
-References: <169180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
+Date: Mon, 18 Apr 2022 08:52:06 +0000
+Message-ID: <169116.rc851983252@nixpkgs.nixlore.dev>
+In-Reply-To: <169116.rc851965833@nixpkgs.nixlore.dev>
+References: <169116@nixpkgs.nixlore.dev> <169116.rc851965833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169180#issuecomment-1101230926
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r851983252
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Links for clickability:
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -1941,13 +1928,7 @@ in
+> [...]
+> -      systemd.services.systemd-networkd = {
+> -        wantedBy = [ "multi-user.target" ];
+> -        aliases = [ "dbus-org.freedesktop.network1.service" ];
+> -        restartTriggers = map (x: x.source) (attrValues unitFiles) ++ [
+> -          config.environment.etc."systemd/networkd.conf".source
+> -        ];
+> -      };
+> +      systemd.services.systemd-networkd.aliases = [ "dbus-org.freedesktop.network1.service" ];
 
-https://invent.kde.org/frameworks/kwayland/-/commit/de442e4a94e249a29cf2e005db8e0a5e4a6a13ed
-https://github.com/telegramdesktop/tdesktop/issues/24375
+We do not. But networkd runs fine without it
