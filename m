@@ -1,13 +1,13 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Mon, 18 Apr 2022 11:29:33 +0000
-Message-ID: <119132.rc852055060@nixpkgs.nixlore.dev>
+Date: Mon, 18 Apr 2022 15:41:57 +0000
+Message-ID: <119132.rc852207873@nixpkgs.nixlore.dev>
 In-Reply-To: <119132.rc847241203@nixpkgs.nixlore.dev>
 References: <119132@nixpkgs.nixlore.dev> <119132.rc847241203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r852055060
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r852207873
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  , nixosTests
 > +, srcOverride ? null
 
-@RaitoBezarius I'm sorry but I'd really prefer not giving write access to my fork to too many people (especially since I don't know if it's possible to restrict branches to certain collaborators)
+No problem, @minijackson
+I'd advise poking around and look for other frontend/backend projects which might have some `XXXFrontend` package in the head function.
