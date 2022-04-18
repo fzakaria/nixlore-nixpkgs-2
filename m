@@ -1,27 +1,23 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: curl-impersonate
-Date: Mon, 18 Apr 2022 02:20:33 +0000
-Message-ID: <169150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] didyoumean: init at 1.1.0
+Date: Mon, 18 Apr 2022 02:22:37 +0000
+Message-ID: <169146.rc851842331@nixpkgs.nixlore.dev>
+In-Reply-To: <169146.patch.dcf8b95055b9@nixpkgs.nixlore.dev>
+References: <169146@nixpkgs.nixlore.dev> <169146.patch.dcf8b95055b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169150
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169146#discussion_r851842331
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/tools/misc/didyoumean/default.nix b/pkgs/tools/misc/didyoumean/default.nix
+> @@ -0,0 +1,21 @@
+> +{ lib, stdenv, rustPlatform, fetchFromGitHub }:
 
-https://github.com/lwthiker/curl-impersonate is like curl, but doesn't get you blocked by cloudflare and other WAPs that insist you have the TLS fingerprint of a web browser.
+This is not used.
 
-> A special compilation of [curl](https://github.com/curl/curl)[](https://github.com/lwthiker/curl-impersonate#why) that makes it impersonate real browsers. It can impersonate the four major browsers: Chrome, Edge, Safari & Firefox. This curl binary is able to perform a TLS handshake that is identical to that of a real browser.
-
-**Metadata**
-
-* homepage URL: https://github.com/lwthiker/curl-impersonate
-* source URL: https://github.com/lwthiker/curl-impersonate
-* license: MIT
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/169150
+```suggestion
+{ lib, rustPlatform, fetchFromGitHub }:
+```
