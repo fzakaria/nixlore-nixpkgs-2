@@ -1,19 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.35.3 -> 2.36.0
-Date: Mon, 18 Apr 2022 19:47:10 +0000
-Message-ID: <169223.r944757524@nixpkgs.nixlore.dev>
-In-Reply-To: <169223@nixpkgs.nixlore.dev>
-References: <169223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imap-tools: 0.52.0 -> 0.54.0
+Date: Mon, 18 Apr 2022 19:51:36 +0000
+Message-ID: <169076.c1101707797@nixpkgs.nixlore.dev>
+In-Reply-To: <169076@nixpkgs.nixlore.dev>
+References: <169076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169223#pullrequestreview-944757524
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169076#issuecomment-1101707797
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 169076` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tested `gitMinimal` and `gitFull` on both aarch64-linux and x86_64-linux.
+  3 packages built:
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+- paperless-ngx
+- python310Packages.imap-tools
+- python39Packages.imap-tools
