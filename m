@@ -1,56 +1,38 @@
-From: "revol-xut" <revol-xut@protonmail.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lingua-franca: 0.1.0 -> 0.2.0
-Date: Mon, 18 Apr 2022 14:08:23 +0000
-Message-ID: <169205.patch.2c54c0602d73@nixpkgs.nixlore.dev>
-In-Reply-To: <169205@nixpkgs.nixlore.dev>
-References: <169205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kmscon: Add fonts option
+Date: Mon, 18 Apr 2022 14:09:30 +0000
+Message-ID: <169206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169205/commits/2c54c0602d739b684b5b8dbf9496cdd4de5b226a
-X-GitHub-Login: tanneberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169206
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/lingua-franca/default.nix       | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/lingua-franca/default.nix b/pkgs/development/compilers/lingua-franca/default.nix
-index bb25853ee36d..b37bffdfd3bc 100644
---- a/pkgs/development/compilers/lingua-franca/default.nix
-+++ b/pkgs/development/compilers/lingua-franca/default.nix
-@@ -1,24 +1,22 @@
--{ lib, pkgs, stdenv, fetchFromGitHub, jdk11_headless }:
-+{ lib, pkgs, stdenv, fetchzip, jdk17_headless }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "lfc";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
--  src = fetchFromGitHub {
--    owner = "revol-xut";
--    repo = "lingua-franca-nix-releases";
--    rev = "d37bbfa530f0189c3e86ce0191134cdf42c6aec7";
--    sha256 = "/qMBOjffvShCPcbh9rJ7aVgdgZQ1hilHakjLyEhSmgs=";
-+  src = fetchzip {
-+    url = "https://github.com/lf-lang/lingua-franca/releases/download/v${version}/lfc_${version}.zip";
-+    sha256 = "rBx7UnPLufZBO7lG0In5upHqYCyRtI4kQv0V83CZHew=";
-   };
- 
--  buildInputs = [ jdk11_headless ];
-+  buildInputs = [ jdk17_headless ];
- 
--  _JAVA_HOME = "${jdk11_headless}/";
-+  _JAVA_HOME = "${jdk17_headless}/";
- 
-   postPatch = ''
-     substituteInPlace bin/lfc \
-       --replace 'base=`dirname $(dirname ''${abs_path})`' "base='$out'" \
--      --replace "run_lfc_with_args" "${jdk11_headless}/bin/java -jar $out/lib/jars/org.lflang.lfc-0.1.0-SNAPSHOT-all.jar"
-+      --replace "run_lfc_with_args" "${jdk17_headless}/bin/java -jar $out/lib/jars/org.lflang.lfc-${version}-SNAPSHOT-all.jar"
-   '';
- 
-   installPhase = ''
+Add `services.kmscon.fonts` configuration option.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169206
+base-commit: 2d1cfba3490ef02b5d5e40540289b171e54dab0a
