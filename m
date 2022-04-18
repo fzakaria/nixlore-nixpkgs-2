@@ -1,15 +1,15 @@
-From: "simonkampe" <simonkampe@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: VMware Player
-Date: Mon, 11 Apr 2022 20:27:26 +0000
-Message-ID: <142553.c1095533250@nixpkgs.nixlore.dev>
-In-Reply-To: <142553@nixpkgs.nixlore.dev>
-References: <142553@nixpkgs.nixlore.dev>
+Subject: Re: pulseaudio 15.0
+Date: Mon, 18 Apr 2022 12:14:23 +0000
+Message-ID: <142546.c1101352669@nixpkgs.nixlore.dev>
+In-Reply-To: <142546@nixpkgs.nixlore.dev>
+References: <142546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142553#issuecomment-1095533250
-X-GitHub-Login: simonkampe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142546#issuecomment-1101352669
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened this because at work we use VMs to keep the IDEs separated (industrial automation, PLCs etc.). We also share the VMs between us so I cannot really switch from vmware without unwanted overhead. It would be nice to be able to main NixOS on the work lappy though :) I still haven't figured out a way to run it properly.
+Updated in nixpkgs master.
