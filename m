@@ -1,19 +1,22 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] uasm: fix compilation on darwin; _7zz: cross-compilation fixes
-Date: Mon, 18 Apr 2022 22:16:09 +0000
-Message-ID: <169232.c1101810636@nixpkgs.nixlore.dev>
-In-Reply-To: <169232@nixpkgs.nixlore.dev>
-References: <169232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.rebez: init unstable-2019-06-20
+Date: Mon, 18 Apr 2022 22:16:13 +0000
+Message-ID: <169234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169232#issuecomment-1101810636
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169234
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169232` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+ocamlPackages.rebez: init unstable-2019-06-20
 
-  1 package built:
+Cubic bezier implementation in Reason / OCaml
 
-- uasm
+Question:
+* Since last Dune version change. Which dune version to use? None = Default?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169234
+base-commit: 3fedfb5f8ad1755140ba13382aa1e453fccf6e02
