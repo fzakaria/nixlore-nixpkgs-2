@@ -1,27 +1,54 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: graphical-session.target doesn't always start when running wayland sessions
-Date: Mon, 18 Apr 2022 01:24:13 +0000
-Message-ID: <169143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [21.11] Pantheon 6.1 backports 2022-04-18
+Date: Mon, 18 Apr 2022 01:35:17 +0000
+Message-ID: <169141.c1101011563@nixpkgs.nixlore.dev>
+In-Reply-To: <169141@nixpkgs.nixlore.dev>
+References: <169141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169143
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169141#issuecomment-1101011563
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The graphical-session.target systemd user target doesn't seem to get started when running a session from a display manager (in my case GDM), if that session is wayland based. Looks like the reason is that this is usually started from the [xsession wrapper script](https://github.com/NixOS/nixpkgs/blob/fd609f92336b4c1677697b09202cfc1439f35aec/nixos/modules/services/x11/display-managers/default.nix#L90), which obviously doesn't play a role in wayland sessions.
+Result of `nixpkgs-review pr 169141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-Easiest way to reproduce might be enable GDM and Sway and start a session. Then just confirm with `systemctl --user status graphical-session.target`.
+  36 packages built:
 
-### Expected behavior
-Should work the same way as in an X session, that is `graphical-session.target` is started on a new session and stopped on session exit, allow user units which are wanted by the graphical-session to also start and stop as expected on session starts and restarts.
-
-### Additional Context
-At least according to the [docs for GDM](https://help.gnome.org/admin/gdm/stable/configuration.html.en), there are PreSession and PostSession script facilities which sound like they might be just what we need. It would be much better, however, to able to implement this in a display manager agnostic way. Still, if we have to implement it as a GDM only feature initially, that's much better than nothing imho.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/169143
+- monitor
+- pantheon-tweaks
+- pantheon.elementary-code
+- pantheon.elementary-dock
+- pantheon.elementary-files
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-notifications
+- pantheon.elementary-session-settings
+- pantheon.gala
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-notifications
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-plug-sound
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- wingpanel-indicator-ayatana
