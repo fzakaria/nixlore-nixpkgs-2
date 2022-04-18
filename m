@@ -1,38 +1,72 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kmscon: Add fonts option
-Date: Mon, 18 Apr 2022 14:09:30 +0000
-Message-ID: <169206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kmscon: Add fonts option
+Date: Mon, 18 Apr 2022 14:09:31 +0000
+Message-ID: <169206.patch.11bbb28f8a69@nixpkgs.nixlore.dev>
+In-Reply-To: <169206@nixpkgs.nixlore.dev>
+References: <169206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169206/commits/11bbb28f8a6906f3402549af1c4bd24061f06ada
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add `services.kmscon.fonts` configuration option.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169206
-base-commit: 2d1cfba3490ef02b5d5e40540289b171e54dab0a
+ nixos/modules/services/ttys/kmscon.nix | 29 +++++++++++++++++++++-----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
+index 4fe720bf044b..e02ab3cb6b32 100644
+--- a/nixos/modules/services/ttys/kmscon.nix
++++ b/nixos/modules/services/ttys/kmscon.nix
+@@ -1,6 +1,6 @@
+ { config, pkgs, lib, ... }:
+ let
+-  inherit (lib) mkOption types mkIf;
++  inherit (lib) mapAttrs mkIf mkOption optional optionals types;
+ 
+   cfg = config.services.kmscon;
+ 
+@@ -28,6 +28,19 @@ in {
+         default = false;
+       };
+ 
++      fonts = mkOption {
++        description = "Fonts used by kmscon, in order of priority.";
++        default = null;
++        example = lib.literalExpression ''[ { name = "Source Code Pro"; package = pkgs.source-code-pro; } ]'';
++        type = with types;
++          let fontType = submodule {
++                options = {
++                  name = mkOption { type = str; description = "Font name, as used by fontconfig."; };
++                  package = mkOption { type = package; description = "Package providing the font."; };
++                };
++          }; in nullOr (nonEmptyListOf fontType);
++      };
++
+       extraConfig = mkOption {
+         description = "Extra contents of the kmscon.conf file.";
+         type = types.lines;
+@@ -87,11 +100,17 @@ in {
+ 
+     systemd.services.systemd-vconsole-setup.enable = false;
+ 
+-    services.kmscon.extraConfig = mkIf cfg.hwRender ''
+-      drm
+-      hwaccel
+-    '';
++    services.kmscon.extraConfig =
++      let
++        render = optionals cfg.hwRender [ "drm" "hwaccel" ];
++        fonts = optional (cfg.fonts != null) "font-name=${lib.concatMapStringsSep ", " (f: f.name) cfg.fonts}";
++      in lib.concatStringsSep "\n" (render ++ fonts);
+ 
+     hardware.opengl.enable = mkIf cfg.hwRender true;
++
++    fonts = mkIf (cfg.fonts != null) {
++      fontconfig.enable = true;
++      fonts = map (f: f.package) cfg.fonts;
++    };
+   };
+ }
