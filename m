@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: numpy tests stuck when using amd-blis and amd-libflame
-Date: Mon, 18 Apr 2022 18:16:51 +0000
-Message-ID: <142226.c1101625401@nixpkgs.nixlore.dev>
-In-Reply-To: <142226@nixpkgs.nixlore.dev>
-References: <142226@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ESO Addon Manager
+Date: Mon, 18 Apr 2022 18:16:54 +0000
+Message-ID: <142228.c1101625446@nixpkgs.nixlore.dev>
+In-Reply-To: <142228@nixpkgs.nixlore.dev>
+References: <142228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142226#issuecomment-1101625401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142228#issuecomment-1101625446
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
