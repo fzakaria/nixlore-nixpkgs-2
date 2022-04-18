@@ -1,15 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UE5 (Unreal Engine 5 Game Engine)
-Date: Mon, 11 Apr 2022 16:40:09 +0000
-Message-ID: <124963.c1095286352@nixpkgs.nixlore.dev>
-In-Reply-To: <124963@nixpkgs.nixlore.dev>
-References: <124963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpulseaudio: preserve vapi files
+Date: Mon, 18 Apr 2022 18:16:08 +0000
+Message-ID: <124913.c1101624750@nixpkgs.nixlore.dev>
+In-Reply-To: <124913@nixpkgs.nixlore.dev>
+References: <124913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124963#issuecomment-1095286352
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124913#issuecomment-1101624750
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wanted to thank you @juliosueiras for your hard work, very much appreciated :-)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
