@@ -1,39 +1,50 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaru-theme: unstable-2022-04-07 -> 22.04.4
-Date: Mon, 18 Apr 2022 09:53:52 +0000
-Message-ID: <169186.patch.56031e3a1775@nixpkgs.nixlore.dev>
-In-Reply-To: <169186@nixpkgs.nixlore.dev>
-References: <169186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] carla: 2.4.2 -> 2.4.3
+Date: Mon, 18 Apr 2022 09:59:40 +0000
+Message-ID: <169187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169186/commits/56031e3a17752df459238cc7bb471f1a97a89fe2
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169187
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/yaru/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/data/themes/yaru/default.nix b/pkgs/data/themes/yaru/default.nix
-index e2bc278299dd..18c471e4f96b 100644
---- a/pkgs/data/themes/yaru/default.nix
-+++ b/pkgs/data/themes/yaru/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yaru";
--  version = "unstable-2022-04-07"; # 22.04.3.1 is broken
-+  version = "22.04.4";
- 
-   src = fetchFromGitHub {
-     owner = "ubuntu";
-     repo = "yaru";
--    rev = "9bdbf66bf3718c6595c7a15ef4698ba471a36526";
--    sha256 = "02f6m0jxnsczw3y7v7bqdihxa33sx2z93yn3j8w4z9r9fv2pn06b";
-+    rev = version;
-+    sha256 = "sha256-EnlzjJDbiMIImn0XmiurK++JnD/kBqv4Mw6B/ps8d4Y=";
-   };
- 
-   nativeBuildInputs = [ meson sassc pkg-config glib ninja python3 ];
+Changes: https://github.com/falkTX/Carla/releases/tag/v2.4.3
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- carla
+- zrythm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169187
+base-commit: 33cf95ef36d9e2e7aec511297de9a845d6b729fe
