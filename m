@@ -1,30 +1,23 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs-lib.formats: fix tomlkit output
-Date: Mon, 18 Apr 2022 07:18:05 +0000
-Message-ID: <169171.patch.9233d3357911@nixpkgs.nixlore.dev>
-In-Reply-To: <169171@nixpkgs.nixlore.dev>
-References: <169171@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] staging-next 2022-04-18
+Date: Mon, 18 Apr 2022 07:24:06 +0000
+Message-ID: <169172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169171/commits/9233d3357911600683263a64cf346e84d5ac07c5
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169172
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/pkgs-lib/tests/formats.nix | 1 +
- 1 file changed, 1 insertion(+)
+Fix for one of channel blockers (`tpm2-abrmd` build) turned out to be a mass rebuild.
+- - -
+workflow docs: [nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy](https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy)
+constitutents: [hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents](https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents)
+jobset: [hydra.nixos.org/jobset/nixpkgs/staging-next](https://hydra.nixos.org/jobset/nixpkgs/staging-next)
+nix-review reports: https://malob.github.io/nix-review-tools-reports/
+previous staging-next: https://github.com/NixOS/nixpkgs/pull/168737
 
-diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-index 6ace13044b4c..aa51e2c5842b 100644
---- a/pkgs/pkgs-lib/tests/formats.nix
-+++ b/pkgs/pkgs-lib/tests/formats.nix
-@@ -165,6 +165,7 @@ in runBuildTests {
- 
-       [attrs]
-       foo = "foo"
-+
-       [level1.level2.level3]
-       level4 = "deep"
-     '';
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169172
+base-commit: 0d75eff60a9dc44373c9d9b56c04b4eb4664459f
