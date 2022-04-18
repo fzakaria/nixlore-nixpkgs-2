@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] libarchive: add patch for CVE-2022-26280
-Date: Mon, 18 Apr 2022 11:45:17 +0000
-Message-ID: <169122.merged.1650282317@nixpkgs.nixlore.dev>
-In-Reply-To: <169122@nixpkgs.nixlore.dev>
-References: <169122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "unscd: init at 0.53"
+Date: Mon, 18 Apr 2022 11:50:18 +0000
+Message-ID: <169190.c1101340227@nixpkgs.nixlore.dev>
+In-Reply-To: <169190@nixpkgs.nixlore.dev>
+References: <169190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169122
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169190#issuecomment-1101340227
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as 775b7bafe900bdbeb4b13e143db7f18e747937b8.
+It's a fairly recent change.
