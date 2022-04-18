@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonvpn-gui: 1.7.0 -> 1.8.0
-Date: Mon, 18 Apr 2022 13:20:19 +0000
-Message-ID: <169197.patch.f5ab0f0e9363@nixpkgs.nixlore.dev>
-In-Reply-To: <169197@nixpkgs.nixlore.dev>
-References: <169197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] lxqt: 1.0.0 -> 1.1.0
+Date: Mon, 18 Apr 2022 13:28:55 +0000
+Message-ID: <169144.c1101409729@nixpkgs.nixlore.dev>
+In-Reply-To: <169144@nixpkgs.nixlore.dev>
+References: <169144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169197/commits/f5ab0f0e9363f4204dfa23015fff043712f43e8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169144#issuecomment-1101409729
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/protonvpn-gui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 169144` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
-index ecfde0a39c20..032d9e3d5b83 100644
---- a/pkgs/applications/networking/protonvpn-gui/default.nix
-+++ b/pkgs/applications/networking/protonvpn-gui/default.nix
-@@ -16,13 +16,13 @@
- 
- buildPythonApplication rec {
-   pname = "protonvpn-gui";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "linux-app";
--    rev = version;
--    sha256 = "sha256-uzooFQBq2mhqTBr/cgea5cVQ889P70sgSk2vjXBQEfw=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-Od12qHiyXHu2JnjYV7amZz5xxL+eiWUVbcG5Tbcrr28=";
-   };
- 
-   nativeBuildInputs = [
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  32 packages built:
+
+- CuboCore.coreterminal
+- lxqt.compton-conf
+- lxqt.libfm-qt
+- lxqt.liblxqt
+- lxqt.libqtxdg
+- lxqt.libsysstat
+- lxqt.lximage-qt
+- lxqt.lxqt-about
+- lxqt.lxqt-admin
+- lxqt.lxqt-archiver
+- lxqt.lxqt-build-tools
+- lxqt.lxqt-config
+- lxqt.lxqt-globalkeys
+- lxqt.lxqt-notificationd
+- lxqt.lxqt-openssh-askpass
+- lxqt.lxqt-panel
+- lxqt.lxqt-policykit
+- lxqt.lxqt-powermanagement
+- lxqt.lxqt-qtplugin
+- lxqt.lxqt-runner
+- lxqt.lxqt-session
+- lxqt.lxqt-sudo
+- lxqt.lxqt-themes
+- lxqt.obconf-qt
+- lxqt.pavucontrol-qt
+- pcmanfm-qt (lxqt.pcmanfm-qt)
+- lxqt.qps
+- lxqt.qterminal
+- lxqt.qtermwidget
+- lxqt.screengrab
+- lxqt.xdg-desktop-portal-lxqt
+- virt-manager-qt
