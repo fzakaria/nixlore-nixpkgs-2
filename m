@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Mon, 18 Apr 2022 09:15:18 +0000
-Message-ID: <169116.rc851994789@nixpkgs.nixlore.dev>
+Date: Mon, 18 Apr 2022 09:15:38 +0000
+Message-ID: <169116.rc851994968@nixpkgs.nixlore.dev>
 In-Reply-To: <169116.rc851965833@nixpkgs.nixlore.dev>
 References: <169116@nixpkgs.nixlore.dev> <169116.rc851965833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r851994789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r851994968
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      };
 > +      systemd.services.systemd-networkd.aliases = [ "dbus-org.freedesktop.network1.service" ];
 
-So should this alias not be in here? Or should it be? Or it doesn't matter?
+We should probably at least have a comment explaining this line. I was quite surprised to see dbus stuff in stage1.
