@@ -1,30 +1,15 @@
-From: "xfnw" <xfnw@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgcrypt: 1.1.1 -> 1.1.4
-Date: Mon, 18 Apr 2022 18:11:36 +0000
-Message-ID: <168916.r944672436@nixpkgs.nixlore.dev>
-In-Reply-To: <168916@nixpkgs.nixlore.dev>
-References: <168916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinegrow: fix download link
+Date: Mon, 18 Apr 2022 19:09:58 +0000
+Message-ID: <168776.merged.1650308998@nixpkgs.nixlore.dev>
+In-Reply-To: <168776@nixpkgs.nixlore.dev>
+References: <168776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168916#pullrequestreview-944672436
-X-GitHub-Login: xfnw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168776
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] package name fits guidelines
-- [x] commit text fits guidelines
-- [x] meta.description fits guidelines
-- [x] meta.license is correct
-- [x] package built on x86_64-linux
-- [x] basic functionality of executables tested on x86_64-linux
-
-
-```
-1 package built:
-imgcrypt
-```
-
-Reviewed-by: xfnw <xfnw@users.noreply.github.com>
+Merged into master as ae7b7315854a6d0d0d67efb3574f77faef9efc9c.
