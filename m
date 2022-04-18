@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] supercollider: add plugin support; supercolliderPlugins.sc3-plugins: init at 3.11.1
-Date: Sat, 16 Apr 2022 17:17:08 +0000
-Message-ID: <147011.c1100712397@nixpkgs.nixlore.dev>
+Date: Mon, 18 Apr 2022 10:18:56 +0000
+Message-ID: <147011.c1101291203@nixpkgs.nixlore.dev>
 In-Reply-To: <147011@nixpkgs.nixlore.dev>
 References: <147011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147011#issuecomment-1100712397
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147011#issuecomment-1101291203
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've remodeled the plugin wrapper implementation after more popular packages (e.g. gimp, ibus) and made it a seperate `supercollider-with-plugins` wrapper rather than making it automatically wrap the derivation when `plugins` is passed as an argument to the package
 
-https://discourse.nixos.org/t/cant-rebuild-on-nixos-unstable-because-a-package-is-marked-as-broken-should-i-fix-it-or-ditch-it/18668/1
+Assuming test still passes in OfBorg and @JeffreyBenjaminBrown doesn't notice issues in the testing they mentioned on Discourse, do you have other comments or think this will be good to merge now @SuperSandro2000 since the plugin wrapping is now implemented more in line with other packages?
+
+Thank you for your help with this PR!
