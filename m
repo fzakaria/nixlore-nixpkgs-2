@@ -1,19 +1,19 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: curl-impersonate
-Date: Mon, 18 Apr 2022 02:22:38 +0000
-Message-ID: <169150.c1101030922@nixpkgs.nixlore.dev>
-In-Reply-To: <169150@nixpkgs.nixlore.dev>
-References: <169150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] didyoumean: init at 1.1.0
+Date: Mon, 18 Apr 2022 02:28:38 +0000
+Message-ID: <169146.rc851843836@nixpkgs.nixlore.dev>
+In-Reply-To: <169146.rc851842331@nixpkgs.nixlore.dev>
+References: <169146@nixpkgs.nixlore.dev> <169146.rc851842331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169150#issuecomment-1101030922
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169146#discussion_r851843836
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lwthiker/curl-impersonate/blob/main/INSTALL.md the build process produces a separate 'Chrome' and 'Firefox' impersonation binary
+> diff --git a/pkgs/tools/misc/didyoumean/default.nix b/pkgs/tools/misc/didyoumean/default.nix
+> @@ -0,0 +1,21 @@
+> +{ lib, stdenv, rustPlatform, fetchFromGitHub }:
 
-https://github.com/lwthiker/curl-impersonate/tree/main/chrome
-
-https://github.com/lwthiker/curl-impersonate/tree/main/firefox
+Thanks! Old habits die hard 🤪
