@@ -1,15 +1,15 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] searxng: init at 1.0.0
-Date: Sun, 17 Apr 2022 21:50:59 +0000
-Message-ID: <140461.closed.1650232259@nixpkgs.nixlore.dev>
-In-Reply-To: <140461@nixpkgs.nixlore.dev>
-References: <140461@nixpkgs.nixlore.dev>
+Subject: Re: libgtop is not reproducible
+Date: Mon, 18 Apr 2022 18:17:05 +0000
+Message-ID: <140175.c1101625599@nixpkgs.nixlore.dev>
+In-Reply-To: <140175@nixpkgs.nixlore.dev>
+References: <140175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140461
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140175#issuecomment-1101625599
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
