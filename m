@@ -1,42 +1,75 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc8102Binary: fix w/ store path containing "xxx"
-Date: Mon, 18 Apr 2022 20:23:59 +0000
-Message-ID: <169230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler: fix binary GHCs with store paths containing "xxx"
+Date: Mon, 18 Apr 2022 20:24:00 +0000
+Message-ID: <169230.patch.d331463a2c7e@nixpkgs.nixlore.dev>
+In-Reply-To: <169230@nixpkgs.nixlore.dev>
+References: <169230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169230/commits/d331463a2c7ed1fc9d2fe4b16c94df76a609a8b7
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At some point in Makefile xxx is substituted for three spaces relating
-to package files, causing it to access a nonexistent path.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+At some point in hadrian's installation Makefile used for e.g. alpine
+bindists 'xxx' is used as a placeholder for three spaces and later
+substituted back. This breaks if the store path itself contains 'xxx'.
+We adapt an upstream patch which will be part of 9.4 (and presumably
+9.0.3 and 9.2.3) as a workaround for this issue for 8.10.2 and 8.10.7
+which are the binary GHCs in nixpkgs affected.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169230
-base-commit: 4d528f22b8b3e6ca4212453aedb13c099a92ae77
+ pkgs/development/compilers/ghc/8.10.2-binary.nix | 14 ++++++++++++++
+ pkgs/development/compilers/ghc/8.10.7-binary.nix | 14 ++++++++++++++
+ 2 files changed, 28 insertions(+)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+index a29a5b0b5ab6..10ee40f710c8 100644
+--- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+@@ -272,6 +272,20 @@ stdenv.mkDerivation rec {
+     lib.optionalString stdenv.isLinux ''
+       find . -type f -executable -exec patchelf \
+           --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
++    '' +
++    # The hadrian install Makefile uses 'xxx' as a temporary placeholder in path
++    # substitution. Which can break the build if the store path / prefix happens
++    # to contain this string. This will be fixed with 9.4 bindists.
++    # https://gitlab.haskell.org/ghc/ghc/-/issues/21402
++    ''
++      # Detect hadrian Makefile by checking for the target that has the problem
++      if grep '^update_package_db' ghc-${version}*/Makefile > /dev/null; then
++        echo Hadrian bindist, applying workaround for xxx path substitution.
++        # based on https://gitlab.haskell.org/ghc/ghc/-/commit/dd5fecb0e2990b192d92f4dfd7519ecb33164fad.patch
++        substituteInPlace ghc-${version}*/Makefile --replace 'xxx' '\0xxx\0'
++      else
++        echo Not a hadrian bindist, not applying xxx path workaround.
++      fi
+     '';
+ 
+   # fix for `configure: error: Your linker is affected by binutils #16177`
+diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+index bf3ace0240c5..94ad5a78a0a7 100644
+--- a/pkgs/development/compilers/ghc/8.10.7-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+@@ -270,6 +270,20 @@ stdenv.mkDerivation rec {
+     lib.optionalString stdenv.isLinux ''
+       find . -type f -executable -exec patchelf \
+           --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
++    '' +
++    # The hadrian install Makefile uses 'xxx' as a temporary placeholder in path
++    # substitution. Which can break the build if the store path / prefix happens
++    # to contain this string. This will be fixed with 9.4 bindists.
++    # https://gitlab.haskell.org/ghc/ghc/-/issues/21402
++    ''
++      # Detect hadrian Makefile by checking for the target that has the problem
++      if grep '^update_package_db' ghc-${version}*/Makefile > /dev/null; then
++        echo Hadrian bindist, applying workaround for xxx path substitution.
++        # based on https://gitlab.haskell.org/ghc/ghc/-/commit/dd5fecb0e2990b192d92f4dfd7519ecb33164fad.patch
++        substituteInPlace ghc-${version}*/Makefile --replace 'xxx' '\0xxx\0'
++      else
++        echo Not a hadrian bindist, not applying xxx path workaround.
++      fi
+     '';
+ 
+   # fix for `configure: error: Your linker is affected by binutils #16177`
