@@ -1,49 +1,43 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] _7zz: build with useUasm in more platforms
-Date: Mon, 18 Apr 2022 17:22:44 +0000
-Message-ID: <169219.patch.8d81114a3768@nixpkgs.nixlore.dev>
-In-Reply-To: <169219@nixpkgs.nixlore.dev>
-References: <169219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-cpp: fix build by overriding abseil-cpp cxxStandard
+Date: Mon, 18 Apr 2022 17:26:55 +0000
+Message-ID: <169220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169219/commits/8d81114a3768284574cbb4d2828dacfd9bde7d6b
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169220
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/7zz/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
-index c4ccae0272eb..144a1b275926 100644
---- a/pkgs/tools/archivers/7zz/default.nix
-+++ b/pkgs/tools/archivers/7zz/default.nix
-@@ -3,7 +3,7 @@
- , fetchurl
- 
- , uasm
--, useUasm ? stdenv.isx86_64
-+, useUasm ? stdenv.isLinux
- 
-   # RAR code is under non-free unRAR license
-   # see the meta.license section below for more details
-@@ -13,11 +13,12 @@
- let
-   inherit (stdenv.hostPlatform) system;
-   platformSuffix =
--    if useUasm then
--      {
--        x86_64-linux = "_x64";
--      }.${system} or (throw "`useUasm` is not supported for system ${system}")
--    else "";
-+    lib.optionalString useUasm {
-+      aarch64-linux = "_arm64";
-+      i686-linux = "_x86";
-+      x86_64-linux = "_x64";
-+    }.${system} or
-+      (builtins.trace "7zz's ASM optimizations not available for `${system}`. Building without optimizations." "");
- in
- stdenv.mkDerivation rec {
-   pname = "7zz";
+Fixes #169134
+
+Didn't test this package nor dependencies. Would appreciate a review @samuela.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169220
+base-commit: 529ce4161a07f0b5a4a6d6cc4339d50f7cec77b5
