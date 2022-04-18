@@ -1,10 +1,10 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `python39Packages.tensorflow-bin` build failure on x86_64-linux as of `891d0226`
-Date: Mon, 18 Apr 2022 00:13:19 +0000
-Message-ID: <169129@nixpkgs.nixlore.dev>
+Subject: `python39Packages.sentry-sdk` build failure on x86_64-linux as of `891d0226`
+Date: Mon, 18 Apr 2022 00:14:28 +0000
+Message-ID: <169130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169130
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +12,34 @@ Content-Transfer-Encoding: 8bit
 
 
 ## Issue description
-Build of `python39Packages.tensorflow` failed on x86_64-linux as of 891d0226de6e281422a8d0d99814925fd7aed8d0. This is currently breaking python3Packages.tensorflow-bin.
+Build of `python39Packages.sentry-sdk` failed on x86_64-linux as of 891d0226de6e281422a8d0d99814925fd7aed8d0. This is currently breaking python3Packages.wandb.
+
 ```
-error: builder for '/nix/store/ra0brrxhlk461ig6imw2b0il7lyjbxli-python3.9-tensorflow-2.7.0.drv' failed with exit code 1;
+error: builder for '/nix/store/j4lfky79xqjiabprrqzba2d8mjm6rhf4-python3.9-sentry-sdk-1.5.8.drv' failed with exit code 1;
        last 10 log lines:
-       > Requirement already satisfied: protobuf>=3.9.2 in /nix/store/azllrykpck52hhismhn7vdfjqv8slh83-python3.9-protobuf-3.19.3/lib/python3.9/site-packages (from tensorflow-cpu==2.7.0) (3.19.3)
-       > Requirement already satisfied: numpy>=1.14.5 in /nix/store/lwk6w9022x0rn7v9jf4lraxyykb3yqzf-python3.9-numpy-1.21.5/lib/python3.9/site-packages (from tensorflow-cpu==2.7.0) (1.21.5)
-       > Requirement already satisfied: google-pasta>=0.1.1 in /nix/store/f5r90mvr7fhzbzf9b1qcxjx3v407dpin-python3.9-google-pasta-0.2.0/lib/python3.9/site-packages (from tensorflow-cpu==2.7.0) (0.2.0)
-       > Requirement already satisfied: tensorboard~=2.6 in /nix/store/h4qszvv52j0hq2pmiy5gadqpaqnyzah5-python3.9-tensorboard-2.8.0/lib/python3.9/site-packages (from tensorflow-cpu==2.7.0) (2.8.0)
-       > Requirement already satisfied: wrapt>=1.11.0 in /nix/store/yxgwr65bfpzb9py2q0rf7a1ididm9nph-python3.9-wrapt-1.13.3/lib/python3.9/site-packages (from tensorflow-cpu==2.7.0) (1.13.3)
-       > Requirement already satisfied: absl-py>=0.4.0 in /nix/store/kkwdp67afj2qk2h380zq4giiwi7y8wwl-python3.9-absl-py-1.0.0/lib/python3.9/site-packages (from tensorflow-cpu==2.7.0) (1.0.0)
-       > Requirement already satisfied: h5py>=2.9.0 in /nix/store/xshnrg2zmvc3chs9bm84s68zmmdrccj4-python3.9-h5py-3.6.0/lib/python3.9/site-packages (from tensorflow-cpu==2.7.0) (3.6.0)
-       > ERROR: Could not find a version that satisfies the requirement tensorflow-estimator<2.8,~=2.7.0rc0 (from tensorflow-cpu) (from versions: none)
-       > ERROR: No matching distribution found for tensorflow-estimator<2.8,~=2.7.0rc0
-       > 
-       For full logs, run 'nix log /nix/store/ra0brrxhlk461ig6imw2b0il7lyjbxli-python3.9-tensorflow-2.7.0.drv'.
+       > ERROR tests/integrations/flask/test_flask.py::test_errors_not_reported_twice[integrations0]
+       > ERROR tests/integrations/flask/test_flask.py::test_errors_not_reported_twice[integrations1]
+       > ERROR tests/integrations/flask/test_flask.py::test_logging - werkzeug.excepti...
+       > ERROR tests/integrations/flask/test_flask.py::test_500 - werkzeug.exceptions....
+       > ERROR tests/integrations/flask/test_flask.py::test_error_in_errorhandler - we...
+       > ERROR tests/integrations/flask/test_flask.py::test_tracing_success - werkzeug...
+       > ERROR tests/integrations/flask/test_flask.py::test_tracing_error - werkzeug.e...
+       > ERROR tests/integrations/flask/test_flask.py::test_class_based_views - werkze...
+       > ERROR tests/integrations/flask/test_flask.py::test_sentry_trace_context - wer...
+       > = 37 failed, 563 passed, 32 skipped, 18 deselected, 2 xfailed, 17 warnings, 38 errors in 75.70s (0:01:15) =
+       For full logs, run 'nix log /nix/store/j4lfky79xqjiabprrqzba2d8mjm6rhf4-python3.9-sentry-sdk-1.5.8.drv'.
+error: 1 dependencies of derivation '/nix/store/ygwhmibr8flr7xxxnif44w2wbi8i9fvq-python3.9-wandb-0.12.14.drv' failed to build
 ```
+
 [full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2181534947)
 
-python3Packages.tensorflow-bin maintainers cc: @jyp @abbradar @cdepillabout
-python39Packages.tensorflow maintainers cc: @jyp @abbradar
+python3Packages.wandb maintainers cc: @samuela
+python39Packages.sentry-sdk maintainers cc: @fabaff @gebner
 Other cc: n/a
 
 ### Steps to reproduce
 1. Checkout nixpkgs at commit 891d0226de6e281422a8d0d99814925fd7aed8d0
-2. Run `nix-build -A python39Packages.tensorflow`
+2. Run `nix-build -A python39Packages.sentry-sdk`
 
 ## Technical details
 ```
@@ -47,10 +50,11 @@ Other cc: n/a
  - version: `nix-env (Nix) 2.7.0`
  - nixpkgs: `/nix/store/r902mrj2iwsjhy8gs6y0rbr9nada0z4z-source`
 ```
+
 ## Misc.
 This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
 - [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2181534947) that created this issue.
-- Internal tag: 7571569481954458355
+- Internal tag: 3211800932645290548
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/169129
+GitHub: https://github.com/NixOS/nixpkgs/issues/169130
