@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jabref: 5.1 -> 5.3
-Date: Mon, 18 Apr 2022 18:15:55 +0000
-Message-ID: <134516.c1101624564@nixpkgs.nixlore.dev>
-In-Reply-To: <134516@nixpkgs.nixlore.dev>
-References: <134516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoflare: 1.6.7.1 -> 1.6.9
+Date: Mon, 18 Apr 2022 18:15:59 +0000
+Message-ID: <134442.c1101624625@nixpkgs.nixlore.dev>
+In-Reply-To: <134442@nixpkgs.nixlore.dev>
+References: <134442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134516#issuecomment-1101624564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134442#issuecomment-1101624625
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
