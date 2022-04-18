@@ -1,15 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wp4nix: init at 1.0.0
-Date: Mon, 18 Apr 2022 18:38:22 +0000
-Message-ID: <169183.c1101642953@nixpkgs.nixlore.dev>
-In-Reply-To: <169183@nixpkgs.nixlore.dev>
-References: <169183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uasm: 2.53 -> 2.55; _7zz: build with useUasm in more platforms
+Date: Mon, 18 Apr 2022 18:41:54 +0000
+Message-ID: <169219.r944700058@nixpkgs.nixlore.dev>
+In-Reply-To: <169219@nixpkgs.nixlore.dev>
+References: <169219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169183#issuecomment-1101642953
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169219#pullrequestreview-944700058
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As (probably?) the main author of wp4nix, I have a simple question: why would you want this in nixpkgs?
+Approved.
+
+LGTM
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
