@@ -1,40 +1,51 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mle: fix on darwin
-Date: Mon, 18 Apr 2022 13:39:22 +0000
-Message-ID: <169200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mle: fix on darwin
+Date: Mon, 18 Apr 2022 13:39:23 +0000
+Message-ID: <169200.patch.fc5bf74480f5@nixpkgs.nixlore.dev>
+In-Reply-To: <169200@nixpkgs.nixlore.dev>
+References: <169200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169200/commits/fc5bf74480f52f243b4c9b80fd4be2b95f060079
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-* fix on darwin, see https://github.com/NixOS/nixpkgs/pull/80131#issuecomment-899122362
-* install man page
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169200
-base-commit: bf27ea9cdb0c7cdc1f7aee1a29914b83684dac03
+ pkgs/applications/editors/mle/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/mle/default.nix b/pkgs/applications/editors/mle/default.nix
+index d57e4d36b4e3..55249dde579b 100644
+--- a/pkgs/applications/editors/mle/default.nix
++++ b/pkgs/applications/editors/mle/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, termbox, pcre, uthash, lua5_3 }:
++{ lib, stdenv, fetchFromGitHub, termbox, pcre, uthash, lua5_3, makeWrapper, installShellFiles }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mle";
+@@ -18,12 +18,22 @@ stdenv.mkDerivation rec {
+     patchShebangs tests/*
+   '';
+ 
++  nativeBuildInputs = [ makeWrapper installShellFiles ];
++
+   buildInputs = [ termbox pcre uthash lua5_3 ];
+ 
+   doCheck = true;
+ 
+   installFlags = [ "prefix=${placeholder "out"}" ];
+ 
++  postInstall = ''
++    installManPage mle.1
++  '';
++
++  postFixup = lib.optionalString stdenv.isDarwin ''
++    wrapProgram $out/bin/mle --prefix DYLD_LIBRARY_PATH : ${termbox}/lib
++  '';
++
+   meta = with lib; {
+     description = "Small, flexible terminal-based text editor";
+     homepage = "https://github.com/adsr/mle";
