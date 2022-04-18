@@ -1,15 +1,23 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wp4nix: init at 1.0.0
-Date: Mon, 18 Apr 2022 22:27:51 +0000
-Message-ID: <169183.c1101817163@nixpkgs.nixlore.dev>
-In-Reply-To: <169183@nixpkgs.nixlore.dev>
-References: <169183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xivlauncher: init at 1.0.0.4
+Date: Mon, 18 Apr 2022 22:55:49 +0000
+Message-ID: <169121.c1101834209@nixpkgs.nixlore.dev>
+In-Reply-To: <169121@nixpkgs.nixlore.dev>
+References: <169121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169183#issuecomment-1101817163
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169121#issuecomment-1101834209
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will answer tomorrow as I was heavily involved.
+Indeed, that fixed the builds (excepting netcoredbg, which I think we can ignore for now)! However, XIVLauncher does not start up for me:
+
+```
+$ XIVLauncher.Core 
+A fatal error was encountered. The library 'libhostpolicy.so' required to execute the application was not found in '/nix/store/0pprlpf1c588qwa8zsj88gvkvvd79qnm-dotnet-runtime-6.0.3'.
+Failed to run as a self-contained app.
+  - The application was run as a self-contained app because '/nix/store/4ffxzpkrjpbifx65cb5y5wpxwz5py4ny-XIVLauncher-1.0.0.1/lib/XIVLauncher/XIVLauncher.Core.runtimeconfig.json' did not specify a framework.
+  - If this should be a framework-dependent app, specify the appropriate framework in '/nix/store/4ffxzpkrjpbifx65cb5y5wpxwz5py4ny-XIVLauncher-1.0.0.1/lib/XIVLauncher/XIVLauncher.Core.runtimeconfig.json'.
+```
