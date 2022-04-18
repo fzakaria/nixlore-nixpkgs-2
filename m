@@ -1,15 +1,19 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-shell-pomodoro: 0.20.0 -> 0.21.0
-Date: Mon, 18 Apr 2022 08:15:15 +0000
-Message-ID: <169011.closed.1650269715@nixpkgs.nixlore.dev>
-In-Reply-To: <169011@nixpkgs.nixlore.dev>
-References: <169011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 2.6.7 -> 3.1.0
+Date: Mon, 18 Apr 2022 08:27:13 +0000
+Message-ID: <168929.c1101213794@nixpkgs.nixlore.dev>
+In-Reply-To: <168929@nixpkgs.nixlore.dev>
+References: <168929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169011
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168929#issuecomment-1101213794
+X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hmm, too bad that we keep on merging stuff that hasn't been tested on both platforms. I stayed away from just bumping sumneko to the latest version as he introduced deprecations: https://github.com/sumneko/lua-language-server/issues/980
+
+Hence my less ambitious PR: https://github.com/NixOS/nixpkgs/pull/168058
+
+Ping me next time if you are looking for someone to test under x86_64-darwin @sei40kr
