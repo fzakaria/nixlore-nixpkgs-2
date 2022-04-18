@@ -1,17 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "hyphenrf" <hyphenrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.35.3 -> 2.36.0
-Date: Mon, 18 Apr 2022 19:03:25 +0000
-Message-ID: <169223.c1101665267@nixpkgs.nixlore.dev>
-In-Reply-To: <169223@nixpkgs.nixlore.dev>
-References: <169223@nixpkgs.nixlore.dev>
+Subject: Re: GNOME 42: gnome-online-accounts fails to load any webkit view after upgrade
+Date: Mon, 18 Apr 2022 19:11:12 +0000
+Message-ID: <169201.c1101671726@nixpkgs.nixlore.dev>
+In-Reply-To: <169201@nixpkgs.nixlore.dev>
+References: <169201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169223#issuecomment-1101665267
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169201#issuecomment-1101671726
+X-GitHub-Login: hyphenrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This will certainly have to target staging
-
-@lovesegfault rebased onto staging :)
+I've taken the liberty to test page loads with different providers and it seems google has to be the damn thorn. only google's login page causes the exception, and only when I enter my email and press next.
