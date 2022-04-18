@@ -1,27 +1,22 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Mon, 18 Apr 2022 08:52:06 +0000
-Message-ID: <169116.rc851983252@nixpkgs.nixlore.dev>
-In-Reply-To: <169116.rc851965833@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev> <169116.rc851965833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] evolution: disable hardware accelerated HTML rendering
+Date: Mon, 18 Apr 2022 09:06:19 +0000
+Message-ID: <169170.c1101242120@nixpkgs.nixlore.dev>
+In-Reply-To: <169170@nixpkgs.nixlore.dev>
+References: <169170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r851983252
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169170#issuecomment-1101242120
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -1941,13 +1928,7 @@ in
-> [...]
-> -      systemd.services.systemd-networkd = {
-> -        wantedBy = [ "multi-user.target" ];
-> -        aliases = [ "dbus-org.freedesktop.network1.service" ];
-> -        restartTriggers = map (x: x.source) (attrValues unitFiles) ++ [
-> -          config.environment.etc."systemd/networkd.conf".source
-> -        ];
-> -      };
-> +      systemd.services.systemd-networkd.aliases = [ "dbus-org.freedesktop.network1.service" ];
+Result of `nixpkgs-review pr 169170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We do not. But networkd runs fine without it
+  4 packages built:
+
+- almanah
+- evolution
+- evolution-ews
+- evolutionWithPlugins
