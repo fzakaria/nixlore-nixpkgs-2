@@ -1,21 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.grip: 4.5.2 -> 4.6.1
-Date: Mon, 18 Apr 2022 16:17:07 +0000
-Message-ID: <168779.c1101536148@nixpkgs.nixlore.dev>
-In-Reply-To: <168779@nixpkgs.nixlore.dev>
-References: <168779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages.cudnn: migrate to redist cuda, fix missing zlib
+Date: Mon, 18 Apr 2022 16:22:47 +0000
+Message-ID: <168748.rc852234943@nixpkgs.nixlore.dev>
+In-Reply-To: <168748.rc852045240@nixpkgs.nixlore.dev>
+References: <168748@nixpkgs.nixlore.dev> <168748.rc852045240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168779#issuecomment-1101536148
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#discussion_r852234943
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing the patch that upstream rejected is :+1: from me!
+> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+> @@ -17,44 +23,53 @@
+> [...]
+>    majorMinorPatch = version: lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version));
+>    version = majorMinorPatch fullVersion;
+> -in stdenv.mkDerivation {
+> -  name = "cudatoolkit-${cudatoolkit.majorVersion}-cudnn-${version}";
+>  
+> +  cudatoolkit_root =
+> +    if useCudatoolkitRunfile
+> +    then lib.warn "Building cudnn against run-file based cudatoolkit instead of redist packages" cudatoolkit
 
-PR where that was introduced: #35345 .
-
-I have not used this in a while, although I do have a use for it these days! But don't think the YAML metadata will be important to me now :).
-
-Thanks!
+Deleted `lib.warn`
