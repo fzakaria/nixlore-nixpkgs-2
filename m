@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn2nix doesn't use .npmrc settings
-Date: Sun, 17 Apr 2022 07:17:00 +0000
-Message-ID: <139227.c1100820761@nixpkgs.nixlore.dev>
-In-Reply-To: <139227@nixpkgs.nixlore.dev>
-References: <139227@nixpkgs.nixlore.dev>
+Subject: Re: luaPackages.lgi fails to find cairo
+Date: Mon, 18 Apr 2022 18:16:50 +0000
+Message-ID: <139159.c1101625389@nixpkgs.nixlore.dev>
+In-Reply-To: <139159@nixpkgs.nixlore.dev>
+References: <139159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139227#issuecomment-1100820761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139159#issuecomment-1101625389
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
