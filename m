@@ -1,13 +1,13 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] *: riscv fixes/changes
-Date: Mon, 18 Apr 2022 20:13:18 +0000
-Message-ID: <168826.rc852381630@nixpkgs.nixlore.dev>
-In-Reply-To: <168826@nixpkgs.nixlore.dev>
-References: <168826@nixpkgs.nixlore.dev>
+Date: Mon, 18 Apr 2022 20:17:28 +0000
+Message-ID: <168826.rc852384175@nixpkgs.nixlore.dev>
+In-Reply-To: <168826.rc852381630@nixpkgs.nixlore.dev>
+References: <168826@nixpkgs.nixlore.dev> <168826.rc852381630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#discussion_r852381630
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#discussion_r852384175
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > +        visionFive=${lib.boolToString config.sdImage.visionFive}
 
-I'm a little bit wary of adding this firmware-specific hack to mainline nixpkgs, since I expect this to be fixed in the future releases of the vendor U-Boot. At the very least some explanation should be added (https://github.com/starfive-tech/u-boot/issues/30).
+That's one of the reasons I made this change it's own commit as well, so we could easily revert it.
+It is needed, but I'll add some explanation like you ask.
