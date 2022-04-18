@@ -1,46 +1,39 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicale: 3.1.5 -> 3.1.6
-Date: Mon, 18 Apr 2022 22:20:40 +0000
-Message-ID: <169235.patch.82f17bc19103@nixpkgs.nixlore.dev>
-In-Reply-To: <169235@nixpkgs.nixlore.dev>
-References: <169235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] jesec-rtorrent: 0.9.8-r15 -> 0.9.8-r16
+Date: Mon, 18 Apr 2022 22:22:02 +0000
+Message-ID: <169236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169235/commits/82f17bc191035d0a07a89457e7c734b46148dc03
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169236
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/radicale/3.x.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/radicale/3.x.nix b/pkgs/servers/radicale/3.x.nix
-index d0ed5cc97a64..90bb5b55d921 100644
---- a/pkgs/servers/radicale/3.x.nix
-+++ b/pkgs/servers/radicale/3.x.nix
-@@ -2,13 +2,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "radicale";
--  version = "3.1.5";
-+  version = "3.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "Kozea";
-     repo = "Radicale";
-     rev = "v${version}";
--    hash = "sha256-PGPUV0oOWmzc7Lih6D0sCwIuUB8FOyOrYUEIvMpr4HE=";
-+    hash = "sha256-qu3s/rx5649l7oeiumPtQ9zS9jorMwWMPfO7YdOeGfQ=";
-   };
- 
-   postPatch = ''
-@@ -20,7 +20,6 @@ python3.pkgs.buildPythonApplication rec {
-     passlib
-     vobject
-     python-dateutil
--    setuptools
-   ];
- 
-   checkInputs = with python3.pkgs; [
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169236
+base-commit: f53f90b66921488fb3681ac78528ce407b775590
