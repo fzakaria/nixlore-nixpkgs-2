@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symlinkJoin: use mkDerivation instead of runCommand
-Date: Mon, 18 Apr 2022 17:16:07 +0000
-Message-ID: <136597.c1101579047@nixpkgs.nixlore.dev>
-In-Reply-To: <136597@nixpkgs.nixlore.dev>
-References: <136597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP to fix opensmtpd's makemap issue #100419
+Date: Mon, 18 Apr 2022 17:16:09 +0000
+Message-ID: <136632.c1101579073@nixpkgs.nixlore.dev>
+In-Reply-To: <136632@nixpkgs.nixlore.dev>
+References: <136632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136597#issuecomment-1101579047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136632#issuecomment-1101579073
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
