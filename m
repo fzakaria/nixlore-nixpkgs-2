@@ -1,47 +1,48 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus: use pkgs.formats.json.generate to write config file
-Date: Mon, 18 Apr 2022 16:06:03 +0000
-Message-ID: <169216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus: use pkgs.formats.json.generate to write config file
+Date: Mon, 18 Apr 2022 16:06:04 +0000
+Message-ID: <169216.patch.7f01ff7822ac@nixpkgs.nixlore.dev>
+In-Reply-To: <169216@nixpkgs.nixlore.dev>
+References: <169216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169216/commits/7f01ff7822ac74f2e92a6fcc5367c16838038dd4
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This pull request fixes #168960.
-
-When writing the configuration file to the disk via a combination of echo piping to jq, we lost the quotes.
-This commit does basically just use the function introduced with RFC0042, instead implementing the write and format by the module itself.
-The `pkgs.formats.json`-function does handle that condition by handing the content to jq via file instead an echo and pipe combination.
-
-edit: I keep using `pkgs.formats.json`instead `pkgs.formats.yaml` as its basically what the old logic did, and i did not want to change the post processing from jq to json2yaml.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The old way of writing the file omited qoutes within strings which are needed by some configurations like federations.
+The quotes got lost when `echo`ing the content via `echo '${builtins.toJSON x}'`.
+The pkgs.formats.json does handle that race condition properly, so this commit switches the writing to that helper.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169216
-base-commit: bb172760ec10e97e10b58dc5e451e05edcd65b6b
+ nixos/modules/services/monitoring/prometheus/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index 52525e8935ba..ceb2db1faefd 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -3,6 +3,7 @@
+ with lib;
+ 
+ let
++  json = pkgs.formats.json { };
+   cfg = config.services.prometheus;
+ 
+   workingDir = "/var/lib/" + cfg.stateDir;
+@@ -34,13 +35,7 @@ let
+         promtool ${what} $out
+       '' else file;
+ 
+-  # Pretty-print JSON to a file
+-  writePrettyJSON = name: x:
+-    pkgs.runCommandLocal name { } ''
+-      echo '${builtins.toJSON x}' | ${pkgs.jq}/bin/jq . > $out
+-    '';
+-
+-  generatedPrometheusYml = writePrettyJSON "prometheus.yml" promConfig;
++  generatedPrometheusYml = json.generate "prometheus.yml" promConfig;
+ 
+   # This becomes the main config file for Prometheus
+   promConfig = {
