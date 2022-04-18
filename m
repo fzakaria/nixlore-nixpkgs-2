@@ -1,41 +1,69 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wp4nix: init at 1.0.0
-Date: Mon, 18 Apr 2022 09:48:36 +0000
-Message-ID: <169183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wp4nix: init at 1.0.0
+Date: Mon, 18 Apr 2022 09:48:37 +0000
+Message-ID: <169183.patch.3c0367bcc2e5@nixpkgs.nixlore.dev>
+In-Reply-To: <169183@nixpkgs.nixlore.dev>
+References: <169183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169183/commits/3c0367bcc2e5356657fb598254437ba3f1deb690
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds the tool [wp4nix](https://git.helsinki.tools/helsinki-systems/wp4nix). It helps packaging wordpress plugins and themes for NixOS.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169183
-base-commit: 6e4f70e8804273cff4e256e33c0568c202aa24b3
+ pkgs/development/tools/wp4nix/default.nix | 30 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/tools/wp4nix/default.nix
+
+diff --git a/pkgs/development/tools/wp4nix/default.nix b/pkgs/development/tools/wp4nix/default.nix
+new file mode 100644
+index 000000000000..967459e91b74
+--- /dev/null
++++ b/pkgs/development/tools/wp4nix/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildGoModule, fetchFromGitLab, nix, subversion }:
++
++buildGoModule rec {
++  pname = "wp4nix";
++  version = "1.0.0";
++
++  src = fetchFromGitLab {
++    domain = "git.helsinki.tools";
++    owner = "helsinki-systems";
++    repo = "wp4nix";
++    rev = "v${version}";
++    sha256 = "sha256-WJteeFUMr684yZEtUP13MqRjJ1UAeo48AzOPdLEE65w=";
++  };
++
++  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
++
++  postPatch = ''
++    substituteInPlace main.go --replace nix-hash ${nix}/bin/nix-hash
++    substituteInPlace svn.go --replace '"svn"' '"${subversion}/bin/svn"'
++  '';
++
++  meta = with lib; {
++    description = "Packaging helper for Wordpress themes and plugins";
++    homepage = "https://git.helsinki.tools/helsinki-systems/wp4nix";
++    license = licenses.mit;
++    maintainers = with maintainers; [ onny ];
++    platforms = platforms.linux;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 615bf750169f..515e1f5575f5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30143,6 +30143,8 @@ with pkgs;
+ 
+   wrapThunderbird = callPackage ../applications/networking/mailreaders/thunderbird/wrapper.nix { };
+ 
++  wp4nix = callPackage ../development/tools/wp4nix { };
++
+   wp-cli = callPackage ../development/tools/wp-cli { };
+ 
+   wsjtx = qt5.callPackage ../applications/radio/wsjtx { };
