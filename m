@@ -1,17 +1,19 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-cli writes absoloute executable store path to gitconfig
-Date: Mon, 18 Apr 2022 03:00:44 +0000
-Message-ID: <169115.c1101044838@nixpkgs.nixlore.dev>
-In-Reply-To: <169115@nixpkgs.nixlore.dev>
-References: <169115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: Avoid absoloute executable paths in gitconfig
+Date: Mon, 18 Apr 2022 03:01:18 +0000
+Message-ID: <169154.r944038062@nixpkgs.nixlore.dev>
+In-Reply-To: <169154@nixpkgs.nixlore.dev>
+References: <169154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169115#issuecomment-1101044838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169154#pullrequestreview-944038062
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It remains a simple one-off workaround every user has a) find out about and b) apply manually.
+Changes requested.
 
-A one off fix is fine. It's not like `.gitconfig` is a hidden or obscure file, most people have one and likely manage it directly via nix or at least keep it in a vcs. Certainly doesn't justify carrying a permanent patch.
+Absolutely don't see the need to carry a patch for this.
+
+https://github.com/NixOS/nixpkgs/issues/169115#issuecomment-1101044838 and following comments.
