@@ -1,16 +1,15 @@
-From: "baronleonardo" <baronleonardo@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cinnamon crashes and breaks when launching "Virtual keyboard"
-Date: Sat, 05 Mar 2022 11:56:09 +0000
-Message-ID: <101881.c1059750106@nixpkgs.nixlore.dev>
-In-Reply-To: <101881@nixpkgs.nixlore.dev>
-References: <101881@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon should manage user session with systemd
+Date: Mon, 18 Apr 2022 18:17:02 +0000
+Message-ID: <101817.c1101625563@nixpkgs.nixlore.dev>
+In-Reply-To: <101817@nixpkgs.nixlore.dev>
+References: <101817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101881#issuecomment-1059750106
-X-GitHub-Login: baronleonardo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101817#issuecomment-1101625563
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran `strace cinnamon-screensaver` and I found that it is missing `caribou`, just install it and the bug will disappear.
-I think this package is a must or we have a security-issue here
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
