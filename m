@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 480 -> 481
-Date: Mon, 18 Apr 2022 13:35:09 +0000
-Message-ID: <168875.c1101413988@nixpkgs.nixlore.dev>
-In-Reply-To: <168875@nixpkgs.nixlore.dev>
-References: <168875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages.cudnn: migrate to redist cuda, fix missing zlib
+Date: Mon, 18 Apr 2022 14:02:40 +0000
+Message-ID: <168748.c1101432361@nixpkgs.nixlore.dev>
+In-Reply-To: <168748@nixpkgs.nixlore.dev>
+References: <168748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168875#issuecomment-1101413988
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168748#issuecomment-1101432361
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #169198 for `release-21.11`.
+@FRidh @SuperSandro2000 I'd like to either get new change requests or a merge, because right now pytorch and cudnn are still broken (runtime errors) on master[^1]
+
+[^1]: ...I'm still trying to distill my failure example into something I can publish, but so far not too successful
