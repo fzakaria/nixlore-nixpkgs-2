@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove `nixpkgs.config.pulseaudio`; build packages with Pulse support by default
-Date: Mon, 18 Apr 2022 18:17:12 +0000
-Message-ID: <139344.c1101625693@nixpkgs.nixlore.dev>
-In-Reply-To: <139344@nixpkgs.nixlore.dev>
-References: <139344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sssd: Add secrets handling
+Date: Mon, 18 Apr 2022 20:22:32 +0000
+Message-ID: <139466.c1101730530@nixpkgs.nixlore.dev>
+In-Reply-To: <139466@nixpkgs.nixlore.dev>
+References: <139466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139344#issuecomment-1101625693
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139466#issuecomment-1101730530
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I personally don't need this PR to be merged anymore.
