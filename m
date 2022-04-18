@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amass: 3.19.1 -> 3.19.2
-Date: Mon, 18 Apr 2022 18:34:42 +0000
-Message-ID: <169218.c1101639997@nixpkgs.nixlore.dev>
-In-Reply-To: <169218@nixpkgs.nixlore.dev>
-References: <169218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wp4nix: init at 1.0.0
+Date: Mon, 18 Apr 2022 18:34:45 +0000
+Message-ID: <169183.c1101640028@nixpkgs.nixlore.dev>
+In-Reply-To: <169183@nixpkgs.nixlore.dev>
+References: <169183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169218#issuecomment-1101639997
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169183#issuecomment-1101640028
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169218` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Either cherry-pick the original commit and if you made significant changes you can add yourself to `Co-Authored-By: Name <you@example.com>`.
 
-  1 package built:
-
-- amass
+Or you correct the author of the existing commit by running `git commit --amend --author="Moritz Hedtke <Moritz.Hedtke@t-online.de>"`.
