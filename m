@@ -1,15 +1,18 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.enaml: 0.14.1 -> 0.15.0
-Date: Mon, 18 Apr 2022 12:15:52 +0000
-Message-ID: <169181.c1101353529@nixpkgs.nixlore.dev>
-In-Reply-To: <169181@nixpkgs.nixlore.dev>
-References: <169181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irpf: 2022-1.0 -> 2022-1.3
+Date: Mon, 18 Apr 2022 12:16:02 +0000
+Message-ID: <169088.c1101353627@nixpkgs.nixlore.dev>
+In-Reply-To: <169088@nixpkgs.nixlore.dev>
+References: <169088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169181#issuecomment-1101353529
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169088#issuecomment-1101353627
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, 0.15 has `/lib/python3.9/site-packages/enaml-0.0.0.dist-info` vs previously `/lib/python3.9/site-packages/enaml-0.14.1.dist-info`. Looks like that was due to the switch to setuptools-scm (probably in https://github.com/nucleic/enaml/commit/7158ae310c1902da85f710736bca60922244071b?), applied one of the suggestions from https://github.com/NixOS/nixpkgs/issues/41136
+Would be nice to improve application description by translating it to English, I suggest something like:
+`Brazillian government application for reporting income tax (IRFP - Imposto de Renda Pessoa Física - Receita Federal do Brasil)`
+
+`Receita Federal do Brasil` is there to show up as keywords.
