@@ -1,15 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.recordlinkage: init at 0.14
-Date: Mon, 18 Apr 2022 01:51:02 +0000
-Message-ID: <167081.c1101017973@nixpkgs.nixlore.dev>
-In-Reply-To: <167081@nixpkgs.nixlore.dev>
-References: <167081@nixpkgs.nixlore.dev>
+Date: Mon, 18 Apr 2022 02:21:34 +0000
+Message-ID: <167081.rc851842060@nixpkgs.nixlore.dev>
+In-Reply-To: <167081.rc843210433@nixpkgs.nixlore.dev>
+References: <167081@nixpkgs.nixlore.dev> <167081.rc843210433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167081#issuecomment-1101017973
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167081#discussion_r851842060
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you take a look @fabaff if possible? Thanks!
+> diff --git a/pkgs/development/python-modules/recordlinkage/default.nix b/pkgs/development/python-modules/recordlinkage/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    scikit-learn
+> +    joblib
+> +    networkx
+> +    bottleneck
+> +    numexpr
+> +  ];
+> +
+> +  checkInputs = [ pytest ];
+
+How are the tests started upstream?
