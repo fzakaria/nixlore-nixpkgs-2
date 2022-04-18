@@ -1,52 +1,72 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waylandpp: 0.2.9 -> 0.2.10
-Date: Mon, 18 Apr 2022 11:42:59 +0000
-Message-ID: <169191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waylandpp: 0.2.9 -> 0.2.10
+Date: Mon, 18 Apr 2022 11:43:00 +0000
+Message-ID: <169191.patch.a11d4f674628@nixpkgs.nixlore.dev>
+In-Reply-To: <169191@nixpkgs.nixlore.dev>
+References: <169191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169191/commits/a11d4f674628c8ed1209529deabcfadadd6217b8
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changes: https://github.com/NilsBrause/waylandpp/releases/tag/0.2.10
-
-Also added graphviz for doxygen.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+added graphviz for doxygen
 ---
+ pkgs/development/libraries/waylandpp/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix                  | 4 +++-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- kodi-wayland
-- waylandpp
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/169191
-base-commit: fd34fa6f1f54e3e1344f8342e4a1b8245b55a40e
+diff --git a/pkgs/development/libraries/waylandpp/default.nix b/pkgs/development/libraries/waylandpp/default.nix
+index 49e0e01872f5..30976e46bf1f 100644
+--- a/pkgs/development/libraries/waylandpp/default.nix
++++ b/pkgs/development/libraries/waylandpp/default.nix
+@@ -9,6 +9,7 @@
+ , buildPackages
+ , docSupport ? true
+ , doxygen ? null
++, graphviz ? null
+ }:
+ 
+ assert docSupport -> doxygen != null;
+@@ -16,13 +17,13 @@ assert docSupport -> doxygen != null;
+ with lib;
+ stdenv.mkDerivation rec {
+   pname = "waylandpp";
+-  version = "0.2.9";
++  version = "0.2.10";
+ 
+   src = fetchFromGitHub {
+     owner = "NilsBrause";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-c7sayJjQaqJWso2enESBx6OUW9vxxsfuHFolYDIYlXw=";
++    sha256 = "sha256-5/u6tp7/E4tjSfX+QJFmcUYdnyOgl9rB79PDE/SJH1o=";
+   };
+ 
+   cmakeFlags = [
+@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
+     "-DWAYLAND_SCANNERPP=${buildPackages.waylandpp}/bin/wayland-scanner++"
+   ];
+ 
+-  nativeBuildInputs = [ cmake pkg-config ] ++ optional docSupport doxygen;
++  nativeBuildInputs = [ cmake pkg-config ] ++ optionals docSupport [ doxygen graphviz ];
+   buildInputs = [ pugixml wayland libGL libffi ];
+ 
+   outputs = [ "bin" "dev" "lib" "out" ] ++ optionals docSupport [ "doc" "devman" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5f4fc54285df..1618a8fa840e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20874,7 +20874,9 @@ with pkgs;
+ 
+   wayland-protocols = callPackage ../development/libraries/wayland/protocols.nix { };
+ 
+-  waylandpp = callPackage ../development/libraries/waylandpp { };
++  waylandpp = callPackage ../development/libraries/waylandpp {
++    graphviz = graphviz-nox;
++  };
+ 
+   wcslib = callPackage ../development/libraries/science/astronomy/wcslib { };
+ 
