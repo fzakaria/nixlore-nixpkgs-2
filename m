@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to enable `CONFIG_DEBUG_INFO=y` `CONFIG_DEBUG_INFO_BTF=y` in the kernel
-Date: Mon, 18 Apr 2022 18:17:01 +0000
-Message-ID: <136515.c1101625550@nixpkgs.nixlore.dev>
-In-Reply-To: <136515@nixpkgs.nixlore.dev>
-References: <136515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install-tools: Fix handling of the -I flag
+Date: Mon, 18 Apr 2022 20:17:45 +0000
+Message-ID: <136124.c1101726994@nixpkgs.nixlore.dev>
+In-Reply-To: <136124@nixpkgs.nixlore.dev>
+References: <136124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136515#issuecomment-1101625550
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136124#issuecomment-1101726994
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+bump
