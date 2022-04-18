@@ -1,15 +1,20 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-watcom-v2-unwrapped: unstable-2022-03-14 -> unstable-2022-04-18
-Date: Mon, 18 Apr 2022 13:34:50 +0000
-Message-ID: <169173.merged.1650288890@nixpkgs.nixlore.dev>
-In-Reply-To: <169173@nixpkgs.nixlore.dev>
-References: <169173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] hydrus: 480 -> 481
+Date: Mon, 18 Apr 2022 13:35:07 +0000
+Message-ID: <169198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169173
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169198
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2ef59ce21af10fbc25c99d8bdd2598be3cf7e1c.
+Bot-based backport to `release-21.11`, triggered by a label in #168875.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169198
+base-commit: ac1191a866bf974d7e246cc7bb0b9c7e80d7cd7a
