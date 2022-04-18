@@ -1,69 +1,27 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wp4nix: init at 1.0.0
-Date: Mon, 18 Apr 2022 09:48:37 +0000
-Message-ID: <169183.patch.3c0367bcc2e5@nixpkgs.nixlore.dev>
-In-Reply-To: <169183@nixpkgs.nixlore.dev>
-References: <169183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metal-cli: 0.7.3 -> 0.7.4
+Date: Mon, 18 Apr 2022 09:49:44 +0000
+Message-ID: <169087.rc852012266@nixpkgs.nixlore.dev>
+In-Reply-To: <169087.rc851807350@nixpkgs.nixlore.dev>
+References: <169087@nixpkgs.nixlore.dev> <169087.rc851807350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169183/commits/3c0367bcc2e5356657fb598254437ba3f1deb690
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169087#discussion_r852012266
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wp4nix/default.nix | 30 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/tools/wp4nix/default.nix
+> diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
+> @@ -2,21 +2,24 @@
+> [...]
+>    ];
+>  
+> -  vendorSha256 = "sha256-F8d5i9jvjY11Pv6w0ZXI3jr0Wix++B/w9oRTuJGpQfE=";
+> -
+> +  # FIX-ME: Tests exist but aren't running.
+> +  #   go build github.com/equinix/metal-cli/tests: no non-test Go files in /build/source/tests
+> +  #   could not build binary for metal: exit status 1FAIL     github.com/equinix/metal-cli/tests
+>    doCheck = false;
 
-diff --git a/pkgs/development/tools/wp4nix/default.nix b/pkgs/development/tools/wp4nix/default.nix
-new file mode 100644
-index 000000000000..967459e91b74
---- /dev/null
-+++ b/pkgs/development/tools/wp4nix/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, buildGoModule, fetchFromGitLab, nix, subversion }:
-+
-+buildGoModule rec {
-+  pname = "wp4nix";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "git.helsinki.tools";
-+    owner = "helsinki-systems";
-+    repo = "wp4nix";
-+    rev = "v${version}";
-+    sha256 = "sha256-WJteeFUMr684yZEtUP13MqRjJ1UAeo48AzOPdLEE65w=";
-+  };
-+
-+  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
-+
-+  postPatch = ''
-+    substituteInPlace main.go --replace nix-hash ${nix}/bin/nix-hash
-+    substituteInPlace svn.go --replace '"svn"' '"${subversion}/bin/svn"'
-+  '';
-+
-+  meta = with lib; {
-+    description = "Packaging helper for Wordpress themes and plugins";
-+    homepage = "https://git.helsinki.tools/helsinki-systems/wp4nix";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ onny ];
-+    platforms = platforms.linux;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 615bf750169f..515e1f5575f5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30143,6 +30143,8 @@ with pkgs;
- 
-   wrapThunderbird = callPackage ../applications/networking/mailreaders/thunderbird/wrapper.nix { };
- 
-+  wp4nix = callPackage ../development/tools/wp4nix { };
-+
-   wp-cli = callPackage ../development/tools/wp-cli { };
- 
-   wsjtx = qt5.callPackage ../applications/radio/wsjtx { };
+Done
