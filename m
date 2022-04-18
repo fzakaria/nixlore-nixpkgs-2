@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.umap-learn: 0.5.2 -> 0.5.3
-Date: Mon, 18 Apr 2022 20:35:01 +0000
-Message-ID: <169127.merged.1650314101@nixpkgs.nixlore.dev>
-In-Reply-To: <169127@nixpkgs.nixlore.dev>
-References: <169127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.gd4o: init at 1.0a5
+Date: Mon, 18 Apr 2022 20:40:39 +0000
+Message-ID: <169226.rc852399911@nixpkgs.nixlore.dev>
+In-Reply-To: <169226.rc852390251@nixpkgs.nixlore.dev>
+References: <169226@nixpkgs.nixlore.dev> <169226.rc852390251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169127
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169226#discussion_r852399911
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f947895d6deaafbf64a80ff9ad52b31c76f7f89e.
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -435,6 +435,8 @@ let
+>  
+>      functory = callPackage ../development/ocaml-modules/functory { };
+>  
+> +    gd4o = callPackage ../development/ocaml-modules/gd4o { };
+
+in the debian family, Funtoo, and the AUR it seems to be called gd4o so I don't know.
+
+I agree though, the package output implies it's just gd
