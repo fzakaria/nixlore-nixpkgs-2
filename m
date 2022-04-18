@@ -1,17 +1,26 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: use pkgs.formats.json.generate to write config file
-Date: Mon, 18 Apr 2022 16:40:45 +0000
-Message-ID: <169216.r944588520@nixpkgs.nixlore.dev>
-In-Reply-To: <169216@nixpkgs.nixlore.dev>
-References: <169216@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.jaxlibWithCuda` build failure on x86_64-linux as of `891d0226`
+Date: Mon, 18 Apr 2022 16:47:15 +0000
+Message-ID: <169148.c1101557640@nixpkgs.nixlore.dev>
+In-Reply-To: <169148@nixpkgs.nixlore.dev>
+References: <169148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169216#pullrequestreview-944588520
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169148#issuecomment-1101557640
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I just bisected a similar bug (dm-tree failure) to
+```
+52f8cf58a4504e5e219faebffa51033e400e3aec is the first bad commit
+commit 52f8cf58a4504e5e219faebffa51033e400e3aec
+Author: Fabián Heredia Montiel <fabianhjr@protonmail.com>
+Date:   Thu Mar 24 11:28:35 2022 -0600
 
-Reviewed-by: amarshall <amarshall@users.noreply.github.com>
+    linux.stdenv: gcc_10 → gcc_11
+
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+```
