@@ -1,15 +1,19 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysstat: 12.4.4 -> 12.4.5
-Date: Mon, 18 Apr 2022 18:42:49 +0000
-Message-ID: <163174.merged.1650307369@nixpkgs.nixlore.dev>
-In-Reply-To: <163174@nixpkgs.nixlore.dev>
-References: <163174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helio-workstation: 3.8 -> 3.9
+Date: Mon, 18 Apr 2022 18:49:04 +0000
+Message-ID: <163132.c1101654738@nixpkgs.nixlore.dev>
+In-Reply-To: <163132@nixpkgs.nixlore.dev>
+References: <163132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163132#issuecomment-1101654738
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ca1096004246d23f84a7724d5515e50aa1714659.
+Result of `nixpkgs-review pr 163132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- helio-workstation
