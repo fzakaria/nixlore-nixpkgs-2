@@ -1,19 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-watcom-v2-unwrapped: unstable-2022-03-14 -> unstable-2022-04-18
-Date: Mon, 18 Apr 2022 12:49:01 +0000
-Message-ID: <169173.r944372145@nixpkgs.nixlore.dev>
-In-Reply-To: <169173@nixpkgs.nixlore.dev>
-References: <169173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ping: remove
+Date: Mon, 18 Apr 2022 13:10:25 +0000
+Message-ID: <169102.c1101396334@nixpkgs.nixlore.dev>
+In-Reply-To: <169102@nixpkgs.nixlore.dev>
+References: <169102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169173#pullrequestreview-944372145
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169102#issuecomment-1101396334
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> and the maintainer has shown no GitHub activity since 2021-16-10.
 
-LGTM, tests pass locally.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Yeah I think the attribute name really brings confusion and I am in favor of removing this since it's me that mark it broken. Just to clarify the Pantheon team currently maintains most third party Pantheon eco system packages **including this one** and I visit the nixpkgs repo at least once every 24 hours.
