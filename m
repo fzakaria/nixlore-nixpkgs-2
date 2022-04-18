@@ -1,37 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unpack-bootstrap-tools.sh: use patchelf to undo nuke-refs and nothing else
-Date: Mon, 18 Apr 2022 08:54:15 +0000
-Message-ID: <161925.rc851984386@nixpkgs.nixlore.dev>
-In-Reply-To: <161925.rc851718432@nixpkgs.nixlore.dev>
-References: <161925@nixpkgs.nixlore.dev> <161925.rc851718432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
+Date: Mon, 18 Apr 2022 16:54:24 +0000
+Message-ID: <161788.c1101562418@nixpkgs.nixlore.dev>
+In-Reply-To: <161788@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161925#discussion_r851984386
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1101562418
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
-> @@ -21,18 +21,29 @@ fi
-> [...]
->      if [ -z "${i##*/liblto*}" ]; then continue; fi
->      echo patching "$i"
-> -    LD_LIBRARY_PATH=$out/lib $LD_BINARY \
-> +    LD_LIBRARY_PATH=lib $LD_BINARY \
->          ./patchelf --set-interpreter $LD_BINARY --set-rpath $out/lib --force-rpath "$i"
->  done
->  
-> -for i in $out/lib/librt-*.so $out/lib/libpcre*; do
+I let a friend (Windows user) test the install with Plasma Installer image on an old laptop. The installer complained about missing internet (known issue), but it crashed when we tried to start the installer again.
 
-The line you highlighted was adding an RPATH to `librt.so`, which does not have an RPATH.
+I started it in terminal to see the issue.
 
-The unexplained reason why this worked is that every binary in the bootstrap-files is linked to `librt.so` (either directly or indirectly).  So every binary in the bootstrap-files would end up loading `librt.so`, and the RPATH from `librt.so` would therefore get included in the "aggregate RPATH" for the binary.  This is why we were getting away with leaving so many `nuke-refs`'d references to `/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-...` laying around.
+![Screenshot_20220418_162112](https://user-images.githubusercontent.com/91113/163842899-d014796a-f984-4360-b789-1296336e5afa.png)
 
-If `librt.so` gets patched, and if the unstated assumption that every binary is linked to it (directly or indirectly), then I think that `patchelf`'ing `libpcre.so` is unnecessary.  I can check this in the morning if knowing would be useful.
+![Screenshot_20220418_162415](https://user-images.githubusercontent.com/91113/163842927-c634c8e5-c5be-42cf-805e-1956597ce627.png)
 
-In general the reason why the current `unpack-bootstrap-tools.sh`'s use of `patchelf` works involves a lot of unexplained reasoning like this.  It works, but it is really hard to understand *why* it works.
+Now we try GNOME.
 
-The main benefit of this PR is to make the reasoning really simple and straightforward: we replace all of the `/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-...` references created by `nuke-refs` (with one exception: `libgcc_s.so`, which is explained in [this comment](https://github.com/NixOS/nixpkgs/blob/a9e0e1ea21675baddaac63ee1887b9763cd39702/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh#L40)), and do nothing else.
+Update: The Installer was good, but installation failed. The hardware config included unfree software (broadcom driver) and the installer has no option to allow unfree software.
 
-If it would help, I could rewrite the script to not only check that the `.so` has an RPATH before `patchelf`ing it, but also checks that the RPATH is `/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-...`.  This would bring us even closer to the goal of "undo what `nuke-refs` did and do nothing else".
+http://termbin.com/3he5
+
+We failed to install NixOS on the hardware (Dell Inspiron 1545).
