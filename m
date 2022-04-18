@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root.tests.roottest: init
-Date: Mon, 18 Apr 2022 17:16:20 +0000
-Message-ID: <136088.c1101579217@nixpkgs.nixlore.dev>
-In-Reply-To: <136088@nixpkgs.nixlore.dev>
-References: <136088@nixpkgs.nixlore.dev>
+Subject: Re: unable to enable `CONFIG_DEBUG_INFO=y` `CONFIG_DEBUG_INFO_BTF=y` in the kernel
+Date: Mon, 18 Apr 2022 18:17:01 +0000
+Message-ID: <136515.c1101625550@nixpkgs.nixlore.dev>
+In-Reply-To: <136515@nixpkgs.nixlore.dev>
+References: <136515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136088#issuecomment-1101579217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136515#issuecomment-1101625550
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
