@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] uasm: fix compilation on darwin; _7zz: cross-compilation fixes
-Date: Mon, 18 Apr 2022 21:47:42 +0000
-Message-ID: <169232.rc852438019@nixpkgs.nixlore.dev>
+Date: Mon, 18 Apr 2022 21:49:08 +0000
+Message-ID: <169232.rc852438741@nixpkgs.nixlore.dev>
 In-Reply-To: <169232.rc852434085@nixpkgs.nixlore.dev>
 References: <169232@nixpkgs.nixlore.dev> <169232.rc852434085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169232#discussion_r852438019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169232#discussion_r852438741
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,20 +24,22 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
 
-Seems it works:
-
 ```
-~/Projects/nixpkgs fix-uasm-macos
+~/Projects/nixpkgs master
 ❯ nix build .\#pkgsCross.aarch64-multiplatform.uasm
-
-~/Projects/nixpkgs fix-uasm-macos 40s
-❯ ./result/bin/uasm
-UASM v2.55, Jan  1 1980, Masm-compatible assembler.
-Portions Copyright (c) 1992-2002 Sybase, Inc. All Rights Reserved.
-Source code is available under the Sybase Open Watcom Public License.
-
-usage: UASM [ options ] filelist [@env_var]
-Run "Uasm -?" or "Uasm -h" for more info
+error: builder for '/nix/store/jg130hrb4dnai8ndfwa49xknxi48v6cs-uasm-aarch64-unknown-linux-gnu-2.55.drv' failed with exit code 2;
+       last 10 log lines:
+       > make: *** Waiting for unfinished jobs....
+       > make: *** [gccLinux64.mak:35: GccUnixR/apiemu.o] Error 127
+       > /nix/store/fcd0m68c331j7nkdxvnnpb8ggwsaiqac-bash-5.1-p16/bin/bash: line 1: gcc: command not found
+       > make: *** [gccLinux64.mak:35: GccUnixR/orgfixup.o] Error 127
+       > /nix/store/fcd0m68c331j7nkdxvnnpb8ggwsaiqac-bash-5.1-p16/bin/bash: line 1: gcc: command not found
+       > make: *** [gccLinux64.mak:35: GccUnixR/assemble.o] Error 127
+       > /nix/store/fcd0m68c331j7nkdxvnnpb8ggwsaiqac-bash-5.1-p16/bin/bash: line 1: gcc: command not found
+       > make: *** [gccLinux64.mak:35: GccUnixR/assume.o] Error 127
+       > /nix/store/fcd0m68c331j7nkdxvnnpb8ggwsaiqac-bash-5.1-p16/bin/bash: line 1: gcc: command not found
+       > make: *** [gccLinux64.mak:35: GccUnixR/atofloat.o] Error 127
+       For full logs, run 'nix log /nix/store/jg130hrb4dnai8ndfwa49xknxi48v6cs-uasm-aarch64-unknown-linux-gnu-2.55.drv'.
 ```
 
-(Not sure if it didn't work before though).
+So yeah, it didn't before. Nice bonus.
