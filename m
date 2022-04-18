@@ -1,15 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JetBrains JDK does not support JCEF
-Date: Mon, 18 Apr 2022 14:27:21 +0000
-Message-ID: <160468.c1101452136@nixpkgs.nixlore.dev>
-In-Reply-To: <160468@nixpkgs.nixlore.dev>
-References: <160468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] soundux: init at 0.2.7
+Date: Mon, 18 Apr 2022 18:01:44 +0000
+Message-ID: <160181.r944663706@nixpkgs.nixlore.dev>
+In-Reply-To: <160181@nixpkgs.nixlore.dev>
+References: <160181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160468#issuecomment-1101452136
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160181#pullrequestreview-944663706
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's works fine for me, I tested on: `IDEA Ultimate 2022.1` + jbr `11_0_14_1-b2043.25`.
+By devendoring we refer to building without these libraries coming from the soundux source: https://github.com/Soundux/Soundux/tree/0.2.7/lib  and rather being packaged directly in nixpkgs
