@@ -1,29 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Device-Tree-Overlays broke with linux 5.17 due to some dts w/o compatible
-Date: Mon, 18 Apr 2022 11:54:26 +0000
-Message-ID: <166114.c1101342077@nixpkgs.nixlore.dev>
-In-Reply-To: <166114@nixpkgs.nixlore.dev>
-References: <166114@nixpkgs.nixlore.dev>
+Subject: Re: omnisharp can't find libhostfxr.so
+Date: Mon, 18 Apr 2022 12:18:39 +0000
+Message-ID: <166543.c1101355187@nixpkgs.nixlore.dev>
+In-Reply-To: <166543@nixpkgs.nixlore.dev>
+References: <166543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166114#issuecomment-1101342077
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166543#issuecomment-1101355187
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked the above `.dts` files. In a comment, they are marked as "Device Tree fragment".
+> I've been seeing that same error thrown on my end as well.
+> 
+> Went ahead and bumped the dotnet core packages, and that doesn't seem to change the result (tested sdk 6.0.202):
+> ```
+> $ strings /nix/store/nm4zfzbx0c48vbg4sr4qx92fpqx4ysmi-dotnet-sdk-6.0.202/sdk/6.0.202/System.Configuration.ConfigurationManager.dll | grep System.Configuration,
+> WSystem.Configuration, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+> ```
+> 
+> Interestingly, sdk 7.0.100-preview.3.22179.4 also showed 4.0.0.0:
+> ```
+> $ strings /nix/store/zad8f78611z3c2znmsqrsavbc4xjbs2m-dotnet-sdk-7.0.100-preview.3.22179.4/sdk/7.0.100-preview.3.22179.4/System.Configuration.ConfigurationManager.dll | grep System.Configuration,
+> WSystem.Configuration, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+> ```
+> 
+> (Will be PRing the updates, and addition of 7.0, momentarily)
+> EDIT: Won't be PRing the updates yet, breaks a number of packages currently. Will PR the addition of 7.0 though
 
-I did a bit of digging. https://lore.kernel.org/lkml/1502831736-28282-1-git-send-email-trini@konsulko.com/ seems to suggest that there'll be more device tree fragments coming into the kernel:
+Seems like the omnisharp-roslyn package incorretly refernces this dll. It seems like a problem with the upstream repo, not the nix packaging.
 
-> Second, I think this is out of step with how a lot of overlay usage will
-occur.  My thinking is that with maximally useful overlays being
-available in mainline, lots of use-cases that we have today that result
-in a number of DTS files being included can become just overlays.  This
-is true in terms of not only evaluation kits but also when these systems
-are turned into custom hardware.  This is even more true for SoM based
-systems where a physical widget would be a SoM + carrier overlay +
-custom parts overlay.  These cases are going to be resolved with
-overlays being applied outside of the kernel.
-
-I checked the kernel Makefile tooling, and it seems it'll now create `.dtb` files with these overlays applied. I wonder why `fdtget` doesn't return the compatible string for these?
+Btw, I made a PR with the dotnet 6 bump here: https://github.com/NixOS/nixpkgs/pull/168486
