@@ -1,15 +1,17 @@
-From: "rsynnest" <rsynnest@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsvc: 1.2.4 -> 1.3.0
-Date: Mon, 18 Apr 2022 04:36:05 +0000
-Message-ID: <164629.c1101086930@nixpkgs.nixlore.dev>
-In-Reply-To: <164629@nixpkgs.nixlore.dev>
-References: <164629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 3.6.0 -> 3.6.1
+Date: Mon, 18 Apr 2022 08:03:24 +0000
+Message-ID: <164637.c1101195401@nixpkgs.nixlore.dev>
+In-Reply-To: <164637@nixpkgs.nixlore.dev>
+References: <164637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164629#issuecomment-1101086930
-X-GitHub-Login: rsynnest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164637#issuecomment-1101195401
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only use it as a dependency for unifi-video, which is EOL upstream so no longer getting updates. I'm happy to maintain it but I don't have any tests.
+> There is now [v3.7.0](https://github.com/telegramdesktop/tdesktop/releases/tag/v3.7.0).
+
+Still, we cannot build that since Qt 6 is not in nixpkgs yet.
