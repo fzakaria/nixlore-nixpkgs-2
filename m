@@ -1,17 +1,46 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: failure to build `lazy-options.json` on the main branch on x86_64-linux
-Date: Mon, 18 Apr 2022 04:28:40 +0000
-Message-ID: <169157.c1101083799@nixpkgs.nixlore.dev>
-In-Reply-To: <169157@nixpkgs.nixlore.dev>
-References: <169157@nixpkgs.nixlore.dev>
+Subject: Re: github-cli writes absoloute executable store path to gitconfig
+Date: Mon, 18 Apr 2022 04:29:29 +0000
+Message-ID: <169115.c1101084171@nixpkgs.nixlore.dev>
+In-Reply-To: <169115@nixpkgs.nixlore.dev>
+References: <169115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169157#issuecomment-1101083799
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169115#issuecomment-1101084171
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue is fixed by reverting the merge of #124019 (`git revert b6f5bf2cf0393193529b717772684216407b9896 -m 1`)
+Darwin doesn't seem to have the same problem, haven't tried non-nixos linux.
 
-Unsure what went wrong with the merge commit or merge request: b6f5bf2cf0393193529b717772684216407b9896
+darwin:
+```
+❯ where gh
+/Users/zowoq/.nix-profile/bin/gh
+
+❯ readlink $(where gh)
+/nix/store/rxhd1s48v3cj84a8jr52ib571x1ba1yq-gh-2.8.0/bin/gh
+
+❯ gh auth setup-git
+
+❯ git config --get-all 'credential.https://github.com.helper'
+
+!/Users/zowoq/.nix-profile/bin/gh auth git-credential
+```
+nixos:
+```
+❯ where gh
+/run/current-system/sw/bin/gh
+
+❯ readlink $(where gh)
+/nix/store/wzcw36ilw07xh2yykfgrj8v8in50564g-gh-2.8.0/bin/gh
+
+❯ gh auth setup-git
+
+❯ git config --get-all 'credential.https://github.com.helper'
+
+!/nix/store/wzcw36ilw07xh2yykfgrj8v8in50564g-gh-2.8.0/bin/gh auth git-credential
+```
+
+Allowing imperative configuration of gitconfig on nixos isn't something we should worry about anyway IMHO.
