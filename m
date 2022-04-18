@@ -1,285 +1,251 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ares: move to bsnes/ subdir
-Date: Mon, 18 Apr 2022 01:54:15 +0000
-Message-ID: <169147.patch.af8c5237d860@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] bsnes-hd: move to bsnes/ subdir
+Date: Mon, 18 Apr 2022 01:54:16 +0000
+Message-ID: <169147.patch.a6035820148b@nixpkgs.nixlore.dev>
 In-Reply-To: <169147@nixpkgs.nixlore.dev>
 References: <169147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169147/commits/af8c5237d86073a60f19adc679cf617f1f9342fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169147/commits/a6035820148b2e645166422d26596ef6bffcec1a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/ares/default.nix  | 84 -------------------
- .../emulators/ares/fix-ruby.patch             | 27 ------
- .../emulators/bsnes/ares/default.nix          | 84 +++++++++++++++++++
- .../emulators/bsnes/ares/fix-ruby.patch       | 27 ++++++
+ .../emulators/bsnes-hd/default.nix            | 55 -------------------
+ .../bsnes-hd/macos-copy-app-to-prefix.patch   | 18 ------
+ .../macos-replace-sips-with-png2icns.patch    | 13 -----
+ .../emulators/bsnes/bsnes-hd/default.nix      | 55 +++++++++++++++++++
+ .../bsnes-hd/macos-copy-app-to-prefix.patch   | 18 ++++++
+ .../macos-replace-sips-with-png2icns.patch    | 13 +++++
  pkgs/top-level/all-packages.nix               |  2 +-
- 5 files changed, 112 insertions(+), 112 deletions(-)
- delete mode 100644 pkgs/applications/emulators/ares/default.nix
- delete mode 100644 pkgs/applications/emulators/ares/fix-ruby.patch
- create mode 100644 pkgs/applications/emulators/bsnes/ares/default.nix
- create mode 100644 pkgs/applications/emulators/bsnes/ares/fix-ruby.patch
+ 7 files changed, 87 insertions(+), 87 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/bsnes-hd/default.nix
+ delete mode 100644 pkgs/applications/emulators/bsnes-hd/macos-copy-app-to-prefix.patch
+ delete mode 100644 pkgs/applications/emulators/bsnes-hd/macos-replace-sips-with-png2icns.patch
+ create mode 100644 pkgs/applications/emulators/bsnes/bsnes-hd/default.nix
+ create mode 100644 pkgs/applications/emulators/bsnes/bsnes-hd/macos-copy-app-to-prefix.patch
+ create mode 100644 pkgs/applications/emulators/bsnes/bsnes-hd/macos-replace-sips-with-png2icns.patch
 
-diff --git a/pkgs/applications/emulators/ares/default.nix b/pkgs/applications/emulators/ares/default.nix
+diff --git a/pkgs/applications/emulators/bsnes-hd/default.nix b/pkgs/applications/emulators/bsnes-hd/default.nix
 deleted file mode 100644
-index 33a7858455d6..000000000000
---- a/pkgs/applications/emulators/ares/default.nix
+index 6494185958c2..000000000000
+--- a/pkgs/applications/emulators/bsnes-hd/default.nix
 +++ /dev/null
-@@ -1,84 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
+@@ -1,55 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub
 -, pkg-config
--, alsa-lib
--, gtksourceview3
--, libXv
--, openal
--, libpulseaudio
--, libao
+-, libX11, libXv
 -, udev
 -, SDL2
+-, gtk2, gtksourceview
+-, alsa-lib, libao, openal, libpulseaudio
+-, libicns, Cocoa, OpenAL
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "ares";
--  version = "126";
+-stdenv.mkDerivation {
+-  pname = "bsnes-hd";
+-  version = "10.6-beta";
 -
 -  src = fetchFromGitHub {
--    owner = "ares-emulator";
--    repo = "ares";
--    rev = "v${version}";
--    sha256 = "1rj4vmz8lvpmfc6wni7222kagnw9f6jda9rcb6qky2kpizlp2d24";
--  };
--
--  parallel-rdp = fetchFromGitHub {
--    owner = "Themaister";
--    repo = "parallel-rdp-standalone";
--    rev = "0dcebe11ee79288441e40e145c8f340d81f52316";
--    sha256 = "1avp4wyfkhk5yfjqx5w3jbqghn2mq5la7k9248kjmnp9n9lip6w9";
+-    owner = "DerKoun";
+-    repo = "bsnes-hd";
+-    rev = "beta_10_6";
+-    sha256 = "0f3cd89fd0lqskzj98cc1pzmdbscq0psdjckp86w94rbchx7iw4h";
 -  };
 -
 -  patches = [
--    ./fix-ruby.patch
+-    # Replace invocation of `sips` with an equivalent invocation of `png2icns`
+-    # while assembling the .app directory hierarchy in the macos build. The
+-    # `sips` executable isn't in our environment during the build, but
+-    # `png2icns` is available by way of the dependency on libicns.
+-    ./macos-replace-sips-with-png2icns.patch
+-
+-    # During `make install` on macos the Makefile wants to move the .app into
+-    # the current user's home directory. This patches the Makefile such that
+-    # the .app ends up in $(prefix)/Applications. The $(prefix) variable will
+-    # be set to $out, so this will result in the .app ending up in the
+-    # Applications directory in the current nix profile.
+-    ./macos-copy-app-to-prefix.patch
 -  ];
+-
+-  nativeBuildInputs = [ pkg-config ]
+-    ++ lib.optionals stdenv.isDarwin [ libicns ];
+-
+-  buildInputs = [ SDL2 libao ]
+-    ++ lib.optionals stdenv.isLinux [ libX11 libXv udev gtk2 gtksourceview alsa-lib openal libpulseaudio ]
+-    ++ lib.optionals stdenv.isDarwin [ Cocoa OpenAL ];
 -
 -  enableParallelBuilding = true;
--  dontConfigure = true;
 -
--  nativeBuildInputs = [
--    pkg-config
--  ];
--
--  buildInputs = [
--    alsa-lib
--    gtksourceview3
--    libXv
--    openal
--    libpulseaudio
--    libao
--    udev
--    SDL2
--  ];
--
--  buildPhase = ''
--    runHook preBuild
--
--    rm -rf ares/n64/vulkan/parallel-rdp
--    ln -sf ${parallel-rdp} ares/n64/vulkan/parallel-rdp
--    make -C desktop-ui -j $NIX_BUILD_CORES openmp=true vulkan=true local=false hiro=gtk3
--
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/{bin,share/{applications,ares,pixmaps}}
--    cp desktop-ui/out/ares $out/bin
--    cp desktop-ui/resource/ares.desktop $out/share/applications
--    cp desktop-ui/resource/{ares{.ico,.png},font.png} $out/share/pixmaps
--    cp -r ares/{Shaders,System} $out/share/ares
--
--    runHook postInstall
--  '';
+-  makeFlags = [ "-C" "bsnes" "prefix=$(out)" ];
 -
 -  meta = with lib; {
--    homepage = "https://ares.dev";
--    description = "Open-source multi-system emulator with a focus on accuracy and preservation";
--    license = licenses.isc;
--    maintainers = with maintainers; [ Madouura ];
--    platforms = platforms.all;
+-    description = "A fork of bsnes that adds HD video features";
+-    homepage = "https://github.com/DerKoun/bsnes-hd";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ stevebob ];
+-    platforms = platforms.unix;
 -  };
 -}
-diff --git a/pkgs/applications/emulators/ares/fix-ruby.patch b/pkgs/applications/emulators/ares/fix-ruby.patch
+diff --git a/pkgs/applications/emulators/bsnes-hd/macos-copy-app-to-prefix.patch b/pkgs/applications/emulators/bsnes-hd/macos-copy-app-to-prefix.patch
 deleted file mode 100644
-index 01bd57ebaadd..000000000000
---- a/pkgs/applications/emulators/ares/fix-ruby.patch
+index d38efbc99bce..000000000000
+--- a/pkgs/applications/emulators/bsnes-hd/macos-copy-app-to-prefix.patch
 +++ /dev/null
-@@ -1,27 +0,0 @@
--diff --git a/ruby/GNUmakefile b/ruby/GNUmakefile
--index e85a51701..7fca89e0f 100644
----- a/ruby/GNUmakefile
--+++ b/ruby/GNUmakefile
--@@ -8,19 +8,9 @@ ifeq ($(ruby),)
--     ruby += audio.openal
--     ruby += input.quartz #input.carbon
--   else ifeq ($(platform),linux)
---    pkg_check1 = $(if $(shell test -e /usr/lib/lib$1.so && echo 1),$2)
---    pkg_check2 = $(if $(shell test -e /usr/lib/$(shell uname -m)-linux-gnu/lib$1.so && echo 1),$2)
---    pkg_check = $(call pkg_check1,$1,$2) $(call pkg_check2,$1,$2)
---    ruby += video.glx video.glx2 video.xshm
---    ruby += $(call pkg_check,Xv,video.xvideo)
---    ruby += audio.oss audio.alsa
---    ruby += $(call pkg_check,openal,audio.openal)
---    ruby += $(call pkg_check,pulse,audio.pulseaudio)
---    ruby += $(call pkg_check,pulse-simple,audio.pulseaudiosimple)
---    ruby += $(call pkg_check,ao,audio.ao)
---    ruby += input.xlib
---    ruby += $(call pkg_check,udev,input.udev)
---    ruby += $(call pkg_check,SDL2,input.sdl)
--+    ruby += video.glx video.glx2 video.xshm video.xvideo
--+    ruby += audio.oss audio.alsa audio.openal audio.pulseaudio audio.pulseaudiosimple audio.ao
--+    ruby += input.xlib input.udev input.sdl
--   else ifeq ($(platform),bsd)
--     pkg_check = $(if $(shell test -e /usr/local/lib/lib$1.so && echo 1),$2)
--     ruby += video.glx video.glx2 video.xshm
-diff --git a/pkgs/applications/emulators/bsnes/ares/default.nix b/pkgs/applications/emulators/bsnes/ares/default.nix
+@@ -1,18 +0,0 @@
+-diff --git a/bsnes/target-bsnes/GNUmakefile b/bsnes/target-bsnes/GNUmakefile
+-index 7a3ab9f..ec8a1a4 100644
+---- a/bsnes/target-bsnes/GNUmakefile
+-+++ b/bsnes/target-bsnes/GNUmakefile
+-@@ -43,11 +43,8 @@ ifeq ($(platform),windows)
+- else ifeq ($(shell id -un),root)
+- 	$(error "make install should not be run as root")
+- else ifeq ($(platform),macos)
+--	mkdir -p ~/Library/Application\ Support/$(name)/
+--	mkdir -p ~/Library/Application\ Support/$(name)/Database/
+--	mkdir -p ~/Library/Application\ Support/$(name)/Firmware/
+--	mkdir -p ~/Library/Application\ Support/$(name)/Shaders/
+--	cp -R out/$(name).app /Applications/$(name).app
+-+	mkdir -p $(prefix)/Applications
+-+	cp -R out/$(name).app $(prefix)/Applications
+- else ifneq ($(filter $(platform),linux bsd),)
+- 	mkdir -p $(prefix)/bin/
+- 	mkdir -p $(prefix)/share/applications/
+diff --git a/pkgs/applications/emulators/bsnes-hd/macos-replace-sips-with-png2icns.patch b/pkgs/applications/emulators/bsnes-hd/macos-replace-sips-with-png2icns.patch
+deleted file mode 100644
+index 85adb33e3ab4..000000000000
+--- a/pkgs/applications/emulators/bsnes-hd/macos-replace-sips-with-png2icns.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/bsnes/target-bsnes/GNUmakefile b/bsnes/target-bsnes/GNUmakefile
+-index 4c67bde..7a3ab9f 100644
+---- a/bsnes/target-bsnes/GNUmakefile
+-+++ b/bsnes/target-bsnes/GNUmakefile
+-@@ -33,7 +33,7 @@ ifeq ($(platform),macos)
+- 	cp Database/* out/$(name).app/Contents/MacOS/Database/
+- 	cp -r ../shaders/* out/$(name).app/Contents/macOS/Shaders/
+- 	cp $(ui)/resource/$(name).plist out/$(name).app/Contents/Info.plist
+--	sips -s format icns $(ui)/resource/$(name).png --out out/$(name).app/Contents/Resources/$(name).icns
+-+	png2icns out/$(name).app/Contents/Resources/$(name).icns $(ui)/resource/$(name).png
+- endif
+- 
+- verbose: hiro.verbose ruby.verbose nall.verbose all;
+diff --git a/pkgs/applications/emulators/bsnes/bsnes-hd/default.nix b/pkgs/applications/emulators/bsnes/bsnes-hd/default.nix
 new file mode 100644
-index 000000000000..33a7858455d6
+index 000000000000..6494185958c2
 --- /dev/null
-+++ b/pkgs/applications/emulators/bsnes/ares/default.nix
-@@ -0,0 +1,84 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
++++ b/pkgs/applications/emulators/bsnes/bsnes-hd/default.nix
+@@ -0,0 +1,55 @@
++{ lib, stdenv, fetchFromGitHub
 +, pkg-config
-+, alsa-lib
-+, gtksourceview3
-+, libXv
-+, openal
-+, libpulseaudio
-+, libao
++, libX11, libXv
 +, udev
 +, SDL2
++, gtk2, gtksourceview
++, alsa-lib, libao, openal, libpulseaudio
++, libicns, Cocoa, OpenAL
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "ares";
-+  version = "126";
++stdenv.mkDerivation {
++  pname = "bsnes-hd";
++  version = "10.6-beta";
 +
 +  src = fetchFromGitHub {
-+    owner = "ares-emulator";
-+    repo = "ares";
-+    rev = "v${version}";
-+    sha256 = "1rj4vmz8lvpmfc6wni7222kagnw9f6jda9rcb6qky2kpizlp2d24";
-+  };
-+
-+  parallel-rdp = fetchFromGitHub {
-+    owner = "Themaister";
-+    repo = "parallel-rdp-standalone";
-+    rev = "0dcebe11ee79288441e40e145c8f340d81f52316";
-+    sha256 = "1avp4wyfkhk5yfjqx5w3jbqghn2mq5la7k9248kjmnp9n9lip6w9";
++    owner = "DerKoun";
++    repo = "bsnes-hd";
++    rev = "beta_10_6";
++    sha256 = "0f3cd89fd0lqskzj98cc1pzmdbscq0psdjckp86w94rbchx7iw4h";
 +  };
 +
 +  patches = [
-+    ./fix-ruby.patch
++    # Replace invocation of `sips` with an equivalent invocation of `png2icns`
++    # while assembling the .app directory hierarchy in the macos build. The
++    # `sips` executable isn't in our environment during the build, but
++    # `png2icns` is available by way of the dependency on libicns.
++    ./macos-replace-sips-with-png2icns.patch
++
++    # During `make install` on macos the Makefile wants to move the .app into
++    # the current user's home directory. This patches the Makefile such that
++    # the .app ends up in $(prefix)/Applications. The $(prefix) variable will
++    # be set to $out, so this will result in the .app ending up in the
++    # Applications directory in the current nix profile.
++    ./macos-copy-app-to-prefix.patch
 +  ];
++
++  nativeBuildInputs = [ pkg-config ]
++    ++ lib.optionals stdenv.isDarwin [ libicns ];
++
++  buildInputs = [ SDL2 libao ]
++    ++ lib.optionals stdenv.isLinux [ libX11 libXv udev gtk2 gtksourceview alsa-lib openal libpulseaudio ]
++    ++ lib.optionals stdenv.isDarwin [ Cocoa OpenAL ];
 +
 +  enableParallelBuilding = true;
-+  dontConfigure = true;
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    gtksourceview3
-+    libXv
-+    openal
-+    libpulseaudio
-+    libao
-+    udev
-+    SDL2
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    rm -rf ares/n64/vulkan/parallel-rdp
-+    ln -sf ${parallel-rdp} ares/n64/vulkan/parallel-rdp
-+    make -C desktop-ui -j $NIX_BUILD_CORES openmp=true vulkan=true local=false hiro=gtk3
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,share/{applications,ares,pixmaps}}
-+    cp desktop-ui/out/ares $out/bin
-+    cp desktop-ui/resource/ares.desktop $out/share/applications
-+    cp desktop-ui/resource/{ares{.ico,.png},font.png} $out/share/pixmaps
-+    cp -r ares/{Shaders,System} $out/share/ares
-+
-+    runHook postInstall
-+  '';
++  makeFlags = [ "-C" "bsnes" "prefix=$(out)" ];
 +
 +  meta = with lib; {
-+    homepage = "https://ares.dev";
-+    description = "Open-source multi-system emulator with a focus on accuracy and preservation";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ Madouura ];
-+    platforms = platforms.all;
++    description = "A fork of bsnes that adds HD video features";
++    homepage = "https://github.com/DerKoun/bsnes-hd";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ stevebob ];
++    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/applications/emulators/bsnes/ares/fix-ruby.patch b/pkgs/applications/emulators/bsnes/ares/fix-ruby.patch
+diff --git a/pkgs/applications/emulators/bsnes/bsnes-hd/macos-copy-app-to-prefix.patch b/pkgs/applications/emulators/bsnes/bsnes-hd/macos-copy-app-to-prefix.patch
 new file mode 100644
-index 000000000000..01bd57ebaadd
+index 000000000000..d38efbc99bce
 --- /dev/null
-+++ b/pkgs/applications/emulators/bsnes/ares/fix-ruby.patch
-@@ -0,0 +1,27 @@
-+diff --git a/ruby/GNUmakefile b/ruby/GNUmakefile
-+index e85a51701..7fca89e0f 100644
-+--- a/ruby/GNUmakefile
-++++ b/ruby/GNUmakefile
-+@@ -8,19 +8,9 @@ ifeq ($(ruby),)
-+     ruby += audio.openal
-+     ruby += input.quartz #input.carbon
-+   else ifeq ($(platform),linux)
-+-    pkg_check1 = $(if $(shell test -e /usr/lib/lib$1.so && echo 1),$2)
-+-    pkg_check2 = $(if $(shell test -e /usr/lib/$(shell uname -m)-linux-gnu/lib$1.so && echo 1),$2)
-+-    pkg_check = $(call pkg_check1,$1,$2) $(call pkg_check2,$1,$2)
-+-    ruby += video.glx video.glx2 video.xshm
-+-    ruby += $(call pkg_check,Xv,video.xvideo)
-+-    ruby += audio.oss audio.alsa
-+-    ruby += $(call pkg_check,openal,audio.openal)
-+-    ruby += $(call pkg_check,pulse,audio.pulseaudio)
-+-    ruby += $(call pkg_check,pulse-simple,audio.pulseaudiosimple)
-+-    ruby += $(call pkg_check,ao,audio.ao)
-+-    ruby += input.xlib
-+-    ruby += $(call pkg_check,udev,input.udev)
-+-    ruby += $(call pkg_check,SDL2,input.sdl)
-++    ruby += video.glx video.glx2 video.xshm video.xvideo
-++    ruby += audio.oss audio.alsa audio.openal audio.pulseaudio audio.pulseaudiosimple audio.ao
-++    ruby += input.xlib input.udev input.sdl
-+   else ifeq ($(platform),bsd)
-+     pkg_check = $(if $(shell test -e /usr/local/lib/lib$1.so && echo 1),$2)
-+     ruby += video.glx video.glx2 video.xshm
++++ b/pkgs/applications/emulators/bsnes/bsnes-hd/macos-copy-app-to-prefix.patch
+@@ -0,0 +1,18 @@
++diff --git a/bsnes/target-bsnes/GNUmakefile b/bsnes/target-bsnes/GNUmakefile
++index 7a3ab9f..ec8a1a4 100644
++--- a/bsnes/target-bsnes/GNUmakefile
+++++ b/bsnes/target-bsnes/GNUmakefile
++@@ -43,11 +43,8 @@ ifeq ($(platform),windows)
++ else ifeq ($(shell id -un),root)
++ 	$(error "make install should not be run as root")
++ else ifeq ($(platform),macos)
++-	mkdir -p ~/Library/Application\ Support/$(name)/
++-	mkdir -p ~/Library/Application\ Support/$(name)/Database/
++-	mkdir -p ~/Library/Application\ Support/$(name)/Firmware/
++-	mkdir -p ~/Library/Application\ Support/$(name)/Shaders/
++-	cp -R out/$(name).app /Applications/$(name).app
+++	mkdir -p $(prefix)/Applications
+++	cp -R out/$(name).app $(prefix)/Applications
++ else ifneq ($(filter $(platform),linux bsd),)
++ 	mkdir -p $(prefix)/bin/
++ 	mkdir -p $(prefix)/share/applications/
+diff --git a/pkgs/applications/emulators/bsnes/bsnes-hd/macos-replace-sips-with-png2icns.patch b/pkgs/applications/emulators/bsnes/bsnes-hd/macos-replace-sips-with-png2icns.patch
+new file mode 100644
+index 000000000000..85adb33e3ab4
+--- /dev/null
++++ b/pkgs/applications/emulators/bsnes/bsnes-hd/macos-replace-sips-with-png2icns.patch
+@@ -0,0 +1,13 @@
++diff --git a/bsnes/target-bsnes/GNUmakefile b/bsnes/target-bsnes/GNUmakefile
++index 4c67bde..7a3ab9f 100644
++--- a/bsnes/target-bsnes/GNUmakefile
+++++ b/bsnes/target-bsnes/GNUmakefile
++@@ -33,7 +33,7 @@ ifeq ($(platform),macos)
++ 	cp Database/* out/$(name).app/Contents/MacOS/Database/
++ 	cp -r ../shaders/* out/$(name).app/Contents/macOS/Shaders/
++ 	cp $(ui)/resource/$(name).plist out/$(name).app/Contents/Info.plist
++-	sips -s format icns $(ui)/resource/$(name).png --out out/$(name).app/Contents/Resources/$(name).icns
+++	png2icns out/$(name).app/Contents/Resources/$(name).icns $(ui)/resource/$(name).png
++ endif
++ 
++ verbose: hiro.verbose ruby.verbose nall.verbose all;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 174a07af7177..8197b3aaa491 100644
+index 8197b3aaa491..927e4645e49f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1370,7 +1370,7 @@ with pkgs;
+@@ -1372,7 +1372,7 @@ with pkgs;
  
-   ### APPLICATIONS/EMULATORS/BSNES
+   ares = callPackage ../applications/emulators/bsnes/ares { };
  
--  ares = callPackage ../applications/emulators/ares { };
-+  ares = callPackage ../applications/emulators/bsnes/ares { };
- 
-   bsnes-hd = callPackage ../applications/emulators/bsnes-hd {
+-  bsnes-hd = callPackage ../applications/emulators/bsnes-hd {
++  bsnes-hd = callPackage ../applications/emulators/bsnes/bsnes-hd {
      inherit (gnome2) gtksourceview;
+     inherit (darwin.apple_sdk.frameworks) Cocoa OpenAL;
+   };
