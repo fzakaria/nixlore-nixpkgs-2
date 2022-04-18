@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.jaxlibWithCuda` build failure on x86_64-linux as of `891d0226`
-Date: Mon, 18 Apr 2022 19:24:19 +0000
-Message-ID: <169148.c1101688130@nixpkgs.nixlore.dev>
-In-Reply-To: <169148@nixpkgs.nixlore.dev>
-References: <169148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nextcord: 2.0.0a9 -> 2.0.0a10
+Date: Mon, 18 Apr 2022 19:24:33 +0000
+Message-ID: <169092.merged.1650309873@nixpkgs.nixlore.dev>
+In-Reply-To: <169092@nixpkgs.nixlore.dev>
+References: <169092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169148#issuecomment-1101688130
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169092
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking a stab at that @SomeoneSerge! Just to confirm: is that error within glibc or is it indicating a misuse of glibc APIs?
+Merged into master as c7b0f91b71ee8023e0659eb963ffbb7fc6fb618c.
