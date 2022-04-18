@@ -1,29 +1,29 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/30] lxqt.lxqt-about: 1.0.0 -> 1.1.0
-Date: Mon, 18 Apr 2022 01:46:02 +0000
-Message-ID: <169144.patch.bd27a2909aeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/30] lxqt.lxqt-admin: 1.0.0 -> 1.1.0
+Date: Mon, 18 Apr 2022 01:46:03 +0000
+Message-ID: <169144.patch.500b9d5a9ffe@nixpkgs.nixlore.dev>
 In-Reply-To: <169144@nixpkgs.nixlore.dev>
 References: <169144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169144/commits/bd27a2909aeb350f73a47c40f0120556659ccc4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169144/commits/500b9d5a9ffe50622baa2d0a2b7e809d045e7045
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-about/default.nix | 4 ++--
+ pkgs/desktops/lxqt/lxqt-admin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-about/default.nix b/pkgs/desktops/lxqt/lxqt-about/default.nix
-index abab373430bf..42c9084852c6 100644
---- a/pkgs/desktops/lxqt/lxqt-about/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-about/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-admin/default.nix b/pkgs/desktops/lxqt/lxqt-admin/default.nix
+index 120014b25f62..bfbe7a963445 100644
+--- a/pkgs/desktops/lxqt/lxqt-admin/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-admin/default.nix
+@@ -15,13 +15,13 @@
  
  mkDerivation rec {
-   pname = "lxqt-about";
+   pname = "lxqt-admin";
 -  version = "1.0.0";
 +  version = "1.1.0";
  
@@ -31,8 +31,8 @@ index abab373430bf..42c9084852c6 100644
      owner = "lxqt";
      repo = pname;
      rev = version;
--    sha256 = "1fr2mx19ks4crh7cjc080vkrzldzgmghxvrzjqq7lspkzd5a0pjb";
-+    sha256 = "GTnjmMVbkO5CeNLxNisD6XncqX32otaATZSka4YVNHo=";
+-    sha256 = "06l7vs8aqx37bhrxf9xa16g7rdmia8j73q78qfj6syw57f3ssjr9";
++    sha256 = "A5dpw/vG92tC4W1q1wpDyMdRn1ScEH7m287MCEGOp9w=";
    };
  
    nativeBuildInputs = [
