@@ -1,19 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rename nix attribute dfeet to d-feet (the actual program name)
-Date: Mon, 18 Apr 2022 14:55:05 +0000
-Message-ID: <169210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.findpython: 0.1.4 -> 0.1.5
+Date: Mon, 18 Apr 2022 14:57:00 +0000
+Message-ID: <169208.merged.1650293820@nixpkgs.nixlore.dev>
+In-Reply-To: <169208@nixpkgs.nixlore.dev>
+References: <169208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169210
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169208
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I tried a `nix run nixpkgs#d-feet` (which failed) but eventually found it was dfeet.
-
-@ktosiek any reason why not using d-feet as attribute name ?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/169210
+Merged into master as 910b7ca85c0d56cf36632274d6dd2338a23aba48.
