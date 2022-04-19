@@ -1,43 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curl: gate darwin workarounds behind stdenv.isDarwin to make life on linux easier
-Date: Tue, 19 Apr 2022 13:23:58 +0000
-Message-ID: <169331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: gate darwin workarounds behind stdenv.isDarwin to make life on linux easier
+Date: Tue, 19 Apr 2022 13:23:59 +0000
+Message-ID: <169331.patch.febceef0784a@nixpkgs.nixlore.dev>
+In-Reply-To: <169331@nixpkgs.nixlore.dev>
+References: <169331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169331/commits/febceef0784aa0826b63af636c58afbcb25ffc60
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…
-
 Closes #3382
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169331
-base-commit: 80657d0b2054ffa9abf6187fe3b2142cbb98d2b9
+ pkgs/tools/networking/curl/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 7c7f301552e7..a4056fd28a92 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -108,11 +108,6 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+       # Build without manual
+       "--disable-manual"
+-      # Disable default CA bundle, use NIX_SSL_CERT_FILE or fallback
+-      # to nss-cacert from the default profile.
+-      # https://github.com/curl/curl/issues/8696 - fallback is not supported by HTTP3
+-      (if http3Support then "--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt" else "--without-ca-bundle")
+-      "--without-ca-path"
+       (lib.enableFeature c-aresSupport "ares")
+       (lib.enableFeature ldapSupport "ldap")
+       (lib.enableFeature ldapSupport "ldaps")
+@@ -136,6 +131,12 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals stdenv.hostPlatform.isWindows [
+       "--disable-shared"
+       "--enable-static"
++    ] ++ lib.optionals stdenv.isDarwin [
++      # Disable default CA bundle, use NIX_SSL_CERT_FILE or fallback to nss-cacert from the default profile.
++      # Without this curl might detect /etc/ssl/cert.pem at build time on macOS, causing curl to ignore NIX_SSL_CERT_FILE.
++      # https://github.com/curl/curl/issues/8696 - fallback is not supported by HTTP3
++      (if http3Support then "--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt" else "--without-ca-bundle")
++      "--without-ca-path"
+     ];
+ 
+   CXX = "${stdenv.cc.targetPrefix}c++";
