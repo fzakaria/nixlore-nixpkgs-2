@@ -1,28 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apko: init at 0.3.3
-Date: Tue, 19 Apr 2022 15:55:21 +0000
-Message-ID: <169312.rc853237346@nixpkgs.nixlore.dev>
-In-Reply-To: <169312.patch.dcf4c8e7b947@nixpkgs.nixlore.dev>
-References: <169312@nixpkgs.nixlore.dev> <169312.patch.dcf4c8e7b947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lingua-franca: 0.1.0-alpha -> 0.1.0-beta
+Date: Tue, 19 Apr 2022 15:58:05 +0000
+Message-ID: <169205.rc853240137@nixpkgs.nixlore.dev>
+In-Reply-To: <169205.patch.2c54c0602d73@nixpkgs.nixlore.dev>
+References: <169205@nixpkgs.nixlore.dev> <169205.patch.2c54c0602d73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169312#discussion_r853237346
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169205#discussion_r853240137
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/apko/default.nix b/pkgs/development/tools/apko/default.nix
-> @@ -0,0 +1,74 @@
+> diff --git a/pkgs/development/compilers/lingua-franca/default.nix b/pkgs/development/compilers/lingua-franca/default.nix
+> @@ -1,14 +1,12 @@
 > [...]
-> +    "-X sigs.k8s.io/release-utils/version.gitVersion=v${version}"
-> +    "-X sigs.k8s.io/release-utils/version.gitTreeState=clean"
-> +  ];
-> +
-> +  # ldflags based on metadata from git and source
-> +  preBuild = ''
-> +    ldflags+=" -X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)"
-> +    ldflags+=" -X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "revol-xut";
+> -    repo = "lingua-franca-nix-releases";
+> -    rev = "d37bbfa530f0189c3e86ce0191134cdf42c6aec7";
+> -    sha256 = "/qMBOjffvShCPcbh9rJ7aVgdgZQ1hilHakjLyEhSmgs=";
+> +  src = fetchzip {
+> +    url = "https://github.com/lf-lang/lingua-franca/releases/download/v0.1.0-beta/lfc_0.1.0-beta.zip";
 
-I think it would also be alright to fill out the date with unix epoch 0, all the other software in nixpkgs does this.
-And you can get the commit with `src.rev`
+Please substitute the version string and change the version to `0.1.0-beta`.
