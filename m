@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aggregateModules: Use `out` output of modules
-Date: Mon, 18 Apr 2022 18:15:54 +0000
-Message-ID: <134942.c1101624548@nixpkgs.nixlore.dev>
-In-Reply-To: <134942@nixpkgs.nixlore.dev>
-References: <134942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] binutils: 2.35.1 -> 2.38
+Date: Tue, 19 Apr 2022 12:06:20 +0000
+Message-ID: <134917.c1102559620@nixpkgs.nixlore.dev>
+In-Reply-To: <134917@nixpkgs.nixlore.dev>
+References: <134917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134942#issuecomment-1101624548
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917#issuecomment-1102559620
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+It seems that cross-compilation suffered heavy losses due to the update: https://hydra.nixos.org/eval/1756232#tabs-now-fail
