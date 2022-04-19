@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password-gui-beta: add at 8.7.0-49
-Date: Tue, 19 Apr 2022 20:12:06 +0000
-Message-ID: <169139.merged.1650399126@nixpkgs.nixlore.dev>
-In-Reply-To: <169139@nixpkgs.nixlore.dev>
-References: <169139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: 0.21.0 -> 0.22.0
+Date: Tue, 19 Apr 2022 20:12:26 +0000
+Message-ID: <169301.c1103082938@nixpkgs.nixlore.dev>
+In-Reply-To: <169301@nixpkgs.nixlore.dev>
+References: <169301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169139
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169301#issuecomment-1103082938
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfef250eb8458dde59748eb5a8be9f980882f007.
+Built both firefox-unwrapped and firefox-esr-unwrapped on x86_64-linux.
