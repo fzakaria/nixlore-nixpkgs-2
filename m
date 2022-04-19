@@ -1,73 +1,46 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] pgadmin: fix pgadmin4 command
-Date: Tue, 19 Apr 2022 22:54:18 +0000
-Message-ID: <169370.patch.cf6b75adb05c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pgadmin: add werkzeug override
+Date: Tue, 19 Apr 2022 22:54:19 +0000
+Message-ID: <169370.patch.5cf8ef4ba411@nixpkgs.nixlore.dev>
 In-Reply-To: <169370@nixpkgs.nixlore.dev>
 References: <169370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169370/commits/cf6b75adb05c0f03fa08ed4efd2f79e763f6effe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169370/commits/5cf8ef4ba41161531fcfaae7e02c2c616d6902a7
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- pkgs/tools/admin/pgadmin/default.nix | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ pkgs/tools/admin/pgadmin/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
-index 50988681884e..9f2c5c085f1a 100644
+index 9f2c5c085f1a..77cfff9aa399 100644
 --- a/pkgs/tools/admin/pgadmin/default.nix
 +++ b/pkgs/tools/admin/pgadmin/default.nix
-@@ -25,9 +25,27 @@ let
-     yarnLock = ./yarn.lock;
-     yarnNix = ./yarn.nix;
-   };
-+
-+  pythonPackages = python3.pkgs.overrideScope (final: prev: rec {
-+    flask = prev.flask.overridePythonAttrs (oldAttrs: rec {
+@@ -33,7 +33,7 @@ let
+         inherit version;
+         sha256 = "sha256-4RIMIoyi9VO0cN9KX6knq2YlhGdSYGmYGz6wqRkCaH0=";
+       };
+-      disabledTests = (oldAttrs.disabledTests or []) ++ [
++      disabledTests = (oldAttrs.disabledTests or [ ]) ++ [
+         "test_aborting"
+       ];
+     });
+@@ -41,6 +41,13 @@ let
+       # Nothing of interest changed from 0.2 to 0.3
+       doCheck = false;
+     });
++    werkzeug = prev.werkzeug.overridePythonAttrs (oldAttrs: rec {
 +      version = "2.0.3";
 +      src = oldAttrs.src.override {
 +        inherit version;
-+        sha256 = "sha256-4RIMIoyi9VO0cN9KX6knq2YlhGdSYGmYGz6wqRkCaH0=";
++        sha256 = "sha256-uGP4/wV8UiFktgZ8niiwQRYbS+W6TQ2s7qpQoWOCLTw=";
 +      };
-+      disabledTests = (oldAttrs.disabledTests or []) ++ [
-+        "test_aborting"
-+      ];
 +    });
-+    flask-paranoid = prev.flask-paranoid.overridePythonAttrs (oldAttrs: rec {
-+      # Nothing of interest changed from 0.2 to 0.3
-+      doCheck = false;
-+    });
-+  });
-+
+   });
+ 
  in
- 
--python3.pkgs.buildPythonApplication rec {
-+pythonPackages.buildPythonApplication rec {
-   inherit pname version src;
- 
-   # from Dockerfile
-@@ -101,10 +119,10 @@ python3.pkgs.buildPythonApplication rec {
-     cp -v ../pkg/pip/setup_pip.py setup.py
-   '';
- 
--  nativeBuildInputs = [ python3 python3.pkgs.cython python3.pkgs.pip ];
-+  nativeBuildInputs = with pythonPackages; [ cython pip ];
-   buildInputs = [
-     zlib
--    python3.pkgs.wheel
-+    pythonPackages.wheel
-   ];
- 
-   # tests need an own data, log directory
-@@ -112,7 +130,7 @@ python3.pkgs.buildPythonApplication rec {
-   # checks will be run through nixos/tests
-   doCheck = false;
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  propagatedBuildInputs = with pythonPackages; [
-     flask
-     flask-gravatar
-     flask_login
