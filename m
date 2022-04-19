@@ -1,44 +1,67 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "inty" <interruptinuse@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ooniprobe-cli: init at 3.14.2
-Date: Tue, 19 Apr 2022 04:59:04 +0000
-Message-ID: <169277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ooniprobe-cli: init at 3.14.2
+Date: Tue, 19 Apr 2022 04:59:05 +0000
+Message-ID: <169277.patch.f1ef2bc428d7@nixpkgs.nixlore.dev>
+In-Reply-To: <169277@nixpkgs.nixlore.dev>
+References: <169277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169277/commits/f1ef2bc428d728aef99f8e775d1cb8bf6dc2a78f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-fixes https://github.com/NixOS/nixpkgs/issues/93765
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@interruptinuse I would add you as maintainer, but you're not in `maintainers/maintainer-list.nix`.
-
-cc @chekoopa
-
+Co-authored-by: Robert Schütz <nix@dotlambda.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169277
-base-commit: d21c94cd35ab90d237a768cbce4a1376c339f705
+ .../networking/ooniprobe-cli/default.nix      | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/networking/ooniprobe-cli/default.nix
+
+diff --git a/pkgs/tools/networking/ooniprobe-cli/default.nix b/pkgs/tools/networking/ooniprobe-cli/default.nix
+new file mode 100644
+index 000000000000..b6feafb4a003
+--- /dev/null
++++ b/pkgs/tools/networking/ooniprobe-cli/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "ooniprobe-cli";
++  version = "3.14.2";
++
++  src = fetchFromGitHub {
++    owner = "ooni";
++    repo = "probe-cli";
++    rev = "v${version}";
++    hash = "sha256-9n/Ozyy1QzjFum/R/X2DChzTHl70e+JQuo09nToAIcE=";
++  };
++
++  vendorSha256 = "/fN9nRYOy00EeI8zZQFkCgTMGLZ0pFbYmRdTr2NLIsc=";
++
++  subPackages = [ "cmd/ooniprobe" ];
++
++  meta = with lib; {
++    description = "The Open Observatory of Network Interference command line network probe";
++    homepage = "https://ooni.org/install/cli";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c818f46df935..e118b9789e81 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8594,6 +8594,8 @@ with pkgs;
+ 
+   onlykey = callPackage ../tools/security/onlykey { node_webkit = nwjs; };
+ 
++  ooniprobe-cli = callPackage ../tools/networking/ooniprobe-cli { };
++
+   openapi-generator-cli = callPackage ../tools/networking/openapi-generator-cli { jre = pkgs.jre_headless; };
+   openapi-generator-cli-unstable = callPackage ../tools/networking/openapi-generator-cli/unstable.nix { jre = pkgs.jre_headless; };
+ 
