@@ -1,24 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] uasm: fix compilation on darwin; _7zz: cross-compilation fixes
-Date: Tue, 19 Apr 2022 12:04:09 +0000
-Message-ID: <169232.rc852975886@nixpkgs.nixlore.dev>
-In-Reply-To: <169232.rc852962365@nixpkgs.nixlore.dev>
-References: <169232@nixpkgs.nixlore.dev> <169232.rc852962365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rcs: Fix build failure
+Date: Tue, 19 Apr 2022 12:04:34 +0000
+Message-ID: <169299.c1102557496@nixpkgs.nixlore.dev>
+In-Reply-To: <169299@nixpkgs.nixlore.dev>
+References: <169299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169232#discussion_r852975886
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169299#issuecomment-1102557496
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
-> @@ -2,23 +2,27 @@
->  , lib
->  , fetchurl
->  
-> +  # Only used for x86/x86_64
-
-It is very unlikely that this will ever change though. `uasm` only builds x86 and x86_64 assembly, and upstream said they're not interested of adding any new backends.
-
-Also, even if `uasm` added support for, say, `aarch64`, I don't think `7zz` would switch to it since they already wrote the code in `.S` format.
+https://github.com/NixOS/nixpkgs/blob/a8d61ae53092520faba23759d90b8e42f32fbb17/pkgs/applications/version-management/rcs/default.nix#L1 `fetchpatch` can be removed
