@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gensio: 2.3.6 -> 2.3.7
-Date: Tue, 19 Apr 2022 03:05:54 +0000
-Message-ID: <169268.patch.49f403701c12@nixpkgs.nixlore.dev>
-In-Reply-To: <169268@nixpkgs.nixlore.dev>
-References: <169268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensorflow-bin: 2.7.0 -> 2.8.0
+Date: Tue, 19 Apr 2022 03:13:30 +0000
+Message-ID: <169249.c1101949936@nixpkgs.nixlore.dev>
+In-Reply-To: <169249@nixpkgs.nixlore.dev>
+References: <169249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169268/commits/49f403701c12b3232e8c3d987c884541b4c5a05c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169249#issuecomment-1101949936
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gensio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 169249` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
-index 90fe46582672..84d54b3bc35e 100644
---- a/pkgs/development/libraries/gensio/default.nix
-+++ b/pkgs/development/libraries/gensio/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gensio";
--  version = "2.3.6";
-+  version = "2.3.7";
- 
-   src = fetchFromGitHub {
-     owner = "cminyard";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-aPTwN5DuUFPqLDwq73KvmBR8tEN5bIX6/JOZMfOAoow=";
-+    sha256 = "sha256-g1o/udsIFLJ+gunvI2QtsnksPaa946jWKkcdmdGmQ/k=";
-   };
- 
-   passthru = {
+  1 package built:
+
+- python39Packages.tensorflow-bin
