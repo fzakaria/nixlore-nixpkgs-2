@@ -1,27 +1,30 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qt6: init at 6.3.0
-Date: Tue, 19 Apr 2022 19:43:22 +0000
-Message-ID: <169296.rc853427015@nixpkgs.nixlore.dev>
-In-Reply-To: <169296.patch.5baa20d7c8bd@nixpkgs.nixlore.dev>
-References: <169296@nixpkgs.nixlore.dev> <169296.patch.5baa20d7c8bd@nixpkgs.nixlore.dev>
+Date: Tue, 19 Apr 2022 19:44:41 +0000
+Message-ID: <169296.rc853427973@nixpkgs.nixlore.dev>
+In-Reply-To: <169296@nixpkgs.nixlore.dev>
+References: <169296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#discussion_r853427015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#discussion_r853427973
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/cmake.patch b/pkgs/development/libraries/qt-6/cmake.patch
-> @@ -0,0 +1,129 @@
+> diff --git a/pkgs/development/libraries/qt-6/6.3/default.nix b/pkgs/development/libraries/qt-6/6.3/default.nix
+> @@ -0,0 +1,171 @@
 > [...]
+> +  1. Update the URL in `pkgs/development/libraries/qt-6/$VERSION/fetch.sh`.
+> +  2. From the top of the Nixpkgs tree, run
+> +  `./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-6/$VERSION`.
+> +  3. Check that the new packages build correctly.
+> +  4. Commit the changes and open a pull request.
 > +
-> +    As of qt 6.3.0, installing components into different prefixes is not
-> +    supported. To workaround that, we move files to their designated in the
-> +    postInstall hook. However the generated cmake files still have
-> +    references to the original prefix, and would cause issues when using
-> +    said components as the dependency of other packages. The purpose of this
-> +    patch is to closely match the output layout of qt, and rewrite the
-> +    generated cmake files to point to the corrected pathes.
+> +*/
+> +
 
-Why isn't this possible with `qt.conf`?
+We can strip this comment and move all these files from `qt-6/6.3/` to `qt-6/`.
+
+```suggestion
+```
