@@ -1,73 +1,60 @@
-From: "bnhrkn" <github@harkin.tk>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nwg-look: init at 0.1.2
-Date: Tue, 19 Apr 2022 01:16:10 +0000
-Message-ID: <169251.patch.5cc7f9b08064@nixpkgs.nixlore.dev>
-In-Reply-To: <169251@nixpkgs.nixlore.dev>
-References: <169251@nixpkgs.nixlore.dev>
+Subject: `python3Packages.jaxlib` build failure on x86_64-linux as of `a035e679`
+Date: Tue, 19 Apr 2022 01:23:16 +0000
+Message-ID: <169252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169251/commits/5cc7f9b080649e6efe8271b772020821f4e9b204
-X-GitHub-Login: bnhrkn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169252
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/system/nwg-look/default.nix | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/applications/system/nwg-look/default.nix
 
-diff --git a/pkgs/applications/system/nwg-look/default.nix b/pkgs/applications/system/nwg-look/default.nix
-new file mode 100644
-index 000000000000..41400086f9c0
---- /dev/null
-+++ b/pkgs/applications/system/nwg-look/default.nix
-@@ -0,0 +1,34 @@
-+# users.mutableUsers must be true in configuration.nix or the program will crash when saving settings
-+{lib, buildGoModule, fetchFromGitHub, pkg-config, go, gtk3, xcur2png, glib, cairo }:
-+
-+buildGoModule rec {
-+  pname = "nwg-look";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "nwg-piotr";
-+    repo = "${pname}";
-+    rev = "v${version}";
-+    sha256 = "0zz4bz31r1m3ckmgdpbi0p69sca43c3zpbaa19pxp3lnixcr3542";
-+  };
-+  nativeBuildInputs = [ pkg-config go ];
-+  buildInputs = [ gtk3 xcur2png glib cairo ];
-+  vendorSha256 = "sha256-XEgPeJ8zlaadl+yuAOlbzsBECs/c8cjBja+sZkTsg60=";
-+  postPatch = ''
-+    substituteInPlace ./main.go --replace \
-+    /usr/share/${pname}/main.glade $out/share/${pname}/main.glade
-+  '';
-+
-+  postInstall = ''
-+    install -D --mode=444 ./stuff/main.glade $out/share/${pname}/main.glade
-+    install -D --mode=444 ./stuff/${pname}.desktop $out/share/applications/${pname}.desktop
-+    install -D --mode=444 ./stuff/${pname}.svg $out/share/pixmaps/${pname}.svg
-+  '';
-+
-+  meta = with lib; {
-+    description = "GTK3 settings editor adapted to work in the sway / wlroots environment";
-+    homepage = "https://github.com/nwg-piotr/nwg-look";
-+    license = licenses.mit;
-+    maintainers = with lib.maintainers; [ bnhrkn ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7717c2bc7fe1..92de742fe816 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2185,6 +2185,8 @@ with pkgs;
- 
-   glances = python3Packages.callPackage ../applications/system/glances { };
- 
-+  nwg-look = callPackage ../applications/system/nwg-look { };
-+
-   glasgow = with python3Packages; toPythonApplication glasgow;
- 
-   gmid = callPackage ../servers/gemini/gmid { };
+## Issue description
+Build of `python3Packages.jaxlib` failed on x86_64-linux as of a035e679a75cda650a80cd9d57b97f9146a07e89. This is currently breaking `python3Packages.jaxlibWithCuda`.
+
+```
+error: builder for '/nix/store/3dx5b3blc4girz6zf772vqrsgw8457z3-bazel-build-jaxlib-0.3.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > /nix/store/m2vh2ny7bqpwij1gpmvl5gxj7y4dgr4f-binutils-2.38/bin/ld: /nix/store/x0gmnlsh4mzfsngvxj9ahsc1vm5sdrg5-protobuf-3.19.3/lib/libprotobuf.a(descriptor.o):(.text+0x1ee0f): more undefined references to `std::__throw_bad_array_new_length()' follow
+       > collect2: error: ld returned 1 exit status
+       > Target //build:build_wheel failed to build
+       > Use --verbose_failures to see the command lines of failed build steps.
+       > ERROR: /build/output/external/org_tensorflow/tensorflow/core/framework/BUILD:1400:31 Middleman _middlemen/@org_Utensorflow_S_Stensorflow_Score_Sframework_Cattr_Uvalue_Uproto_Utext-BazelCppSemantics_build_arch_k8-opt failed: (Exit 1): crosstool_wrapper_driver_is_not_gcc failed: error executing command external/local_config_cuda/crosstool/clang/bin/crosstool_wrapper_driver_is_not_gcc @bazel-out/k8-opt/bin/external/org_tensorflow/tensorflow/tools/proto_text/gen_proto_text_functions-2.params
+       > INFO: Elapsed time: 4004.528s, Critical Path: 101.76s
+       > INFO: 5364 processes: 2213 internal, 3151 local.
+       > FAILED: Build did NOT complete successfully
+       > FAILED: Build did NOT complete successfully
+       > 
+       For full logs, run 'nix log /nix/store/3dx5b3blc4girz6zf772vqrsgw8457z3-bazel-build-jaxlib-0.3.0.drv'.
+error: 1 dependencies of derivation '/nix/store/xb7wigdijhhfw3x3qxgl3d13ii2lzxbj-python3.9-jaxlib-0.3.0.drv' failed to build
+```
+
+[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2186749047)
+
+python3Packages.jaxlibWithCuda maintainers cc: @ndl
+python3Packages.jaxlib maintainers cc: @ndl
+Other cc: n/a
+
+### Steps to reproduce
+1. Checkout nixpkgs at commit a035e679a75cda650a80cd9d57b97f9146a07e89
+2. Run `nix-build -A python3Packages.jaxlib`
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.0-1021-azure, Ubuntu, 20.04.4 LTS (Focal Fossa), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - nixpkgs: `/nix/store/r902mrj2iwsjhy8gs6y0rbr9nada0z4z-source`
+```
+
+## Misc.
+This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
+- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2186749047) that created this issue.
+- Internal tag: -3610405707486933856
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169252
