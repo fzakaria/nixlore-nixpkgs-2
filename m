@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add documentation for setting arbitrary secrets
-Date: Tue, 19 Apr 2022 00:16:13 +0000
-Message-ID: <103347.c1101873608@nixpkgs.nixlore.dev>
-In-Reply-To: <103347@nixpkgs.nixlore.dev>
-References: <103347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc: fix darwin -> linux cross compilation
+Date: Tue, 19 Apr 2022 14:16:16 +0000
+Message-ID: <103517.c1102711713@nixpkgs.nixlore.dev>
+In-Reply-To: <103517@nixpkgs.nixlore.dev>
+References: <103517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103347#issuecomment-1101873608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103517#issuecomment-1102711713
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
