@@ -1,42 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/49] python3Packages.django_2: 2.2.27 -> 2.2.28
-Date: Tue, 19 Apr 2022 14:54:27 +0000
-Message-ID: <169338.patch.3385a0a22d7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/49] python3Packages.django_3: fix pname
+Date: Tue, 19 Apr 2022 14:54:28 +0000
+Message-ID: <169338.patch.d43e4c0a9a86@nixpkgs.nixlore.dev>
 In-Reply-To: <169338@nixpkgs.nixlore.dev>
 References: <169338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169338/commits/3385a0a22d7ac878806887759e0313619b945b29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169338/commits/d43e4c0a9a86c5520d0890a8ac2a8052b50ad757
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.djangoproject.com/weblog/2022/apr/11/security-releases/
-https://docs.djangoproject.com/en/2.2/releases/2.2.28/
-
-Fixes: CVE-2022-28346, CVE-2022-28347
+(cherry picked from commit 8b4354e860c87415b731af4f7fda2ed4204fb904)
 ---
- pkgs/development/python-modules/django/2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/django/3.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/2.nix b/pkgs/development/python-modules/django/2.nix
-index c4df27beaaa2..ca193e67bd0f 100644
---- a/pkgs/development/python-modules/django/2.nix
-+++ b/pkgs/development/python-modules/django/2.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
+index 3ed7024c3499..1538b8a82b47 100644
+--- a/pkgs/development/python-modules/django/3.nix
++++ b/pkgs/development/python-modules/django/3.nix
+@@ -12,13 +12,14 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "Django";
--  version = "2.2.27";
-+  version = "2.2.28";
+-  pname = "Django";
++  pname = "django";
+   version = "3.2.12";
  
-   disabled = !isPy3k;
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-HuNwRrC/K2HoOzoB0GcyNRbsO28rF81JsTJt1LqdyRM=";
-+    sha256 = "sha256-AgC2V6+/G8CAA4Rd3aBTx2QbmySVHlKs1R9qvaM6dBM=";
+-    inherit pname version;
++    pname = "Django";
++    inherit version;
+     sha256 = "sha256-l3Lmk1cD5Z6ZOWCDLWamFM8CM6HFEjvGIk7MataeQeI=";
    };
  
-   patches = lib.optional withGdal
