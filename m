@@ -1,17 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "nightkr" <nightkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octave-kernel: 0.32.0 -> 0.34.2
-Date: Mon, 18 Apr 2022 23:00:22 +0000
-Message-ID: <164189.r944900668@nixpkgs.nixlore.dev>
-In-Reply-To: <164189@nixpkgs.nixlore.dev>
-References: <164189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput-gestures: 2.39 -> 2.72
+Date: Tue, 19 Apr 2022 14:41:49 +0000
+Message-ID: <164168.c1102740749@nixpkgs.nixlore.dev>
+In-Reply-To: <164168@nixpkgs.nixlore.dev>
+References: <164168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164189#pullrequestreview-944900668
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164168#issuecomment-1102740749
+X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>
+Looks reasonable to me, but I'm not really a viable maintainer for this package anymore, since I don't have a laptop running NixOS at the moment.
