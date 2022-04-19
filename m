@@ -1,23 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.virtualboxGuestAdditions: xserverABI
-Date: Tue, 19 Apr 2022 12:16:46 +0000
-Message-ID: <169177.rc852988235@nixpkgs.nixlore.dev>
-In-Reply-To: <169177.rc852980401@nixpkgs.nixlore.dev>
-References: <169177@nixpkgs.nixlore.dev> <169177.rc852980401@nixpkgs.nixlore.dev>
+Subject: Re: git 2.35.2 breaks nixos-rebuild with flake repo owned by non-root user
+Date: Tue, 19 Apr 2022 12:16:57 +0000
+Message-ID: <169193.c1102574061@nixpkgs.nixlore.dev>
+In-Reply-To: <169193@nixpkgs.nixlore.dev>
+References: <169193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169177#discussion_r852988235
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169193#issuecomment-1102574061
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-> @@ -11,7 +11,7 @@ let
->    # (not via videoDrivers = ["vboxvideo"]).
->    # It's likely to work again in some future update.
->    xserverABI = let abi = xserverVListFunc 0 + xserverVListFunc 1;
-> -    in if abi == "119" || abi == "120" then "118" else abi;
-> +    in if abi == "119" || abi == "120" || abi == "211" then "118" else abi;
-
-Actually we might drop it.  Nothing but >= 1.18 is in use for quite some time, and it doesn't seem like it will change soon.  (meaning I see nothing newer on virtualbox side etiher)
+Can we also build the config using unprivileged `nixos-rebuild  build --flake` and then run `sudo ./result/bin/switch-to-configuration <action>`?
