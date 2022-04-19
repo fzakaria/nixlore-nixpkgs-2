@@ -1,22 +1,42 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `aws-sdk-cpp` build failure on x86_64-linux as of `3fedfb5f`
-Date: Tue, 19 Apr 2022 04:35:14 +0000
-Message-ID: <169247.c1102003945@nixpkgs.nixlore.dev>
-In-Reply-To: <169247@nixpkgs.nixlore.dev>
-References: <169247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.header-file-mode: fix evaluation of meta
+Date: Tue, 19 Apr 2022 04:39:43 +0000
+Message-ID: <169276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169247#issuecomment-1102003945
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169276
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are commits between the release on nixpkgs (1.9.150) and the latest release (1.9.238) that fixes gcc11 / c++17 issues.
+###### Description of changes
+Add missing qualifier for «maintainers».
 
-https://github.com/aws/aws-sdk-cpp/compare/1.9.150...1.9.238 :
+Immediate followup to  #169263, merged by @adisbladis.
 
-- https://github.com/aws/aws-sdk-cpp/commit/5b1e5d842d4ea32c5a0005dcde339b57b316102b
-- https://github.com/aws/aws-sdk-cpp/commit/7d7046861163a290f8022db31f6bede297d82107
+###### Things done
 
-Testing building latest release; if it isn't something that can be considered (incompatibilities?) then adding them as patches should work.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169276
+base-commit: e6acd435ca2d41fa581c59d6ab90bf67a3f230ca
