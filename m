@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-color-manager: 3.32.0 -> 3.36.0
-Date: Sun, 17 Apr 2022 07:15:58 +0000
-Message-ID: <137424.c1100820556@nixpkgs.nixlore.dev>
-In-Reply-To: <137424@nixpkgs.nixlore.dev>
-References: <137424@nixpkgs.nixlore.dev>
+Subject: Re: brave: gpu rasterization and hardware acceleration broken
+Date: Tue, 19 Apr 2022 00:17:04 +0000
+Message-ID: <137232.c1101874064@nixpkgs.nixlore.dev>
+In-Reply-To: <137232@nixpkgs.nixlore.dev>
+References: <137232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137424#issuecomment-1100820556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137232#issuecomment-1101874064
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
