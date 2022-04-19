@@ -1,61 +1,25 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.flex: init unstable-2020-09-12
-Date: Tue, 19 Apr 2022 20:03:03 +0000
-Message-ID: <169357.patch.c985701e9e27@nixpkgs.nixlore.dev>
-In-Reply-To: <169357@nixpkgs.nixlore.dev>
-References: <169357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvmXX-ce: refactor
+Date: Tue, 19 Apr 2022 20:03:16 +0000
+Message-ID: <169353.rc853441708@nixpkgs.nixlore.dev>
+In-Reply-To: <169353.rc853429142@nixpkgs.nixlore.dev>
+References: <169353@nixpkgs.nixlore.dev> <169353.rc853429142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169357/commits/c985701e9e27d4c389f2fa3a84ea03354a2c49f8
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169353#discussion_r853441708
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/flex/default.nix            | 22 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/flex/default.nix
+> diff --git a/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix b/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
+> @@ -85,7 +85,7 @@ let
+>    ] ++ lib.optionals useMusl [
+>      (lib.getDev musl)
+>      # GraalVM 21.3.0+ expects musl-gcc as <system>-musl-gcc
+> -    (writeShellScriptBin "${stdenv.system}-musl-gcc" ''${lib.getDev musl}/bin/musl-gcc "$@"'')
+> +    (writeShellScriptBin "${stdenv.hostPlatform.system}-musl-gcc" ''${lib.getDev musl}/bin/musl-gcc "$@"'')
 
-diff --git a/pkgs/development/ocaml-modules/flex/default.nix b/pkgs/development/ocaml-modules/flex/default.nix
-new file mode 100644
-index 000000000000..c9db2440e01c
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/flex/default.nix
-@@ -0,0 +1,22 @@
-+{ buildDunePackage, fetchFromGitHub, lib, reason }:
-+
-+buildDunePackage rec {
-+  pname = "flex";
-+  version = "unstable-2020-09-12";
-+
-+  src = fetchFromGitHub {
-+    owner = "jordwalke";
-+    repo = "flex";
-+    rev = "6ff12fe4f96749ffd3c0ea3d9962742767937b4a";
-+    sha256 = "sha256-GomTOdlU5ZwElKK8CM4DEMr51YDIrFKmTxUCGMLL3c4=";
-+  };
-+
-+  nativeBuildInputs = [ reason ];
-+
-+  meta = with lib; {
-+    description = "Native Reason implementation of CSS Flexbox layout. An Yoga project port";
-+    homepage = "https://github.com/jordwalke/flex";
-+    maintainers = with maintainers; [ superherointj ];
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 68ffcdcec776..4d335625ce2d 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -425,6 +425,8 @@ let
-       inherit (pkgs) flac;
-     };
- 
-+    flex = callPackage ../development/ocaml-modules/flex { };
-+
-     fmt = callPackage ../development/ocaml-modules/fmt { };
- 
-     fontconfig = callPackage ../development/ocaml-modules/fontconfig {
+`stdenv.hostPlatform` is the platform where the code is going to run. This is different from the `stdenv.buildPlatform` that is the code where the code is building.
+
+It doesn't make any difference here, because GraalVM doesn't support cross compilation. But `stdenv.system` AFAIK, is deprecated (because it is not clear what is happening).
