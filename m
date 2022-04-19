@@ -1,24 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_aws-sdk-cpp:_1.9.150_=E2=86=92_1.9.238?=
-Date: Tue, 19 Apr 2022 06:02:02 +0000
-Message-ID: <169281.rc852623798@nixpkgs.nixlore.dev>
-In-Reply-To: <169281.patch.f394cc6c547f@nixpkgs.nixlore.dev>
-References: <169281@nixpkgs.nixlore.dev> <169281.patch.f394cc6c547f@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.sentry-sdk` build failure on x86_64-linux as of `891d0226`
+Date: Tue, 19 Apr 2022 06:03:26 +0000
+Message-ID: <169130.c1102126431@nixpkgs.nixlore.dev>
+In-Reply-To: <169130@nixpkgs.nixlore.dev>
+References: <169130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169281#discussion_r852623798
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169130#issuecomment-1102126431
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-> @@ -82,12 +82,7 @@ stdenv.mkDerivation rec {
->  
->    patches = [
->      ./cmake-dirs.patch
-> -
-> -    # fix cmake config
-> -    (fetchpatch {
+The updates usually breaks the package. I guess from 1.5.7 to 1.5.8.
 
-Should remove fetchpatch from imports
+Edit: Was part of `python-updates`
