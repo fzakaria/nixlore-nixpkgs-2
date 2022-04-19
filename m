@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/79] pythonPackages.*: switch many packages to disabledTestPaths
-Date: Tue, 19 Apr 2022 00:16:03 +0000
-Message-ID: <115365.c1101873520@nixpkgs.nixlore.dev>
+Date: Tue, 19 Apr 2022 17:04:52 +0000
+Message-ID: <115365.c1102885539@nixpkgs.nixlore.dev>
 In-Reply-To: <115365@nixpkgs.nixlore.dev>
 References: <115365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365#issuecomment-1101873520
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115365#issuecomment-1102885539
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closing due to merge conflicts and inactivity. The scope of this PR can be reduced making review easier.
