@@ -1,88 +1,62 @@
-From: "Aidan Gauland" <aidalgol+git@fastmail.net>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] header-file-mode: init at version unstable-2022-04-19
-Date: Tue, 19 Apr 2022 02:19:26 +0000
-Message-ID: <169263.patch.64240018e045@nixpkgs.nixlore.dev>
-In-Reply-To: <169263@nixpkgs.nixlore.dev>
-References: <169263@nixpkgs.nixlore.dev>
+Subject: `aws-sdk-cpp` build failure on x86_64-linux as of `0d75eff6`
+Date: Tue, 19 Apr 2022 02:20:47 +0000
+Message-ID: <169264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169263/commits/64240018e04560c49288daf043f113d5c0b67829
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169264
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Emacs library `header-file' from GitHub.
----
- maintainers/maintainer-list.nix               |  6 ++++
- .../header-file-mode/default.nix              | 30 +++++++++++++++++++
- .../emacs/elisp-packages/manual-packages.nix  |  2 ++
- 3 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/header-file-mode/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 287a20b2f048..5fd6a729c829 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -380,6 +380,12 @@
-     githubId = 209175;
-     name = "Alesya Huzik";
-   };
-+  aidalgol = {
-+    email = "aidalgol+nixpkgs@fastmail.net";
-+    github = "aidalgol";
-+    githubId = 2313201;
-+    name = "Aidan Gauland";
-+  };
-   aij = {
-     email = "aij+git@mrph.org";
-     github = "aij";
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/header-file-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/header-file-mode/default.nix
-new file mode 100644
-index 000000000000..7fd3280d807f
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/header-file-mode/default.nix
-@@ -0,0 +1,30 @@
-+{ trivialBuild
-+, lib
-+, fetchFromGitHub
-+}:
-+
-+trivialBuild {
-+  pname = "header-file-mode";
-+  version = "unstable-2022-04-19";
-+
-+  src = fetchFromGitHub {
-+    owner = "0x4b";
-+    repo = "header-file-mode";
-+    rev = "fdf1930730e1b0c3f82490099a1325805491eff5";
-+    sha256 = "sha256-FJgRI6RLQk9osh7d+YRfrV5CoGCDx2cZvsjAWlm969c=";
-+  };
-+
-+  postUnpack = ''
-+    sourceRoot="$sourceRoot/lisp"
-+  '';
-+
-+  meta = {
-+    description = ''
-+      A major mode that, when associated with the .h file extension, will put
-+      those file into the major mode of their corresponding implementation file.
-+    '';
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.all;
-+    maintainers = with maintainers; [ aidalgol ];
-+  };
-+}
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index f289d3d82efc..56a3b696852d 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -178,6 +178,8 @@
- 
-   git-undo = callPackage ./git-undo { };
- 
-+  header-file-mode = callPackage ./header-file-mode { };
-+
-   helm-words = callPackage ./helm-words { };
- 
-   isearch-plus = callPackage ./isearch-plus { };
+## Issue description
+Build of `aws-sdk-cpp` failed on x86_64-linux as of 0d75eff60a9dc44373c9d9b56c04b4eb4664459f. This is currently breaking python3Packages.optax.
+```
+error: builder for '/nix/store/f1k2593w12pp4i3gzvhd40ykl31vds20-aws-sdk-cpp-1.9.150.drv' failed with exit code 2;
+       last 10 log lines:
+       > /build/source/aws-cpp-sdk-cognitoidentity-integration-tests/IdentityPoolOperationTest.cpp: In static member function 'static bool {anonymous}::IdentityPoolOperationTest::WaitForIdentitiesToBeCreated(const String&, const std::shared_ptr<Aws::CognitoIdentity::CognitoIdentityClient>&)':
+       > /build/source/aws-cpp-sdk-cognitoidentity-integration-tests/IdentityPoolOperationTest.cpp:111:31: error: 'sleep_for' is not a member of 'std::this_thread'
+       >   111 |             std::this_thread::sleep_for(std::chrono::seconds(1));
+       >       |                               ^~~~~~~~~
+       > make[2]: *** [aws-cpp-sdk-cognitoidentity-integration-tests/CMakeFiles/aws-cpp-sdk-cognitoidentity-integration-tests.dir/build.make:77: aws-cpp-sdk-cognitoidentity-integration-tests/CMakeFiles/aws-cpp-sdk-cognitoidentity-integration-tests.dir/IdentityPoolOperationTest.cpp.o] Error 1
+       > make[1]: *** [CMakeFiles/Makefile2:13760: aws-cpp-sdk-cognitoidentity-integration-tests/CMakeFiles/aws-cpp-sdk-cognitoidentity-integration-tests.dir/all] Error 2
+       > make[1]: *** Waiting for unfinished jobs....
+       > [ 89%] Linking CXX executable aws-cpp-sdk-dynamodb-integration-tests
+       > [ 89%] Built target aws-cpp-sdk-dynamodb-integration-tests
+       > make: *** [Makefile:136: all] Error 2
+       For full logs, run 'nix log /nix/store/f1k2593w12pp4i3gzvhd40ykl31vds20-aws-sdk-cpp-1.9.150.drv'.
+error: 1 dependencies of derivation '/nix/store/21qf4jikrp858y5ck6c7pkbpxzpfinm5-arrow-cpp-7.0.0.drv' failed to build
+building '/nix/store/ch6jgjnqviqvhysdx0dl924v75733qlj-python3.9-dm-tree-unstable-2021-12-20.drv'...
+error: 1 dependencies of derivation '/nix/store/4p2a26wz7a2s5pcr6iig788zqqg1cd17-python3.9-pyarrow-7.0.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/s335pxsjyagqa1wwgbyzvqiiq33flr1i-python3.9-apache-beam-2.37.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/6x5c0yc5r1p372nfcyal3sh090r4j7kl-python3.9-tensorflow-datasets-4.5.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/wcx65hgbdxz36s43faaqcrb8m5h3g88r-python3.9-optax-0.1.1.drv' failed to build
+```
+[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2186700726)
+
+python3Packages.optax maintainers cc: @ndl
+aws-sdk-cpp maintainers cc: @edolstra @orivej
+Other cc: n/a
+
+### Steps to reproduce
+1. Checkout nixpkgs at commit 0d75eff60a9dc44373c9d9b56c04b4eb4664459f
+2. Run `nix-build -A aws-sdk-cpp`
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.0-1021-azure, Ubuntu, 20.04.4 LTS (Focal Fossa), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - nixpkgs: `/nix/store/r902mrj2iwsjhy8gs6y0rbr9nada0z4z-source`
+```
+## Misc.
+This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
+- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2186700726) that created this issue.
+- Internal tag: 786284377531745530
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169264
