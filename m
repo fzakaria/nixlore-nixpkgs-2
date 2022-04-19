@@ -1,19 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/6]_[staging]_linux.stdenv:_gcc=5F10_=E2=86=92_gcc?= =?utf-8?q?=5F11?=
-Date: Tue, 19 Apr 2022 05:28:25 +0000
-Message-ID: <165732.c1102084693@nixpkgs.nixlore.dev>
+Date: Tue, 19 Apr 2022 06:04:36 +0000
+Message-ID: <165732.c1102127053@nixpkgs.nixlore.dev>
 In-Reply-To: <165732@nixpkgs.nixlore.dev>
 References: <165732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165732#issuecomment-1102084693
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165732#issuecomment-1102127053
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This just doesn't seem like a sustainable long-term development model to me. As a maintainer it seems like I'm forced to either:
-* Constantly track all of the changes happening on master and recognize breakages before they make it into master. Maintainers have no infrastructure or support in doing this. My packages aren't in any hydra jobsets. How am I supposed to know when people break things before those changes end up in master?
-* Try to unbreak massive breakages after staging gets merged in and everything is messed up for reasons that maintainers don't understand or have context on. To make matters worse, there's 900 commits to sift through. So good luck sorting through the mess... This is a huge burden and leads to burnout. 
+Quite many breakages do reach master all the time, even for packages built on Hydra, if we look at absolute numbers.  It's one of the reasons why stable releases exist, also in many other distros.  If you care about packages that don't get build on Hydra.nixos.org and/or OfBorg CI, I can't see how to significantly improve this for them without attacking the fact that they don't get build.  Without that noone will even know that there is a breakage.  (we're getting very off-topic on this thread)
 
-Neither of these options are sustainable IMHO. We need a better system. Personally, I don't think people should be able to push PRs breaking other people's packages without a fallback option and a stated plan for completing a migration to the new version. Otherwise it's just chaos.
+EDIT: but maybe you or someone else will have another suggestion.  Feel free to start a thread somewhere and mention me or cross-link from here.
+
+In particular, this gcc bump had larger negative impact than I hoped, but that doesn't seem very related to the "system" questions.
