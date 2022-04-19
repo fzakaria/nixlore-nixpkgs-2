@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "elken" <elken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Roundcube fails to start with `carddav` plugin enabled due to PHP Fatal error
-Date: Wed, 13 Apr 2022 10:56:10 +0000
-Message-ID: <145775.closed.1649847370@nixpkgs.nixlore.dev>
-In-Reply-To: <145775@nixpkgs.nixlore.dev>
-References: <145775@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install flutter on osX
+Date: Tue, 19 Apr 2022 15:28:36 +0000
+Message-ID: <145701.c1102792319@nixpkgs.nixlore.dev>
+In-Reply-To: <145701@nixpkgs.nixlore.dev>
+References: <145701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145775
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145701#issuecomment-1102792319
+X-GitHub-Login: elken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hey @ericdallo, I'd be quite keen to get something like this sorted but I'm a beginner nixer, I'd be happy to test anything you needed though :)
