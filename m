@@ -1,27 +1,18 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "anthr76" <anthr76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starfetch: init at 0.0.2
-Date: Tue, 19 Apr 2022 12:56:11 +0000
-Message-ID: <167541.rc853031717@nixpkgs.nixlore.dev>
-In-Reply-To: <167541.patch.e008bf75ab66@nixpkgs.nixlore.dev>
-References: <167541@nixpkgs.nixlore.dev> <167541.patch.e008bf75ab66@nixpkgs.nixlore.dev>
+Subject: Re: Chromium coredump on wayland screenshare
+Date: Tue, 19 Apr 2022 14:54:46 +0000
+Message-ID: <167526.c1102755026@nixpkgs.nixlore.dev>
+In-Reply-To: <167526@nixpkgs.nixlore.dev>
+References: <167526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167541#discussion_r853031717
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167526#issuecomment-1102755026
+X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/starfetch/default.nix b/pkgs/tools/misc/starfetch/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    mkdir -p $out/share
-> +    cp starfetch $out/bin/
-> +    cp -r res/* $out/share/
+I'm a week old to nix, but trying to figure out a way to patch it. It seems it needs a special flag due to it's location:
 
-This shouldn't just go in `$out/share`, it should go in `$out/share/starfetch`
+https://github.com/archlinux/svntogit-packages/commit/a2bb9f499f45565412350e1906b4e897689268f5
+https://github.com/NixOS/nixpkgs/pull/169317
