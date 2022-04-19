@@ -1,38 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/49] python39: 3.9.11 -> 3.9.12
-Date: Tue, 19 Apr 2022 14:54:32 +0000
-Message-ID: <169338.patch.b70c7320c5fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/49] python39: 3.10.3 -> 3.10.4
+Date: Tue, 19 Apr 2022 14:54:33 +0000
+Message-ID: <169338.patch.e241fb4eb843@nixpkgs.nixlore.dev>
 In-Reply-To: <169338@nixpkgs.nixlore.dev>
 References: <169338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169338/commits/b70c7320c5fdda5fd418b88c7c3624154a4e9934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169338/commits/e241fb4eb843c12d556adbfae95d2cda7bcbcf20
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.python.org/downloads/release/python-3912/
-https://docs.python.org/release/3.9.12/whatsnew/changelog.html
-(cherry picked from commit 9cf9596385c915ded2a52bf22c98e9bf43cc8c92)
+https://www.python.org/downloads/release/python-3104/
+https://docs.python.org/release/3.10.4/whatsnew/changelog.html
+(cherry picked from commit 4507b9b688f9794abed6d0aec39b067066aacd76)
 ---
  pkgs/development/interpreters/python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index e40b8c3fdd6d..eb4566ad2f8a 100644
+index eb4566ad2f8a..a718ed697ded 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
-@@ -123,10 +123,10 @@ with pkgs;
+@@ -132,10 +132,10 @@ with pkgs;
        sourceVersion = {
          major = "3";
-         minor = "9";
--        patch = "11";
-+        patch = "12";
+         minor = "10";
+-        patch = "3";
++        patch = "4";
          suffix = "";
        };
--      sha256 = "sha256-ZnZ6NTCdck83DfnlA8FytO5ET0nWK5i8TspyUSPibEk=";
-+      sha256 = "sha256-LNlLIGcOQVnG2atX+R2/JVuX2MGhRR0cNfTsGWit+XE=";
+-      sha256 = "sha256-WWxy3pmNw5IFvE9w7w2/ft7HQKMG0JtJqb0Kd4BnMNw=";
++      sha256 = "sha256-gL+SX1cdpDazUhCIbPefbrX6XWxXExa3NWg0NFH3ehk=";
      };
-     python310 = {
-       sourceVersion = {
+   };
+ 
