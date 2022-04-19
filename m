@@ -1,26 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsWrapper: fix mishandling of empty package list
-Date: Tue, 19 Apr 2022 19:00:14 +0000
-Message-ID: <169316.rc853394563@nixpkgs.nixlore.dev>
-In-Reply-To: <169316.patch.0f316e555356@nixpkgs.nixlore.dev>
-References: <169316@nixpkgs.nixlore.dev> <169316.patch.0f316e555356@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.sentry-sdk` build failure on x86_64-linux as of `891d0226`
+Date: Tue, 19 Apr 2022 19:04:51 +0000
+Message-ID: <169130.c1102989063@nixpkgs.nixlore.dev>
+In-Reply-To: <169130@nixpkgs.nixlore.dev>
+References: <169130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169316#discussion_r853394563
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169130#issuecomment-1102989063
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
-> @@ -196,12 +197,18 @@ runCommand
->      # Wrap emacs and friends so they find our site-start.el before the original.
->      for prog in $emacs/bin/*; do # */
->        local progname=$(basename "$prog")
-> +      local autoloadExpression=""
->        rm -f "$out/bin/$progname"
-> +      if [[ "$(basename -- $prog)" == emacs ]] ;then
-
-```suggestion
-      if [[ "$progname" == "emacs" ]]; then
-```
+I notified the authors of the breaking commits https://github.com/NixOS/nixpkgs/commit/3caf52bdc1141f4bd33e69abebaaa316e6e23186#commitcomment-71646691 and https://github.com/NixOS/nixpkgs/commit/7c557ca93e0f6494b8fac233820b55be096ea99e#commitcomment-71646699.
