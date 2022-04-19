@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.incapsula-cracker-py3: init at 0.1.8.1
-Date: Mon, 18 Apr 2022 17:16:10 +0000
-Message-ID: <117412.c1101579085@nixpkgs.nixlore.dev>
-In-Reply-To: <117412@nixpkgs.nixlore.dev>
-References: <117412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eddy: 1.2.1 -> 3.0
+Date: Tue, 19 Apr 2022 08:15:47 +0000
+Message-ID: <117175.c1102265202@nixpkgs.nixlore.dev>
+In-Reply-To: <117175@nixpkgs.nixlore.dev>
+References: <117175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117412#issuecomment-1101579085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117175#issuecomment-1102265202
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
