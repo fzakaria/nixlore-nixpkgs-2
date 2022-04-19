@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnutar: make reproducible by default
-Date: Tue, 19 Apr 2022 14:16:22 +0000
-Message-ID: <107251.c1102711812@nixpkgs.nixlore.dev>
-In-Reply-To: <107251@nixpkgs.nixlore.dev>
-References: <107251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ydotool: init module
+Date: Tue, 19 Apr 2022 14:16:23 +0000
+Message-ID: <107210.c1102711845@nixpkgs.nixlore.dev>
+In-Reply-To: <107210@nixpkgs.nixlore.dev>
+References: <107210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107251#issuecomment-1102711812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107210#issuecomment-1102711845
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
