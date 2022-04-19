@@ -1,19 +1,23 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsWrapper: fix mishandling of empty package list
-Date: Tue, 19 Apr 2022 19:06:51 +0000
-Message-ID: <169316.r946164697@nixpkgs.nixlore.dev>
-In-Reply-To: <169316@nixpkgs.nixlore.dev>
-References: <169316@nixpkgs.nixlore.dev>
+Subject: Re: can't launch pgadmin4 on master
+Date: Tue, 19 Apr 2022 19:10:57 +0000
+Message-ID: <169322.c1102994211@nixpkgs.nixlore.dev>
+In-Reply-To: <169322@nixpkgs.nixlore.dev>
+References: <169322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169316#pullrequestreview-946164697
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169322#issuecomment-1102994211
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Alright. Even with an update to 6.8 the tests partially fail for pgadmin.
+Trying the updated pgadmin in a VM results in me not being able to login. I just get a json response.
 
-Fixed the issue with `emacsclient` as well.
+The reason are the updates of `Flask` and `Werkzeug`. 
+When reverting those to the version `2.0.3` pgadmin4 v6.8 is able to pass the tests and I can login within a VM.
 
-Reviewed-by: andresilva <andresilva@users.noreply.github.com>
+I am unsure how to continue from here. Adding an override for Flask and/or Werkzeug within the pgadmin4 derivation results in duplicate packages and errors.
+
+@SuperSandro2000 maybe you have an idea? I can only think of downgrading Nix-wide
