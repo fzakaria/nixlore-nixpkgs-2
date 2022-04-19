@@ -1,25 +1,46 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lvm2: fix static compilation; mesa: disable withValgrind if valgrind-light is marked as broken
-Date: Tue, 19 Apr 2022 16:24:59 +0000
-Message-ID: <169343.rc853265656@nixpkgs.nixlore.dev>
-In-Reply-To: <169343.rc853264508@nixpkgs.nixlore.dev>
-References: <169343@nixpkgs.nixlore.dev> <169343.rc853264508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binutils: fix cross compilation from darwin
+Date: Tue, 19 Apr 2022 16:26:26 +0000
+Message-ID: <169345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169343#discussion_r853265656
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169345
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
-> @@ -13,6 +12,8 @@
->  , enableDmeventd ? false
->  , udevSupport ? !stdenv.hostPlatform.isStatic, udev ? null
->  , onlyLib ? stdenv.hostPlatform.isStatic
-> +  # Otherwise we have a infinity recursion during static compilation
-> +, enableUtilLinux ? !stdenv.hostPlatform.isStatic, util-linux ? null
+The libtool patch is required to correctly invoke the linker while
+building, so it should depend on the build toolchain.
 
-Yeah, I think it is. I mostly add them since the other entries already had them.
+###### Description of changes
 
-I can remove it, though.
+Addressing breakage reported in https://github.com/NixOS/nixpkgs/pull/134917#issuecomment-1102559620
+
+This is only part of the story. There's still a problem with glibc and `separateDebugInfo`. If I turn that off I can build `pkgsCross.aarch64-multiplatform.hello` from `x86_64-darwin` via rosetta.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin (via rosetta)
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169345
+base-commit: faf3d67878a21de6de373f5bcd6dfbf85a6a009b
