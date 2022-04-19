@@ -1,15 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/49] Merge staging-next-21.11 into staging-21.11
-Date: Tue, 19 Apr 2022 14:54:31 +0000
-Message-ID: <169338.patch.08d34dad01d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/49] python39: 3.9.11 -> 3.9.12
+Date: Tue, 19 Apr 2022 14:54:32 +0000
+Message-ID: <169338.patch.b70c7320c5fd@nixpkgs.nixlore.dev>
 In-Reply-To: <169338@nixpkgs.nixlore.dev>
 References: <169338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169338/commits/08d34dad01d37b161ee5190b8c78bde266007096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169338/commits/b70c7320c5fdda5fd418b88c7c3624154a4e9934
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 08d34dad01d37b161ee5190b8c78bde266007096 is a merge and has no patch of its own.]
+https://www.python.org/downloads/release/python-3912/
+https://docs.python.org/release/3.9.12/whatsnew/changelog.html
+(cherry picked from commit 9cf9596385c915ded2a52bf22c98e9bf43cc8c92)
+---
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index e40b8c3fdd6d..eb4566ad2f8a 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -123,10 +123,10 @@ with pkgs;
+       sourceVersion = {
+         major = "3";
+         minor = "9";
+-        patch = "11";
++        patch = "12";
+         suffix = "";
+       };
+-      sha256 = "sha256-ZnZ6NTCdck83DfnlA8FytO5ET0nWK5i8TspyUSPibEk=";
++      sha256 = "sha256-LNlLIGcOQVnG2atX+R2/JVuX2MGhRR0cNfTsGWit+XE=";
+     };
+     python310 = {
+       sourceVersion = {
