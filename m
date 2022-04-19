@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disable Telemetry in fsharp: DOTNET_CLI_TELEMETRY_OPTOUT=1
-Date: Tue, 19 Apr 2022 00:17:24 +0000
-Message-ID: <124067.c1101874253@nixpkgs.nixlore.dev>
-In-Reply-To: <124067@nixpkgs.nixlore.dev>
-References: <124067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: Add `writeScript` function to shell package passthru
+Date: Tue, 19 Apr 2022 08:16:05 +0000
+Message-ID: <124080.c1102265651@nixpkgs.nixlore.dev>
+In-Reply-To: <124080@nixpkgs.nixlore.dev>
+References: <124080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124067#issuecomment-1101874253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124080#issuecomment-1102265651
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
