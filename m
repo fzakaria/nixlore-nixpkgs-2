@@ -1,17 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.sentry-sdk` build failure on x86_64-linux as of `891d0226`
-Date: Tue, 19 Apr 2022 06:03:26 +0000
-Message-ID: <169130.c1102126431@nixpkgs.nixlore.dev>
-In-Reply-To: <169130@nixpkgs.nixlore.dev>
-References: <169130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix python3Packages.jaxlibWithCuda
+Date: Tue, 19 Apr 2022 06:04:30 +0000
+Message-ID: <169279.c1102127004@nixpkgs.nixlore.dev>
+In-Reply-To: <169279@nixpkgs.nixlore.dev>
+References: <169279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169130#issuecomment-1102126431
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169279#issuecomment-1102127004
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The updates usually breaks the package. I guess from 1.5.7 to 1.5.8.
+Result of `nixpkgs-review pr 169279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Edit: Was part of `python-updates`
+  1 package marked as broken and skipped:
+
+- truecrack-cuda
+
+  15 packages failed to build:
+
+- colmapWithCuda
+- ethminer (ethminer-cuda)
+- forge
+- gpu-burn
+- gromacsCudaMpi
+- katagoWithCuda
+- librealsenseWithCuda
+- magma
+- python310Packages.cupy
+- python310Packages.pyrealsense2WithCuda
+- python310Packages.pytorchWithCuda
+- python39Packages.cupy
+- python39Packages.pyrealsense2WithCuda
+- python39Packages.pytorchWithCuda
+- xpraWithNvenc
+
+  12 packages built:
+
+- cudatoolkit
+- gwe
+- nvtop
+- python310Packages.TheanoWithCuda
+- python310Packages.jaxlibWithCuda
+- python310Packages.pycuda
+- python310Packages.pynvml
+- python39Packages.TheanoWithCuda
+- python39Packages.jaxlibWithCuda
+- python39Packages.numbaWithCuda
+- python39Packages.pycuda
+- python39Packages.pynvml
