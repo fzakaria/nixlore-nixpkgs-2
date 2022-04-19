@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pex: 2.1.79 -> 2.1.80
-Date: Tue, 19 Apr 2022 06:17:31 +0000
-Message-ID: <169266.merged.1650349051@nixpkgs.nixlore.dev>
-In-Reply-To: <169266@nixpkgs.nixlore.dev>
-References: <169266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pynetbox: 6.6.1 -> 6.6.2
+Date: Tue, 19 Apr 2022 06:18:21 +0000
+Message-ID: <169270.r945106791@nixpkgs.nixlore.dev>
+In-Reply-To: <169270@nixpkgs.nixlore.dev>
+References: <169270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169270#pullrequestreview-945106791
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25e91d5f734b886adc2b9944a2bd21036e2d4505.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
