@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] python3.pkgs.twisted: 21.7.0 -> 22.2.0
-Date: Tue, 19 Apr 2022 13:05:20 +0000
-Message-ID: <165706.c1102628218@nixpkgs.nixlore.dev>
-In-Reply-To: <165706@nixpkgs.nixlore.dev>
-References: <165706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: 2.6.6 -> 2.7.1
+Date: Tue, 19 Apr 2022 13:21:49 +0000
+Message-ID: <166010.c1102644652@nixpkgs.nixlore.dev>
+In-Reply-To: <166010@nixpkgs.nixlore.dev>
+References: <166010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165706#issuecomment-1102628218
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166010#issuecomment-1102644652
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_I'm not familiar with this framework at all, so I can't judge the risk/benefit ratio._
+I think your last error is https://github.com/NixOS/nixpkgs/issues/167708, which should be fixed. Can you rebase and try again?
