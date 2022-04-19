@@ -1,24 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsWrapper: fix mishandling of empty package list
-Date: Tue, 19 Apr 2022 19:17:48 +0000
-Message-ID: <169316.rc853407318@nixpkgs.nixlore.dev>
-In-Reply-To: <169316.rc853394563@nixpkgs.nixlore.dev>
-References: <169316@nixpkgs.nixlore.dev> <169316.rc853394563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cuneiform: fix build with gcc 11
+Date: Tue, 19 Apr 2022 19:20:44 +0000
+Message-ID: <169209.c1103002857@nixpkgs.nixlore.dev>
+In-Reply-To: <169209@nixpkgs.nixlore.dev>
+References: <169209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169316#discussion_r853407318
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169209#issuecomment-1103002857
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
-> @@ -196,12 +197,18 @@ runCommand
->      # Wrap emacs and friends so they find our site-start.el before the original.
->      for prog in $emacs/bin/*; do # */
->        local progname=$(basename "$prog")
-> +      local autoloadExpression=""
->        rm -f "$out/bin/$progname"
-> +      if [[ "$(basename -- $prog)" == emacs ]] ;then
-
-Okay that makes sense.
+cc @fabianhjr
