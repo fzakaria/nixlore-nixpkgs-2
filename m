@@ -1,23 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Mon, 18 Apr 2022 15:41:57 +0000
-Message-ID: <119132.rc852207873@nixpkgs.nixlore.dev>
-In-Reply-To: <119132.rc847241203@nixpkgs.nixlore.dev>
-References: <119132@nixpkgs.nixlore.dev> <119132.rc847241203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: use one line per IP in /etc/hosts
+Date: Tue, 19 Apr 2022 08:16:02 +0000
+Message-ID: <119236.c1102265586@nixpkgs.nixlore.dev>
+In-Reply-To: <119236@nixpkgs.nixlore.dev>
+References: <119236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r852207873
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119236#issuecomment-1102265586
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mobilizon/default.nix b/pkgs/servers/mobilizon/default.nix
-> @@ -7,17 +7,17 @@
->  , git
->  , cmake
->  , nixosTests
-> +, srcOverride ? null
-
-No problem, @minijackson
-I'd advise poking around and look for other frontend/backend projects which might have some `XXXFrontend` package in the head function.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
