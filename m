@@ -1,15 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: setting `dev.i915.perf_stream_paranoid` via `boot.kernel.sysctl` doesn't persist reboots
-Date: Tue, 19 Apr 2022 12:59:21 +0000
-Message-ID: <139182.c1102622488@nixpkgs.nixlore.dev>
-In-Reply-To: <139182@nixpkgs.nixlore.dev>
-References: <139182@nixpkgs.nixlore.dev>
+Subject: Re: seexpr: build failure after "sip: 4.19.22 -> 4.19.24" upgrade
+Date: Tue, 19 Apr 2022 16:57:15 +0000
+Message-ID: <139548.c1102878796@nixpkgs.nixlore.dev>
+In-Reply-To: <139548@nixpkgs.nixlore.dev>
+References: <139548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139182#issuecomment-1102622488
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139548#issuecomment-1102878796
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stale This is still relevant.
+`seexpr` Seems to build now.
