@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcv-rack: add desktop item
-Date: Tue, 19 Apr 2022 00:16:12 +0000
-Message-ID: <111042.c1101873602@nixpkgs.nixlore.dev>
-In-Reply-To: <111042@nixpkgs.nixlore.dev>
-References: <111042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ttyd: 1.6.1 -> 1.6.3, generate blob from source
+Date: Tue, 19 Apr 2022 08:16:01 +0000
+Message-ID: <110978.c1102265563@nixpkgs.nixlore.dev>
+In-Reply-To: <110978@nixpkgs.nixlore.dev>
+References: <110978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111042#issuecomment-1101873602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110978#issuecomment-1102265563
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
