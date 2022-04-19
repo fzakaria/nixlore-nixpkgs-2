@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kmscon: Add fonts option
-Date: Tue, 19 Apr 2022 19:57:26 +0000
-Message-ID: <169206.merged.1650398246@nixpkgs.nixlore.dev>
-In-Reply-To: <169206@nixpkgs.nixlore.dev>
-References: <169206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix python3Packages.jaxlibWithCuda
+Date: Tue, 19 Apr 2022 19:58:13 +0000
+Message-ID: <169279.c1103058917@nixpkgs.nixlore.dev>
+In-Reply-To: <169279@nixpkgs.nixlore.dev>
+References: <169279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169206
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169279#issuecomment-1103058917
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97315af1101210767430e801a8b0edb9a61f743e.
+All of the new failures have now been fixed, so I think we're ready to go. I'll go ahead and merge tomorrow unless anyone objects
