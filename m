@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teip: init at 1.2.1
-Date: Tue, 19 Apr 2022 00:16:12 +0000
-Message-ID: <94094.c1101873597@nixpkgs.nixlore.dev>
+Date: Tue, 19 Apr 2022 17:05:04 +0000
+Message-ID: <94094.closed.1650387904@nixpkgs.nixlore.dev>
 In-Reply-To: <94094@nixpkgs.nixlore.dev>
 References: <94094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94094#issuecomment-1101873597
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94094
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
