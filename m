@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes-helm: 3.8.1 -> 3.8.2
-Date: Tue, 19 Apr 2022 02:49:32 +0000
-Message-ID: <168515.rc852549912@nixpkgs.nixlore.dev>
-In-Reply-To: <168515.patch.d8051a6a4c20@nixpkgs.nixlore.dev>
-References: <168515@nixpkgs.nixlore.dev> <168515.patch.d8051a6a4c20@nixpkgs.nixlore.dev>
+Date: Tue, 19 Apr 2022 02:51:37 +0000
+Message-ID: <168515.rc852550674@nixpkgs.nixlore.dev>
+In-Reply-To: <168515.rc852549912@nixpkgs.nixlore.dev>
+References: <168515@nixpkgs.nixlore.dev> <168515.rc852549912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168515#discussion_r852549912
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168515#discussion_r852550674
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    doCheck = false;
 
-Why? Please add a comment and a passthru.tests.version test
+I'm not sure why, but that change was already pre-existing
