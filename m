@@ -1,41 +1,67 @@
-From: "thall" <thall@users.noreply.github.com>
+From: "Niclas Thall" <niclas.thall@einride.tech>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_jetbrains.goland:_2021.3.3_=E2=86=92_2022.1?=
-Date: Tue, 19 Apr 2022 12:38:26 +0000
-Message-ID: <169319@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_jetbrains.goland:_2021.3.3_=E2=86=92_2022.1?=
+Date: Tue, 19 Apr 2022 12:38:27 +0000
+Message-ID: <169319.patch.3fdced64ce34@nixpkgs.nixlore.dev>
+In-Reply-To: <169319@nixpkgs.nixlore.dev>
+References: <169319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169319/commits/3fdced64ce34955fcb5dd12ff679020cff2c5bf5
 X-GitHub-Login: thall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://blog.jetbrains.com/go/2022/04/14/introducing-goland-2022-1/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169319
-base-commit: 3b5063f23f5e8c7964e8900fad969b14f3345532
+ .../editors/jetbrains/versions.json           | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/versions.json b/pkgs/applications/editors/jetbrains/versions.json
+index 9303fd9a4cd6..047f5fe5b1f4 100644
+--- a/pkgs/applications/editors/jetbrains/versions.json
++++ b/pkgs/applications/editors/jetbrains/versions.json
+@@ -19,10 +19,10 @@
+     "goland": {
+       "update-channel": "GoLand RELEASE",
+       "url-template": "https://download.jetbrains.com/go/goland-{version}.tar.gz",
+-      "version": "2021.3.3",
+-      "sha256": "9d2b709703516eddeb7f4d6568a7de2e268de4258c7bc7787baee806fbaee4a3",
+-      "url": "https://download.jetbrains.com/go/goland-2021.3.3.tar.gz",
+-      "version-major-minor": "2021.3"
++      "version": "2022.1",
++      "sha256": "0ix9hbgqxpkmw5q2n19b87jv0q0dymsq7m0g6jgrlyrbnqrg80vq",
++      "url": "https://download.jetbrains.com/go/goland-2022.1.tar.gz",
++      "version-major-minor": "2022.1"
+     },
+     "idea-community": {
+       "update-channel": "IntelliJ IDEA RELEASE",
+@@ -117,10 +117,10 @@
+     "goland": {
+       "update-channel": "GoLand RELEASE",
+       "url-template": "https://download.jetbrains.com/go/goland-{version}.dmg",
+-      "version": "2021.3.3",
+-      "sha256": "4b245b6fe0cf588adbf36e68f12397d5fd311b0b6d49f17ba374ebaa10d207c9",
+-      "url": "https://download.jetbrains.com/go/goland-2021.3.3.dmg",
+-      "version-major-minor": "2021.3"
++      "version": "2022.1",
++      "sha256": "02whfj27yz3q05cf0cm4jr3rizqdb8j1af5n2ibdij5qhdg4ai7c",
++      "url": "https://download.jetbrains.com/go/goland-2022.1.dmg",
++      "version-major-minor": "2022.1"
+     },
+     "idea-community": {
+       "update-channel": "IntelliJ IDEA RELEASE",
+@@ -215,10 +215,10 @@
+     "goland": {
+       "update-channel": "GoLand RELEASE",
+       "url-template": "https://download.jetbrains.com/go/goland-{version}-aarch64.dmg",
+-      "version": "2021.3.3",
+-      "sha256": "54397d48e20fb534206e13f84b35868b1eaea13175176487b1239b23db4e13db",
+-      "url": "https://download.jetbrains.com/go/goland-2021.3.3-aarch64.dmg",
+-      "version-major-minor": "2021.3"
++      "version": "2022.1",
++      "sha256": "1lwqjz4xxa476f1m8mwgk9c8nqin86zqhjj8fvbx702swcbsh1h5",
++      "url": "https://download.jetbrains.com/go/goland-2022.1-aarch64.dmg",
++      "version-major-minor": "2022.1"
+     },
+     "idea-community": {
+       "update-channel": "IntelliJ IDEA RELEASE",
