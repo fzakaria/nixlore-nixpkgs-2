@@ -1,43 +1,123 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graalvmXX-ce: refactor
-Date: Tue, 19 Apr 2022 19:23:00 +0000
-Message-ID: <169353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graalvmXX-ce: refactor
+Date: Tue, 19 Apr 2022 19:23:01 +0000
+Message-ID: <169353.patch.aa2a396048f3@nixpkgs.nixlore.dev>
+In-Reply-To: <169353@nixpkgs.nixlore.dev>
+References: <169353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169353/commits/aa2a396048f3dfc42dc17bc99ef68ce7cc9c40d7
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 - Simplify `preFixup` phase
 - Update documentation
 - Quote some variables
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169353
-base-commit: 2511bad8aaf4d4de1f7a896683e92ed432eb8740
+ .../graalvm/community-edition/mkGraal.nix     | 63 +++++++++----------
+ 1 file changed, 28 insertions(+), 35 deletions(-)
+
+diff --git a/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix b/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
+index 77f0fa9b7dc5..eac94b7ec1ea 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
+@@ -29,8 +29,8 @@
+   # See `update.nix` file for a description on how this file works
+ , sourcesPath ? ./. + "/graalvm${javaVersion}-ce-sources.json"
+   # Use musl instead of glibc to allow true static builds in GraalVM's
+-  # Native Image (i.e.: `--static --libc=musl`). This will cause glibc builds
+-  # to fail, so it should be used with care
++  # Native Image (i.e.: `--static --libc=musl`). This will cause glibc static
++  # builds to fail, so it should be used with care
+ , useMusl ? false
+ }:
+ 
+@@ -85,7 +85,7 @@ let
+   ] ++ lib.optionals useMusl [
+     (lib.getDev musl)
+     # GraalVM 21.3.0+ expects musl-gcc as <system>-musl-gcc
+-    (writeShellScriptBin "${stdenv.system}-musl-gcc" ''${lib.getDev musl}/bin/musl-gcc "$@"'')
++    (writeShellScriptBin "${stdenv.hostPlatform.system}-musl-gcc" ''${lib.getDev musl}/bin/musl-gcc "$@"'')
+   ]);
+ 
+   withNativeImageSvm = builtins.elem "native-image-installable-svm" platform.products;
+@@ -169,8 +169,6 @@ let
+     outputs = [ "out" "lib" ];
+ 
+     installPhase = ''
+-      # ensure that $lib/lib exists to avoid breaking builds
+-      mkdir -p $lib/lib
+       # jni.h expects jni_md.h to be in the header search path.
+       ln -s $out/include/linux/*_md.h $out/include/
+ 
+@@ -181,25 +179,26 @@ let
+         if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
+       EOF
+       ${
+-      lib.optionalString (stdenv.isLinux) ''
+-        # provide libraries needed for static compilation
+-        ${
+-          if useMusl then
+-            "for f in ${musl.stdenv.cc.cc}/lib/* ${musl}/lib/* ${zlib.static}/lib/*; do"
+-          else
+-            "for f in ${glibc}/lib/* ${glibc.static}/lib/* ${zlib.static}/lib/*; do"
+-        }
+-          ln -s $f $out/lib/svm/clibraries/${platform.arch}/$(basename $f)
+-        done
+-
+-        # add those libraries to $lib output too, so we can use them with
+-        # `native-image -H:CLibraryPath=''${lib.getLib graalvmXX-ce}/lib ...` and reduce
+-        # closure size by not depending on GraalVM $out (that is much bigger)
+-        mkdir -p $lib/lib
+-        for f in ${glibc}/lib/*; do
+-          ln -s $f $lib/lib/$(basename $f)
+-        done
+-      ''
++        lib.optionalString (stdenv.isLinux) ''
++          # provide libraries needed for static compilation
++          ${
++            if useMusl then
++              ''for f in "${musl.stdenv.cc.cc}/lib/"* "${musl}/lib/"* "${zlib.static}/lib/"*; do''
++            else
++              ''for f in "${glibc}/lib/"* "${glibc.static}/lib/"* "${zlib.static}/lib/"*; do''
++          }
++            ln -s "$f" "$out/lib/svm/clibraries/${platform.arch}/$(basename $f)"
++          done
++
++          # add those libraries to $lib output too, so we can use them with
++          # `native-image -H:CLibraryPath=''${lib.getLib graalvmXX-ce}/lib ...` and reduce
++          # closure size by not depending on GraalVM $out (that is much bigger)
++          # we always use glibc here, since musl is only supported for static compilation
++          mkdir -p "$lib/lib"
++          for f in "${glibc}/lib/"*; do
++            ln -s "$f" "$lib/lib/$(basename $f)"
++          done
++        ''
+       }
+     '';
+ 
+@@ -210,17 +209,11 @@ let
+     autoPatchelfIgnoreMissingDeps = withRubySvm && stdenv.isDarwin;
+ 
+     preFixup = lib.optionalString (stdenv.isLinux) ''
+-      # We cannot use -exec since wrapProgram is a function but not a
+-      # command.
+-      #
+-      # jspawnhelper is executed from JVM, so it doesn't need to wrap it,
+-      # and it breaks building OpenJDK (#114495).
+-      for bin in $( find "$out" -executable -type f -not -path '*/languages/ruby/lib/gems/*' -not -name jspawnhelper ); do
+-        if patchelf --print-interpreter "$bin" &> /dev/null || head -n 1 "$bin" | grep '^#!' -q; then
+-          wrapProgram "$bin" \
+-            --prefix LD_LIBRARY_PATH : "${runtimeLibraryPath}" \
+-            --prefix PATH : "${runtimeDependencies}"
+-        fi
++      # Find all executables in any directory that contains '/bin/'
++      for bin in $(find "$out" -executable -type f -wholename '*/bin/*'); do
++        wrapProgram "$bin" \
++          --prefix LD_LIBRARY_PATH : "${runtimeLibraryPath}" \
++          --prefix PATH : "${runtimeDependencies}"
+       done
+ 
+       find "$out" -name libfontmanager.so -exec \
