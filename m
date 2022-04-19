@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Apache Airflow Service
-Date: Tue, 19 Apr 2022 00:17:20 +0000
-Message-ID: <107162.c1101874211@nixpkgs.nixlore.dev>
-In-Reply-To: <107162@nixpkgs.nixlore.dev>
-References: <107162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnutar: make reproducible by default
+Date: Tue, 19 Apr 2022 14:16:22 +0000
+Message-ID: <107251.c1102711812@nixpkgs.nixlore.dev>
+In-Reply-To: <107251@nixpkgs.nixlore.dev>
+References: <107251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107162#issuecomment-1101874211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107251#issuecomment-1102711812
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
