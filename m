@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] uasm: fix compilation on darwin; _7zz: cross-compilation fixes
-Date: Tue, 19 Apr 2022 14:13:11 +0000
-Message-ID: <169232.rc853127950@nixpkgs.nixlore.dev>
+Date: Tue, 19 Apr 2022 14:13:33 +0000
+Message-ID: <169232.rc853128348@nixpkgs.nixlore.dev>
 In-Reply-To: <169232.rc852960854@nixpkgs.nixlore.dev>
 References: <169232@nixpkgs.nixlore.dev> <169232.rc852960854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169232#discussion_r853127950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169232#discussion_r853128348
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = lib.optionals stdenv.isDarwin [
 
-Also, let's say this patch does affect other platforms but is only necessary for Darwin? Should we still apply it globally, having the risk of introducing bugs on all platforms because of one platform (that is known to be problematic in `nixpkgs`)?
-
-If not, them we come again to the same issue that if we don't want to break Darwin we need to open the PR and wait for the CI checks at least. This is why I much prefer to apply patches only when strictly necessary, because I think supporting Darwin is good to have, but not essential.
+Anyway, I think this discussion extended too much. Is there some other place that we could discuss those things?
