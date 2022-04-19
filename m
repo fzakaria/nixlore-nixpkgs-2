@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gobject-introspection fails to crossbuild: tests failing
-Date: Tue, 19 Apr 2022 06:16:08 +0000
-Message-ID: <139442.closed.1650348968@nixpkgs.nixlore.dev>
-In-Reply-To: <139442@nixpkgs.nixlore.dev>
-References: <139442@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: verible
+Date: Tue, 19 Apr 2022 08:16:56 +0000
+Message-ID: <139450.c1102266873@nixpkgs.nixlore.dev>
+In-Reply-To: <139450@nixpkgs.nixlore.dev>
+References: <139450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139442
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139450#issuecomment-1102266873
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
