@@ -1,45 +1,111 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apko: init at 0.3.3
-Date: Tue, 19 Apr 2022 11:34:53 +0000
-Message-ID: <169312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apko: init at 0.3.3
+Date: Tue, 19 Apr 2022 11:34:54 +0000
+Message-ID: <169312.patch.dcf4c8e7b947@nixpkgs.nixlore.dev>
+In-Reply-To: <169312@nixpkgs.nixlore.dev>
+References: <169312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169312/commits/dcf4c8e7b947b23355590bde46cb605428d68490
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Packages apko at `0.3.3`
-
-https://github.com/chainguard-dev/apko
-
-![image](https://user-images.githubusercontent.com/9866621/163994589-b6ce0fb8-42dd-448e-9cee-50f8eae52b15.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169312
-base-commit: dfd01d846502dd5f33b6fa5aab44429e445f4866
+ pkgs/development/tools/apko/default.nix | 72 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/tools/apko/default.nix
+
+diff --git a/pkgs/development/tools/apko/default.nix b/pkgs/development/tools/apko/default.nix
+new file mode 100644
+index 000000000000..05342e7714e9
+--- /dev/null
++++ b/pkgs/development/tools/apko/default.nix
+@@ -0,0 +1,72 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
++
++buildGoModule rec {
++  pname = "apko";
++  version = "0.3.3";
++
++  src = fetchFromGitHub {
++    owner = "chainguard-dev";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-j/tfa9O10HSEwzuXE2mjV2TVYuwk9lpA0PgsKDm70uI=";
++    # populate values that require us to use git. By doing this in postFetch we
++    # can delete .git afterwards and maintain better reproducibility of the src.
++    leaveDotGit = true;
++    postFetch = ''
++      cd "$out"
++      git rev-parse HEAD > $out/COMMIT
++      # '0000-00-00T00:00:00Z'
++      date -u -d "@$(git log -1 --pretty=%ct)" "+'%Y-%m-%dT%H:%M:%SZ'" > $out/SOURCE_DATE_EPOCH
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
++  };
++  vendorSha256 = "sha256-jsNSYlTXUAUPG7vccjmonZUN1HAmULprCmJ1TYLYP00=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X sigs.k8s.io/release-utils/version.gitVersion=v${version}"
++    "-X sigs.k8s.io/release-utils/version.gitTreeState=clean"
++  ];
++
++  # ldflags based on metadata from git and source
++  preBuild = ''
++    ldflags+=" -X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)"
++    ldflags+=" -X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
++  '';
++
++  preCheck = ''
++    # requires network access to fetch alpine linux keyring
++    substituteInPlace pkg/apk/apk_unit_test.go \
++      --replace "TestInitKeyring" "SkipInitKeyring"
++  '';
++
++  postInstall = ''
++    installShellCompletion --cmd apko \
++      --bash <($out/bin/apko completion bash) \
++      --fish <($out/bin/apko completion fish) \
++      --zsh <($out/bin/apko completion zsh)
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/apko --help
++    $out/bin/apko version 2>&1 | grep "v${version}"
++    runHook postInstallCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://apko.dev/";
++    changelog = "https://github.com/chainguard-dev/apko/blob/main/NEWS.md";
++    description = "Build OCI images using APK directly without Dockerfile";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0fdd0865d0e8..b64bc24e74f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -236,6 +236,8 @@ with pkgs;
+ 
+   fission = callPackage ../development/tools/fission { };
+ 
++  apko = callPackage ../development/tools/apko { };
++
+   appthreat-depscan = callPackage ../development/tools/appthreat-depscan { };
+ 
+ 
