@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.asdf: 2.11.0 -> 2.11.1
-Date: Tue, 19 Apr 2022 11:50:09 +0000
-Message-ID: <169304.merged.1650369009@nixpkgs.nixlore.dev>
-In-Reply-To: <169304@nixpkgs.nixlore.dev>
-References: <169304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conan: pin distro==1.5.0 to fix build
+Date: Tue, 19 Apr 2022 11:51:05 +0000
+Message-ID: <169203.c1102546399@nixpkgs.nixlore.dev>
+In-Reply-To: <169203@nixpkgs.nixlore.dev>
+References: <169203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169304
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169203#issuecomment-1102546399
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba9e99f37af4c3ebc966e45b4e5455431c1d204d.
+Did you check if that version constraint can just be dropped?
