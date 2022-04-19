@@ -1,51 +1,97 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] piv-agent: init at 0.18.0
-Date: Tue, 19 Apr 2022 15:08:38 +0000
-Message-ID: <169340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] piv-agent: init at 0.18.0
+Date: Tue, 19 Apr 2022 15:08:39 +0000
+Message-ID: <169340.patch.887cff066f56@nixpkgs.nixlore.dev>
+In-Reply-To: <169340@nixpkgs.nixlore.dev>
+References: <169340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169340/commits/887cff066f56725c736922f4445c8f19a97b3067
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package piv-agent at `0.18.0`
-
-https://github.com/smlx/piv-agent
-
-![image](https://user-images.githubusercontent.com/9866621/164035390-fc26b132-6a1c-4656-9467-0fc4b7e8c237.png)
-
-(using go 1.18 to match the repo's go.mod)
-
 ---
+ pkgs/tools/security/piv-agent/default.nix | 56 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  4 ++
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/tools/security/piv-agent/default.nix
 
-**Draft** until I've tested it with a yubikey or maybe solokey v2? (https://github.com/smlx/piv-agent/issues/115)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/169340
-base-commit: bf27ea9cdb0c7cdc1f7aee1a29914b83684dac03
+diff --git a/pkgs/tools/security/piv-agent/default.nix b/pkgs/tools/security/piv-agent/default.nix
+new file mode 100644
+index 000000000000..574033fd94dd
+--- /dev/null
++++ b/pkgs/tools/security/piv-agent/default.nix
+@@ -0,0 +1,56 @@
++{ lib, buildGoModule, fetchFromGitHub, pkg-config, pcsclite }:
++
++buildGoModule rec {
++  pname = "piv-agent";
++  version = "0.18.0";
++
++  src = fetchFromGitHub {
++    owner = "smlx";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-FbA2mRNnIluUXONn3q2OUbjyh3+X50eyOglDTR39kFE=";
++    # populate values that require us to use git. By doing this in postFetch we
++    # can delete .git afterwards and maintain better reproducibility of the src.
++    leaveDotGit = true;
++    postFetch = ''
++      cd "$out"
++      git rev-parse --short HEAD > $out/SHORT_COMMIT
++      # 0000-00-00T00:00:00Z
++      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
++  };
++  vendorSha256 = "sha256-LQIQ7OZJXIVWPoxfLzMV0pJtg/UzUNOLz8kd0c6o5RY=";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ pcsclite ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++  ];
++
++  # ldflags based on metadata from git and go
++  preBuild = ''
++    ldflags+=" -X main.shortCommit=$(cat SHORT_COMMIT)"
++    ldflags+=" -X \"main.goVersion=$(go version)\""
++    ldflags+=" -X main.date=$(cat SOURCE_DATE_EPOCH)"
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/piv-agent --help
++    $out/bin/piv-agent version | grep "${version}"
++    runHook postInstallCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://smlx.github.io/piv-agent/";
++    changelog = "https://github.com/smlx/piv-agent/releases";
++    description = "SSH and GPG agent you can use with your PIV hardware security device (e.g. a Yubikey)";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bf0e839a16c8..3dd649a83a8b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -371,6 +371,10 @@ with pkgs;
+ 
+   buildcatrust = with python3.pkgs; toPythonApplication buildcatrust;
+ 
++  piv-agent = callPackage ../tools/security/piv-agent {
++    buildGoModule = buildGo118Module;
++  };
++
+   probe-rs-cli = callPackage ../development/tools/rust/probe-rs-cli {
+     inherit (darwin.apple_sdk.frameworks) AppKit;
+   };
