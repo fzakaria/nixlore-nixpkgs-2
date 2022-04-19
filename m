@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-wrapper: prevent duplicate path entries
-Date: Tue, 19 Apr 2022 08:15:51 +0000
-Message-ID: <104665.c1102265302@nixpkgs.nixlore.dev>
-In-Reply-To: <104665@nixpkgs.nixlore.dev>
-References: <104665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/chrony: systemd service hardening
+Date: Tue, 19 Apr 2022 14:16:17 +0000
+Message-ID: <104944.c1102711727@nixpkgs.nixlore.dev>
+In-Reply-To: <104944@nixpkgs.nixlore.dev>
+References: <104944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104665#issuecomment-1102265302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104944#issuecomment-1102711727
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
