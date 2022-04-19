@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: step-ca: access to keys
-Date: Tue, 19 Apr 2022 12:42:34 +0000
-Message-ID: <150719.closed.1650372154@nixpkgs.nixlore.dev>
-In-Reply-To: <150719@nixpkgs.nixlore.dev>
-References: <150719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Support create database locally
+Date: Tue, 19 Apr 2022 18:35:54 +0000
+Message-ID: <150858.c1102964105@nixpkgs.nixlore.dev>
+In-Reply-To: <150858@nixpkgs.nixlore.dev>
+References: <150858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150719
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150858#issuecomment-1102964105
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I don't have anything else to add.
