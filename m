@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 0.5.0 -> 0.6.0
-Date: Tue, 19 Apr 2022 08:09:06 +0000
-Message-ID: <169037.merged.1650355746@nixpkgs.nixlore.dev>
-In-Reply-To: <169037@nixpkgs.nixlore.dev>
-References: <169037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 22.1 -> 23.0
+Date: Tue, 19 Apr 2022 08:18:17 +0000
+Message-ID: <168920.merged.1650356297@nixpkgs.nixlore.dev>
+In-Reply-To: <168920@nixpkgs.nixlore.dev>
+References: <168920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169037
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168920
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 905f362f07891285111f7eb1a7da0faf146a2152.
+Merged into master as 430c56976febb06ab26d839ca45b7c52d46d74f5.
