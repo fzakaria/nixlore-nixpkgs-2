@@ -1,15 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg-full build fails with enableLto
-Date: Tue, 19 Apr 2022 11:27:51 +0000
-Message-ID: <139168.c1102528607@nixpkgs.nixlore.dev>
-In-Reply-To: <139168@nixpkgs.nixlore.dev>
-References: <139168@nixpkgs.nixlore.dev>
+Subject: Re: setting `dev.i915.perf_stream_paranoid` via `boot.kernel.sysctl` doesn't persist reboots
+Date: Tue, 19 Apr 2022 12:59:21 +0000
+Message-ID: <139182.c1102622488@nixpkgs.nixlore.dev>
+In-Reply-To: <139182@nixpkgs.nixlore.dev>
+References: <139182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139168#issuecomment-1102528607
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139182#issuecomment-1102622488
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue
+@stale This is still relevant.
