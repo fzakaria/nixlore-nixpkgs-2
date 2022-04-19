@@ -1,47 +1,36 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xf86videointel: 2019-12-09 -> 2021-01-15
-Date: Tue, 19 Apr 2022 11:17:51 +0000
-Message-ID: <169308.patch.0cb205e35513@nixpkgs.nixlore.dev>
-In-Reply-To: <169308@nixpkgs.nixlore.dev>
-References: <169308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qownnotes: 22.3.4 -> 22.4.1
+Date: Tue, 19 Apr 2022 11:18:56 +0000
+Message-ID: <169309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169308/commits/0cb205e35513d8d9a0e5b5cf8a25886ad9d724f4
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169309
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the exactly same version shipped on Arch Linux:
-https://github.com/archlinux/svntogit-packages/blob/92eee4f35300f0017dbb5e2c7b3ba3d75c729d40/trunk/PKGBUILD#L7
+###### Motivation for this change
 
-Also Debian:
-https://packages.debian.org/sid/xserver-xorg-video-intel
+Update QOwnNotes to version 22.4.1
 
-Probably some other distros too.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/x11/xorg/overrides.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index c210070b8ac4..d58a3c929aaa 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -828,14 +828,14 @@ self: super:
- 
-   xf86videointel = super.xf86videointel.overrideAttrs (attrs: {
-     # the update script only works with released tarballs :-/
--    name = "xf86-video-intel-2019-12-09";
-+    name = "xf86-video-intel-2021-01-15";
-     src = fetchFromGitLab {
-       domain = "gitlab.freedesktop.org";
-       group = "xorg";
-       owner = "driver";
-       repo = "xf86-video-intel";
--      rev = "f66d39544bb8339130c96d282a80f87ca1606caf";
--      sha256 = "14rwbbn06l8qpx7s5crxghn80vgcx8jmfc7qvivh72d81r0kvywl";
-+      rev = "31486f40f8e8f8923ca0799aea84b58799754564";
-+      sha256 = "sha256-nqT9VZDb2kAC72ot9UCdwEkM1uuP9NriJePulzrdZlM=";
-     };
-     buildInputs = attrs.buildInputs ++ [ self.libXScrnSaver self.libXfixes self.libXv self.pixman ];
-     nativeBuildInputs = attrs.nativeBuildInputs ++ [autoreconfHook self.utilmacros];
+GitHub: https://github.com/NixOS/nixpkgs/pull/169309
+base-commit: fac86bf5cfdabc71cde0e1eb72d6c0808cf5ee16
