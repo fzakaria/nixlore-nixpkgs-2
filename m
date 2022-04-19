@@ -1,15 +1,39 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "mykiwi" <mykiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix python3Packages.jaxlibWithCuda
-Date: Tue, 19 Apr 2022 20:55:34 +0000
-Message-ID: <169279.c1103158550@nixpkgs.nixlore.dev>
-In-Reply-To: <169279@nixpkgs.nixlore.dev>
-References: <169279@nixpkgs.nixlore.dev>
+Subject: PHP composer question
+Date: Tue, 19 Apr 2022 20:57:18 +0000
+Message-ID: <169363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169279#issuecomment-1103158550
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169363
+X-GitHub-Login: mykiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, our nccl is outdated (`2.7.8-1`, last tag on github is [v2.12.10-1](https://github.com/NVIDIA/nccl/releases/tag/v2.12.10-1))
+Hi,
+
+I'm opening this issue because I'm wondering why `composer.phar` is not directly accessible in the `PATH`?
+Sorry if this is a dumb question, I'm starting with Nix.
+
+```
+$ whereis composer
+composer: /nix/store/grm58racabmyxakvp1axlb4r6b8icvfj-php-composer-2.2.6/bin/composer
+
+$ tree /nix/store/grm58racabmyxakvp1axlb4r6b8icvfj-php-composer-2.2.6/
+/nix/store/grm58racabmyxakvp1axlb4r6b8icvfj-php-composer-2.2.6
+├── bin
+│   └── composer
+└── libexec
+    └── composer
+        └── composer.phar
+```
+
+
+Relevant links:
+- symfony-cli/symfony-cli#132
+
+CC:
+- PHP maintainers: @aanderse @drupol @etu @globin @ma27 @talyz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169363
