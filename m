@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon should manage user session with systemd
-Date: Mon, 18 Apr 2022 18:17:02 +0000
-Message-ID: <101817.c1101625563@nixpkgs.nixlore.dev>
-In-Reply-To: <101817@nixpkgs.nixlore.dev>
-References: <101817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: implementation of cr16 cross-compile
+Date: Tue, 19 Apr 2022 14:16:06 +0000
+Message-ID: <102049.c1102711436@nixpkgs.nixlore.dev>
+In-Reply-To: <102049@nixpkgs.nixlore.dev>
+References: <102049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101817#issuecomment-1101625563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102049#issuecomment-1102711436
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
