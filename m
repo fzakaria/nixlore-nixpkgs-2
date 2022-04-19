@@ -1,23 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virt-manager: fix setuptools-61 breaking change
-Date: Tue, 19 Apr 2022 11:51:31 +0000
-Message-ID: <169221.rc852957080@nixpkgs.nixlore.dev>
-In-Reply-To: <169221.patch.904432fdba1a@nixpkgs.nixlore.dev>
-References: <169221@nixpkgs.nixlore.dev> <169221.patch.904432fdba1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-cpp: fix build by overriding abseil-cpp cxxStandard
+Date: Tue, 19 Apr 2022 11:52:12 +0000
+Message-ID: <169220.rc852957876@nixpkgs.nixlore.dev>
+In-Reply-To: <169220.patch.7382d8d8568d@nixpkgs.nixlore.dev>
+References: <169220@nixpkgs.nixlore.dev> <169220.patch.7382d8d8568d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169221#discussion_r852957080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169220#discussion_r852957876
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-> @@ -35,11 +35,21 @@ python3.pkgs.buildPythonApplication rec {
->      pygobject3 ipaddress libvirt libxml2 requests cdrtools
->    ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6431,7 +6431,11 @@ with pkgs;
 >  
-> -  patchPhase = ''
-> +  prePatch = ''
+>    google-guest-oslogin = callPackage ../tools/virtualization/google-guest-oslogin { };
+>  
+> -  google-cloud-cpp = callPackage ../development/libraries/google-cloud-cpp { };
+> +  google-cloud-cpp = callPackage ../development/libraries/google-cloud-cpp {
+> +    abseil-cpp = abseil-cpp.override {
+> +      cxxStandard = "14";
+> +    };
 
-This is wrong and breaks patches that touch those file. Use postPatch instead.
+I think we should add a top-level entry for abseil-ccp-cxx-14.
