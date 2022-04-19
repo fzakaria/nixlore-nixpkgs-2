@@ -1,27 +1,26 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qt6: init at 6.3.0
-Date: Tue, 19 Apr 2022 19:48:25 +0000
-Message-ID: <169296.rc853430672@nixpkgs.nixlore.dev>
-In-Reply-To: <169296.patch.5baa20d7c8bd@nixpkgs.nixlore.dev>
-References: <169296@nixpkgs.nixlore.dev> <169296.patch.5baa20d7c8bd@nixpkgs.nixlore.dev>
+Date: Tue, 19 Apr 2022 19:51:51 +0000
+Message-ID: <169296.rc853433614@nixpkgs.nixlore.dev>
+In-Reply-To: <169296.patch.33775ec9a217@nixpkgs.nixlore.dev>
+References: <169296@nixpkgs.nixlore.dev> <169296.patch.33775ec9a217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#discussion_r853430672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#discussion_r853433614
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
-> @@ -0,0 +1,15 @@
-> [...]
-> +}:
-> +
-> +qtModule {
-> +  pname = "qtdeclarative";
-> +  qtInputs = [ qtbase qtshadertools ];
-> +  propagatedBuildInputs = [ openssl python3 ];
-> +  preConfigure = ''
-> +    export LD_LIBRARY_PATH="$PWD/build/lib''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20075,16 +20089,27 @@ with pkgs;
+>      qt5 = qt515;
+>    });
+>  
+> +  libsForQt63 = recurseIntoAttrs (import ./qt6-packages.nix {
 
-Why is this necessary? I'm skeptical that this isn't masking other problems.
+It's an unfortunate historical accident that we have `libsForQt5`, but `pythonPackages`, `perlPackages`, `haskellPackages`, etc. We should take the chance to correct this for Qt 6!
+
+```suggestion
+  qt6Packages = recurseIntoAttrs (import ./qt6-packages.nix {
+```
