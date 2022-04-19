@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnumeric: 1.12.51 -> 1.12.52
-Date: Tue, 19 Apr 2022 04:06:47 +0000
-Message-ID: <169272.patch.579983525cea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnumeric: mark aarch64-darwin as broken
+Date: Tue, 19 Apr 2022 04:06:48 +0000
+Message-ID: <169272.patch.874381847b10@nixpkgs.nixlore.dev>
 In-Reply-To: <169272@nixpkgs.nixlore.dev>
 References: <169272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169272/commits/579983525cea451e5e5ab25934fd38bedfd58c15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169272/commits/874381847b1063b811c4631244a77356335d04ce
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Apparently it's never worked:
+https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/gnumeric.aarch64-darwin/all
 ---
- pkgs/applications/office/gnumeric/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/gnumeric/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/office/gnumeric/default.nix b/pkgs/applications/office/gnumeric/default.nix
-index 13b0c84cfaa5..8f10a79a4cb9 100644
+index 8f10a79a4cb9..c9b4ef139126 100644
 --- a/pkgs/applications/office/gnumeric/default.nix
 +++ b/pkgs/applications/office/gnumeric/default.nix
-@@ -7,11 +7,11 @@ let
-   inherit (python3Packages) python pygobject3;
- in stdenv.mkDerivation rec {
-   pname = "gnumeric";
--  version = "1.12.51";
-+  version = "1.12.52";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "oA5sbk7N2tq9mwrhgBPXsFk3/cuPmq1ac7lZI8eusd0=";
-+    sha256 = "c89zBJoiodgoUGJ1ssk3jsN8X/N7aLsfL0lPDWQAgjs=";
+@@ -38,6 +38,7 @@ in stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2Plus;
+     homepage = "http://projects.gnome.org/gnumeric/";
+     platforms = platforms.unix;
++    broken = with stdenv; isDarwin && isAarch64;
+     maintainers = [ maintainers.vcunat ];
    };
- 
-   configureFlags = [ "--disable-component" ];
+ }
