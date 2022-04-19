@@ -1,41 +1,92 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nuclear: 0.6.6 -> unstable-2022-04-20
-Date: Tue, 19 Apr 2022 16:46:56 +0000
-Message-ID: <169347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nuclear: 0.6.6 -> unstable-2022-04-20
+Date: Tue, 19 Apr 2022 16:46:57 +0000
+Message-ID: <169347.patch.06d4e1cc56c2@nixpkgs.nixlore.dev>
+In-Reply-To: <169347@nixpkgs.nixlore.dev>
+References: <169347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169347/commits/06d4e1cc56c270d5190ec55df32b0fa0e4eed240
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Latest stable version (0.6.17) does not work, but one of the latest pre-releases works fine. Also, as this app is still an alpha, using an unstable version shouldn't be a problem.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Using stdenv.mkDerivation instead of appimageTools.wrapType2 as a temporary workaround because the binary needs to be wrapped with the --no-sandbox flag
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169347
-base-commit: 2408023b4f72e37c2868fa471fb855dc5be216ef
+ pkgs/applications/audio/nuclear/default.nix | 40 ++++++++++++++-------
+ pkgs/top-level/all-packages.nix             |  4 ++-
+ 2 files changed, 30 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/audio/nuclear/default.nix b/pkgs/applications/audio/nuclear/default.nix
+index e107f44cf6f1..b374e70443b9 100644
+--- a/pkgs/applications/audio/nuclear/default.nix
++++ b/pkgs/applications/audio/nuclear/default.nix
+@@ -1,25 +1,39 @@
+-{ appimageTools, lib, fetchurl }:
+-let
++{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron }:
++
++# Using mkDerivation to wrap binary as a temporary fix for https://github.com/nukeop/nuclear/issues/1268
++stdenv.mkDerivation rec {
++  # This version works fine compared to the latest stable
+   pname = "nuclear";
+-  version = "0.6.6";
+-  name = "${pname}-v${version}";
++  version = "unstable-2022-04-20";
++  releaseCode = "bc8b7b";
++  name = "${pname}-${releaseCode}";
+ 
+   src = fetchurl {
+-    url = "https://github.com/nukeop/nuclear/releases/download/v${version}/${name}.AppImage";
+-    sha256 = "0c1335m76fv0wfbk07s8r6ln7zbmlqd66052gqfisakl8a1aafl6";
++    url = "https://github.com/nukeop/nuclear/releases/download/${releaseCode}/${name}.AppImage";
++    sha256 = "sha256-JBVr1xnTE/ePX+SZMyZpMCACtz9W/HdweOr96ib4+xk=";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit name src; };
+-in appimageTools.wrapType2 {
+-  inherit name src;
+ 
+-  extraInstallCommands = ''
+-    mv $out/bin/${name} $out/bin/${pname}
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontUnpack = true;
+ 
+-    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+-    substituteInPlace $out/share/applications/${pname}.desktop \
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin $out/share/${pname} $out/share/applications
++    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
++    install -m 444 -D ${appimageContents}/nuclear.desktop -t $out/share/applications
++    cp -a ${appimageContents}/usr/share/icons $out/share
++    substituteInPlace $out/share/applications/nuclear.desktop \
+       --replace 'Exec=AppRun' 'Exec=${pname}'
+-    cp -r ${appimageContents}/usr/share/icons $out/share
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
++      --add-flags $out/share/${pname}/resources/app.asar \
++      --add-flags "--no-sandbox"
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d57f89d88814..2b4f690eb908 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24468,7 +24468,9 @@ with pkgs;
+     noto-fonts-emoji-blob-bin
+     noto-fonts-extra;
+ 
+-  nuclear = callPackage ../applications/audio/nuclear { };
++  nuclear = callPackage ../applications/audio/nuclear {
++    electron = electron_13;
++  };
+ 
+   nuclei = callPackage ../tools/security/nuclei { };
+ 
