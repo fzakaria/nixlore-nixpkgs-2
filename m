@@ -1,18 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pulseaudio: enable advanced bluetooth codecs
-Date: Tue, 19 Apr 2022 16:55:53 +0000
-Message-ID: <168012.c1102877523@nixpkgs.nixlore.dev>
-In-Reply-To: <168012@nixpkgs.nixlore.dev>
-References: <168012@nixpkgs.nixlore.dev>
+Subject: Re: elfutils no longer cross-compiles (target: aarch64-linux, buildHost: x86_64-linux)
+Date: Tue, 19 Apr 2022 17:58:25 +0000
+Message-ID: <167831.c1102932374@nixpkgs.nixlore.dev>
+In-Reply-To: <167831@nixpkgs.nixlore.dev>
+References: <167831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168012#issuecomment-1102877523
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167831#issuecomment-1102932374
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately I'm way behind my expected schedule and thus am not sure whether this is allowed to make it into 22.05 – it's not really breaking, but also a significant rework.
-
-In case this gets okayed for 22.05, I'm happy to add some release notes.
-/cc @dasJ
+Seems to be fixed in master (tested on e1212c4c2812e92d1c7cbed63eb0e417de89a430)
