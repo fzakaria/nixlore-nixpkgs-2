@@ -1,45 +1,25 @@
-From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pmbootstrap: 1.41.0 -> 1.43.0
-Date: Tue, 19 Apr 2022 21:20:58 +0000
-Message-ID: <169364.patch.9c13a3e66d6b@nixpkgs.nixlore.dev>
-In-Reply-To: <169364@nixpkgs.nixlore.dev>
-References: <169364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umoria: init at 5.7.15
+Date: Tue, 19 Apr 2022 21:24:29 +0000
+Message-ID: <169120.rc853499323@nixpkgs.nixlore.dev>
+In-Reply-To: <169120.rc852483323@nixpkgs.nixlore.dev>
+References: <169120@nixpkgs.nixlore.dev> <169120.rc852483323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169364/commits/9c13a3e66d6b0fbc6f4f4685a1e255a93476bf23
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169120#discussion_r853499323
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pmbootstrap/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/games/umoria/default.nix b/pkgs/games/umoria/default.nix
+> @@ -0,0 +1,60 @@
+> +{ lib, gcc9Stdenv, fetchFromGitHub, autoreconfHook, cmake, ncurses6 }:
+> +let
+> +  savesDir = "~/.umoria/";
+> +in
+> +gcc9Stdenv.mkDerivation rec {
 
-diff --git a/pkgs/tools/misc/pmbootstrap/default.nix b/pkgs/tools/misc/pmbootstrap/default.nix
-index 913bfc00a158..0c09368277b3 100644
---- a/pkgs/tools/misc/pmbootstrap/default.nix
-+++ b/pkgs/tools/misc/pmbootstrap/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonApplication rec {
-   pname = "pmbootstrap";
--  version = "1.41.0";
-+  version = "1.43.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-go3EXmC9Vp0xXi1mH65p85FKsTe0CbyNXw3VVRrnpeQ=";
-+    sha256 = "sha256-4bPxWmzlyVZrkq9qs/5t+ZOsVDkAAwYc6Mc4een4Qnw=";
-   };
- 
-   repo = fetchFromGitLab {
-@@ -15,7 +15,7 @@ buildPythonApplication rec {
-     owner = "postmarketOS";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-7Y4rxSdJQaIlq4yiadvrEro0JM5xoHeISDKHz69T4z8=";
-+    sha256 = "sha256-jbTzPGrRVisLG7f4NspkDVB8NYSyyInHkhSUPO3dgU0=";
-   };
- 
-   pmb_test = "${repo}/test";
+In the [official README](https://github.com/dungeons-of-moria/umoria#readme) it's written that it is "tested against GCC 8.x, and 9.3, with ncurses 6.x, although recent earlier versions should also work fine".
+I tried compiling it using the current unstable's `stdenv` (GCC 10.0.3) and the compilation failed.
+I think it could be easily patched to make it compile with GCC 10, but after reading the README I would keep using `gcc9Stdenv`.
