@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "melias122" <melias122@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libdvbcsa: add package
-Date: Tue, 19 Apr 2022 14:28:06 +0000
-Message-ID: <168617.rc853144794@nixpkgs.nixlore.dev>
-In-Reply-To: <168617.patch.d89adda6ea57@nixpkgs.nixlore.dev>
-References: <168617@nixpkgs.nixlore.dev> <168617.patch.d89adda6ea57@nixpkgs.nixlore.dev>
+Date: Tue, 19 Apr 2022 17:50:12 +0000
+Message-ID: <168617.rc853339337@nixpkgs.nixlore.dev>
+In-Reply-To: <168617.rc853144794@nixpkgs.nixlore.dev>
+References: <168617@nixpkgs.nixlore.dev> <168617.rc853144794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168617#discussion_r853144794
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168617#discussion_r853339337
+X-GitHub-Login: melias122
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.gpl1;
 > +    maintainers = [ melias122 ];
 
-```suggestion
-    maintainers = with lib.maintainers; [ melias122 ];
-```
-
-The maintainer objects are below `lib.maintainers`.
+Done
