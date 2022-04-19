@@ -1,15 +1,15 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update GRUB to address recent CVE-2020-10713 BootHole security vulnerability (and more) - 29 Jul 2020
-Date: Sun, 27 Mar 2022 10:44:39 +0000
-Message-ID: <94224.closed.1648377879@nixpkgs.nixlore.dev>
-In-Reply-To: <94224@nixpkgs.nixlore.dev>
-References: <94224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teip: init at 1.2.1
+Date: Tue, 19 Apr 2022 00:16:12 +0000
+Message-ID: <94094.c1101873597@nixpkgs.nixlore.dev>
+In-Reply-To: <94094@nixpkgs.nixlore.dev>
+References: <94094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94224
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94094#issuecomment-1101873597
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
