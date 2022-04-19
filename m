@@ -1,28 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: graphical-session.target doesn't always start when running wayland sessions
-Date: Tue, 19 Apr 2022 12:16:42 +0000
-Message-ID: <169143.c1102573808@nixpkgs.nixlore.dev>
-In-Reply-To: <169143@nixpkgs.nixlore.dev>
-References: <169143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.virtualboxGuestAdditions: xserverABI
+Date: Tue, 19 Apr 2022 12:16:46 +0000
+Message-ID: <169177.rc852988235@nixpkgs.nixlore.dev>
+In-Reply-To: <169177.rc852980401@nixpkgs.nixlore.dev>
+References: <169177@nixpkgs.nixlore.dev> <169177.rc852980401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169143#issuecomment-1102573808
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169177#discussion_r852988235
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With plasma launched from sddm, `graphical-session.target` *is* being started:
+> diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+> @@ -11,7 +11,7 @@ let
+>    # (not via videoDrivers = ["vboxvideo"]).
+>    # It's likely to work again in some future update.
+>    xserverABI = let abi = xserverVListFunc 0 + xserverVListFunc 1;
+> -    in if abi == "119" || abi == "120" then "118" else abi;
+> +    in if abi == "119" || abi == "120" || abi == "211" then "118" else abi;
 
-```
-systemctl --user status graphical-session.target
-● graphical-session.target - Current graphical user session
-     Loaded: loaded (/etc/systemd/user/graphical-session.target; static)
-    Drop-In: /nix/store/3nkqvbc3di65kgjprwbsbaffm0irphsx-user-units/graphical-session.target.d
-             └─overrides.conf
-     Active: active since Tue 2022-04-19 19:19:14 +08; 56min ago
-      Until: Tue 2022-04-19 19:19:14 +08; 56min ago
-       Docs: man:systemd.special(7)
-
-Apr 19 19:19:14 dolores systemd[1021]: Reached target Current graphical user session.
-```
+Actually we might drop it.  Nothing but >= 1.18 is in use for quite some time, and it doesn't seem like it will change soon.  (meaning I see nothing newer on virtualbox side etiher)
