@@ -1,27 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris-unwrapped: 0.5.10 -> 0.5.10.1
-Date: Tue, 19 Apr 2022 12:54:17 +0000
-Message-ID: <169285.rc853029123@nixpkgs.nixlore.dev>
-In-Reply-To: <169285.rc853005011@nixpkgs.nixlore.dev>
-References: <169285@nixpkgs.nixlore.dev> <169285.rc853005011@nixpkgs.nixlore.dev>
+Subject: Re: Ability to intermix impurely installed VSCode extensions with vscode-with-extensions/vscode-extensions.* packages
+Date: Tue, 19 Apr 2022 12:55:53 +0000
+Message-ID: <169126.c1102619236@nixpkgs.nixlore.dev>
+In-Reply-To: <169126@nixpkgs.nixlore.dev>
+References: <169126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169285#discussion_r853029123
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169126#issuecomment-1102619236
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
-> @@ -84,13 +84,13 @@ let
-> [...]
-> +  version = "0.5.10.1";
->  
->    src = fetchFromGitHub {
->      owner = "lutris";
->      repo = "lutris";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-PrnULCdQXNZ9OTa00NVyqiTdKRRkAYBcDj7lMwEqkw4=";
-> +    rev = "refs/tags/v${version}";
-
-It's coming from here https://github.com/NixOS/nixpkgs/commit/7f5915b04801f383a3504a011601e2fb09dfedf8
+@PAI5REECHO : Already possible using #148235 draft PR (which I should eventually provide a cleaned up version of). This is what I use locally and it works fine. See downside of the approach as part of the PR.
