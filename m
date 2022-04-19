@@ -1,29 +1,25 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unpack-bootstrap-tools.sh: use patchelf to undo nuke-refs and nothing else
-Date: Tue, 19 Apr 2022 06:43:56 +0000
-Message-ID: <161925.rc852649880@nixpkgs.nixlore.dev>
-In-Reply-To: <161925.rc851718432@nixpkgs.nixlore.dev>
-References: <161925@nixpkgs.nixlore.dev> <161925.rc851718432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
+Date: Tue, 19 Apr 2022 08:44:23 +0000
+Message-ID: <161788.rc852765845@nixpkgs.nixlore.dev>
+In-Reply-To: <161788.patch.3ec2fd8203d3@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev> <161788.patch.3ec2fd8203d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161925#discussion_r852649880
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r852765845
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
-> @@ -21,18 +21,29 @@ fi
-> [...]
->      if [ -z "${i##*/liblto*}" ]; then continue; fi
->      echo patching "$i"
-> -    LD_LIBRARY_PATH=$out/lib $LD_BINARY \
-> +    LD_LIBRARY_PATH=lib $LD_BINARY \
->          ./patchelf --set-interpreter $LD_BINARY --set-rpath $out/lib --force-rpath "$i"
->  done
+> diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
+> @@ -33,14 +51,17 @@ mkDerivation rec {
 >  
-> -for i in $out/lib/librt-*.so $out/lib/libpcre*; do
+>    postPatch = ''
+>      sed -e "s,/usr/bin/calamares,$out/bin/calamares," \
+> -        -i calamares.desktop \
+>          -i com.github.calamares.calamares.policy
+>  
+> +    sed -e "s,pkexec calamares,calamares," \
 
-Thanks for the explanation, I'm starting to make sense of it a bit. I think in general this does sound like the right direction to go.
-
-Further improvements can always be done in follow-up PRs as well.
+Would be nice to add a comment to not have it lost among the path fixes.
