@@ -1,27 +1,19 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: improve reproducibility
-Date: Tue, 19 Apr 2022 18:48:46 +0000
-Message-ID: <169080.rc853385757@nixpkgs.nixlore.dev>
-In-Reply-To: <169080.rc853382413@nixpkgs.nixlore.dev>
-References: <169080@nixpkgs.nixlore.dev> <169080.rc853382413@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_aws-sdk-cpp:_1.9.150_=E2=86=92_1.9.238?=
+Date: Tue, 19 Apr 2022 18:50:00 +0000
+Message-ID: <169281.rc853386781@nixpkgs.nixlore.dev>
+In-Reply-To: <169281.rc852638855@nixpkgs.nixlore.dev>
+References: <169281@nixpkgs.nixlore.dev> <169281.rc852638855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169080#discussion_r853385757
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169281#discussion_r853386781
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-> @@ -225,14 +225,17 @@ in (buildEnv {
-> [...]
->  
->      # Disable unavailable map files
->      echo y | perl `type -P updmap.pl` --sys --syncwithtrees --force
->      # Regenerate the map files (this is optional)
->      perl `type -P updmap.pl` --sys --force
->  
-> +    # sort entries to improve reproducibility
-> +    sort -o $out/share/texmf-config/web2c/updmap.cfg $out/share/texmf-config/web2c/updmap.cfg
+> diff --git a/pkgs/development/libraries/aws-sdk-cpp/gcc11.patch b/pkgs/development/libraries/aws-sdk-cpp/gcc11.patch
+> @@ -0,0 +1,164 @@
+> +diff --git a/aws-cpp-sdk-cloudfront-integration-tests/CloudfrontOperationTest.cpp b/aws-cpp-sdk-cloudfront-integration-tests/CloudfrontOperationTest.cpp
 
-I take it back: on my system, I only have `share/texmf/web2c/updmap.cfg`, which is read-only (this is with scheme-full). So you simply need to test whether the file was created.
+What headers would be missing? This should absolutely be feasible with sed
