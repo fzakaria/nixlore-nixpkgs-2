@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Enabling_GNOME=E2=80=99s_experimental_realtime-scheduling_u?= =?utf-8?q?nsets_LD=5FLIBRARY=5FPATH?=
-Date: Sat, 26 Mar 2022 08:16:36 +0000
-Message-ID: <90201.closed.1648282596@nixpkgs.nixlore.dev>
-In-Reply-To: <90201@nixpkgs.nixlore.dev>
-References: <90201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: Add description attribute from GitHub metadata.
+Date: Tue, 19 Apr 2022 14:16:06 +0000
+Message-ID: <90257.c1102711463@nixpkgs.nixlore.dev>
+In-Reply-To: <90257@nixpkgs.nixlore.dev>
+References: <90257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90201
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90257#issuecomment-1102711463
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
