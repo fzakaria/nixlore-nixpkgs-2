@@ -1,15 +1,21 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password-gui-beta: add at 8.7.0-49
-Date: Tue, 19 Apr 2022 10:03:38 +0000
-Message-ID: <169139.c1102439766@nixpkgs.nixlore.dev>
-In-Reply-To: <169139@nixpkgs.nixlore.dev>
-References: <169139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.html-sanitizer: disable failing test
+Date: Tue, 19 Apr 2022 10:04:33 +0000
+Message-ID: <169290.c1102441527@nixpkgs.nixlore.dev>
+In-Reply-To: <169290@nixpkgs.nixlore.dev>
+References: <169290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169139#issuecomment-1102439766
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169290#issuecomment-1102441527
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your feedback, I have adjusted the PR :)
+Result of `nixpkgs-review pr 169290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- mirage-im
+- python310Packages.html-sanitizer
+- python39Packages.html-sanitizer
