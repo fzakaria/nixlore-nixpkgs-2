@@ -1,16 +1,19 @@
-From: "tgunnoe" <tgunnoe@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS + Steam discussion thread
-Date: Tue, 19 Apr 2022 05:34:43 +0000
-Message-ID: <108598.c1102094637@nixpkgs.nixlore.dev>
+Date: Tue, 19 Apr 2022 06:13:54 +0000
+Message-ID: <108598.c1102132530@nixpkgs.nixlore.dev>
 In-Reply-To: <108598@nixpkgs.nixlore.dev>
 References: <108598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108598#issuecomment-1102094637
-X-GitHub-Login: tgunnoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108598#issuecomment-1102132530
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should support proton-based games using nix and steam/gog as a data sources. so make a basic user interface to dealing with user game data but with nix defined install methods. Look at this old lutris thread about making linux + nix a serious thing https://github.com/lutris/lutris/issues/666
-This is one of the few markets that nix has huge potential to fix for users and that doesn't need to be developer focused. it can solve a overwhelming proprietary software world while being equally compatible with free software
+I don't really expect valve and 3rd parties to adopt nix, as nix still doesn't have amazing first class windows support.
+
+Valve has provided documentation in how they expect proton and pressure-vessel to be communicated to with dependencies, and I think that's enough short term.
+
+Obviously I'm hopeful that nix will eventually solve a lot of hard problems and would love for upstreams such as lutris or steam to adopt some or all nix into their workflows. Until then, we can just provide a pseudo FHS environment for it to thrive.
