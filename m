@@ -1,61 +1,58 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "jessestricker" <jessestricker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `aws-sdk-cpp` build failure on x86_64-linux as of `3fedfb5f`
-Date: Tue, 19 Apr 2022 00:34:54 +0000
-Message-ID: <169244@nixpkgs.nixlore.dev>
+Subject: nvidia-vaapi-driver requires kernel modesetting
+Date: Tue, 19 Apr 2022 00:35:49 +0000
+Message-ID: <169245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169244
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169245
+X-GitHub-Login: jessestricker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+Commit 0326d67a58f58ddf6756f3df673bba5d2c9870da introduced support for VAAPI, 
+but when I tried to test this using `vainfo` from `libva-utils`, it failed.
 
-## Issue description
-Build of `aws-sdk-cpp` failed on x86_64-linux as of 3fedfb5f8ad1755140ba13382aa1e453fccf6e02. This is currently breaking python3Packages.tensorflow-datasets.
+### Steps To Reproduce
+
 ```
-error: builder for '/nix/store/f1k2593w12pp4i3gzvhd40ykl31vds20-aws-sdk-cpp-1.9.150.drv' failed with exit code 2;
-       last 10 log lines:
-       > /build/source/aws-cpp-sdk-cognitoidentity-integration-tests/IdentityPoolOperationTest.cpp: In static member function 'static bool {anonymous}::IdentityPoolOperationTest::WaitForIdentitiesToBeCreated(const String&, const std::shared_ptr<Aws::CognitoIdentity::CognitoIdentityClient>&)':
-       > /build/source/aws-cpp-sdk-cognitoidentity-integration-tests/IdentityPoolOperationTest.cpp:111:31: error: 'sleep_for' is not a member of 'std::this_thread'
-       >   111 |             std::this_thread::sleep_for(std::chrono::seconds(1));
-       >       |                               ^~~~~~~~~
-       > make[2]: *** [aws-cpp-sdk-cognitoidentity-integration-tests/CMakeFiles/aws-cpp-sdk-cognitoidentity-integration-tests.dir/build.make:77: aws-cpp-sdk-cognitoidentity-integration-tests/CMakeFiles/aws-cpp-sdk-cognitoidentity-integration-tests.dir/IdentityPoolOperationTest.cpp.o] Error 1
-       > make[1]: *** [CMakeFiles/Makefile2:13760: aws-cpp-sdk-cognitoidentity-integration-tests/CMakeFiles/aws-cpp-sdk-cognitoidentity-integration-tests.dir/all] Error 2
-       > make[1]: *** Waiting for unfinished jobs....
-       > [ 89%] Linking CXX executable aws-cpp-sdk-dynamodb-integration-tests
-       > [ 89%] Built target aws-cpp-sdk-dynamodb-integration-tests
-       > make: *** [Makefile:136: all] Error 2
-       For full logs, run 'nix log /nix/store/f1k2593w12pp4i3gzvhd40ykl31vds20-aws-sdk-cpp-1.9.150.drv'.
-error: 1 dependencies of derivation '/nix/store/21qf4jikrp858y5ck6c7pkbpxzpfinm5-arrow-cpp-7.0.0.drv' failed to build
-building '/nix/store/ch6jgjnqviqvhysdx0dl924v75733qlj-python3.9-dm-tree-unstable-2021-12-20.drv'...
-error: 1 dependencies of derivation '/nix/store/4p2a26wz7a2s5pcr6iig788zqqg1cd17-python3.9-pyarrow-7.0.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/s335pxsjyagqa1wwgbyzvqiiq33flr1i-python3.9-apache-beam-2.37.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/6x5c0yc5r1p372nfcyal3sh090r4j7kl-python3.9-tensorflow-datasets-4.5.2.drv' failed to build
+$ NVD_LOG=1 nix shell nixpkgs#libva-utils -c vainfo
+libva info: VA-API version 1.14.0
+libva info: Trying to open /run/opengl-driver/lib/dri/nvidia_drv_video.so
+libva info: Found init function __vaDriverInit_1_0
+[16546-16546] ../src/vabackend.c:1634       __vaDriverInit_1_0 Initialising NVIDIA VA-API Driver: 0xb29ee0
+[16546-16546] ../src/export-buf.c: 171          findCudaDisplay Found 3 EGL devices
+[16546-16546] ../src/export-buf.c: 175          findCudaDisplay Got EGL_CUDA_DEVICE_NV value '0' from device 0
+[16546-16546] ../src/export-buf.c: 135    checkModesetParameter Checking device file: /dev/dri/renderD128
+[16546-16546] ../src/export-buf.c: 145    checkModesetParameter ERROR: This driver requires the nvidia_drm.modeset kernel module parameter set to 1
+libva error: /run/opengl-driver/lib/dri/nvidia_drv_video.so init failed
+libva info: va_openDriver() returns 1
+vaInitialize failed with error code 1 (operation failed),exit
 ```
-[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2186440298)
 
-python3Packages.tensorflow-datasets maintainers cc: @ndl
-aws-sdk-cpp maintainers cc: @edolstra @orivej
-Other cc: n/a
+### Expected behavior
 
-### Steps to reproduce
-1. Checkout nixpkgs at commit 3fedfb5f8ad1755140ba13382aa1e453fccf6e02
-2. Run `nix-build -A aws-sdk-cpp`
+As this is a hard dependency, I expected *one* of the following:
+- `hardware.nvidia.modesetting.enable = true` should be set by default.
+- `hardware.opengl.extraPackages` does not contain `nvidia-vaapi-driver`
 
-## Technical details
-```
+A less satisfactory option is to merely document this somewhere, maybe in the [GPU](https://nixos.org/manual/nixos/stable/index.html#sec-gpu-accel) section of the manual
+
+### Notify maintainers
+@jonringer 
+
+### Metadata
  - system: `"x86_64-linux"`
- - host os: `Linux 5.13.0-1021-azure, Ubuntu, 20.04.4 LTS (Focal Fossa), nobuild`
+ - host os: `Linux 5.17.3, NixOS, 22.05 (Quokka), 22.05.20220417.1ffba9f`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - nixpkgs: `/nix/store/r902mrj2iwsjhy8gs6y0rbr9nada0z4z-source`
-```
-## Misc.
-This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
-- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2186440298) that created this issue.
-- Internal tag: 786284377531745530
+ - version: `nix-env (Nix) 2.8.0pre20220411_f7276bc`
+ - channels(jesse): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+edit: second paragraph in *Expected behavior*
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/169244
+GitHub: https://github.com/NixOS/nixpkgs/issues/169245
