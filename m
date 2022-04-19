@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: add repositoryFile option
-Date: Mon, 18 Apr 2022 17:16:27 +0000
-Message-ID: <107404.c1101579310@nixpkgs.nixlore.dev>
-In-Reply-To: <107404@nixpkgs.nixlore.dev>
-References: <107404@nixpkgs.nixlore.dev>
+Subject: Re: Apache Airflow Service
+Date: Tue, 19 Apr 2022 00:17:20 +0000
+Message-ID: <107162.c1101874211@nixpkgs.nixlore.dev>
+In-Reply-To: <107162@nixpkgs.nixlore.dev>
+References: <107162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107404#issuecomment-1101579310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107162#issuecomment-1101874211
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
