@@ -1,17 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2022.03.31-20.00.20 -> 2022.04.18-00.59.32
-Date: Tue, 19 Apr 2022 12:24:46 +0000
-Message-ID: <169254.r945615079@nixpkgs.nixlore.dev>
-In-Reply-To: <169254@nixpkgs.nixlore.dev>
-References: <169254@nixpkgs.nixlore.dev>
+Subject: Re: Fail2ban support for pyinotify
+Date: Tue, 19 Apr 2022 12:25:49 +0000
+Message-ID: <169131.c1102581579@nixpkgs.nixlore.dev>
+In-Reply-To: <169131@nixpkgs.nixlore.dev>
+References: <169131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169254#pullrequestreview-945615079
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169131#issuecomment-1102581579
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+While this doesn't do anything to address your specific issue, `sshguard` is pretty efficient and does (almost) everything `fail2ban` does.
