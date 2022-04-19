@@ -1,15 +1,17 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: connect-tunnel
-Date: Sun, 17 Apr 2022 23:53:08 +0000
-Message-ID: <140809.c1100970755@nixpkgs.nixlore.dev>
-In-Reply-To: <140809@nixpkgs.nixlore.dev>
-References: <140809@nixpkgs.nixlore.dev>
+Subject: Re: Cross compiling Clang_12 for aarch64
+Date: Tue, 19 Apr 2022 18:53:25 +0000
+Message-ID: <140813.c1102978790@nixpkgs.nixlore.dev>
+In-Reply-To: <140813@nixpkgs.nixlore.dev>
+References: <140813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140809#issuecomment-1100970755
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140813#issuecomment-1102978790
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, this was closed because I didn't care anymore for this (I found a workaround (using the app on the phone then `adb shell` into it), then I didn't need it anymore), not because it's solved.
+The eval failure is at least fixed, but it's gonna be a while before I can report back on if it builds properly. Also building clang_14 while I'm at it.
+
+Clang_14 built properly, for some reason I'm having trouble fetching llvm-12.0.1-dev from the cache so clang_12 is stuck.
