@@ -1,32 +1,27 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnumeric: mark aarch64-darwin as broken
-Date: Tue, 19 Apr 2022 04:06:48 +0000
-Message-ID: <169272.patch.874381847b10@nixpkgs.nixlore.dev>
-In-Reply-To: <169272@nixpkgs.nixlore.dev>
-References: <169272@nixpkgs.nixlore.dev>
+Subject: Re: `aws-sdk-cpp` build failure on x86_64-linux as of `3fedfb5f`
+Date: Tue, 19 Apr 2022 04:08:06 +0000
+Message-ID: <169247.c1101972605@nixpkgs.nixlore.dev>
+In-Reply-To: <169247@nixpkgs.nixlore.dev>
+References: <169247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169272/commits/874381847b1063b811c4631244a77356335d04ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169247#issuecomment-1101972605
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently it's never worked:
-https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/gnumeric.aarch64-darwin/all
----
- pkgs/applications/office/gnumeric/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Managed to bisect this down to
+```
+52f8cf58a4504e5e219faebffa51033e400e3aec is the first bad commit
+commit 52f8cf58a4504e5e219faebffa51033e400e3aec
+Author: Fabián Heredia Montiel <fabianhjr@protonmail.com>
+Date:   Thu Mar 24 11:28:35 2022 -0600
 
-diff --git a/pkgs/applications/office/gnumeric/default.nix b/pkgs/applications/office/gnumeric/default.nix
-index 8f10a79a4cb9..c9b4ef139126 100644
---- a/pkgs/applications/office/gnumeric/default.nix
-+++ b/pkgs/applications/office/gnumeric/default.nix
-@@ -38,6 +38,7 @@ in stdenv.mkDerivation rec {
-     license = lib.licenses.gpl2Plus;
-     homepage = "http://projects.gnome.org/gnumeric/";
-     platforms = platforms.unix;
-+    broken = with stdenv; isDarwin && isAarch64;
-     maintainers = [ maintainers.vcunat ];
-   };
- }
+    linux.stdenv: gcc_10 → gcc_11
+
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+```
+@fabianhjr would you mind taking a look?
