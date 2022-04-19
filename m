@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Byobu doesn't work
-Date: Mon, 18 Apr 2022 18:17:08 +0000
-Message-ID: <131353.c1101625642@nixpkgs.nixlore.dev>
-In-Reply-To: <131353@nixpkgs.nixlore.dev>
-References: <131353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OMPython: OpenModelica interface for Python
+Date: Tue, 19 Apr 2022 00:15:51 +0000
+Message-ID: <131504.c1101873423@nixpkgs.nixlore.dev>
+In-Reply-To: <131504@nixpkgs.nixlore.dev>
+References: <131504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131353#issuecomment-1101625642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131504#issuecomment-1101873423
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
