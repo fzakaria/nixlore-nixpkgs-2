@@ -1,39 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiotractive: 0.5.3 -> 0.5.4
-Date: Tue, 19 Apr 2022 15:16:32 +0000
-Message-ID: <169341.patch.2eeed2904aba@nixpkgs.nixlore.dev>
-In-Reply-To: <169341@nixpkgs.nixlore.dev>
-References: <169341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtmultimedia: restrict libpulseaudio to linux
+Date: Tue, 19 Apr 2022 15:32:47 +0000
+Message-ID: <169336.rc853214896@nixpkgs.nixlore.dev>
+In-Reply-To: <169336.patch.85020dcbda5e@nixpkgs.nixlore.dev>
+References: <169336@nixpkgs.nixlore.dev> <169336.patch.85020dcbda5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169341/commits/2eeed2904aba82cc5af46e9925dcdb2a3121242d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169336#discussion_r853214896
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiotractive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
+> @@ -15,8 +15,8 @@ qtModule {
+>    pname = "qtmultimedia";
+>    qtInputs = [ qtbase qtdeclarative ];
+>    nativeBuildInputs = [ pkg-config ];
+> -  buildInputs = [ gstreamer gst-plugins-base libpulseaudio ]
+> -    ++ lib.optional (stdenv.isLinux) alsa-lib
+> +  buildInputs = [ gstreamer gst-plugins-base ]
+> +    ++ lib.optionals stdenv.isLinux [ alsa-lib libpulseaudio ]
 
-diff --git a/pkgs/development/python-modules/aiotractive/default.nix b/pkgs/development/python-modules/aiotractive/default.nix
-index b7790751a589..f864dd35f1a8 100644
---- a/pkgs/development/python-modules/aiotractive/default.nix
-+++ b/pkgs/development/python-modules/aiotractive/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiotractive";
--  version = "0.5.3";
-+  version = "0.5.4";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "zhulik";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1rkylzbxxy3p744q1iqcvpnkn12ra6ja16vhqzidn702n4h5377j";
-+    sha256 = "sha256-pcGUl8mq1O1QY5EPkNhWRLCKDn2FWAF9XymXkUXWEUk=";
-   };
- 
-   propagatedBuildInputs = [
+Preserving the order of arguments is necessary to avoid a mass rebuild.
+
+```suggestion
+    ++ lib.optionals stdenv.isLinux [ libpulseaudio alsa-lib ]
+```
