@@ -1,29 +1,29 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lpairs2: init at 2.1
-Date: Tue, 19 Apr 2022 03:00:03 +0000
-Message-ID: <169267.patch.6b841f4d89ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] lbreakouthd: init at 1.0.9
+Date: Tue, 19 Apr 2022 03:00:04 +0000
+Message-ID: <169267.patch.34158db51669@nixpkgs.nixlore.dev>
 In-Reply-To: <169267@nixpkgs.nixlore.dev>
 References: <169267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169267/commits/6b841f4d89ec78c8b92ed31d1003ddc86155a19b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169267/commits/34158db51669b3ee360350d35313cb50406ae837
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/lgames/lpairs2/default.nix | 33 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/games/lgames/lpairs2/default.nix
+ pkgs/games/lgames/lbreakouthd/default.nix | 35 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/games/lgames/lbreakouthd/default.nix
 
-diff --git a/pkgs/games/lgames/lpairs2/default.nix b/pkgs/games/lgames/lpairs2/default.nix
+diff --git a/pkgs/games/lgames/lbreakouthd/default.nix b/pkgs/games/lgames/lbreakouthd/default.nix
 new file mode 100644
-index 000000000000..4011dd9a2948
+index 000000000000..4a6e2c31bbf6
 --- /dev/null
-+++ b/pkgs/games/lgames/lpairs2/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/games/lgames/lbreakouthd/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
 +, stdenv
 +, fetchurl
@@ -34,12 +34,12 @@ index 000000000000..4011dd9a2948
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "lpairs2";
-+  version = "2.1";
++  pname = "lbreakouthd";
++  version = "1.0.9";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/lgames/${pname}-${version}.tar.gz";
-+    hash = "sha256-35KYDnPWOjNPu9wz9AWvSBAo1tdVDo7I2TNxtxE5RRg=";
++    hash = "sha256-MHwK4jeDfZSS4jh///jW0/q4ntM4IuB0fQ8Bsaq0d0s=";
 +  };
 +
 +  buildInputs = [
@@ -49,24 +49,26 @@ index 000000000000..4011dd9a2948
 +    SDL2_ttf
 +  ];
 +
++  hardeningDisable = [ "format" ];
++
 +  meta = with lib; {
-+    homepage = "http://lgames.sourceforge.net/LPairs/";
-+    description = "Matching the pairs - a typical Memory Game";
++    homepage = "https://lgames.sourceforge.io/LBreakoutHD/";
++    description = "A widescreen Breakout clone";
 +    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.unix;
++    inherit (SDL2.meta) platforms;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ab37a0d43934..5b0580165d45 100644
+index 5b0580165d45..6433ae64f5c7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -31105,6 +31105,8 @@ with pkgs;
  
    lbreakout2 = callPackage ../games/lgames/lbreakout2 { };
  
-+  lpairs2 = callPackage ../games/lgames/lpairs2 { };
++  lbreakouthd = callPackage ../games/lgames/lbreakouthd { };
 +
-   ltris = callPackage ../games/lgames/ltris { };
+   lpairs2 = callPackage ../games/lgames/lpairs2 { };
  
-   lunar-client = callPackage ../games/lunar-client { };
+   ltris = callPackage ../games/lgames/ltris { };
