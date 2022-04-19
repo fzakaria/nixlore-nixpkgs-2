@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] re2c: add patch for CVE-2022-23901
-Date: Tue, 19 Apr 2022 13:02:47 +0000
-Message-ID: <168782.merged.1650373367@nixpkgs.nixlore.dev>
-In-Reply-To: <168782@nixpkgs.nixlore.dev>
-References: <168782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsWrapper: preload autoloads
+Date: Tue, 19 Apr 2022 14:35:20 +0000
+Message-ID: <168954.c1102733364@nixpkgs.nixlore.dev>
+In-Reply-To: <168954@nixpkgs.nixlore.dev>
+References: <168954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168782
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168954#issuecomment-1102733364
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as 62229676391152927c20823e9df2434da40ddf0f.
+I think this also broke `emacsclient` since the wrapper is also used for it and it adds `-l cl-loaddefs -l nix-generated-autoload` and `-l` is not supported by `emacsclient`.
+
+```
+❯ emacsclient README.md
+/nix/store/wj5smb3gajv52wc2g6kqigcyhxf7hrfc-emacs-pgtkgcc-20220417.0/bin/emacsclient: unrecognized option '-l'
+Try '/nix/store/wj5smb3gajv52wc2g6kqigcyhxf7hrfc-emacs-pgtkgcc-20220417.0/bin/emacsclient --help' for more information
+```
