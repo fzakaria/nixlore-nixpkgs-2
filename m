@@ -1,41 +1,48 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: Fix Wayland screen sharing
-Date: Tue, 19 Apr 2022 21:56:41 +0000
-Message-ID: <169365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: Fix Wayland screen sharing
+Date: Tue, 19 Apr 2022 21:56:42 +0000
+Message-ID: <169365.patch.bf7968139acd@nixpkgs.nixlore.dev>
+In-Reply-To: <169365@nixpkgs.nixlore.dev>
+References: <169365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169365/commits/bf7968139acdb2b7b80f4f7f7f546c8df1c39a2b
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fix #167526.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169365
-base-commit: 565de2adf1e1d9b08357a42cec2997893378a5b5
+ .../networking/browsers/chromium/common.nix           | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index bf1d26f40567..0eca082db280 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -61,6 +61,13 @@ let
+     url = "https://chromium.googlesource.com/chromium/tools/build/+/e77882e0dde52c2ccf33c5570929b75b4a2a2522/recipes/recipe_modules/chromium/resources/clang-format?format=TEXT";
+     sha256 = "0ic3hn65dimgfhakli1cyf9j3cxcqsf1qib706ihfhmlzxf7256l";
+   };
++  # https://webrtc-review.googlesource.com/c/src/+/255601
++  webrtcWaylandScreenshareCoredumpFix = fetchurl {
++    # PipeWire capturer: check existence of cursor metadata
++    name = "webrtc-wayland-screenshare-coredump-fix.patch";
++    url = "https://webrtc-review.googlesource.com/changes/src~255601/revisions/2/patch?download";
++    hash = "sha256-PHGwEoYhMa+ZL2ner10FwdGUWUxsVr+HWuZOAEugYDY=";
++  };
+ 
+   # The additional attributes for creating derivations based on the chromium
+   # source tree.
+@@ -162,7 +169,9 @@ let
+       ./patches/widevine-79.patch
+     ];
+ 
+-    postPatch = ''
++    postPatch = optionalString (versionRange "100" "101") ''
++      base64 --decode ${webrtcWaylandScreenshareCoredumpFix} | patch -p1 -d third_party/webrtc
++    '' + ''
+       # remove unused third-party
+       for lib in ${toString gnSystemLibraries}; do
+         if [ -d "third_party/$lib" ]; then
