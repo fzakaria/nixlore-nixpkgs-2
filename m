@@ -1,30 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: improve reproducibility
-Date: Tue, 19 Apr 2022 18:32:12 +0000
-Message-ID: <169080.c1102960990@nixpkgs.nixlore.dev>
-In-Reply-To: <169080@nixpkgs.nixlore.dev>
-References: <169080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix python3Packages.jaxlibWithCuda
+Date: Tue, 19 Apr 2022 18:37:48 +0000
+Message-ID: <169279.rc853377089@nixpkgs.nixlore.dev>
+In-Reply-To: <169279.rc853365909@nixpkgs.nixlore.dev>
+References: <169279@nixpkgs.nixlore.dev> <169279.rc853365909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169080#issuecomment-1102960990
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169279#discussion_r853377089
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-build -A tests.texlive
+> diff --git a/pkgs/development/compilers/cudatoolkit/versions.toml b/pkgs/development/compilers/cudatoolkit/versions.toml
+> @@ -44,16 +44,16 @@ gcc = "gcc9"
+> [...]
+> +gcc = "gcc11"
+>  
+>  ["11.6"]
+>  version = "11.6.1"
+>  url = "https://developer.download.nvidia.com/compute/cuda/11.6.1/local_installers/cuda_11.6.1_510.47.03_linux.run"
+>  sha256 = "sha256-qyGa/OALdCABEyaYZvv/derQN7z8I1UagzjCaEyYTX4="
+> -gcc = "gcc10" # can bump to 11 along with stdenv.cc
+> +gcc = "gcc11"
 
-...
-
-       >   /nix/store/v3q9bjd9ajdw3s858zipg0bynaj2diwl-texlive-combined-full-2021-final/share/texmf-var/fonts/map/pdftex/updmap:
-       >      4410454 2022-04-19 18:30:49 pdftex_dl14.map
-       >      4408789 2022-04-19 18:30:48 pdftex_ndl14.map
-       >           15 2022-04-19 18:30:49 pdftex.map -> pdftex_dl14.map
-       >   /nix/store/v3q9bjd9ajdw3s858zipg0bynaj2diwl-texlive-combined-full-2021-final/share/texmf-var/fonts/map/dvipdfmx/updmap:
-       >        12042 2022-04-19 18:30:47 kanjix.map
-       >
-       > Transcript written on "/nix/store/v3q9bjd9ajdw3s858zipg0bynaj2diwl-texlive-combined-full-2021-final/share/texmf-var/web2c/updmap.log".
-       > updmap: Updating ls-R files.
-       > sort: cannot read: /nix/store/v3q9bjd9ajdw3s858zipg0bynaj2diwl-texlive-combined-full-2021-final/share/texmf-config/web2c/updmap.cfg: No such file or directory
-```
+Ah ok this is another gcc11 failure then. cc @fabianhjr
