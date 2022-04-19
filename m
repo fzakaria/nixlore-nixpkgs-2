@@ -1,19 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsWrapper: fix mishandling of empty package list
-Date: Tue, 19 Apr 2022 12:23:46 +0000
-Message-ID: <169316.r945613898@nixpkgs.nixlore.dev>
-In-Reply-To: <169316@nixpkgs.nixlore.dev>
-References: <169316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2022.03.31-20.00.20 -> 2022.04.18-00.59.32
+Date: Tue, 19 Apr 2022 12:24:46 +0000
+Message-ID: <169254.r945615079@nixpkgs.nixlore.dev>
+In-Reply-To: <169254@nixpkgs.nixlore.dev>
+References: <169254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169316#pullrequestreview-945613898
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169254#pullrequestreview-945615079
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I'm not familiar with the emacs derivation so please take this approval as "I have tested this patch and it fixed the issue."
-
-Reviewed-by: andresilva <andresilva@users.noreply.github.com>
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
