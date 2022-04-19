@@ -1,67 +1,52 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/49] libtiff: add patches for multiple CVEs
-Date: Tue, 19 Apr 2022 14:54:23 +0000
-Message-ID: <169338.patch.079e176cba82@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/49] libtiff: add some reverse dependencies to passthru.tests
+Date: Tue, 19 Apr 2022 14:54:24 +0000
+Message-ID: <169338.patch.93fb95449e87@nixpkgs.nixlore.dev>
 In-Reply-To: <169338@nixpkgs.nixlore.dev>
 References: <169338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169338/commits/079e176cba82fdc93234a08cf04f7cdba297e8a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169338/commits/93fb95449e872279eca662c02652305eb0ed25f3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2022-0891
-CVE-2022-0865
-CVE-2022-0924
-CVE-2022-0907
-CVE-2022-0909
-CVE-2022-0908
-
-(cherry picked from commit 748dfdd1f58ee07395fbfd6689a360e3dd6dda5b)
+(cherry picked from commit 93c58365386a20b82378df1d8ec441677c128874)
 ---
- .../development/libraries/libtiff/default.nix | 30 +++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ pkgs/development/libraries/libtiff/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index bae340b84938..3a384865496c 100644
+index 3a384865496c..c772dbddf6d7 100644
 --- a/pkgs/development/libraries/libtiff/default.nix
 +++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -40,6 +40,36 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/libtiff/libtiff/-/commit/561599c99f987dc32ae110370cfdd7df7975586b.patch";
-       sha256 = "0ycirjjc1vigj03kwjb92n6jszsl9p17ccw5hry7lli9gxyyr0an";
-     })
-+    (fetchpatch {
-+      name = "CVE-2022-0891.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/46dc8fcd4d38c3b6f35ab28e532aee80e6f609d6.patch";
-+      sha256 = "1zn2pgsmbrjx3g2bpdggvwwbp6i348mikwlx4ws482h2379vmyj1";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-0865.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/5e18004500cda10d9074bdb6166b054e95b659ed.patch";
-+      sha256 = "131b9ial6avl2agwk31wp2jkrx59955f4r0dikx1jdaywqb7zhd1";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-0924.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/408976c44ef0aad975e0d1b6c6dc80d60f9dc665.patch";
-+      sha256 = "1aqaynp74ijxr3rizvbyz23ncs71pbbcw5src1zv46473sy55s8p";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-0907.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/f2b656e2e64adde07a6cffd5c8e96bd81a850fea.patch";
-+      sha256 = "0nsplq671qx0f35qww9mx27raqp3nvslz8iv7f3hxdgldylmh2vs";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-0909.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/f8d0f9aa1ba04c9ae3bfe869a18141a8b8117ad7.patch";
-+      sha256 = "1plhk6ildl16bp0k3wvzfd4a97hqfqfbbn7vjinsaasf4v0x3q5j";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-0908.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/a95b799f65064e4ba2e2dfc206808f86faf93e85.patch";
-+      sha256 = "0i61kkjaixdn2p933lpma9s6i0772vhxjxxcwyqagw96lmszrcm7";
-+    })
-   ];
+@@ -9,6 +9,16 @@
+ , libjpeg
+ , xz
+ , zlib
++
++# for passthru.tests
++, libgeotiff
++, python3Packages
++, imagemagick
++, graphicsmagick
++, gdal
++, openimageio
++, freeimage
++, imlib
+ }:
  
-   outputs = [ "bin" "dev" "dev_private" "out" "man" "doc" ];
+ #FIXME: fix aarch64-darwin build and get rid of ./aarch64-darwin.nix
+@@ -92,6 +102,11 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  passthru.tests = {
++    inherit libgeotiff imagemagick graphicsmagick gdal openimageio freeimage imlib;
++    inherit (python3Packages) pillow imread;
++  };
++
+   meta = with lib; {
+     description = "Library and utilities for working with the TIFF image file format";
+     homepage = "https://libtiff.gitlab.io/libtiff";
