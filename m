@@ -1,32 +1,30 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] uasm: fix compilation on darwin; _7zz: cross-compilation fixes
-Date: Tue, 19 Apr 2022 08:52:07 +0000
-Message-ID: <169232.rc852775959@nixpkgs.nixlore.dev>
-In-Reply-To: <169232.rc852733732@nixpkgs.nixlore.dev>
-References: <169232@nixpkgs.nixlore.dev> <169232.rc852733732@nixpkgs.nixlore.dev>
+Date: Tue, 19 Apr 2022 08:53:36 +0000
+Message-ID: <169232.rc852778083@nixpkgs.nixlore.dev>
+In-Reply-To: <169232.rc852724205@nixpkgs.nixlore.dev>
+References: <169232@nixpkgs.nixlore.dev> <169232.rc852724205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169232#discussion_r852775959
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169232#discussion_r852778083
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
-> @@ -50,6 +54,10 @@ stdenv.mkDerivation rec {
->    sourceRoot = "CPP/7zip/Bundles/Alone2";
->  
->    makeFlags =
-> +    [
-> +      "CC=${stdenv.cc.targetPrefix}cc"
+> @@ -69,17 +77,13 @@ stdenv.mkDerivation rec {
+> [...]
+> -  passthru.updateScript = ./update.sh;
+> +  passthru = {
+> +    updateScript = ./update.sh;
+> +    tests.version = testVersion {
+> +      package = _7zz;
+> +      command = "7zz --help";
+> +    };
+> +  };
 
-ok cool. well it looks like `CROSS_COMPILE` would be the 7zz maintainer's "preferred" way of adding this but it's much more nixpkgs standard to have it this way
+For things `testVersion` does better than the previous test:
 
-Although as a note there are a handful of packages using `CROSS_COMPILE`
-
-```
-λ rg '"CC=\$\{stdenv\.cc\.targetPrefix\}cc"' | wc -l
-111
-λ rg '"CROSS_COMPILE=\$\{stdenv\.cc\.targetPrefix\}"' | wc -l
-15
-```
+- It checks if the return code of `command` is 0, otherwise the test fails
+- It uses the `grep -Fw` instead of just `grep`. This avoids matching something like `Random string with the version21.07mixed inside just on coincidence`.
