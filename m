@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.awscrt: 0.13.8 -> 0.13.9
-Date: Tue, 19 Apr 2022 06:28:23 +0000
-Message-ID: <169284.patch.772ac30ee8cd@nixpkgs.nixlore.dev>
-In-Reply-To: <169284@nixpkgs.nixlore.dev>
-References: <169284@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_aws-sdk-cpp:_1.9.150_=E2=86=92_1.9.238?=
+Date: Tue, 19 Apr 2022 06:28:59 +0000
+Message-ID: <169281.rc852638855@nixpkgs.nixlore.dev>
+In-Reply-To: <169281@nixpkgs.nixlore.dev>
+References: <169281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169284/commits/772ac30ee8cd49f285d4ccd4eb469d3c2050e1d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169281#discussion_r852638855
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/aws-sdk-cpp/gcc11.patch b/pkgs/development/libraries/aws-sdk-cpp/gcc11.patch
+> @@ -0,0 +1,164 @@
+> +diff --git a/aws-cpp-sdk-cloudfront-integration-tests/CloudfrontOperationTest.cpp b/aws-cpp-sdk-cloudfront-integration-tests/CloudfrontOperationTest.cpp
 
-diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-index ab689bda51ef..cc43d411039f 100644
---- a/pkgs/development/python-modules/awscrt/default.nix
-+++ b/pkgs/development/python-modules/awscrt/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "awscrt";
--  version = "0.13.8";
-+  version = "0.13.9";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-n1ckAHU31Lo/CdhKxa4sOWuNLg565BB0XKcmpZovCMs=";
-+    hash = "sha256-9XUzHfezr+bhQt6OKYiVEaCHqqWE6J7Y4Rj3MmaMAXA=";
-   };
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
+Where does this diff come from? If it corresponds to an upstream commit, I generally prefer using fetchpatch since it provides more context into the patches and keeps the nixpkgs tree lean.
