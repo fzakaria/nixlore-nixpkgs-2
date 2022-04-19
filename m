@@ -1,38 +1,43 @@
-From: "Matthias Thym" <git@thym.at>
+From: "Xiami2012" <Xiami2012@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: 22.3.4 -> 22.4.1
-Date: Tue, 19 Apr 2022 11:18:57 +0000
-Message-ID: <169309.patch.627cc295bb3e@nixpkgs.nixlore.dev>
-In-Reply-To: <169309@nixpkgs.nixlore.dev>
-References: <169309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/zookeeper: Take the same JRE we build zookeeper with by default
+Date: Tue, 19 Apr 2022 11:20:34 +0000
+Message-ID: <169310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169309/commits/627cc295bb3ecaf5114808956e76a986f4d5bcb3
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169310
+X-GitHub-Login: Xiami2012
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/qownnotes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index b40085e85293..8617d6233560 100644
---- a/pkgs/applications/office/qownnotes/default.nix
-+++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -5,13 +5,13 @@
- 
- mkDerivation rec {
-   pname = "qownnotes";
--  version = "22.3.4";
-+  version = "22.4.1";
- 
-   src = fetchurl {
-     url = "https://download.tuxfamily.org/${pname}/src/${pname}-${version}.tar.xz";
-     # Fetch the checksum of current version with curl:
-     # curl https://download.tuxfamily.org/qownnotes/src/qownnotes-<version>.tar.xz.sha256
--    sha256 = "bec1ee9735821a7c4556c00790e3acfef06f21490ec8b7d99d9e002c9c0a1207";
-+    sha256 = "b9ce77ecd5bb48bd6534068b0582dfaa3b828f800b19ddec80387a84e00766da";
-   };
- 
-   nativeBuildInputs = [ qmake qttools ];
+`services.zookeeper` now takes `pkgs.jre` as its starting JRE in `ExecStart`, which is inconsistent with the `jdk11_headless` in its building nix.
+
+This PR add a new option `services.zookeeper.jre` and make it default to the JRE it is built with. Also, users can set the option to override it.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169310
+base-commit: 9815ffdc72705358811bc3ebe9251552ced43d6d
