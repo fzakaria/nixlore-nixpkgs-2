@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fastcore: 1.4.1 -> 1.4.2
-Date: Tue, 19 Apr 2022 10:21:55 +0000
-Message-ID: <168361.merged.1650363715@nixpkgs.nixlore.dev>
-In-Reply-To: <168361@nixpkgs.nixlore.dev>
-References: <168361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudflare-warp: init
+Date: Tue, 19 Apr 2022 12:51:12 +0000
+Message-ID: <168092.c1102611456@nixpkgs.nixlore.dev>
+In-Reply-To: <168092@nixpkgs.nixlore.dev>
+References: <168092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168361
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168092#issuecomment-1102611456
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac0a134cae19829ddd504cfa18ca7365feef55a6.
+@CMCDragonkai This is a good question. I can check this later and provide a response, at least regarding iptables.
