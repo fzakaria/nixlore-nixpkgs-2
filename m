@@ -1,75 +1,47 @@
 From: =?utf-8?q?Kristoffer_F=C3=B8llesdal?= <kfollesdal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] httpie: 3.1.0 -> 3.2.1
-Date: Tue, 19 Apr 2022 10:11:07 +0000
-Message-ID: <169302.patch.c004f77a941f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] httpie: Remove unused patch
+Date: Tue, 19 Apr 2022 10:11:08 +0000
+Message-ID: <169302.patch.bfeb72c912c8@nixpkgs.nixlore.dev>
 In-Reply-To: <169302@nixpkgs.nixlore.dev>
 References: <169302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169302/commits/c004f77a941fd92f60b130ffba0de7117e6d143c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169302/commits/bfeb72c912c86401520bad787b0ff1d329b37642
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/httpie/default.nix | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ pkgs/tools/networking/httpie/strip-venv.patch | 22 -------------------
+ 1 file changed, 22 deletions(-)
+ delete mode 100644 pkgs/tools/networking/httpie/strip-venv.patch
 
-diff --git a/pkgs/tools/networking/httpie/default.nix b/pkgs/tools/networking/httpie/default.nix
-index a6c6ddfe5bba..8590c85d2f38 100644
---- a/pkgs/tools/networking/httpie/default.nix
-+++ b/pkgs/tools/networking/httpie/default.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "httpie";
--  version = "3.1.0";
-+  version = "3.2.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "httpie";
-     repo = "httpie";
-     rev = version;
--    hash = "sha256-x7Zucb2i8D4Xbn77eBzSxOAcc2fGg5MFKFiyJhytQ0s=";
-+    hash = "sha256-WEe8zSlNckl7bPBi6u8mHQ1/xPw3kE81F8Xr15TchgM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -30,15 +30,18 @@ python3.pkgs.buildPythonApplication rec {
-     requests
-     requests-toolbelt
-     setuptools
-+    rich
-+    pysocks
-   ];
- 
-   checkInputs = with python3.pkgs; [
--    mock
-     pytest
-     pytest-httpbin
-     pytest-lazy-fixture
-+    pytest-mock
-     pytestCheckHook
-     responses
-+    werkzeug
-   ];
- 
-   postInstall = ''
-@@ -58,15 +61,6 @@ python3.pkgs.buildPythonApplication rec {
-     "tests"
-   ];
- 
--  disabledTests = [
--    "test_chunked"
--    "test_verbose_chunked"
--    "test_multipart_chunked"
--    "test_request_body_from_file_by_path_chunked"
--    # Part of doctest
--    "httpie.encoding.detect_encoding"
--  ];
--
-   pythonImportsCheck = [
-     "httpie"
-   ];
+diff --git a/pkgs/tools/networking/httpie/strip-venv.patch b/pkgs/tools/networking/httpie/strip-venv.patch
+deleted file mode 100644
+index 9cfddbfdf78f..000000000000
+--- a/pkgs/tools/networking/httpie/strip-venv.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-diff --git a/tests/test_docs.py b/tests/test_docs.py
+-index 340e64d..a6b4dc9 100644
+---- a/tests/test_docs.py
+-+++ b/tests/test_docs.py
+-@@ -42,15 +42,10 @@ assert filenames
+- # HACK: hardcoded paths, venv should be irrelevant, etc.
+- # TODO: simplify by using the Python API instead of a subprocess
+- #       then we wont’t need the paths.
+--VENV_BIN = Path(__file__).parent.parent / 'venv/bin'
+--VENV_PYTHON = VENV_BIN / 'python'
+--VENV_RST2PSEUDOXML = VENV_BIN / 'rst2pseudoxml.py'
+-+VENV_PYTHON = 'python'
+-+VENV_RST2PSEUDOXML = 'rst2pseudoxml.py'
+- 
+- 
+--@pytest.mark.skipif(
+--    not VENV_RST2PSEUDOXML.exists(),
+--    reason='docutils not installed',
+--)
+- @pytest.mark.parametrize('filename', filenames)
+- def test_rst_file_syntax(filename):
+-     p = subprocess.Popen(
