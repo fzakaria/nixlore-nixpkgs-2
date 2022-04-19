@@ -1,19 +1,15 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_aws-sdk-cpp:_1.9.150_=E2=86=92_1.9.238?=
-Date: Tue, 19 Apr 2022 18:50:00 +0000
-Message-ID: <169281.rc853386781@nixpkgs.nixlore.dev>
-In-Reply-To: <169281.rc852638855@nixpkgs.nixlore.dev>
-References: <169281@nixpkgs.nixlore.dev> <169281.rc852638855@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.tensorflow-bin` build failure on x86_64-linux as of `891d0226`
+Date: Tue, 19 Apr 2022 18:53:30 +0000
+Message-ID: <169129.closed.1650394410@nixpkgs.nixlore.dev>
+In-Reply-To: <169129@nixpkgs.nixlore.dev>
+References: <169129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169281#discussion_r853386781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169129
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/aws-sdk-cpp/gcc11.patch b/pkgs/development/libraries/aws-sdk-cpp/gcc11.patch
-> @@ -0,0 +1,164 @@
-> +diff --git a/aws-cpp-sdk-cloudfront-integration-tests/CloudfrontOperationTest.cpp b/aws-cpp-sdk-cloudfront-integration-tests/CloudfrontOperationTest.cpp
-
-What headers would be missing? This should absolutely be feasible with sed
+Closed.
