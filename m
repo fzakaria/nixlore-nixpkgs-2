@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.findpython: 0.1.5 -> 0.1.6
-Date: Tue, 19 Apr 2022 14:45:09 +0000
-Message-ID: <169337.merged.1650379509@nixpkgs.nixlore.dev>
-In-Reply-To: <169337@nixpkgs.nixlore.dev>
-References: <169337@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/49] staging-next-21.11: iteration 10 - 2022-04-19
+Date: Tue, 19 Apr 2022 14:54:16 +0000
+Message-ID: <169338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169337
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169338
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf27ea9cdb0c7cdc1f7aee1a29914b83684dac03.
+- documentation: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch
+- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-21.11
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-21.11/unstable#tabs-constituents
+- previous staging-next-21.11 PR: https://github.com/NixOS/nixpkgs/pull/167647
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169338
+base-commit: f0d8b069143f12ca41174bc80a5bc03cca7be438
