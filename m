@@ -1,10 +1,12 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils: fix cross compilation from darwin
-Date: Tue, 19 Apr 2022 16:26:26 +0000
-Message-ID: <169345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils: fix cross compilation from darwin
+Date: Tue, 19 Apr 2022 16:26:27 +0000
+Message-ID: <169345.patch.9568a7afef30@nixpkgs.nixlore.dev>
+In-Reply-To: <169345@nixpkgs.nixlore.dev>
+References: <169345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169345/commits/9568a7afef30d78eb422bf2a78c972d90c9f51b9
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,35 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 The libtool patch is required to correctly invoke the linker while
 building, so it should depend on the build toolchain.
-
-###### Description of changes
-
-Addressing breakage reported in https://github.com/NixOS/nixpkgs/pull/134917#issuecomment-1102559620
-
-This is only part of the story. There's still a problem with glibc and `separateDebugInfo`. If I turn that off I can build `pkgsCross.aarch64-multiplatform.hello` from `x86_64-darwin` via rosetta.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin (via rosetta)
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169345
-base-commit: faf3d67878a21de6de373f5bcd6dfbf85a6a009b
+ pkgs/development/tools/misc/binutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index b593e8767614..93b018b0d8b0 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -110,7 +110,7 @@ stdenv.mkDerivation {
+     texinfo
+   ]
+   ++ lib.optionals targetPlatform.isiOS [ autoreconfHook ]
+-  ++ lib.optionals targetPlatform.isDarwin [ autoconf269 automake gettext libtool ]
++  ++ lib.optionals buildPlatform.isDarwin [ autoconf269 automake gettext libtool ]
+   ++ lib.optionals targetPlatform.isVc4 [ flex ]
+   ;
+ 
+@@ -118,7 +118,7 @@ stdenv.mkDerivation {
+ 
+   inherit noSysDirs;
+ 
+-  preConfigure = (lib.optionalString targetPlatform.isDarwin ''
++  preConfigure = (lib.optionalString buildPlatform.isDarwin ''
+     for i in */configure.ac; do
+       pushd "$(dirname "$i")"
+       echo "Running autoreconf in $PWD"
