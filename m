@@ -1,21 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] uasm: fix compilation on darwin; _7zz: cross-compilation fixes
-Date: Tue, 19 Apr 2022 08:30:33 +0000
-Message-ID: <169232.c1102286620@nixpkgs.nixlore.dev>
-In-Reply-To: <169232@nixpkgs.nixlore.dev>
-References: <169232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cht-sh: unstable-2022-04-17 -> unstable-2022-04-18
+Date: Tue, 19 Apr 2022 08:31:52 +0000
+Message-ID: <169253.r945290253@nixpkgs.nixlore.dev>
+In-Reply-To: <169253@nixpkgs.nixlore.dev>
+References: <169253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169232#issuecomment-1102286620
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169253#pullrequestreview-945290253
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am?
-> 
-> https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/archivers/7zz/default.nix#L98
-> 
-> ![image](https://user-images.githubusercontent.com/9866621/163958697-c30b33e7-5302-4c1e-ad3a-85e9e2e6776c.png)
+Approved.
 
-Sorry. It is really difficult to know people that use completely different maintainer identifier from their GitHub handles.
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
