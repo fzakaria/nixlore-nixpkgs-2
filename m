@@ -1,19 +1,27 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] evolution: disable hardware accelerated HTML rendering
-Date: Tue, 19 Apr 2022 09:07:37 +0000
-Message-ID: <169170.c1102350224@nixpkgs.nixlore.dev>
-In-Reply-To: <169170@nixpkgs.nixlore.dev>
-References: <169170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] uasm: fix compilation on darwin; _7zz: cross-compilation fixes
+Date: Tue, 19 Apr 2022 09:11:14 +0000
+Message-ID: <169232.rc852795816@nixpkgs.nixlore.dev>
+In-Reply-To: <169232.rc852724205@nixpkgs.nixlore.dev>
+References: <169232@nixpkgs.nixlore.dev> <169232.rc852724205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169170#issuecomment-1102350224
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169232#discussion_r852795816
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ideally we would debug webkitgtk but yeah, this should work. It will not fix other apps affected by this or nixos-unstable but I would expect there to be no side-effects at least.
+> diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
+> @@ -69,17 +77,13 @@ stdenv.mkDerivation rec {
+> [...]
+> -  passthru.updateScript = ./update.sh;
+> +  passthru = {
+> +    updateScript = ./update.sh;
+> +    tests.version = testVersion {
+> +      package = _7zz;
+> +      command = "7zz --help";
+> +    };
+> +  };
 
-Yes. So far anything else does not seem to be affected. Epiphany in particular is fine. I don't have a good way to see whether unstable is affected as well. If so, we can rootcause there. If not, :+1:.
-
-For me it's mostly important to unbreak Evolution on 21.11 ASAP.
+And for development, I found it sufficient to run `nix-build -A _7zz.tests` instead of `nix-build -A _7zz`. This will run the tests, but since the tests depend on the package itself, they will also retrigger the package rebuild.
