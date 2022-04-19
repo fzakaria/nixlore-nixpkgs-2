@@ -1,15 +1,15 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate to -fno-common
-Date: Tue, 19 Apr 2022 13:58:44 +0000
-Message-ID: <110571.c1102691476@nixpkgs.nixlore.dev>
-In-Reply-To: <110571@nixpkgs.nixlore.dev>
-References: <110571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcv-rack: add desktop item
+Date: Tue, 19 Apr 2022 17:05:34 +0000
+Message-ID: <111042.c1102886105@nixpkgs.nixlore.dev>
+In-Reply-To: <111042@nixpkgs.nixlore.dev>
+References: <111042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110571#issuecomment-1102691476
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111042#issuecomment-1102886105
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yikes, sorry - not sure I have the time to pick this up at the moment. Not sure what the best way forward is - this seems worth doing, but it's not exactly a huge priority.
+Closing due to no response from OP.
