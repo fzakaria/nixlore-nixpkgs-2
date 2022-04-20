@@ -1,28 +1,23 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensnitch: 1.5.0 -> 1.5.1
-Date: Wed, 20 Apr 2022 10:59:35 +0000
-Message-ID: <169330.rc854003797@nixpkgs.nixlore.dev>
-In-Reply-To: <169330.rc853996474@nixpkgs.nixlore.dev>
-References: <169330@nixpkgs.nixlore.dev> <169330.rc853996474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lvm2: fix static compilation; mesa: disable withValgrind if valgrind-light is marked as broken
+Date: Wed, 20 Apr 2022 11:03:27 +0000
+Message-ID: <169343.rc854006825@nixpkgs.nixlore.dev>
+In-Reply-To: <169343.patch.67ae929deb3b@nixpkgs.nixlore.dev>
+References: <169343@nixpkgs.nixlore.dev> <169343.patch.67ae929deb3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169330#discussion_r854003797
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169343#discussion_r854006825
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/opensnitch/daemon.nix b/pkgs/tools/networking/opensnitch/daemon.nix
-> @@ -15,13 +15,13 @@
-> [...]
-> +  version = "1.5.1";
->  
->    src = fetchFromGitHub {
->      owner = "evilsocket";
->      repo = "opensnitch";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-vtD82v0VlaJtCICXduD3IxJ0xjlBuzGKLWLoCiwPX2I=";
-> +    rev = "refs/tags/v${version}";
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -9,7 +9,7 @@
+>  , vulkanDrivers ? ["auto"]
+>  , eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" ]
+>  , OpenGL, Xplugin
+> -, withValgrind ? !stdenv.isDarwin && lib.meta.availableOn stdenv.hostPlatform valgrind-light, valgrind-light
+> +, withValgrind ? !stdenv.isDarwin && (stdenv.buildPlatform == stdenv.hostPlatform) && lib.meta.availableOn stdenv.hostPlatform valgrind-light, valgrind-light
 
-I saw it the other day in a package when there was a tag + branch with the same name but IDK if it's worth doing all the time.
-At that point we could put a tag attribute on `fetchFromGitHub` and have it fill that `refs/tags/` part in for us
+Looking at the code from `valgrind`, I think the issue is the static compilation actually.
