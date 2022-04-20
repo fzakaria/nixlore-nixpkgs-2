@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mg,oed,oksh: fix cross-compilation
-Date: Wed, 20 Apr 2022 20:40:06 +0000
-Message-ID: <169428.c1104436537@nixpkgs.nixlore.dev>
-In-Reply-To: <169428@nixpkgs.nixlore.dev>
-References: <169428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] addlicense: init at 1.0.0
+Date: Wed, 20 Apr 2022 20:42:18 +0000
+Message-ID: <169451.c1104438164@nixpkgs.nixlore.dev>
+In-Reply-To: <169451@nixpkgs.nixlore.dev>
+References: <169451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169428#issuecomment-1104436537
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169451#issuecomment-1104438164
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know either, but I give it a good chance it's by sending an email to a mailing list. I'll leave it up to you to decide whether to do that though.
+Result of `nixpkgs-review pr 169451` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- addlicense
