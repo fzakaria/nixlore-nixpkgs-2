@@ -1,16 +1,17 @@
-From: "max-wittig" <max-wittig@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 14.9.1 -> 14.10.0
-Date: Wed, 20 Apr 2022 08:49:36 +0000
-Message-ID: <169411.c1103640756@nixpkgs.nixlore.dev>
-In-Reply-To: <169411@nixpkgs.nixlore.dev>
-References: <169411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6: init at 6.3.0
+Date: Wed, 20 Apr 2022 09:06:59 +0000
+Message-ID: <169296.c1103665513@nixpkgs.nixlore.dev>
+In-Reply-To: <169296@nixpkgs.nixlore.dev>
+References: <169296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169411#issuecomment-1103640756
-X-GitHub-Login: max-wittig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#issuecomment-1103665513
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working:
-https://user-images.githubusercontent.com/6639323/164189627-c37a407e-6f3e-421e-ab45-ff0414e89665.png
+> Maybe related to the default of using gnumake instead of ninja? According to qt, using ninja is likely to be the only supported way.
+
+This was on a ninja build, though I think it also happened on the other Qt components. Check the htop on the right side: `ninja -j12 -l12`
