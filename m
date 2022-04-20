@@ -1,15 +1,41 @@
-From: "elken" <elken@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] Merge pull request #166314 from NixOS/backport-166300-to-release-21.11
-Date: Wed, 20 Apr 2022 08:04:34 +0000
-Message-ID: <169410.patch.a50cfca8dc33@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] nixos/manual: Update copyright years, authors, and copyright
+Date: Wed, 20 Apr 2022 08:04:35 +0000
+Message-ID: <169410.patch.eb01c16236ec@nixpkgs.nixlore.dev>
 In-Reply-To: <169410@nixpkgs.nixlore.dev>
 References: <169410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/a50cfca8dc339fbef38909b41e568436f3b2601c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/eb01c16236ec4946834610417450ab77afc8a6ff
 X-GitHub-Login: elken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a50cfca8dc339fbef38909b41e568436f3b2601c is a merge and has no patch of its own.]
+(cherry picked from commit 0ba3874e3a58cdbb7ee91c0bc78f2fa70a98e1d0)
+---
+ nixos/doc/manual/man-pages.xml | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/man-pages.xml b/nixos/doc/manual/man-pages.xml
+index 49acfe7330b6..58f73521e94f 100644
+--- a/nixos/doc/manual/man-pages.xml
++++ b/nixos/doc/manual/man-pages.xml
+@@ -3,10 +3,15 @@
+            xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>NixOS Reference Pages</title>
+  <info>
+-  <author><personname><firstname>Eelco</firstname><surname>Dolstra</surname></personname>
++  <author>
++   <personname><firstname>Eelco</firstname><surname>Dolstra</surname></personname>
+    <contrib>Author</contrib>
+   </author>
+-  <copyright><year>2007-2020</year><holder>Eelco Dolstra</holder>
++  <author>
++   <personname><othername>The Nixpkgs/NixOS contributors</othername></personname>
++   <contrib>Author</contrib>
++  </author>
++  <copyright><year>2007-2022</year><holder>Eelco Dolstra and the Nixpkgs/NixOS contributors</holder>
+   </copyright>
+  </info>
+  <xi:include href="man-configuration.xml" />
