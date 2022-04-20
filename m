@@ -1,43 +1,77 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "Nick Novitski" <github@nicknovitski.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmw: enable with glibc fix
-Date: Wed, 20 Apr 2022 05:19:10 +0000
-Message-ID: <169396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmw: enable with glibc fix
+Date: Wed, 20 Apr 2022 05:19:11 +0000
+Message-ID: <169396.patch.927eebbafd9d@nixpkgs.nixlore.dev>
+In-Reply-To: <169396@nixpkgs.nixlore.dev>
+References: <169396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169396/commits/927eebbafd9dcfe17d1201aa7412053b585a8db8
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Apply a patch to fix compilation with new glibc versions.
-
-Fixed also some problems with tes3mp.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169396
-base-commit: 8ca45baf0ca89af4a80545c1c0c3143df6770607
+ pkgs/games/openmw/default.nix | 13 ++++++++-----
+ pkgs/games/openmw/tes3mp.nix  |  3 ++-
+ 2 files changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/games/openmw/default.nix b/pkgs/games/openmw/default.nix
+index 8746d3172ac8..389f59f91a6a 100644
+--- a/pkgs/games/openmw/default.nix
++++ b/pkgs/games/openmw/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , mkDerivation
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , pkg-config
+ , wrapQtAppsHook
+@@ -55,6 +56,13 @@ mkDerivation rec {
+     sha256 = "sha256-Xq9hDUTCQr79Zzjk0CsiXclVTHK6nrSowukIQqVdrKY=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://gitlab.com/OpenMW/openmw/-/merge_requests/1239.diff";
++      sha256 = "sha256-RhbIGeE6GyqnipisiMTwWjcFnIiR055hUPL8IkjPgZw=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
+ 
+   buildInputs = [
+@@ -83,10 +91,5 @@ mkDerivation rec {
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ abbradar marius851000 ];
+     platforms = platforms.linux;
+-
+-    # 2021-10-13, doesn't compile with glibc-2.34, maintainers prefer a fix on glibc's end.
+-    # Can be marked as un-broken as soon as https://gitlab.com/OpenMW/openmw/-/merge_requests/1239
+-    # is resolved and a patch is appliable here.
+-    broken = true;
+   };
+ }
+diff --git a/pkgs/games/openmw/tes3mp.nix b/pkgs/games/openmw/tes3mp.nix
+index b92c31663fc6..0f91a3c0028b 100644
+--- a/pkgs/games/openmw/tes3mp.nix
++++ b/pkgs/games/openmw/tes3mp.nix
+@@ -87,7 +87,7 @@ let
+     '';
+ 
+     # https://github.com/TES3MP/openmw-tes3mp/issues/552
+-    patches = [ ./tes3mp.patch ];
++    patches = oldAttrs.patches ++ [ ./tes3mp.patch ];
+ 
+     NIX_CFLAGS_COMPILE = "-fpermissive";
+ 
+@@ -108,6 +108,7 @@ let
+       license = licenses.gpl3Only;
+       maintainers = with maintainers; [ peterhoeg ];
+       platforms = [ "x86_64-linux" "i686-linux" ];
++      broken = true;
+     };
+   });
+ 
