@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] docs: expand explanation of patchShebangs hook
-Date: Wed, 20 Apr 2022 12:16:11 +0000
-Message-ID: <121015.rc854064356@nixpkgs.nixlore.dev>
-In-Reply-To: <121015.patch.b7b86c4f548d@nixpkgs.nixlore.dev>
-References: <121015@nixpkgs.nixlore.dev> <121015.patch.b7b86c4f548d@nixpkgs.nixlore.dev>
+Date: Wed, 20 Apr 2022 12:33:53 +0000
+Message-ID: <121015.rc854079941@nixpkgs.nixlore.dev>
+In-Reply-To: <121015.rc854064356@nixpkgs.nixlore.dev>
+References: <121015@nixpkgs.nixlore.dev> <121015.rc854064356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121015#discussion_r854064356
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121015#discussion_r854079941
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +[patchShebangs]: https://github.com/NixOS/nixpkgs/blob/19d4f7dc485f74109bd66ef74231285ff797a823/pkgs/build-support/setup-hooks/patch-shebangs.sh#L24-L105
 > +[patchShebangsAuto]: https://github.com/NixOS/nixpkgs/blob/19d4f7dc485f74109bd66ef74231285ff797a823/pkgs/build-support/setup-hooks/patch-shebangs.sh#L107-L119
 
- - These will be outdated. The file path may be stable enough that we can link it, but the line ranges will change.
-
- - Any user documentation that's in comments there should be moved here.
+See the previous discussion https://github.com/NixOS/nixpkgs/pull/121015#discussion_r687548975 & https://github.com/NixOS/nixpkgs/pull/121015#issuecomment-1072967188.
