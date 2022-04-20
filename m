@@ -1,16 +1,15 @@
-From: "AnatolyPopov" <AnatolyPopov@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Jetbrains update script fixes
-Date: Wed, 20 Apr 2022 11:20:40 +0000
-Message-ID: <167862.c1103818050@nixpkgs.nixlore.dev>
-In-Reply-To: <167862@nixpkgs.nixlore.dev>
-References: <167862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pulseaudio: enable advanced bluetooth codecs
+Date: Wed, 20 Apr 2022 13:14:01 +0000
+Message-ID: <168012.c1103918099@nixpkgs.nixlore.dev>
+In-Reply-To: <168012@nixpkgs.nixlore.dev>
+References: <168012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167862#issuecomment-1103818050
-X-GitHub-Login: AnatolyPopov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168012#issuecomment-1103918099
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@steinybot Sure, tested it with both RELEASE and EAP channels since I'm constantly using both.
-I still did not manage to take a detailed look at your PR but so far I can see that you are trying to improve these changes further. My suggestion is rather to make it working initially and after that maybe apply your changes.
+Rebased against the current master staging merge base otherwise I can't rebuild my system on the branch.
