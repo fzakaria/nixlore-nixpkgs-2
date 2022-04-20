@@ -1,43 +1,23 @@
-From: "fomichevmi" <59839128+fomichevmi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pigz: use github as a source
-Date: Wed, 20 Apr 2022 17:39:31 +0000
-Message-ID: <169462.patch.6a9aafbf3bc0@nixpkgs.nixlore.dev>
-In-Reply-To: <169462@nixpkgs.nixlore.dev>
-References: <169462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lvm2: fix static compilation; mesa: disable withValgrind if valgrind-light is marked as broken
+Date: Wed, 20 Apr 2022 17:42:40 +0000
+Message-ID: <169343.rc854397025@nixpkgs.nixlore.dev>
+In-Reply-To: <169343.rc853264508@nixpkgs.nixlore.dev>
+References: <169343@nixpkgs.nixlore.dev> <169343.rc853264508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169462/commits/6a9aafbf3bc051b2fdbd91c35f2153ba9dc27398
-X-GitHub-Login: fomichevmi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169343#discussion_r854397025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current url which is provided for pigz is not accessible any longer.
-Use github as a source instead
----
- pkgs/tools/compression/pigz/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
+> @@ -13,6 +12,8 @@
+>  , enableDmeventd ? false
+>  , udevSupport ? !stdenv.hostPlatform.isStatic, udev ? null
+>  , onlyLib ? stdenv.hostPlatform.isStatic
+> +  # Otherwise we have a infinity recursion during static compilation
+> +, enableUtilLinux ? !stdenv.hostPlatform.isStatic, util-linux ? null
 
-diff --git a/pkgs/tools/compression/pigz/default.nix b/pkgs/tools/compression/pigz/default.nix
-index 6dbe190c400b..e7a1df5fd6cd 100644
---- a/pkgs/tools/compression/pigz/default.nix
-+++ b/pkgs/tools/compression/pigz/default.nix
-@@ -1,12 +1,14 @@
--{ lib, stdenv, fetchurl, zlib, util-linux }:
-+{ lib, stdenv, fetchFromGitHub, zlib, util-linux }:
- 
- stdenv.mkDerivation rec {
-   pname = "pigz";
-   version = "2.6";
- 
--  src = fetchurl {
--    url = "https://www.zlib.net/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-Lu17DXRJ0dcJA/KmLNYAXSYus6jJ6YaHvIy7WAnbKn0=";
-+  src = fetchFromGitHub {
-+      owner = "madler";
-+      repo = "${pname}";
-+      rev = "refs/tags/v${version}";
-+      sha256 = "146qkmzi199xwmmf6bllanqfyl702fm1rnad8cd5r5yyrp5ks115";
-   };
- 
-   enableParallelBuilding = true;
+They are not required and we shouldn't add new ones. I am pretty confident that we can remove all others, too and convert potential users to the boolean flags.
