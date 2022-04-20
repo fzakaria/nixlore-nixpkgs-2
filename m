@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.20.0 -> 1.20.1
-Date: Wed, 20 Apr 2022 06:36:49 +0000
-Message-ID: <169399.c1103524112@nixpkgs.nixlore.dev>
-In-Reply-To: <169399@nixpkgs.nixlore.dev>
-References: <169399@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_aws-sdk-cpp:_1.9.150_=E2=86=92_1.9.238?=
+Date: Wed, 20 Apr 2022 06:37:20 +0000
+Message-ID: <169281.rc853774608@nixpkgs.nixlore.dev>
+In-Reply-To: <169281.rc852638855@nixpkgs.nixlore.dev>
+References: <169281@nixpkgs.nixlore.dev> <169281.rc852638855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169399#issuecomment-1103524112
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169281#discussion_r853774608
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened #169401 for 21.11
+> diff --git a/pkgs/development/libraries/aws-sdk-cpp/gcc11.patch b/pkgs/development/libraries/aws-sdk-cpp/gcc11.patch
+> @@ -0,0 +1,164 @@
+> +diff --git a/aws-cpp-sdk-cloudfront-integration-tests/CloudfrontOperationTest.cpp b/aws-cpp-sdk-cloudfront-integration-tests/CloudfrontOperationTest.cpp
+
+OMG, people actually use them in source code files?
