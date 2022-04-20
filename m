@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] which ofborg eval catches this
-Date: Wed, 20 Apr 2022 21:54:33 +0000
-Message-ID: <169488.reopened.1650491673@nixpkgs.nixlore.dev>
+Date: Wed, 20 Apr 2022 21:54:41 +0000
+Message-ID: <169488.closed.1650491681@nixpkgs.nixlore.dev>
 In-Reply-To: <169488@nixpkgs.nixlore.dev>
 References: <169488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
