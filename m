@@ -1,59 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2022.3.2 -> 2022.4.0
-Date: Wed, 20 Apr 2022 21:26:51 +0000
-Message-ID: <169491.patch.133c56305ddf@nixpkgs.nixlore.dev>
-In-Reply-To: <169491@nixpkgs.nixlore.dev>
-References: <169491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "bottles: cleanup"
+Date: Wed, 20 Apr 2022 21:27:01 +0000
+Message-ID: <169480.c1104470624@nixpkgs.nixlore.dev>
+In-Reply-To: <169480@nixpkgs.nixlore.dev>
+References: <169480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169491/commits/133c56305ddfa02f45b2e96e2f9873c826f65d91
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169480#issuecomment-1104470624
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2022.4.0
----
- pkgs/tools/misc/esphome/dashboard.nix | 4 ++--
- pkgs/tools/misc/esphome/default.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+`gitUpdater` could be used. (examples [1](https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/pkgs/tools/backup/stenc/default.nix#L21), [2](https://github.com/NixOS/nixpkgs/blob/1ffba9f2f683063c2b14c9f4d12c55ad5f4ed887/pkgs/applications/audio/furnace/default.nix#L82-L85))
 
-diff --git a/pkgs/tools/misc/esphome/dashboard.nix b/pkgs/tools/misc/esphome/dashboard.nix
-index dfb61ca29ad9..1f101735e981 100644
---- a/pkgs/tools/misc/esphome/dashboard.nix
-+++ b/pkgs/tools/misc/esphome/dashboard.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "esphome-dashboard";
--  version = "20220209.0";
-+  version = "20220309.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-FkFu3SvsowcsOFXvqWmpY3KEypXSb6KcpC/nJbQpDBA=";
-+    sha256 = "sha256-J/T3Av0jwT0CJSwc0j+YjaiKFqs9soLf7ctpiz5rmm4=";
-   };
- 
-   # no tests
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index de39a6e7f380..3ce65eb20380 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -15,14 +15,14 @@ let
- in
- with python.pkgs; buildPythonApplication rec {
-   pname = "esphome";
--  version = "2022.3.2";
-+  version = "2022.4.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-s5NisPUoppROM/p7qm1da4lStpAWZvk18zkUEsOn0Pg=";
-+    sha256 = "sha256-/IMiUMtWFouAjOlyq+BXvqQ1IddBXvua7y0i4J1cktM=";
-   };
- 
-   postPatch = ''
+```nix
+passthru.updateScript = gitUpdater {
+  inherit pname version;
+  url = "https://github.com/bottlesdevs/bottles.git";
+};
+```
+
+(Explicit url is required because `fetchFromGitHub` by default fetches a tarball instead of via git)
