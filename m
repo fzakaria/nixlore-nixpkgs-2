@@ -1,39 +1,15 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "elken" <elken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] spark: 3.1.2 -> 3.1.3
-Date: Wed, 20 Apr 2022 08:05:23 +0000
-Message-ID: <169410.patch.a907688e23f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] Merge pull request #166926 from NixOS/backport-166916-to-release-21.11
+Date: Wed, 20 Apr 2022 08:05:24 +0000
+Message-ID: <169410.patch.0a42ce7772af@nixpkgs.nixlore.dev>
 In-Reply-To: <169410@nixpkgs.nixlore.dev>
 References: <169410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/a907688e23f7db141d96f6c84a044e69c85b0d89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/0a42ce7772af78e8fda486b3d292a07807635f3c
 X-GitHub-Login: elken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport ff86a2f24f26bf8846a90e43f273d56e75103ab8
-
-Fixes: CVE-2021-38296
----
- pkgs/applications/networking/cluster/spark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/spark/default.nix b/pkgs/applications/networking/cluster/spark/default.nix
-index 8af7ea3d7823..f7263be52afd 100644
---- a/pkgs/applications/networking/cluster/spark/default.nix
-+++ b/pkgs/applications/networking/cluster/spark/default.nix
-@@ -56,11 +56,11 @@ let
- in {
-   spark3 = spark rec {
-     pname = "spark";
--    version = "3.1.2";
-+    version = "3.1.3";
- 
-     src = fetchzip {
-       url    = "mirror://apache/spark/${pname}-${version}/${pname}-${version}-bin-without-hadoop.tgz";
--      sha256 = "1bgh2y6jm7wqy6yc40rx68xkki31i3jiri2yixb1bm0i9pvsj9yf";
-+      sha256 = "sha256-RIQyN5YjxFLfNIrETR3Vv99zsHxt77rhOXHIThCI2Y8=";
-     };
-   };
-   spark2 = spark rec {
+[nixlore: commit 0a42ce7772af78e8fda486b3d292a07807635f3c is a merge and has no patch of its own.]
