@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Wed, 20 Apr 2022 17:13:45 +0000
-Message-ID: <165484.rc854373614@nixpkgs.nixlore.dev>
-In-Reply-To: <165484.patch.8fe808d10a12@nixpkgs.nixlore.dev>
-References: <165484@nixpkgs.nixlore.dev> <165484.patch.8fe808d10a12@nixpkgs.nixlore.dev>
+Date: Wed, 20 Apr 2022 17:14:07 +0000
+Message-ID: <165484.rc854373916@nixpkgs.nixlore.dev>
+In-Reply-To: <165484.patch.fa6e7039b7c7@nixpkgs.nixlore.dev>
+References: <165484@nixpkgs.nixlore.dev> <165484.patch.fa6e7039b7c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r854373614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r854373916
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
-> @@ -0,0 +1,103 @@
+> diff --git a/pkgs/development/python-modules/pyrevolve/default.nix b/pkgs/development/python-modules/pyrevolve/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +  disabledTestPaths = [
-> +    "tests/test_pickle.py"
-> +    "tests/test_benchmark.py"
-> +    "tests/test_mpi.py"
-> +    "tests/test_autotuner.py"
-> +    "tests/test_data.py"
-> +    "tests/test_dse.py"
-> +    "tests/test_gradient.py"
+> +    sha256 = "sha256-5a4zvyf2vfz8aI6vFMI2vxekYrcUi/YuPFvZnUOx+Zs=";
+> +  };
+> +
+> +  nativeBuildInputs = [ versioneer cython ];
+> +  propagatedBuildInputs = [ contexttimer ];
+> +
+> +  checkInputs = [ pytest numpy ];
+> +  # Using approach bellow bcs the tests fail with the pythonCheckHook
 
-Please add comments why the tests are disabled.
+Can you post a log?
