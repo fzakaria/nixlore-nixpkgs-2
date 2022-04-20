@@ -1,34 +1,29 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3: Whitelist config options when overriding interpreter
-Date: Wed, 20 Apr 2022 19:21:13 +0000
-Message-ID: <169475.patch.e99a4ac1a40e@nixpkgs.nixlore.dev>
-In-Reply-To: <169475@nixpkgs.nixlore.dev>
-References: <169475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] richgo: enable tests
+Date: Wed, 20 Apr 2022 19:22:04 +0000
+Message-ID: <169061.rc854479552@nixpkgs.nixlore.dev>
+In-Reply-To: <169061.rc854175550@nixpkgs.nixlore.dev>
+References: <169061@nixpkgs.nixlore.dev> <169061.rc854175550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169475/commits/e99a4ac1a40e835903bdb5e0daafffe59acdd3eb
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169061#discussion_r854479552
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the case of cross compilation we don't want pass through build
-inputs from the cross platform, but we do want to pass on config options.
----
- pkgs/development/interpreters/python/cpython/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/richgo/default.nix b/pkgs/development/tools/richgo/default.nix
+> @@ -13,10 +13,12 @@ buildGoModule rec {
+> [...]
+>  
+> -  doCheck = false;
+> -
+>    subPackages = [ "." ];
+>  
+> +  postCheck = ''
+> +    go test -v --race ./...
+> +  '';
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 23c85942ad70..4463dc8e9ba0 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -85,7 +85,8 @@ let
- 
-   passthru = let
-     # When we override the interpreter we also need to override the spliced versions of the interpreter
--    override = attr: let python = attr.override (inputs // { self = python; }); in python;
-+    inputs' = lib.filterAttrs (_: v: ! lib.isDerivation v) inputs;
-+    override = attr: let python = attr.override (inputs' // { self = python; }); in python;
-   in passthruFun rec {
-     inherit self sourceVersion packageOverrides;
-     implementation = "cpython";
+![image](https://user-images.githubusercontent.com/5861043/164307002-31ca3ff1-6a9a-4d32-9b4f-6cd351cccf02.png)
+
+![image](https://user-images.githubusercontent.com/5861043/164307414-68e51bbb-532e-4565-a2d4-d40d341b52af.png)
