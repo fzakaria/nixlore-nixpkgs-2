@@ -1,15 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3: fix overriding of interpreters, closes #163639
-Date: Wed, 20 Apr 2022 19:28:54 +0000
-Message-ID: <169475.c1104376566@nixpkgs.nixlore.dev>
-In-Reply-To: <169475@nixpkgs.nixlore.dev>
-References: <169475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] chromium: Fix Wayland screen sharing
+Date: Wed, 20 Apr 2022 19:29:08 +0000
+Message-ID: <169476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169475#issuecomment-1104376566
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169476
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that while this "fixes" the usage of `.override`, `.overrideAttrs` would I think still not function.
+Bot-based backport to `release-21.11`, triggered by a label in #169365.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169476
+base-commit: 326ef980784223f08c102d5e0ba1b3ee628a4175
