@@ -1,27 +1,28 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: josm: Scripting plugin clipboard fails with `IllegalAccessException`
-Date: Wed, 20 Apr 2022 10:48:47 +0000
-Message-ID: <169233.c1103792327@nixpkgs.nixlore.dev>
-In-Reply-To: <169233@nixpkgs.nixlore.dev>
-References: <169233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensnitch: 1.5.0 -> 1.5.1
+Date: Wed, 20 Apr 2022 10:50:17 +0000
+Message-ID: <169330.rc853996474@nixpkgs.nixlore.dev>
+In-Reply-To: <169330.patch.389b0b6ff286@nixpkgs.nixlore.dev>
+References: <169330@nixpkgs.nixlore.dev> <169330.patch.389b0b6ff286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169233#issuecomment-1103792327
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169330#discussion_r853996474
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, your solution works for me. That's why `extraJavaOpts` parameter exists, since we can't test JOSM with all existing plugins, some of them require special tweaking. Some more tweaks:
-https://github.com/JOSM/josm/blob/2d224605607e50335c8ff1ff319e10b41ce4f49f/native/linux/latest/usr/bin/josm-latest#L61-L68
-```sh
-    if [[ "${JAVACMD}" =~ 'java-9' ]] || [[ "${JAVACMD}" =~ 'java-10' ]]; then
-        JAVA_OPTS="--add-modules java.activation,java.se.ee $JAVA_OPTS"
-    elif [[ "${JAVACMD}" =~ 'java-1' ]]; then
-        JAVA_OPTS="--module-path /usr/share/openjfx/lib --add-modules java.scripting,java.sql,javafx.controls,javafx.media,javafx.swing,javafx.web $JAVA_OPTS"
-        JAVA_OPTS="$JAVA_OPTS --add-exports=java.base/sun.security.action=ALL-UNNAMED"
-        JAVA_OPTS="$JAVA_OPTS --add-exports=java.desktop/com.sun.imageio.plugins.jpeg=ALL-UNNAMED"
-        JAVA_OPTS="$JAVA_OPTS --add-exports=java.desktop/com.sun.imageio.spi=ALL-UNNAMED"
-    fi
-```
-I don't thing this is a real bug. We can add it as an example of `extraJavaOpts`.
+> diff --git a/pkgs/tools/networking/opensnitch/daemon.nix b/pkgs/tools/networking/opensnitch/daemon.nix
+> @@ -15,13 +15,13 @@
+> [...]
+> +  version = "1.5.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "evilsocket";
+>      repo = "opensnitch";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-vtD82v0VlaJtCICXduD3IxJ0xjlBuzGKLWLoCiwPX2I=";
+> +    rev = "refs/tags/v${version}";
+
+Is this necessary? I had a look at the repo and I don't see a branch with the same name as the tag (v1.5.1)
+Maybe it was there but it's gone now
