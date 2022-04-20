@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update and fix Linphone
-Date: Tue, 19 Apr 2022 17:54:56 +0000
-Message-ID: <157178.c1102929488@nixpkgs.nixlore.dev>
+Date: Wed, 20 Apr 2022 09:01:03 +0000
+Message-ID: <157178.c1103657264@nixpkgs.nixlore.dev>
 In-Reply-To: <157178@nixpkgs.nixlore.dev>
 References: <157178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157178#issuecomment-1102929488
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157178#issuecomment-1103657264
+X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, either @lorenz does something with your changes (and with merge conflicts here), or you open another PR, I do not have strong opinions where exactly to merge the same changes…
+I'll take a stab at rebasing on my side, but first I'm taking the time to look at @austinbutler's changes.
+
+~~Austin, I see you bumped jsoncpp [there](https://github.com/austinbutler/nixpkgs/commit/b42ce5517d1d7d590c27f26e28aa38c70c4faaa5), was there a reason other than getting rid of the patch? (Anything related to linphone?)~~
+
+Edit: Nevermind, I had forgotten about https://github.com/NixOS/nixpkgs/pull/157178#discussion_r830411239
+I have removed antlr3_4 from belle-sip's dependencies though
