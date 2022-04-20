@@ -1,15 +1,15 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Wed, 20 Apr 2022 13:04:38 +0000
-Message-ID: <165484.c1103908757@nixpkgs.nixlore.dev>
-In-Reply-To: <165484@nixpkgs.nixlore.dev>
-References: <165484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 6.2.0 -> 7.0.0
+Date: Wed, 20 Apr 2022 15:27:34 +0000
+Message-ID: <165291.merged.1650468454@nixpkgs.nixlore.dev>
+In-Reply-To: <165291@nixpkgs.nixlore.dev>
+References: <165291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#issuecomment-1103908757
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165291
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mindavi thank you again for your suggestions. I have adhered to them.
+Merged into master as 9d733f3d4975fb3c516a2bf2bf1bc6f50781a553.
