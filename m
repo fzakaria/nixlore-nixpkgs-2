@@ -1,17 +1,15 @@
-From: "greaka" <greaka@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-headless: 1.1.53 -> 1.1.57
-Date: Wed, 20 Apr 2022 15:57:10 +0000
-Message-ID: <168684.c1104101457@nixpkgs.nixlore.dev>
-In-Reply-To: <168684@nixpkgs.nixlore.dev>
-References: <168684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: Add layus for autoPatchelfHook
+Date: Wed, 20 Apr 2022 18:35:23 +0000
+Message-ID: <168597.merged.1650479723@nixpkgs.nixlore.dev>
+In-Reply-To: <168597@nixpkgs.nixlore.dev>
+References: <168597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168684#issuecomment-1104101457
-X-GitHub-Login: greaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168597
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@priegger I've seen `factorio-*: 1.1.x -> 1.1.y` in the past.
-I cannot update the commit message though, my git locks up whenever I try. Maybe it's the size of the repository, idk.
-maintainers have rights to edit this branch. Feel free to do so if possible!
+Merged into master as 2f983e376dcf482c864a0308b3ce7e3b47f50e14.
