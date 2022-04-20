@@ -1,22 +1,15 @@
-From: "TilCreator" <TilCreator@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pixcat: init at 0.1.4
-Date: Wed, 20 Apr 2022 13:53:26 +0000
-Message-ID: <162556.rc854164290@nixpkgs.nixlore.dev>
-In-Reply-To: <162556.rc851567334@nixpkgs.nixlore.dev>
-References: <162556@nixpkgs.nixlore.dev> <162556.rc851567334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/github-runner: systemd service hardening
+Date: Wed, 20 Apr 2022 15:30:24 +0000
+Message-ID: <163030.merged.1650468624@nixpkgs.nixlore.dev>
+In-Reply-To: <163030@nixpkgs.nixlore.dev>
+References: <163030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162556#discussion_r854164290
-X-GitHub-Login: TilCreator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163030
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6096,6 +6096,8 @@ in {
->  
->    pdunehd = callPackage ../development/python-modules/pdunehd { };
->  
-> +  pixcat = callPackage ../development/python-modules/pixcat { };
-
-The package is meant as a python dependency as well, is that enough?
+Merged into master as c29e52382420ba345e6bc96959dea044f6398fe9.
