@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.stable: 2.7.0 -> 2.8.0
-Date: Wed, 20 Apr 2022 19:42:55 +0000
-Message-ID: <169477.c1104389551@nixpkgs.nixlore.dev>
-In-Reply-To: <169477@nixpkgs.nixlore.dev>
-References: <169477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix python3Packages.jaxlibWithCuda
+Date: Wed, 20 Apr 2022 19:44:20 +0000
+Message-ID: <169279.c1104390871@nixpkgs.nixlore.dev>
+In-Reply-To: <169279@nixpkgs.nixlore.dev>
+References: <169279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169477#issuecomment-1104389551
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169279#issuecomment-1104390871
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tagging @edolstra for the fallback path info.
+Just finished a build for pytorch with `cudaPackages = cudaPackages_11_6` and `gcc11` (that means nccl too)
