@@ -1,23 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lvm2: fix static compilation; mesa: disable withValgrind if valgrind-light is marked as broken
-Date: Wed, 20 Apr 2022 11:12:48 +0000
-Message-ID: <169343.rc854013671@nixpkgs.nixlore.dev>
-In-Reply-To: <169343.rc854006825@nixpkgs.nixlore.dev>
-References: <169343@nixpkgs.nixlore.dev> <169343.rc854006825@nixpkgs.nixlore.dev>
+Subject: Re: git 2.35.2 breaks nixos-rebuild with flake repo owned by non-root user
+Date: Wed, 20 Apr 2022 11:15:57 +0000
+Message-ID: <169193.c1103814390@nixpkgs.nixlore.dev>
+In-Reply-To: <169193@nixpkgs.nixlore.dev>
+References: <169193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169343#discussion_r854013671
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169193#issuecomment-1103814390
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -9,7 +9,7 @@
->  , vulkanDrivers ? ["auto"]
->  , eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" ]
->  , OpenGL, Xplugin
-> -, withValgrind ? !stdenv.isDarwin && lib.meta.availableOn stdenv.hostPlatform valgrind-light, valgrind-light
-> +, withValgrind ? !stdenv.isDarwin && (stdenv.buildPlatform == stdenv.hostPlatform) && lib.meta.availableOn stdenv.hostPlatform valgrind-light, valgrind-light
-
-So I updated the code to check for `valgrind-light.meta.broken`. This should cover both cases: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/analysis/valgrind/default.nix#L102
+Such a nonsense CVE 🙄 If people can drop malicious files on your filesystem you are already fucked.
