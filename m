@@ -1,45 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] protobuf: add cmake builder, protobuf3_2{0,1}: init
-Date: Wed, 20 Apr 2022 23:07:37 +0000
-Message-ID: <169497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.protobuf: allow for buildPackages.protobuf to be passed
+Date: Wed, 20 Apr 2022 23:07:38 +0000
+Message-ID: <169497.patch.58e6278983fe@nixpkgs.nixlore.dev>
+In-Reply-To: <169497@nixpkgs.nixlore.dev>
+References: <169497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169497/commits/58e6278983fe00a02a3f9ce6a36b5cb1309e45fb
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add cmake protobuf builder, so that we can expose `*.cmake` and `*.pc` files.
-
-This is important because packages such as grpc expose .cmake files, which assume that protobuf exposes cmake files as well.
-
-3.20 changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v3.20.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169497
-base-commit: b4093a24a868708c06d93e9edf13de0b3228b9c7
+ pkgs/development/python-modules/protobuf/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
+index 30e9fbf9ea75..ee1d0bbffb5a 100644
+--- a/pkgs/development/python-modules/protobuf/default.nix
++++ b/pkgs/development/python-modules/protobuf/default.nix
+@@ -19,7 +19,12 @@ buildPythonPackage {
+   doCheck = doCheck && !isPy27; # setuptools>=41.4 no longer collects correctly on python2
+ 
+   propagatedBuildInputs = [ six ] ++ lib.optionals isPy27 [ google-apputils ];
+-  propagatedNativeBuildInputs = [ buildPackages.protobuf ]; # For protoc.
++  propagatedNativeBuildInputs = let
++    protobufVersion = "${lib.versions.major protobuf.version}_${lib.versions.minor protobuf.version}";
++  in [
++    buildPackages."protobuf${protobufVersion}" # For protoc of the same version.
++  ];
++
+   nativeBuildInputs = [ pyext ] ++ lib.optionals isPy27 [ google-apputils ];
+   buildInputs = [ protobuf ];
+ 
