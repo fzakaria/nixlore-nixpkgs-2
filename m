@@ -1,41 +1,36 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.coqtail-math:_20201124_=E2=86=92_8.14?=
-Date: Wed, 20 Apr 2022 20:10:13 +0000
-Message-ID: <169481@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.coqtail-math:_20201124_=E2=86=92_8.14?=
+Date: Wed, 20 Apr 2022 20:10:14 +0000
+Message-ID: <169481.patch.f9c59c81f043@nixpkgs.nixlore.dev>
+In-Reply-To: <169481@nixpkgs.nixlore.dev>
+References: <169481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169481/commits/f9c59c81f0438e981107c0f145ff387eaccc7e26
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-cc maintainer @siraben 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169481
-base-commit: a08498a0cd8751e4427a2f4729c76eb1cf152e14
+ pkgs/development/coq-modules/coqtail-math/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/coq-modules/coqtail-math/default.nix b/pkgs/development/coq-modules/coqtail-math/default.nix
+index c9c3915414c3..3491e6b21f2f 100644
+--- a/pkgs/development/coq-modules/coqtail-math/default.nix
++++ b/pkgs/development/coq-modules/coqtail-math/default.nix
+@@ -6,7 +6,12 @@ mkCoqDerivation {
+   pname = "coqtail-math";
+   owner = "coq-community";
+   inherit version;
+-  defaultVersion = if versions.range "8.11" "8.13" coq.coq-version then "20201124" else null;
++  defaultVersion = with versions; switch coq.coq-version [
++    { case = range "8.11" "8.15"; out = "8.14"; }
++    { case = range "8.11" "8.13"; out = "20201124"; }
++  ] null;
++
++  release."8.14".sha256 = "sha256:1k8f8idjnx0mf4z479vcx55iz42rjxrbplbznv80m2famxakq03c";
+   release."20201124".rev    = "5c22c3d7dcd8cf4c47cf84a281780f5915488e9e";
+   release."20201124".sha256 = "sha256-wd+Lh7dpAD4zfpyKuztDmSFEZo5ZiFrR8ti2jUCVvoQ=";
+ 
