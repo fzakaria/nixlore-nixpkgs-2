@@ -1,55 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] python3Packages.flask-bcrypt: 0.7.1 -> 1.0.1
-Date: Wed, 20 Apr 2022 01:19:30 +0000
-Message-ID: <169382.patch.98e82ea091d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] Revert "python3Packages.gym: 0.21.0 -> 0.22.0"
+Date: Wed, 20 Apr 2022 01:19:31 +0000
+Message-ID: <169382.patch.3c1742cc0893@nixpkgs.nixlore.dev>
 In-Reply-To: <169382@nixpkgs.nixlore.dev>
 References: <169382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169382/commits/98e82ea091d4e08870cc2c8b24d398ccdf186b49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169382/commits/3c1742cc089399ce64e80564d293e7c2b6461786
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flask-bcrypt/default.nix          | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+This reverts commit c59e2d3789c0a6f5ae04705c7f6e941a6a66ed7e.
 
-diff --git a/pkgs/development/python-modules/flask-bcrypt/default.nix b/pkgs/development/python-modules/flask-bcrypt/default.nix
-index fd0e63d26f30..1c09b6d809c4 100644
---- a/pkgs/development/python-modules/flask-bcrypt/default.nix
-+++ b/pkgs/development/python-modules/flask-bcrypt/default.nix
-@@ -8,13 +8,13 @@
+Requires gym-notices to be packaged in newer versions.
+---
+ pkgs/development/python-modules/gym/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gym/default.nix b/pkgs/development/python-modules/gym/default.nix
+index aff7d1a29781..1616343f8b43 100644
+--- a/pkgs/development/python-modules/gym/default.nix
++++ b/pkgs/development/python-modules/gym/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "flask-bcrypt";
--  version = "0.7.1";
-+  version = "1.0.1";
+   pname = "gym";
+-  version = "0.22.0";
++  version = "0.21.0";
  
    src = fetchFromGitHub {
-     owner = "maxcountryman";
+     owner = "openai";
      repo = pname;
-     rev = version;
--    sha256 = "0036gag3nj7fzib23lbbpwhlrn1s0kkrfwk5pd90y4cjcfqh8z9x";
-+    sha256 = "sha256-WlIholi/nzq6Ikc0LS6FhG0Q5Kz0kvvAlA2YJ7EksZ4=";
+-    rev = version;
+-    sha256 = "sha256-JbPWLuQGo+fErUlCKKpMwWdu0KvXBDuH2MeAHdJCTgM=";
++    rev = "v${version}";
++    sha256 = "12b545xz0r2g4z5r7f8amxl7nm0lqymkzwcwhg1bni9h0sxwpv6c";
    };
  
    propagatedBuildInputs = [
-@@ -23,9 +23,15 @@ buildPythonPackage rec {
-   ];
- 
-   checkPhase = ''
--    ${python.interpreter} test_bcrypt.py
-+    runHook preCheck
-+    ${python.interpreter} -m unittest discover
-+    runHook postCheck
-   '';
- 
-+  pythonImportsCheck = [
-+    "flask_bcrypt"
-+  ];
-+
-   meta = with lib; {
-     description = "Brcrypt hashing for Flask";
-     homepage = "https://github.com/maxcountryman/flask-bcrypt";
