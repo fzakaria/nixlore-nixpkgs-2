@@ -1,15 +1,15 @@
-From: "pschyska" <pschyska@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JetBrains JDK does not support JCEF
-Date: Tue, 19 Apr 2022 19:20:04 +0000
-Message-ID: <160468.c1103002102@nixpkgs.nixlore.dev>
-In-Reply-To: <160468@nixpkgs.nixlore.dev>
-References: <160468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mas: 1.8.2 -> 1.8.6
+Date: Wed, 20 Apr 2022 18:18:16 +0000
+Message-ID: <160382.c1104271656@nixpkgs.nixlore.dev>
+In-Reply-To: <160382@nixpkgs.nixlore.dev>
+References: <160382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160468#issuecomment-1103002102
-X-GitHub-Login: pschyska
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160382#issuecomment-1104271656
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping me if you get something running
+Result of `nixpkgs-review pr 160382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
