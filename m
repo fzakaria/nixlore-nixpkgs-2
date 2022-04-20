@@ -1,42 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.xdis: 6.0.3 -> unstable-2022-04-13
-Date: Wed, 20 Apr 2022 09:51:24 +0000
-Message-ID: <169416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.xdis: 6.0.3 -> unstable-2022-04-13
+Date: Wed, 20 Apr 2022 09:51:25 +0000
+Message-ID: <169416.patch.4162f7d27984@nixpkgs.nixlore.dev>
+In-Reply-To: <169416@nixpkgs.nixlore.dev>
+References: <169416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169416/commits/4162f7d27984ae92c3bbd803f6af323934ca22dc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/174012283)
-
-- switch to `pytestCheckHook`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169416
-base-commit: 2e42bc36efeee725e5db4ee9f1712791e30c1568
+ .../python-modules/xdis/default.nix           | 47 ++++++++++++++-----
+ 1 file changed, 35 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
+index ca339b7a4438..291da467e9ed 100644
+--- a/pkgs/development/python-modules/xdis/default.nix
++++ b/pkgs/development/python-modules/xdis/default.nix
+@@ -1,32 +1,55 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy27
++{ lib
++, buildPythonPackage
+ , click
+-, pytest
++, fetchFromGitHub
++, fetchpatch
++, pytestCheckHook
++, pythonOlder
+ , six
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "xdis";
+-  version = "6.0.3";
+-  disabled = isPy27;
++  version = "unstable-2022-04-13";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "rocky";
+     repo = "python-xdis";
+-    rev = version;
+-    sha256 = "1qvg3bwqzqxlzlixz2di3si7siy0ismq93wd57r8cqmxl54gva6h";
++    # Support for later Python releases is missing in 6.0.3
++    rev = "f888df7df5cb8839927e9187c258769cc77fb7a3";
++    hash = "sha256-V1ws5GibRkutFRNcjlP7aW+AshSyWavXIxuwznVbRlU=";
+   };
+ 
+-  checkInputs = [ pytest ];
+-  propagatedBuildInputs = [ six click ];
++  propagatedBuildInputs = [
++    click
++    six
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "xdis"
++  ];
++
++  disabledTestPaths = [
++    # Our Python release is not in the test matrix
++    "test_unit/test_disasm.py"
++  ];
+ 
+-  checkPhase = ''
+-    make check
+-  '';
+-  pythonImportsCheck = [ "xdis" ];
++  disabledTests = [
++    "test_big_linenos"
++    "test_basic"
++  ];
+ 
+   meta = with lib; {
+     description = "Python cross-version byte-code disassembler and marshal routines";
+     homepage = "https://github.com/rocky/python-xdis/";
+     license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ ];
+   };
+ }
