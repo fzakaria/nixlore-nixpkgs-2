@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.{nbclient: 0.5.11 -> 0.6.2, nbconvert: 6.4.2 -> 6.5.0, bleach: 4.1.0 -> 5.0.0}
-Date: Wed, 20 Apr 2022 21:04:19 +0000
-Message-ID: <168473.c1104454405@nixpkgs.nixlore.dev>
-In-Reply-To: <168473@nixpkgs.nixlore.dev>
-References: <168473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomplate: 3.9.0 -> 3.10.0
+Date: Wed, 20 Apr 2022 21:05:55 +0000
+Message-ID: <168155.r947762640@nixpkgs.nixlore.dev>
+In-Reply-To: <168155@nixpkgs.nixlore.dev>
+References: <168155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168473#issuecomment-1104454405
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168155#pullrequestreview-947762640
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(merge conflict)
+Approved.
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
