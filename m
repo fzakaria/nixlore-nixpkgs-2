@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dotnet license
-Date: Wed, 20 Apr 2022 16:25:44 +0000
-Message-ID: <169427.c1104136879@nixpkgs.nixlore.dev>
-In-Reply-To: <169427@nixpkgs.nixlore.dev>
-References: <169427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] richgo: enable tests
+Date: Wed, 20 Apr 2022 16:39:07 +0000
+Message-ID: <169061.merged.1650472747@nixpkgs.nixlore.dev>
+In-Reply-To: <169061@nixpkgs.nixlore.dev>
+References: <169061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169427#issuecomment-1104136879
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169061
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But I'm confused why this EULA can't be found on the download page and even not shipped in the download files.
+Merged into master as bae464931dbba55929b8a58060a1d40e383d8d11.
