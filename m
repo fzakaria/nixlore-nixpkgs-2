@@ -1,53 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] python3Packages.pyfaidx: disable failing tests
-Date: Wed, 20 Apr 2022 01:19:35 +0000
-Message-ID: <169382.patch.67884e4e9a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] python3Packages.flask-admin: disable test that fails with werkzeug>=2.1.0
+Date: Wed, 20 Apr 2022 01:19:36 +0000
+Message-ID: <169382.patch.d8eb5fd7a4e7@nixpkgs.nixlore.dev>
 In-Reply-To: <169382@nixpkgs.nixlore.dev>
 References: <169382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169382/commits/67884e4e9a1e057bcdd049879848d98d734cd03d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169382/commits/d8eb5fd7a4e7c9e86012ea4f84b3c138b6534fec
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disables a test file that requires test data that isn't part of the
-sdist or git repository.
 ---
- pkgs/development/python-modules/pyfaidx/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/flask-admin/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyfaidx/default.nix b/pkgs/development/python-modules/pyfaidx/default.nix
-index e356ca563b54..20b3e99eeb41 100644
---- a/pkgs/development/python-modules/pyfaidx/default.nix
-+++ b/pkgs/development/python-modules/pyfaidx/default.nix
-@@ -5,6 +5,7 @@
- , numpy
- , setuptools-scm
- , six
-+, glibcLocales
- , pytestCheckHook
- }:
- 
-@@ -27,16 +28,15 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/flask-admin/default.nix b/pkgs/development/python-modules/flask-admin/default.nix
+index 7187e8790529..6a1ea3991cfa 100644
+--- a/pkgs/development/python-modules/flask-admin/default.nix
++++ b/pkgs/development/python-modules/flask-admin/default.nix
+@@ -62,6 +62,11 @@ buildPythonPackage rec {
+     wtf-peewee
    ];
  
-   checkInputs = [
-+    glibcLocales
-     nose
-     numpy
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # PyPI releases don't ship all the needed files for the tests
--    "test_index_zero_length"
--    "test_fetch_zero_length"
--    "test_read_back_index"
-+  disabledTestPaths = [
-+    # FileNotFoundError: [Errno 2] No such file or directory: 'data/genes.fasta.gz'
-+    "tests/test_Fasta_bgzip.py"
-   ];
- 
-   pythonImportsCheck = [
++  disabledTests = [
++    # Incompatible with werkzeug 2.1
++    "test_mockview"
++  ];
++
+   disabledTestPaths = [
+     # Tests have additional requirements
+     "flask_admin/tests/geoa/test_basic.py"
