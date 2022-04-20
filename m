@@ -1,21 +1,38 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6: init at 6.3.0
-Date: Wed, 20 Apr 2022 02:51:12 +0000
-Message-ID: <169296.c1103417169@nixpkgs.nixlore.dev>
-In-Reply-To: <169296@nixpkgs.nixlore.dev>
-References: <169296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vulkan-tools: enable support for Darwin
+Date: Wed, 20 Apr 2022 02:56:28 +0000
+Message-ID: <169379.c1103419270@nixpkgs.nixlore.dev>
+In-Reply-To: <169379@nixpkgs.nixlore.dev>
+References: <169379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#issuecomment-1103417169
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169379#issuecomment-1103419270
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of now, we can:
-- [x] build and run normal qt application
-- [x] build and run qml application
-- [x] use input methods in qt application
+Result of `nixpkgs-review pr 169379` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Are there any other usecases that I might have missed?
-I'm not a fan of qmake, and adding support for it would be a huge burden.
+  1 package marked as broken and skipped:
+
+- lapce
+
+  6 packages failed to build:
+
+- google-amber
+- libplacebo
+- wgpu-utils
+- wine64 (wine64Packages.stableFull)
+- wine64Packages.stagingFull
+- wine64Packages.unstableFull
+
+  7 packages built:
+
+- ncnn
+- realesrgan-ncnn-vulkan
+- vulkan-loader
+- vulkan-tools
+- wine64Packages.base (wine64Packages.stable)
+- wine64Packages.staging
+- wine64Packages.unstable
