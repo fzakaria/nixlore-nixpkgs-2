@@ -1,41 +1,83 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] knot-dns: 3.1.6 -> 3.1.7
-Date: Wed, 20 Apr 2022 08:05:15 +0000
-Message-ID: <169410.patch.50a2ba6b881b@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] palemoon: 29.4.5 -> 29.4.5.1, add version test
+Date: Wed, 20 Apr 2022 08:05:16 +0000
+Message-ID: <169410.patch.c49827bdab89@nixpkgs.nixlore.dev>
 In-Reply-To: <169410@nixpkgs.nixlore.dev>
 References: <169410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/50a2ba6b881bfab8d131c21ceb0ef830c520f9d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/c49827bdab89e3175c36747d5e0f6d709e183c2a
 X-GitHub-Login: elken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version primarily fixes incomplete implementation of
-the Offline KSK signing mode in the IXFR and DDNS processing.
-
-https://gitlab.nic.cz/knot/knot-dns/-/tags/v3.1.7
-(cherry picked from commit 2a5a99c5863d73155040c1492874268375aff658)
+(cherry picked from commit dfdab81577d516aa81b50a97f8d0d853fb99a832)
 ---
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/palemoon/default.nix  | 35 +++++++++++--------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index 80939b8df45d..7367c269ab8d 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index 0a0a7f341c06..cce3f39d3c31 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -31,6 +31,8 @@
+ , zip
+ , zlib
+ , withGTK3 ? true, gtk3, gtk2
++, testVersion
++, palemoon
+ }:
+ 
+ # Only specific GCC versions are supported with branding
+@@ -44,12 +46,12 @@ assert with lib.strings; (
  
  stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.1.6";
-+  version = "3.1.7";
+   pname = "palemoon";
+-  version = "29.4.5";
++  version = "29.4.5.1";
  
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "e9ba1305d750dc08fb08687aec7ac55737ca073deaa0b867c884e0c0f2fdb753";
-+    sha256 = "ffb6887e238ce4c7df0cc76bb55a5093465275201ac12156a3390782dc49857b";
+   src = fetchzip {
+     name = "${pname}-${version}";
+     url = "http://archive.palemoon.org/source/${pname}-${version}.source.tar.xz";
+-    sha256 = "sha256-ls4uhfFaiFHkmAVbwwBenm71sNm6Tql2tMpzk9D2b5Y=";
++    sha256 = "sha256-IC7E88dECAz2diVLEEdjMltpNMBhPTlPvbz05BniBMI=";
    };
  
-   outputs = [ "bin" "out" "dev" ];
+   nativeBuildInputs = [
+@@ -194,18 +196,23 @@ stdenv.mkDerivation rec {
+     platforms = [ "i686-linux" "x86_64-linux" ];
+   };
+ 
+-  passthru.updateScript = writeScript "update-${pname}" ''
+-    #!/usr/bin/env nix-shell
+-    #!nix-shell -i bash -p common-updater-scripts curl libxml2
++  passthru = {
++    updateScript = writeScript "update-${pname}" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts curl libxml2
+ 
+-    set -eu -o pipefail
++      set -eu -o pipefail
+ 
+-    # Only release note announcement == finalized release
+-    version="$(
+-      curl -s 'http://www.palemoon.org/releasenotes.shtml' |
+-      xmllint --html --xpath 'html/body/table/tbody/tr/td/h3/text()' - 2>/dev/null | head -n1 |
+-      sed 's/v\(\S*\).*/\1/'
+-    )"
+-    update-source-version ${pname} "$version"
+-  '';
++      # Only release note announcement == finalized release
++      version="$(
++        curl -s 'http://www.palemoon.org/releasenotes.shtml' |
++        xmllint --html --xpath 'html/body/table/tbody/tr/td/h3/text()' - 2>/dev/null | head -n1 |
++        sed 's/v\(\S*\).*/\1/'
++      )"
++      update-source-version ${pname} "$version"
++    '';
++    tests.version = testVersion {
++      package = palemoon;
++    };
++  };
+ }
