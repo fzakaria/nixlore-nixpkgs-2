@@ -1,27 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metal-cli: 0.7.3 -> 0.7.4
-Date: Wed, 20 Apr 2022 15:26:33 +0000
-Message-ID: <169087.rc854273810@nixpkgs.nixlore.dev>
-In-Reply-To: <169087.rc854180478@nixpkgs.nixlore.dev>
-References: <169087@nixpkgs.nixlore.dev> <169087.rc854180478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] richgo: enable tests
+Date: Wed, 20 Apr 2022 15:27:31 +0000
+Message-ID: <169061.c1104066658@nixpkgs.nixlore.dev>
+In-Reply-To: <169061@nixpkgs.nixlore.dev>
+References: <169061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169087#discussion_r854273810
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169061#issuecomment-1104066658
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
-> @@ -2,22 +2,29 @@
-> [...]
->  
-> -  vendorSha256 = "sha256-F8d5i9jvjY11Pv6w0ZXI3jr0Wix++B/w9oRTuJGpQfE=";
-> +  # Tests aren't worth running (Few & irrelevant)
->  
-> -  doCheck = false;
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +      $out/bin/metal --version | grep ${version} > /dev/null
-
-Done
+@ofborg eval
