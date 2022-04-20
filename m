@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libinput: 1.20.0 -> 1.20.1
-Date: Wed, 20 Apr 2022 06:00:42 +0000
-Message-ID: <169399.patch.de41cba76ebf@nixpkgs.nixlore.dev>
-In-Reply-To: <169399@nixpkgs.nixlore.dev>
-References: <169399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatext: 1.161.0 -> 1.162.0
+Date: Wed, 20 Apr 2022 06:03:09 +0000
+Message-ID: <169384.r946626199@nixpkgs.nixlore.dev>
+In-Reply-To: <169384@nixpkgs.nixlore.dev>
+References: <169384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169399/commits/de41cba76ebfe88e1ee3207ebd98a5db7df0c9ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169384#pullrequestreview-946626199
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2022-April/003159.html
+Approved.
 
-Fixes: CVE-2022-1215
----
- pkgs/development/libraries/libinput/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 5c06cd282da5..9cc8395b9c22 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -45,7 +45,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "libinput";
--  version = "1.20.0";
-+  version = "1.20.1";
- 
-   outputs = [ "bin" "out" "dev" ];
- 
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     owner = "libinput";
-     repo = "libinput";
-     rev = version;
--    sha256 = "Ey6ItBIrf1POACp2+6R0B4KxJq5V1HoO+y4j6hZSGAE=";
-+    sha256 = "eujnabUaeNEJC/tPPhwcNS9sqDIorF52RjfqKBotbmc=";
-   };
- 
-   patches = [
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
