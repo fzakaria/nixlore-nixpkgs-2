@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.jaxlib` build failure on x86_64-linux as of `2882f7f1`
-Date: Wed, 20 Apr 2022 08:17:08 +0000
-Message-ID: <169383.closed.1650442628@nixpkgs.nixlore.dev>
-In-Reply-To: <169383@nixpkgs.nixlore.dev>
-References: <169383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.hacl-star-raw: fix aarch64-darwin
+Date: Wed, 20 Apr 2022 08:31:08 +0000
+Message-ID: <169404.merged.1650443468@nixpkgs.nixlore.dev>
+In-Reply-To: <169404@nixpkgs.nixlore.dev>
+References: <169404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169383
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169404
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 3540cc8d16870c2a39f4254152e9be1cb2214473.
