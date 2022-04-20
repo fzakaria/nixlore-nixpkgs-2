@@ -1,19 +1,20 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul: 1.11.5 -> 1.12.0
-Date: Wed, 20 Apr 2022 19:08:04 +0000
-Message-ID: <169467.r947642470@nixpkgs.nixlore.dev>
-In-Reply-To: <169467@nixpkgs.nixlore.dev>
-References: <169467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snes9x: init at 1.61
+Date: Wed, 20 Apr 2022 19:09:06 +0000
+Message-ID: <169366.c1104355694@nixpkgs.nixlore.dev>
+In-Reply-To: <169366@nixpkgs.nixlore.dev>
+References: <169366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169467#pullrequestreview-947642470
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169366#issuecomment-1104355694
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 169366` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog looks good, ofborg shows NixOS VM tests passing.
+  2 packages built:
 
-Reviewed-by: nh2 <nh2@users.noreply.github.com>
+- snes9x
+- snes9x-gtk
