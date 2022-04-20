@@ -1,15 +1,146 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testers.testEqualDerivation: move from build-support/test-equal-derivation.nix
-Date: Wed, 20 Apr 2022 15:30:42 +0000
-Message-ID: <169436.c1104070363@nixpkgs.nixlore.dev>
-In-Reply-To: <169436@nixpkgs.nixlore.dev>
-References: <169436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update
+Date: Wed, 20 Apr 2022 15:33:19 +0000
+Message-ID: <169435.r947369145@nixpkgs.nixlore.dev>
+In-Reply-To: <169435@nixpkgs.nixlore.dev>
+References: <169435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169436#issuecomment-1104070363
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169435#pullrequestreview-947369145
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/169449
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 169435 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  124 packages built:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.Coqtail
+- vimPlugins.FTerm-nvim
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.SpaceVim
+- vimPlugins.aerial-nvim
+- vimPlugins.auto-session
+- vimPlugins.bufferline-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chad
+- vimPlugins.cmp-nvim-ultisnips
+- vimPlugins.coc-lua
+- vimPlugins.coc-nvim
+- vimPlugins.codi-vim
+- vimPlugins.comment-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.coq_nvim
+- vimPlugins.crates-nvim
+- vimPlugins.ctrlp-vim
+- vimPlugins.defx-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.edge
+- vimPlugins.everforest
+- vimPlugins.fern-vim
+- vimPlugins.ferret
+- vimPlugins.fidget-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.gitsigns-nvim
+- vimPlugins.glow-nvim
+- vimPlugins.gruvbox-material
+- vimPlugins.gruvbox-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.kanagawa-nvim
+- vimPlugins.lazygit-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.lir-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lspkind-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.luasnip
+- vimPlugins.material-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.minimap-vim
+- vimPlugins.ncm2-ultisnips
+- vimPlugins.neoformat
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neovim-ayu
+- vimPlugins.nightfox-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-cursorline
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-gps
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ts-rainbow
+- vimPlugins.nvim_context_vt
+- vimPlugins.octo-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.plenary-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.registers-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rose-pine
+- vimPlugins.sonokai
+- vimPlugins.tabline-nvim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-file-browser-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.toggleterm-nvim
+- vimPlugins.tsuquyomi
+- vimPlugins.ultisnips
+- vimPlugins.unicode-vim
+- vimPlugins.urlview-nvim
+- vimPlugins.vim-airline
+- vimPlugins.vim-bufkill
+- vimPlugins.vim-eunuch
+- vimPlugins.vim-extradite
+- vimPlugins.vim-fireplace
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-gitgutter
+- vimPlugins.vim-go
+- vimPlugins.vim-lsp
+- vimPlugins.vim-markdown
+- vimPlugins.vim-matchup
+- vimPlugins.vim-parinfer
+- vimPlugins.vim-polyglot
+- vimPlugins.vim-projectionist
+- vimPlugins.vim-quickrun
+- vimPlugins.vim-rails
+- vimPlugins.vim-salve
+- vimPlugins.vim-sleuth
+- vimPlugins.vim-snippets
+- vimPlugins.vim-tpipeline
+- vimPlugins.vim-unimpaired
+- vimPlugins.vim-vsnip-integ
+- vimPlugins.vim-wakatime
+- vimPlugins.vimspector
+- vimPlugins.vista-vim
+- vimPlugins.wilder-nvim
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
