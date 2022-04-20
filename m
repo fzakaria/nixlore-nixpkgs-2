@@ -1,57 +1,40 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] chromium: 100.0.4896.60 -> 100.0.4896.75
-Date: Wed, 20 Apr 2022 08:05:50 +0000
-Message-ID: <169410.patch.9ac50e37cb9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] busybox: fix CVE-2022-28391
+Date: Wed, 20 Apr 2022 08:05:51 +0000
+Message-ID: <169410.patch.e2279b00afdb@nixpkgs.nixlore.dev>
 In-Reply-To: <169410@nixpkgs.nixlore.dev>
 References: <169410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/9ac50e37cb9f324c4a8af3461c1c186ec5ceb860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/e2279b00afdb69f72d200ab8bb0a2be19c2414a0
 X-GitHub-Login: elken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2022/04/stable-channel-update-for-desktop.html
-
-This update includes 1 security fix.
-
-CVEs:
-CVE-2022-1232
-
-(cherry picked from commit 9687fffa009db7b1732547456e0a1de1bae6996d)
+(cherry picked from commit ac60e92b15adfcb14d65dcfb2265f24bb69e22c0)
 ---
- .../browsers/chromium/upstream-info.json           | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/busybox/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 56a58f6c2751..d87570e94977 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "100.0.4896.60",
--    "sha256": "1p7zggnhsz9gj3zil0nyas4ym5bd94vs0z6mdg7r1l0s0vrsaphf",
--    "sha256bin64": "07wavs9r6ilwx5rzyqvydcjskg6sml5b8m6mw7qzykvhs8bnvfh5",
-+    "version": "100.0.4896.75",
-+    "sha256": "1h60l1g340gvm4lz2lps6dqpvahpzn24hz47y2qvc6mavx9d6ki4",
-+    "sha256bin64": "0nrrkgwcnqg4l8x1nk1rdxnv9xa0c24ync1yls7s9rc34wkk8sc5",
-     "deps": {
-       "gn": {
-         "version": "2022-01-21",
-@@ -12,10 +12,10 @@
-       }
-     },
-     "chromedriver": {
--      "version": "100.0.4896.20",
--      "sha256_linux": "1d3g43s5adn1vs7iv5ccp0f376qvnvf67mhid7kxkysnqv55bxdw",
--      "sha256_darwin": "129vw1ablb6xyr7j30zxkh7n835wi82ksd8c5m11mmdnrmrcdabv",
--      "sha256_darwin_aarch64": "0zgnisvdvcc726q22jn1cyfg41zz1af5l3fy3m81jlfhph2ibbra"
-+      "version": "100.0.4896.60",
-+      "sha256_linux": "0q9ddwhccd0jmzi8jksxlfjavmm913c9bmb4lz1ahxplsnxd8z31",
-+      "sha256_darwin": "0q0ikhf5pkbrqln91fklbbfmqi33nfcjdg5dm7zb66b4alxwwas9",
-+      "sha256_darwin_aarch64": "1vf3s0gq61riqsv85pr6xj0c2afdnv1b2w4gp2bwlfq4ffkfq38y"
-     }
-   },
-   "beta": {
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index b8a017adcf42..529219fd8d62 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -64,6 +64,16 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./busybox-in-store.patch
++    (fetchurl {
++      name = "CVE-2022-28391.patch";
++      url = "https://git.alpinelinux.org/aports/plain/main/busybox/0001-libbb-sockaddr2str-ensure-only-printable-characters-.patch?id=ed92963eb55bbc8d938097b9ccb3e221a94653f4";
++      sha256 = "sha256-yviw1GV+t9tbHbY7YNxEqPi7xEreiXVqbeRyf8c6Awo=";
++    })
++    (fetchurl {
++      name = "CVE-2022-28391.patch";
++      url = "https://git.alpinelinux.org/aports/plain/main/busybox/0002-nslookup-sanitize-all-printed-strings-with-printable.patch?id=ed92963eb55bbc8d938097b9ccb3e221a94653f4";
++      sha256 = "sha256-vl1wPbsHtXY9naajjnTicQ7Uj3N+EQ8pRNnrdsiow+w=";
++    })
+   ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) ./clang-cross.patch;
+ 
+   postPatch = "patchShebangs .";
