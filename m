@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] richgo: enable tests
-Date: Wed, 20 Apr 2022 15:27:31 +0000
-Message-ID: <169061.c1104066658@nixpkgs.nixlore.dev>
-In-Reply-To: <169061@nixpkgs.nixlore.dev>
-References: <169061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: make stage3.{gmp,mpfr,mpc,isl} do what the comment says
+Date: Wed, 20 Apr 2022 15:28:33 +0000
+Message-ID: <169378.r947356121@nixpkgs.nixlore.dev>
+In-Reply-To: <169378@nixpkgs.nixlore.dev>
+References: <169378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169061#issuecomment-1104066658
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169378#pullrequestreview-947356121
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Overall sounds sensible.
