@@ -1,15 +1,30 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Wed, 20 Apr 2022 17:00:08 +0000
-Message-ID: <165484.c1104185316@nixpkgs.nixlore.dev>
-In-Reply-To: <165484@nixpkgs.nixlore.dev>
-References: <165484@nixpkgs.nixlore.dev>
+Date: Wed, 20 Apr 2022 17:12:59 +0000
+Message-ID: <165484.rc854372932@nixpkgs.nixlore.dev>
+In-Reply-To: <165484.patch.319165e4216b@nixpkgs.nixlore.dev>
+References: <165484@nixpkgs.nixlore.dev> <165484.patch.319165e4216b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#issuecomment-1104185316
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r854372932
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 ping
+> diff --git a/pkgs/development/python-modules/codepy/default.nix b/pkgs/development/python-modules/codepy/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "codepy";
+> +  version = "2019.1";
+> +
+> +  src = fetchFromGitHub {
+> +    repo = pname;
+> +    owner = "inducer";
+
+```suggestion
+    owner = "inducer";
+    repo = "codepy";
+```
