@@ -1,15 +1,29 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] richgo: enable tests
-Date: Wed, 20 Apr 2022 14:03:15 +0000
-Message-ID: <169061.r947221265@nixpkgs.nixlore.dev>
-In-Reply-To: <169061@nixpkgs.nixlore.dev>
-References: <169061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metal-cli: 0.7.3 -> 0.7.4
+Date: Wed, 20 Apr 2022 14:06:12 +0000
+Message-ID: <169087.rc854179868@nixpkgs.nixlore.dev>
+In-Reply-To: <169087.patch.e148dfe8b866@nixpkgs.nixlore.dev>
+References: <169087@nixpkgs.nixlore.dev> <169087.patch.e148dfe8b866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169061#pullrequestreview-947221265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169087#discussion_r854179868
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
+> @@ -2,22 +2,29 @@
+> [...]
+> +  subPackages = [ "cmd/metal" ];
+> +
+>    ldflags = [
+>      "-X github.com/equinix/metal-cli/cmd.Version=${version}"
+>    ];
+>  
+> -  vendorSha256 = "sha256-F8d5i9jvjY11Pv6w0ZXI3jr0Wix++B/w9oRTuJGpQfE=";
+> +  # Tests aren't worth running (Few & irrelevant)
+
+Is it few/irrelevant because of subPackages?
+
+If it's few/irrelevant either way then please keep `doCheck = false;`
