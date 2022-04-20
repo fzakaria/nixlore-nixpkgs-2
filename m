@@ -1,27 +1,15 @@
-From: "sledgehammervampire" <sledgehammervampire@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] isabelle: make closer to upstream
-Date: Wed, 20 Apr 2022 10:06:25 +0000
-Message-ID: <157629.rc853961270@nixpkgs.nixlore.dev>
-In-Reply-To: <157629.rc839527520@nixpkgs.nixlore.dev>
-References: <157629@nixpkgs.nixlore.dev> <157629.rc839527520@nixpkgs.nixlore.dev>
+Date: Wed, 20 Apr 2022 10:23:34 +0000
+Message-ID: <157629.c1103771150@nixpkgs.nixlore.dev>
+In-Reply-To: <157629@nixpkgs.nixlore.dev>
+References: <157629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157629#discussion_r853961270
-X-GitHub-Login: sledgehammervampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157629#issuecomment-1103771150
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
-> @@ -1,6 +1,38 @@
-> [...]
-> +      cp libsha1.so $out/lib/libsha1.so
-> +    '';
-> +  };
-> +  ml_home = runCommand "ml-home" { } ''
-> +    mkdir $out
-> +    ln -s ${polyml}/bin/* $out
-> +    ln -s ${polyml}/lib/* $out
-> +    ln -s ${sha1}/lib/* $out
-
-I've amended my PR.
+@SuperSandro2000 is this PR good to go now?
