@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python3Packages.python-vagrant: use pyproject format
-Date: Wed, 20 Apr 2022 01:19:27 +0000
-Message-ID: <169382.patch.a6b4d66b773c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python3Packages.kaldi-active-grammar: propagate six
+Date: Wed, 20 Apr 2022 01:19:28 +0000
+Message-ID: <169382.patch.fe21e62b9a7d@nixpkgs.nixlore.dev>
 In-Reply-To: <169382@nixpkgs.nixlore.dev>
 References: <169382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169382/commits/a6b4d66b773cf040ce5a0980aa11e4457df44548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169382/commits/fe21e62b9a7d6962e734f4ad51e8720230bb6090
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-vagrant/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/kaldi-active-grammar/default.nix            | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/python-vagrant/default.nix b/pkgs/development/python-modules/python-vagrant/default.nix
-index 694df9918e19..9984931e3a98 100644
---- a/pkgs/development/python-modules/python-vagrant/default.nix
-+++ b/pkgs/development/python-modules/python-vagrant/default.nix
-@@ -3,6 +3,7 @@
- buildPythonPackage rec {
-   version = "1.0.0";
-   pname = "python-vagrant";
-+  format = "pyproject";
+diff --git a/pkgs/development/python-modules/kaldi-active-grammar/default.nix b/pkgs/development/python-modules/kaldi-active-grammar/default.nix
+index 46fc619b4cb3..87fb818e7e37 100644
+--- a/pkgs/development/python-modules/kaldi-active-grammar/default.nix
++++ b/pkgs/development/python-modules/kaldi-active-grammar/default.nix
+@@ -5,6 +5,7 @@
+ , cmake
+ , ush
+ , requests
++, six
+ , numpy
+ , cffi
+ , openfst
+@@ -48,7 +49,7 @@ buildPythonPackage rec {
  
-   src = fetchPypi {
-     inherit pname version;
-@@ -12,6 +13,10 @@ buildPythonPackage rec {
-   # The tests try to connect to qemu
-   doCheck = false;
+   buildInputs = [ openfst kaldi ];
+   nativeBuildInputs = [ scikit-build cmake ];
+-  propagatedBuildInputs = [ ush requests numpy cffi ];
++  propagatedBuildInputs = [ ush requests numpy cffi six ];
  
-+  pythonImportsCheck = [
-+    "vagrant"
-+  ];
-+
-   meta = {
-     description = "Python module that provides a thin wrapper around the vagrant command line executable";
-     homepage = "https://github.com/todddeluca/python-vagrant";
+   doCheck = false;  # no tests exist
+ 
