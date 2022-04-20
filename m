@@ -1,56 +1,58 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] cudaPackages: 11_5 -> 11_6, recover from gcc10->gcc11
-Date: Wed, 20 Apr 2022 20:15:22 +0000
-Message-ID: <169484.patch.e8f3e829a750@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] cudaPackages: undo the cudaPackages_11_3 fallback
+Date: Wed, 20 Apr 2022 20:15:23 +0000
+Message-ID: <169484.patch.d5239ed8d0e6@nixpkgs.nixlore.dev>
 In-Reply-To: <169484@nixpkgs.nixlore.dev>
 References: <169484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169484/commits/e8f3e829a750794f42634f4975062177e7c5466f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169484/commits/d5239ed8d0e6197e1123e0e61b99f58f4a0e584b
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-11_5 is not compatible with glibc2.4 which became the default after
-gcc10->gcc11 bump
-11_6 has a fix for glibc2.4 support
-cudaPackages attribute now points at cudaPackages_11_6
+...for cupy and librealsense; this commit is within the process of
+stabilizing after the gcc10->gcc11 bump
 ---
- pkgs/development/compilers/cudatoolkit/versions.toml | 4 ++--
- pkgs/top-level/all-packages.nix                      | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix    | 2 --
+ pkgs/top-level/python-packages.nix | 6 +-----
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/development/compilers/cudatoolkit/versions.toml b/pkgs/development/compilers/cudatoolkit/versions.toml
-index 5628c323d529..adbf3a080cae 100644
---- a/pkgs/development/compilers/cudatoolkit/versions.toml
-+++ b/pkgs/development/compilers/cudatoolkit/versions.toml
-@@ -44,13 +44,13 @@ gcc = "gcc9"
- version = "11.4.2"
- url = "https://developer.download.nvidia.com/compute/cuda/11.4.2/local_installers/cuda_11.4.2_470.57.02_linux.run"
- sha256 = "sha256-u9h8oOkT+DdFSnljZ0c1E83e9VUILk2G7Zo4ZZzIHwo="
--gcc = "gcc11"
-+gcc = "gcc10"
- 
- ["11.5"]
- version = "11.5.0"
- url = "https://developer.download.nvidia.com/compute/cuda/11.5.0/local_installers/cuda_11.5.0_495.29.05_linux.run"
- sha256 = "sha256-rgoWk9lJfPPYHmlIlD43lGNpANtxyY1Y7v2sr38aHkw="
--gcc = "gcc11"
-+gcc = "gcc10" # cuda 11.5 has problems with glibc 2.4 -> keeping gcc10
- 
- ["11.6"]
- version = "11.6.1"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fa8504c48010..dd46e13dbc42 100644
+index dd46e13dbc42..692c0897e288 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4882,7 +4882,7 @@ with pkgs;
-   cudaPackages_11_4 = callPackage ./cuda-packages.nix { cudaVersion = "11.4"; };
-   cudaPackages_11_5 = callPackage ./cuda-packages.nix { cudaVersion = "11.5"; };
-   cudaPackages_11_6 = callPackage ./cuda-packages.nix { cudaVersion = "11.6"; };
--  cudaPackages_11 = cudaPackages_11_5;
-+  cudaPackages_11 = cudaPackages_11_6;
-   cudaPackages = recurseIntoAttrs cudaPackages_11;
+@@ -3582,7 +3582,6 @@ with pkgs;
+   gpu-burn = callPackage ../applications/misc/gpu-burn {
+     # gpu-burn doesn't build on gcc11. CUDA 11.3 is the last version to use
+     # pre-gcc11, in particular gcc9.
+-    cudatoolkit = cudaPackages_11_3.cudatoolkit;
+     stdenv = gcc9Stdenv;
+   };
  
-   # TODO: move to alias
+@@ -23108,7 +23107,6 @@ with pkgs;
+     cudaSupport = true;
+     # librealsenseWithCuda doesn't build on gcc11. CUDA 11.3 is the last version
+     # to use pre-gcc11, in particular gcc9.
+-    cudaPackages = cudaPackages_11_3;
+     stdenv = gcc9Stdenv;
+   };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 489a250ba5e4..4cbede6e070e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1958,11 +1958,7 @@ in {
+ 
+   cufflinks = callPackage ../development/python-modules/cufflinks { };
+ 
+-  cupy = callPackage ../development/python-modules/cupy {
+-    # cupy doesn't build on gcc11. CUDA 11.3 is the last version to use
+-    # pre-gcc11, in particular gcc9.
+-    cudaPackages = pkgs.cudaPackages_11_3;
+-  };
++  cupy = callPackage ../development/python-modules/cupy { };
+ 
+   curio = callPackage ../development/python-modules/curio { };
+ 
