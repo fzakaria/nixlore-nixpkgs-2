@@ -1,15 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Random python fixes
-Date: Wed, 20 Apr 2022 02:08:18 +0000
-Message-ID: <169382.c1103377653@nixpkgs.nixlore.dev>
-In-Reply-To: <169382@nixpkgs.nixlore.dev>
-References: <169382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ooniprobe-cli: init at 3.14.2
+Date: Wed, 20 Apr 2022 02:15:52 +0000
+Message-ID: <169277.c1103385862@nixpkgs.nixlore.dev>
+In-Reply-To: <169277@nixpkgs.nixlore.dev>
+References: <169277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169382#issuecomment-1103377653
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169277#issuecomment-1103385862
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python3Packages.kaldi-active-grammar`'s only dependant is `dragonfly` which doesn't build, patches to fix that [here](https://gist.github.com/ckiee/9421b8159da2e6269414b54d4cec883f).
+@yu-re-ka @Ma27 @sumnerevans You have experience with element-desktop. Could one of you help me with getting ooniprobe-desktop to work?
