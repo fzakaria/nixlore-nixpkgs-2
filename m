@@ -1,29 +1,45 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] richgo: enable tests
-Date: Wed, 20 Apr 2022 19:17:27 +0000
-Message-ID: <169061.rc854476304@nixpkgs.nixlore.dev>
-In-Reply-To: <169061.rc854175550@nixpkgs.nixlore.dev>
-References: <169061@nixpkgs.nixlore.dev> <169061.rc854175550@nixpkgs.nixlore.dev>
+Subject: rpl 1.10: ModuleNotFoundError: No module named 'chardet'
+Date: Wed, 20 Apr 2022 19:18:14 +0000
+Message-ID: <169473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169061#discussion_r854476304
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169473
+X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/richgo/default.nix b/pkgs/development/tools/richgo/default.nix
-> @@ -13,10 +13,12 @@ buildGoModule rec {
-> [...]
->  
-> -  doCheck = false;
-> -
->    subPackages = [ "." ];
->  
-> +  postCheck = ''
-> +    go test -v --race ./...
-> +  '';
+### Describe the bug
 
-OK, awesome.
+The rpl-package broke recently:
+```
+$ rpl
+Traceback (most recent call last):
+  File "/nix/store/6s8s9w0nmbmh8a40ima1w275z7zfchxs-rpl-1.10/bin/.rpl-wrapped", line 30, in <module>
+    from chardet.universaldetector import UniversalDetector
+ModuleNotFoundError: No module named 'chardet'
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. $ nix-env -iA nixos.rpl
+2. $ rpl
 
-Did you double check the output didnt have extra nonsense binaries? Sometimes subpackages is used to avoid extra main.go files being built into binaries e.g. some go utility for updating their docs or something?
+### Notify maintainers
+@teto
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.106, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.336847.e387bb3a4d0"`
+ - channels(user): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169473
