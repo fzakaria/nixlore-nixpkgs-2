@@ -1,15 +1,47 @@
-From: "elken" <elken@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] Merge staging-next-21.11 into staging-21.11
-Date: Wed, 20 Apr 2022 08:05:38 +0000
-Message-ID: <169410.patch.bff137d889cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] element-{desktop,}: 1.10.6 -> 1.10.7
+Date: Wed, 20 Apr 2022 08:05:39 +0000
+Message-ID: <169410.patch.d04685e4cc59@nixpkgs.nixlore.dev>
 In-Reply-To: <169410@nixpkgs.nixlore.dev>
 References: <169410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/bff137d889ccba71c7758be919c8dcea3d62bd95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/d04685e4cc59c1a6e80eccbd6c5ace9f0decf435
 X-GitHub-Login: elken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bff137d889ccba71c7758be919c8dcea3d62bd95 is a merge and has no patch of its own.]
+(cherry picked from commit 72eac4c3d0c59d0b33e1abe7f03576e26a8b1dc3)
+---
+ .../instant-messengers/element/element-desktop-package.json | 2 +-
+ .../networking/instant-messengers/element/pin.json          | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+index 6d3353c2515f..984a9cb501dd 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+@@ -2,7 +2,7 @@
+   "name": "element-desktop",
+   "productName": "Element",
+   "main": "lib/electron-main.js",
+-  "version": "1.10.6",
++  "version": "1.10.7",
+   "description": "A feature-rich client for Matrix.org",
+   "author": "Element",
+   "repository": {
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
+index d1fb0fe1c622..f75dfc66ca90 100644
+--- a/pkgs/applications/networking/instant-messengers/element/pin.json
++++ b/pkgs/applications/networking/instant-messengers/element/pin.json
+@@ -1,6 +1,6 @@
+ {
+-  "version": "1.10.6",
+-  "desktopSrcHash": "TJGYavawLDLbP9Sg7HxIcOkr7hcTfAwk4fyOOEv4KhI=",
++  "version": "1.10.7",
++  "desktopSrcHash": "HkGny9t8dNzVGyyqgr4tABbFZgWV4xqGZt9xH4ejkew=",
+   "desktopYarnHash": "038rqg26dn8chzscck5mlhnw2viy6gr8pjb7zrcmi7ipx9h038a0",
+-  "webHash": "1wax4h5gfcq4giyq1igsix748cngky487kwvf69zb1gz95hjds9r"
++  "webHash": "0gim79a1zpfc56ca5fndp2whmlv9jz1s32z666i268xppn4z53k1"
+ }
