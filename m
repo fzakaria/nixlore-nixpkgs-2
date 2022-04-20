@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/custom-ca: Split
-Date: Wed, 20 Apr 2022 11:21:49 +0000
-Message-ID: <166386.c1103818953@nixpkgs.nixlore.dev>
-In-Reply-To: <166386@nixpkgs.nixlore.dev>
-References: <166386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ipfs: Only set ReadWritePaths when hardened
+Date: Wed, 20 Apr 2022 20:29:24 +0000
+Message-ID: <166340.r947727542@nixpkgs.nixlore.dev>
+In-Reply-To: <166340@nixpkgs.nixlore.dev>
+References: <166340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166386#issuecomment-1103818953
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166340#pullrequestreview-947727542
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping
+Approved.
+
+Test runs as expected, LGTM.
+
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
