@@ -1,10 +1,10 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `python39Packages.dm-tree-unstable-2021-12` build failure on x86_64-linux as of `2882f7f1`
-Date: Wed, 20 Apr 2022 00:12:59 +0000
-Message-ID: <169376@nixpkgs.nixlore.dev>
+Subject: `python39Packages.sentry-sdk` build failure on x86_64-linux as of `2882f7f1`
+Date: Wed, 20 Apr 2022 00:13:42 +0000
+Message-ID: <169377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169377
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,35 +12,34 @@ Content-Transfer-Encoding: 8bit
 
 
 ## Issue description
-Build of `python39Packages.dm-tree-unstable-2021-12` failed on x86_64-linux as of 2882f7f1ad6aee1891f774c7de193c5ca4bffbde. This is currently breaking `python3Packages.flax`.
+Build of `python39Packages.sentry-sdk` failed on x86_64-linux as of 2882f7f1ad6aee1891f774c7de193c5ca4bffbde. This is currently breaking `python3Packages.wandb`.
+
 ```
-error: builder for '/nix/store/ch6jgjnqviqvhysdx0dl924v75733qlj-python3.9-dm-tree-unstable-2021-12-20.drv' failed with exit code 1;
+error: builder for '/nix/store/vmz9ai13bas7bd96644m7fl26n9wwkix-python3.9-sentry-sdk-1.5.8.drv' failed with exit code 1;
        last 10 log lines:
-       >   File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
-       >   File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
-       >   File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
-       >   File "<frozen importlib._bootstrap_external>", line 850, in exec_module
-       >   File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
-       >   File "/nix/store/knkssclwjkw788p10zald4h1ln6pjcpc-python3.9-dm-tree-unstable-2021-12-20/lib/python3.9/site-packages/tree/__init__.py", line 23, in <module>
-       >     from .sequence import _is_attrs
-       >   File "/nix/store/knkssclwjkw788p10zald4h1ln6pjcpc-python3.9-dm-tree-unstable-2021-12-20/lib/python3.9/site-packages/tree/sequence.py", line 19, in <module>
-       >     from tree import _tree
-       > ImportError: /nix/store/knkssclwjkw788p10zald4h1ln6pjcpc-python3.9-dm-tree-unstable-2021-12-20/lib/python3.9/site-packages/tree/_tree.cpython-39-x86_64-linux-gnu.so: undefined symbol: _ZN4absl12lts_2021032416strings_internal9CatPiecesB5cxx11ESt16initializer_listINS0_11string_viewEE
-       For full logs, run 'nix log /nix/store/ch6jgjnqviqvhysdx0dl924v75733qlj-python3.9-dm-tree-unstable-2021-12-20.drv'.
-error (ignored): error: cannot unlink '/tmp/nix-build-aws-sdk-cpp-1.9.150.drv-0/source': Directory not empty
-error: 1 dependencies of derivation '/nix/store/ilzwa6pymqwq1bcw5fpl3c6b71ksf9yw-python3.9-chex-0.1.2.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/hzrpzgy80cywm71hpsn8n4a4gd8ksha5-python3.9-optax-0.1.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/j8xhrj04jkqyd2izzvw7lfxllba66jsl-python3.9-flax-0.4.1.drv' failed to build
+       > ERROR tests/integrations/flask/test_flask.py::test_errors_not_reported_twice[integrations0]
+       > ERROR tests/integrations/flask/test_flask.py::test_errors_not_reported_twice[integrations1]
+       > ERROR tests/integrations/flask/test_flask.py::test_logging - werkzeug.excepti...
+       > ERROR tests/integrations/flask/test_flask.py::test_500 - werkzeug.exceptions....
+       > ERROR tests/integrations/flask/test_flask.py::test_error_in_errorhandler - we...
+       > ERROR tests/integrations/flask/test_flask.py::test_tracing_success - werkzeug...
+       > ERROR tests/integrations/flask/test_flask.py::test_tracing_error - werkzeug.e...
+       > ERROR tests/integrations/flask/test_flask.py::test_class_based_views - werkze...
+       > ERROR tests/integrations/flask/test_flask.py::test_sentry_trace_context - wer...
+       > = 37 failed, 563 passed, 32 skipped, 18 deselected, 2 xfailed, 17 warnings, 38 errors in 85.94s (0:01:25) =
+       For full logs, run 'nix log /nix/store/vmz9ai13bas7bd96644m7fl26n9wwkix-python3.9-sentry-sdk-1.5.8.drv'.
+error: 1 dependencies of derivation '/nix/store/a9qj61agsq4gnrsamsg62bkzy289ps2g-python3.9-wandb-0.12.14.drv' failed to build
 ```
+
 [full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2192859946)
 
-python3Packages.flax maintainers cc: @ndl
-python39Packages.dm-tree-unstable-2021-12 maintainers cc:
+python3Packages.wandb maintainers cc: @samuela
+python39Packages.sentry-sdk maintainers cc: @fabaff @gebner
 Other cc: n/a
 
 ### Steps to reproduce
 1. Checkout nixpkgs at commit 2882f7f1ad6aee1891f774c7de193c5ca4bffbde
-2. Run `nix-build -A python39Packages.dm-tree-unstable-2021-12`
+2. Run `nix-build -A python39Packages.sentry-sdk`
 
 ## Technical details
 ```
@@ -51,10 +50,11 @@ Other cc: n/a
  - version: `nix-env (Nix) 2.8.0`
  - nixpkgs: `/nix/store/r902mrj2iwsjhy8gs6y0rbr9nada0z4z-source`
 ```
+
 ## Misc.
 This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
 - [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2192859946) that created this issue.
-- Internal tag: 3467488229841020264
+- Internal tag: -1137150796892799897
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/169376
+GitHub: https://github.com/NixOS/nixpkgs/issues/169377
