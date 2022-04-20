@@ -1,15 +1,15 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using ZFS on desktop with stock kernel is bad experience
-Date: Wed, 20 Apr 2022 17:19:04 +0000
-Message-ID: <169457.c1104207731@nixpkgs.nixlore.dev>
-In-Reply-To: <169457@nixpkgs.nixlore.dev>
-References: <169457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.28.5 -> 0.29.1
+Date: Wed, 20 Apr 2022 17:21:16 +0000
+Message-ID: <169453.merged.1650475276@nixpkgs.nixlore.dev>
+In-Reply-To: <169453@nixpkgs.nixlore.dev>
+References: <169453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169457#issuecomment-1104207731
-X-GitHub-Login: poelzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169453
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mindavi https://www.linuxtopia.org/online_books/linux_kernel/kernel_configuration/re153.html is the good option
+Merged into master as e37ced150128e1f16fe1f8a88d903d48fa418917.
