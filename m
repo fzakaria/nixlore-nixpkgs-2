@@ -1,42 +1,64 @@
-From: "Artturi" <Artturin@artturin.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] maddy: 0.5.2 -> 0.5.4
-Date: Wed, 20 Apr 2022 08:04:57 +0000
-Message-ID: <169410.patch.500304311f80@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] ocamlPackages.unionFind: init at 20220122
+Date: Wed, 20 Apr 2022 08:04:58 +0000
+Message-ID: <169410.patch.ec4ee3bfa918@nixpkgs.nixlore.dev>
 In-Reply-To: <169410@nixpkgs.nixlore.dev>
 References: <169410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/500304311f80dcdcdad99b8dcb81e340cc05a24c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/ec4ee3bfa918dce7dc31ea30164fd7a727ec02ac
 X-GitHub-Login: elken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 4ed24522f2e13dedb0d08815840c41d46a9623a5)
 ---
- pkgs/servers/maddy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ocaml-modules/unionFind/default.nix       | 24 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/unionFind/default.nix
 
-diff --git a/pkgs/servers/maddy/default.nix b/pkgs/servers/maddy/default.nix
-index 3381b7858beb..a311434183a4 100644
---- a/pkgs/servers/maddy/default.nix
-+++ b/pkgs/servers/maddy/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/ocaml-modules/unionFind/default.nix b/pkgs/development/ocaml-modules/unionFind/default.nix
+new file mode 100644
+index 000000000000..aa1d5e82362b
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/unionFind/default.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchFromGitLab, buildDunePackage }:
++
++buildDunePackage rec {
++  pname = "unionFind";
++  version = "20220122";
++
++  useDune2 = true;
++  minimalOCamlVersion = "4.05";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.inria.fr";
++    owner = "fpottier";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256:0hdh56rbg8vfjd61q09cbmh8l5wmry5ykivg7gsm0v5ckkb3531r";
++  };
++
++  meta = {
++    description = "Implementations of the union-find data structure";
++    license = lib.licenses.lgpl2Only;
++    inherit (src.meta) homepage;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index b80eb3f0e559..e7d90346c54a 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1351,6 +1351,8 @@ let
  
- buildGoModule rec {
-   pname = "maddy";
--  version = "0.5.2";
-+  version = "0.5.4";
+     stdint = callPackage ../development/ocaml-modules/stdint { };
  
-   src = fetchFromGitHub {
-     owner = "foxcpp";
-     repo = "maddy";
-     rev = "v${version}";
--    sha256 = "sha256-b85g8Eu7qWTI+ggMr7JL/2BAVbkXocpsR89P6s6TfMg=";
-+    sha256 = "sha256-FWoPAb/aHaQLxT+UUUoViCmLvauVuAzUyOmRNB8F72U=";
-   };
++    unionFind = callPackage ../development/ocaml-modules/unionFind { };
++
+     unstrctrd = callPackage ../development/ocaml-modules/unstrctrd { };
  
--  vendorSha256 = "sha256-kzSwqT3r6uGxq1GNzCWCn8VoCxmVtiUb23XLCpsPv/c=";
-+  vendorSha256 = "sha256-rcHboPfs2mWg3sgsLmN1IPoppmuDcsx0bQICp6EzYsQ=";
- 
-   ldflags = [ "-s" "-w" "-X github.com/foxcpp/maddy.Version=${version}" ];
- 
+     uucd = callPackage ../development/ocaml-modules/uucd { };
