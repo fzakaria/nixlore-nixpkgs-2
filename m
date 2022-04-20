@@ -1,43 +1,42 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "Lorenz Brun" <lorenz@brun.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-shell: backport unlocking with OSK fix
-Date: Wed, 20 Apr 2022 11:26:00 +0000
-Message-ID: <169429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-shell: backport unlock osk fix
+Date: Wed, 20 Apr 2022 11:26:01 +0000
+Message-ID: <169429.patch.53cda2c8da57@nixpkgs.nixlore.dev>
+In-Reply-To: <169429@nixpkgs.nixlore.dev>
+References: <169429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169429/commits/53cda2c8da57adb8430d59eef911b34593ba504d
 X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This backports
+Backport of
 https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/2263
-as a change in GNOME 42 made logging in with a tablet completely infeasible.
-
-With this backported at least logging in works fine again. The OSK in GNOME is still broken, but that's another issue.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169429
-base-commit: 36bbcc2a4a38e8410431ec7491fbbeaf434c0682
+ pkgs/desktops/gnome/core/gnome-shell/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+index 3b89ceb78172..1bc55e4d60fe 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+@@ -98,6 +98,17 @@ stdenv.mkDerivation rec {
+       sha256 = "14h7ahlxgly0n3sskzq9dhxzbyb04fn80pv74vz1526396676dzl";
+     })
+ 
++    # Fix OSK being non-functional in modals and unlock dialog
++    # https://gitlab.gnome.org/GNOME/gnome-shell/-/issues/5317
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-shell/-/commit/dd569f17e3c8675f9e89f8d1f0e530c574855d81.patch";
++      sha256 = "sha256-ykzX6aoVxCTMnJH6IN2mQfcu8qAh6upFSqQBC02ra1s=";
++    })
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-shell/-/commit/34ed5e61c6070b2b9475e2008869f12f45f183f4.patch";
++      sha256 = "sha256-ykzX6aoVxCTMnJH6IN2mQfcu8qAh6upFSqQBC02ra1s=";
++    })
++
+     # Work around failing fingerprint auth
+     (fetchpatch {
+       url = "https://src.fedoraproject.org/rpms/gnome-shell/raw/9a647c460b651aaec0b8a21f046cc289c1999416/f/0001-gdm-Work-around-failing-fingerprint-auth.patch";
