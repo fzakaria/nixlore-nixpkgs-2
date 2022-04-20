@@ -1,23 +1,17 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "greaka" <greaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: Add layus for autoPatchelfHook
-Date: Wed, 20 Apr 2022 13:42:15 +0000
-Message-ID: <168597.r947184182@nixpkgs.nixlore.dev>
-In-Reply-To: <168597@nixpkgs.nixlore.dev>
-References: <168597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-headless: 1.1.53 -> 1.1.57
+Date: Wed, 20 Apr 2022 15:57:10 +0000
+Message-ID: <168684.c1104101457@nixpkgs.nixlore.dev>
+In-Reply-To: <168684@nixpkgs.nixlore.dev>
+References: <168684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168597#pullrequestreview-947184182
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168684#issuecomment-1104101457
+X-GitHub-Login: greaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@zowoq Fixed in https://github.com/NixOS/nixpkgs/issues/50105#issuecomment-1103813183
-
-Thanks for trusting me with this @aszlig. Will try to do my best not to break everyone's code.
-
-![image](https://user-images.githubusercontent.com/632767/164243881-016416fe-061c-494a-8408-40600445754f.png)
-
-Reviewed-by: layus <layus@users.noreply.github.com>
+@priegger I've seen `factorio-*: 1.1.x -> 1.1.y` in the past.
+I cannot update the commit message though, my git locks up whenever I try. Maybe it's the size of the repository, idk.
+maintainers have rights to edit this branch. Feel free to do so if possible!
