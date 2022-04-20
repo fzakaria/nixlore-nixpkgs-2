@@ -1,15 +1,19 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifont: 14.0.02 -> 14.0.03
-Date: Wed, 20 Apr 2022 08:09:15 +0000
-Message-ID: <169407.merged.1650442155@nixpkgs.nixlore.dev>
-In-Reply-To: <169407@nixpkgs.nixlore.dev>
-References: <169407@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_aws-sdk-cpp:_1.9.150_=E2=86=92_1.9.238?=
+Date: Wed, 20 Apr 2022 08:10:42 +0000
+Message-ID: <169281.rc853851076@nixpkgs.nixlore.dev>
+In-Reply-To: <169281.rc852638855@nixpkgs.nixlore.dev>
+References: <169281@nixpkgs.nixlore.dev> <169281.rc852638855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169407
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169281#discussion_r853851076
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30943ab97bb29bfd55c3972dddddb9cd26bf5591.
+> diff --git a/pkgs/development/libraries/aws-sdk-cpp/gcc11.patch b/pkgs/development/libraries/aws-sdk-cpp/gcc11.patch
+> @@ -0,0 +1,164 @@
+> +diff --git a/aws-cpp-sdk-cloudfront-integration-tests/CloudfrontOperationTest.cpp b/aws-cpp-sdk-cloudfront-integration-tests/CloudfrontOperationTest.cpp
+
+Apparently AWS does in their infinite wisdom... but only in some files!
