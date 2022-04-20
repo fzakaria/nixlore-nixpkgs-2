@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_[staging-21.11]_libinput:_1.19.1_=E2=86=92_1.19?= =?utf-8?q?.4?=
-Date: Wed, 20 Apr 2022 16:46:26 +0000
-Message-ID: <169401.r947468323@nixpkgs.nixlore.dev>
-In-Reply-To: <169401@nixpkgs.nixlore.dev>
-References: <169401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform.mkProvider: include rev in src
+Date: Wed, 20 Apr 2022 16:46:55 +0000
+Message-ID: <169459.c1104166672@nixpkgs.nixlore.dev>
+In-Reply-To: <169459@nixpkgs.nixlore.dev>
+References: <169459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169401#pullrequestreview-947468323
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169459#issuecomment-1104166672
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+rev should be always a sane value due to semantic versioning.
