@@ -1,501 +1,77 @@
-From: "StridBot" <StridBot@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.janeStreet: 0.14 -> 0.15
-Date: Wed, 20 Apr 2022 07:02:59 +0000
-Message-ID: <166033.c1103541065@nixpkgs.nixlore.dev>
-In-Reply-To: <166033@nixpkgs.nixlore.dev>
-References: <166033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: 2.6.6 -> 2.7.1
+Date: Wed, 20 Apr 2022 10:47:13 +0000
+Message-ID: <166010.c1103791012@nixpkgs.nixlore.dev>
+In-Reply-To: <166010@nixpkgs.nixlore.dev>
+References: <166010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166033#issuecomment-1103541065
-X-GitHub-Login: StridBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166010#issuecomment-1103791012
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166033` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks! I would also like to see this merged before 22.05 feature freeze. Today I got around to testing on darwin again.
 
-  3 packages marked as broken and skipped:
+I finally managed to build it on darwin by doing the following:
 
-- ocamlPackages.reason-native.qcheck-rely
-- ocamlPackages.torch
-- ocamlPackages.wodan-irmin
+- Enabling YubiKey for linux only as on darwin the issues that I described in an earlier reply persist
+I'm not sure if it could be merged like this, since removing YubiKey support for darwin users might not be welcomed.
+- Adding support for Touch ID again as it caused the build to fail
+While the flag `WITH_XC_TOUCHID` has been removed with the new release of KeepassXC as described above, we still have to include `darwin.apple_sdk.frameworks.LocalAuthentication` on darwin.
 
-  477 packages built:
+- Disabling `testautotype` as it failed with the following:
 
-- acgtk
-- beluga
-- comby
-- dune-release
-- eff
-- flitter
-- flow
-- framac
-- fstar
-- haxe
-- haxePackages.hxcpp
-- haxePackages.hxcs
-- haxePackages.hxjava
-- haxePackages.hxnodejs_4
-- jackline
-- libbap
-- ligo
-- liquidsoap
-- ocaml-crunch
-- ocamlPackages.abstract_algebra
-- ocamlPackages.accessor
-- ocamlPackages.accessor_async
-- ocamlPackages.accessor_base
-- ocamlPackages.accessor_core
-- ocamlPackages.alcotest-lwt
-- ocamlPackages.alcotest-mirage
-- ocamlPackages.angstrom
-- ocamlPackages.angstrom-async
-- ocamlPackages.angstrom-lwt-unix
-- ocamlPackages.angstrom-unix
-- ocamlPackages.arp
-- ocamlPackages.asn1-combinators
-- ocamlPackages.async
-- ocamlPackages.async_extra
-- ocamlPackages.async_find
-- ocamlPackages.async_inotify
-- ocamlPackages.async_interactive
-- ocamlPackages.async_js
-- ocamlPackages.async_kernel
-- ocamlPackages.async_rpc_kernel
-- ocamlPackages.async_rpc_websocket
-- ocamlPackages.async_sendfile
-- ocamlPackages.async_shell
-- ocamlPackages.async_smtp
-- ocamlPackages.async_ssl
-- ocamlPackages.async_unix
-- ocamlPackages.async_websocket
-- ocamlPackages.awa
-- ocamlPackages.awa-lwt
-- ocamlPackages.awa-mirage
-- ocamlPackages.bap
-- ocamlPackages.base
-- ocamlPackages.base64
-- ocamlPackages.base_bigstring
-- ocamlPackages.base_quickcheck
-- ocamlPackages.bigarray-overlap
-- ocamlPackages.bignum
-- ocamlPackages.bin_prot
-- ocamlPackages.biocaml
-- ocamlPackages.bisect_ppx
-- ocamlPackages.bistro
-- ocamlPackages.bls12-381-unix
-- ocamlPackages.bonsai
-- ocamlPackages.bos
-- ocamlPackages.brisk-reconciler
-- ocamlPackages.ca-certs
-- ocamlPackages.ca-certs-nss
-- ocamlPackages.camlimages
-- ocamlPackages.caqti
-- ocamlPackages.caqti-async
-- ocamlPackages.caqti-driver-mariadb
-- ocamlPackages.caqti-driver-postgresql
-- ocamlPackages.caqti-driver-sqlite3
-- ocamlPackages.caqti-dynload
-- ocamlPackages.caqti-lwt
-- ocamlPackages.caqti-type-calendar
-- ocamlPackages.carton
-- ocamlPackages.carton-git
-- ocamlPackages.carton-lwt
-- ocamlPackages.cfstream
-- ocamlPackages.checkseum
-- ocamlPackages.cinaps
-- ocamlPackages.cohttp
-- ocamlPackages.cohttp-async
-- ocamlPackages.cohttp-lwt
-- ocamlPackages.cohttp-lwt-unix
-- ocamlPackages.cohttp-mirage
-- ocamlPackages.cohttp_async_websocket
-- ocamlPackages.conduit
-- ocamlPackages.conduit-async
-- ocamlPackages.conduit-lwt
-- ocamlPackages.conduit-lwt-unix
-- ocamlPackages.conduit-mirage
-- ocamlPackages.containers
-- ocamlPackages.containers-data
-- ocamlPackages.cooltt
-- ocamlPackages.core
-- ocamlPackages.core_bench
-- ocamlPackages.core_extended
-- ocamlPackages.core_kernel
-- ocamlPackages.core_unix
-- ocamlPackages.cow
-- ocamlPackages.crunch
-- ocamlPackages.cstruct-async
-- ocamlPackages.cstruct-sexp
-- ocamlPackages.csvfields
-- ocamlPackages.curly
-- ocamlPackages.dap
-- ocamlPackages.data-encoding
-- ocamlPackages.dbf
-- ocamlPackages.decompress
-- ocamlPackages.delimited_parsing
-- ocamlPackages.digestif
-- ocamlPackages.dns
-- ocamlPackages.dns-certify
-- ocamlPackages.dns-cli
-- ocamlPackages.dns-client
-- ocamlPackages.dns-mirage
-- ocamlPackages.dns-resolver
-- ocamlPackages.dns-server
-- ocamlPackages.dns-stub
-- ocamlPackages.dns-tsig
-- ocamlPackages.dose3
-- ocamlPackages.ecaml
-- ocamlPackages.eliom
-- ocamlPackages.email_message
-- ocamlPackages.emile
-- ocamlPackages.encore
-- ocamlPackages.erm_xmpp
-- ocamlPackages.ethernet
-- ocamlPackages.expect_test_helpers_async
-- ocamlPackages.expect_test_helpers_core
-- ocamlPackages.ezjsonm
-- ocamlPackages.ezresto
-- ocamlPackages.ezresto-directory
-- ocamlPackages.faraday-async
-- ocamlPackages.fieldslib
-- ocamlPackages.functoria
-- ocamlPackages.functoria-runtime
-- ocamlPackages.fuzzy_match
-- ocamlPackages.gen_js_api
-- ocamlPackages.git
-- ocamlPackages.git-cohttp
-- ocamlPackages.git-cohttp-unix
-- ocamlPackages.git-paf
-- ocamlPackages.git-unix
-- ocamlPackages.graphql-cohttp
-- ocamlPackages.graphql_ppx
-- ocamlPackages.h2
-- ocamlPackages.hack_parallel
-- ocamlPackages.hacl_x25519
-- ocamlPackages.higher_kinded
-- ocamlPackages.higlo
-- ocamlPackages.hpack
-- ocamlPackages.httpaf
-- ocamlPackages.imagelib
-- ocamlPackages.incr_dom
-- ocamlPackages.incr_map
-- ocamlPackages.incr_select
-- ocamlPackages.incremental
-- ocamlPackages.index
-- ocamlPackages.int_repr
-- ocamlPackages.ipaddr
-- ocamlPackages.ipaddr-cstruct
-- ocamlPackages.ipaddr-sexp
-- ocamlPackages.iri
-- ocamlPackages.irmin
-- ocamlPackages.irmin-chunk
-- ocamlPackages.irmin-containers
-- ocamlPackages.irmin-fs
-- ocamlPackages.irmin-git
-- ocamlPackages.irmin-graphql
-- ocamlPackages.irmin-http
-- ocamlPackages.irmin-layers
-- ocamlPackages.irmin-mirage
-- ocamlPackages.irmin-mirage-git
-- ocamlPackages.irmin-mirage-graphql
-- ocamlPackages.irmin-pack
-- ocamlPackages.irmin-test
-- ocamlPackages.irmin-unix
-- ocamlPackages.irmin-watcher
-- ocamlPackages.iter
-- ocamlPackages.jane-street-headers
-- ocamlPackages.jingoo
-- ocamlPackages.js_of_ocaml
-- ocamlPackages.js_of_ocaml-compiler
-- ocamlPackages.js_of_ocaml-lwt
-- ocamlPackages.js_of_ocaml-ppx
-- ocamlPackages.js_of_ocaml-ppx_deriving_json
-- ocamlPackages.js_of_ocaml-tyxml
-- ocamlPackages.json-data-encoding
-- ocamlPackages.json-data-encoding-bson
-- ocamlPackages.jsonaf
-- ocamlPackages.jst-config
-- ocamlPackages.junit
-- ocamlPackages.junit_alcotest
-- ocamlPackages.junit_ounit
-- ocamlPackages.jwto
-- ocamlPackages.lens
-- ocamlPackages.letsencrypt
-- ocamlPackages.letsencrypt-app
-- ocamlPackages.letsencrypt-dns
-- ocamlPackages.logs
-- ocamlPackages.lsp
-- ocamlPackages.lwt-exit
-- ocamlPackages.lwt_ppx
-- ocamlPackages.macaddr
-- ocamlPackages.macaddr-cstruct
-- ocamlPackages.macaddr-sexp
-- ocamlPackages.macaque
-- ocamlPackages.mdx
-- ocamlPackages.metrics-lwt
-- ocamlPackages.metrics-mirage
-- ocamlPackages.metrics-unix
-- ocamlPackages.mimic
-- ocamlPackages.mirage
-- ocamlPackages.mirage-block-combinators
-- ocamlPackages.mirage-block-ramdisk
-- ocamlPackages.mirage-block-unix
-- ocamlPackages.mirage-bootvar-xen
-- ocamlPackages.mirage-channel
-- ocamlPackages.mirage-crypto-ec
-- ocamlPackages.mirage-crypto-pk
-- ocamlPackages.mirage-crypto-rng
-- ocamlPackages.mirage-crypto-rng-async
-- ocamlPackages.mirage-crypto-rng-mirage
-- ocamlPackages.mirage-flow-combinators
-- ocamlPackages.mirage-flow-unix
-- ocamlPackages.mirage-logs
-- ocamlPackages.mirage-nat
-- ocamlPackages.mirage-net
-- ocamlPackages.mirage-net-xen
-- ocamlPackages.mirage-profile
-- ocamlPackages.mirage-protocols
-- ocamlPackages.mirage-runtime
-- ocamlPackages.mirage-stack
-- ocamlPackages.mirage-types
-- ocamlPackages.mirage-types-lwt
-- ocamlPackages.mirage-unix
-- ocamlPackages.mirage-vnetif
-- ocamlPackages.mirage-xen
-- ocamlPackages.mrmime
-- ocamlPackages.mtime
-- ocamlPackages.mustache
-- ocamlPackages.netchannel
-- ocamlPackages.nocrypto
-- ocamlPackages.noise
-- ocamlPackages.ocaml-compiler-libs
-- ocamlPackages.ocaml-embed-file
-- ocamlPackages.ocaml-lsp
-- ocamlPackages.ocaml-monadic
-- ocamlPackages.ocaml-print-intf
-- ocamlPackages.ocaml-r
-- ocamlPackages.ocaml_intrinsics
-- ocamlPackages.ocamlformat-rpc-lib
-- ocamlPackages.ocf_ppx
-- ocamlPackages.ocplib-json-typed
-- ocamlPackages.ocplib-json-typed-browser
-- ocamlPackages.ocplib-json-typed-bson
-- ocamlPackages.ocsigen-start
-- ocamlPackages.ocsigen-toolkit
-- ocamlPackages.ocsigen_server
-- ocamlPackages.ocsipersist
-- ocamlPackages.ocsipersist-lib
-- ocamlPackages.ocsipersist-pgsql
-- ocamlPackages.ocsipersist-sqlite
-- ocamlPackages.odoc
-- ocamlPackages.opium
-- ocamlPackages.opium_kernel
-- ocamlPackages.otr
-- ocamlPackages.owl
-- ocamlPackages.paf
-- ocamlPackages.paf-cohttp
-- ocamlPackages.paf-le
-- ocamlPackages.parsexp
-- ocamlPackages.patience_diff
-- ocamlPackages.pcap-format
-- ocamlPackages.pgocaml
-- ocamlPackages.pgocaml_ppx
-- ocamlPackages.phylogenetics
-- ocamlPackages.piaf
-- ocamlPackages.piqi
-- ocamlPackages.piqi-ocaml
-- ocamlPackages.posixat
-- ocamlPackages.pp
-- ocamlPackages.ppx_accessor
-- ocamlPackages.ppx_assert
-- ocamlPackages.ppx_bap
-- ocamlPackages.ppx_base
-- ocamlPackages.ppx_bench
-- ocamlPackages.ppx_bin_prot
-- ocamlPackages.ppx_bitstring
-- ocamlPackages.ppx_blob
-- ocamlPackages.ppx_cold
-- ocamlPackages.ppx_compare
-- ocamlPackages.ppx_css
-- ocamlPackages.ppx_cstruct
-- ocamlPackages.ppx_cstubs
-- ocamlPackages.ppx_custom_printf
-- ocamlPackages.ppx_deriving
-- ocamlPackages.ppx_deriving_cmdliner
-- ocamlPackages.ppx_deriving_protobuf
-- ocamlPackages.ppx_deriving_rpc
-- ocamlPackages.ppx_deriving_yaml
-- ocamlPackages.ppx_deriving_yojson
-- ocamlPackages.ppx_disable_unused_warnings
-- ocamlPackages.ppx_enumerate
-- ocamlPackages.ppx_expect
-- ocamlPackages.ppx_fields_conv
-- ocamlPackages.ppx_fixed_literal
-- ocamlPackages.ppx_gen_rec
-- ocamlPackages.ppx_hash
-- ocamlPackages.ppx_here
-- ocamlPackages.ppx_ignore_instrumentation
-- ocamlPackages.ppx_import
-- ocamlPackages.ppx_inline_test
-- ocamlPackages.ppx_irmin
-- ocamlPackages.ppx_jane
-- ocamlPackages.ppx_js_style
-- ocamlPackages.ppx_let
-- ocamlPackages.ppx_log
-- ocamlPackages.ppx_module_timer
-- ocamlPackages.ppx_optcomp
-- ocamlPackages.ppx_optional
-- ocamlPackages.ppx_pattern_bind
-- ocamlPackages.ppx_pipebang
-- ocamlPackages.ppx_python
-- ocamlPackages.ppx_repr
-- ocamlPackages.ppx_sexp_conv
-- ocamlPackages.ppx_sexp_message
-- ocamlPackages.ppx_sexp_value
-- ocamlPackages.ppx_stable
-- ocamlPackages.ppx_string
-- ocamlPackages.ppx_typed_fields
-- ocamlPackages.ppx_typerep_conv
-- ocamlPackages.ppx_variants_conv
-- ocamlPackages.ppxlib
-- ocamlPackages.prettym
-- ocamlPackages.printbox
-- ocamlPackages.printbox-text
-- ocamlPackages.profunctor
-- ocamlPackages.progress
-- ocamlPackages.protocol_version_header
-- ocamlPackages.ptime
-- ocamlPackages.pythonlib
-- ocamlPackages.re2
-- ocamlPackages.re2_stable
-- ocamlPackages.reason
-- ocamlPackages.reason-native.console
-- ocamlPackages.reason-native.dir
-- ocamlPackages.reason-native.file-context-printer
-- ocamlPackages.reason-native.fp
-- ocamlPackages.reason-native.pastel
-- ocamlPackages.reason-native.pastel-console
-- ocamlPackages.reason-native.refmterr
-- ocamlPackages.reason-native.rely
-- ocamlPackages.reason-native.rely-junit-reporter
-- ocamlPackages.rebez
-- ocamlPackages.record_builder
-- ocamlPackages.repr
-- ocamlPackages.resource_cache
-- ocamlPackages.resto
-- ocamlPackages.resto-acl
-- ocamlPackages.resto-cohttp
-- ocamlPackages.resto-cohttp-client
-- ocamlPackages.resto-cohttp-self-serving-client
-- ocamlPackages.resto-cohttp-server
-- ocamlPackages.resto-directory
-- ocamlPackages.resto-json
-- ocamlPackages.rosetta
-- ocamlPackages.rpclib
-- ocamlPackages.rpclib-lwt
-- ocamlPackages.secp256k1
-- ocamlPackages.sedlex_2
-- ocamlPackages.sexp
-- ocamlPackages.sexp_diff
-- ocamlPackages.sexp_macro
-- ocamlPackages.sexp_pretty
-- ocamlPackages.sexp_select
-- ocamlPackages.sexplib
-- ocamlPackages.sexplib0
-- ocamlPackages.shared-memory-ring
-- ocamlPackages.shared-memory-ring-lwt
-- ocamlPackages.shell
-- ocamlPackages.shexp
-- ocamlPackages.spawn
-- ocamlPackages.splay_tree
-- ocamlPackages.splittable_random
-- ocamlPackages.stdio
-- ocamlPackages.syslog-message
-- ocamlPackages.tar
-- ocamlPackages.tar-unix
-- ocamlPackages.tcpip
-- ocamlPackages.textutils
-- ocamlPackages.textutils_kernel
-- ocamlPackages.tezos-base
-- ocamlPackages.tezos-base-test-helpers
-- ocamlPackages.tezos-clic
-- ocamlPackages.tezos-client-base
-- ocamlPackages.tezos-context
-- ocamlPackages.tezos-crypto
-- ocamlPackages.tezos-error-monad
-- ocamlPackages.tezos-event-logging
-- ocamlPackages.tezos-event-logging-test-helpers
-- ocamlPackages.tezos-lwt-result-stdlib
-- ocamlPackages.tezos-micheline
-- ocamlPackages.tezos-mockup-proxy
-- ocamlPackages.tezos-mockup-registration
-- ocamlPackages.tezos-p2p
-- ocamlPackages.tezos-p2p-services
-- ocamlPackages.tezos-protocol-environment
-- ocamlPackages.tezos-protocol-environment-sigs
-- ocamlPackages.tezos-protocol-environment-structs
-- ocamlPackages.tezos-proxy
-- ocamlPackages.tezos-requester
-- ocamlPackages.tezos-rpc
-- ocamlPackages.tezos-rpc-http
-- ocamlPackages.tezos-rpc-http-client
-- ocamlPackages.tezos-rpc-http-client-unix
-- ocamlPackages.tezos-sapling
-- ocamlPackages.tezos-shell-context
-- ocamlPackages.tezos-shell-services
-- ocamlPackages.tezos-shell-services-test-helpers
-- ocamlPackages.tezos-signer-backends
-- ocamlPackages.tezos-signer-services
-- ocamlPackages.tezos-stdlib
-- ocamlPackages.tezos-stdlib-unix
-- ocamlPackages.tezos-test-helpers
-- ocamlPackages.tezos-version
-- ocamlPackages.tezos-workers
-- ocamlPackages.time_now
-- ocamlPackages.timezone
-- ocamlPackages.tls
-- ocamlPackages.tls-async
-- ocamlPackages.tls-mirage
-- ocamlPackages.topological_sort
-- ocamlPackages.tsort
-- ocamlPackages.tuntap
-- ocamlPackages.typerep
-- ocamlPackages.unstrctrd
-- ocamlPackages.uri
-- ocamlPackages.uri-sexp
-- ocamlPackages.uuuu
-- ocamlPackages.variantslib
-- ocamlPackages.vcaml
-- ocamlPackages.vchan
-- ocamlPackages.vg
-- ocamlPackages.virtual_dom
-- ocamlPackages.visitors
-- ocamlPackages.wayland
-- ocamlPackages.webbrowser
-- ocamlPackages.webmachine
-- ocamlPackages.wodan
-- ocamlPackages.wodan-unix
-- ocamlPackages.x509
-- ocamlPackages.xenstore
-- ocamlPackages.xenstore-tool
-- ocamlPackages.xenstore_transport
-- ocamlPackages.xtmpl
-- ocamlPackages.xtmpl_ppx
-- ocamlPackages.yaml
-- ocamlPackages.yaml-sexp
-- ocamlPackages.zarith_stubs_js
-- ocamlPackages.zstandard
-- ocamlformat (ocamlformat_0_20_1)
-- ocamlformat_0_17_0
-- ocamlformat_0_18_0
-- ocamlformat_0_19_0
-- ocamlformat_0_20_0
-- patdiff
-- python310Packages.bap
-- python39Packages.bap
-- satysfi
-- soupault
-- stog
-- wayland-proxy-virtwl
-- why3
+Click to expand failing tests
+```make
+25/37 Test #18: testautotype .....................Subprocess aborted***Exception:   3.59 sec
+********* Start testing of TestAutoType *********
+Config: Using QtTest library 5.14.2, Qt 5.14.2 (x86_64-little_endian-lp64 shared(dynamic) release build; by Clang 11.1.0 )
+PASS   : TestAutoType::initTestCase()
+PASS   : TestAutoType::testInternal()
+QFATAL : TestAutoType::testSingleAutoType() QWidget: Cannot create a QWidget without QApplication
+FAIL!  : TestAutoType::testSingleAutoType() Received a fatal error.
+   Loc: [Unknown file(0)]
+Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 1733ms
+********* Finished testing of TestAutoType *********
+
+      Start 37: testbrowser
+26/37 Test #28: testbase32 .......................   Passed    1.59 sec
+27/37 Test #29: testcsvparser ....................   Passed    1.53 sec
+28/37 Test #30: testrandomgenerator ..............   Passed    1.32 sec
+29/37 Test #31: testentrysearcher ................   Passed    1.46 sec
+30/37 Test #32: testcsvexporter ..................   Passed    1.54 sec
+31/37 Test #33: testsharing ......................   Passed    1.58 sec
+32/37 Test #35: testtools ........................   Passed    1.60 sec
+33/37 Test #36: testconfig .......................   Passed    1.62 sec
+34/37 Test #37: testbrowser ......................   Passed    1.76 sec
+35/37 Test #34: testdatabase .....................   Passed    2.16 sec
+36/37 Test  #4: testkdbx4 ........................   Passed    8.13 sec
+37/37 Test #12: testmodified .....................   Passed   10.82 sec
+
+97% tests passed, 1 tests failed out of 37
+
+Total Test time (real) =  10.85 sec
+
+The following tests FAILED:
+         18 - testautotype (Subprocess aborted)
+Errors while running CTest
+make: *** [Makefile:91: test] Error 8
+error: builder for '/nix/store/b8kh02ym280xqpyz13spbl1mhvrp987l-keepassxc-2.7.1.drv' failed with exit code 2;
+       last 10 log lines:
+       > 37/37 Test #12: testmodified .....................   Passed   10.82 sec
+       >
+       > 97% tests passed, 1 tests failed out of 37
+       >
+       > Total Test time (real) =  10.85 sec
+       >
+       > The following tests FAILED:
+       >       18 - testautotype (Subprocess aborted)
+       > Errors while running CTest
+       > make: *** [Makefile:91: test] Error 8
+       For full logs, run 'nix log /nix/store/b8kh02ym280xqpyz13spbl1mhvrp987l-keepassxc-2.7.1.drv'.
+```
+Also I believe that `DWITH_XC_AUTOTYPE` can be removed, since it defaults to `ON` anyways, right?
+
+You can take a look at the changes on [my branch](https://github.com/totoroot/nixpkgs/tree/update/keepassxc-2.7.1).
