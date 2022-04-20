@@ -1,21 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dotnet license
-Date: Wed, 20 Apr 2022 15:42:45 +0000
-Message-ID: <169427.c1104083236@nixpkgs.nixlore.dev>
-In-Reply-To: <169427@nixpkgs.nixlore.dev>
-References: <169427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Pgadmin update 6.8, fix build breakage on master
+Date: Wed, 20 Apr 2022 15:45:17 +0000
+Message-ID: <169370.c1104086110@nixpkgs.nixlore.dev>
+In-Reply-To: <169370@nixpkgs.nixlore.dev>
+References: <169370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169427#issuecomment-1104083236
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169370#issuecomment-1104086110
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-under "ii.     Distribution Requirements. For any Distributable Code you distribute, you must"
+Yes. It builds. But it doesn't start and the tests in nixos fail.
 
-> require distributors and external end users to agree to terms that protect it at least as much as this agreement; and indemnify, defend, and hold harmless Microsoft from any claims, including attorneys’ fees, related to the distribution or use of your applications, except to the extent that any claim is based solely on the unmodified Distributable Code.
-
-is pretty scary
-
-how does it compare to other EULAs like minecraft etc?
+Due to the nature of the tests, they cannot be included as tests in the main package..
