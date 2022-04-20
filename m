@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1: 1.20.0 -> 1.20.1
-Date: Wed, 20 Apr 2022 13:59:30 +0000
-Message-ID: <167983.merged.1650463170@nixpkgs.nixlore.dev>
-In-Reply-To: <167983@nixpkgs.nixlore.dev>
-References: <167983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] haskellPackages: update stackage and hackage
+Date: Wed, 20 Apr 2022 15:35:28 +0000
+Message-ID: <168049.c1104075511@nixpkgs.nixlore.dev>
+In-Reply-To: <168049@nixpkgs.nixlore.dev>
+References: <168049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167983
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168049#issuecomment-1104075511
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6caacbbbb69912fb21021c6fd670963c0d960f18.
+@cdepillabout `jl` and `hasura-graphql-engine` can be marked as broken, as they have been known to be for multiple weeks now.
+
+`hedgewars` should be kept as is in my opinion, since that was caused by a staging regression.
