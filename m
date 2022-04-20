@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/strings: optimise hasInfix function
-Date: Wed, 20 Apr 2022 20:49:41 +0000
-Message-ID: <168175.c1104443562@nixpkgs.nixlore.dev>
-In-Reply-To: <168175@nixpkgs.nixlore.dev>
-References: <168175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.{nbclient: 0.5.11 -> 0.6.2, nbconvert: 6.4.2 -> 6.5.0, bleach: 4.1.0 -> 5.0.0}
+Date: Wed, 20 Apr 2022 21:04:19 +0000
+Message-ID: <168473.c1104454405@nixpkgs.nixlore.dev>
+In-Reply-To: <168473@nixpkgs.nixlore.dev>
+References: <168473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168175#issuecomment-1104443562
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168473#issuecomment-1104454405
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, how do we proceed here? Either approach seems worthwhile and better than what we currently have, but personally, I don't feel qualified to approve or disapprove of a specific implementation.
+(merge conflict)
