@@ -1,49 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/5]_[staging-21.11]_libinput:_1.19.1_=E2=86=92_1.19.4?=
-Date: Wed, 20 Apr 2022 06:36:29 +0000
-Message-ID: <169401@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/5]_libinput:_1.19.1_=E2=86=92_1.19.3?=
+Date: Wed, 20 Apr 2022 06:36:30 +0000
+Message-ID: <169401.patch.bf4f4e37f5af@nixpkgs.nixlore.dev>
+In-Reply-To: <169401@nixpkgs.nixlore.dev>
+References: <169401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169401/commits/bf4f4e37f5aff6f4e0356252cbffcfa89d803d06
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backport of #150019 plus 1.19.3 -> 1.19.4 update, fixes CVE-2022-1215
-
-https://gitlab.freedesktop.org/libinput/libinput/-/compare/1.19.3...1.19.4
-https://lists.x.org/archives/wayland-devel/2022-April/042161.html
-
-See https://github.com/NixOS/nixpkgs/pull/169399 for nixos-unstable
-
-(Feel free to force push or close this PR if I am not responding in time)
-
-###### Things done
-
-- [x] [Run the sway test using ofborg](https://github.com/NixOS/nixpkgs/runs/6090517402)
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://lists.x.org/archives/wayland-devel/2021-October/042003.html
+https://lists.x.org/archives/wayland-devel/2021-December/042068.html
+(cherry picked from commit 58fb597c43a9bfd4f128ed640cb9c46f232105e8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169401
-base-commit: 679f48a0dece1028532b39900e8ac01b30bbdf5e
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index 54843486e137..924237d58fbe 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -23,11 +23,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "libinput";
+-  version = "1.19.1";
++  version = "1.19.3";
+ 
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/libinput/libinput-${version}.tar.xz";
+-    sha256 = "sha256-C9z1sXg7c3hUt68coi32e8Nqb+fJz6cfAekUn5IgRG0=";
++    sha256 = "sha256-PK54zN4Z19Dzh+WLxzTU0Xq19kJvVKnotyjJCxe6oGg=";
+   };
+ 
+   outputs = [ "bin" "out" "dev" ];
