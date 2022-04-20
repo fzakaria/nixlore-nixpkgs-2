@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audible-cli: Init at 0.1.3
-Date: Wed, 20 Apr 2022 05:51:29 +0000
-Message-ID: <168124.c1103497321@nixpkgs.nixlore.dev>
-In-Reply-To: <168124@nixpkgs.nixlore.dev>
-References: <168124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luajit: 2.0.5-2021-10-02, 2.1.0-2021-10-27 -> 2.0.5-2022-03-13, 2.1.0-2022-04-05
+Date: Wed, 20 Apr 2022 07:36:20 +0000
+Message-ID: <168450.merged.1650440180@nixpkgs.nixlore.dev>
+In-Reply-To: <168450@nixpkgs.nixlore.dev>
+References: <168450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168124#issuecomment-1103497321
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168450
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer can this be merged?
+Merged into master as 9c6d3daf9dc844aab555de45b4cc85e65093ea6f.
