@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.influxdb-client: 1.27.0 -> 1.28.0
-Date: Wed, 20 Apr 2022 12:05:05 +0000
-Message-ID: <169433.patch.9ca816ccfdb1@nixpkgs.nixlore.dev>
-In-Reply-To: <169433@nixpkgs.nixlore.dev>
-References: <169433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flask-security-too: 4.1.3 -> 4.1.4
+Date: Wed, 20 Apr 2022 12:08:12 +0000
+Message-ID: <169434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169433/commits/9ca816ccfdb1b93bf87ad296516fe4b52309b743
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169434
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/influxdb-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/influxdb-client/default.nix b/pkgs/development/python-modules/influxdb-client/default.nix
-index 226d43b2bc4c..6c94eeb1d1fa 100644
---- a/pkgs/development/python-modules/influxdb-client/default.nix
-+++ b/pkgs/development/python-modules/influxdb-client/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "influxdb-client";
--  version = "1.27.0";
-+  version = "1.28.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -22,8 +22,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "influxdata";
-     repo = "influxdb-client-python";
--    rev = "v${version}";
--    hash = "sha256-M0Ob3HjIhlYSIWXGM54NXiEMSCmZzNLLNsCRyxAcjMc=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-+ofOJEOsQHYi6lYucvPCVztb8k/lFIveAu7NKMqOOew=";
-   };
- 
-   propagatedBuildInputs = [
+Update to newest version.
+
+This is a [patch release](https://flask-security-too.readthedocs.io/en/stable/changelog.html#version-4-1-4) which makes the removal of the disabledTests possible.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+nixpkgs-review will throw an error due to pgadmin4 failing to build. This is unrelated and fixed in #169370
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169434
+base-commit: 4a28d0f3bdb9e883c70165cf2196b77a7eeaf952
