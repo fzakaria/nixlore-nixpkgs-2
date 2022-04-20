@@ -1,38 +1,21 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vulkan-tools: enable support for Darwin
-Date: Wed, 20 Apr 2022 02:56:28 +0000
-Message-ID: <169379.c1103419270@nixpkgs.nixlore.dev>
-In-Reply-To: <169379@nixpkgs.nixlore.dev>
-References: <169379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: make stage3.{gmp,mpfr,mpc,isl} do what the comment says
+Date: Wed, 20 Apr 2022 03:00:59 +0000
+Message-ID: <169378.c1103421327@nixpkgs.nixlore.dev>
+In-Reply-To: <169378@nixpkgs.nixlore.dev>
+References: <169378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169379#issuecomment-1103419270
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169378#issuecomment-1103421327
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169379` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+The ofborg failure came from:
 
-  1 package marked as broken and skipped:
+```
+/build/git-2.36.0/contrib/completion/git-completion.bash: line 410: compgen: command not found
+```
 
-- lapce
-
-  6 packages failed to build:
-
-- google-amber
-- libplacebo
-- wgpu-utils
-- wine64 (wine64Packages.stableFull)
-- wine64Packages.stagingFull
-- wine64Packages.unstableFull
-
-  7 packages built:
-
-- ncnn
-- realesrgan-ncnn-vulkan
-- vulkan-loader
-- vulkan-tools
-- wine64Packages.base (wine64Packages.stable)
-- wine64Packages.staging
-- wine64Packages.unstable
+I think this is unrelated to this PR, but I will investigate further...
