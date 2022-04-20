@@ -1,15 +1,44 @@
-From: "elken" <elken@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] Merge pull request #166939 from NixOS/backport-162191-to-release-21.11
-Date: Wed, 20 Apr 2022 08:05:19 +0000
-Message-ID: <169410.patch.1dd6e44b7284@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] libarchive: add some reverse dependencies to passthru.tests
+Date: Wed, 20 Apr 2022 08:05:20 +0000
+Message-ID: <169410.patch.e96c85fe037e@nixpkgs.nixlore.dev>
 In-Reply-To: <169410@nixpkgs.nixlore.dev>
 References: <169410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/1dd6e44b72843db4b10afeb91d9f35188dab378b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/e96c85fe037eb5f5aa5980fc2e66808b23d58b88
 X-GitHub-Login: elken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1dd6e44b72843db4b10afeb91d9f35188dab378b is a merge and has no patch of its own.]
+(cherry picked from commit cdf5bfff4bd756b522391970823c96493107eae3)
+---
+ pkgs/development/libraries/libarchive/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+index 2a1d53e6ee01..34dc6531b1f7 100644
+--- a/pkgs/development/libraries/libarchive/default.nix
++++ b/pkgs/development/libraries/libarchive/default.nix
+@@ -6,6 +6,9 @@
+   # builds fine on windows, but libarchive has trouble linking windows
+   # things it depends on for some reason.
+   xarSupport ? stdenv.hostPlatform.isUnix,
++
++  # for passthru.tests
++  cmake, nix, samba
+ }:
+ 
+ assert xarSupport -> libxml2 != null;
+@@ -49,6 +52,10 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  passthru.tests = {
++    inherit cmake nix samba;
++  };
++
+   meta = {
+     description = "Multi-format archive and compression library";
+     longDescription = ''
