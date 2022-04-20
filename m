@@ -1,132 +1,44 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] protobuf: add cmake generic builder
-Date: Wed, 20 Apr 2022 23:07:39 +0000
-Message-ID: <169497.patch.b35b2335da96@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] protobuf3_20: init at 3.20.1
+Date: Wed, 20 Apr 2022 23:07:40 +0000
+Message-ID: <169497.patch.0ddf8d04df09@nixpkgs.nixlore.dev>
 In-Reply-To: <169497@nixpkgs.nixlore.dev>
 References: <169497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169497/commits/b35b2335da96a54a4cd9e42680b76e0456f079be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169497/commits/0ddf8d04df09ee72557989d8cc2640a497d371f0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/protobuf/generic-v3-cmake.nix   | 107 ++++++++++++++++++
- 1 file changed, 107 insertions(+)
- create mode 100644 pkgs/development/libraries/protobuf/generic-v3-cmake.nix
+ pkgs/development/libraries/protobuf/3.20.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix              | 1 +
+ 2 files changed, 7 insertions(+)
+ create mode 100644 pkgs/development/libraries/protobuf/3.20.nix
 
-diff --git a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
+diff --git a/pkgs/development/libraries/protobuf/3.20.nix b/pkgs/development/libraries/protobuf/3.20.nix
 new file mode 100644
-index 000000000000..0b6967a67385
+index 000000000000..93d180159b87
 --- /dev/null
-+++ b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
-@@ -0,0 +1,107 @@
-+# The cmake version of this build is meant to enable both cmake and .pc being exported
-+# this is important because grpc exports a .cmake file which also expects for protobuf
-+# to have been exported through cmake as well.
-+{ lib
-+, stdenv
-+, abseil-cpp
-+, buildPackages
-+, cmake
-+, fetchFromGitHub
-+, fetchpatch
-+, gtest
-+, zlib
-+, version
-+, sha256
++++ b/pkgs/development/libraries/protobuf/3.20.nix
+@@ -0,0 +1,6 @@
++{ callPackage, abseil-cpp, ... }:
 +
-+# downstream dependencies
-+, python3
-+
-+, ...
-+}:
-+
-+let
-+  self = stdenv.mkDerivation {
-+    pname = "protobuf";
-+    inherit version;
-+
-+    src = fetchFromGitHub {
-+      owner = "protocolbuffers";
-+      repo = "protobuf";
-+      rev = "v${version}";
-+      inherit sha256;
-+    };
-+
-+    # re-create submodule logic
-+    postPatch = ''
-+      rm -rf gmock
-+      cp -r ${gtest.src}/googlemock third_party/gmock
-+      cp -r ${gtest.src}/googletest third_party/
-+      chmod -R a+w third_party/
-+
-+      ln -s ../googletest third_party/gmock/gtest
-+      ln -s ../gmock third_party/googletest/googlemock
-+      ln -s $(pwd)/third_party/googletest third_party/googletest/googletest
-+    '' + lib.optionalString stdenv.isDarwin ''
-+      substituteInPlace src/google/protobuf/testing/googletest.cc \
-+        --replace 'tmpnam(b)' '"'$TMPDIR'/foo"'
-+    '';
-+
-+    patches = lib.optionals (lib.versionOlder version "3.22") [
-+      # fix protobuf-targets.cmake installation paths, and allow for CMAKE_INSTALL_LIBDIR to be absolute
-+      # https://github.com/protocolbuffers/protobuf/pull/10090
-+      (fetchpatch {
-+        url = "https://github.com/protocolbuffers/protobuf/commit/a7324f88e92bc16b57f3683403b6c993bf68070b.patch";
-+        sha256 = "sha256-SmwaUjOjjZulg/wgNmR/F5b8rhYA2wkKAjHIOxjcQdQ=";
-+      })
-+    ];
-+
-+    nativeBuildInputs = let
-+      protobufVersion = "${lib.versions.major version}_${lib.versions.minor version}";
-+    in [
-+      cmake
-+    ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+      # protoc of the same version must be available for build. For non-cross builds, it's able to
-+      # re-use the executable generated as part of the build
-+      buildPackages."protobuf${protobufVersion}"
-+    ];
-+
-+    buildInputs = [
-+      abseil-cpp
-+      zlib
-+    ];
-+
-+    # After 3.20, CMakeLists.txt can now be found at the top-level, however
-+    # a stub cmake/CMakeLists.txt still exists for compatibility with previous build assumptions
-+    cmakeDir = "../cmake";
-+    cmakeFlags = [
-+      "-Dprotobuf_ABSL_PROVIDER=package"
-+      ] ++ lib.optionals (!stdenv.targetPlatform.isStatic) [
-+      "-Dprotobuf_BUILD_SHARED_LIBS=ON"
-+    ];
-+
-+    # unfortunately the shared libraries have yet to been patched by nix, thus tests will fail
-+    doCheck = false;
-+
-+    passthru = {
-+      tests = {
-+        pythonProtobuf = python3.pkgs.protobuf.override(_: {
-+          protobuf = self;
-+        });
-+      };
-+    };
-+
-+    meta = {
-+      description = "Google's data interchange format";
-+      longDescription = ''
-+        Protocol Buffers are a way of encoding structured data in an efficient
-+        yet extensible format. Google uses Protocol Buffers for almost all of
-+        its internal RPC protocols and file formats.
-+      '';
-+      license = lib.licenses.bsd3;
-+      platforms = lib.platforms.unix;
-+      homepage = "https://developers.google.com/protocol-buffers/";
-+      maintainers = with lib.maintainers; [ jonringer ];
-+    };
-+  };
-+in
-+  self
++callPackage ./generic-v3.nix {
++  version = "3.20.1";
++  sha256 = "sha256-pAMacD0UQetqysZHszu5slPqp0iREtDmHFv1cgcUBJA=";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e65d7719fae..8710270b573b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20521,6 +20521,7 @@ with pkgs;
+ 
+   protobuf = protobuf3_19;
+ 
++  protobuf3_20 = callPackage ../development/libraries/protobuf/3.20.nix { };
+   protobuf3_19 = callPackage ../development/libraries/protobuf/3.19.nix { };
+   protobuf3_17 = callPackage ../development/libraries/protobuf/3.17.nix { };
+   protobuf3_11 = callPackage ../development/libraries/protobuf/3.11.nix { };
