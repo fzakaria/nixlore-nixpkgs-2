@@ -1,64 +1,52 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] ocamlPackages.unionFind: init at 20220122
-Date: Wed, 20 Apr 2022 08:04:58 +0000
-Message-ID: <169410.patch.ec4ee3bfa918@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] electron_14: 14.2.7 -> 14.2.9
+Date: Wed, 20 Apr 2022 08:04:59 +0000
+Message-ID: <169410.patch.e92afea30744@nixpkgs.nixlore.dev>
 In-Reply-To: <169410@nixpkgs.nixlore.dev>
 References: <169410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/ec4ee3bfa918dce7dc31ea30164fd7a727ec02ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/e92afea30744fa27dd03cd1455ebe60792352d9b
 X-GitHub-Login: elken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ed24522f2e13dedb0d08815840c41d46a9623a5)
----
- .../ocaml-modules/unionFind/default.nix       | 24 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/unionFind/default.nix
+https://github.com/electron/electron/compare/v14.2.7...v14.2.9
 
-diff --git a/pkgs/development/ocaml-modules/unionFind/default.nix b/pkgs/development/ocaml-modules/unionFind/default.nix
-new file mode 100644
-index 000000000000..aa1d5e82362b
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/unionFind/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, fetchFromGitLab, buildDunePackage }:
-+
-+buildDunePackage rec {
-+  pname = "unionFind";
-+  version = "20220122";
-+
-+  useDune2 = true;
-+  minimalOCamlVersion = "4.05";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.inria.fr";
-+    owner = "fpottier";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256:0hdh56rbg8vfjd61q09cbmh8l5wmry5ykivg7gsm0v5ckkb3531r";
-+  };
-+
-+  meta = {
-+    description = "Implementations of the union-find data structure";
-+    license = lib.licenses.lgpl2Only;
-+    inherit (src.meta) homepage;
-+    maintainers = [ lib.maintainers.vbgl ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b80eb3f0e559..e7d90346c54a 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1351,6 +1351,8 @@ let
+With the release of electron v18, v14 is now officially EOL.
+Look for "End of Support for 14.x.y" in:
+https://github.com/electron/electron/releases/tag/v18.0.0
+
+(cherry picked from commit 5875fd68d6f4d11463fde595ff44527381651cfc)
+---
+ pkgs/development/tools/electron/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+index 289d5f059a8c..3b75b74af6e1 100644
+--- a/pkgs/development/tools/electron/default.nix
++++ b/pkgs/development/tools/electron/default.nix
+@@ -125,14 +125,14 @@ rec {
+     headers = "0vvizddmhprprbdf6bklasz6amwc254bpc9j0zlx23d1pgyxpnhc";
+   };
  
-     stdint = callPackage ../development/ocaml-modules/stdint { };
+-  electron_14 = mkElectron "14.2.7" {
+-    armv7l-linux = "bb0c25671daa0dc235e212831d62f18b9a7f2692279bcd8e4a15f2d84ee7124d";
+-    aarch64-linux = "149c5df2cf98ee0a2ce5445b3fb00752f42c3f7ab9677b7a54ba01fba2e2f4ec";
+-    x86_64-linux = "ad80f424e8d8d79f0be078d8a1ddef8fd659fa3dd8aaf6704ab97f2a13489558";
+-    i686-linux = "82b29272cb52dbe969c0bd6cf9b69896c86abe1d9ef473a3844c0ab3dc92b353";
+-    x86_64-darwin = "2a5d8336dcd140158964801d482344756377d924a06e6605959034a41f7e026b";
+-    aarch64-darwin = "b45869ff61bdf392bca498529b6445d47a784079f6a33af6b19d517953f03fd8";
+-    headers = "0339fs3iyp869xi1xmn9z2b1n32wf408cc0z9bz6shns44ymkyhd";
++  electron_14 = mkElectron "14.2.9" {
++    armv7l-linux = "02ae6cd9ec9c2dcb2f550923576a0c851fff3e796a5048dd3806947c541fd564";
++    aarch64-linux = "631ba0f716d0272931418de42468114360bd21ec72875605fc32d67620743d2c";
++    x86_64-linux = "0a62a41e8ac4592aba347c82f9c40f3fb4c84c7d00b6bb9501d02375cd49cb7d";
++    i686-linux = "55e395a209d4a90e2dcd20a78af4724355feaba86411a39e66b977ed39de4d05";
++    x86_64-darwin = "1df5b4c4414ade75c6cbfe13d3024702b8ae7c77f3f07b8955b2459fde6a5842";
++    aarch64-darwin = "17089e54830976c4216d26e7e2e15ad2224e3b288d94973fed7e67e9b1c213b3";
++    headers = "181b2agnf4b5s81p2rdnd6wkw9c2ri4cv1x0wwf7rj60axvzvydm";
+   };
  
-+    unionFind = callPackage ../development/ocaml-modules/unionFind { };
-+
-     unstrctrd = callPackage ../development/ocaml-modules/unstrctrd { };
- 
-     uucd = callPackage ../development/ocaml-modules/uucd { };
+   electron_15 = mkElectron "15.4.1" {
