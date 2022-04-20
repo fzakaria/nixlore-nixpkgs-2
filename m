@@ -1,33 +1,41 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mg: fix cross-compilation
-Date: Wed, 20 Apr 2022 11:24:45 +0000
-Message-ID: <169428.patch.da727b72c93b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] oksh: fix cross-compilation
+Date: Wed, 20 Apr 2022 11:24:46 +0000
+Message-ID: <169428.patch.15427feaeb18@nixpkgs.nixlore.dev>
 In-Reply-To: <169428@nixpkgs.nixlore.dev>
 References: <169428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169428/commits/da727b72c93b358edc9b80d66971af7fef6ab3d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169428/commits/15427feaeb182675adaada5e8af21a24ef80d292
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/mg/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/shells/oksh/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/mg/default.nix b/pkgs/applications/editors/mg/default.nix
-index c6f014238ea7..8545be13e3b9 100644
---- a/pkgs/applications/editors/mg/default.nix
-+++ b/pkgs/applications/editors/mg/default.nix
-@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-qnb0yB/NNJV257dsLmP84brajoRG03U+Ja1ACYbBvbE=";
+diff --git a/pkgs/shells/oksh/default.nix b/pkgs/shells/oksh/default.nix
+index 9ea851adbbf6..418a453d9e9a 100644
+--- a/pkgs/shells/oksh/default.nix
++++ b/pkgs/shells/oksh/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub }:
++{ stdenv, lib, fetchFromGitHub, buildPackages }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "oksh";
+@@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-076nD0aPps6n5qkR3LQJ6Kn2g3mkov+/M0qSvxNLZ6o=";
    };
  
 +  postPatch = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
 +    substituteInPlace configure --replace "./conftest" "echo"
 +  '';
 +
-   enableParallelBuilding = true;
- 
-   makeFlags = [ "PKG_CONFIG=${buildPackages.pkg-config}/bin/${buildPackages.pkg-config.targetPrefix}pkg-config" ];
++  configureFlags = [ "--no-strip" ];
++
+   meta = with lib; {
+     description = "Portable OpenBSD ksh, based on the Public Domain Korn Shell (pdksh)";
+     homepage = "https://github.com/ibara/oksh";
