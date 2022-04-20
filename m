@@ -1,39 +1,98 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/consul: allow ipv6-only
-Date: Wed, 20 Apr 2022 12:32:34 +0000
-Message-ID: <169437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/consul: allow ipv6-only
+Date: Wed, 20 Apr 2022 12:32:35 +0000
+Message-ID: <169437.patch.325a525467f6@nixpkgs.nixlore.dev>
+In-Reply-To: <169437@nixpkgs.nixlore.dev>
+References: <169437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169437/commits/325a525467f6200eae76a1406b1684d02536c8e4
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169437
-base-commit: c29e52382420ba345e6bc96959dea044f6398fe9
+ nixos/modules/services/networking/consul.nix | 38 ++++++++++++++++----
+ 1 file changed, 32 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/networking/consul.nix b/nixos/modules/services/networking/consul.nix
+index ca9c422e6d7c..cb53cc01f52d 100644
+--- a/nixos/modules/services/networking/consul.nix
++++ b/nixos/modules/services/networking/consul.nix
+@@ -80,13 +80,21 @@ in
+             The name of the interface to pull the bind_addr from.
+           '';
+         };
++      };
+ 
++      forceAddrFamily = mkOption {
++        type = types.enum [ "any" "ipv4" "ipv6" ];
++        default = "any";
++        description = ''
++          Whether to bind ipv4/ipv6 or both kind of addresses.
++        '';
+       };
+ 
+       forceIpv4 = mkOption {
+-        type = types.bool;
+-        default = false;
++        type = types.nullOr types.bool;
++        default = null;
+         description = ''
++          Deprecated: Use consul.forceAddrFamily instead.
+           Whether we should force the interfaces to only pull ipv4 addresses.
+         '';
+       };
+@@ -175,6 +183,13 @@ in
+         systemPackages = [ cfg.package ];
+       };
+ 
++      warnings = lib.flatten [
++        (lib.optional (cfg.forceIpv4 != null) ''
++          The option consul.forceIpv4 is deprecated, please use
++          consul.forceAddrFamily instead.
++        '')
++      ];
++
+       systemd.services.consul = {
+         wantedBy = [ "multi-user.target" ];
+         after = [ "network.target" ] ++ systemdDevices;
+@@ -196,15 +211,21 @@ in
+         });
+ 
+         path = with pkgs; [ iproute2 gnugrep gawk consul ];
+-        preStart = ''
++        preStart = let
++          family = if cfg.forceAddrFamily == "ipv6" then
++            "-6"
++          else if cfg.forceAddrFamily == "ipv4" then
++            "-4"
++          else
++            "";
++        in ''
+           mkdir -m 0700 -p ${dataDir}
+           chown -R consul ${dataDir}
+ 
+           # Determine interface addresses
+           getAddrOnce () {
+-            ip addr show dev "$1" \
+-              | grep 'inet${optionalString (cfg.forceIpv4) " "}.*scope global' \
+-              | awk -F '[ /\t]*' '{print $3}' | head -n 1
++            ip ${family} addr show dev "$1" scope global \
++              | awk -F '[ /\t]*' '/inet/ {print $3}' | head -n 1
+           }
+           getAddr () {
+             ADDR="$(getAddrOnce $1)"
+@@ -234,6 +255,11 @@ in
+       };
+     }
+ 
++    # deprecated
++    (mkIf (cfg.forceIpv4 != null && cfg.forceIpv4) {
++      services.consul.forceAddrFamily = "ipv4";
++    })
++
+     (mkIf (cfg.alerts.enable) {
+       systemd.services.consul-alerts = {
+         wantedBy = [ "multi-user.target" ];
