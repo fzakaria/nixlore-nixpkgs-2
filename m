@@ -1,28 +1,27 @@
-From: "psydvl" <psydvl@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bottles: cleanup
-Date: Wed, 20 Apr 2022 20:01:22 +0000
-Message-ID: <169136.rc854506962@nixpkgs.nixlore.dev>
-In-Reply-To: <169136.rc852134621@nixpkgs.nixlore.dev>
-References: <169136@nixpkgs.nixlore.dev> <169136.rc852134621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woodpecker: init at 0.15.1
+Date: Wed, 20 Apr 2022 20:03:44 +0000
+Message-ID: <169470.rc854509168@nixpkgs.nixlore.dev>
+In-Reply-To: <169470.patch.d4b26e90569d@nixpkgs.nixlore.dev>
+References: <169470@nixpkgs.nixlore.dev> <169470.patch.d4b26e90569d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169136#discussion_r854506962
-X-GitHub-Login: psydvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169470#discussion_r854509168
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
-> @@ -89,22 +91,10 @@ python3Packages.buildPythonApplication rec {
+> diff --git a/pkgs/development/tools/continuous-integration/woodpecker-cli/default.nix b/pkgs/development/tools/continuous-integration/woodpecker-cli/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
->    preFixup = ''
->      makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
->    '';
->  
-> -  passthru = {
-> -    updateScript = ./update.py;
-> -  };
-> -
+> +    owner = "woodpecker-ci";
+> +    repo = "woodpecker";
+> +    rev = revision;
+> +    sha256 = "sha256-ilywzKczcER7kO19X6vhn28HieeT7ZTSsoKyu802bS0=";
+> +  };
+> +
+> +  buildPhase = ''
+> +    make build-cli
 
-I see only automatic updates for packages with `passthru.UpdateScript`
-You can look into last update for this package: https://github.com/NixOS/nixpkgs/pull/169250; it runs using https://github.com/ryantm/nixpkgs-update which follows `passthru.UpdateScript`
+Rather than rely on `make` you might be able to use `subPackages = [ "cmd/cli" ];` instead, and while I haven't tested it could resolve the failing to build on non-linux/amd64
