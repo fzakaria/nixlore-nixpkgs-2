@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloat: init at unstable-2022-03-31
-Date: Wed, 20 Apr 2022 17:15:56 +0000
-Message-ID: <162082.rc854375441@nixpkgs.nixlore.dev>
-In-Reply-To: <162082.rc851235769@nixpkgs.nixlore.dev>
-References: <162082@nixpkgs.nixlore.dev> <162082.rc851235769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keter: init at 2.0.1
+Date: Wed, 20 Apr 2022 22:34:16 +0000
+Message-ID: <162484.c1104522273@nixpkgs.nixlore.dev>
+In-Reply-To: <162484@nixpkgs.nixlore.dev>
+References: <162484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162082#discussion_r854375441
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162484#issuecomment-1104522273
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/bloat/default.nix b/pkgs/servers/bloat/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    mkdir -p $out/share/bloat
-> +    cp -r templates $out/share/bloat/templates
-> +    cp -r static $out/share/bloat/static
-> +    sed \
-> +      -e "s%=templates%=$out/share/bloat/templates%g" \
-> +      -e "s%=static%=$out/share/bloat/static%g"       \
-> +      < bloat.conf > $out/share/bloat/bloat.conf.example
-> +  '';
-
-Aren't those files linked `/var/share/bloat`? Should be good enough.
+@Lassulus I added a test that runs keter
