@@ -1,43 +1,75 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "Joachim Breitner" <mail@joachim-breitner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lhs2tex: Add to top-level
-Date: Wed, 20 Apr 2022 10:05:46 +0000
-Message-ID: <169419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lhs2tex: Add to top-level
+Date: Wed, 20 Apr 2022 10:05:47 +0000
+Message-ID: <169419.patch.a5e1534e53a7@nixpkgs.nixlore.dev>
+In-Reply-To: <169419@nixpkgs.nixlore.dev>
+References: <169419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169419/commits/a5e1534e53a7de9abc475c4f84903ce5279f6566
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The `lhs2tex` tool is a “commonly” used tool in academia to typeset
+the `lhs2tex` tool is a “commonly” used tool in academia to typeset
 certain papers, and it would be prudent to have it available outside the
 `haskellPackages` namespace, and also made available on the caches.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also added to release-haskell.nix, and made myself the maintainer.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169419
-base-commit: b610a3cf3f9b1f3f23cab413b25f86d3c85422fb
+ .../haskell-modules/configuration-hackage2nix/main.yaml         | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix           | 1 +
+ pkgs/top-level/all-packages.nix                                 | 2 ++
+ pkgs/top-level/release-haskell.nix                              | 1 +
+ 4 files changed, 5 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index ecdae328277c..13c7a0ff4c7c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -289,6 +289,7 @@ package-maintainers:
+     - candid
+     - leb128-cereal
+     - tasty-expected-failure
++    - lhs2tex
+   pacien:
+     - ldgallery-compiler
+   peti:
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 2773110b39b4..d0ef4a349155 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -168720,6 +168720,7 @@ self: {
+        ];
+        description = "Preprocessor for typesetting Haskell sources with LaTeX";
+        license = "GPL";
++       maintainers = with lib.maintainers; [ nomeata ];
+      }) {};
+ 
+   "lhslatex" = callPackage
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 789360728dfd..18b53c281246 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12831,6 +12831,8 @@ with pkgs;
+ 
+   stylish-cabal = haskell.lib.compose.justStaticExecutables haskellPackages.stylish-cabal;
+ 
++  lhs2tex = haskellPackages.lhs2tex;
++
+   all-cabal-hashes = callPackage ../data/misc/hackage { };
+ 
+   purescript = callPackage ../development/compilers/purescript/purescript { };
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 0937a86a22cf..e17a2a853c3c 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -192,6 +192,7 @@ let
+         koka
+         krank
+         lambdabot
++        lhs2tex
+         madlang
+         matterhorn
+         mueval
