@@ -1,76 +1,45 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weighttp: remove
-Date: Wed, 20 Apr 2022 22:57:18 +0000
-Message-ID: <169496.patch.cb083a2026e6@nixpkgs.nixlore.dev>
-In-Reply-To: <169496@nixpkgs.nixlore.dev>
-References: <169496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] protobuf: add cmake builder, protobuf3_2{0,1}: init
+Date: Wed, 20 Apr 2022 23:07:37 +0000
+Message-ID: <169497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169496/commits/cb083a2026e6e8014f274ab3dfb264997be5563d
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169497
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on Python 2 and has been abandoned by upstream
----
- pkgs/tools/networking/weighttp/default.nix | 23 ----------------------
- pkgs/top-level/aliases.nix                 |  1 +
- pkgs/top-level/all-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 25 deletions(-)
- delete mode 100644 pkgs/tools/networking/weighttp/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/weighttp/default.nix b/pkgs/tools/networking/weighttp/default.nix
-deleted file mode 100644
-index 7a26ffdeb436..000000000000
---- a/pkgs/tools/networking/weighttp/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{ lib, stdenv, fetchgit, python2, libev, wafHook }:
--
--stdenv.mkDerivation rec {
--  pname = "weighttp";
--  version = "0.4";
--
--  src = fetchgit {
--    url = "https://git.lighttpd.net/weighttp.git";
--    rev = "refs/tags/weighttp-${version}";
--    sha256 = "14yjmdx9p8g8c3zlrx5qid8k156lsagfwhl3ny54162nxjf7kzgr";
--  };
--
--  nativeBuildInputs = [ wafHook ];
--
--  buildInputs = [ python2 libev ];
--
--  meta = with lib; {
--    description = "Lightweight and simple webserver benchmarking tool";
--    homepage = "https://redmine.lighttpd.net/projects/weighttp/wiki";
--    platforms = platforms.unix;
--    license = licenses.mit;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 011f3a2c33f8..db330743e50d 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1338,6 +1338,7 @@ mapAliases ({
-   webbrowser = throw "webbrowser was removed because it's unmaintained upstream and was marked as broken in nixpkgs for over a year"; # Added 2022-03-21
-   webkit = throw "'webkit' has been renamed to/replaced by 'webkitgtk'"; # Converted to throw 2022-02-22
-   weechat-matrix-bridge = throw "'weechat-matrix-bridge' has been renamed to/replaced by 'weechatScripts.weechat-matrix-bridge'"; # Converted to throw 2022-02-22
-+  weighttp = throw "weighttp has been removed: abandoned by upstream"; # Added 2022-04-20
-   whirlpool-gui = throw "whirlpool-gui has been removed as it depended on an insecure version of Electron"; # added 2022-02-08
-   wicd = throw "wicd has been removed as it is abandoned"; # Added 2021-09-11
-   wineFull = throw "'wineFull' has been renamed to/replaced by 'winePackages.full'"; # Converted to throw 2022-02-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d8bdc26d90d..54761c8d56d5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11541,8 +11541,6 @@ with pkgs;
- 
-   webalizer = callPackage ../tools/networking/webalizer { };
- 
--  weighttp = callPackage ../tools/networking/weighttp { };
--
-   wget = callPackage ../tools/networking/wget {
-     libpsl = null;
-   };
+Add cmake protobuf builder, so that we can expose `*.cmake` and `*.pc` files.
+
+This is important because packages such as grpc expose .cmake files, which assume that protobuf exposes cmake files as well.
+
+3.20 changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v3.20.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169497
+base-commit: b4093a24a868708c06d93e9edf13de0b3228b9c7
