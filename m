@@ -1,31 +1,64 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libinput: add freedesktop team to maintainers
-Date: Wed, 20 Apr 2022 06:36:32 +0000
-Message-ID: <169401.patch.b7877574ed6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] libinput: fix docs build
+Date: Wed, 20 Apr 2022 06:36:33 +0000
+Message-ID: <169401.patch.eda888e82165@nixpkgs.nixlore.dev>
 In-Reply-To: <169401@nixpkgs.nixlore.dev>
 References: <169401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169401/commits/b7877574ed6b4c414ca595644e469f838523ee85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169401/commits/eda888e821659ea15075dd21676f42e902c65da0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e144d4d087eb9d751e6a776aafa6b08c34cf331)
+(cherry picked from commit 818de15e48953cf0a3ffc65ae42d07ffe83acca7)
 ---
- pkgs/development/libraries/libinput/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../libraries/libinput/default.nix            | 27 ++++++++++---------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index d34d50b19e3d..30919baf5c04 100644
+index 30919baf5c04..89bdc15ff62c 100644
 --- a/pkgs/development/libraries/libinput/default.nix
 +++ b/pkgs/development/libraries/libinput/default.nix
-@@ -121,6 +121,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.freedesktop.org/wiki/Software/libinput/";
-     license = licenses.mit;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ codyopel ];
-+    maintainers = with maintainers; [ codyopel ] ++ teams.freedesktop.members;
-   };
- }
+@@ -11,6 +11,7 @@
+ , documentationSupport ? false
+ , doxygen
+ , graphviz
++, runCommand
+ , eventGUISupport ? false
+ , cairo
+ , glib
+@@ -26,19 +27,19 @@ let
+   mkFlag = optSet: flag: "-D${flag}=${lib.boolToString optSet}";
+ 
+   sphinx-build =
+-    python3.pkgs.sphinx.overrideAttrs (attrs: {
+-      propagatedBuildInputs =
+-        attrs.propagatedBuildInputs
+-        ++ (with python3.pkgs; [
+-          recommonmark
+-          sphinx_rtd_theme
+-        ]);
+-
+-      postFixup = attrs.postFixup or "" + ''
+-        # Do not propagate Python
+-        rm $out/nix-support/propagated-build-inputs
+-      '';
+-    });
++    let
++      env = python3.withPackages (pp: with pp; [
++        sphinx
++        recommonmark
++        sphinx_rtd_theme
++      ]);
++    in
++    # Expose only the sphinx-build binary to avoid contaminating
++    # everything with Sphinx’s Python environment.
++    runCommand "sphinx-build" { } ''
++      mkdir -p "$out/bin"
++      ln -s "${env}/bin/sphinx-build" "$out/bin"
++    '';
+ in
+ 
+ stdenv.mkDerivation rec {
