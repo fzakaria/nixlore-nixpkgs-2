@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cross-compilation fixes
-Date: Wed, 20 Apr 2022 17:37:27 +0000
-Message-ID: <169380.rc854392953@nixpkgs.nixlore.dev>
-In-Reply-To: <169380.patch.c9d0bcbaaaed@nixpkgs.nixlore.dev>
-References: <169380@nixpkgs.nixlore.dev> <169380.patch.c9d0bcbaaaed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mg,oed,oksh: fix cross-compilation
+Date: Wed, 20 Apr 2022 17:38:28 +0000
+Message-ID: <169428.c1104228976@nixpkgs.nixlore.dev>
+In-Reply-To: <169428@nixpkgs.nixlore.dev>
+References: <169428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169380#discussion_r854392953
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169428#issuecomment-1104228976
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
-> @@ -72,21 +67,15 @@ stdenv.mkDerivation rec {
->      # (multi-call binary). `apropos` is actually just a symlink to whatis. So we need to
->      # make sure that we don't wrap symlinks (since that changes argv[0] to the -wrapped name)
->      find "$out/bin" -type f | while read file; do
-> -      wrapProgram "$file" --prefix PATH : "${groff}/bin"
-> +      wrapProgram "$file" \
-> +        --prefix PATH : "${lib.getBin groff}/bin" \
-> +        --prefix PATH : "${lib.getBin zstd}/bin"
+> Do you want to report this upstream as well so they may fix it?
 
-```suggestion
-        --suffix PATH : "${lib.makebinPath [ groff zstd]}"
-```
+https://github.com/ibara/mg simply tracks OpenBSD upstream, so it should be reported to OpenBSD. I don't know how report it properly or it requires some time to read about OpenBSD bug reporting procedure.
