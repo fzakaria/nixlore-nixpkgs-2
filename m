@@ -1,18 +1,15 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: postgresql: add listenAddress
-Date: Wed, 20 Apr 2022 16:39:29 +0000
-Message-ID: <169458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.28.5 -> 0.29.1
+Date: Wed, 20 Apr 2022 16:42:54 +0000
+Message-ID: <169453.c1104156573@nixpkgs.nixlore.dev>
+In-Reply-To: <169453@nixpkgs.nixlore.dev>
+References: <169453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169458
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169453#issuecomment-1104156573
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`enableTCPIP` is incorrectly defined, as currently you are only disabling binding to all [recte external] interfaces. To actually disable TCP/IP, you want `listen_addresses = ''`. I am unclear on how exactly compatibility would work for this issue, since the desired behaviour is incompatible with the current set.
-
-https://github.com/NixOS/nixpkgs/blob/147b03fa8ebf9d5d5f6784f87dc61f0e7beee911/nixos/modules/services/databases/postgresql.nix#L288
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/169458
+@ofborg eval
