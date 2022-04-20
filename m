@@ -1,15 +1,38 @@
-From: "elken" <elken@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] Merge pull request #166926 from NixOS/backport-166916-to-release-21.11
-Date: Wed, 20 Apr 2022 08:05:24 +0000
-Message-ID: <169410.patch.0a42ce7772af@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] qutebrowser: 2.4.0 -> 2.5.0
+Date: Wed, 20 Apr 2022 08:05:25 +0000
+Message-ID: <169410.patch.b752931aa5b0@nixpkgs.nixlore.dev>
 In-Reply-To: <169410@nixpkgs.nixlore.dev>
 References: <169410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/0a42ce7772af78e8fda486b3d292a07807635f3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/b752931aa5b013bd1fac9ef0f544b4a02aa6f4e3
 X-GitHub-Login: elken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0a42ce7772af78e8fda486b3d292a07807635f3c is a merge and has no patch of its own.]
+(cherry picked from commit c313f82a8e1bd0dde9feec95f1f134ef27558b9b)
+---
+ pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index e92815476676..6d919ce520f5 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -31,12 +31,12 @@ let
+ 
+ in mkDerivationWith python3Packages.buildPythonApplication rec {
+   pname = "qutebrowser";
+-  version = "2.4.0";
++  version = "2.5.0";
+ 
+   # the release tarballs are different from the git checkout!
+   src = fetchurl {
+     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    sha256 = "8s2auxTrq/ljBXOy+4RHvhkod3h9xOOWThtV9yqFkuw=";
++    sha256 = "1zai8ivc9cqax2idspwvyp24dkis0x6sv29fia8ja3sp62i45171";
+   };
+ 
+   # Needs tox
