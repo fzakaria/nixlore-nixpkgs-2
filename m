@@ -1,27 +1,27 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.8.1 -> 3.8.2
-Date: Wed, 20 Apr 2022 17:29:55 +0000
-Message-ID: <168515.rc854386970@nixpkgs.nixlore.dev>
-In-Reply-To: <168515.rc852549912@nixpkgs.nixlore.dev>
-References: <168515@nixpkgs.nixlore.dev> <168515.rc852549912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebsockets: 4.3.0 -> 4.3.1
+Date: Wed, 20 Apr 2022 17:41:07 +0000
+Message-ID: <168304.rc854395772@nixpkgs.nixlore.dev>
+In-Reply-To: <168304.patch.da80a59e8f64@nixpkgs.nixlore.dev>
+References: <168304@nixpkgs.nixlore.dev> <168304.patch.da80a59e8f64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168515#discussion_r854386970
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168304#discussion_r854395772
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-> @@ -2,16 +2,16 @@
+> diff --git a/pkgs/development/libraries/libwebsockets/default.nix b/pkgs/development/libraries/libwebsockets/default.nix
+> @@ -76,7 +79,13 @@ in {
 > [...]
->      rev = "v${version}";
-> -    sha256 = "sha256-AjNrn46l9gVC7MtGF59QWv+l6qYn+jzopsZtM/2faXY=";
-> +    sha256 = "sha256-lFAzp7ZxyMZAEO1cNFkEPLgTLEGa6azv36xiTIz4FZY=";
->    };
-> -  vendorSha256 = "sha256-ffbp7J8XDxo/s79pjoiDVbft0pr/lJpuJuKiMpQwkT0=";
-> +  vendorSha256 = "sha256-FLEydmR+UEZ80VYLxBU1ZdwpdLgTjUpqiMItnt9UuLY=";
 >  
->    doCheck = false;
+>    libwebsockets_4_3 = generic {
+> -    version = "4.3.0";
+> -    sha256 = "13lxb487mqlzbsbv6fbj50r1717mfwdy87ps592lgfy3307yqpr4";
+> +    version = "4.3.1";
+> +    sha256 = "sha256-lB3JHh058cQc5rycLnHk3JAOgtku0nRCixN5U6lPKq8=";
+> +    patches = [
+> +      (fetchpatch {
 
-@superherointj no worries. I was able to cleanly apply that PR to this one.
+A comment wouldn't hurt why we want this. otherwise LGTM
