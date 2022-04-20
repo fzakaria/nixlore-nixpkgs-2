@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_[staging-21.11]_libinput:_1.19.1_=E2=86=92_1.19?= =?utf-8?q?.4?=
-Date: Wed, 20 Apr 2022 16:47:47 +0000
-Message-ID: <169401.c1104168842@nixpkgs.nixlore.dev>
-In-Reply-To: <169401@nixpkgs.nixlore.dev>
-References: <169401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metal-cli: 0.7.3 -> 0.7.4
+Date: Wed, 20 Apr 2022 16:49:12 +0000
+Message-ID: <169087.rc854353098@nixpkgs.nixlore.dev>
+In-Reply-To: <169087.rc854348274@nixpkgs.nixlore.dev>
+References: <169087@nixpkgs.nixlore.dev> <169087.rc854348274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169401#issuecomment-1104168842
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169087#discussion_r854353098
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> docs build fix and maintainer changes need to be backported
+> diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
+> @@ -2,23 +2,28 @@
+> [...]
+> -    sha256 = "sha256-PsTQuEbo1ReWwZV4D14mEGsU99j49kleiL/6Xyk+g9s=";
+> +    sha256 = "sha256-muhHBUb5Ttj4n6fJzIJMqics5rKupeSBZAd4JxZUe64=";
+>    };
+>  
+> +  vendorSha256 = "sha256-F8d5i9jvjY11Pv6w0ZXI3jr0Wix++B/w9oRTuJGpQfE=";
+> +
+>    ldflags = [
+>      "-X github.com/equinix/metal-cli/cmd.Version=${version}"
 
-I don't see a reason not to. If no breaking changes are introduced by it, then anyone willing to "put in the work" should be free to backport changes. And in this case, I would call them improvements.
+Done
