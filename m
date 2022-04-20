@@ -1,13 +1,13 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bloat: init at unstable-2022-03-31
-Date: Wed, 20 Apr 2022 11:33:03 +0000
-Message-ID: <162082.rc854029287@nixpkgs.nixlore.dev>
+Date: Wed, 20 Apr 2022 12:56:35 +0000
+Message-ID: <162082.rc854100958@nixpkgs.nixlore.dev>
 In-Reply-To: <162082.rc851235769@nixpkgs.nixlore.dev>
 References: <162082@nixpkgs.nixlore.dev> <162082.rc851235769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162082#discussion_r854029287
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162082#discussion_r854100958
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      < bloat.conf > $out/share/bloat/bloat.conf.example
 > +  '';
 
-> I don't understand your question, could you rephrase?
-
-I think I meant something along the lines of why don't you make the nix store config the default config. If you want to change the config you can then make you own config. I mean you already put the config into the nix store so why not make it a bit easier to use and make it the default config?
+I _could_ do that, and it would be as simple as running `wrapProgram $out/bin/bloat --add-flags "-f $out/share/bloat/bloat.conf.example"` in `postInstall`, _and_ the user could even easily override it since only the last `-f` is used, but I think that's going a bit too far. This also prevents running the program without arguments to see the usage text. @SuperSandro2000 what do you think?
