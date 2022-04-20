@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groff: disable parallel building
-Date: Wed, 20 Apr 2022 23:20:39 +0000
-Message-ID: <169471.merged.1650496839@nixpkgs.nixlore.dev>
-In-Reply-To: <169471@nixpkgs.nixlore.dev>
-References: <169471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 1.11.5 -> 1.12.0
+Date: Wed, 20 Apr 2022 23:21:24 +0000
+Message-ID: <169467.merged.1650496884@nixpkgs.nixlore.dev>
+In-Reply-To: <169467@nixpkgs.nixlore.dev>
+References: <169467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169467
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 138e4273a717fdeaae13185dcd1c3093569c6845.
+Merged into master as a67f6e2f478cdcb979e634c7c1145a9e99f638b3.
