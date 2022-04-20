@@ -1,23 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lvm2: fix static compilation; mesa: disable withValgrind if valgrind-light is marked as broken
-Date: Wed, 20 Apr 2022 17:42:40 +0000
-Message-ID: <169343.rc854397025@nixpkgs.nixlore.dev>
-In-Reply-To: <169343.rc853264508@nixpkgs.nixlore.dev>
-References: <169343@nixpkgs.nixlore.dev> <169343.rc853264508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: gate darwin workarounds behind stdenv.isDarwin to make life on linux easier
+Date: Wed, 20 Apr 2022 17:44:05 +0000
+Message-ID: <169331.rc854398127@nixpkgs.nixlore.dev>
+In-Reply-To: <169331.rc853974709@nixpkgs.nixlore.dev>
+References: <169331@nixpkgs.nixlore.dev> <169331.rc853974709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169343#discussion_r854397025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169331#discussion_r854398127
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
-> @@ -13,6 +12,8 @@
->  , enableDmeventd ? false
->  , udevSupport ? !stdenv.hostPlatform.isStatic, udev ? null
->  , onlyLib ? stdenv.hostPlatform.isStatic
-> +  # Otherwise we have a infinity recursion during static compilation
-> +, enableUtilLinux ? !stdenv.hostPlatform.isStatic, util-linux ? null
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -136,6 +131,12 @@ stdenv.mkDerivation rec {
+>      ++ lib.optionals stdenv.hostPlatform.isWindows [
+>        "--disable-shared"
+>        "--enable-static"
+> +    ] ++ lib.optionals stdenv.isDarwin [
 
-They are not required and we shouldn't add new ones. I am pretty confident that we can remove all others, too and convert potential users to the boolean flags.
+isDarwin is an alias to hostPlatform.isDarwin https://github.com/nix-community/home-manager/blob/master/tests/default.nix#L35-L36
