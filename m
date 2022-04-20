@@ -1,15 +1,39 @@
-From: "elken" <elken@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] Merge pull request #166610 from mweinelt/21.11-zlib
-Date: Wed, 20 Apr 2022 08:04:53 +0000
-Message-ID: <169410.patch.7e2165f9441e@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] mediawiki: 1.36.3 -> 1.36.4
+Date: Wed, 20 Apr 2022 08:04:54 +0000
+Message-ID: <169410.patch.82906cbfb896@nixpkgs.nixlore.dev>
 In-Reply-To: <169410@nixpkgs.nixlore.dev>
 References: <169410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/7e2165f9441e8b99912f19aa55e9e3a8e3a9c663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169410/commits/82906cbfb8969278e6edbea2d756c6b62a628276
 X-GitHub-Login: elken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7e2165f9441e8b99912f19aa55e9e3a8e3a9c663 is a merge and has no patch of its own.]
+https://lists.wikimedia.org/hyperkitty/list/mediawiki-announce@lists.wikimedia.org/message/YJNXKPV5Z56NSUQ4G3SXPDUIZG5EQ7UR/
+
+Fixes: CVE-2022-28202, CVE-2022-28201, CVE-2022-28203
+---
+ pkgs/servers/web-apps/mediawiki/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/mediawiki/default.nix b/pkgs/servers/web-apps/mediawiki/default.nix
+index 5cb0130cbeda..77d9fc4c67e2 100644
+--- a/pkgs/servers/web-apps/mediawiki/default.nix
++++ b/pkgs/servers/web-apps/mediawiki/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mediawiki";
+-  version = "1.36.3";
++  version = "1.36.4";
+ 
+   src = with lib; fetchurl {
+     url = "https://releases.wikimedia.org/mediawiki/${versions.majorMinor version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-Rjfyh9V+Ryqpg5P++Kxy+hV0xgaZYbtQtYc1Tsmwiyg=";
++    sha256 = "sha256-tEC48PEp7XuoKA43CzQeVro0MS5hjGwIDRb2ZlZ8oT4=";
+   };
+ 
+   prePatch = ''
