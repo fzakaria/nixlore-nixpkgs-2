@@ -1,15 +1,15 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvdpau: 1.4 -> 1.5
-Date: Wed, 20 Apr 2022 12:55:46 +0000
-Message-ID: <163365.merged.1650459346@nixpkgs.nixlore.dev>
-In-Reply-To: <163365@nixpkgs.nixlore.dev>
-References: <163365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] nixos/nginx: update SystemCallFilter
+Date: Wed, 20 Apr 2022 12:57:59 +0000
+Message-ID: <163319.merged.1650459479@nixpkgs.nixlore.dev>
+In-Reply-To: <163319@nixpkgs.nixlore.dev>
+References: <163319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163319
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d0c2b6fc23a31136fec515c170ca2e901271bbdd.
+Merged into release-21.11 as c5076b5a06fe94f6c384514de92b48c72aebfad0.
