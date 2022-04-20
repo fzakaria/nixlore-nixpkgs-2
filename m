@@ -1,100 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.seventeentrack: init at 2022.04.4
-Date: Wed, 20 Apr 2022 20:11:26 +0000
-Message-ID: <169482.patch.49974bd39777@nixpkgs.nixlore.dev>
-In-Reply-To: <169482@nixpkgs.nixlore.dev>
-References: <169482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metadata-cleaner: 2.2.1 -> 2.2.2
+Date: Wed, 20 Apr 2022 20:15:16 +0000
+Message-ID: <169483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169482/commits/49974bd39777bfc84199319b346170b072ecabf3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169483
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/seventeentrack/default.nix | 61 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/seventeentrack/default.nix
 
-diff --git a/pkgs/development/python-modules/seventeentrack/default.nix b/pkgs/development/python-modules/seventeentrack/default.nix
-new file mode 100644
-index 000000000000..f9786ec2a4bd
---- /dev/null
-+++ b/pkgs/development/python-modules/seventeentrack/default.nix
-@@ -0,0 +1,61 @@
-+{ lib
-+, aiohttp
-+, aresponses
-+, async-timeout
-+, attrs
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, pytest-asyncio
-+, pytestCheckHook
-+, pythonOlder
-+, pytz
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "seventeentrack";
-+  version = "2022.04.4";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "McSwindler";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-r77UA9NDQ1EQIVXZK6povmp/jIIX/f+NbpH0qmYiHZs=";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    async-timeout
-+    attrs
-+    pytz
-+  ];
-+
-+  checkInputs = [
-+    aresponses
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # Ignore the examples directory as the files are prefixed with test_
-+    "examples/"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "seventeentrack"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python library to track package info from 17track.com";
-+    homepage = "https://github.com/McSwindler/seventeentrack";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 489a250ba5e4..e5c3be55bef3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9266,6 +9266,8 @@ in {
- 
-   setuptoolsTrial = callPackage ../development/python-modules/setuptoolstrial { };
- 
-+  seventeentrack = callPackage ../development/python-modules/seventeentrack { };
-+
-   sexpdata = callPackage ../development/python-modules/sexpdata { };
- 
-   sfepy = callPackage ../development/python-modules/sfepy { };
+###### Description of changes
+https://gitlab.com/rmnvgr/metadata-cleaner/-/blob/v2.2.2/CHANGELOG.md
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169483
+base-commit: a08498a0cd8751e4427a2f4729c76eb1cf152e14
