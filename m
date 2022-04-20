@@ -1,33 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metal-cli: 0.7.3 -> 0.7.4
-Date: Wed, 20 Apr 2022 15:40:00 +0000
-Message-ID: <169087.rc854287772@nixpkgs.nixlore.dev>
-In-Reply-To: <169087.rc854179868@nixpkgs.nixlore.dev>
-References: <169087@nixpkgs.nixlore.dev> <169087.rc854179868@nixpkgs.nixlore.dev>
+Subject: Re: Dotnet license
+Date: Wed, 20 Apr 2022 15:40:32 +0000
+Message-ID: <169427.c1104080918@nixpkgs.nixlore.dev>
+In-Reply-To: <169427@nixpkgs.nixlore.dev>
+References: <169427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169087#discussion_r854287772
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169427#issuecomment-1104080918
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
-> @@ -2,22 +2,29 @@
-> [...]
-> +  subPackages = [ "cmd/metal" ];
-> +
->    ldflags = [
->      "-X github.com/equinix/metal-cli/cmd.Version=${version}"
->    ];
->  
-> -  vendorSha256 = "sha256-F8d5i9jvjY11Pv6w0ZXI3jr0Wix++B/w9oRTuJGpQfE=";
-> +  # Tests aren't worth running (Few & irrelevant)
+> According to the EULA it seems the binary can't be redistributed.
 
-> Is it few/irrelevant because of subPackages?
+@linsui Why do you think EULA makes the binaries non-redistributable?
 
-Yes. Removed it.
+> I guess we swap to unfree then
 
-> If it's few/irrelevant either way then please keep `doCheck = false;`
-
-Done.
+@06kellyjac maybe we will still be able to use `unfreeRedistributable`
