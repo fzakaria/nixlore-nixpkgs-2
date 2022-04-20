@@ -1,18 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git 2.35.2 breaks nixos-rebuild with flake repo owned by non-root user
-Date: Wed, 20 Apr 2022 11:19:04 +0000
-Message-ID: <169193.c1103816735@nixpkgs.nixlore.dev>
-In-Reply-To: <169193@nixpkgs.nixlore.dev>
-References: <169193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: Add ARM64 MacOS Support
+Date: Wed, 20 Apr 2022 11:20:57 +0000
+Message-ID: <169412.c1103818308@nixpkgs.nixlore.dev>
+In-Reply-To: <169412@nixpkgs.nixlore.dev>
+References: <169412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169193#issuecomment-1103816735
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169412#issuecomment-1103818308
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround to get your machines updated
-```ShellSession
-$ sudo git config --global --add safe.directory /etc/nixos
-```
+Still failing eval
