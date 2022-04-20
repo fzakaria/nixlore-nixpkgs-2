@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git 2.35.2 breaks nixos-rebuild with flake repo owned by non-root user
-Date: Wed, 20 Apr 2022 12:54:08 +0000
-Message-ID: <169193.closed.1650459248@nixpkgs.nixlore.dev>
-In-Reply-To: <169193@nixpkgs.nixlore.dev>
-References: <169193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatext: 1.161.0 -> 1.162.0
+Date: Wed, 20 Apr 2022 12:59:11 +0000
+Message-ID: <169384.merged.1650459551@nixpkgs.nixlore.dev>
+In-Reply-To: <169384@nixpkgs.nixlore.dev>
+References: <169384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169193
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169384
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d30decc453dee7e9954cfad42972ff29c7d8aa33.
