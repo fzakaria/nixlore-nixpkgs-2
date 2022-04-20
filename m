@@ -1,46 +1,63 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NSD DNSSec broken after BIND 9.18.0
-Date: Wed, 20 Apr 2022 13:40:27 +0000
-Message-ID: <169442@nixpkgs.nixlore.dev>
+Subject: X11 fails to start with AMD card (on NixOS 21.11)
+Date: Wed, 20 Apr 2022 13:53:30 +0000
+Message-ID: <169443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169442
-X-GitHub-Login: hexchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169443
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-BIND 9.18.0 removed the python-based dnssec-keymgr, leading to failures in the nsd-dnssec unit.
+
 ```
-Apr 20 12:41:12 koryaksky nsd-dnssec-start[4182876]: /nix/store/0rm8aws5rfxj4crab61yzffqldvc6xg2-unit-script-nsd-dnssec-start/bin/nsd-dnssec-start: line 7: /nix/store/57knpqw2siwi6saz3vws91hq33pvsg51-bind-9.18.1/bin/dnssec-keymgr: No such 
-file or directory
+...
+[     5.668] (II) AMDGPU: Driver for AMD Radeon:
+	All GPUs supported by the amdgpu kernel driver
+[     5.671] (II) AMDGPU(0): [KMS] Kernel modesetting enabled.
+[     5.671] (EE) AMDGPU(0): [drm] Failed to open DRM device for pci:0000:03:00.0: No such file or directory
+[     5.671] (EE) Screen 0 deleted because of no matching config section.
+[     5.671] (II) UnloadModule: "amdgpu"
+[     5.671] (EE) Device(s) detected, but none match those in the config file.
+[     5.671] (EE) 
+Fatal server error:
+[     5.671] (EE) no screens found(EE) 
 ```
+
+X.0.log: https://gist.github.com/davidak/6704cc4a980745f54e614ee30520dc0a
+
+Even without `services.xserver.videoDrivers = [ "amdgpu" ];`: https://gist.github.com/davidak/23d128e318e80bef32112baaef21d466
+
 ### Steps To Reproduce
-Enable dnssec handling via `services.nsd.zones.<name>.dnssec`
+Steps to reproduce the behavior:
+1. i have rolled back from unstable where it works (not sure if X has state that might cause such issues)
+2. have system with amd gpu
+3. use pantheon desktop (which uses X11)
 
 ### Expected behavior
-dnssec is properly handled
+X11 starting
 
 ### Additional context
-The deprecation of the dnssec-keymgr tool is documented here: https://downloads.isc.org/isc/bind9/9.18.2/doc/arm/html/notes.html#removed-features
+Same error message as in https://github.com/NixOS/nixpkgs/issues/167909 (same system)
 
-Potential fix: package up https://gitlab.isc.org/isc-projects/dnssec-keymgr and use it instead of the no-longer included tools.
+It worked before on NixOS stable before i updated to unstable! I don't have the generation anymore.
 
 ### Notify maintainers
-@hrdinka
+
+maybe @corngood ?
 
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.34, NixOS, 22.05 (Quokka), 22.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - nixpkgs: `/etc/src/nixpkgs`
-```
-current nixpkgs hash: 1ffba9f2f683063c2b14c9f4d12c55ad5f4ed887
+
+NixOS 21.11.337107.147b03fa8eb
+
+Also reproducible with
+
+- 21.11pre335443.e84444b14cc
+- 21.11pre337040.a62ce97f92b
+
+(pretty sure it worked there before i upgraded).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/169442
+GitHub: https://github.com/NixOS/nixpkgs/issues/169443
