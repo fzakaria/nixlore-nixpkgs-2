@@ -1,13 +1,13 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "sledgehammervampire" <sledgehammervampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] isabelle: make closer to upstream
-Date: Wed, 20 Apr 2022 09:26:43 +0000
-Message-ID: <157629.rc853924597@nixpkgs.nixlore.dev>
+Date: Wed, 20 Apr 2022 10:06:25 +0000
+Message-ID: <157629.rc853961270@nixpkgs.nixlore.dev>
 In-Reply-To: <157629.rc839527520@nixpkgs.nixlore.dev>
 References: <157629@nixpkgs.nixlore.dev> <157629.rc839527520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157629#discussion_r853924597
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157629#discussion_r853961270
+X-GitHub-Login: sledgehammervampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ln -s ${polyml}/lib/* $out
 > +    ln -s ${sha1}/lib/* $out
 
-If you want to amend your PR, here is the code: https://github.com/jvanbruegge/nixpkgs/commit/9aa4c5dbfc806b2f71ad351fc79d5d0312e0caa4
+I've amended my PR.
