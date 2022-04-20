@@ -1,64 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_gnome.simple-scan:_42.0_=E2=86=92_42.1?=
-Date: Wed, 20 Apr 2022 03:25:56 +0000
-Message-ID: <169391.patch.a4512530fe35@nixpkgs.nixlore.dev>
-In-Reply-To: <169391@nixpkgs.nixlore.dev>
-References: <169391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notejot: 3.4.9 -> 3.5.1
+Date: Wed, 20 Apr 2022 03:33:15 +0000
+Message-ID: <169392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169391/commits/a4512530fe35a0a2fa2e1322e13b332adefe4b13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169392
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/simple-scan/-/compare/42.0...42.1
+###### Description of changes
 
-Also:
-- move vala to nativeBuildInputs
-- remove adwaita-icon-theme from buildInputs
+https://github.com/lainsce/notejot/compare/3.4.9...3.5.1
+
+- The custom post install script is gone (upstream change)
+- Icons are no longer picked up by wrappers by default (downstream change)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/desktops/gnome/core/simple-scan/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/core/simple-scan/default.nix b/pkgs/desktops/gnome/core/simple-scan/default.nix
-index dd96e254109d..e656624c5c04 100644
---- a/pkgs/desktops/gnome/core/simple-scan/default.nix
-+++ b/pkgs/desktops/gnome/core/simple-scan/default.nix
-@@ -25,11 +25,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "simple-scan";
--  version = "42.0";
-+  version = "42.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-rB+Fev0LyIl90gRQI618VxPlzu/KVrCzzF6aR5UylYY=";
-+    sha256 = "sha256-hZvAYRwXabW9q6ljne7TWfUEdMLuz1i7v9fOIZEbIiY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
-     wrapGAppsHook
-     libxml2
-     gobject-introspection # For setup hook
-+    vala
-   ];
- 
-   buildInputs = [
-@@ -49,14 +50,12 @@ stdenv.mkDerivation rec {
-     gdk-pixbuf
-     colord
-     glib
--    gnome.adwaita-icon-theme
-     gusb
-     gtk3
-     libhandy
-     libwebp
-     packagekit
-     sane-backends
--    vala
-   ];
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/169392
+base-commit: 62745b65f4684a4772bd70fdfa09669a9c6af874
