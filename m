@@ -1,22 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python3Packages.sendgrid: add missing input
-Date: Wed, 20 Apr 2022 14:31:08 +0000
-Message-ID: <169446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] peazip: init at 9.9.0
+Date: Wed, 20 Apr 2022 14:32:37 +0000
+Message-ID: <169447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169446
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Description of changes
-Fix build (https://hydra.nixos.org/build/173926745)
+
+Taking on #167707. Add the peazip package.
 
 ###### Things done
 
 - Built on platform(s)
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -33,8 +34,8 @@ Fix build (https://hydra.nixos.org/build/173926745)
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
   - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169446
-base-commit: b161e729ab3f7902645fa4308b87ec97515e2f25
+GitHub: https://github.com/NixOS/nixpkgs/pull/169447
+base-commit: 9049df5a042d6496c7aaa41ced282f3798127eef
