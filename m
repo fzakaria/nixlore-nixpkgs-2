@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: 2022.4.5 -> 2022.4.6
-Date: Wed, 20 Apr 2022 21:10:22 +0000
-Message-ID: <169472.merged.1650489022@nixpkgs.nixlore.dev>
-In-Reply-To: <169472@nixpkgs.nixlore.dev>
-References: <169472@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_aws-sdk-cpp:_1.9.150_=E2=86=92_1.9.238?=
+Date: Wed, 20 Apr 2022 21:18:25 +0000
+Message-ID: <169281.c1104464509@nixpkgs.nixlore.dev>
+In-Reply-To: <169281@nixpkgs.nixlore.dev>
+References: <169281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169472
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169281#issuecomment-1104464509
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c81321c7f90eef6bedf0685d402294497af3e187.
+I propose removing it as a channel blocker. I don't see any reason why i686 packages should be channel blockers in this the year of our lord 2022.
