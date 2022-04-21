@@ -1,16 +1,19 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sumneko 3.1.0 breaks under darwin
-Date: Thu, 21 Apr 2022 10:17:19 +0000
-Message-ID: <169562.c1105015999@nixpkgs.nixlore.dev>
-In-Reply-To: <169562@nixpkgs.nixlore.dev>
-References: <169562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwntools: 4.7.0 -> 4.8.0
+Date: Thu, 21 Apr 2022 10:19:41 +0000
+Message-ID: <169563.r948392554@nixpkgs.nixlore.dev>
+In-Reply-To: <169563@nixpkgs.nixlore.dev>
+References: <169563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169562#issuecomment-1105015999
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169563#pullrequestreview-948392554
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.0.1 is the last version that successfully builds under darwin. 
-Everything above (currently 3.0.2 and 3.1.0) breaks during build.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
