@@ -1,15 +1,15 @@
-From: "ebbertd" <ebbertd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncloud-client: 2.10.0.6519 -> 2.10.1.7187
-Date: Thu, 21 Apr 2022 10:24:16 +0000
-Message-ID: <167906.c1105024784@nixpkgs.nixlore.dev>
-In-Reply-To: <167906@nixpkgs.nixlore.dev>
-References: <167906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pulseaudio: enable advanced bluetooth codecs
+Date: Thu, 21 Apr 2022 11:12:46 +0000
+Message-ID: <168012.merged.1650539566@nixpkgs.nixlore.dev>
+In-Reply-To: <168012@nixpkgs.nixlore.dev>
+References: <168012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167906#issuecomment-1105024784
-X-GitHub-Login: ebbertd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168012
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and seems to work fine.
+Merged into staging as 7a89f668fa6cdc57dc10719ab9b37bd25c4b39e5.
