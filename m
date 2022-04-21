@@ -1,27 +1,15 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphviz: 2.49.3 -> 2.50.0
-Date: Thu, 21 Apr 2022 15:35:54 +0000
-Message-ID: <168502.rc855323449@nixpkgs.nixlore.dev>
-In-Reply-To: <168502.rc855236471@nixpkgs.nixlore.dev>
-References: <168502@nixpkgs.nixlore.dev> <168502.rc855236471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add espeakup and pyttsx3 packages
+Date: Thu, 21 Apr 2022 16:46:45 +0000
+Message-ID: <168089.c1105460491@nixpkgs.nixlore.dev>
+In-Reply-To: <168089@nixpkgs.nixlore.dev>
+References: <168089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168502#discussion_r855323449
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168089#issuecomment-1105460491
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-> @@ -28,26 +28,16 @@ let
-> [...]
-> +    sha256 = "1psfgr8y4hh9yyzl04f7xbqb2y9k1xbja051j6b06q9dx7bmkmky";
->    };
->  
-> -  patches = [
-> -    # Fix cross.
-> -    # https://gitlab.com/graphviz/graphviz/-/merge_requests/2281
-> -    # Remove when version > 2.49.3.
-> -    (fetchpatch {
-
-Done :+1:
+Sorry, forgot about this. Since no-one else reviewed, we can merge this after rebasing to resolve the conflicts.
