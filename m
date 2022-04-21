@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gnomeExtensions: improve update script
-Date: Thu, 21 Apr 2022 22:29:37 +0000
-Message-ID: <168981.rc855638223@nixpkgs.nixlore.dev>
-In-Reply-To: <168981.rc855515402@nixpkgs.nixlore.dev>
-References: <168981@nixpkgs.nixlore.dev> <168981.rc855515402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] *: riscv fixes/changes
+Date: Thu, 21 Apr 2022 23:45:18 +0000
+Message-ID: <168826.c1105860913@nixpkgs.nixlore.dev>
+In-Reply-To: <168826@nixpkgs.nixlore.dev>
+References: <168826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168981#discussion_r855638223
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#issuecomment-1105860913
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-> @@ -37,6 +36,10 @@
->  for shell_version in supported_versions.keys():
->      package_name_registry[shell_version] = {}
->  
-> +dir_path = Path(__file__).resolve().parent
-
-That sounds too much to me like CWD/PWD.
+Temporarily reverting #121147 in this PR to fix man-db build.
