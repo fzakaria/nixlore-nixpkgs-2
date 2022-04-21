@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dsq: 0.14.0 -> 0.15.1
-Date: Thu, 21 Apr 2022 02:03:20 +0000
-Message-ID: <169509.patch.7e242b510ee2@nixpkgs.nixlore.dev>
-In-Reply-To: <169509@nixpkgs.nixlore.dev>
-References: <169509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc8102Binary: fix w/ store path containing "xxx"
+Date: Thu, 21 Apr 2022 02:11:43 +0000
+Message-ID: <169230.rc854718082@nixpkgs.nixlore.dev>
+In-Reply-To: <169230.patch.d331463a2c7e@nixpkgs.nixlore.dev>
+References: <169230@nixpkgs.nixlore.dev> <169230.patch.d331463a2c7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169509/commits/7e242b510ee2a6f7b542bb09e2f9816a3e720d0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169230#discussion_r854718082
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dsq/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+> @@ -272,6 +272,12 @@ stdenv.mkDerivation rec {
+>      lib.optionalString stdenv.isLinux ''
+>        find . -type f -executable -exec patchelf \
+>            --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
+> +    '' +
+> +    # The Makefile uses 'xxx' as a temporary placeholder in some path substitution
+> +    # machinery which can break the build if the store path / prefix happens to
+> +    # contain this string.
 
-diff --git a/pkgs/tools/misc/dsq/default.nix b/pkgs/tools/misc/dsq/default.nix
-index bb884c5a2933..8df3c2183ec7 100644
---- a/pkgs/tools/misc/dsq/default.nix
-+++ b/pkgs/tools/misc/dsq/default.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "dsq";
--  version = "0.14.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "multiprocessio";
-     repo = "dsq";
-     rev = version;
--    hash = "sha256-BhWcl0yMpTi/6+dFk6wX/rMkH1k9m9eVm40iNwZGrJM=";
-+    hash = "sha256-AT5M3o1cvRIZyyA28uX+AI4p9I3SzX3OCdBcIFGKspw=";
-   };
- 
--  vendorSha256 = "sha256-mSF2oNdTKAg3iRejKkn24hSCJDM6iOkRMruic73ceX4=";
-+  vendorSha256 = "sha256-yfhLQBmWkG0ZLjI/ArLZkEGvClmZXkl0o7fEu5JqHM8=";
- 
-   nativeBuildInputs = [ diffutils ];
- 
+```suggestion
+    # contain this string.
+    # https://gitlab.haskell.org/ghc/ghc/-/issues/21402
+```
