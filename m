@@ -1,15 +1,28 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-cryptsetup is broken when used with tpm2
-Date: Thu, 21 Apr 2022 06:47:28 +0000
-Message-ID: <167994.c1104783122@nixpkgs.nixlore.dev>
-In-Reply-To: <167994@nixpkgs.nixlore.dev>
-References: <167994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pulseaudio: enable advanced bluetooth codecs
+Date: Thu, 21 Apr 2022 06:50:09 +0000
+Message-ID: <168012.rc854840298@nixpkgs.nixlore.dev>
+In-Reply-To: <168012.patch.9823f36c0c2a@nixpkgs.nixlore.dev>
+References: <168012@nixpkgs.nixlore.dev> <168012.patch.9823f36c0c2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167994#issuecomment-1104783122
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168012#discussion_r854840298
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I might be completely off, but running patchelf inside of a cryptsetup derivation yields dependency loop, since we have to drag systemd in it.
+> diff --git a/.editorconfig b/.editorconfig
+> @@ -55,6 +55,11 @@ trim_trailing_whitespace = unset
+>  [*.lock]
+>  indent_size = unset
+>  
+> +# trailing whitespace is an actual syntax element of classic Markdown/
+> +# CommonMark to enforce a line break
+> +[**.md]
+
+We don't need to match path separators at the top level so we only need one `*`, consistent with the others above it.
+
+```suggestion
+[*.md]
+```
