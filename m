@@ -1,39 +1,66 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "papojari" <papojari-git.ovoid@aleeas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seehecht: init at 3.0.2
-Date: Thu, 21 Apr 2022 17:04:52 +0000
-Message-ID: <169607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seehecht: init at 3.0.2
+Date: Thu, 21 Apr 2022 17:04:53 +0000
+Message-ID: <169607.patch.98fd9445717b@nixpkgs.nixlore.dev>
+In-Reply-To: <169607@nixpkgs.nixlore.dev>
+References: <169607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169607/commits/98fd9445717b684894fb07e415772e459b42ffc0
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169607
-base-commit: fb52e287c79457f253d3e2c5647d1b8697d1b14b
+ pkgs/tools/text/seehecht/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/text/seehecht/default.nix
+
+diff --git a/pkgs/tools/text/seehecht/default.nix b/pkgs/tools/text/seehecht/default.nix
+new file mode 100644
+index 000000000000..e9ee07ee8ca6
+--- /dev/null
++++ b/pkgs/tools/text/seehecht/default.nix
+@@ -0,0 +1,27 @@
++{ lib, rustPlatform, fetchFromGitea }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "seehecht";
++  version = "3.0.2";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "papojari";
++    repo = "seehecht";
++    rev = "v${version}";
++    sha256 = "sha256-x5zZEDaBmWpyvY+sKuiK4L+hc85prxCueWYUNMi9ty0=";
++  };
++
++  cargoSha256 = "sha256-mWGmMtUYeM97SM+/jtOzkAe1usuZT4yOI6PAbiGKe7M=";
++
++  postInstall = ''
++    ln -s $out/bin/seh $out/bin/seehecht
++  '';
++
++  meta = with lib; {
++    description = "A tool to quickly open a markdown document with already filled out frontmatter";
++    license = licenses.lgpl3Only;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ papojari ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ea60de4130e9..80c10daaa06b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10018,6 +10018,8 @@ with pkgs;
+ 
+   securefs = callPackage ../tools/filesystems/securefs { };
+ 
++  seehecht = callPackage ../tools/text/seehecht { };
++
+   seexpr = callPackage ../development/compilers/seexpr { };
+ 
+   setroot = callPackage  ../tools/X11/setroot { };
