@@ -1,35 +1,17 @@
-From: "Richard Halford" <richard@xhalford.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add rsHalford
-Date: Thu, 21 Apr 2022 13:15:30 +0000
-Message-ID: <169582.patch.ee2c03d7c7fa@nixpkgs.nixlore.dev>
-In-Reply-To: <169582@nixpkgs.nixlore.dev>
-References: <169582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chntpw: Fix build on macos
+Date: Thu, 21 Apr 2022 13:16:03 +0000
+Message-ID: <169560.c1105193311@nixpkgs.nixlore.dev>
+In-Reply-To: <169560@nixpkgs.nixlore.dev>
+References: <169560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169582/commits/ee2c03d7c7fa9a07d400cc788c353f494da0a21c
-X-GitHub-Login: rsHalford
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169560#issuecomment-1105193311
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+chntpw has a _lot_ of bugs that cause this to not really work. Debian has a ton of patches to fix a lot of those bugs: https://salsa.debian.org/debian/chntpw/-/tree/4d2a2fad17d7a28acbbed06e49b6dcec30006198/debian/patches
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8587a1fb02c3..a9f4c35c0b34 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10836,6 +10836,12 @@
-     githubId = 373566;
-     name = "Ronuk Raval";
-   };
-+  rsHalford = {
-+    email = "richard@xhalford.com";
-+    github = "rsHalford";
-+    githubId = 63303646;
-+    name = "Richard Halford";
-+  };
-   rski = {
-     name = "rski";
-     email = "rom.skiad+nix@gmail.com";
+Building with them fixes a lot of the issues I'm seeing. I'll try to integrate them here.
