@@ -1,35 +1,45 @@
-From: "Hernan Lopez Vergara" <hlopezvg@gmail.com>
+From: "bradbeck" <bradbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yajl: fix url for fetching archive
-Date: Thu, 21 Apr 2022 14:47:05 +0000
-Message-ID: <169589.patch.1575eb8c3bc9@nixpkgs.nixlore.dev>
-In-Reply-To: <169589@nixpkgs.nixlore.dev>
-References: <169589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cue: 0.4.2 -> 0.4.3
+Date: Thu, 21 Apr 2022 14:47:11 +0000
+Message-ID: <169590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169589/commits/1575eb8c3bc913a2a34f5377269869d6be1afe2c
-X-GitHub-Login: hlopezvg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169590
+X-GitHub-Login: bradbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Accessing archive using current rev leads to an error saying that:
-the given path has multiple possibilities: #Git::Ref:0x00007f4cdbb09cd8, #Git::Ref:0x00007f4cdbb09008
+https://github.com/cue-lang/cue/releases/tag/v0.4.3
+Signed-off-by: Brad Beck <bradley.beck@gmail.com>
 
-Altering rev variable by adding the extra path resolves the problem
+###### Description of changes
+
+[Release on GitHub](https://github.com/cue-lang/cue/releases/tag/v0.4.3)
+[Comparing Changes](https://github.com/cue-lang/cue/compare/v0.4.2...v0.4.3)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/yajl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/yajl/default.nix b/pkgs/development/libraries/yajl/default.nix
-index 645329f83cdb..022284b0b130 100644
---- a/pkgs/development/libraries/yajl/default.nix
-+++ b/pkgs/development/libraries/yajl/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "lloyd";
-     repo = "yajl";
--    rev = version;
-+    rev = "refs/tags/${version}";
-     sha256 = "00yj06drb6izcxfxfqlhimlrb089kka0w0x8k27pyzyiq7qzcvml";
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/169590
+base-commit: 60f21be46b7e270bc76e87a88d6ec27878415db5
