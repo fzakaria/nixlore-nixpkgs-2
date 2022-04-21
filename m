@@ -1,54 +1,16 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sane-backends: fix build on Darwin
-Date: Thu, 21 Apr 2022 02:15:27 +0000
-Message-ID: <169510.patch.f6999e0cc5d3@nixpkgs.nixlore.dev>
-In-Reply-To: <169510@nixpkgs.nixlore.dev>
-References: <169510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages: 11.5 -> 11.6 and gcc11
+Date: Thu, 21 Apr 2022 02:15:29 +0000
+Message-ID: <169484.c1104636628@nixpkgs.nixlore.dev>
+In-Reply-To: <169484@nixpkgs.nixlore.dev>
+References: <169484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169510/commits/f6999e0cc5d3b5b970bfa2fdc52e9c9fbcde2091
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169484#issuecomment-1104636628
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/sane/backends/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-index 93a7d75ce45a..d3c5b1c0b75f 100644
---- a/pkgs/applications/graphics/sane/backends/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/default.nix
-@@ -40,18 +40,19 @@ stdenv.mkDerivation {
-   buildInputs = [
-     avahi
-     libgphoto2
--    libieee1284
-     libjpeg
-     libpng
-     libtiff
-     libusb1
--    libv4l
--    net-snmp
-     curl
--    systemd
-     libxml2
-     poppler
-     gawk
-+  ] ++ lib.optionals stdenv.isLinux [
-+    libieee1284
-+    libv4l
-+    net-snmp
-+    systemd
-   ];
- 
-   enableParallelBuilding = true;
-@@ -113,6 +114,6 @@ stdenv.mkDerivation {
-     '';
-     homepage = "http://www.sane-project.org/";
-     license = licenses.gpl2Plus;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+Colmap has been failing since `gcc10 -> gcc11`.
+Tensorflow [has been](https://hercules-ci.com/accounts/github/SomeoneSerge/derivations/%2Fnix%2Fstore%2Fl68cll95apls11wg91bnxldb69dv38p2-tensorflow-gpu-2.8.0.drv/log?via-job=2f1c5401-ff19-437f-9f56-c5c47dba1e10) failing with this `std::__throw_bad_array_new_length()@GLIBCXX_3.4.29` too
