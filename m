@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jesec-rtorrent: 0.9.8-r15 -> 0.9.8-r16
-Date: Thu, 21 Apr 2022 18:02:35 +0000
-Message-ID: <169236.c1105551531@nixpkgs.nixlore.dev>
-In-Reply-To: <169236@nixpkgs.nixlore.dev>
-References: <169236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.stable: 2.7.0 -> 2.8.0
+Date: Thu, 21 Apr 2022 18:18:25 +0000
+Message-ID: <169477.merged.1650565105@nixpkgs.nixlore.dev>
+In-Reply-To: <169477@nixpkgs.nixlore.dev>
+References: <169477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169236#issuecomment-1105551531
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169477
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres Maybe we should consider reverting the addition of the package set/scope for the rtorrent and libtorrent variations?
+Merged into master as b57126a16e9a70fc763b517ad45bf5f16f9e4dab.
