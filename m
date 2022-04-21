@@ -1,40 +1,85 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lasso: switch to python3
-Date: Thu, 21 Apr 2022 22:22:27 +0000
-Message-ID: <169641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lasso: switch to python3
+Date: Thu, 21 Apr 2022 22:22:28 +0000
+Message-ID: <169641.patch.43049e863cce@nixpkgs.nixlore.dev>
+In-Reply-To: <169641@nixpkgs.nixlore.dev>
+References: <169641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169641/commits/43049e863cce1d1bca7d017afa60186be0c047e6
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Builds just fine with python3. #148779
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169641
-base-commit: 41b500b737e0ee3d9bfb4e0175d7d3bc88c59111
+ pkgs/development/libraries/lasso/default.nix | 42 ++++++++++++++++----
+ 1 file changed, 34 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/lasso/default.nix b/pkgs/development/libraries/lasso/default.nix
+index 81cd3799a363..06825c5379d9 100644
+--- a/pkgs/development/libraries/lasso/default.nix
++++ b/pkgs/development/libraries/lasso/default.nix
+@@ -1,22 +1,49 @@
+-{ lib, stdenv, autoconf, automake, autoreconfHook, fetchurl, glib, gobject-introspection, gtk-doc, libtool, libxml2, libxslt, openssl, pkg-config, python27Packages, xmlsec, zlib }:
++{ lib, stdenv
++, autoreconfHook
++, fetchurl
++, glib
++, gobject-introspection
++, gtk-doc
++, libtool
++, libxml2
++, libxslt
++, openssl
++, pkg-config
++, python3
++, xmlsec
++, zlib
++}:
+ 
+ stdenv.mkDerivation rec {
+-
+   pname = "lasso";
+   version = "2.8.0";
+ 
+   src = fetchurl {
+     url = "https://dev.entrouvert.org/lasso/lasso-${version}.tar.gz";
+-    sha256 = "sha256-/8vVhR2YWGx+HK9DutZhZCEaO2HRK/hgoFmESP+fKzg=";
+-
++    hash = "sha256-/8vVhR2YWGx+HK9DutZhZCEaO2HRK/hgoFmESP+fKzg=";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config autoconf automake ];
+-  buildInputs = [ glib gobject-introspection gtk-doc libtool libxml2 libxslt openssl python27Packages.six xmlsec zlib ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    python3
++  ];
++
++  buildInputs = [
++    glib
++    gobject-introspection
++    gtk-doc
++    libtool
++    libxml2
++    libxslt
++    openssl
++    python3.pkgs.six
++    xmlsec
++    zlib
++  ];
+ 
+   configurePhase = ''
+     ./configure --with-pkg-config=$PKG_CONFIG_PATH \
+-                --disable-python \
+                 --disable-perl \
+                 --prefix=$out
+   '';
+@@ -28,5 +55,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ womfoo ];
+   };
+-
+ }
