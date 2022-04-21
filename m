@@ -1,17 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readline: default to readline81 instead of readline6
-Date: Wed, 30 Mar 2022 04:10:03 +0000
-Message-ID: <151090.c1082600378@nixpkgs.nixlore.dev>
-In-Reply-To: <151090@nixpkgs.nixlore.dev>
-References: <151090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: fix wrapping of OpenDebugAD7
+Date: Thu, 21 Apr 2022 13:21:12 +0000
+Message-ID: <151228.c1105198706@nixpkgs.nixlore.dev>
+In-Reply-To: <151228@nixpkgs.nixlore.dev>
+References: <151228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151090#issuecomment-1082600378
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151228#issuecomment-1105198706
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also found that `psql` from `postgresql_13` behaves poorly on aarch64-darwin with old readline, so I'm looking at this again. I've rebased it onto current staging.
-
-I don't think I have the resources to test this effectively. Do we send this to staging and see what hydra shows up?
+@jraygauthier I'd like to merge this as is, as you say it's a clear improvement on the opaquely broken state at the moment. Would you be ok with me doing that and opening an issue about the so version?
