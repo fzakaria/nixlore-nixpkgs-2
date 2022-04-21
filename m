@@ -1,15 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] retroarch: 1.10.2 -> 1.10.3; libretro: unstable-2022-04-08 -> unstable-2022-04-21
-Date: Thu, 21 Apr 2022 20:58:15 +0000
-Message-ID: <169619.c1105752857@nixpkgs.nixlore.dev>
-In-Reply-To: <169619@nixpkgs.nixlore.dev>
-References: <169619@nixpkgs.nixlore.dev>
+Subject: Android: SDK Tools is deprecated. Switch to cmdline-tools instead
+Date: Thu, 21 Apr 2022 20:59:43 +0000
+Message-ID: <169634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169619#issuecomment-1105752857
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169634
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @aanderse.
+Android SDK Tools have been deprecated for a while: https://developer.android.com/studio/releases/sdk-tools
+
+`androidEnv.composeAndroidPackages` should migrate to using the `cmdline-tools` package for the latest in Android development. This should also fix `flutter doctor` not finding the Android tools.
+
+@miallo
+@SuperSandro2000
+@numinit
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169634
