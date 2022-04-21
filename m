@@ -1,20 +1,19 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3: fix overriding of interpreters, closes #163639
-Date: Thu, 21 Apr 2022 07:29:51 +0000
-Message-ID: <169475.c1104815283@nixpkgs.nixlore.dev>
-In-Reply-To: <169475@nixpkgs.nixlore.dev>
-References: <169475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 0.35.2 -> 0.36.0
+Date: Thu, 21 Apr 2022 07:31:31 +0000
+Message-ID: <169544.c1104816659@nixpkgs.nixlore.dev>
+In-Reply-To: <169544@nixpkgs.nixlore.dev>
+References: <169544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169475#issuecomment-1104815283
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169544#issuecomment-1104816659
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That makes sense. I suppose we could filter derivations out of inputs.
+As described in https://github.com/NixOS/nixpkgs/pull/166965#issuecomment-1099904410, wasmtime revision b1dfe5835a74662f46bb57e656648df79061e0fa builds and links in darwin x86_64.
 
-Yeah, that's a far more palatable solution.
-Additionally that would have the benefit of actually behaving as expected when overriding a dependency as `null`, but it wouldn't work as expected when a dependency is overriden with `overrideattrs`.
+I just realized b1dfe5835a74662f46bb57e656648df79061e0fa is not included in wasmtime 0.36.0.
 
-Tried that out in https://github.com/adisbladis/nixpkgs/commit/9203631a72b76edc851c92126697aebdb38856d9 and it also works just fine to build a cross compiled environment.
+We will have to wait for another release that includes it.
