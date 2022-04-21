@@ -1,38 +1,23 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "DzmitrySudnik" <DzmitrySudnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ptex: remove python2 as dependency
-Date: Thu, 21 Apr 2022 15:04:05 +0000
-Message-ID: <169595.patch.99efa0e292a3@nixpkgs.nixlore.dev>
-In-Reply-To: <169595@nixpkgs.nixlore.dev>
-References: <169595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yajl: fix url for fetching archive
+Date: Thu, 21 Apr 2022 15:05:39 +0000
+Message-ID: <169589.rc855291358@nixpkgs.nixlore.dev>
+In-Reply-To: <169589.patch.1575eb8c3bc9@nixpkgs.nixlore.dev>
+References: <169589@nixpkgs.nixlore.dev> <169589.patch.1575eb8c3bc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169595/commits/99efa0e292a390f44ba15830c00e2dbc8c217aad
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169589#discussion_r855291358
+X-GitHub-Login: DzmitrySudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer required as of 2.4.1
----
- pkgs/development/libraries/ptex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/yajl/default.nix b/pkgs/development/libraries/yajl/default.nix
+> @@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+>    src = fetchFromGitHub {
+>      owner = "lloyd";
+>      repo = "yajl";
+> -    rev = version;
+> +    rev = "refs/heads/"+version;
 
-diff --git a/pkgs/development/libraries/ptex/default.nix b/pkgs/development/libraries/ptex/default.nix
-index 561c9cf93c2c..5d40ff183e77 100644
---- a/pkgs/development/libraries/ptex/default.nix
-+++ b/pkgs/development/libraries/ptex/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, zlib, python2, cmake, pkg-config }:
-+{ lib, stdenv, fetchFromGitHub, zlib, cmake, pkg-config }:
- 
- stdenv.mkDerivation rec
- {
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec
-   outputs = [ "bin" "dev" "out" "lib" ];
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ zlib python2 pkg-config ];
-+  buildInputs = [ zlib pkg-config ];
- 
-   # Can be removed in the next release
-   # https://github.com/wdas/ptex/pull/42
+I believe that should be "refs/tags/". "refs/heads/" gives a different sha256.
