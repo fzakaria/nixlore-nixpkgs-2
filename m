@@ -1,15 +1,27 @@
-From: "wozeparrot" <wozeparrot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hyprland compositor / wayland window manager
-Date: Thu, 21 Apr 2022 14:11:05 +0000
-Message-ID: <168392.c1105266704@nixpkgs.nixlore.dev>
-In-Reply-To: <168392@nixpkgs.nixlore.dev>
-References: <168392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphviz: 2.49.3 -> 2.50.0
+Date: Thu, 21 Apr 2022 14:16:46 +0000
+Message-ID: <168502.rc855236471@nixpkgs.nixlore.dev>
+In-Reply-To: <168502.patch.8f25cec30f97@nixpkgs.nixlore.dev>
+References: <168502@nixpkgs.nixlore.dev> <168502.patch.8f25cec30f97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168392#issuecomment-1105266704
-X-GitHub-Login: wozeparrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168502#discussion_r855236471
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On nix it was pretty simple for me to build wlroots-git, just take the 0.15 wlroots nix derivation, copy it, change the commit and hash and it just built.
+> diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
+> @@ -28,26 +28,16 @@ let
+> [...]
+> +    sha256 = "1psfgr8y4hh9yyzl04f7xbqb2y9k1xbja051j6b06q9dx7bmkmky";
+>    };
+>  
+> -  patches = [
+> -    # Fix cross.
+> -    # https://gitlab.com/graphviz/graphviz/-/merge_requests/2281
+> -    # Remove when version > 2.49.3.
+> -    (fetchpatch {
+
+Please remove the unused fetchpatch from inputs.
