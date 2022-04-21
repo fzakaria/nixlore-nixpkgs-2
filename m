@@ -1,19 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coqtail-math:_20201124_=E2=86=92_8.?= =?utf-8?q?14?=
-Date: Thu, 21 Apr 2022 05:49:20 +0000
-Message-ID: <169481.c1104743385@nixpkgs.nixlore.dev>
-In-Reply-To: <169481@nixpkgs.nixlore.dev>
-References: <169481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pykeyatome: 1.5.1 -> 1.5.2
+Date: Thu, 21 Apr 2022 05:56:59 +0000
+Message-ID: <169527.r948088602@nixpkgs.nixlore.dev>
+In-Reply-To: <169527@nixpkgs.nixlore.dev>
+References: <169527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169481#issuecomment-1104743385
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169527#pullrequestreview-948088602
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169481` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- coqPackages.coqtail-math
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
