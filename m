@@ -1,63 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.dataset: disable on older Python releasese
-Date: Thu, 21 Apr 2022 08:28:30 +0000
-Message-ID: <169555.patch.091a1b3aa18a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.datasets: update inputs
+Date: Thu, 21 Apr 2022 08:28:31 +0000
+Message-ID: <169555.patch.4d33027198a8@nixpkgs.nixlore.dev>
 In-Reply-To: <169555@nixpkgs.nixlore.dev>
 References: <169555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169555/commits/091a1b3aa18a9fd91b8c59d34840b59a31018b58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169555/commits/4d33027198a83923ddf384275457488e41533fea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dataset/default.nix           | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ .../python-modules/datasets/default.nix       | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dataset/default.nix b/pkgs/development/python-modules/dataset/default.nix
-index 38de0218dec0..514876761ebf 100644
---- a/pkgs/development/python-modules/dataset/default.nix
-+++ b/pkgs/development/python-modules/dataset/default.nix
-@@ -1,22 +1,28 @@
+diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
+index baf27639fd4a..aa3cd42e5086 100644
+--- a/pkgs/development/python-modules/datasets/default.nix
++++ b/pkgs/development/python-modules/datasets/default.nix
+@@ -1,15 +1,19 @@
  { lib
-+, alembic
-+, banal
++, aiohttp
  , buildPythonPackage
- , fetchPypi
+-, fetchFromGitHub
+ , dill
+-, filelock
++, fetchFromGitHub
+ , fsspec
+ , huggingface-hub
++, importlib-metadata
+ , multiprocess
+ , numpy
++, packaging
+ , pandas
+ , pyarrow
 +, pythonOlder
- , sqlalchemy
--, alembic
--, banal
+ , requests
++, responses
+ , tqdm
+ , xxhash
  }:
- 
+@@ -17,26 +21,33 @@
  buildPythonPackage rec {
-   pname = "dataset";
-   version = "1.5.2";
+   pname = "datasets";
+   version = "1.18.3";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-TDZ6fAqFxOdI79o07uMAw/zD8HbHXDKQt0mnoFM1yEc=";
-+    hash = "sha256-TDZ6fAqFxOdI79o07uMAw/zD8HbHXDKQt0mnoFM1yEc=";
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-2x6DpsDcVF2O5iJKeMEGw/aJwZPc7gSGaK2947c3B6s=";
++    hash = "sha256-2x6DpsDcVF2O5iJKeMEGw/aJwZPc7gSGaK2947c3B6s=";
    };
  
    propagatedBuildInputs = [
--    sqlalchemy alembic banal
-+    alembic
-+    banal
-+    sqlalchemy
++    aiohttp
+     dill
+-    filelock
+     fsspec
+     huggingface-hub
+     multiprocess
+     numpy
++    packaging
+     pandas
+     pyarrow
+     requests
++    responses
+     tqdm
+     xxhash
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
    ];
  
-   # checks attempt to import nonexistent module 'test.test' and fail
-@@ -30,6 +36,6 @@ buildPythonPackage rec {
-     description = "Toolkit for Python-based database access";
-     homepage = "https://dataset.readthedocs.io";
-     license = licenses.mit;
--    maintainers = [ maintainers.xfnw ];
-+    maintainers = with maintainers; [ xfnw ];
-   };
- }
+   # Tests require pervasive internet access.
+@@ -45,11 +56,13 @@ buildPythonPackage rec {
+   # Module import will attempt to create a cache directory.
+   postFixup = "export HF_MODULES_CACHE=$TMPDIR";
+ 
+-  pythonImportsCheck = [ "datasets" ];
++  pythonImportsCheck = [
++    "datasets"
++  ];
+ 
+   meta = with lib; {
++    description = "Open-access datasets and evaluation metrics for natural language processing";
+     homepage = "https://github.com/huggingface/datasets";
+-    description = "Fast, efficient, open-access datasets and evaluation metrics for natural language processing";
+     changelog = "https://github.com/huggingface/datasets/releases/tag/${version}";
+     license = licenses.asl20;
+     platforms = platforms.unix;
