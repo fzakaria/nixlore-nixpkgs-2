@@ -1,150 +1,41 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxpanel: switch to gtk3
-Date: Thu, 21 Apr 2022 21:10:08 +0000
-Message-ID: <169635.patch.48bec50545cb@nixpkgs.nixlore.dev>
-In-Reply-To: <169635@nixpkgs.nixlore.dev>
-References: <169635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bashblog: init at unstable-2022-03-26
+Date: Thu, 21 Apr 2022 21:10:38 +0000
+Message-ID: <169636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169635/commits/48bec50545cb0364d5bf5c847a534c92a6f97318
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169636
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/lxde/core/lxpanel/default.nix | 71 +++++++++++----------
- pkgs/top-level/all-packages.nix             |  8 +--
- 2 files changed, 42 insertions(+), 37 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/desktops/lxde/core/lxpanel/default.nix b/pkgs/desktops/lxde/core/lxpanel/default.nix
-index 1208f9cd64cf..e0567751f6e3 100644
---- a/pkgs/desktops/lxde/core/lxpanel/default.nix
-+++ b/pkgs/desktops/lxde/core/lxpanel/default.nix
-@@ -1,25 +1,25 @@
- { lib
- , stdenv
--, fetchurl
--, pkg-config
-+, autoreconfHook
-+, fetchFromGitHub
-+, cairo
-+, curl
-+, gdk-pixbuf
-+, gdk-pixbuf-xlib
- , gettext
--, m4
-+, gtk3
- , intltool
--, libxmlxx
--, keybinder
--, gtk2
-+, keybinder3
- , libX11
--, libfm
--, libwnck2
- , libXmu
- , libXpm
--, cairo
--, gdk-pixbuf
--, gdk-pixbuf-xlib
--, menu-cache
-+, libfm
-+, libwnck
-+, libxmlxx
- , lxmenu-data
-+, menu-cache
-+, pkg-config
- , wirelesstools
--, curl
- , supportAlsa ? false, alsa-lib
- }:
- 
-@@ -27,36 +27,41 @@ stdenv.mkDerivation rec {
-   pname = "lxpanel";
-   version = "0.10.1";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/lxde/${pname}-${version}.tar.xz";
--    sha256 = "sha256-HjGPV9fja2HCOlBNA9JDDHja0ULBgERRBh8bPqVEHug=";
-+  src = fetchFromGitHub {
-+    owner = "lxde";
-+    repo = "lxpanel";
-+    rev = version;
-+    hash = "sha256-YUoDFO+Ip6uWjXMP+PTJqcfiGPAE4EfjQz8F4M0FxZM=";
-   };
- 
--  nativeBuildInputs = [ pkg-config gettext m4 intltool libxmlxx ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    gettext
-+    intltool
-+    libxmlxx
-+    pkg-config
-+  ];
-+
-   buildInputs = [
--    keybinder
--    gtk2
--    libX11
--    libfm
--    libwnck2
--    libXmu
--    libXpm
-     cairo
-+    curl
-     gdk-pixbuf
-     gdk-pixbuf-xlib.dev
--    menu-cache
-+    gtk3
-+    keybinder3
-+    libX11
-+    libXmu
-+    libXpm
-+    libfm
-+    libwnck
-     lxmenu-data
--    m4
-+    menu-cache
-     wirelesstools
--    curl
-   ] ++ lib.optional supportAlsa alsa-lib;
- 
--  postPatch = ''
--    substituteInPlace src/Makefile.in \
--      --replace "@PACKAGE_CFLAGS@" "@PACKAGE_CFLAGS@ -I${gdk-pixbuf-xlib.dev}/include/gdk-pixbuf-2.0"
--    substituteInPlace plugins/Makefile.in \
--      --replace "@PACKAGE_CFLAGS@" "@PACKAGE_CFLAGS@ -I${gdk-pixbuf-xlib.dev}/include/gdk-pixbuf-2.0"
--  '';
-+  configureFlags = [
-+    "--enable-gtk3"
-+  ];
- 
-   meta = with lib; {
-     description = "Lightweight X11 desktop panel for LXDE";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 434d94509ab4..ec1d4c378ab1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14116,9 +14116,7 @@ with pkgs;
- 
-   lxmenu-data = callPackage ../desktops/lxde/core/lxmenu-data.nix { };
- 
--  lxpanel = callPackage ../desktops/lxde/core/lxpanel {
--    gtk2 = gtk2-x11;
--  };
-+  lxpanel = callPackage ../desktops/lxde/core/lxpanel { };
- 
-   lxtask = callPackage ../desktops/lxde/core/lxtask { };
- 
-@@ -18344,7 +18342,9 @@ with pkgs;
- 
-   libfishsound = callPackage ../development/libraries/libfishsound { };
- 
--  libfm = callPackage ../development/libraries/libfm { };
-+  libfm = callPackage ../development/libraries/libfm {
-+    withGtk3 = true;
-+  };
-   libfm-extra = libfm.override {
-     extraOnly = true;
-   };
+Originally it uses Markdown.pl, but the package `perlPackages.TextMarkdown` is failing, as stated [here](https://github.com/NixOS/nixpkgs/issues/169602). Other packages using it (like `shocco`) are also having the same issue. So I am using `pandoc` instead, which is supported.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169636
+base-commit: 713b41d22ae7008cc5596c58f79459a23b3e9471
