@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moltenvk: 1.1.8 -> 1.1.9
-Date: Wed, 20 Apr 2022 23:55:06 +0000
-Message-ID: <168138.merged.1650498906@nixpkgs.nixlore.dev>
-In-Reply-To: <168138@nixpkgs.nixlore.dev>
-References: <168138@nixpkgs.nixlore.dev>
+Subject: Re: jl: build failure due to ghc 9
+Date: Thu, 21 Apr 2022 01:42:33 +0000
+Message-ID: <168256.c1104622052@nixpkgs.nixlore.dev>
+In-Reply-To: <168256@nixpkgs.nixlore.dev>
+References: <168256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168138
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168256#issuecomment-1104622052
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 209244e9307aad0bbfc47f97de0e1cbde8cb72dd.
+This has been correctly marked broken in [3e6d4c0](https://github.com/NixOS/nixpkgs/pull/168049/commits/3e6d4c00a9ad98fcdceb476aab68de2f92b752b2).
+
+See also https://github.com/NixOS/nixpkgs/pull/168049 where there was a small amount of discussion about marking this broken.
