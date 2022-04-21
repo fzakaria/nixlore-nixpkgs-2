@@ -1,41 +1,79 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pjsip: enable tests
-Date: Thu, 21 Apr 2022 00:04:03 +0000
-Message-ID: <169498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pjsip: enable tests
+Date: Thu, 21 Apr 2022 00:04:04 +0000
+Message-ID: <169498.patch.c79723d2eb8a@nixpkgs.nixlore.dev>
+In-Reply-To: <169498@nixpkgs.nixlore.dev>
+References: <169498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169498/commits/c79723d2eb8ad6ba9539fcfd4a5ad269218ada22
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tests are good.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169498
-base-commit: 76009b46487b5550a78c6f77d069cea4130275c4
+ .../applications/networking/pjsip/default.nix | 39 ++++++++++++++++++-
+ 1 file changed, 38 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
+index 6406337541f8..9556c264a3e9 100644
+--- a/pkgs/applications/networking/pjsip/default.nix
++++ b/pkgs/applications/networking/pjsip/default.nix
+@@ -1,4 +1,12 @@
+-{ lib, stdenv, fetchFromGitHub, openssl, libsamplerate, alsa-lib, AppKit, fetchpatch }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, openssl
++, libsamplerate
++, alsa-lib
++, AppKit
++, fetchpatch
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pjsip";
+@@ -20,6 +28,25 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
++  postPatch = ''
++    # disable some tests that won't work in nix's build environment
++    # (but have been checked to work outside it). not all parts of the
++    # tests have simple ways to skip
++
++    sed -i \
++      -e '/^static int perform_test(/{:x; n; s@{@{ if(strstr(title,"srflx")) { PJ_LOG(3,(THIS_FILE, INDENT "SKIP")); return 0;}@; Tx;}' \
++      -e '/Iterate each test item/{:y; n; s@{@{ if(strstr(sess_cfg[i].title,"all candidates")||strstr(sess_cfg[i].title,"srflx")) { PJ_LOG(3,(THIS_FILE, INDENT "SKIP")); continue;}@; Ty;}' \
++      -e '/^static int perform_trickle_test(/{:z; n; s@{@{ if(strstr(title,"host+turn")) { PJ_LOG(3,(THIS_FILE, INDENT "SKIP")); return 0;}@; Tz;}' \
++      pjnath/src/pjnath-test/ice_test.c
++    sed -i \
++      -e '/^#define INCLUDE_CONCUR_TEST/c#define INCLUDE_CONCUR_TEST 0' \
++      pjnath/src/pjnath-test/test.h
++    sed -i \
++      -e '/^#define INCLUDE_TCP_TEST/c#define INCLUDE_TCP_TEST 0' \
++      -e '/^#define INCLUDE_TSX_DESTROY_TEST/c#define INCLUDE_TSX_DESTROY_TEST 0' \
++      pjsip/src/test/test.h
++  '';
++
+   buildInputs = [ openssl libsamplerate ]
+     ++ lib.optional stdenv.isLinux alsa-lib
+     ++ lib.optional stdenv.isDarwin AppKit;
+@@ -28,6 +55,16 @@ stdenv.mkDerivation rec {
+     export LD=$CC
+   '';
+ 
++  doCheck = true;
++  checkTarget = [
++    "pjlib-test"
++    "pjlib-util-test"
++    "pjnath-test"
++    "pjmedia-test"
++    "pjsip-test"
++  ];
++  enableParallelChecking = true;
++
+   postInstall = ''
+     mkdir -p $out/bin
+     cp pjsip-apps/bin/pjsua-* $out/bin/pjsua
