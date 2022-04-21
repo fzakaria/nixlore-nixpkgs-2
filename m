@@ -1,36 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zkfuse: add a -std=c++14 workaround for gcc-11
-Date: Thu, 21 Apr 2022 07:13:13 +0000
-Message-ID: <169543.patch.06e48b1552f2@nixpkgs.nixlore.dev>
-In-Reply-To: <169543@nixpkgs.nixlore.dev>
-References: <169543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasmtime: 0.35.2 -> 0.36.0
+Date: Thu, 21 Apr 2022 07:13:14 +0000
+Message-ID: <169544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169543/commits/06e48b1552f20408be3a76edc3b00a70a556c6bb
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169544
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise the build fails as:
+wasmtime 0.36.0 does not yet include https://github.com/bytecodealliance/wasmtime/pull/4022/commits/b1dfe5835a74662f46bb57e656648df79061e0fa, so darwin as a full platform cannot be enabled yet.
 
-    zkadapter.h:616:33: error: ISO C++17 does not allow dynamic exception specifications
 ---
- pkgs/tools/filesystems/zkfuse/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/tools/filesystems/zkfuse/default.nix b/pkgs/tools/filesystems/zkfuse/default.nix
-index 456444f3bf59..14938113a1e0 100644
---- a/pkgs/tools/filesystems/zkfuse/default.nix
-+++ b/pkgs/tools/filesystems/zkfuse/default.nix
-@@ -25,6 +25,10 @@ stdenv.mkDerivation rec {
-         -e 's,"zookeeper\.h",<zookeeper/zookeeper.h>,'
-   '';
- 
-+  # c++17 (gcc-11's default) breaks the build as:
-+  #   zkadapter.h:616:33: error: ISO C++17 does not allow dynamic exception specifications
-+  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
-+
-   installPhase = ''
-     mkdir -p $out/bin
-     cp -v src/zkfuse $out/bin
+GitHub: https://github.com/NixOS/nixpkgs/pull/169544
+base-commit: b871e84bdf6b4dbfec0973db1d91c924a20f75c9
