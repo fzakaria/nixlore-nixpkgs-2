@@ -1,21 +1,24 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: package v7.0
-Date: Thu, 21 Apr 2022 19:09:13 +0000
-Message-ID: <169371.c1105651728@nixpkgs.nixlore.dev>
-In-Reply-To: <169371@nixpkgs.nixlore.dev>
-References: <169371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-artwork: fix gnome not adding nixos wallpapers to list of backgrounds
+Date: Thu, 21 Apr 2022 19:10:28 +0000
+Message-ID: <169521.rc855515933@nixpkgs.nixlore.dev>
+In-Reply-To: <169521.rc855208970@nixpkgs.nixlore.dev>
+References: <169521@nixpkgs.nixlore.dev> <169521.rc855208970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169371#issuecomment-1105651728
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169521#discussion_r855515933
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169371` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+> @@ -439,6 +439,7 @@ in
+>          gnome-shell-extensions
+>          gnome-themes-extra
+>          pkgs.gnome-tour # GNOME Shell detects the .desktop file on first log-in.
+> +        pkgs.nixos-artwork.wallpapers.simple-blue
+>          pkgs.nixos-artwork.wallpapers.simple-dark-gray
+>          pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom
 
-  3 packages built:
-
-- dotnetCorePackages.aspnetcore_7_0
-- dotnetCorePackages.runtime_7_0
-- dotnetCorePackages.sdk_7_0
+sure
