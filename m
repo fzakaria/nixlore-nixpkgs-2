@@ -1,17 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snes9x: init at 1.61
-Date: Thu, 21 Apr 2022 03:40:44 +0000
-Message-ID: <169366.c1104675072@nixpkgs.nixlore.dev>
-In-Reply-To: <169366@nixpkgs.nixlore.dev>
-References: <169366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notejot: 3.4.9 -> 3.5.1
+Date: Thu, 21 Apr 2022 03:42:53 +0000
+Message-ID: <169392.merged.1650512573@nixpkgs.nixlore.dev>
+In-Reply-To: <169392@nixpkgs.nixlore.dev>
+References: <169392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169366#issuecomment-1104675072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169392
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not a new package properly speaking, but a new option on an already-existent expression.
-
-A better description/name for this PR would be `snes9x: enable non-GTK build as option` or something like that.
+Merged into master as bcb617b41a64ff79109178b6b9d4e36c649bda2a.
