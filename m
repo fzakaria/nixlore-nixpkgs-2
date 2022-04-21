@@ -1,33 +1,39 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to maintain helper script documentation?
-Date: Thu, 21 Apr 2022 10:40:35 +0000
-Message-ID: <169570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] psst: unstable-2022-01-25 -> unstable-2022-03-19
+Date: Thu, 21 Apr 2022 10:46:06 +0000
+Message-ID: <169571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169570
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169571
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Improving documentation should be easy. But changing comments in core dependencies such as `patch-shebangs.sh` causes [mass rebuilds](https://github.com/NixOS/nixpkgs/pull/121015#discussion_r854986018). That way it is not practical to maintain the manual and keep it in sync with the scripts it is documenting.
+###### Description of changes
 
-### Expected behavior
-Desirable properties:
-- script documentation visible in the manual
-- script documentation available in place
-- single source of truth
+###### Things done
 
-Compromises:
-- provide means of bidirectional navigation
-  #121015 already adds links to the source. How would one reference a manual section from a shell script comment? Links may break, section names may change and would have to be found manually.
-- maintain double book keeping
-  This may work for a while, but requires creation and strict observation of contributing guidelines not to lose track, and does not scale.
- - add mechanism to extract script documentation into the manuals
-   This satisfies all requirements, but adds significant complexity and yet more code to maintain.
-
-@roberth you brought this up https://github.com/NixOS/nixpkgs/issues/129741#issuecomment-1011217958 https://github.com/NixOS/nixpkgs/pull/121015#discussion_r854986018
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/169570
+GitHub: https://github.com/NixOS/nixpkgs/pull/169571
+base-commit: b7ec85766a055078e124f59362300b49c3445b18
