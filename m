@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Whatsapp for linux missing glib-networking
-Date: Tue, 19 Apr 2022 08:17:20 +0000
-Message-ID: <126485.c1102267488@nixpkgs.nixlore.dev>
-In-Reply-To: <126485@nixpkgs.nixlore.dev>
-References: <126485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcp: Update config.guess in bundled BIND source tree
+Date: Thu, 21 Apr 2022 11:13:19 +0000
+Message-ID: <126434.c1105072324@nixpkgs.nixlore.dev>
+In-Reply-To: <126434@nixpkgs.nixlore.dev>
+References: <126434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126485#issuecomment-1102267488
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126434#issuecomment-1105072324
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Is this still needed after https://github.com/NixOS/nixpkgs/pull/166456? Dhcp has updated BIND to 9.11.36.
