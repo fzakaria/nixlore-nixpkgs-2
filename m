@@ -1,15 +1,26 @@
-From: "dsferruzza" <dsferruzza@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veracrypt: 1.24-Update7 -> 1.25.9
-Date: Thu, 21 Apr 2022 16:38:09 +0000
-Message-ID: <169228.c1105452693@nixpkgs.nixlore.dev>
-In-Reply-To: <169228@nixpkgs.nixlore.dev>
-References: <169228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mg,oed,oksh: fix cross-compilation
+Date: Thu, 21 Apr 2022 16:40:36 +0000
+Message-ID: <169428.rc855385695@nixpkgs.nixlore.dev>
+In-Reply-To: <169428.patch.15427feaeb18@nixpkgs.nixlore.dev>
+References: <169428@nixpkgs.nixlore.dev> <169428.patch.15427feaeb18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169228#issuecomment-1105452693
-X-GitHub-Login: dsferruzza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169428#discussion_r855385695
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gador Upgrading Veracrypt seems to be a good idea anyway, but unfortunately I am unable to check if your patch breaks anything as I do not use Nix/NixOS much these days 😕
+> diff --git a/pkgs/shells/oksh/default.nix b/pkgs/shells/oksh/default.nix
+> @@ -11,6 +13,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-076nD0aPps6n5qkR3LQJ6Kn2g3mkov+/M0qSvxNLZ6o=";
+>    };
+>  
+> +  postPatch = lib.optionalString isCross ''
+> +    substituteInPlace configure --replace "./conftest" "echo"
+> +  '';
+> +
+> +  configureFlags = [ "--no-strip" ];
+
+What's this for?
