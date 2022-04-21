@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphviz: 2.49.3 -> 2.50.0
-Date: Thu, 21 Apr 2022 14:16:46 +0000
-Message-ID: <168502.rc855236471@nixpkgs.nixlore.dev>
-In-Reply-To: <168502.patch.8f25cec30f97@nixpkgs.nixlore.dev>
-References: <168502@nixpkgs.nixlore.dev> <168502.patch.8f25cec30f97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.8.1 -> 3.8.2
+Date: Thu, 21 Apr 2022 14:21:51 +0000
+Message-ID: <168515.c1105282732@nixpkgs.nixlore.dev>
+In-Reply-To: <168515@nixpkgs.nixlore.dev>
+References: <168515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168502#discussion_r855236471
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168515#issuecomment-1105282732
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-> @@ -28,26 +28,16 @@ let
-> [...]
-> +    sha256 = "1psfgr8y4hh9yyzl04f7xbqb2y9k1xbja051j6b06q9dx7bmkmky";
->    };
->  
-> -  patches = [
-> -    # Fix cross.
-> -    # https://gitlab.com/graphviz/graphviz/-/merge_requests/2281
-> -    # Remove when version > 2.49.3.
-> -    (fetchpatch {
+@saschagrunert Notice:
 
-Please remove the unused fetchpatch from inputs.
+![image](https://user-images.githubusercontent.com/5861043/164478515-6a68908f-a290-4e33-8e9d-a49b8a443c76.png)
+
+Which platform have you built?
+
+I wonder if the extra patch I proposed should be done for Linux only. (likely should)
