@@ -1,41 +1,78 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixVersions.stable: Remove 2.4 to 2.7
-Date: Thu, 21 Apr 2022 19:32:35 +0000
-Message-ID: <169626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixVersions.stable: Remove 2.4 to 2.7.
+Date: Thu, 21 Apr 2022 19:32:36 +0000
+Message-ID: <169626.patch.24e8f55bc6d4@nixpkgs.nixlore.dev>
+In-Reply-To: <169626@nixpkgs.nixlore.dev>
+References: <169626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169626/commits/24e8f55bc6d48da6b95b6a1dc9dda2f334773983
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Origin: Based on @edolstra 's comment in #169477
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169626
-base-commit: 187764481b2bb6ce7ee825b497d4c91095622a17
+ pkgs/tools/package-management/nix/default.nix | 45 -------------------
+ 1 file changed, 45 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 8e0860dfe581..dfa61de19887 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -46,55 +46,10 @@ in lib.makeExtensible (self: {
+     };
+   }).override { boehmgc = boehmgc-nix_2_3; };
+ 
+-  nix_2_4 = common {
+-    version = "2.4";
+-    sha256 = "sha256-op48CCDgLHK0qV1Batz4Ln5FqBiRjlE6qHTiZgt3b6k=";
+-    # https://github.com/NixOS/nix/pull/5537
+-    patches = [ ./patches/install-nlohmann_json-headers.patch ];
+-  };
+-
+-  nix_2_5 = common {
+-    version = "2.5.1";
+-    sha256 = "sha256-GOsiqy9EaTwDn2PLZ4eFj1VkXcBUbqrqHehRE9GuGdU=";
+-    # https://github.com/NixOS/nix/pull/5536
+-    patches = [ ./patches/install-nlohmann_json-headers.patch ];
+-  };
+-
+-  nix_2_6 = common {
+-    version = "2.6.1";
+-    sha256 = "sha256-E9iQ7f+9Z6xFcUvvfksTEfn8LsDfzmwrcRBC//5B3V0=";
+-  };
+-
+-  nix_2_7 = common {
+-    version = "2.7.0";
+-    sha256 = "sha256-m8tqCS6uHveDon5GSro5yZor9H+sHeh+v/veF1IGw24=";
+-    patches = [
+-      # remove when there's a 2.7.1 release
+-      # https://github.com/NixOS/nix/pull/6297
+-      # https://github.com/NixOS/nix/issues/6243
+-      # https://github.com/NixOS/nixpkgs/issues/163374
+-      (fetchpatch {
+-        url = "https://github.com/NixOS/nix/commit/c9afca59e87afe7d716101e6a75565b4f4b631f7.patch";
+-        sha256 = "sha256-xz7QnWVCI12lX1+K/Zr9UpB93b10t1HS9y/5n5FYf8Q=";
+-      })
+-    ];
+-  };
+-
+   nix_2_8 = common {
+     version = "2.8.0";
+     sha256 = "sha256-gWYNlEyleqkPfxtGXeq6ggjzJwcXJVdieJxA1Obly9s=";
+   };
+ 
+   stable = self.nix_2_8;
+-
+-  unstable = lib.lowPrio (common rec {
+-    version = "2.8";
+-    suffix = "pre20220411_${lib.substring 0 7 src.rev}";
+-    src = fetchFromGitHub {
+-      owner = "NixOS";
+-      repo = "nix";
+-      rev = "f7276bc948705f452b2bfcc2a08bc44152f1d5a8";
+-      sha256 = "sha256-brqGGdr2CzqufY3NXU8tGm6QbCTSFGfboruU2cUWhu8=";
+-    };
+-  });
+ })
