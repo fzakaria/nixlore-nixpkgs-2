@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghostscript: use system-wide openjpeg
-Date: Thu, 21 Apr 2022 12:10:08 +0000
-Message-ID: <169575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostscript: use system-wide openjpeg
+Date: Thu, 21 Apr 2022 12:10:09 +0000
+Message-ID: <169575.patch.d9218155d2b3@nixpkgs.nixlore.dev>
+In-Reply-To: <169575@nixpkgs.nixlore.dev>
+References: <169575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169575/commits/d9218155d2b3b0ce9d0c7fbc6bcfbf5beec4670c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 The following error occurs when using `imagemagickBig`:
 
@@ -47,29 +47,38 @@ considering that both ArchLinux[1] and Fedora[2] use the system-wide
 
 [1] https://github.com/archlinux/svntogit-packages/blob/bafcb5473b59d5386dd110d1cb249372dce9ea6c/trunk/PKGBUILD#L50
 [2] https://src.fedoraproject.org/rpms/ghostscript/blob/e4eec13ab6ace2bad64b740d352964bbf61d1aa7/f/ghostscript.spec#_245
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169575
-base-commit: 05f9abf2941c30956bfabdc9e188b3d6955da42e
+ pkgs/misc/ghostscript/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index 327cf2862346..2c6b800db1fe 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -1,6 +1,6 @@
+ { config, stdenv, lib, fetchurl, pkg-config, zlib, expat, openssl, autoconf
+ , libjpeg, libpng, libtiff, freetype, fontconfig, libpaper, jbig2dec
+-, libiconv, ijs, lcms2, fetchpatch, callPackage, bash, buildPackages
++, libiconv, ijs, lcms2, fetchpatch, callPackage, bash, buildPackages, openjpeg
+ , cupsSupport ? config.ghostscript.cups or (!stdenv.isDarwin), cups
+ , x11Support ? cupsSupport, xlibsWrapper # with CUPS, X11 only adds very little
+ }:
+@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     zlib expat openssl
+     libjpeg libpng libtiff freetype fontconfig libpaper jbig2dec
+-    libiconv ijs lcms2 bash
++    libiconv ijs lcms2 bash openjpeg
+   ]
+   ++ lib.optional x11Support xlibsWrapper
+   ++ lib.optional cupsSupport cups
+@@ -72,8 +72,7 @@ stdenv.mkDerivation rec {
+     export CCAUX=$CC_FOR_BUILD
+     ${lib.optionalString cupsSupport ''export CUPSCONFIG="${cups.dev}/bin/cups-config"''}
+ 
+-    # requires in-tree (heavily patched) openjpeg
+-    rm -rf jpeg libpng zlib jasper expat tiff lcms2mt jbig2dec freetype cups/libs ijs
++    rm -rf jpeg libpng zlib jasper expat tiff lcms2mt jbig2dec freetype cups/libs ijs openjpeg
+ 
+     sed "s@if ( test -f \$(INCLUDE)[^ ]* )@if ( true )@; s@INCLUDE=/usr/include@INCLUDE=/no-such-path@" -i base/unix-aux.mak
+     sed "s@^ZLIBDIR=.*@ZLIBDIR=${zlib.dev}/include@" -i configure.ac
