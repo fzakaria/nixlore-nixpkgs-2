@@ -1,36 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.57.0 -> 1.57.1
-Date: Thu, 21 Apr 2022 06:23:16 +0000
-Message-ID: <169534.patch.0974b3f15461@nixpkgs.nixlore.dev>
-In-Reply-To: <169534@nixpkgs.nixlore.dev>
-References: <169534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3: fix overriding of interpreters, closes #163639
+Date: Thu, 21 Apr 2022 06:23:32 +0000
+Message-ID: <169475.c1104762388@nixpkgs.nixlore.dev>
+In-Reply-To: <169475@nixpkgs.nixlore.dev>
+References: <169475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169534/commits/0974b3f15461b5ea8c2e4eca842d3ceea5aa3d4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169475#issuecomment-1104762388
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I pushed a commit fixing the cross issue in [adisbladis@b4fbe2e](https://github.com/adisbladis/nixpkgs/commit/b4fbe2eba220b4f0184cb69c8b0de7cc79627948)
+> I'm not a huge fan of the solution as it's a bit crude and adds maintenance burden (any function options would have to be kept in sync with the `inputs` attrset), but it's the only thing I could come up with.
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 235d1895e152..bfb4ae9a7aa3 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -11,11 +11,11 @@ in
- with python3.pkgs;
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.57.0";
-+  version = "1.57.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-pZhm3jfpqOcLT+M4eeD8FyHtwj5EOAFESFu+4ZMoz0s=";
-+    sha256 = "sha256-RiUsdqRfAFAXGKq2/3g+1CiNlZgr5JIP3DyVdtLWRoU=";
-   };
- 
-   buildInputs = [ openssl ];
+That makes sense. I suppose we could filter derivations out of `inputs`.
