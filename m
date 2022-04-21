@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.XlsxWriter: 3.0.2 -> 3.0.3
-Date: Tue, 19 Apr 2022 19:10:30 +0000
-Message-ID: <164642.merged.1650395430@nixpkgs.nixlore.dev>
-In-Reply-To: <164642@nixpkgs.nixlore.dev>
-References: <164642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] alan: init at 3.0beta8
+Date: Thu, 21 Apr 2022 14:11:12 +0000
+Message-ID: <164982.merged.1650550272@nixpkgs.nixlore.dev>
+In-Reply-To: <164982@nixpkgs.nixlore.dev>
+References: <164982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164642
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164982
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9f6671a51c0c3493760bbdd0d78fa3a4cf2ebfa5.
+Merged into master as 1f9ec1477d70ddd482b280128b04da1a019582af.
