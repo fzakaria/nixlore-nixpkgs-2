@@ -1,26 +1,65 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-artwork: fix gnome not adding nixos wallpapers to list of backgrounds
-Date: Thu, 21 Apr 2022 18:46:38 +0000
-Message-ID: <169521.rc855498162@nixpkgs.nixlore.dev>
-In-Reply-To: <169521.rc855208970@nixpkgs.nixlore.dev>
-References: <169521@nixpkgs.nixlore.dev> <169521.rc855208970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsWrapper: fix mishandling of empty package list
+Date: Thu, 21 Apr 2022 19:00:33 +0000
+Message-ID: <169316.c1105643481@nixpkgs.nixlore.dev>
+In-Reply-To: <169316@nixpkgs.nixlore.dev>
+References: <169316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169521#discussion_r855498162
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169316#issuecomment-1105643481
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-> @@ -439,6 +439,7 @@ in
->          gnome-shell-extensions
->          gnome-themes-extra
->          pkgs.gnome-tour # GNOME Shell detects the .desktop file on first log-in.
-> +        pkgs.nixos-artwork.wallpapers.simple-blue
->          pkgs.nixos-artwork.wallpapers.simple-dark-gray
->          pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom
+This appears to have broken `Emacs.app` for macOS. It attempts to open a file named `@autoloadExpression@` when launched.
+```bash
+❯  cat /nix/store/s4qap3d59vcik80i6cgbk1spi656i05i-emacs-with-packages-28.1/Applications/Emacs.app/Contents/MacOS/Emacs
+#!/nix/store/vgjv7263732i5s34g40iwlw0avwp2s6j-bash-5.1-p16/bin/bash
 
-Thinking about it more, we probably do not want to include `simple-dark-gray` either. With #169553, we will list the now default dual background (for better or the worse). But I do not see much point in including any other backgrounds, unless we want to include the rest of the nixos-artwork set. If people want any of those, they can always just install them.
+IFS=:
 
-So could you please limit this to just the `pkgs/data/misc/nixos-artwork/wallpapers.nix` change?
+newLoadPath=()
+newNativeLoadPath=()
+added=
+
+if [[ -n $EMACSLOADPATH ]]
+then
+    while read -rd: entry
+    do
+        if [[ -z $entry && -z $added ]]
+        then
+            newLoadPath+=(/nix/store/a2qgj9jzr46w2icc5cz5zl8l1mqx4dcy-emacs-packages-deps/share/emacs/site-lisp)
+            added=1
+        fi
+        newLoadPath+=("$entry")
+    done <<< "$EMACSLOADPATH:"
+else
+    newLoadPath+=(/nix/store/a2qgj9jzr46w2icc5cz5zl8l1mqx4dcy-emacs-packages-deps/share/emacs/site-lisp)
+    newLoadPath+=("")
+fi
+
+if [[ -n $EMACSNATIVELOADPATH ]]
+then
+    while read -rd: entry
+    do
+        if [[ -z $entry && -z $added ]]
+        then
+            newNativeLoadPath+=(@wrapperSiteLispNative@)
+            added=1
+        fi
+        newNativeLoadPath+=("$entry")
+    done <<< "$EMACSNATIVELOADPATH:"
+else
+    newNativeLoadPath+=(@wrapperSiteLispNative@)
+    newNativeLoadPath+=("")
+fi
+
+export EMACSLOADPATH="${newLoadPath[*]}"
+export emacsWithPackages_siteLisp=/nix/store/a2qgj9jzr46w2icc5cz5zl8l1mqx4dcy-emacs-packages-deps/share/emacs/site-lisp
+
+export EMACSNATIVELOADPATH="${newNativeLoadPath[*]}"
+export emacsWithPackages_siteLispNative=@wrapperSiteLispNative@
+
+exec /nix/store/4klj5wlj81qcdd80pvafrb2dsx228433-emacs-28.1/Applications/Emacs.app/Contents/MacOS/Emacs @autoloadExpression@ "$@"
+```
