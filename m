@@ -1,15 +1,25 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psst: unstable-2022-01-25 -> unstable-2022-03-19
-Date: Thu, 21 Apr 2022 11:29:44 +0000
-Message-ID: <169571.closed.1650540584@nixpkgs.nixlore.dev>
-In-Reply-To: <169571@nixpkgs.nixlore.dev>
-References: <169571@nixpkgs.nixlore.dev>
+Subject: Howdy: pam Face auth
+Date: Thu, 21 Apr 2022 11:33:21 +0000
+Message-ID: <169572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169571
-X-GitHub-Login: clkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169572
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+**Project description**
+Windows Hello™ style authentication for Linux.
+Face ID pam
+
+**Metadata**
+
+* homepage URL: https://github.com/boltgolt/howdy
+* source URL: https://github.com/boltgolt/howdy
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169572
