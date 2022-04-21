@@ -1,44 +1,47 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "Josh Hoffer" <jhoffer@sansorgan.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron-mail: 4.12.7 -> 4.14.0
-Date: Thu, 21 Apr 2022 19:40:00 +0000
-Message-ID: <169628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron-mail: 4.12.7 -> 4.14.0
+Date: Thu, 21 Apr 2022 19:40:01 +0000
+Message-ID: <169628.patch.691d9ad82f75@nixpkgs.nixlore.dev>
+In-Reply-To: <169628@nixpkgs.nixlore.dev>
+References: <169628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169628/commits/691d9ad82f756b4ff41a395eeed3d866c6f235f5
 X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-electron-mail: 4.12.7 -> 4.14.0
-
-add libappindicator-gtk3 package to fix system tray
-https://github.com/vladimiry/ElectronMail/releases/tag/v4.14.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* add libappindicator-gtk3 to fix system tray
+* https://github.com/vladimiry/ElectronMail/releases/tag/v4.14.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169628
-base-commit: be9e3fdf7ddad2c5fd7f7a38c6daaa5f701495ee
+ .../networking/mailreaders/electron-mail/default.nix         | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/electron-mail/default.nix b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
+index b6dca7e70b6b..43f4f5e2f214 100644
+--- a/pkgs/applications/networking/mailreaders/electron-mail/default.nix
++++ b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
+@@ -2,12 +2,12 @@
+ 
+ let
+   pname = "electron-mail";
+-  version = "4.12.7";
++  version = "4.14.0";
+   name = "ElectronMail-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/vladimiry/ElectronMail/releases/download/v${version}/electron-mail-${version}-linux-x86_64.AppImage";
+-    sha256 = "42d0b49a2feba628f4845940ffd9607739bd5fcdbe6ba37e15f993c511d21e46";
++    sha256 = "sha256-sahMEj9m10gsceTBnYk8wkWcQoM5s6s1ek1U6u3PTgw=";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit name src; };
+@@ -24,6 +24,7 @@ in appimageTools.wrapType2 {
+ 
+   extraPkgs = pkgs: with pkgs; [
+     libsecret
++    libappindicator-gtk3
+   ];
+ 
+   meta = with lib; {
