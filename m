@@ -1,39 +1,45 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] mautrix-*: update
-Date: Thu, 21 Apr 2022 06:41:55 +0000
-Message-ID: <169536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.mautrix: 0.14.10 -> 0.16.1
+Date: Thu, 21 Apr 2022 06:41:56 +0000
+Message-ID: <169536.patch.135764ebbabb@nixpkgs.nixlore.dev>
+In-Reply-To: <169536@nixpkgs.nixlore.dev>
+References: <169536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169536/commits/135764ebbabbd2d2f935b0ab449b6f5eb3f1deb8
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169536
-base-commit: 197354d9b0958995d4cf1f05eef053a4a8347c31
+ pkgs/development/python-modules/mautrix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
+index 683b3c099e05..22f9ba685f29 100644
+--- a/pkgs/development/python-modules/mautrix/default.nix
++++ b/pkgs/development/python-modules/mautrix/default.nix
+@@ -4,11 +4,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "mautrix";
+-  version = "0.14.10";
++  version = "0.16.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-mO0bKUepIjb50UKEOvFIaepHAskehkBajevsTRST8e4=";
++    sha256 = "sha256-AnWCBksi25u+19jfDg2qIQPCuk7yq7eTMCwmv3RIqkM=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     lxml
+   ];
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   # no tests available
+   doCheck = false;
