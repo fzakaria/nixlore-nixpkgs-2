@@ -1,19 +1,17 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 98.0.1108.56 -> 100.0.1185.44
-Date: Thu, 21 Apr 2022 20:25:46 +0000
-Message-ID: <169515.r949178390@nixpkgs.nixlore.dev>
-In-Reply-To: <169515@nixpkgs.nixlore.dev>
-References: <169515@nixpkgs.nixlore.dev>
+Subject: Re: git 2.35.2 breaks nixos-rebuild with flake repo owned by non-root user
+Date: Thu, 21 Apr 2022 20:30:09 +0000
+Message-ID: <169193.c1105728048@nixpkgs.nixlore.dev>
+In-Reply-To: <169193@nixpkgs.nixlore.dev>
+References: <169193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169515#pullrequestreview-949178390
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169193#issuecomment-1105728048
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Tested successfully with nixpkgs-review on x86_64-linux NixOS.
-
-Reviewed-by: arjan-s <arjan-s@users.noreply.github.com>
+https://discourse.nixos.org/t/sudo-nixos-rebuild-switch-not-a-git-repository/18763/2
