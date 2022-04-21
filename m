@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bottles: return autoupdater
-Date: Thu, 21 Apr 2022 00:08:21 +0000
-Message-ID: <169493.c1104567583@nixpkgs.nixlore.dev>
+Date: Thu, 21 Apr 2022 00:10:04 +0000
+Message-ID: <169493.c1104568526@nixpkgs.nixlore.dev>
 In-Reply-To: <169493@nixpkgs.nixlore.dev>
 References: <169493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169493#issuecomment-1104567583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169493#issuecomment-1104568526
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+This passthru is only used by the pretty limited update script under maintainers scripts. nix-update is far better and is used by r-ryantm automatically. Nothing changes about auto updates with this PR.
