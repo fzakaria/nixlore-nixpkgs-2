@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tpm2-pytss: fix build 1.1.0
-Date: Thu, 21 Apr 2022 23:41:42 +0000
-Message-ID: <169611.rc855666993@nixpkgs.nixlore.dev>
-In-Reply-To: <169611.patch.b6aeb25bec1d@nixpkgs.nixlore.dev>
-References: <169611@nixpkgs.nixlore.dev> <169611.patch.b6aeb25bec1d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashblog: init at unstable-2022-03-26
+Date: Thu, 21 Apr 2022 23:42:04 +0000
+Message-ID: <169636.rc855667111@nixpkgs.nixlore.dev>
+In-Reply-To: <169636.rc855661762@nixpkgs.nixlore.dev>
+References: <169636@nixpkgs.nixlore.dev> <169636.rc855661762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169611#discussion_r855666993
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169636#discussion_r855667111
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10218,7 +10218,9 @@ in {
->  
->    tox = callPackage ../development/python-modules/tox { };
->  
-> -  tpm2-pytss = callPackage ../development/python-modules/tpm2-pytss { };
-> +  tpm2-pytss = callPackage ../development/python-modules/tpm2-pytss {
-> +    inherit asn1crypto pkgconfig;
-> +  };
+> diff --git a/pkgs/tools/text/bashblog/default.nix b/pkgs/tools/text/bashblog/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "bashblog";
+> +  version = "unstable-2022-03-26";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cfenollosa";
+> +    repo = "bashblog";
 
-```suggestion
-  tpm2-pytss = callPackage ../development/python-modules/tpm2-pytss { };
-```
+Although this is true, I prefer to leave this static.
