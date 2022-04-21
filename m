@@ -1,38 +1,36 @@
-From: "Kevin Cox" <kevincox@kevincox.ca>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/6]_mautrix-facebook:_0.3.3_=E2=86=92_0.4.0?=
-Date: Thu, 21 Apr 2022 06:41:59 +0000
-Message-ID: <169536.patch.850b784f25d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.mautrix: 0.16.1 -> 0.16.3
+Date: Thu, 21 Apr 2022 06:42:00 +0000
+Message-ID: <169536.patch.279270b3914f@nixpkgs.nixlore.dev>
 In-Reply-To: <169536@nixpkgs.nixlore.dev>
 References: <169536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169536/commits/850b784f25d42158d71c3658e2e57d4a7304204e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169536/commits/279270b3914f68c7b58467dcedab723839022101
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mautrix-facebook/default.nix | 4 ++--
+ pkgs/development/python-modules/mautrix/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mautrix-facebook/default.nix b/pkgs/servers/mautrix-facebook/default.nix
-index b51ae848cc87..08d7f1046c72 100644
---- a/pkgs/servers/mautrix-facebook/default.nix
-+++ b/pkgs/servers/mautrix-facebook/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
+index 22f9ba685f29..9fafec281ddf 100644
+--- a/pkgs/development/python-modules/mautrix/default.nix
++++ b/pkgs/development/python-modules/mautrix/default.nix
+@@ -4,11 +4,11 @@
  
- python3.pkgs.buildPythonPackage rec {
-   pname = "mautrix-facebook";
--  version = "0.3.3";
-+  version = "0.4.0";
+ buildPythonPackage rec {
+   pname = "mautrix";
+-  version = "0.16.1";
++  version = "0.16.3";
  
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "facebook";
-     rev = "v${version}";
--    hash = "sha256-lIUGuc6ZL+GW7jw5OhPE3/mU5pg8Y09dd+p5kiy14io=";
-+    hash = "sha256-Yc8W8A11dnXrJdLtu/rJHTVlu2pEawXn5xuT8Ez+h9U=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-AnWCBksi25u+19jfDg2qIQPCuk7yq7eTMCwmv3RIqkM=";
++    sha256 = "sha256-OpHLh5pCzGooQ5yxAa0+85m/szAafV+l+OfipQcfLtU=";
    };
  
-   propagatedBuildInputs = with python3.pkgs; [
+   propagatedBuildInputs = [
