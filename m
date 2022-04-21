@@ -1,39 +1,43 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: "Christian Luetke Stetzkamp" <clkamp@lkamp.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] psst: unstable-2022-01-25 -> unstable-2022-03-19
-Date: Thu, 21 Apr 2022 10:46:06 +0000
-Message-ID: <169571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] psst: unstable-2022-01-25 -> unstable-2022-03-19
+Date: Thu, 21 Apr 2022 10:46:07 +0000
+Message-ID: <169571.patch.884d77a9db61@nixpkgs.nixlore.dev>
+In-Reply-To: <169571@nixpkgs.nixlore.dev>
+References: <169571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169571/commits/884d77a9db617fd61f8f244cef24ea90756519c8
 X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169571
-base-commit: b7ec85766a055078e124f59362300b49c3445b18
+ pkgs/applications/audio/psst/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/psst/default.nix b/pkgs/applications/audio/psst/default.nix
+index d2d4927c1135..0386bf933c00 100644
+--- a/pkgs/applications/audio/psst/default.nix
++++ b/pkgs/applications/audio/psst/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "psst";
+-  version = "unstable-2022-01-25";
++  version = "unstable-2022-03-19";
+ 
+   src = fetchFromGitHub {
+     owner = "jpochyla";
+     repo = pname;
+-    rev = "1627cd4a301dd51e9ee3034294cd7b0d94d02ddc";
+-    sha256 = "sha256-kepvYhmieXx6Hj79aqaA7tYUnueaBsNx0U4lV7K6LuU=";
++    rev = "2d2cf6511da401b7e8e6e3c16b9386b9fb8f6c92";
++    sha256 = "sha256-E0cgs1e67bky8VMxUcKDCoMba48fVkCqDDo4MhEwpBA=";
+   };
+ 
+-  cargoSha256 = "sha256-DcdlQudGyWUUAacV7pAOLDvhd1fgAkEesdxDkHSYm4M=";
++  cargoSha256 = "sha256-nMeBRS/0JfHoo96AVcusO4CJlDSqGkWlYif8+gXG7AE=";
+   # specify the subdirectory of the binary crate to build from the workspace
+   buildAndTestSubdir = "psst-gui";
+ 
