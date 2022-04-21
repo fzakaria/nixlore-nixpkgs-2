@@ -1,41 +1,38 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicale: 3.1.6 -> 3.1.7
-Date: Thu, 21 Apr 2022 00:08:09 +0000
-Message-ID: <169499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicale: 3.1.6 -> 3.1.7
+Date: Thu, 21 Apr 2022 00:08:10 +0000
+Message-ID: <169499.patch.0f5d0afffc83@nixpkgs.nixlore.dev>
+In-Reply-To: <169499@nixpkgs.nixlore.dev>
+References: <169499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169499/commits/0f5d0afffc832aa40d637084ce4e7ed9e5d2e53b
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changelog](https://github.com/Kozea/Radicale/blob/v3.1.7/CHANGELOG.md)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169499
-base-commit: 4c344da29a5b46caadb87df1d194082a190e1199
+ pkgs/servers/radicale/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/radicale/3.x.nix b/pkgs/servers/radicale/3.x.nix
+index 90bb5b55d921..9867922d8523 100644
+--- a/pkgs/servers/radicale/3.x.nix
++++ b/pkgs/servers/radicale/3.x.nix
+@@ -2,13 +2,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "radicale";
+-  version = "3.1.6";
++  version = "3.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Kozea";
+     repo = "Radicale";
+     rev = "v${version}";
+-    hash = "sha256-qu3s/rx5649l7oeiumPtQ9zS9jorMwWMPfO7YdOeGfQ=";
++    hash = "sha256-D/JPq8p+iLmm0XaoXvNonRHr9PIhQ11yTDqur3DiYdc=";
+   };
+ 
+   postPatch = ''
