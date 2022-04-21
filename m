@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles: return autoupdater
-Date: Thu, 21 Apr 2022 00:10:04 +0000
-Message-ID: <169493.c1104568526@nixpkgs.nixlore.dev>
-In-Reply-To: <169493@nixpkgs.nixlore.dev>
-References: <169493@nixpkgs.nixlore.dev>
+Subject: Re: ncdu_2: CPU features impurity
+Date: Thu, 21 Apr 2022 00:11:01 +0000
+Message-ID: <169461.c1104569017@nixpkgs.nixlore.dev>
+In-Reply-To: <169461@nixpkgs.nixlore.dev>
+References: <169461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169493#issuecomment-1104568526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169461#issuecomment-1104569017
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This passthru is only used by the pretty limited update script under maintainers scripts. nix-update is far better and is used by r-ryantm automatically. Nothing changes about auto updates with this PR.
+It should rather be a zig buildHook to not bloat stdenv more.
