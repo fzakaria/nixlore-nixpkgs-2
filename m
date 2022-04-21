@@ -1,31 +1,19 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whoogle-search: create new package
-Date: Thu, 21 Apr 2022 17:53:19 +0000
-Message-ID: <167249.c1105531468@nixpkgs.nixlore.dev>
-In-Reply-To: <167249@nixpkgs.nixlore.dev>
-References: <167249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: 3.2.0 -> 4.0.0
+Date: Thu, 21 Apr 2022 19:22:44 +0000
+Message-ID: <167282.r949119170@nixpkgs.nixlore.dev>
+In-Reply-To: <167282@nixpkgs.nixlore.dev>
+References: <167282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#issuecomment-1105531468
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167282#pullrequestreview-949119170
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You probably need to use a `callPackage` that is specialised for python, eg. `python3Packages.callPackage`
+Approved.
 
-Thank you for you reply! When I build the package, everything seems to be working fine and without errors:
-```
-cd pkgs/applications/networking/whoogle-search/
-nix-build -E 'with import <nixpkgs> {}; pkgs.python3Packages.callPackage ./default.nix {}'
-...
-ls -alh result/bin
-total 20K
-dr-xr-xr-x 2 root root 4.0K Jan  1  1970 .
-dr-xr-xr-x 5 root root 4.0K Jan  1  1970 ..
--r-xr-xr-x 1 root root 3.2K Jan  1  1970 whoogle-search
--r-xr-xr-x 1 root root 6.0K Jan  1  1970 .whoogle-search-wrapped
-```
-But I would like to also test the `nixos/modules/services/networking/whoogle-search.nix` module.
+Test the build using the instructions and it worked.
 
-I currently do the development on Archlinux with just Nix package manager installed. Is it even possible to test the Nix module without actually running the NixOS?
+Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
