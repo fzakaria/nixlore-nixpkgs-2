@@ -1,47 +1,52 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.alcotest: 1.4.0 -> 1.5.0
-Date: Thu, 21 Apr 2022 12:11:54 +0000
-Message-ID: <169576.patch.12ded93c7a21@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.caqti: 1.7.0 -> 1.8.0
+Date: Thu, 21 Apr 2022 12:11:55 +0000
+Message-ID: <169576.patch.eb03504da8af@nixpkgs.nixlore.dev>
 In-Reply-To: <169576@nixpkgs.nixlore.dev>
 References: <169576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169576/commits/12ded93c7a212034d1233104097ddf7fa16800f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169576/commits/eb03504da8af53a71294eec39857559923657403
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/alcotest/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/caqti/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/alcotest/default.nix b/pkgs/development/ocaml-modules/alcotest/default.nix
-index bb1b18e3ec19..c54deed737a7 100644
---- a/pkgs/development/ocaml-modules/alcotest/default.nix
-+++ b/pkgs/development/ocaml-modules/alcotest/default.nix
-@@ -1,18 +1,20 @@
- { lib, buildDunePackage, fetchurl
--, astring, cmdliner, fmt, uuidm, re, stdlib-shims, uutf
-+, astring, cmdliner, fmt, uuidm, re, stdlib-shims, uutf, ocaml-syntax-shims
- }:
+diff --git a/pkgs/development/ocaml-modules/caqti/default.nix b/pkgs/development/ocaml-modules/caqti/default.nix
+index e8367402cad2..a4ac9dadad15 100644
+--- a/pkgs/development/ocaml-modules/caqti/default.nix
++++ b/pkgs/development/ocaml-modules/caqti/default.nix
+@@ -1,8 +1,10 @@
+-{ lib, fetchFromGitHub, buildDunePackage, cppo, logs, ptime, uri }:
++{ lib, fetchFromGitHub, buildDunePackage
++, cppo, logs, ptime, uri, bigstringaf
++, re, cmdliner, alcotest }:
  
  buildDunePackage rec {
-   pname = "alcotest";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
+   pname = "caqti";
+-  version = "1.7.0";
++  version = "1.8.0";
    useDune2 = true;
  
-   src = fetchurl {
--    url = "https://github.com/mirage/alcotest/releases/download/${version}/alcotest-mirage-${version}.tbz";
--    sha256 = "sha256:1h9yp44snb6sgm5g1x3wg4gwjscic7i56jf0j8jr07355pxwrami";
-+    url = "https://github.com/mirage/alcotest/releases/download/${version}/alcotest-js-${version}.tbz";
-+    sha256 = "sha256-VCgZB+AteJld8kbcLhDtGCgoKUrSBZNHoeOhM1SEj2w=";
+   minimumOCamlVersion = "4.04";
+@@ -11,11 +13,14 @@ buildDunePackage rec {
+     owner = "paurkedal";
+     repo = "ocaml-${pname}";
+     rev = "v${version}";
+-    sha256 = "sha256-NGK38so6ZVCRbtV3ww1u31EFAjkHgDdsFfFUwc8ldm4=";
++    sha256 = "sha256-8uKlrq9j1Z3QzkCyoRIn2j6wCdGyo7BY7XlbFHN1xVE=";
    };
  
-+  nativeBuildInputs = [ ocaml-syntax-shims ];
+   nativeBuildInputs = [ cppo ];
+-  propagatedBuildInputs = [ logs ptime uri ];
++  propagatedBuildInputs = [ logs ptime uri bigstringaf ];
++  checkInputs = [ re cmdliner alcotest ];
 +
-   propagatedBuildInputs = [ astring cmdliner fmt uuidm re stdlib-shims uutf ];
++  doCheck = true;
  
-   doCheck = true;
+   meta = {
+     description = "Unified interface to relational database libraries";
