@@ -1,19 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veracrypt: 1.24-Update7 -> 1.25.9
-Date: Thu, 21 Apr 2022 16:49:11 +0000
-Message-ID: <169228.c1105462895@nixpkgs.nixlore.dev>
-In-Reply-To: <169228@nixpkgs.nixlore.dev>
-References: <169228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.stable: 2.7.0 -> 2.8.0
+Date: Thu, 21 Apr 2022 16:49:52 +0000
+Message-ID: <169477.c1105463423@nixpkgs.nixlore.dev>
+In-Reply-To: <169477@nixpkgs.nixlore.dev>
+References: <169477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169228#issuecomment-1105462895
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169477#issuecomment-1105463423
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for your quick reply!
-
-Shall I remove you from the maintainer tag?
-
-@SuperSandro2000 maybe you could merge?
+We should remove Nix 2.4 to 2.7. Our policy is not to keep old versions around in Nixpkgs.
