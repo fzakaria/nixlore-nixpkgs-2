@@ -1,15 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.night-theme-switcher: remove manual packaging
-Date: Thu, 21 Apr 2022 12:44:36 +0000
-Message-ID: <169578.c1105163048@nixpkgs.nixlore.dev>
-In-Reply-To: <169578@nixpkgs.nixlore.dev>
-References: <169578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lshw: B.02.18 -> 02.19
+Date: Thu, 21 Apr 2022 12:52:50 +0000
+Message-ID: <169577.r948576561@nixpkgs.nixlore.dev>
+In-Reply-To: <169577@nixpkgs.nixlore.dev>
+References: <169577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169578#issuecomment-1105163048
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169577#pullrequestreview-948576561
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build successful in my system, `shell-version 42` and night-theme-switcher `version 63`.
+Sorry, just realized that the `lshw -version` would report the wrong version. Now this is fixed.
