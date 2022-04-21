@@ -1,23 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "tljuniper" <tljuniper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pomodoro: init at 0.1.0
-Date: Thu, 21 Apr 2022 13:20:37 +0000
-Message-ID: <167569.rc855177884@nixpkgs.nixlore.dev>
-In-Reply-To: <167569.rc847054384@nixpkgs.nixlore.dev>
-References: <167569@nixpkgs.nixlore.dev> <167569.rc847054384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: shellopts with execute + timeout
+Date: Thu, 21 Apr 2022 13:57:23 +0000
+Message-ID: <167838.c1105246151@nixpkgs.nixlore.dev>
+In-Reply-To: <167838@nixpkgs.nixlore.dev>
+References: <167838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167569#discussion_r855177884
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167838#issuecomment-1105246151
+X-GitHub-Login: tljuniper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pomodoro/default.nix b/pkgs/applications/misc/pomodoro/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, fetchFromGitHub, rustPlatform }:
-> +
-> +let
-> +  pname = "pomodoro";
-> +  version = "0.1.0-git";
-
-i added "-git" because it was never tagged as a release.
+@ofborg test openssh nfs3.simple installer.simpleUefiSystemBoot gnome
