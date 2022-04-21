@@ -1,12 +1,12 @@
 From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-artwork: fix gnome not adding nixos wallpapers to list of backgrounds
-Date: Thu, 21 Apr 2022 19:10:28 +0000
-Message-ID: <169521.rc855515933@nixpkgs.nixlore.dev>
+Date: Thu, 21 Apr 2022 19:16:11 +0000
+Message-ID: <169521.rc855520087@nixpkgs.nixlore.dev>
 In-Reply-To: <169521.rc855208970@nixpkgs.nixlore.dev>
 References: <169521@nixpkgs.nixlore.dev> <169521.rc855208970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169521#discussion_r855515933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169521#discussion_r855520087
 X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 >          pkgs.nixos-artwork.wallpapers.simple-dark-gray
 >          pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom
 
-sure
+nixos-artwork also isn't something that's well documented and it's not something that's easy to figure out so I think a module option or a bit of documentation should be added
