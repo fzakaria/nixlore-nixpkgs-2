@@ -1,102 +1,41 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] besu, cgminer, gummi and 4 more: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 12:46:32 +0000
-Message-ID: <601560.c7672443076@nixpkgs.nixlore.dev>
-In-Reply-To: <601560@nixpkgs.nixlore.dev>
-References: <601560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graalvmXX-ce: fix in darwin by ensuring `$lib/lib` always exist
+Date: Thu, 21 Apr 2022 08:29:23 +0000
+Message-ID: <169556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601560#issuecomment-7672443076
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169556
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+###### Description of changes
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+Fixes #169542.
 
-Command: `nixpkgs-review pr 601560`
-Commit: [`3899f6485c9d38fdd1b8c3de4960e5f6867699a7`](https://github.com/NixOS/nixpkgs/commit/3899f6485c9d38fdd1b8c3de4960e5f6867699a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3899f6485c9d38fdd1b8c3de4960e5f6867699a7..pull/601560/head))
-Merge: [`e6c27bb0ac36833c3a44cef2a56c4eeffeddffcb`](https://github.com/NixOS/nixpkgs/commit/e6c27bb0ac36833c3a44cef2a56c4eeffeddffcb)
+###### Things done
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49040606018/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/9qf6rbd4zj71k9dy6nq2a98sanxgqsxv-gummi-0.8.3 \
-  /nix/store/6zp1z0h4vm72xkwfn9bagkqqz5r58zq0-helm-git-1.5.2 \
-  /nix/store/f3n896npcx9rjhw9a578piy4j295fshx-cgminer-4.11.1 \
-  /nix/store/cwyp11aqijnj6nn7pbhhpy6wsfbf3n48-qdigidoc-4.9.1 \
-  /nix/store/ly9ci1ciqdm7yikkdwkvlf57dv4q5v2n-web-eid-app-2.10.0 \
-  /nix/store/nbg8x5q1dmlcv1hlsyrlri868wh5530r-besu-24.1.2 \
-  /nix/store/fz5v37vbg7n5rmfphf9llhkr2jcg703d-libisds-0.11.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/bk6swx087wrb7y8zi4g42z9m3x7b1rxw-cgminer-4.11.1 \
-  /nix/store/3iqkgilcx29vrqj9ixzkdfdh6a7v1hq0-libisds-0.11.2 \
-  /nix/store/5yvzqwjs88pj4swv04pqd5w92q0ypf0c-gummi-0.8.3 \
-  /nix/store/5pl73db92w932q00zdxicnaw6yshzh52-qdigidoc-4.9.1 \
-  /nix/store/kp7qhd8iyg8k39c2zngfggxzll3vz365-helm-git-1.5.2 \
-  /nix/store/i448idqjx9p0frh9s9cpy5kn2y8d7ssp-web-eid-app-2.10.0 \
-  /nix/store/lhij1vq5lkzmpdcp6kvrk00hf8lxksv2-besu-24.1.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/hpn88wmll3mjjszs6plr6klq4bqjvd0k-helm-git-1.5.2 \
-  /nix/store/xdjq7g3dapqds28n5p40nfvbyly3d25b-besu-24.1.2
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- cgminer
-- kubernetes-helmPlugins.helm-git
-- libisds
-- besu
-- web-eid-app
-- qdigidoc
-- gummi
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- cgminer
-- kubernetes-helmPlugins.helm-git
-- libisds
-- qdigidoc
-- web-eid-app
-- besu
-- gummi
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- besu
-- kubernetes-helmPlugins.helm-git
+GitHub: https://github.com/NixOS/nixpkgs/pull/169556
+base-commit: b06d35b406c2396dd1611dc8601138fa3d06ee60
