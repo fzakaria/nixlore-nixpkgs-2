@@ -1,19 +1,19 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3: fix overriding of interpreters, closes #163639
-Date: Thu, 21 Apr 2022 06:02:05 +0000
-Message-ID: <169475.c1104750061@nixpkgs.nixlore.dev>
-In-Reply-To: <169475@nixpkgs.nixlore.dev>
-References: <169475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maigret: 0.4.2 -> 0.4.3
+Date: Thu, 21 Apr 2022 06:06:43 +0000
+Message-ID: <169529.r948095291@nixpkgs.nixlore.dev>
+In-Reply-To: <169529@nixpkgs.nixlore.dev>
+References: <169529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169475#issuecomment-1104750061
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169529#pullrequestreview-948095291
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks cross compilation:
-```
-$ nix-instantiate ./. -A pkgsCross.aarch64-multiplatform.python3
-error: stack overflow (possible infinite recursion)
-```
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
