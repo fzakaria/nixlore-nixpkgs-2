@@ -1,17 +1,21 @@
-From: "samhh" <samhh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot run test with raw-strings-qq - GHC 8.10.7, nixpkgs unstable
-Date: Thu, 21 Apr 2022 07:56:48 +0000
-Message-ID: <169332.c1104837377@nixpkgs.nixlore.dev>
-In-Reply-To: <169332@nixpkgs.nixlore.dev>
-References: <169332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.parsimonious: relax regex constraint
+Date: Thu, 21 Apr 2022 07:57:30 +0000
+Message-ID: <169549.c1104838026@nixpkgs.nixlore.dev>
+In-Reply-To: <169549@nixpkgs.nixlore.dev>
+References: <169549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169332#issuecomment-1104837377
-X-GitHub-Login: samhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169549#issuecomment-1104838026
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, if you wanted to bisect to figure out exactly when this stopped working, that would probably be helpful.
+Result of `nixpkgs-review pr 169549` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm 90% sure it's when I [migrated to flakes](https://github.com/samhh/dotfiles/commit/3700bdd1ae82b5f5e473b794913ee04a529cf37a) which is also when I migrated from 21.11 to unstable. Unfortunately I didn't work on the project that presented this issue for a week or two whilst that was happening so I can't be completely sure.
+  3 packages built:
+
+- http-prompt
+- python310Packages.parsimonious
+- python39Packages.parsimonious
