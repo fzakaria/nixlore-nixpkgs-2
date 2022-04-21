@@ -1,27 +1,26 @@
-From: "xfnw" <xfnw@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.datasets: update inputs
-Date: Thu, 21 Apr 2022 16:58:21 +0000
-Message-ID: <169555.rc855400705@nixpkgs.nixlore.dev>
-In-Reply-To: <169555.patch.091a1b3aa18a@nixpkgs.nixlore.dev>
-References: <169555@nixpkgs.nixlore.dev> <169555.patch.091a1b3aa18a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mg,oed,oksh: fix cross-compilation
+Date: Thu, 21 Apr 2022 16:59:39 +0000
+Message-ID: <169428.rc855401690@nixpkgs.nixlore.dev>
+In-Reply-To: <169428.rc855385695@nixpkgs.nixlore.dev>
+References: <169428@nixpkgs.nixlore.dev> <169428.rc855385695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169555#discussion_r855400705
-X-GitHub-Login: xfnw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169428#discussion_r855401690
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dataset/default.nix b/pkgs/development/python-modules/dataset/default.nix
-> @@ -1,22 +1,28 @@
-> [...]
-> +  format = "setuptools";
-> +
-> +  disabled = pythonOlder "3.7";
+> diff --git a/pkgs/shells/oksh/default.nix b/pkgs/shells/oksh/default.nix
+> @@ -11,6 +13,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-076nD0aPps6n5qkR3LQJ6Kn2g3mkov+/M0qSvxNLZ6o=";
+>    };
 >  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "sha256-TDZ6fAqFxOdI79o07uMAw/zD8HbHXDKQt0mnoFM1yEc=";
-> +    hash = "sha256-TDZ6fAqFxOdI79o07uMAw/zD8HbHXDKQt0mnoFM1yEc=";
+> +  postPatch = lib.optionalString isCross ''
+> +    substituteInPlace configure --replace "./conftest" "echo"
+> +  '';
+> +
+> +  configureFlags = [ "--no-strip" ];
 
-is there a specific reason to set `hash` instead of `sha256`?
+Without this flag `make install` will exec `install -s ...`, where `-s` - strip symbol tables. But in case of cross-compilation we have no `strip`, but some target specific strip. Anyway we don't need it, since `fixupPhase` will strip binaries for us.
