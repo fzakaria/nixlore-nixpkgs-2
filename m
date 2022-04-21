@@ -1,40 +1,62 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Bump pocketsphinx/sphinxbase
-Date: Thu, 21 Apr 2022 17:35:24 +0000
-Message-ID: <169609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sphinxbase: 5prealpha -> unstable-2022-02-21
+Date: Thu, 21 Apr 2022 17:35:25 +0000
+Message-ID: <169609.patch.054c075c2e5e@nixpkgs.nixlore.dev>
+In-Reply-To: <169609@nixpkgs.nixlore.dev>
+References: <169609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169609/commits/054c075c2e5ebc9fb4bd82ef88510adc2cb8184f
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Pocketsphinx was last updated [>5 years ago](https://github.com/NixOS/nixpkgs/commit/ca3f41d44bd701efd1b252ea7d717a2031ece332) in nixpkgs. Though upstream has yet to put out a tagged release, this update should rid us of more Python 2 dependencies (#148779).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169609
-base-commit: c11ee1c598b15a24d18f142f85ee3d438afc39e6
+ .../libraries/sphinxbase/default.nix          | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/sphinxbase/default.nix b/pkgs/development/libraries/sphinxbase/default.nix
+index 43a70c50fed4..d37fda57e71c 100644
+--- a/pkgs/development/libraries/sphinxbase/default.nix
++++ b/pkgs/development/libraries/sphinxbase/default.nix
+@@ -1,27 +1,30 @@
+ { lib, stdenv
+-, fetchurl
++, autoreconfHook
++, fetchFromGitHub
+ , bison
+ , pkg-config
+-, python27 # >= 2.6
++, python3
+ , swig2 # 2.0
+ , multipleOutputs ? false #Uses incomplete features of nix!
+ }:
+ 
+ stdenv.mkDerivation (rec {
+   pname = "sphinxbase";
+-  version = "5prealpha";
++  version = "unstable-2022-02-21";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/cmusphinx/sphinxbase-${version}.tar.gz";
+-    sha256 = "0vr4k8pv5a8nvq9yja7kl13b5lh0f9vha8fc8znqnm8bwmcxnazp";
++  src = fetchFromGitHub {
++    owner = "cmusphinx";
++    repo = "sphinxbase";
++    rev = "3612ab4e8de9172e2b7e2401f4ca1ad122c29fde";
++    hash = "sha256-O/Olx7S+g4DftN/ahVXr2dQUtoQe4hxQUsz8Z7We0RI=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ swig2 python27 bison ];
++  nativeBuildInputs = [ pkg-config autoreconfHook ];
++  buildInputs = [ swig2 python3 bison ];
+ 
+   meta = {
+     description = "Support Library for Pocketsphinx";
+-    homepage = "http://cmusphinx.sourceforge.net";
++    homepage = "https://cmusphinx.github.io";
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ ];
