@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: prevent SSE2 instructions in i686 output
-Date: Tue, 19 Apr 2022 08:16:09 +0000
-Message-ID: <118917.c1102265777@nixpkgs.nixlore.dev>
-In-Reply-To: <118917@nixpkgs.nixlore.dev>
-References: <118917@nixpkgs.nixlore.dev>
+Subject: Re: CUPS cannot print to network printer due to mdns timeouts
+Date: Thu, 21 Apr 2022 13:15:50 +0000
+Message-ID: <118628.c1105193100@nixpkgs.nixlore.dev>
+In-Reply-To: <118628@nixpkgs.nixlore.dev>
+References: <118628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118917#issuecomment-1102265777
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118628#issuecomment-1105193100
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Out of curiosity, is this workaround supposed to break or use outdated softwares? If not, would it make sense to directly apply your workaround by default?
