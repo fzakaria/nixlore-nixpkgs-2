@@ -1,20 +1,20 @@
-From: "Congee" <Congee@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tpm2-pytss: fix build 1.1.0
-Date: Thu, 21 Apr 2022 20:26:25 +0000
-Message-ID: <169611.rc855566909@nixpkgs.nixlore.dev>
-In-Reply-To: <169611.rc855550164@nixpkgs.nixlore.dev>
-References: <169611@nixpkgs.nixlore.dev> <169611.rc855550164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] colmap: fix for cuda11.6/gcc11
+Date: Thu, 21 Apr 2022 20:26:49 +0000
+Message-ID: <169623.c1105724902@nixpkgs.nixlore.dev>
+In-Reply-To: <169623@nixpkgs.nixlore.dev>
+References: <169623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169611#discussion_r855566909
-X-GitHub-Login: Congee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169623#issuecomment-1105724902
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, buildPythonPackage, fetchPypi, pythonOlder
-> +{ lib, buildPythonPackage, fetchPypi, pythonOlder, python3, python3Packages
+Result of `nixpkgs-review pr 169623` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thank you for this review! Sorry I am not familiar with buildPythonPackage and don't really understand this suggestion here. Maybe the fixup commit is correct
+  2 packages failed to build:
+
+- colmap
+- colmapWithCuda
