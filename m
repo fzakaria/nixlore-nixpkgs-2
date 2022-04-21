@@ -1,19 +1,15 @@
-From: "vegabook" <vegabook@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'Teamviewer' terminated by Segmentation fault (core dumped)
-Date: Tue, 19 Apr 2022 16:06:51 +0000
-Message-ID: <151784.c1102831832@nixpkgs.nixlore.dev>
-In-Reply-To: <151784@nixpkgs.nixlore.dev>
-References: <151784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: Fortran: disable stackprotector hardening on darwin aarch64
+Date: Thu, 21 Apr 2022 00:20:25 +0000
+Message-ID: <151983.c1104574054@nixpkgs.nixlore.dev>
+In-Reply-To: <151983@nixpkgs.nixlore.dev>
+References: <151983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151784#issuecomment-1102831832
-X-GitHub-Login: vegabook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151983#issuecomment-1104574054
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-
-Well the only information I have is I've tried it on Ubuntu and on Steam Deck (Arch) with identical results. My original issue has all the tech details. https://github.com/NixOS/nixpkgs/issues/169040
-
-Basically, segfaults as soon as launched.
+I'll see if I can let it run overnight again and post another log.
