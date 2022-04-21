@@ -1,271 +1,120 @@
 From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] kalendar: move into/use kde/gear distribution from 22.04
-Date: Thu, 21 Apr 2022 15:50:16 +0000
-Message-ID: <169600.patch.18d5c05315ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] kde/gear: adjust some build breakages
+Date: Thu, 21 Apr 2022 15:50:17 +0000
+Message-ID: <169600.patch.2e19b6769576@nixpkgs.nixlore.dev>
 In-Reply-To: <169600@nixpkgs.nixlore.dev>
 References: <169600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169600/commits/18d5c05315ce4e84bc0d7e040e5cf7561f3d8bfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169600/commits/2e19b6769576ffd7e7693f81c52e88f87fe02408
 X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix             |   1 +
- pkgs/applications/kde/kalendar.nix            |  94 ++++++++++++++++
- pkgs/applications/office/kalendar/default.nix | 103 ------------------
- pkgs/top-level/aliases.nix                    |   2 +-
- pkgs/top-level/all-packages.nix               |   2 -
- 5 files changed, 96 insertions(+), 106 deletions(-)
- create mode 100644 pkgs/applications/kde/kalendar.nix
- delete mode 100644 pkgs/applications/office/kalendar/default.nix
+ pkgs/applications/kde/kaddressbook.nix  |  3 +++
+ pkgs/applications/kde/kdepim-addons.nix |  4 ++--
+ pkgs/applications/kde/picmi.nix         | 12 +-----------
+ pkgs/applications/kde/pimcommon.nix     |  4 ++--
+ pkgs/applications/kde/skanpage.nix      |  2 ++
+ 5 files changed, 10 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 7f0559c83c42..933f8e46fe22 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -97,6 +97,7 @@ let
-       kaccounts-providers = callPackage ./kaccounts-providers.nix {};
-       kaddressbook = callPackage ./kaddressbook.nix {};
-       kalarm = callPackage ./kalarm.nix {};
-+      kalendar = callPackage ./kalendar.nix {};
-       kalzium = callPackage ./kalzium.nix {};
-       kamoso = callPackage ./kamoso.nix {};
-       kapman = callPackage ./kapman.nix {};
-diff --git a/pkgs/applications/kde/kalendar.nix b/pkgs/applications/kde/kalendar.nix
-new file mode 100644
-index 000000000000..a762d605a32b
---- /dev/null
-+++ b/pkgs/applications/kde/kalendar.nix
-@@ -0,0 +1,94 @@
-+{ lib
-+, mkDerivation
-+, fetchFromGitLab
-+, cmake
-+, extra-cmake-modules
-+, makeWrapper
-+
-+, qtbase
-+, qtquickcontrols2
-+, qtsvg
-+, qtlocation
-+, qtdeclarative
-+, qqc2-desktop-style
-+
-+, kirigami2
-+, kdbusaddons
-+, ki18n
-+, kcalendarcore
-+, kconfigwidgets
-+, kwindowsystem
-+, kcoreaddons
-+, kcontacts
-+, kitemmodels
-+, kxmlgui
-+, knotifications
-+, kiconthemes
-+, kservice
-+, kmime
-+, kpackage
-+, eventviews
-+, calendarsupport
-+
-+, akonadi
-+, akonadi-search
-+, akonadi-contacts
-+, akonadi-calendar-tools
-+, kdepim-runtime
-+}:
-+
-+mkDerivation rec {
-+  pname = "kalendar";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    qtquickcontrols2
-+    qtsvg
-+    qtlocation
-+    qtdeclarative
-+    qqc2-desktop-style
-+
-+    kirigami2
-+    kdbusaddons
-+    ki18n
-+    kcalendarcore
-+    kconfigwidgets
-+    kwindowsystem
-+    kcoreaddons
-+    kcontacts
-+    kitemmodels
-+    kxmlgui
-+    knotifications
-+    kiconthemes
-+    kservice
-+    kmime
-+    kpackage
-+    eventviews
-+    calendarsupport
-+
-+    akonadi-search
-+    akonadi-contacts
-+    akonadi-calendar-tools
-+    kdepim-runtime
-+  ];
-+
-+  propagatedUserEnvPkgs = [ akonadi kdepim-runtime akonadi-search ];
-+  postFixup = ''
-+    wrapProgram "$out/bin/kalendar" \
-+      --prefix PATH : "${lib.makeBinPath [ akonadi kdepim-runtime akonadi-search ]}"
+diff --git a/pkgs/applications/kde/kaddressbook.nix b/pkgs/applications/kde/kaddressbook.nix
+index 7a2a319c655a..4ab0721de1af 100644
+--- a/pkgs/applications/kde/kaddressbook.nix
++++ b/pkgs/applications/kde/kaddressbook.nix
+@@ -21,4 +21,7 @@ mkDerivation {
+     kdbusaddons ki18n kontactinterface kparts kpimtextedit
+     kxmlgui libkdepim libkleo mailcommon pimcommon prison qgpgme qtbase
+   ];
++  postInstall = ''
++    mkdir -p "$out/include/KF5"
 +  '';
-+
-+  meta = with lib; {
-+    description = "A calendar application using Akonadi to sync with external services (Nextcloud, GMail, ...)";
-+    homepage = "https://apps.kde.org/kalendar/";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ chuangzhu ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/applications/office/kalendar/default.nix b/pkgs/applications/office/kalendar/default.nix
-deleted file mode 100644
-index 32cc2f5de57c..000000000000
---- a/pkgs/applications/office/kalendar/default.nix
-+++ /dev/null
-@@ -1,103 +0,0 @@
--{ lib
--, mkDerivation
--, fetchFromGitLab
--, cmake
--, extra-cmake-modules
--, makeWrapper
--
--, qtbase
--, qtquickcontrols2
--, qtsvg
--, qtlocation
--, qtdeclarative
--, qqc2-desktop-style
--
--, kirigami2
--, kdbusaddons
--, ki18n
--, kcalendarcore
--, kconfigwidgets
--, kwindowsystem
--, kcoreaddons
--, kcontacts
--, kitemmodels
--, kxmlgui
--, knotifications
--, kiconthemes
--, kservice
--, kmime
--, kpackage
--, eventviews
--, calendarsupport
--
--, akonadi
--, akonadi-search
--, akonadi-contacts
--, akonadi-calendar-tools
--, kdepim-runtime
--}:
--
--mkDerivation rec {
--  pname = "kalendar";
--  version = "1.0.0";
--
--  src = fetchFromGitLab {
--    domain = "invent.kde.org";
--    owner = "pim";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-kjtLVU+8wbIa7R6J1XOjuvS3AnJNngxNBCx24Dy1QzM=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    extra-cmake-modules
--    makeWrapper
+ }
+diff --git a/pkgs/applications/kde/kdepim-addons.nix b/pkgs/applications/kde/kdepim-addons.nix
+index 42532644a1a6..2baf991f2fb6 100644
+--- a/pkgs/applications/kde/kdepim-addons.nix
++++ b/pkgs/applications/kde/kdepim-addons.nix
+@@ -5,7 +5,7 @@
+   incidenceeditor, kcalendarcore, kcalutils, kconfig, kdbusaddons, kdeclarative,
+   kholidays, ki18n, kmime, ktexteditor, ktnef, libgravatar,
+   libksieve, mailcommon, mailimporter, messagelib, poppler, prison, kpkpass,
+-  kitinerary, kontactinterface
++  kitinerary, kontactinterface, kaddressbook, discount
+ }:
+ 
+ mkDerivation {
+@@ -20,6 +20,6 @@ mkDerivation {
+     incidenceeditor kcalendarcore kcalutils kconfig kdbusaddons kdeclarative
+     kholidays ki18n kmime ktexteditor ktnef libgravatar
+     libksieve mailcommon mailimporter messagelib poppler prison kpkpass
+-    kitinerary kontactinterface
++    kitinerary kontactinterface kaddressbook discount
+   ];
+ }
+diff --git a/pkgs/applications/kde/picmi.nix b/pkgs/applications/kde/picmi.nix
+index 205f1bd5d12f..30ee9fa84369 100644
+--- a/pkgs/applications/kde/picmi.nix
++++ b/pkgs/applications/kde/picmi.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, fetchpatch
++{ mkDerivation, lib
+ , libkdegames, extra-cmake-modules
+ , kdeclarative, knewstuff
+ }:
+@@ -16,16 +16,6 @@ mkDerivation {
+     platforms = platforms.linux;
+   };
+ 
+-  patches = [
+-    # fix compile error due to usage of deprecated things
+-    # probably can be removed with the next kde bump
+-    (fetchpatch {
+-      url = "https://invent.kde.org/games/picmi/-/commit/99639fb499fe35eb463621efca1c0e4ff2a52bad.patch";
+-      revert = true;
+-      sha256 = "sha256-rRhTvUB1Hpc3bLv9b5yIf/G7uJy2/OgBfXToZwV4jrg=";
+-    })
 -  ];
 -
--  buildInputs = [
--    qtbase
--    qtquickcontrols2
--    qtsvg
--    qtlocation
--    qtdeclarative
--    qqc2-desktop-style
--
--    kirigami2
--    kdbusaddons
--    ki18n
--    kcalendarcore
--    kconfigwidgets
--    kwindowsystem
--    kcoreaddons
--    kcontacts
--    kitemmodels
--    kxmlgui
--    knotifications
--    kiconthemes
--    kservice
--    kmime
--    kpackage
--    eventviews
--    calendarsupport
--
--    akonadi-search
--    akonadi-contacts
--    akonadi-calendar-tools
--    kdepim-runtime
--  ];
--
--  propagatedUserEnvPkgs = [ akonadi kdepim-runtime akonadi-search ];
--  postFixup = ''
--    wrapProgram "$out/bin/kalendar" \
--      --prefix PATH : "${lib.makeBinPath [ akonadi kdepim-runtime akonadi-search ]}"
--  '';
--
--  meta = with lib; {
--    description = "A calendar application using Akonadi to sync with external services (Nextcloud, GMail, ...)";
--    homepage = "https://invent.kde.org/pim/kalendar/";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ chuangzhu ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a6c03165b78b..6f8e864fb1f8 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1499,7 +1499,7 @@ mapAliases ({
-     akonadi akregator ark bluedevil bomber bovo breeze-grub breeze-gtk
-     breeze-icons breeze-plymouth breeze-qt5 discover dolphin dragon elisa
-     ffmpegthumbs filelight granatier gwenview k3b kactivitymanagerd kaddressbook
--    kalzium kapman kapptemplate kate katomic kblackbox kblocks kbounce
-+    kalendar kalzium kapman kapptemplate kate katomic kblackbox kblocks kbounce
-     kcachegrind kcalc kcharselect kcolorchooser kde-cli-tools kde-gtk-config
-     kdenlive kdeplasma-addons kdf kdialog kdiamond keditbookmarks kfind kfloppy
-     kgamma5 kget kgpg khelpcenter kig kigo killbots kinfocenter kitinerary
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1d8504a41ac2..6302571e1a66 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25917,8 +25917,6 @@ with pkgs;
+   nativeBuildInputs = [
+     extra-cmake-modules
+   ];
+diff --git a/pkgs/applications/kde/pimcommon.nix b/pkgs/applications/kde/pimcommon.nix
+index dff5e883cb5e..40153af70e83 100644
+--- a/pkgs/applications/kde/pimcommon.nix
++++ b/pkgs/applications/kde/pimcommon.nix
+@@ -16,11 +16,11 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+     akonadi-mime grantlee karchive kcmutils kcodecs kcompletion kconfigwidgets
+-    kdbusaddons kiconthemes kio kitemmodels kjobwidgets knewstuff kldap kpimtextedit
++    kdbusaddons kiconthemes kio kitemmodels kjobwidgets knewstuff kldap
+     kpurpose kwallet kwindowsystem libkdepim qtwebengine
+   ];
+   propagatedBuildInputs = [
+-    akonadi akonadi-contacts akonadi-search kconfig kcontacts kimap
++    akonadi akonadi-contacts akonadi-search kconfig kcontacts kimap kpimtextedit
+   ];
+   outputs = [ "out" "dev" ];
+ }
+diff --git a/pkgs/applications/kde/skanpage.nix b/pkgs/applications/kde/skanpage.nix
+index 024ad25ee6df..d06ff7746bb9 100644
+--- a/pkgs/applications/kde/skanpage.nix
++++ b/pkgs/applications/kde/skanpage.nix
+@@ -6,6 +6,7 @@
+ , ktextwidgets
+ , libksane
+ , qtquickcontrols2
++, kpurpose
+ }:
  
-   icesl = callPackage ../applications/misc/icesl { };
+ mkDerivation rec {
+@@ -18,6 +19,7 @@ mkDerivation rec {
+     ktextwidgets
+     libksane
+     qtquickcontrols2
++    kpurpose
+   ];
  
--  kalendar = libsForQt5.callPackage ../applications/office/kalendar { };
--
-   keepassx = callPackage ../applications/misc/keepassx { };
-   keepassx2 = callPackage ../applications/misc/keepassx/2.0.nix { };
-   keepassxc = libsForQt5.callPackage ../applications/misc/keepassx/community.nix { };
+   meta = with lib; {
