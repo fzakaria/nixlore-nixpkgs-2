@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] androidenv: regenerate repo.json
-Date: Thu, 21 Apr 2022 09:08:34 +0000
-Message-ID: <169468.c1104921467@nixpkgs.nixlore.dev>
-In-Reply-To: <169468@nixpkgs.nixlore.dev>
-References: <169468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3: fix overriding of interpreters, closes #163639
+Date: Thu, 21 Apr 2022 09:11:57 +0000
+Message-ID: <169475.r948306300@nixpkgs.nixlore.dev>
+In-Reply-To: <169475@nixpkgs.nixlore.dev>
+References: <169475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169468#issuecomment-1104921467
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169475#pullrequestreview-948306300
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR doesn't really fit the usual update procedure; this is the best you could do.
+Approved.
+
+Reviewed-by: adisbladis <adisbladis@users.noreply.github.com>
