@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "samhh" <samhh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.16.5 -> 1.16.6
-Date: Thu, 21 Apr 2022 18:19:19 +0000
-Message-ID: <169503.merged.1650565159@nixpkgs.nixlore.dev>
-In-Reply-To: <169503@nixpkgs.nixlore.dev>
-References: <169503@nixpkgs.nixlore.dev>
+Subject: Re: Cannot run test with raw-strings-qq - GHC 8.10.7, nixpkgs unstable
+Date: Thu, 21 Apr 2022 18:23:41 +0000
+Message-ID: <169332.c1105606069@nixpkgs.nixlore.dev>
+In-Reply-To: <169332@nixpkgs.nixlore.dev>
+References: <169332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169503
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169332#issuecomment-1105606069
+X-GitHub-Login: samhh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfb6f709c032169ea6fa20e2c4c8741a06d5e018.
+@cdepillabout It's going to be difficult for me to test my system config going back very far, there will be all sorts of breaking changes to contend with (it's unfortunate I've only observed this coming from 21.11 rather than unstable). Unless there's a subset of system packages I can bisect against?
