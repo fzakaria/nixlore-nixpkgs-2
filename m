@@ -1,80 +1,39 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.reperf: init 1.5.1
-Date: Thu, 21 Apr 2022 15:05:52 +0000
-Message-ID: <169596.patch.79fd14fe1f63@nixpkgs.nixlore.dev>
-In-Reply-To: <169596@nixpkgs.nixlore.dev>
-References: <169596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.0-29 -> 7.1.0-30
+Date: Thu, 21 Apr 2022 15:10:17 +0000
+Message-ID: <169597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169596/commits/79fd14fe1f6362be3afdf85e9eae3bf49ccc413f
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169597
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/reperf/default.nix          | 41 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/reperf/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/reperf/default.nix b/pkgs/development/ocaml-modules/reperf/default.nix
-new file mode 100644
-index 000000000000..bcae9dc695cf
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/reperf/default.nix
-@@ -0,0 +1,41 @@
-+{ buildDunePackage, fetchFromGitHub, lib, printbox-text, reason }:
-+
-+buildDunePackage rec {
-+  pname = "reperf";
-+  version = "1.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "bryphe";
-+    repo = "reperf";
-+    rev = "68ef2f96899c09e6ac7d929b0375f7a806aee067";
-+    sha256 = "sha256-ASujTsH4eDAYLNalB9Xt1p3C8x+FI0kMldZBYaXMCWc=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace src/dune --replace "printbox" "printbox-text"
-+  '';
-+
-+  nativeBuildInputs = [ reason ];
-+
-+  buildInputs = [
-+    printbox-text
-+  ];
-+
-+  meta = with lib; {
-+    description = "Native Reason + JSOO cross-platform performance benchmarking tools";
-+    longDescription = ''
-+      Inspired by the core_bench tools from Janestreet.
-+
-+      reperf helps with:
-+      * Timing: time spent in a code block
-+      * Call count: frequency of code-path calls
-+      * Allocations: code-block impact to garbage collector
-+
-+      Supports benchmarks, which are test cases that exercise performance scenarios.
-+      Outputs a JSON performance report, and compare it with previous iterations - and fail if a regression is detected.
-+    '';
-+    homepage = "https://github.com/bryphe/reperf";
-+    maintainers = with maintainers; [ superherointj ];
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 4601739d4fef..138cf3ca8578 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1268,6 +1268,8 @@ let
- 
-     rebez = callPackage ../development/ocaml-modules/rebez { };
- 
-+    reperf = callPackage ../development/ocaml-modules/reperf { };
-+
-     rfc7748 = callPackage ../development/ocaml-modules/rfc7748 { };
- 
-     ezresto = callPackage ../development/ocaml-modules/resto/ezresto.nix { };
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169597
+base-commit: fdfe3394b9a8c9b5ab78a42d8d7ba33803010da1
