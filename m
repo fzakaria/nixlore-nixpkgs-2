@@ -1,63 +1,41 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lshw: rename version to fix repology listing
-Date: Thu, 21 Apr 2022 12:13:56 +0000
-Message-ID: <169577.patch.5b17034ddcc2@nixpkgs.nixlore.dev>
-In-Reply-To: <169577@nixpkgs.nixlore.dev>
-References: <169577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.night-theme-switcher: remove manual packaging
+Date: Thu, 21 Apr 2022 12:17:04 +0000
+Message-ID: <169578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169577/commits/5b17034ddcc2a4942f2c806b2541313f52f8cfc7
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169578
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`lshw` is not showing in the nixpkgs-unstable listings in repology, but
-it is showing in the previous stable release (release-21.11). The reason
-for this was a change in 8d0267dc8f02e010785d6f90573ea1135b7957e7, that
-fixed the `lshw` version to include its letter prefix.
+###### Things done
 
-However, the way the version is computed for repology is to parse the
-`name` attr instead, separating it in `pname` and `version`. The
-function that does this (`builtins.parseDrvName`) considers anything
-that is a `name` everything up to the first dash followed by a digit.
-Because the `version` includes the letter `B` as prefix, it them ends up
-splitting it wrong.
+This removes manual packaging for `night-theme-switcher`, this seems to be a standard extension with no extra requirements.
 
-See https://github.com/NixOS/nix/pull/4463 for a proper fix, but for now
-let's just "fix" this by not including the prefix in the `version`.
+Please test: @zendo
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/system/lshw/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/system/lshw/default.nix b/pkgs/tools/system/lshw/default.nix
-index 6cdbecfb1ba0..76897823029a 100644
---- a/pkgs/tools/system/lshw/default.nix
-+++ b/pkgs/tools/system/lshw/default.nix
-@@ -10,12 +10,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lshw";
--  version = "B.02.19";
-+  # Fix repology.org by not including the prefixed B, otherwise the `pname` attr
-+  # gets filled as `lshw-B.XX.XX` in `nix-env --query --available --attr nixpkgs.lshw --meta`
-+  # See https://github.com/NixOS/nix/pull/4463 for a definitive fix
-+  version = "02.19";
- 
-   src = fetchFromGitHub {
-     owner = "lyonel";
-     repo = pname;
--    rev = version;
-+    rev = "B.${version}";
-     sha256 = "sha256-PzbNGc1pPiPLWWgTeWoNfAo+SsXgi1HcjnXfYXA9S0I=";
-   };
- 
-@@ -26,7 +29,7 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [
-     "PREFIX=$(out)"
--    "VERSION=${version}"
-+    "VERSION=${src.rev}"
-   ];
- 
-   buildFlags = [ "all" ] ++ lib.optional withGUI "gui";
+GitHub: https://github.com/NixOS/nixpkgs/pull/169578
+base-commit: 547797dea82951e9690f7ab882889c742e26e84e
