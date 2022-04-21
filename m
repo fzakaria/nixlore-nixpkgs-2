@@ -1,41 +1,72 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nickel: init at 0.1.0
-Date: Thu, 21 Apr 2022 23:55:57 +0000
-Message-ID: <169656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nickel: init at 0.1.0
+Date: Thu, 21 Apr 2022 23:55:58 +0000
+Message-ID: <169656.patch.57f964efe9f6@nixpkgs.nixlore.dev>
+In-Reply-To: <169656@nixpkgs.nixlore.dev>
+References: <169656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169656/commits/57f964efe9f63d928e087ab49b32a74bf14a3e03
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seriously, no one did it yet??
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169656
-base-commit: 667ab10a109d8d9bd71994b5140e7d3ea52d65ac
+ .../interpreters/nickel/default.nix           | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/interpreters/nickel/default.nix
+
+diff --git a/pkgs/development/interpreters/nickel/default.nix b/pkgs/development/interpreters/nickel/default.nix
+new file mode 100644
+index 000000000000..7a097391ba5d
+--- /dev/null
++++ b/pkgs/development/interpreters/nickel/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "nickel";
++  version = "0.1.0";
++
++  src  = fetchFromGitHub {
++    owner = "tweag";
++    repo = pname;
++    rev = "refs/tags/${version}"; # because pure ${version} doesn't work
++    hash = "sha256-St8oK9vP2cAhsNindkebtAMeRPwYggP9E4CciSZc7oA=";
++  };
++
++  cargoSha256 = "sha256-VsyK/api8acIpADpXQ8RdbRLiZwHFSDH0vwQrZQ8zp4=";
++
++  meta = with lib; {
++    homepage = "https://nickel-lang.org/";
++    description = "Better configuration for less";
++    longDescription = ''
++      Nickel is the cheap configuration language.
++
++      Its purpose is to automate the generation of static configuration files -
++      think JSON, YAML, XML, or your favorite data representation language -
++      that are then fed to another system. It is designed to have a simple,
++      well-understood core: it is in essence JSON with functions.
++    '';
++    license = licenses.mit;
++    maintainers = with maintainers; [ AndersonTorres ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 434d94509ab4..b16389474d3c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8650,6 +8650,8 @@ with pkgs;
+ 
+   npapi_sdk = callPackage ../development/libraries/npapi-sdk {};
+ 
++  nickel = callPackage ../development/interpreters/nickel { };
++
+   npiet = callPackage ../development/interpreters/npiet { };
+ 
+   npth = callPackage ../development/libraries/npth {};
