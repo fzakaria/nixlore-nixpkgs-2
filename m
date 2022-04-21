@@ -1,74 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang-ls: 0.24.0 -> 0.29.0
-Date: Thu, 21 Apr 2022 02:22:38 +0000
-Message-ID: <169512.patch.208042232dc2@nixpkgs.nixlore.dev>
-In-Reply-To: <169512@nixpkgs.nixlore.dev>
-References: <169512@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/34] haskellPackages: update stackage and hackage
+Date: Thu, 21 Apr 2022 02:33:24 +0000
+Message-ID: <169513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169512/commits/208042232dc2ca71c4e31a70231d5ffe6b08bd94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169513
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../beam-modules/erlang-ls/default.nix            |  4 ++--
- .../beam-modules/erlang-ls/rebar-deps.nix         | 15 ++++++++-------
- 2 files changed, 10 insertions(+), 9 deletions(-)
+### This Merge
 
-diff --git a/pkgs/development/beam-modules/erlang-ls/default.nix b/pkgs/development/beam-modules/erlang-ls/default.nix
-index e27e65a08f7e..1677160d65d8 100644
---- a/pkgs/development/beam-modules/erlang-ls/default.nix
-+++ b/pkgs/development/beam-modules/erlang-ls/default.nix
-@@ -1,7 +1,7 @@
- { fetchFromGitHub, fetchgit, fetchHex, rebar3Relx, buildRebar3, rebar3-proper
- , stdenv, writeScript, lib }:
- let
--  version = "0.24.0";
-+  version = "0.29.0";
-   owner = "erlang-ls";
-   repo = "erlang_ls";
-   deps = import ./rebar-deps.nix {
-@@ -19,7 +19,7 @@ rebar3Relx {
-   inherit version;
-   src = fetchFromGitHub {
-     inherit owner repo;
--    sha256 = "sha256-fKe6vsY40lexnkUP4PEsc53WFaUAw5LGLEC/zJauogg=";
-+    sha256 = "sha256-BWI7H5HU5ZgXrMWFOZ7WpTfS6syrFpEVRInZW6hC5iE=";
-     rev = version;
-   };
-   releaseType = "escript";
-diff --git a/pkgs/development/beam-modules/erlang-ls/rebar-deps.nix b/pkgs/development/beam-modules/erlang-ls/rebar-deps.nix
-index 9d1fa9aef067..18de8cfc72af 100644
---- a/pkgs/development/beam-modules/erlang-ls/rebar-deps.nix
-+++ b/pkgs/development/beam-modules/erlang-ls/rebar-deps.nix
-@@ -66,11 +66,12 @@ let
-     };
-     yamerl = builder {
-       name = "yamerl";
--      version = "0.8.1";
--      src = fetchHex {
--        pkg = "yamerl";
--        version = "0.8.1";
--        sha256 = "sha256-lssw+dZDRP7Q74qS6fFvIH3mwE3/9PNmdSynn1vOsj8=";
-+      version = "git";
-+      src = fetchFromGitHub {
-+        owner = "erlang-ls";
-+        repo = "yamerl";
-+        rev = "9a9f7a2e84554992f2e8e08a8060bfe97776a5b7";
-+        sha256 = "1gb44v27paxwxm443m5f554wiziqi2kd300hgjjdg6fyvy3mvhss";
-       };
-       beamDeps = [ ];
-     };
-@@ -130,8 +131,8 @@ let
-       src = fetchFromGitHub {
-         owner = "josefs";
-         repo = "gradualizer";
--        rev = "e93db1c6725760def005c69d72f53b1a889b4c2f";
--        sha256 = "0i1mh0dw2qknrjwpbxhgpwspqv12bznylv17sznid3kbb31pslay";
-+        rev = "6e89b4e1cd489637a848cc5ca55058c8a241bf7d";
-+        sha256 = "1ix0xgd0267ibx6y68fx4pq8q3j0y7rjs7j3cv3v2gdiy190psy9";
-       };
-       beamDeps = [ ];
-     };
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #168049. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169513
+base-commit: e41216311472a24c403dde92a2240842fe88171b
