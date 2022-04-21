@@ -1,41 +1,65 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "Maas Lalani" <maas@lalani.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hexokinase: init at 2020-08-24
-Date: Thu, 21 Apr 2022 23:40:35 +0000
-Message-ID: <169650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hexokinase: init at 2020-08-24
+Date: Thu, 21 Apr 2022 23:40:36 +0000
+Message-ID: <169650.patch.dcd2a52e801f@nixpkgs.nixlore.dev>
+In-Reply-To: <169650@nixpkgs.nixlore.dev>
+References: <169650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169650/commits/dcd2a52e801f39d936d77d8d04274837f99df7b5
 X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Initializes package https://github.com/RRethy/hexokinase at last commit (`11fc3efc6752b580083ea7891db8216377571b6d`) on 2020-08-24.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169650
-base-commit: f53f90b66921488fb3681ac78528ce407b775590
+ pkgs/applications/misc/hexokinase/default.nix | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/misc/hexokinase/default.nix
+
+diff --git a/pkgs/applications/misc/hexokinase/default.nix b/pkgs/applications/misc/hexokinase/default.nix
+new file mode 100644
+index 000000000000..43a492ed9725
+--- /dev/null
++++ b/pkgs/applications/misc/hexokinase/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, go
++}:
++
++buildGoModule rec {
++  pname = "hexokinase";
++  version = "2020-08-24";
++
++  src = fetchFromGitHub {
++    owner = "RRethy";
++    repo = "hexokinase";
++    rev = "11fc3efc6752b580083ea7891db8216377571b6d";
++    sha256 = "sha256-m+8G24WEzAXLWEDwxVmGOErECE1KV73tO3dvSByhwYw=";
++  };
++
++  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
++
++  meta = with lib; {
++    description = "Fast text scraper to find and convert colours into hex values";
++    homepage = "https://github.com/RRethy/hexokinase";
++    license = licenses.mit;
++    maintainers = with maintainers; [ maaslalani ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 61b19ec6ffaf..24364aca81ce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26824,6 +26824,8 @@ with pkgs;
+ 
+   haunt = callPackage ../applications/misc/haunt { };
+ 
++  hexokinase = callPackage ../applications/misc/hexokinase { };
++
+   hugo = callPackage ../applications/misc/hugo { buildGoModule = buildGo118Module; };
+ 
+   go-org = callPackage ../applications/misc/go-org { };
