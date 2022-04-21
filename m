@@ -1,21 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_magma:_2.5.4_=E2=86=92_2.6.2?=
-Date: Thu, 21 Apr 2022 06:35:16 +0000
-Message-ID: <169520.c1104769605@nixpkgs.nixlore.dev>
-In-Reply-To: <169520@nixpkgs.nixlore.dev>
-References: <169520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.boschshcpy: 0.2.31 -> 0.2.32
+Date: Thu, 21 Apr 2022 06:41:15 +0000
+Message-ID: <169530.merged.1650523275@nixpkgs.nixlore.dev>
+In-Reply-To: <169530@nixpkgs.nixlore.dev>
+References: <169530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169520#issuecomment-1104769605
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169530
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- magma
-- python310Packages.pytorchWithCuda
-- python39Packages.pytorchWithCuda
+Merged into master as 197354d9b0958995d4cf1f05eef053a4a8347c31.
