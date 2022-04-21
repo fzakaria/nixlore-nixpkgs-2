@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] testers.testVersion: move from trivial-builders.nix
-Date: Thu, 21 Apr 2022 09:18:38 +0000
-Message-ID: <169449.r948311553@nixpkgs.nixlore.dev>
-In-Reply-To: <169449@nixpkgs.nixlore.dev>
-References: <169449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] giac: 1.6.0-47 -> 1.9.0-5
+Date: Thu, 21 Apr 2022 09:23:03 +0000
+Message-ID: <169492.c1104940886@nixpkgs.nixlore.dev>
+In-Reply-To: <169492@nixpkgs.nixlore.dev>
+References: <169492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169449#pullrequestreview-948311553
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169492#issuecomment-1104940886
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just the one thing. Otherwise lgtm.
+Message ID: ***@***.***>Tests are passing on ofBorg (both x86-linux and aarch64-linux, as well as x86-darwin for giac). Thanks for the review, @omasanori!
