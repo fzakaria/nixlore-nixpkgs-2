@@ -1,24 +1,90 @@
-From: "nashamri" <nashamri@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-fhs run from nix develop cannot launch terminal or extensions with binaries
-Date: Thu, 21 Apr 2022 01:05:38 +0000
-Message-ID: <169464.c1104606085@nixpkgs.nixlore.dev>
-In-Reply-To: <169464@nixpkgs.nixlore.dev>
-References: <169464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages: 11.5 -> 11.6 and gcc11
+Date: Thu, 21 Apr 2022 01:14:02 +0000
+Message-ID: <169484.c1104609718@nixpkgs.nixlore.dev>
+In-Reply-To: <169484@nixpkgs.nixlore.dev>
+References: <169484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169464#issuecomment-1104606085
-X-GitHub-Login: nashamri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169484#issuecomment-1104609718
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue
-```bash
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.3, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Result of `nixpkgs-review pr 169484` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
+  2 packages marked as broken and skipped:
+
+- cudaPackages.nvidia_driver
+- truecrack-cuda
+
+  2 packages failed to build:
+
+- colmapWithCuda
+- python39Packages.tensorflowWithCuda
+
+  62 packages built:
+
+- cudaPackages.cuda-samples
+- cudaPackages.cuda_cccl
+- cudaPackages.cuda_cudart
+- cudaPackages.cuda_cuobjdump
+- cudaPackages.cuda_cupti
+- cudaPackages.cuda_cuxxfilt
+- cudaPackages.cuda_demo_suite
+- cudaPackages.cuda_documentation
+- cudaPackages.cuda_gdb
+- cudaPackages.cuda_memcheck
+- cudaPackages.cuda_nsight
+- cudaPackages.cuda_nvcc
+- cudaPackages.cuda_nvdisasm
+- cudaPackages.cuda_nvml_dev
+- cudaPackages.cuda_nvprof
+- cudaPackages.cuda_nvprune
+- cudaPackages.cuda_nvrtc
+- cudaPackages.cuda_nvtx
+- cudaPackages.cuda_nvvp
+- cudaPackages.cuda_sanitizer_api
+- cudatoolkit (cudaPackages.cudatoolkit ,cudatoolkit_11)
+- cudaPackages.cudnn (cudaPackages.cudnn_8_3_2)
+- cudaPackages.cutensor
+- cudaPackages.fabricmanager
+- cudaPackages.libcublas
+- cudaPackages.libcufft
+- cudaPackages.libcufile
+- cudaPackages.libcurand
+- cudaPackages.libcusolver
+- cudaPackages.libcusparse
+- cudaPackages.libnpp
+- cudaPackages.libnvidia_nscq
+- cudaPackages.libnvjpeg
+- cudaPackages.nccl
+- cudaPackages.nsight_compute
+- cudaPackages.nsight_systems
+- cudaPackages.nvidia_fs
+- ethminer (ethminer-cuda)
+- forge
+- gpu-burn
+- gromacsCudaMpi
+- gwe
+- katagoWithCuda
+- librealsenseWithCuda
+- magma
+- nvtop
+- python310Packages.TheanoWithCuda
+- python310Packages.cupy
+- python310Packages.jaxlibWithCuda
+- python310Packages.pycuda
+- python310Packages.pynvml
+- python310Packages.pyrealsense2WithCuda
+- python310Packages.pytorchWithCuda
+- python39Packages.TheanoWithCuda
+- python39Packages.cupy
+- python39Packages.jaxlibWithCuda
+- python39Packages.numbaWithCuda
+- python39Packages.pycuda
+- python39Packages.pynvml
+- python39Packages.pyrealsense2WithCuda
+- python39Packages.pytorchWithCuda
+- xpraWithNvenc
