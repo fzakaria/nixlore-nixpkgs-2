@@ -1,27 +1,15 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yuzu-{ea,mainline}: {2557,953} -> {2690,992}
-Date: Thu, 21 Apr 2022 17:42:24 +0000
-Message-ID: <165472.rc855437901@nixpkgs.nixlore.dev>
-In-Reply-To: <165472.rc833500967@nixpkgs.nixlore.dev>
-References: <165472@nixpkgs.nixlore.dev> <165472.rc833500967@nixpkgs.nixlore.dev>
+Date: Thu, 21 Apr 2022 18:17:54 +0000
+Message-ID: <165472.c1105595438@nixpkgs.nixlore.dev>
+In-Reply-To: <165472@nixpkgs.nixlore.dev>
+References: <165472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165472#discussion_r855437901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165472#issuecomment-1105595438
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/yuzu/default.nix b/pkgs/applications/emulators/yuzu/default.nix
-> @@ -1,28 +1,40 @@
-> [...]
-> +
->      src = fetchFromGitHub {
->        owner = "pineappleEA";
->        repo = "pineapple-src";
->        rev = "EA-${version}";
-> -      sha256 = "013xxgyn8y5fv0xbrm0zfl9xmi0gx4hpflrbjskg1hcvb2bjqyvj";
-> +      sha256 = "sha256-TTfjJBqbIRsHa8draDpqSvozGbgA5/SPSSHV7IESLEg=";
-> +      fetchSubmodules = true;
-
-It seems like `leaveDotGit` doesn't fix this, sadly.
+I've rebased this to the latest versions again, unless anyone has any objections I'll go ahead and merge this in a few days :+1:
