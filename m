@@ -1,40 +1,27 @@
-From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sampler: build on Darwin
-Date: Thu, 21 Apr 2022 23:30:58 +0000
-Message-ID: <169649.patch.f3d70ac66343@nixpkgs.nixlore.dev>
-In-Reply-To: <169649@nixpkgs.nixlore.dev>
-References: <169649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubihsm-shell: init at 2.3.1
+Date: Thu, 21 Apr 2022 23:33:30 +0000
+Message-ID: <169645.rc855663762@nixpkgs.nixlore.dev>
+In-Reply-To: <169645.patch.40733622e731@nixpkgs.nixlore.dev>
+References: <169645@nixpkgs.nixlore.dev> <169645.patch.40733622e731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169649/commits/f3d70ac6634350b5bef3952b4f4d35e4420621e8
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169645#discussion_r855663762
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sampler/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/yubihsm-shell/default.nix b/pkgs/tools/security/yubihsm-shell/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Yubico";
+> +    repo = "yubihsm-shell";
+> +    rev = version;
+> +    sha256 = "sha256-D0kXiwc+i6mKA4oHuHjgXUmLMsmY5o/VI+1aCWtNjC0=";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config cmake openssl help2man ];
 
-diff --git a/pkgs/applications/misc/sampler/default.nix b/pkgs/applications/misc/sampler/default.nix
-index 2e1b94b6b6c7..a020b15eea3e 100644
---- a/pkgs/applications/misc/sampler/default.nix
-+++ b/pkgs/applications/misc/sampler/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, alsa-lib }:
-+{ lib, buildGoModule, fetchFromGitHub, darwin, libiconv, alsa-lib, stdenv }:
- 
- buildGoModule rec {
-   pname = "sampler";
-@@ -17,7 +17,10 @@ buildGoModule rec {
- 
-   subPackages = [ "." ];
- 
--  buildInputs = [ alsa-lib ];
-+  buildInputs = lib.optional stdenv.isLinux alsa-lib
-+    ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.OpenAL
-+  ];
- 
-   meta = with lib; {
-     description = "Tool for shell commands execution, visualization and alerting";
+Why is openssl in nativeBuildInputs?
