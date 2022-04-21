@@ -1,40 +1,81 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolphin-emu-{beta,primehack}: fix build
-Date: Thu, 21 Apr 2022 09:06:11 +0000
-Message-ID: <169561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphin-emu-{beta,primehack}: fix build
+Date: Thu, 21 Apr 2022 09:06:12 +0000
+Message-ID: <169561.patch.3f8ac21fda22@nixpkgs.nixlore.dev>
+In-Reply-To: <169561@nixpkgs.nixlore.dev>
+References: <169561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169561/commits/3f8ac21fda22b1a832d4ba331e6c511407fb7d68
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build of these two packages by changing a dependency. No idea why they broke in the first place (GCC 11 maybe?).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169561
-base-commit: 07eb58bc473b0a5ad8ce41e222f5a6332e80131f
+ pkgs/applications/emulators/dolphin-emu/master.nix    | 8 ++++----
+ pkgs/applications/emulators/dolphin-emu/primehack.nix | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/emulators/dolphin-emu/master.nix b/pkgs/applications/emulators/dolphin-emu/master.nix
+index be3e7f555f8f..8780975a84ad 100644
+--- a/pkgs/applications/emulators/dolphin-emu/master.nix
++++ b/pkgs/applications/emulators/dolphin-emu/master.nix
+@@ -1,8 +1,8 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, cmake
+ , wrapQtAppsHook, qtbase, bluez, ffmpeg, libao, libGLU, libGL, pcre, gettext
+-, libXrandr, libusb1, lzo, libpthreadstubs, libXext, libXxf86vm, libXinerama
++, libXrandr, libusb1, libpthreadstubs, libXext, libXxf86vm, libXinerama
+ , libSM, libXdmcp, readline, openal, udev, libevdev, portaudio, curl, alsa-lib
+-, miniupnpc, enet, mbedtls, soundtouch, sfml, writeScript
++, miniupnpc, enet, mbedtls, soundtouch, sfml, xz, writeScript
+ , vulkan-loader ? null, libpulseaudio ? null
+ 
+ # - Inputs used for Darwin
+@@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     curl ffmpeg libao libGLU libGL pcre gettext libpthreadstubs libpulseaudio
+-    libXrandr libXext libXxf86vm libXinerama libSM readline openal libXdmcp lzo
+-    portaudio libusb1 libpng hidapi miniupnpc enet mbedtls soundtouch sfml
++    libXrandr libXext libXxf86vm libXinerama libSM readline openal libXdmcp
++    portaudio libusb1 libpng hidapi miniupnpc enet mbedtls soundtouch sfml xz
+     qtbase
+   ] ++ lib.optionals stdenv.isLinux [
+     bluez udev libevdev alsa-lib vulkan-loader
+diff --git a/pkgs/applications/emulators/dolphin-emu/primehack.nix b/pkgs/applications/emulators/dolphin-emu/primehack.nix
+index 90510d645226..fdfc6d44ecad 100644
+--- a/pkgs/applications/emulators/dolphin-emu/primehack.nix
++++ b/pkgs/applications/emulators/dolphin-emu/primehack.nix
+@@ -14,7 +14,6 @@
+ , gettext
+ , libXrandr
+ , libusb1
+-, lzo
+ , libpthreadstubs
+ , libXext
+ , libXxf86vm
+@@ -34,6 +33,7 @@
+ , soundtouch
+ , sfml
+ , fmt
++, xz
+ , vulkan-loader
+ , libpulseaudio
+ 
+@@ -81,7 +81,6 @@ stdenv.mkDerivation rec {
+     readline
+     openal
+     libXdmcp
+-    lzo
+     portaudio
+     libusb1
+     libpng
+@@ -92,6 +91,7 @@ stdenv.mkDerivation rec {
+     soundtouch
+     sfml
+     fmt
++    xz
+     qtbase
+   ] ++ lib.optionals stdenv.isLinux [
+     bluez
