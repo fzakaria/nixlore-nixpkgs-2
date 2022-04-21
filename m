@@ -1,15 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bakelite: unstable-2021-10-19 -> unstable-2022-02-12
-Date: Wed, 20 Apr 2022 20:56:37 +0000
-Message-ID: <158471.merged.1650488197@nixpkgs.nixlore.dev>
-In-Reply-To: <158471@nixpkgs.nixlore.dev>
-References: <158471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
+Date: Thu, 21 Apr 2022 01:51:33 +0000
+Message-ID: <158486.c1104625642@nixpkgs.nixlore.dev>
+In-Reply-To: <158486@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158471
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#issuecomment-1104625642
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e87155d446495118107aca768380d4786c04fd0c.
+@SomeoneSerge IIUC, The `--fakeroot` functionality, which relies on the user namespace and the suid-ed `newuidmap` and `newgidmap` from the package `shadow`, is still not implemented in the current NixOS module. To implement that in the NixOS module, we can feed the rebuilded singularity packages with suided newwidmap and newgidmap executable path.
+
+By saying the plain-built singularity, I means by building and running one of the singularity packages provided by this PR, without the NixOS module.
+
+As for non-NixOS users who want suid execution and `--fakeroot` functionality, we could probably provide build attributes for users to specify the suid-ed starter (for suid execution) or new(u|g)idmap (for `--fakeroot`) executable paths. (Oh I wish [RFC 78](https://github.com/NixOS/rfcs/pull/78) could bring the declarative modules to non-NixOS distros!)
