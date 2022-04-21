@@ -1,15 +1,24 @@
-From: "samhh" <samhh@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot run test with raw-strings-qq - GHC 8.10.7, nixpkgs unstable
-Date: Thu, 21 Apr 2022 18:23:41 +0000
-Message-ID: <169332.c1105606069@nixpkgs.nixlore.dev>
-In-Reply-To: <169332@nixpkgs.nixlore.dev>
-References: <169332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc8102Binary: fix w/ store path containing "xxx"
+Date: Thu, 21 Apr 2022 18:34:08 +0000
+Message-ID: <169230.c1105618118@nixpkgs.nixlore.dev>
+In-Reply-To: <169230@nixpkgs.nixlore.dev>
+References: <169230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169332#issuecomment-1105606069
-X-GitHub-Login: samhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169230#issuecomment-1105618118
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout It's going to be difficult for me to test my system config going back very far, there will be all sorts of breaking changes to contend with (it's unfortunate I've only observed this coming from 21.11 rather than unstable). Unless there's a subset of system packages I can bisect against?
+I want to add it for all versions that require it and in a more targeted manner (as it only affects the alpine bindists afaict.
+
+> On 21. Apr 2022, at 04:12, Dennis Gosnell ***@***.***> wrote:
+> 
+> ﻿
+> @sternenseemann This fix seems reasonable to me. Is there anything keeping you from merging this in?
+> 
+> —
+> Reply to this email directly, view it on GitHub, or unsubscribe.
+> You are receiving this because you were mentioned.
