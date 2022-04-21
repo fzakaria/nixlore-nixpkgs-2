@@ -1,40 +1,76 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kroki-server: init at 0.17.0
-Date: Thu, 21 Apr 2022 22:40:01 +0000
-Message-ID: <169643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kroki-server: init at 0.17.0
+Date: Thu, 21 Apr 2022 22:40:02 +0000
+Message-ID: <169643.patch.fb0d38e797bf@nixpkgs.nixlore.dev>
+In-Reply-To: <169643@nixpkgs.nixlore.dev>
+References: <169643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169643/commits/fb0d38e797bf5e8e4a7277fe5597da42e9da73ff
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Could make an argument that this should be called `kroki`, however, there's many different client applications which are popular which interact with kroki, so `kroki-server` is just to differentiate.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169643
-base-commit: 5d7c1f912f864e56de88c6f81a93173d12878f1e
+ pkgs/tools/graphics/kroki-server/default.nix | 37 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/tools/graphics/kroki-server/default.nix
+
+diff --git a/pkgs/tools/graphics/kroki-server/default.nix b/pkgs/tools/graphics/kroki-server/default.nix
+new file mode 100644
+index 000000000000..a8cce24e2d0f
+--- /dev/null
++++ b/pkgs/tools/graphics/kroki-server/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenv
++, fetchurl
++, makeWrapper
++, writeShellScript
++, jre
++}:
++
++stdenv.mkDerivation rec {
++  pname = "kroki-server";
++  version = "0.17.0";
++
++  src = fetchurl {
++    url = "https://github.com/yuzutech/kroki/releases/download/v${version}/kroki-server-v${version}.jar";
++    hash = "sha256-s+wLhKsdC5U/YQpzHRY9PdLsU94HxzkZU9ke3XJYQ6g=";
++  };
++
++  dontUnpack = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    makeWrapper ${jre}/bin/java $out/bin/kroki-server \
++      --add-flags "-jar ${src}"
++  '';
++
++  meta = with lib; {
++    description = "Creates diagrams from textual descriptions";
++    homepage = "https://github.com/yuzutech/kroki";
++    license = licenses.mit;
++    maintainers = with teams; iog.members;
++    inherit (jre.meta) platforms;
++  };
++}
++
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 434d94509ab4..d8471fdb0e0d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3730,6 +3730,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  kroki-server = callPackage ../tools/graphics/kroki-server/default.nix { };
++
+   lapce = callPackage ../applications/editors/lapce { };
+ 
+   lcdproc = callPackage ../servers/monitoring/lcdproc { };
