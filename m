@@ -1,50 +1,97 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/34] haskell.packages.ghc8107.spectacle: mark as unbroken
-Date: Thu, 21 Apr 2022 02:33:51 +0000
-Message-ID: <169513.patch.b42bd1a3d2df@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/34] release-haskell.nix: clean up testing of static haskell packages
+Date: Thu, 21 Apr 2022 02:33:52 +0000
+Message-ID: <169513.patch.c2fe259aa6d2@nixpkgs.nixlore.dev>
 In-Reply-To: <169513@nixpkgs.nixlore.dev>
 References: <169513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169513/commits/b42bd1a3d2dfd4fc05d8a5458d87486511eb5a47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169513/commits/c2fe259aa6d2254b25853f4cafdf1567e7329bba
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #135145.
+* Test the default pkgsStatic.haskellPackages set, as it should be
+  working properly now.
 
-GHC >= 9.0 is unsupported at this moment (same goes for 8.8.4):
-https://github.com/awakesecurity/spectacle/issues/49
+* Instead of GHC 8.10.7 which hasn't gotten some workarounds applied,
+  test GHC 9.2.2 additionally which should work as well as GHC 9.0.
+
+* Test building an actual executable, cabal2nix.
+
+* Simplify aggregate job definition.
+
+* Make sure GHC 9.2 lens gets built on Hydra.
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 4 ++++
- pkgs/top-level/release-haskell.nix                            | 3 +++
- 2 files changed, 7 insertions(+)
+ .../configuration-ghc-9.2.x.nix               |  2 +-
+ pkgs/top-level/release-haskell.nix            | 20 +++++++++----------
+ 2 files changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index 8806f8274ea4..c8e7c8179e6d 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -133,4 +133,8 @@ self: super: {
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index 87d9f8f36324..249816cc49c4 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -171,7 +171,7 @@ self: super: {
+   ];
  
-   # Depends on OneTuple for GHC < 9.0
-   universe-base = addBuildDepends [ self.OneTuple ] super.universe-base;
-+
-+  # Not possible to build in the main GHC 9.0 package set
-+  # https://github.com/awakesecurity/spectacle/issues/49
-+  spectacle = doDistribute (markUnbroken super.spectacle);
- }
+   # lens >= 5.1 supports 9.2.1
+-  lens = super.lens_5_1;
++  lens = doDistribute self.lens_5_1;
+ 
+   # Syntax error in tests fixed in https://github.com/simonmar/alex/commit/84b29475e057ef744f32a94bc0d3954b84160760
+   alex = dontCheck super.alex;
 diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 972bb02ca7fe..4eebc684860d 100644
+index 4eebc684860d..88b53f6b636a 100644
 --- a/pkgs/top-level/release-haskell.nix
 +++ b/pkgs/top-level/release-haskell.nix
-@@ -361,6 +361,9 @@ let
-       ghc-lib = released;
-       ghc-lib-parser = released;
-       ghc-lib-parser-ex = released;
-+      spectacle = [
-+        compilerNames.ghc8107
-+      ];
-     })
-     {
-       mergeable = pkgs.releaseTools.aggregate {
+@@ -304,27 +304,29 @@ let
+       # Test some statically linked packages to catch regressions
+       # and get some cache going for static compilation with GHC.
+       # Use integer-simple to avoid GMP linking problems (LGPL)
+-      pkgsStatic.haskell.packages =
++      pkgsStatic =
+         removePlatforms
+           [
+             "aarch64-linux" # times out on Hydra
+             "x86_64-darwin" # TODO: reenable when static libiconv works on darwin
+           ] {
+-            integer-simple.ghc8107 = {
+-              inherit (packagePlatforms pkgs.pkgsStatic.haskell.packages.integer-simple.ghc8107)
++            haskellPackages = {
++              inherit (packagePlatforms pkgs.pkgsStatic.haskellPackages)
+                 hello
+                 lens
+                 random
+                 QuickCheck
++                cabal2nix
+               ;
+             };
+ 
+-            native-bignum.ghc902 = {
+-              inherit (packagePlatforms pkgs.pkgsStatic.haskell.packages.native-bignum.ghc902)
++            haskell.packages.native-bignum.ghc922 = {
++              inherit (packagePlatforms pkgs.pkgsStatic.haskell.packages.native-bignum.ghc922)
+                 hello
+                 lens
+                 random
+                 QuickCheck
++                cabal2nix
+               ;
+             };
+           };
+@@ -449,12 +451,8 @@ let
+           ];
+         };
+         constituents = accumulateDerivations [
+-          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8107.hello
+-          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8107.lens
+-          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8107.random
+-          jobs.pkgsStatic.haskell.packages.native-bignum.ghc902.hello
+-          jobs.pkgsStatic.haskell.packages.native-bignum.ghc902.lens
+-          jobs.pkgsStatic.haskell.packages.native-bignum.ghc902.random
++          jobs.pkgsStatic.haskellPackages
++          jobs.pkgsStatic.haskell.packages.native-bignum.ghc922
+         ];
+       };
+     }
