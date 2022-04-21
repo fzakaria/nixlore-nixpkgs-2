@@ -1,39 +1,53 @@
-From: "Congee" <Congee@users.noreply.github.com>
+From: "Congee" <congeec@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tpm2-pkcs11: 1.7.0 -> 1.8.0
-Date: Thu, 21 Apr 2022 18:14:07 +0000
-Message-ID: <169615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tpm2-pkcs11: 1.7.0 -> 1.8.0
+Date: Thu, 21 Apr 2022 18:14:08 +0000
+Message-ID: <169615.patch.d7e4753f87ce@nixpkgs.nixlore.dev>
+In-Reply-To: <169615@nixpkgs.nixlore.dev>
+References: <169615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169615/commits/d7e4753f87ceb329b86ee8da82a75ffa5b95a094
 X-GitHub-Login: Congee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169615
-base-commit: 6ffcc1e8238b0075edb93eebaf47e7786c6be389
+ pkgs/misc/tpm2-pkcs11/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/tpm2-pkcs11/default.nix b/pkgs/misc/tpm2-pkcs11/default.nix
+index f332688de4bb..87a9a0f979e5 100644
+--- a/pkgs/misc/tpm2-pkcs11/default.nix
++++ b/pkgs/misc/tpm2-pkcs11/default.nix
+@@ -1,18 +1,18 @@
+ { stdenv, lib, fetchFromGitHub, substituteAll
+ , pkg-config, autoreconfHook, autoconf-archive, makeWrapper, patchelf
+-, tpm2-tss, tpm2-tools, opensc, openssl, sqlite, python37, glibc, libyaml
++, tpm2-tss, tpm2-tools, opensc, openssl, sqlite, python3, glibc, libyaml
+ , abrmdSupport ? true, tpm2-abrmd ? null
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tpm2-pkcs11";
+-  version = "1.7.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tpm2-software";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Z9w6mIFen8Lf1l59XrMtR/Je2BZZycsOLxKS0VS4r4c=";
++    sha256 = "sha256-f5wi0nIM071yaQCwPkY1agKc7OEQa/IxHJc4V2i0Q9I=";
+   };
+ 
+   patches = lib.singleton (
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+   ];
+   buildInputs = [
+     tpm2-tss tpm2-tools opensc openssl sqlite libyaml
+-    (python37.withPackages (ps: [ ps.pyyaml ps.cryptography ps.pyasn1-modules ]))
++    (python3.withPackages (ps: [ ps.pyyaml ps.cryptography ps.pyasn1-modules ps.tpm2-pytss ]))
+   ];
+ 
+   outputs = [ "out" "bin" "dev" ];
