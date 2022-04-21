@@ -1,21 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixVersions.stable: 2.7.0 -> 2.8.0
-Date: Thu, 21 Apr 2022 17:05:07 +0000
-Message-ID: <169477.c1105476685@nixpkgs.nixlore.dev>
-In-Reply-To: <169477@nixpkgs.nixlore.dev>
-References: <169477@nixpkgs.nixlore.dev>
+Date: Thu, 21 Apr 2022 17:06:47 +0000
+Message-ID: <169477.rc855407048@nixpkgs.nixlore.dev>
+In-Reply-To: <169477.patch.b555b6434649@nixpkgs.nixlore.dev>
+References: <169477@nixpkgs.nixlore.dev> <169477.patch.b555b6434649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169477#issuecomment-1105476685
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169477#discussion_r855407048
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should remove Nix 2.4 to 2.7. Our policy is not to keep old versions around in Nixpkgs.
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -38,59 +38,10 @@ let
+>          aws-sdk-cpp = aws-sdk-cpp-nix;
+>        };
+>  in lib.makeExtensible (self: {
+> -  nix_2_3 = (common rec {
 
-I guess you meant from 2.3 to 2.7 ?
+NAK.
 
-Could you please review what I did in the PR and let me know if it's ok ?
+Please don't do this.
 
-Thanks!
+Just bump the package and leave the rest of this alone.
+
+It has been discussed multiple times and many people rely on those.
