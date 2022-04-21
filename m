@@ -1,63 +1,30 @@
-From: "libjared" <libjared@users.noreply.github.com>
+From: "Jens Nolte" <git@queezle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/34] haskellPackages.sensei: add libjared as maintainer
-Date: Thu, 21 Apr 2022 02:33:36 +0000
-Message-ID: <169513.patch.a36d45337678@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/34] haskell.packages.ghc922: use dbus_1_2_24
+Date: Thu, 21 Apr 2022 02:33:37 +0000
+Message-ID: <169513.patch.a5212a77687a@nixpkgs.nixlore.dev>
 In-Reply-To: <169513@nixpkgs.nixlore.dev>
 References: <169513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169513/commits/a36d4533767804b0cada4645f4c18cbb811d0b3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169513/commits/a5212a77687aec9b55c0ba22863ff5c9b63a8cd1
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix                            | 7 +++++++
- .../haskell-modules/configuration-hackage2nix/main.yaml    | 2 ++
- pkgs/development/haskell-modules/hackage-packages.nix      | 1 +
- 3 files changed, 10 insertions(+)
+ pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b20b473dc679..1e5b0d83e149 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7173,6 +7173,13 @@
-     githubId = 1769386;
-     name = "Liam Diprose";
-   };
-+  libjared = {
-+    email = "jared@perrycode.com";
-+    github = "libjared";
-+    githubId = 3746656;
-+    matrix = "@libjared:matrix.org";
-+    name = "Jared Perry";
-+  };
-   liff = {
-     email = "liff@iki.fi";
-     github = "liff";
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 48a3181014cc..58f344593a7e 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -251,6 +251,8 @@ package-maintainers:
-     - mattermost-api
-     - mattermost-api-qc
-     - Unique
-+  libjared:
-+    - sensei
-   maralorn:
-     - cabal-fmt
-     - ema
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index af58a443114a..b672d5d58349 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -241978,6 +241978,7 @@ self: {
-        testToolDepends = [ hspec-discover ];
-        description = "Automatically run Hspec tests on file modifications";
-        license = lib.licenses.mit;
-+       maintainers = with lib.maintainers; [ libjared ];
-      }) {};
- 
-   "sensenet" = callPackage
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index 3a9e9f06fbe9..87d9f8f36324 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -80,6 +80,7 @@ self: super: {
+   constraints = doJailbreak super.constraints;
+   cpphs = overrideCabal (drv: { postPatch = "sed -i -e 's,time >=1.5 && <1.11,time >=1.5 \\&\\& <1.12,' cpphs.cabal";}) super.cpphs;
+   data-fix = doJailbreak super.data-fix;
++  dbus = super.dbus_1_2_24;
+   dec = doJailbreak super.dec;
+   ed25519 = doJailbreak super.ed25519;
+   ghc-byteorder = doJailbreak super.ghc-byteorder;
