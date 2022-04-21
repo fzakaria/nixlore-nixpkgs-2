@@ -1,12 +1,12 @@
 From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] vimPlugins.onenord-nvim: init at 2022-07-15
-Date: Thu, 21 Apr 2022 19:02:13 +0000
-Message-ID: <169622.patch.27aaf5f45a0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] vimPlugins.lsp-format-nvim: init at 2022-05-21
+Date: Thu, 21 Apr 2022 19:02:14 +0000
+Message-ID: <169622.patch.faaf77b13ca7@nixpkgs.nixlore.dev>
 In-Reply-To: <169622@nixpkgs.nixlore.dev>
 References: <169622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169622/commits/27aaf5f45a0f7025c78d82e0f42adf13855304ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169622/commits/faaf77b13ca7060400f3f9cf97c26f90e02af276
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 93b5c27d4b0b..e6ab40e80807 100644
+index e6ab40e80807..9916cac7ca7b 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5913,6 +5913,18 @@ final: prev:
-     meta.homepage = "https://github.com/sonph/onehalf/";
+@@ -4102,6 +4102,18 @@ final: prev:
+     meta.homepage = "https://github.com/folke/lsp-colors.nvim/";
    };
  
-+  onenord-nvim = buildVimPluginFrom2Nix {
-+    pname = "onenord.nvim";
-+    version = "2022-07-15";
++  lsp-format-nvim = buildVimPluginFrom2Nix {
++    pname = "lsp-format.nvim";
++    version = "2022-05-21";
 +    src = fetchFromGitHub {
-+      owner = "rmehri01";
-+      repo = "onenord.nvim";
-+      rev = "c2021ba34aecd8027437dadd27edf9fc949c9aa8";
-+      sha256 = "1ps8pmib1xc9cxw6vs4hgns39680qnfhq783gabgz9gnk8v10j5y";
++      owner = "lukas-reineke";
++      repo = "lsp-format.nvim";
++      rev = "a5a54eeb36d7001b4a6f0874dde6afd167319ac9";
++      sha256 = "0lj40p9ykj5f0d3sl4g0g0gjbfwx1vm6y5q613zphimpjgs3wl64";
 +    };
-+    meta.homepage = "https://github.com/rmehri01/onenord.nvim/";
++    meta.homepage = "https://github.com/lukas-reineke/lsp-format.nvim/";
 +  };
 +
-   open-browser-github-vim = buildVimPluginFrom2Nix {
-     pname = "open-browser-github.vim";
-     version = "2021-03-21";
+   lsp-rooter-nvim = buildVimPluginFrom2Nix {
+     pname = "lsp-rooter.nvim";
+     version = "2021-08-13";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 2f155bf20a03..5670c2f02959 100644
+index 5670c2f02959..bb78489496eb 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -497,6 +497,7 @@ https://github.com/navarasu/onedark.nvim/,,
- https://github.com/joshdick/onedark.vim/,,
- https://github.com/olimorris/onedarkpro.nvim/,,
- https://github.com/sonph/onehalf/,,
-+https://github.com/rmehri01/onenord.nvim/,main,
- https://github.com/tyru/open-browser-github.vim/,,
- https://github.com/tyru/open-browser.vim/,,
- https://github.com/nvim-orgmode/orgmode/,,
+@@ -343,6 +343,7 @@ https://github.com/ldelossa/litee-filetree.nvim/,,
+ https://github.com/ldelossa/litee-symboltree.nvim/,,
+ https://github.com/ldelossa/litee.nvim/,,
+ https://github.com/folke/lsp-colors.nvim/,,
++https://github.com/lukas-reineke/lsp-format.nvim/,HEAD,
+ https://github.com/ahmedkhalf/lsp-rooter.nvim/,,
+ https://github.com/nvim-lua/lsp-status.nvim/,,
+ https://github.com/nvim-lua/lsp_extensions.nvim/,,
