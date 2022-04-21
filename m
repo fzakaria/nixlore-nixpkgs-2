@@ -1,26 +1,21 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mg,oed,oksh: fix cross-compilation
-Date: Thu, 21 Apr 2022 16:59:39 +0000
-Message-ID: <169428.rc855401690@nixpkgs.nixlore.dev>
-In-Reply-To: <169428.rc855385695@nixpkgs.nixlore.dev>
-References: <169428@nixpkgs.nixlore.dev> <169428.rc855385695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.stable: 2.7.0 -> 2.8.0
+Date: Thu, 21 Apr 2022 17:05:07 +0000
+Message-ID: <169477.c1105476685@nixpkgs.nixlore.dev>
+In-Reply-To: <169477@nixpkgs.nixlore.dev>
+References: <169477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169428#discussion_r855401690
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169477#issuecomment-1105476685
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/oksh/default.nix b/pkgs/shells/oksh/default.nix
-> @@ -11,6 +13,12 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-076nD0aPps6n5qkR3LQJ6Kn2g3mkov+/M0qSvxNLZ6o=";
->    };
->  
-> +  postPatch = lib.optionalString isCross ''
-> +    substituteInPlace configure --replace "./conftest" "echo"
-> +  '';
-> +
-> +  configureFlags = [ "--no-strip" ];
+> We should remove Nix 2.4 to 2.7. Our policy is not to keep old versions around in Nixpkgs.
 
-Without this flag `make install` will exec `install -s ...`, where `-s` - strip symbol tables. But in case of cross-compilation we have no `strip`, but some target specific strip. Anyway we don't need it, since `fixupPhase` will strip binaries for us.
+I guess you meant from 2.3 to 2.7 ?
+
+Could you please review what I did in the PR and let me know if it's ok ?
+
+Thanks!
