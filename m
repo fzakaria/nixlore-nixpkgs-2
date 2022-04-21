@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jamesdsp: add PulseAudio support
-Date: Wed, 20 Apr 2022 20:03:50 +0000
-Message-ID: <163170.rc854509265@nixpkgs.nixlore.dev>
-In-Reply-To: <163170.rc849849768@nixpkgs.nixlore.dev>
-References: <163170@nixpkgs.nixlore.dev> <163170.rc849849768@nixpkgs.nixlore.dev>
+Date: Thu, 21 Apr 2022 08:46:47 +0000
+Message-ID: <163170.rc854939061@nixpkgs.nixlore.dev>
+In-Reply-To: <163170.patch.9cb508adf7d2@nixpkgs.nixlore.dev>
+References: <163170@nixpkgs.nixlore.dev> <163170.patch.9cb508adf7d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163170#discussion_r854509265
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163170#discussion_r854939061
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/jamesdsp/default.nix b/pkgs/applications/audio/jamesdsp/default.nix
 > @@ -2,18 +2,29 @@
 > [...]
+> +, qtsvg
+> +, wrapQtAppsHook
+>  , makeDesktopItem
+>  , pkg-config
+>  , libarchive
+>  , fetchpatch
 > +, copyDesktopItems
 > +, wrapGAppsHook
-> +, usePipewire ? false
-> +, usePulseaudio ? false
->  }:
->  
-> -mkDerivation rec{
-> +assert lib.asserts.assertMsg ((usePipewire||usePulseaudio)&&!(usePipewire&&usePulseaudio)) "You need to enable one and only one of pulseaudio or pipewire support";
 
-You might be right.
+```suggestion
+```
+Please remove unused dependencies
