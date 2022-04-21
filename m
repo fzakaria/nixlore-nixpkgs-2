@@ -1,52 +1,50 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libinjection: patch for python3 builds
-Date: Thu, 21 Apr 2022 15:51:15 +0000
-Message-ID: <169601.patch.ea5cfaf8e112@nixpkgs.nixlore.dev>
-In-Reply-To: <169601@nixpkgs.nixlore.dev>
-References: <169601@nixpkgs.nixlore.dev>
+Subject: Issues with Markdown.pl (perlPackage.TextMarkdown)
+Date: Thu, 21 Apr 2022 15:51:28 +0000
+Message-ID: <169602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169601/commits/ea5cfaf8e1123610ac29ef988620d06fca49bc89
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169602
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libinjection/default.nix           | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+### Describe the bug
+Need to use the `Markdown.pl` from `perlPackage.TextMarkdown` for a program I'm building, but when using it, I'm getting an error message on it. Not sure if I'm using it the correct way or not.
 
-diff --git a/pkgs/development/libraries/libinjection/default.nix b/pkgs/development/libraries/libinjection/default.nix
-index 81a1398147ba..d4193f32ccc0 100644
---- a/pkgs/development/libraries/libinjection/default.nix
-+++ b/pkgs/development/libraries/libinjection/default.nix
-@@ -1,5 +1,5 @@
--{ lib, stdenv, fetchFromGitHub
--, python2
-+{ lib, stdenv, fetchFromGitHub, fetchpatch
-+, python3
- }:
- 
- stdenv.mkDerivation rec {
-@@ -13,11 +13,19 @@ stdenv.mkDerivation rec {
-     sha256 = "0chsgam5dqr9vjfhdcp8cgk7la6nf3lq44zs6z6si98cq743550g";
-   };
- 
--  nativeBuildInputs = [ python2 ];
-+  nativeBuildInputs = [ python3 ];
- 
-   strictDeps = true;
- 
--  patchPhase = ''
-+  patches = [
-+    (fetchpatch {
-+      name = "support-python3-for-building";
-+      url = "https://raw.githubusercontent.com/sysown/proxysql/bed58f92917eb651b80fd8ffa627a485eb320805/deps/libinjection/update-build-py3.diff";
-+      hash = "sha256-SPdf57FIDDNpatWe5pjhAiZl5yPMDEv50k0Wj+eWTEM=";
-+    })
-+  ];
-+
-+  postPatch = ''
-     patchShebangs src
-     substituteInPlace src/Makefile \
-       --replace /usr/local $out
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run `nix-build -A perlPackage.TextMarkdown`
+2. Run `./result/bin/Markdown.pl test.md > test.html`
+
+### Expected behavior
+No output on the console
+
+### Screenshots
+```
+·> ./result/bin/Markdown.pl
+/nix/store/hgl0ydlkgs6y6hx9h7k209shw3v7z77j-coreutils-9.0/bin/env: ‘perl -I/nix/store/xvacdngzsxn6hwnymncs8iv752aal4j0-perl-5.34.1/lib/perl5/site_perl -I/nix/store/l71nrkaw7w7na5k8fryg9mr09x01qviz-perl5.34.1-List-MoreUtils-0.430/lib/perl5/site_perl -I/nix’: No such file or directory
+/nix/store/hgl0ydlkgs6y6hx9h7k209shw3v7z77j-coreutils-9.0/bin/env: use -[v]S to pass options in shebang lines
+·> echo $?
+127
+```
+### Additional context
+
+### Notify maintainers
+
+### Metadata
+```console
+·> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.34, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0pre20220411_f7276bc`
+ - channels(root): `"nixos-21.11.334247.573095944e7"`
+ - channels(bjorn): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169602
