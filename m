@@ -1,40 +1,103 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntdb: remove
-Date: Thu, 21 Apr 2022 22:06:21 +0000
-Message-ID: <169639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntdb: remove
+Date: Thu, 21 Apr 2022 22:06:22 +0000
+Message-ID: <169639.patch.38aa92b3d2e8@nixpkgs.nixlore.dev>
+In-Reply-To: <169639@nixpkgs.nixlore.dev>
+References: <169639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169639/commits/38aa92b3d2e84645416c78405118e805460e893b
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-ntdb is [no longer used by samba](https://seclists.org/oss-sec/2018/q2/206) and was last updated [8+ years ago](https://www.samba.org/ftp/tdb/). It also depends on python2 (#148779).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169639
-base-commit: b9f18d6b4cfafa04aa6291b71bed4cb272e7df3e
+ pkgs/development/libraries/ntdb/default.nix | 51 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/development/libraries/ntdb/default.nix
+
+diff --git a/pkgs/development/libraries/ntdb/default.nix b/pkgs/development/libraries/ntdb/default.nix
+deleted file mode 100644
+index 021436516c22..000000000000
+--- a/pkgs/development/libraries/ntdb/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{ lib, stdenv
+-, fetchurl
+-, python2
+-, python3
+-, pkg-config
+-, readline
+-, gettext
+-, libxslt
+-, docbook-xsl-nons
+-, docbook_xml_dtd_42
+-, wafHook
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "ntdb";
+-  version = "1.0";
+-
+-  src = fetchurl {
+-    url = "mirror://samba/tdb/${pname}-${version}.tar.gz";
+-    sha256 = "0jdzgrz5sr25k83yrw7wqb3r0yj1v04z4s3lhsmnr5z6n5ifhyl1";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    gettext
+-    libxslt
+-    docbook-xsl-nons
+-    docbook_xml_dtd_42
+-    wafHook
+-    python2 # For wafHook
+-  ];
+-
+-  buildInputs = [
+-    python3
+-    readline # required to build python
+-  ];
+-
+-  wafPath = "buildtools/bin/waf";
+-
+-  wafConfigureFlags = [
+-    "--bundled-libraries=NONE"
+-    "--builtin-libraries=replace,ccan"
+-  ];
+-
+-  meta = with lib; {
+-    description = "The not-so trivial database";
+-    homepage = "https://tdb.samba.org/";
+-    license = licenses.lgpl3Plus;
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index db330743e50d..11ab169d4aff 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -867,6 +867,7 @@ mapAliases ({
+   noto-fonts-cjk = noto-fonts-cjk-sans; # Added 2021-12-16
+   nottetris2 = throw "nottetris2 was removed because it is unmaintained by upstream and broken"; # Added 2022-01-15
+   now-cli = throw "now-cli has been replaced with nodePackages.vercel"; # Added 2021-08-05
++  ntdb = throw "ntdb has been removed: abandoned by upstream"; # Added 2022-04-21
+   nxproxy = throw "'nxproxy' has been renamed to/replaced by 'nx-libs'"; # Converted to throw 2022-02-22
+ 
+   ### O ###
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 434d94509ab4..1f43a8dddc84 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20698,8 +20698,6 @@ with pkgs;
+ 
+   tclx = callPackage ../development/libraries/tclx { };
+ 
+-  ntdb = callPackage ../development/libraries/ntdb { };
+-
+   tdb = callPackage ../development/libraries/tdb {};
+ 
+   tdlib = callPackage ../development/libraries/tdlib { };
