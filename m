@@ -1,15 +1,24 @@
-From: "whentze" <whentze@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cue: 0.4.2 -> 0.4.3
-Date: Thu, 21 Apr 2022 16:43:16 +0000
-Message-ID: <169590.c1105456881@nixpkgs.nixlore.dev>
-In-Reply-To: <169590@nixpkgs.nixlore.dev>
-References: <169590@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-builder:_42.0_=E2=86=92_42.1?=
+Date: Thu, 21 Apr 2022 16:48:45 +0000
+Message-ID: <169588.rc855392893@nixpkgs.nixlore.dev>
+In-Reply-To: <169588.rc855267751@nixpkgs.nixlore.dev>
+References: <169588@nixpkgs.nixlore.dev> <169588.rc855267751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169590#issuecomment-1105456881
-X-GitHub-Login: whentze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169588#discussion_r855392893
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just built this for `x86_64-linux` (NixOS), it succeeds and the tests pass, LGTM 👍🏼
+> diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
+> @@ -115,8 +106,6 @@ stdenv.mkDerivation rec {
+>      "-Dnetwork_tests=false"
+>    ];
+>  
+> -  # Some tests fail due to being unable to find the Vte typelib, and I don't
+> -  # understand why. Somebody should look into fixing this.
+>    doCheck = true;
+
+Probably not.
