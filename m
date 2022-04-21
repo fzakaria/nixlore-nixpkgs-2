@@ -1,59 +1,98 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `python39Packages.flax` build failure on x86_64-linux as of `4c344da2`
-Date: Thu, 21 Apr 2022 01:17:50 +0000
-Message-ID: <169504@nixpkgs.nixlore.dev>
+Subject: Move dockerd into a separate output of docker
+Date: Thu, 21 Apr 2022 01:23:26 +0000
+Message-ID: <169505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169504
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169505
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+`docker` contains symlinks to `dockerd` and `dockerd-rootless` from `moby` which has a very large closure. Please put the `moby`-related symlinks into a separate output so that it's possible to install the CLI without the daemon, eg when creating a container or a shell that will communicate with a daemon that's already running on the host or on another host.
 
-## Issue description
-Build of `python39Packages.flax` failed on x86_64-linux as of 4c344da29a5b46caadb87df1d194082a190e1199. This is currently breaking `python3Packages.flax`.
+### Steps To Reproduce
+Steps to reproduce the behavior:
 
-```
-error: builder for '/nix/store/4j6xi573gv4c9z6g3rsjhbcs1q4jzr61-python3.9-flax-0.4.1.drv' failed with exit code 1;
-       last 10 log lines:
-       >     'nearest': pil_image.NEAREST,
-       > /nix/store/dxgbzs1ldrvp4brc4gbfyccwwzbzz2zx-python3.9-pillow-9.1.0/lib/python3.9/site-packages/PIL/Image.py:67: in __getattr__
-       >     warnings.warn(
-       > E   DeprecationWarning: NEAREST is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.NEAREST or Dither.NONE instead.
-       > =========================== short test summary info ============================
-       > ERROR tests/checkpoints_test.py - DeprecationWarning: NEAREST is deprecated a...
-       > ERROR tests/checkpoints_test.py - DeprecationWarning: NEAREST is deprecated a...
-       > ERROR tests/tensorboard_test.py - DeprecationWarning: NEAREST is deprecated a...
-       > ERROR tests/tensorboard_test.py - DeprecationWarning: NEAREST is deprecated a...
-       > ================== 866 passed, 4 errors in 260.23s (0:04:20) ===================
-       For full logs, run 'nix log /nix/store/4j6xi573gv4c9z6g3rsjhbcs1q4jzr61-python3.9-flax-0.4.1.drv'.
+```shellsession
+$ for O in out man; do
+>   nix-store -qR $(nix-build --no-out-link -A docker.$O .)  | xargs du -ch | tail -n1 | sed "s/total/$O/"
+> done
+865M	out
+820K	man
 ```
 
-[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2199000648)
+### Expected behavior
+After splitting `dockerd` into a new `daemon` output:
 
-python3Packages.flax maintainers cc: @ndl
-python39Packages.flax maintainers cc: @ndl
-Other cc: n/a
-
-### Steps to reproduce
-1. Checkout nixpkgs at commit 4c344da29a5b46caadb87df1d194082a190e1199
-2. Run `nix-build -A python39Packages.flax`
-
-## Technical details
+```shellsession
+$ for O in out man daemon; do
+>   nix-store -qR $(nix-build --no-out-link -A docker.$O .)  | xargs du -ch | tail -n1 | sed "s/total/$O/"
+> done
+165M	out
+820K	man
+740M	daemon
 ```
+
+I used `nixpkgs` commit 0dbbb373ab5 for these tests.
+
+### Additional context
+I could submit a PR with the following changes:
+```diff
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index ef9050f47d9..cfb83b2025b 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -190,7 +190,7 @@ rec {
+       cd -
+     '';
+ 
+-    outputs = ["out" "man"];
++    outputs = ["out" "man" "daemon"];
+ 
+     installPhase = ''
+       cd ./go/src/${goPackagePath}
+@@ -200,13 +200,14 @@ rec {
+         --prefix PATH : "$out/libexec/docker:$extraPath"
+     '' + optionalString (!clientOnly) ''
+       # symlink docker daemon to docker cli derivation
+-      ln -s ${moby}/bin/dockerd $out/bin/dockerd
+-      ln -s ${moby}/bin/dockerd-rootless $out/bin/dockerd-rootless
++      mkdir -p $daemon/bin
++      ln -s ${moby}/bin/dockerd $daemon/bin/dockerd
++      ln -s ${moby}/bin/dockerd-rootless $daemon/bin/dockerd-rootless
+ 
+       # systemd
+-      mkdir -p $out/etc/systemd/system
+-      ln -s ${moby}/etc/systemd/system/docker.service $out/etc/systemd/system/docker.service
+-      ln -s ${moby}/etc/systemd/system/docker.socket $out/etc/systemd/system/docker.socket
++      mkdir -p $daemon/etc/systemd/system
++      ln -s ${moby}/etc/systemd/system/docker.service $daemon/etc/systemd/system/docker.service
++      ln -s ${moby}/etc/systemd/system/docker.socket $daemon/etc/systemd/system/docker.socket
+     '' + ''
+       # completion (cli)
+       installShellCompletion --bash ./contrib/completion/bash/docker
+```
+
+However, I realize there will need to be NixOS changes as well since it references the daemon.
+
+### Notify maintainers
+@offline @tailhook @vdemeester @periklis @mikroskeem @maxeaubrey
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 5.13.0-1021-azure, Ubuntu, 20.04.4 LTS (Focal Fossa), nobuild`
+ - host os: `Linux 5.10.106, NixOS, 21.11 (Porcupine), 21.11.337100.7b38b03d76a`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0`
- - nixpkgs: `/nix/store/r902mrj2iwsjhy8gs6y0rbr9nada0z4z-source`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"nixos-21.11.337100.7b38b03d76a"`
+ - channels($USER): `"nixpkgs-22.05pre369988.1ffba9f2f68"`
+ - nixpkgs: `$HOME/.nix-defexpr/channels/nixpkgs`
 ```
 
-## Misc.
-This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
-- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2199000648) that created this issue.
-- Internal tag: -6509008550785505524
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/169504
+GitHub: https://github.com/NixOS/nixpkgs/issues/169505
