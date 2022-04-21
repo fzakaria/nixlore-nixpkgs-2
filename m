@@ -1,40 +1,51 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsystemtap: 3.2 -> 4.6
-Date: Thu, 21 Apr 2022 19:50:08 +0000
-Message-ID: <169629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsystemtap: 3.2 -> 4.6
+Date: Thu, 21 Apr 2022 19:50:09 +0000
+Message-ID: <169629.patch.f17ccd671f9c@nixpkgs.nixlore.dev>
+In-Reply-To: <169629@nixpkgs.nixlore.dev>
+References: <169629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169629/commits/f17ccd671f9c8d32bfe34d9bed9c5c366a9f939a
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Should remove another python2 dependency (#148779).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169629
-base-commit: be9e3fdf7ddad2c5fd7f7a38c6daaa5f701495ee
+ .../libraries/libsystemtap/default.nix            | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsystemtap/default.nix b/pkgs/development/libraries/libsystemtap/default.nix
+index 17ac533732f9..3525d057b97a 100644
+--- a/pkgs/development/libraries/libsystemtap/default.nix
++++ b/pkgs/development/libraries/libsystemtap/default.nix
+@@ -1,19 +1,22 @@
+-{lib, stdenv, fetchgit, gettext, python2, elfutils}:
++{ lib, stdenv, fetchgit
++, gettext
++, python3
++, elfutils
++}:
+ 
+ stdenv.mkDerivation {
+   pname = "libsystemtap";
+-  version = "3.2";
++  version = "4.6";
+ 
+   src = fetchgit {
+     url = "git://sourceware.org/git/systemtap.git";
+-    rev = "4051c70c9318c837981384cbb23f3e9eb1bd0892";
+-    sha256 = "0sd8n3j3rishks3gyqj2jyqhps7hmlfjyz8i0w8v98cczhhh04rq";
+-    fetchSubmodules = false;
++    rev = "release-4.6";
++    hash = "sha256-z7OUy0VGxK39aYCWFfvJnWk34Je0R+51kK5pGh7TzXM=";
+   };
+ 
+   dontBuild = true;
+ 
+-  nativeBuildInputs = [ gettext python2 elfutils ];
++  nativeBuildInputs = [ gettext python3 elfutils ];
+ 
+   installPhase = ''
+     mkdir -p $out/include
