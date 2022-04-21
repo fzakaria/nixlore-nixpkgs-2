@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple-sdk: update comment about frameworks version
-Date: Thu, 21 Apr 2022 23:44:28 +0000
-Message-ID: <165124.merged.1650584668@nixpkgs.nixlore.dev>
-In-Reply-To: <165124@nixpkgs.nixlore.dev>
-References: <165124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu-{ea,mainline}: {2557,953} -> {2690,992}
+Date: Thu, 21 Apr 2022 23:46:18 +0000
+Message-ID: <165472.merged.1650584778@nixpkgs.nixlore.dev>
+In-Reply-To: <165472@nixpkgs.nixlore.dev>
+References: <165472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165124
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165472
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 862c4f219a4626293c71475275170e1db0a13c25.
+Merged into master as 78c3a8eba4f2089542f55d66965309c5bd95705c.
