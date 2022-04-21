@@ -1,33 +1,31 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] colmap: optional -> optionals
-Date: Thu, 21 Apr 2022 19:20:19 +0000
-Message-ID: <169623.patch.1b9e5a65ce63@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] colmap: sha256 -> hash
+Date: Thu, 21 Apr 2022 19:20:20 +0000
+Message-ID: <169623.patch.fa949036b83e@nixpkgs.nixlore.dev>
 In-Reply-To: <169623@nixpkgs.nixlore.dev>
 References: <169623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169623/commits/1b9e5a65ce6386d001170a3afbae722f84902306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169623/commits/fa949036b83efcb45d4a1b4af8d767534963cad2
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/colmap/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/science/misc/colmap/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
-index fae1c1862002..138aae062f7a 100644
+index 138aae062f7a..62dc393c7c27 100644
 --- a/pkgs/applications/science/misc/colmap/default.nix
 +++ b/pkgs/applications/science/misc/colmap/default.nix
-@@ -28,7 +28,9 @@ mkDerivation rec {
-   buildInputs = [
-     boost_static ceres-solver eigen
-     freeimage glog libGLU glew qtbase
--  ] ++ lib.optional cudaSupport cudatoolkit;
-+  ] ++ lib.optionals cudaSupport [
-+    cudatoolkit
-+  ];
+@@ -17,7 +17,7 @@ mkDerivation rec {
+      owner = "colmap";
+      repo = "colmap";
+      rev = version;
+-     sha256 = "sha256-uVAw6qwhpgIpHkXgxttKupU9zU+vD0Za0maw2Iv4x+I=";
++     hash = "sha256-uVAw6qwhpgIpHkXgxttKupU9zU+vD0Za0maw2Iv4x+I=";
+   };
  
-   nativeBuildInputs = [ cmake ];
- 
+   # TODO: rm once the gcc11 issue is closed, https://github.com/colmap/colmap/issues/1418#issuecomment-1049305256
