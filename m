@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbe: unstable-2022-03-17 -> unstable-2022-04-11
-Date: Thu, 21 Apr 2022 11:37:30 +0000
-Message-ID: <168762.merged.1650541050@nixpkgs.nixlore.dev>
-In-Reply-To: <168762@nixpkgs.nixlore.dev>
-References: <168762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.wifi: init 0.3.5
+Date: Thu, 21 Apr 2022 13:22:04 +0000
+Message-ID: <168917.rc855179290@nixpkgs.nixlore.dev>
+In-Reply-To: <168917.rc851680670@nixpkgs.nixlore.dev>
+References: <168917@nixpkgs.nixlore.dev> <168917.rc851680670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168762
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168917#discussion_r855179290
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe237597d151a33b6aab54f1f5a0af6353c74d04.
+> diff --git a/pkgs/development/python-modules/wifi/default.nix b/pkgs/development/python-modules/wifi/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +      inherit wirelesstools;
+> +    })
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    pbkdf2
+> +  ];
+> +
+
+They were running without defining `doCheck = true`. I've added it.
