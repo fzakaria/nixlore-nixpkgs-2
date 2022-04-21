@@ -1,31 +1,33 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydantic: speed up build
-Date: Thu, 21 Apr 2022 10:36:07 +0000
-Message-ID: <169569.patch.aaf2a1751fa7@nixpkgs.nixlore.dev>
-In-Reply-To: <169569@nixpkgs.nixlore.dev>
-References: <169569@nixpkgs.nixlore.dev>
+Subject: How to maintain helper script documentation?
+Date: Thu, 21 Apr 2022 10:40:35 +0000
+Message-ID: <169570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169569/commits/aaf2a1751fa7ffc59322e4b6273a1ea806999e07
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169570
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydantic/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Describe the bug
+Improving documentation should be easy. But changing comments in core dependencies such as `patch-shebangs.sh` causes [mass rebuilds](https://github.com/NixOS/nixpkgs/pull/121015#discussion_r854986018). That way it is not practical to maintain the manual and keep it in sync with the scripts it is documenting.
 
-diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-index 8ac9eeca2a83..b6214666946b 100644
---- a/pkgs/development/python-modules/pydantic/default.nix
-+++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -43,6 +43,8 @@ buildPythonPackage rec {
-     export HOME=$(mktemp -d)
-   '';
- 
-+  setupPyBuildFlags = [ "--parallel" "$NIX_BUILD_CORES" ];
-+
-   pythonImportsCheck = [ "pydantic" ];
- 
-   meta = with lib; {
+### Expected behavior
+Desirable properties:
+- script documentation visible in the manual
+- script documentation available in place
+- single source of truth
+
+Compromises:
+- provide means of bidirectional navigation
+  #121015 already adds links to the source. How would one reference a manual section from a shell script comment? Links may break, section names may change and would have to be found manually.
+- maintain double book keeping
+  This may work for a while, but requires creation and strict observation of contributing guidelines not to lose track, and does not scale.
+ - add mechanism to extract script documentation into the manuals
+   This satisfies all requirements, but adds significant complexity and yet more code to maintain.
+
+@roberth you brought this up https://github.com/NixOS/nixpkgs/issues/129741#issuecomment-1011217958 https://github.com/NixOS/nixpkgs/pull/121015#discussion_r854986018
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169570
