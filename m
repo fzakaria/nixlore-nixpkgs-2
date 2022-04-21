@@ -1,31 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioconsole: disable failing test
-Date: Thu, 21 Apr 2022 08:40:07 +0000
-Message-ID: <169557.patch.3eacaea9fe1c@nixpkgs.nixlore.dev>
-In-Reply-To: <169557@nixpkgs.nixlore.dev>
-References: <169557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvmXX-ce: fix in darwin by ensuring `$lib/lib` always exist
+Date: Thu, 21 Apr 2022 08:46:07 +0000
+Message-ID: <169556.c1104890193@nixpkgs.nixlore.dev>
+In-Reply-To: <169556@nixpkgs.nixlore.dev>
+References: <169556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169557/commits/3eacaea9fe1c2d197fc617f8214900e43d2b2fbc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169556#issuecomment-1104890193
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioconsole/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+I build `babashka` locally in macOS, and also the CI successfully build `babashka` and `clojure-lsp` for all platforms.
 
-diff --git a/pkgs/development/python-modules/aioconsole/default.nix b/pkgs/development/python-modules/aioconsole/default.nix
-index c88f84859391..b178913c0f59 100644
---- a/pkgs/development/python-modules/aioconsole/default.nix
-+++ b/pkgs/development/python-modules/aioconsole/default.nix
-@@ -40,6 +40,8 @@ buildPythonPackage rec {
- 
-   disabledTests = [
-     "test_interact_syntax_error"
-+    # Output and the sandbox don't work well together
-+    "test_interact_multiple_indented_lines"
-   ];
- 
-   pythonImportsCheck = [
+Now for the reason I missed this in the #169353: I completely forgot to ask ofborg to build some GraalVM packages (I almost always do, just forgot on that particular PR). Since I only ran the builds locally in Linux, I didn't detect this issue. Completely my bad 😓.
