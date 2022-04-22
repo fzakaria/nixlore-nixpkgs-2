@@ -1,41 +1,63 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] release.nix: build Musl native bootstrap tools
-Date: Fri, 22 Apr 2022 13:43:10 +0000
-Message-ID: <169793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] release.nix: use config string for bootstrap tools
+Date: Fri, 22 Apr 2022 13:43:11 +0000
+Message-ID: <169793.patch.4160ba1b8a9d@nixpkgs.nixlore.dev>
+In-Reply-To: <169793@nixpkgs.nixlore.dev>
+References: <169793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169793/commits/4160ba1b8a9dba6b9d908e5d47f0fd6fdd0ff4a7
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This will let us avoid horrible hacks like https://github.com/NixOS/nixpkgs/pull/169764 next time the bootstrap tools next to be updated.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This will allow us to differentiate between bootstrap tools for
+e.g. Musl and Glibc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169793
-base-commit: 5b2aaa628ff264b60e8dbaf19db19d15a3d14deb
+ pkgs/top-level/release.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 0c759095f56d..9e9c84e57306 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -24,6 +24,7 @@ with import ./release-lib.nix { inherit supportedSystems scrubJobs nixpkgsArgs;
+ let
+ 
+   systemsWithAnySupport = supportedSystems ++ limitedSupportedSystems;
++  platformsWithAnySupport = map lib.systems.elaborate systemsWithAnySupport;
+ 
+   supportDarwin = lib.genAttrs [
+     "x86_64"
+@@ -166,17 +167,17 @@ let
+         };
+ 
+       stdenvBootstrapTools = with lib;
+-        genAttrs systemsWithAnySupport
+-          (system: {
++        genAttrs (map (p: p.config) platformsWithAnySupport)
++          (config: {
+             inherit
+               (import ../stdenv/linux/make-bootstrap-tools.nix {
+-                localSystem = { inherit system; };
++                localSystem = { inherit config; };
+               })
+               dist test;
+           })
+         # darwin is special in this
+         // optionalAttrs supportDarwin.x86_64 {
+-          x86_64-darwin =
++          x86_64-apple-darwin =
+             let
+               bootstrap = import ../stdenv/darwin/make-bootstrap-tools.nix { system = "x86_64-darwin"; };
+             in {
+@@ -187,7 +188,7 @@ let
+             };
+         } // optionalAttrs supportDarwin.aarch64 {
+           # Cross compiled bootstrap tools
+-          aarch64-darwin =
++          aarch64-apple-darwin =
+             let
+               bootstrap = import ../stdenv/darwin/make-bootstrap-tools.nix { system = "x86_64-darwin"; crossSystem = "aarch64-darwin"; };
+             in {
