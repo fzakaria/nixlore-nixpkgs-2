@@ -1,38 +1,32 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.unstable: pre20220411 -> pre20220428
-Date: Fri, 22 Apr 2022 19:33:34 +0000
-Message-ID: <169844.patch.3fd4f023eb38@nixpkgs.nixlore.dev>
-In-Reply-To: <169844@nixpkgs.nixlore.dev>
-References: <169844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nickel: init at 0.1.0
+Date: Fri, 22 Apr 2022 19:36:17 +0000
+Message-ID: <169656.rc856518025@nixpkgs.nixlore.dev>
+In-Reply-To: <169656.patch.57f964efe9f6@nixpkgs.nixlore.dev>
+References: <169656@nixpkgs.nixlore.dev> <169656.patch.57f964efe9f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169844/commits/3fd4f023eb384de15c5081dc0f4c9ff04953edba
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169656#discussion_r856518025
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/interpreters/nickel/default.nix b/pkgs/development/interpreters/nickel/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "nickel";
+> +  version = "0.1.0";
+> +
+> +  src  = fetchFromGitHub {
+> +    owner = "tweag";
+> +    repo = pname;
+> +    rev = "59bbb9036c0bacb03f0047f7d843b09cc0361b85"; # why is version failing?
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 8e0860dfe581..dfadd360ed3e 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -89,12 +89,12 @@ in lib.makeExtensible (self: {
- 
-   unstable = lib.lowPrio (common rec {
-     version = "2.8";
--    suffix = "pre20220411_${lib.substring 0 7 src.rev}";
-+    suffix = "pre20220428_${lib.substring 0 7 src.rev}";
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "f7276bc948705f452b2bfcc2a08bc44152f1d5a8";
--      sha256 = "sha256-brqGGdr2CzqufY3NXU8tGm6QbCTSFGfboruU2cUWhu8=";
-+      rev = "4bb111c8d4c5692db2f735c2803f632f8c30b6ab";
-+      sha256 = "sha256-AmxyCgpd53JBvvj6jPoGMP3eEisgu58YjaZEmhoTlGw=";
-     };
-   });
- })
+The repository both has a branch and a tag name `0.1.0`. GitHub gets confused and returns an error.
+
+This should work though:
+```suggestion
+    rev = "refs/tags/${version}";
+```
