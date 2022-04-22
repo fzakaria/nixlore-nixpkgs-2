@@ -1,13 +1,13 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.systems: remove supported, replace with flakeExposed
-Date: Fri, 22 Apr 2022 12:12:04 +0000
-Message-ID: <168316.rc856169067@nixpkgs.nixlore.dev>
-In-Reply-To: <168316.patch.168b92643562@nixpkgs.nixlore.dev>
-References: <168316@nixpkgs.nixlore.dev> <168316.patch.168b92643562@nixpkgs.nixlore.dev>
+Date: Fri, 22 Apr 2022 12:19:24 +0000
+Message-ID: <168316.rc856174146@nixpkgs.nixlore.dev>
+In-Reply-To: <168316.rc856169067@nixpkgs.nixlore.dev>
+References: <168316@nixpkgs.nixlore.dev> <168316.rc856169067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168316#discussion_r856169067
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168316#discussion_r856174146
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pureStdenvAvailable = tier1 ++ tier2 ++ tier3 ++ [
 >      "aarch64-darwin"
 
-are you sure that aarch64-darwin is pure? I know the sandbox is disabled on Darwin because of some system framework restrictions but not if that's also a stdenv issue.
+Well at least we have bootstrap-tools there and build e.g. `libSystem` purely, but I think some things are impure, yes.
