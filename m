@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circleci-cli: 0.1.17110 -> 0.1.17142
-Date: Fri, 22 Apr 2022 09:06:22 +0000
-Message-ID: <169742.patch.37f523286881@nixpkgs.nixlore.dev>
-In-Reply-To: <169742@nixpkgs.nixlore.dev>
-References: <169742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd-autopilot: 0.3.2 -> 0.3.5
+Date: Fri, 22 Apr 2022 09:08:54 +0000
+Message-ID: <169696.r949705839@nixpkgs.nixlore.dev>
+In-Reply-To: <169696@nixpkgs.nixlore.dev>
+References: <169696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169742/commits/37f523286881e4aef8bec21cb97088f724262b05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169696#pullrequestreview-949705839
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/circleci-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
-index 4aa1b8c0b91a..19984886207c 100644
---- a/pkgs/development/tools/misc/circleci-cli/default.nix
-+++ b/pkgs/development/tools/misc/circleci-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "circleci-cli";
--  version = "0.1.17110";
-+  version = "0.1.17142";
- 
-   src = fetchFromGitHub {
-     owner = "CircleCI-Public";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-zCX6LWIPiHDOnSBE+BeePjeQ1evTWhLY0Pqk7NmMMlc=";
-+    sha256 = "sha256-69GGJfnOHry+N3hKZapKz6eFSerqIHt4wRAhm/q/SOQ=";
-   };
- 
-   vendorSha256 = "sha256-7u2y1yBVpXf+D19tslD4s3B1KmABl4OWNzzLaBNL/2U=";
+Reviewed-by: sagikazarmark <sagikazarmark@users.noreply.github.com>
