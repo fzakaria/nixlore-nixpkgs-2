@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "LutzCle" <LutzCle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] element{-desktop,}: 1.10.7 -> 1.10.8
-Date: Fri, 22 Apr 2022 09:24:22 +0000
-Message-ID: <166352.c1106235851@nixpkgs.nixlore.dev>
-In-Reply-To: <166352@nixpkgs.nixlore.dev>
-References: <166352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zoom-us: 5.9.6.2225 -> 5.10.0.2450
+Date: Fri, 22 Apr 2022 13:02:39 +0000
+Message-ID: <166085.c1106492619@nixpkgs.nixlore.dev>
+In-Reply-To: <166085@nixpkgs.nixlore.dev>
+References: <166085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166352#issuecomment-1106235851
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166085#issuecomment-1106492619
+X-GitHub-Login: LutzCle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cole-h this is apparently because updating these packages only changes a JSON file and thus the `builtins.unsafeGetAttrPos`-check in `ofborg/src/maintainers.nix` doesn't work. I don't have the time to think of a good fix though, sorry!
-
-@sumnerevans until this is fixed, please piing me directly when updating element, then I'll be able to respond quicker and take care of the backports more actively, thanks :)
+I can report that the issue regarding meeting coordinates still persists in the latest Zoom version 5.10.3 (2778).
