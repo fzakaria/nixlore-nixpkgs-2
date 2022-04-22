@@ -1,36 +1,15 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ell: update metadata
-Date: Fri, 22 Apr 2022 17:25:09 +0000
-Message-ID: <169831.patch.4182f29b415d@nixpkgs.nixlore.dev>
-In-Reply-To: <169831@nixpkgs.nixlore.dev>
-References: <169831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgsMusl.stdenv: fix build on aarch64
+Date: Fri, 22 Apr 2022 17:26:43 +0000
+Message-ID: <169764.merged.1650648403@nixpkgs.nixlore.dev>
+In-Reply-To: <169764@nixpkgs.nixlore.dev>
+References: <169764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169831/commits/4182f29b415d88e4ef7d03a37beef2bc67f72882
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169764
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ell/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/ell/default.nix b/pkgs/os-specific/linux/ell/default.nix
-index 19f70cadc3bf..43b65f5ae7be 100644
---- a/pkgs/os-specific/linux/ell/default.nix
-+++ b/pkgs/os-specific/linux/ell/default.nix
-@@ -31,11 +31,12 @@ stdenv.mkDerivation rec {
-   doCheck = true;
- 
-   meta = with lib; {
--    homepage = "https://01.org/ell";
-+    homepage = "https://git.kernel.org/pub/scm/libs/ell/ell.git";
-     description = "Embedded Linux Library";
-     longDescription = ''
-       The Embedded Linux* Library (ELL) provides core, low-level functionality for system daemons. It typically has no dependencies other than the Linux kernel, C standard library, and libdl (for dynamic linking). While ELL is designed to be efficient and compact enough for use on embedded Linux platforms, it is not limited to resource-constrained systems.
-     '';
-+    changelog = "https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=${version}";
-     license = licenses.lgpl21Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ mic92 dtzWill maxeaubrey ];
+Merged into master as 661dfd834787f157b70597f9f0f3e7202ba74332.
