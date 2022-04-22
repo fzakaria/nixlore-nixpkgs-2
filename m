@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-initial-setup: 42.1 -> 42.1.1
-Date: Fri, 22 Apr 2022 06:55:34 +0000
-Message-ID: <169710.r949515878@nixpkgs.nixlore.dev>
-In-Reply-To: <169710@nixpkgs.nixlore.dev>
-References: <169710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morph: 1.6.0 -> 1.7.0
+Date: Fri, 22 Apr 2022 06:57:52 +0000
+Message-ID: <169708.c1106074395@nixpkgs.nixlore.dev>
+In-Reply-To: <169708@nixpkgs.nixlore.dev>
+References: <169708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169710#pullrequestreview-949515878
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169708#issuecomment-1106074395
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 169708` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Just translations: https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/commit/c150804ca263df27875835b5b884f8d899310631
+  1 package built:
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+- morph
