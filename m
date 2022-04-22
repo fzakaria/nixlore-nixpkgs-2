@@ -1,43 +1,72 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim-ruby: 0.8.1 -> 0.9.0 update some Neovim Ruby gem versions
-Date: Fri, 22 Apr 2022 09:12:21 +0000
-Message-ID: <169743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim-ruby: 0.8.1 -> 0.9.0 update some Neovim Ruby gem versions
+Date: Fri, 22 Apr 2022 09:12:22 +0000
+Message-ID: <169743.patch.2954e8cda361@nixpkgs.nixlore.dev>
+In-Reply-To: <169743@nixpkgs.nixlore.dev>
+References: <169743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169743/commits/2954e8cda361fd281d836f99fbd58922a4e87ce1
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I run a Vim plugin that happens to check whether the latest version of neovim-ruby is being used and warns when there is a newer version. Since I'm learning nix, this felt like an easy change to get my feet wet.
-
-https://github.com/neovim/neovim-ruby/blob/main/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169743
-base-commit: a119a217f52ed5e3ef134f4c12e62e7450cc7724
+ .../editors/neovim/ruby_provider/Gemfile.lock          |  4 ++--
+ .../editors/neovim/ruby_provider/gemset.nix            | 10 +++++-----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/ruby_provider/Gemfile.lock b/pkgs/applications/editors/neovim/ruby_provider/Gemfile.lock
+index 7a1975c37c6b..9a8aaeeb56c4 100644
+--- a/pkgs/applications/editors/neovim/ruby_provider/Gemfile.lock
++++ b/pkgs/applications/editors/neovim/ruby_provider/Gemfile.lock
+@@ -1,9 +1,9 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    msgpack (1.4.2)
++    msgpack (1.5.1)
+     multi_json (1.15.0)
+-    neovim (0.8.1)
++    neovim (0.9.0)
+       msgpack (~> 1.1)
+       multi_json (~> 1.0)
+ 
+diff --git a/pkgs/applications/editors/neovim/ruby_provider/gemset.nix b/pkgs/applications/editors/neovim/ruby_provider/gemset.nix
+index 60dcc8ba3832..1a4f517412fe 100644
+--- a/pkgs/applications/editors/neovim/ruby_provider/gemset.nix
++++ b/pkgs/applications/editors/neovim/ruby_provider/gemset.nix
+@@ -4,17 +4,17 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "06iajjyhx0rvpn4yr3h1hc4w4w3k59bdmfhxnjzzh76wsrdxxrc6";
++      sha256 = "sha256-fPWiGi0w4OFlMZOIf3gd21jyeYhg5t/VdLz7kK9fD8Q=";
+       type = "gem";
+     };
+-    version = "1.4.2";
++    version = "1.5.1";
+   };
+   multi_json = {
+     groups = ["default"];
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0pb1g1y3dsiahavspyzkdy39j4q377009f6ix0bh1ag4nqw43l0z";
++      sha256 = "sha256-H9BBOLbkqQAX6NG4BMA5AxOZhm/z+6u3girqNnx4YV0=";
+       type = "gem";
+     };
+     version = "1.15.0";
+@@ -25,9 +25,9 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0lfrbi4r6lagn2q92lyivk2w22i2spw0jbdzxxlcfj2zhv2wnvvi";
++      sha256 = "sha256-hRI43XGHGeqxMvpFjp0o79GGReiLXTkhwh5LYq6AQL4=";
+       type = "gem";
+     };
+-    version = "0.8.1";
++    version = "0.9.0";
+   };
+ }
