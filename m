@@ -1,46 +1,27 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcachegrind: drop python profiling support
-Date: Fri, 22 Apr 2022 22:02:02 +0000
-Message-ID: <169858.patch.187c58e74de2@nixpkgs.nixlore.dev>
-In-Reply-To: <169858@nixpkgs.nixlore.dev>
-References: <169858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] patchSourcetimePath(Bash|Csh|Fish|Posix): init; root: fix thisroot.* setxrd.*
+Date: Fri, 22 Apr 2022 22:03:34 +0000
+Message-ID: <169579.rc856598953@nixpkgs.nixlore.dev>
+In-Reply-To: <169579.rc856571492@nixpkgs.nixlore.dev>
+References: <169579@nixpkgs.nixlore.dev> <169579.rc856571492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169858/commits/187c58e74de2407c7d65462923b9e4a9513dbcb0
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169579#discussion_r856598953
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qcachegrind's hotshot2calltree script requires python2
----
- pkgs/development/tools/analysis/qcachegrind/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+> @@ -178,6 +195,54 @@ stdenv.mkDerivation rec {
+> [...]
+> +      done
+> +    }
+> +    patchCommandInplace "$out/bin/thisroot.sh" \
+> +      "grep" "${gnugrep}/bin/grep" \
+> +      "manpath" "${man}/bin/manpath" \
+> +      "man" "${man}/bin/man" \
+> +      "ps" "${procps}/bin/ps" \
+> +      "sed" "${gnused}/bin/sed"
 
-diff --git a/pkgs/development/tools/analysis/qcachegrind/default.nix b/pkgs/development/tools/analysis/qcachegrind/default.nix
-index 5ce79a092488..ff27c68bee3c 100644
---- a/pkgs/development/tools/analysis/qcachegrind/default.nix
-+++ b/pkgs/development/tools/analysis/qcachegrind/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, qmake, qtbase, perl, python2, php, kcachegrind, wrapQtAppsHook }:
-+{ lib, stdenv, qmake, qtbase, perl, php, kcachegrind, wrapQtAppsHook }:
- 
- stdenv.mkDerivation {
-   pname = "qcachegrind";
-@@ -6,7 +6,7 @@ stdenv.mkDerivation {
- 
-   src = kcachegrind.src;
- 
--  buildInputs = [ qtbase perl python2 php ];
-+  buildInputs = [ qtbase perl php ];
- 
-   nativeBuildInputs = [ qmake wrapQtAppsHook ];
- 
-@@ -15,7 +15,6 @@ stdenv.mkDerivation {
-   postInstall = ''
-      mkdir -p $out/bin
-      cp -p converters/dprof2calltree $out/bin/dprof2calltree
--     cp -p converters/hotshot2calltree.in $out/bin/hotshot2calltree
-      cp -p converters/memprof2calltree $out/bin/memprof2calltree
-      cp -p converters/op2calltree $out/bin/op2calltree
-      cp -p converters/pprof2calltree $out/bin/pprof2calltree
+@veprbl I didn't thought about the order (which is roughly alphabetic) actually. In the `patchCommandInplace` bash function, I use four sed commands to simulate the regex lookaround and ensure that the whole word is being replaced.
