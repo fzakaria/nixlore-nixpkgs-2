@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wluma: 4.1.0 -> 4.1.2
-Date: Wed, 20 Apr 2022 18:59:55 +0000
-Message-ID: <160224.c1104346472@nixpkgs.nixlore.dev>
-In-Reply-To: <160224@nixpkgs.nixlore.dev>
-References: <160224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wine64: improve Darwin support
+Date: Fri, 22 Apr 2022 11:48:14 +0000
+Message-ID: <160256.c1106435735@nixpkgs.nixlore.dev>
+In-Reply-To: <160256@nixpkgs.nixlore.dev>
+References: <160256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160224#issuecomment-1104346472
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160256#issuecomment-1106435735
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sadly a merge conflict
+This never worked on Hydra: https://hydra.nixos.org/job/nixpkgs/trunk/wine64.x86_64-darwin/all
+
+(I just noticed; I'm not interested in this combination.)
