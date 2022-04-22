@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prosody: 0.11.13 -> 0.12.0
-Date: Fri, 22 Apr 2022 23:56:10 +0000
-Message-ID: <169802.rc856673256@nixpkgs.nixlore.dev>
-In-Reply-To: <169802.patch.811f95f000d9@nixpkgs.nixlore.dev>
-References: <169802@nixpkgs.nixlore.dev> <169802.patch.811f95f000d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nickel: init at 0.1.0
+Date: Fri, 22 Apr 2022 23:56:39 +0000
+Message-ID: <169656.c1107053716@nixpkgs.nixlore.dev>
+In-Reply-To: <169656@nixpkgs.nixlore.dev>
+References: <169656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169802#discussion_r856673256
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169656#issuecomment-1107053716
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -1944,6 +1944,31 @@ buildLuarocksPackage {
-> [...]
-> +
-> +  disabled = with lua; (luaOlder "5.1") || (luaAtLeast "5.5");
-> +  propagatedBuildInputs = [ lua ];
-> +
-> +  meta = {
-> +    homepage = "https://www.zash.se/luaunbound.html";
-> +    description = "A binding to libunbound";
-> +    license.fullName = "MIT";
+Result of `nixpkgs-review pr 169656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why is luamodules not using lib.licenses?
+  1 package built:
+
+- nickel
