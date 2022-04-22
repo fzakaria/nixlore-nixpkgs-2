@@ -1,19 +1,26 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.30.0 -> 0.31.0
-Date: Fri, 22 Apr 2022 20:25:06 +0000
-Message-ID: <169424.r950546656@nixpkgs.nixlore.dev>
-In-Reply-To: <169424@nixpkgs.nixlore.dev>
-References: <169424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apko: init at 0.3.3
+Date: Fri, 22 Apr 2022 20:32:42 +0000
+Message-ID: <169312.rc856550163@nixpkgs.nixlore.dev>
+In-Reply-To: <169312.patch.dcf4c8e7b947@nixpkgs.nixlore.dev>
+References: <169312@nixpkgs.nixlore.dev> <169312.patch.dcf4c8e7b947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169424#pullrequestreview-950546656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169312#discussion_r856550163
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -219,6 +219,8 @@ with pkgs;
+>  
+>    fission = callPackage ../development/tools/fission { };
+>  
+> +  apko = callPackage ../development/tools/apko { };
 
-LGTM, built/executed on `linux-x86_64`
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+```suggestion
+  apko = callPackage ../development/tools/apko { };
+```
+`apko` was added to `BUILD SUPPORT` section instead of `DEVELOPMENT / TOOLS` (as it is in `development/tools/` folder)
+Also should respect alphabetical order.
