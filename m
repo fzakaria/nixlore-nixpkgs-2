@@ -1,42 +1,25 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmq-server: switch to python3
-Date: Fri, 22 Apr 2022 03:24:18 +0000
-Message-ID: <169684.patch.9407edc17d7b@nixpkgs.nixlore.dev>
-In-Reply-To: <169684@nixpkgs.nixlore.dev>
-References: <169684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-29 -> 7.1.0-30
+Date: Fri, 22 Apr 2022 03:29:35 +0000
+Message-ID: <169597.c1105967027@nixpkgs.nixlore.dev>
+In-Reply-To: <169597@nixpkgs.nixlore.dev>
+References: <169597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169684/commits/9407edc17d7bcccb20e1630eadbee094f03a6fae
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169597#issuecomment-1105967027
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/amqp/rabbitmq-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
-index 37e6f1fd2430..c59d53897fcb 100644
---- a/pkgs/servers/amqp/rabbitmq-server/default.nix
-+++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
-@@ -3,7 +3,7 @@
- , fetchurl
- , erlang
- , elixir
--, python2
-+, python3
- , libxml2
- , libxslt
- , xmlto
-@@ -35,8 +35,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-c6GpB6CSCHiU9hTC9FkxyTc1UpNWxx5iP3y2dbTUfS0=";
-   };
- 
--  nativeBuildInputs = [ unzip xmlto docbook_xml_dtd_45 docbook_xsl zip rsync ];
--  buildInputs = [ erlang elixir python2 libxml2 libxslt glibcLocales ]
-+  nativeBuildInputs = [ unzip xmlto docbook_xml_dtd_45 docbook_xsl zip rsync python3 ];
-+  buildInputs = [ erlang elixir libxml2 libxslt glibcLocales ]
-     ++ lib.optionals stdenv.isDarwin [ AppKit Carbon Cocoa ];
- 
-   outputs = [ "out" "man" "doc" ];
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-169597-to-release-21.11 origin/release-21.11
+cd .worktree/backport-169597-to-release-21.11
+git checkout -b backport-169597-to-release-21.11
+ancref=$(git merge-base fdfe3394b9a8c9b5ab78a42d8d7ba33803010da1 1200c1c3e080048b9e3d00422dbefeded54d4b3d)
+git cherry-pick -x $ancref..1200c1c3e080048b9e3d00422dbefeded54d4b3d
+```
