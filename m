@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libroadrunner: init at 2.2.0
-Date: Fri, 22 Apr 2022 09:10:06 +0000
-Message-ID: <167701.r949702806@nixpkgs.nixlore.dev>
-In-Reply-To: <167701@nixpkgs.nixlore.dev>
-References: <167701@nixpkgs.nixlore.dev>
+Date: Fri, 22 Apr 2022 09:43:43 +0000
+Message-ID: <167701.rc855999592@nixpkgs.nixlore.dev>
+In-Reply-To: <167701.rc855957242@nixpkgs.nixlore.dev>
+References: <167701@nixpkgs.nixlore.dev> <167701.rc855957242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167701#pullrequestreview-949702806
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167701#discussion_r855999592
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for the many comments
+> diff --git a/pkgs/development/libraries/libroadrunner/roadrunner-deps.nix b/pkgs/development/libraries/libroadrunner/roadrunner-deps.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  pname = "libroadrunner-deps";
+> +  version = "2.0.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sys-bio";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    fetchSubmodules = true;
+
+sadly no they have a bunch of submodules that are used
