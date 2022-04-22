@@ -1,15 +1,25 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "serge-belov" <serge-belov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow*: unpin cuda and fix for gcc11
-Date: Fri, 22 Apr 2022 02:22:16 +0000
-Message-ID: <169671.c1105937632@nixpkgs.nixlore.dev>
-In-Reply-To: <169671@nixpkgs.nixlore.dev>
-References: <169671@nixpkgs.nixlore.dev>
+Subject: Add Japanese Takao fonts
+Date: Fri, 22 Apr 2022 02:23:03 +0000
+Message-ID: <169674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169671#issuecomment-1105937632
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169674
+X-GitHub-Login: serge-belov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I should remove the `inherit`s as well. Or someone overrides `tensorflow-bin` in an overlay and finds themselves rebuilding the source version 😆
+**Project description**
+
+Add Japanese Takao Gothic, Mincho, P Gothic, and P Mincho fonts.
+
+**Metadata**
+
+* homepage URL: https://launchpad.net/takao-fonts
+* source URL: http://deb.debian.org/debian/pool/main/f/fonts-takao/fonts-takao_00303.01.orig.tar.gz
+* license: ipa
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169674
