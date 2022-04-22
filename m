@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ell: 0.49 -> 0.50
-Date: Fri, 22 Apr 2022 17:25:08 +0000
-Message-ID: <169831.patch.3344abcce60c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ell: update metadata
+Date: Fri, 22 Apr 2022 17:25:09 +0000
+Message-ID: <169831.patch.4182f29b415d@nixpkgs.nixlore.dev>
 In-Reply-To: <169831@nixpkgs.nixlore.dev>
 References: <169831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169831/commits/3344abcce60cfa8de68ccb90469d8e342df778e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169831/commits/4182f29b415d88e4ef7d03a37beef2bc67f72882
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/ell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/ell/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/ell/default.nix b/pkgs/os-specific/linux/ell/default.nix
-index d79201cc4cd1..19f70cadc3bf 100644
+index 19f70cadc3bf..43b65f5ae7be 100644
 --- a/pkgs/os-specific/linux/ell/default.nix
 +++ b/pkgs/os-specific/linux/ell/default.nix
-@@ -7,14 +7,14 @@
+@@ -31,11 +31,12 @@ stdenv.mkDerivation rec {
+   doCheck = true;
  
- stdenv.mkDerivation rec {
-   pname = "ell";
--  version = "0.49";
-+  version = "0.50";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/libs/ell/ell.git";
-     rev = version;
--    sha256 = "sha256-/5ivelqRDvJuPVJqMs27VJUIq7/Dw6ROt/cmjSo309s=";
-+    sha256 = "sha256-LQAbE/pAKjVFsn9FjIbvY6sTBcVBdi4LCOnDVZ/WGV0=";
-   };
- 
-   nativeBuildInputs = [
+   meta = with lib; {
+-    homepage = "https://01.org/ell";
++    homepage = "https://git.kernel.org/pub/scm/libs/ell/ell.git";
+     description = "Embedded Linux Library";
+     longDescription = ''
+       The Embedded Linux* Library (ELL) provides core, low-level functionality for system daemons. It typically has no dependencies other than the Linux kernel, C standard library, and libdl (for dynamic linking). While ELL is designed to be efficient and compact enough for use on embedded Linux platforms, it is not limited to resource-constrained systems.
+     '';
++    changelog = "https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=${version}";
+     license = licenses.lgpl21Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ mic92 dtzWill maxeaubrey ];
