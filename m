@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firectl: 0.1.0 -> unstable-2022-03-01
-Date: Fri, 22 Apr 2022 17:03:39 +0000
-Message-ID: <169054.c1106700400@nixpkgs.nixlore.dev>
-In-Reply-To: <169054@nixpkgs.nixlore.dev>
-References: <169054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1-init: Set host id for ZFS
+Date: Fri, 22 Apr 2022 18:31:19 +0000
+Message-ID: <168965.c1106761029@nixpkgs.nixlore.dev>
+In-Reply-To: <168965@nixpkgs.nixlore.dev>
+References: <168965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169054#issuecomment-1106700400
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168965#issuecomment-1106761029
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #169827 for `release-21.11`.
+Why is this needed? There already is some code that looks like it is trying to do exactly the same thing:
+https://github.com/NixOS/nixpkgs/blob/3f27c0e57f97e3e096b3aeecf958a5f2bbd9477c/nixos/modules/system/boot/stage-1-init.sh#L227-L229 and https://github.com/NixOS/nixpkgs/blob/3f27c0e57f97e3e096b3aeecf958a5f2bbd9477c/nixos/modules/system/boot/stage-1.nix#L337-L345
+Can this code be removed now?
