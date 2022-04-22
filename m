@@ -1,17 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unpack-bootstrap-tools.sh: use patchelf to undo nuke-refs and nothing else
-Date: Fri, 22 Apr 2022 07:38:37 +0000
-Message-ID: <161925.c1106113197@nixpkgs.nixlore.dev>
-In-Reply-To: <161925@nixpkgs.nixlore.dev>
-References: <161925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixStatic: make relocatable
+Date: Fri, 22 Apr 2022 14:14:00 +0000
+Message-ID: <161812.rc856274760@nixpkgs.nixlore.dev>
+In-Reply-To: <161812.rc814732519@nixpkgs.nixlore.dev>
+References: <161812@nixpkgs.nixlore.dev> <161812.rc814732519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161925#issuecomment-1106113197
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161812#discussion_r856274760
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have significantly cleaned this up and rewritten the commit message to clarify the motivation (duplicated as the top comment in this PR).
+> diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+> @@ -207,6 +210,21 @@ stdenv.mkDerivation {
+>    passthru = {
+>      inherit boehmgc;
+>  
+> +    tests = lib.optionalAttrs enableStatic {
 
-Note that there are two commits in this PR; the first commit is #169746 which needs to be included here in order to pass CI.  Only the second commit is specific to this PR.
+I tried that but it's actually tricky. I didn't find a way to only apply that rule to the "out" output, and not the "dev" one.
