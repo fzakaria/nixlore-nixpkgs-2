@@ -1,40 +1,53 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipfs-cluster: 0.14.5 -> 1.0.0
-Date: Fri, 22 Apr 2022 18:12:51 +0000
-Message-ID: <169836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipfs-cluster: 0.14.5 -> 1.0.0
+Date: Fri, 22 Apr 2022 18:12:52 +0000
+Message-ID: <169836.patch.6d8874b910b0@nixpkgs.nixlore.dev>
+In-Reply-To: <169836@nixpkgs.nixlore.dev>
+References: <169836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169836/commits/6d8874b910b0d1190fcd54d3e7e0d689e1f2424a
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/ipfs/ipfs-cluster/releases/tag/v1.0.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169836
-base-commit: 1f9af33e1f6dac8acf42b4b40da26d8594941ae1
+ .../networking/ipfs-cluster/default.nix           | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/networking/ipfs-cluster/default.nix b/pkgs/applications/networking/ipfs-cluster/default.nix
+index de4bb988d768..85ad97f41b0b 100644
+--- a/pkgs/applications/networking/ipfs-cluster/default.nix
++++ b/pkgs/applications/networking/ipfs-cluster/default.nix
+@@ -2,26 +2,17 @@
+ 
+ buildGoModule rec {
+   pname = "ipfs-cluster";
+-  version = "0.14.5";
++  version = "1.0.0";
+ 
+-  vendorSha256 = "sha256-ykUjq7Svp3+kUNnFkwsBlC+C4nws6Yvu3bk2Wb4c8vY=";
++  vendorSha256 = "sha256-b0k1V1+JikGemSQjyiKcH7cgyDEt0Nn5aVUf6nnE+/0=";
+ 
+   src = fetchFromGitHub {
+     owner = "ipfs";
+     repo = "ipfs-cluster";
+     rev = "v${version}";
+-    sha256 = "sha256-Xb7QbBmCJKgokxvdbtWxtnNIS/iUsYFLlRzgfoABAq8=";
++    sha256 = "sha256-vwu+Fj7PegbK9pmnsNuEl/AQz2gejRiFAAAov5+VNMQ=";
+   };
+ 
+-  # Remove patch when updating to >0.14.5
+-  patches = [
+-    (fetchpatch {
+-      name = "remove-distribution-test.patch";
+-      url = "https://github.com/ipfs/ipfs-cluster/pull/1589/commits/49825d1df76f848806f1d76abce5e279221cc8c5.patch";
+-      sha256 = "sha256-mM2rc4ai/qhbvxnoRw5jO7BTRlD2/Tp037EuqqS49DE=";
+-    })
+-  ];
+-
+   meta = with lib; {
+     description = "Allocate, replicate, and track Pins across a cluster of IPFS daemons";
+     homepage = "https://cluster.ipfs.io/";
