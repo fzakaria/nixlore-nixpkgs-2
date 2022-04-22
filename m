@@ -1,15 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane-backends: fix build on Darwin
-Date: Fri, 22 Apr 2022 02:03:08 +0000
-Message-ID: <169510.c1105927536@nixpkgs.nixlore.dev>
-In-Reply-To: <169510@nixpkgs.nixlore.dev>
-References: <169510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umoria: init at 5.7.15
+Date: Fri, 22 Apr 2022 02:03:15 +0000
+Message-ID: <169120.rc855711874@nixpkgs.nixlore.dev>
+In-Reply-To: <169120.rc855201953@nixpkgs.nixlore.dev>
+References: <169120@nixpkgs.nixlore.dev> <169120.rc855201953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169510#issuecomment-1105927536
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169120#discussion_r855711874
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased on `staging` because the Linux build is taking quite a while. My device is slow, but it looks like it’s rebuilding quite a bit of stuff.
+> diff --git a/pkgs/games/umoria/default.nix b/pkgs/games/umoria/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +      by Robert Alan Koeneke, with its first public release in 1983.
+> +      The game was originally developed using VMS Pascal before being ported to the C
+> +      language by James E. Wilson in 1988, and released a Umoria.
+> +    '';
+> +    platforms = platforms.unix;
+> +    maintainers = [ maintainers.aciceri ];
+> +    license = licenses.gpl3Plus;
+> +  };
+
+You can read the messages OfBorg emits. They are useful for debugging sometimes.
