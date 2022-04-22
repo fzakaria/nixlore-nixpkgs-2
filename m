@@ -1,19 +1,17 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rili: fix build on gcc-11
-Date: Fri, 22 Apr 2022 14:23:38 +0000
-Message-ID: <169540.r950170080@nixpkgs.nixlore.dev>
-In-Reply-To: <169540@nixpkgs.nixlore.dev>
-References: <169540@nixpkgs.nixlore.dev>
+Subject: Re: RISC-V linux cross compilation failing since staging-next merge
+Date: Fri, 22 Apr 2022 14:34:28 +0000
+Message-ID: <169278.c1106578454@nixpkgs.nixlore.dev>
+In-Reply-To: <169278@nixpkgs.nixlore.dev>
+References: <169278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169540#pullrequestreview-950170080
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169278#issuecomment-1106578454
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Maybe it's a chance to bump the default stdenv for riscv64-linux to gcc11? I'd like to test if it works out.
 
-LGTM.
-
-Reviewed-by: jcumming <jcumming@users.noreply.github.com>
+It worked out way better than I anticipated, https://hydra.nichi.co/eval/707, the only major regression is gccForLibs failing, drowning the llvmPackages.
