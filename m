@@ -1,32 +1,45 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] moltenvk: fix Hydra build failures
-Date: Fri, 22 Apr 2022 13:03:55 +0000
-Message-ID: <169782.patch.75c7e048010a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wine-packages: fix Hydra build failures on Darwin
+Date: Fri, 22 Apr 2022 13:03:56 +0000
+Message-ID: <169782.patch.55d279809c7e@nixpkgs.nixlore.dev>
 In-Reply-To: <169782@nixpkgs.nixlore.dev>
 References: <169782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169782/commits/75c7e048010a501c20a301ac1cc86bdaa30fad5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169782/commits/55d279809c7e4d876e137819d1e6c6d0fe28d66a
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MoltenVK requires Xcode to build until a newer SDK (11+) is available in
-nixpkgs. Disable building on Hydra until that changes.
+Disable Vulkan and VKD3D by default on Darwin while MoltenVK is forced
+to build using Xcode instead of the SDK in nixpkgs. They can be
+overriden if the user needs either of those.
 ---
- pkgs/os-specific/darwin/moltenvk/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/wine-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/moltenvk/default.nix b/pkgs/os-specific/darwin/moltenvk/default.nix
-index b2bc7e376b5e..14d6287c479f 100644
---- a/pkgs/os-specific/darwin/moltenvk/default.nix
-+++ b/pkgs/os-specific/darwin/moltenvk/default.nix
-@@ -192,6 +192,7 @@ stdenvNoCC.mkDerivation rec {
-     homepage = "https://github.com/KhronosGroup/MoltenVK";
-     changelog = "https://github.com/KhronosGroup/MoltenVK/releases";
-     maintainers = [ lib.maintainers.reckenrode ];
-+    hydraPlatforms = [ ]; # Prevent building on Hydra until MoltenVK no longer requires Xcode.
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.darwin;
+diff --git a/pkgs/top-level/wine-packages.nix b/pkgs/top-level/wine-packages.nix
+index c8bdaeb426e7..d50b979fdcec 100644
+--- a/pkgs/top-level/wine-packages.nix
++++ b/pkgs/top-level/wine-packages.nix
+@@ -12,7 +12,8 @@ rec {
+     fontconfigSupport = stdenv.isLinux;
+     alsaSupport = stdenv.isLinux;
+     openglSupport = true;
+-    vulkanSupport = true;
++    # Works on Darwin but disabled by default to prevent Hydra build failures due to MoltenVK.
++    vulkanSupport = stdenv.isLinux;
+     tlsSupport = true;
+     cupsSupport = true;
+     dbusSupport = stdenv.isLinux;
+@@ -40,7 +41,8 @@ rec {
+     gphoto2Support = true;
+     krb5Support = true;
+     ldapSupport = true;
+-    vkd3dSupport = true;
++    # Works on Darwin but disabled by default to prevent Hydra build failures due to MoltenVK.
++    vkd3dSupport = stdenv.isLinux;
+     embedInstallers = true;
    };
+ 
