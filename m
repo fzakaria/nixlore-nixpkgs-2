@@ -1,15 +1,22 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/linux: remove perl enableThreading=false override from stage1
-Date: Fri, 22 Apr 2022 15:46:32 +0000
-Message-ID: <169746.c1106641452@nixpkgs.nixlore.dev>
-In-Reply-To: <169746@nixpkgs.nixlore.dev>
-References: <169746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-ruby: 0.8.1 -> 0.9.0 update some Neovim Ruby gem versions
+Date: Fri, 22 Apr 2022 15:47:34 +0000
+Message-ID: <169743.c1106642237@nixpkgs.nixlore.dev>
+In-Reply-To: <169743@nixpkgs.nixlore.dev>
+References: <169743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169746#issuecomment-1106641452
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169743#issuecomment-1106642237
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general we want less files in bootstrap rather than more, but since it's there already anyway, why not use it. Is it in _all_ bootstrap packages?
+Result of `nixpkgs-review pr 169743` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- gnvim
+- neovim-qt
+- neovim-remote
+- nvimpager
