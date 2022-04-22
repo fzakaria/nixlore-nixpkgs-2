@@ -1,59 +1,20 @@
-From: "P. R. d. O" <d.ol.rod@tutanota.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python310Packages.xhtml2pdf: 0.2.6 -> 0.2.7
-Date: Fri, 22 Apr 2022 00:19:05 +0000
-Message-ID: <169658.patch.fd95caae7d3f@nixpkgs.nixlore.dev>
-In-Reply-To: <169658@nixpkgs.nixlore.dev>
-References: <169658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] colmap: fix for cuda11.6/gcc11
+Date: Fri, 22 Apr 2022 00:24:15 +0000
+Message-ID: <169623.c1105879933@nixpkgs.nixlore.dev>
+In-Reply-To: <169623@nixpkgs.nixlore.dev>
+References: <169623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169658/commits/fd95caae7d3f7a7ae85a181431397cfa73cfd2c3
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169623#issuecomment-1105879933
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xhtml2pdf/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 169623` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/xhtml2pdf/default.nix b/pkgs/development/python-modules/xhtml2pdf/default.nix
-index 5a47fc90f67f..230e57a06430 100644
---- a/pkgs/development/python-modules/xhtml2pdf/default.nix
-+++ b/pkgs/development/python-modules/xhtml2pdf/default.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , html5lib
- , pillow
-+, pyhanko
- , pypdf3
- , pytestCheckHook
- , python-bidi
-@@ -14,22 +15,25 @@
- 
- buildPythonPackage rec {
-   pname = "xhtml2pdf";
--  version = "0.2.6";
-+  version = "0.2.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-+  # Tests are only available on GitHub
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-EyIERvAC98LqPTMCdwWqTkm1RiMhikscL0tnMZUHIT8=";
-+    # Currently it is not possible to fetch from version as there is a branch with the same name
-+    rev = "afa72cdbbdaf7d459261c1605263101ffcd999af";
-+    sha256 = "sha256-plyIM7Ohnp5UBWz/UDTJa1UeWK9yckSZR16wxmLrpnc=";
-   };
- 
-   propagatedBuildInputs = [
-     arabic-reshaper
-     html5lib
-     pillow
-+    pyhanko
-     pypdf3
-     python-bidi
-     reportlab
+  2 packages failed to build:
+
+- colmap
+- colmapWithCuda
