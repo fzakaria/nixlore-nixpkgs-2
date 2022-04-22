@@ -1,40 +1,44 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] storm: switch to python3
-Date: Fri, 22 Apr 2022 01:39:55 +0000
-Message-ID: <169669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] storm: switch to python3
+Date: Fri, 22 Apr 2022 01:39:56 +0000
+Message-ID: <169669.patch.92447aa94a16@nixpkgs.nixlore.dev>
+In-Reply-To: <169669@nixpkgs.nixlore.dev>
+References: <169669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169669/commits/92447aa94a167bb91e7123e6cd7341b6d43c37b1
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Basic binary testing works okay, but it would be nice if someone could test more thoroughly. Unfortunately, it seems the maintainers are AWOL: https://github.com/NixOS/nixpkgs/pull/165376.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169669
-base-commit: f53f90b66921488fb3681ac78528ce407b775590
+ pkgs/servers/computing/storm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/computing/storm/default.nix b/pkgs/servers/computing/storm/default.nix
+index cf6427c860cf..044aed0fbc4f 100644
+--- a/pkgs/servers/computing/storm/default.nix
++++ b/pkgs/servers/computing/storm/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, zip, unzip
+-, jdk, python2
++, jdk, python3
+ , confFile ? ""
+ , extraLibraryPaths ? []
+ , extraJars ? []
+@@ -30,11 +30,11 @@ stdenv.mkDerivation rec {
+   fixupPhase = ''
+     # Fix python reference
+     sed -i \
+-      -e '19iPYTHON=${python2}/bin/python' \
+-      -e 's|#!/usr/bin/.*python|#!${python2}/bin/python|' \
++      -e '19iPYTHON=${python3}/bin/python' \
++      -e 's|#!/usr/bin/.*python|#!${python3}/bin/python|' \
+       $out/bin/storm
+     sed -i \
+-      -e 's|#!/usr/bin/.*python|#!${python2}/bin/python|' \
++      -e 's|#!/usr/bin/.*python|#!${python3}/bin/python|' \
+       -e "s|STORM_CONF_DIR = .*|STORM_CONF_DIR = os.getenv('STORM_CONF_DIR','$out/conf')|" \
+       -e 's|STORM_LOG4J2_CONF_DIR =.*|STORM_LOG4J2_CONF_DIR = os.path.join(STORM_CONF_DIR, "log4j2")|' \
+         $out/bin/storm.py
