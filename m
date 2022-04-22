@@ -1,21 +1,21 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Enable oomd
-Date: Fri, 22 Apr 2022 10:23:59 +0000
-Message-ID: <169613.c1106343352@nixpkgs.nixlore.dev>
-In-Reply-To: <169613@nixpkgs.nixlore.dev>
-References: <169613@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica: Could not initialize GLX
+Date: Fri, 22 Apr 2022 10:25:13 +0000
+Message-ID: <169630.c1106344293@nixpkgs.nixlore.dev>
+In-Reply-To: <169630@nixpkgs.nixlore.dev>
+References: <169630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169613#issuecomment-1106343352
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169630#issuecomment-1106344293
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@QuantMint that's why it's not enabled on the root slice.
-As far as I understand the documentation, only units in cgroups that are configured to use oomd will be killed.
-Since enabling oomd for -.slice is opt-in, the module doesn't really do anything until a slice/service is configured to be killed.
 
-Please correct me if I'm wrong.
 
-**Edit**: That's also why I added the option for system.slice. I think that is a less intrusive way for users to experiment with it.
+
+> [#66755 (comment)](https://github.com/NixOS/nixpkgs/issues/66755#issuecomment-657305962)
+
+`QT_XCB_GL_INTEGRATION=none` makes it work, but it used to work without it in the past(1-2months ago) using the exact same version of Mathematica.
+I am using sway, that might be important.
