@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saleae-logic-2: 2.3.47 -> 2.3.50
-Date: Fri, 22 Apr 2022 21:52:19 +0000
-Message-ID: <169688.merged.1650664339@nixpkgs.nixlore.dev>
-In-Reply-To: <169688@nixpkgs.nixlore.dev>
-References: <169688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] patchSourcetimePath(Bash|Csh|Fish|Posix): init; root: fix thisroot.* setxrd.*
+Date: Fri, 22 Apr 2022 21:52:39 +0000
+Message-ID: <169579.rc856595043@nixpkgs.nixlore.dev>
+In-Reply-To: <169579.rc856571492@nixpkgs.nixlore.dev>
+References: <169579@nixpkgs.nixlore.dev> <169579.rc856571492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169688
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169579#discussion_r856595043
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ecd1536442f49555f5d5974d3c92ec5d1bddd29.
+> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+> @@ -178,6 +195,54 @@ stdenv.mkDerivation rec {
+> [...]
+> +      done
+> +    }
+> +    patchCommandInplace "$out/bin/thisroot.sh" \
+> +      "grep" "${gnugrep}/bin/grep" \
+> +      "manpath" "${man}/bin/manpath" \
+> +      "man" "${man}/bin/man" \
+> +      "ps" "${procps}/bin/ps" \
+> +      "sed" "${gnused}/bin/sed"
+
+As a general approach, direct substitution may cause issue of replacing longer words that contains the sub-string. For example, `manpath` might be affected by the substitution of `man`.
