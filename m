@@ -1,19 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.26.3 -> 0.27.0
-Date: Fri, 22 Apr 2022 13:53:54 +0000
-Message-ID: <169771.c1106540402@nixpkgs.nixlore.dev>
-In-Reply-To: <169771@nixpkgs.nixlore.dev>
-References: <169771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.authheaders: 0.14.1 -> 0.15.1
+Date: Fri, 22 Apr 2022 13:56:56 +0000
+Message-ID: <169787.merged.1650635816@nixpkgs.nixlore.dev>
+In-Reply-To: <169787@nixpkgs.nixlore.dev>
+References: <169787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169771#issuecomment-1106540402
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169787
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169771` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- difftastic
+Merged into master as 1ade0bb8906316baaab3b14cda04c748ac5cb977.
