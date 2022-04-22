@@ -1,39 +1,31 @@
-From: "SeppeSoete" <SeppeSoete@users.noreply.github.com>
+From: "Seppe Soete" <info@seppesoete.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runescape-launcher: updated sha256sum
-Date: Fri, 22 Apr 2022 22:11:30 +0000
-Message-ID: <169860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runescape-launcher: updated sha256sum
+Date: Fri, 22 Apr 2022 22:11:31 +0000
+Message-ID: <169860.patch.4b7bf50af7dd@nixpkgs.nixlore.dev>
+In-Reply-To: <169860@nixpkgs.nixlore.dev>
+References: <169860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169860/commits/4b7bf50af7ddc1554eb9a1c96b7c703f787ceb6e
 X-GitHub-Login: SeppeSoete
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169860
-base-commit: 1ecd1536442f49555f5d5974d3c92ec5d1bddd29
+ pkgs/games/runescape-launcher/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/runescape-launcher/default.nix b/pkgs/games/runescape-launcher/default.nix
+index 8b678d792fcb..5730174b546c 100644
+--- a/pkgs/games/runescape-launcher/default.nix
++++ b/pkgs/games/runescape-launcher/default.nix
+@@ -12,7 +12,7 @@ let
+ 
+     src = fetchurl {
+       url = "https://content.runescape.com/downloads/ubuntu/pool/non-free/r/${pname}/${pname}_${version}_amd64.deb";
+-      sha256 = "0r5v1pwh0aas31b1d3pkrc8lqmqz9b4fml2b4kxmg5xzp677h271";
++      sha256 = "12d9nmzkipsms6nyrkbncgpjwngkg6lfj68qc5mxdrb81ns4zsp3";
+     };
+ 
+     nativeBuildInputs = [
