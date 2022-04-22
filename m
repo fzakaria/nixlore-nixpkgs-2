@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enchant: 2.3.2 -> 2.3.3
-Date: Fri, 22 Apr 2022 14:23:53 +0000
-Message-ID: <169801.patch.a5361b31a1b2@nixpkgs.nixlore.dev>
-In-Reply-To: <169801@nixpkgs.nixlore.dev>
-References: <169801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.openssh: fix build
+Date: Fri, 22 Apr 2022 14:25:16 +0000
+Message-ID: <169795.c1106570199@nixpkgs.nixlore.dev>
+In-Reply-To: <169795@nixpkgs.nixlore.dev>
+References: <169795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169801/commits/a5361b31a1b2092a84b5c2610104d18286759e6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169795#issuecomment-1106570199
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/enchant/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/enchant/2.x.nix b/pkgs/development/libraries/enchant/2.x.nix
-index e70a8210df87..eaa80586f475 100644
---- a/pkgs/development/libraries/enchant/2.x.nix
-+++ b/pkgs/development/libraries/enchant/2.x.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "enchant";
--  version = "2.3.2";
-+  version = "2.3.3";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "https://github.com/AbiWord/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-zpukf9TTQDG9aURVmKaYpmEWArKw6R1wXpGm9QmerW4=";
-+    sha256 = "sha256-PaEhA/Ec9Jw88v0s4wF1dcUyGkieW5v6gd2R7EE/OJE=";
-   };
- 
-   nativeBuildInputs = [
+It's just curious that we need this, since it doesn't look like either Void or Alpine do…
