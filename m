@@ -1,27 +1,38 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yubihsm-connector: init at 3.0.2
+Subject: [PATCH 1/1] lagrange: 1.12.1 -> 1.12.2
 Date: Fri, 22 Apr 2022 09:04:04 +0000
-Message-ID: <169682.rc855954572@nixpkgs.nixlore.dev>
-In-Reply-To: <169682.patch.23e2ce2dadde@nixpkgs.nixlore.dev>
-References: <169682@nixpkgs.nixlore.dev> <169682.patch.23e2ce2dadde@nixpkgs.nixlore.dev>
+Message-ID: <169741.patch.9fd11f525af5@nixpkgs.nixlore.dev>
+In-Reply-To: <169741@nixpkgs.nixlore.dev>
+References: <169741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169682#discussion_r855954572
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169741/commits/9fd11f525af528af53d497a542585c30914074c3
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/yubihsm-connector/default.nix b/pkgs/tools/security/yubihsm-connector/default.nix
-> @@ -0,0 +1,29 @@
-> +{ lib, libusb, buildGo117Module, fetchFromGitHub, pkg-config }:
-> +
-> +buildGo117Module rec {
+---
+ pkgs/applications/networking/browsers/lagrange/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-```suggestion
-{ lib, libusb, buildGoModule, fetchFromGitHub, pkg-config }:
-
-buildGoModule rec {
-```
-
-Default is 1.17 so I'd swap it with this
+diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+index e744f2a31c65..681de76dda3b 100644
+--- a/pkgs/applications/networking/browsers/lagrange/default.nix
++++ b/pkgs/applications/networking/browsers/lagrange/default.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lagrange";
+-  version = "1.12.1";
++  version = "1.12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "skyjake";
+     repo = "lagrange";
+     rev = "v${version}";
+-    sha256 = "sha256-CpvoovTn++RTQjyeOlHTG+cjn32F+9qP32+YHpoLB8M=";
++    sha256 = "sha256-AVitXfHIJmCBBkhg+DLkHeCSoyH6YMaTMaa4REDXEFg=";
+     fetchSubmodules = true;
+   };
+ 
