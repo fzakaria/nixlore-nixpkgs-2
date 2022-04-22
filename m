@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mob: 2.6.0 -> 3.0.0
-Date: Fri, 22 Apr 2022 18:35:02 +0000
-Message-ID: <165919.merged.1650652502@nixpkgs.nixlore.dev>
-In-Reply-To: <165919@nixpkgs.nixlore.dev>
-References: <165919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mepo: 0.3 -> 0.4.1
+Date: Fri, 22 Apr 2022 19:04:10 +0000
+Message-ID: <165600.rc856498591@nixpkgs.nixlore.dev>
+In-Reply-To: <165600.rc834647929@nixpkgs.nixlore.dev>
+References: <165600@nixpkgs.nixlore.dev> <165600.rc834647929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165919
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165600#discussion_r856498591
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64e1425a1fcd1267ef8134cb570a6ceaec059a1b.
+> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
+> @@ -8,22 +8,32 @@
+> [...]
+>    };
+>  
+>    nativeBuildInputs = [ pkg-config zig ];
+>  
+> -  buildInputs = [ curl SDL2 SDL2_gfx SDL2_image SDL2_ttf ];
+> +  buildInputs = [
+> +    curl SDL2 SDL2_gfx SDL2_image SDL2_ttf # linked libraries
+> +    jq ncurses inconsolata-nerdfont # scripts' dependencies
+
+Could you elaborate on how makeWrapper should be used, @SuperSandro2000?  I haven't been able to figure that out.
