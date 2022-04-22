@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove various packages from nativeBuildInputs
-Date: Fri, 22 Apr 2022 17:25:38 +0000
-Message-ID: <166605.merged.1650648338@nixpkgs.nixlore.dev>
-In-Reply-To: <166605@nixpkgs.nixlore.dev>
-References: <166605@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 112: openjpeg-2.4.0: 1 advisory [7.8]
+Date: Fri, 22 Apr 2022 19:09:39 +0000
+Message-ID: <166681.c1106785406@nixpkgs.nixlore.dev>
+In-Reply-To: <166681@nixpkgs.nixlore.dev>
+References: <166681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166605
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166681#issuecomment-1106785406
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 785373a76f64cc24ac7b43d6b84d7ec399bc0968.
+Upstream doesn't appear happy with a fix yet.
