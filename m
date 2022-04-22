@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drone-runner-docker: 1.8.0 -> 1.8.1
-Date: Fri, 22 Apr 2022 12:40:18 +0000
-Message-ID: <169777.patch.fed2a91f4102@nixpkgs.nixlore.dev>
-In-Reply-To: <169777@nixpkgs.nixlore.dev>
-References: <169777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circleci-cli: 0.1.17110 -> 0.1.17142
+Date: Fri, 22 Apr 2022 12:41:00 +0000
+Message-ID: <169742.merged.1650631260@nixpkgs.nixlore.dev>
+In-Reply-To: <169742@nixpkgs.nixlore.dev>
+References: <169742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169777/commits/fed2a91f4102c5d162b0c37e2621cb77092a2cd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169742
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../continuous-integration/drone-runner-docker/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix b/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix
-index fa2957be986d..bff410bdc922 100644
---- a/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix
-+++ b/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "drone-runner-docker";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "drone-runners";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-F04h9kwrVvQEenzw1QTeNnQun9tHzu8HT24gNEMcRro=";
-+    sha256 = "sha256-3SbvnW+mCwaBCF77rAnDMqZRHX9wDCjXvFGq9w0E5Qw=";
-   };
- 
-   vendorSha256 = "sha256-E18ykjQc1eoHpviYok+NiLaeH01UMQmigl9JDwtR+zo=";
+Merged into master as d73501cb1e478a429704da3e240e205a4294d835.
