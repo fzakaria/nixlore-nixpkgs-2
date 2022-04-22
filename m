@@ -1,58 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libsForQt5.mapbox-gl-qml: 1.7.7.1 -> 2.0.1
-Date: Fri, 22 Apr 2022 06:03:09 +0000
-Message-ID: <169702.patch.1609d80562b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pure-maps: 2.9.2 -> 3.0.0
+Date: Fri, 22 Apr 2022 06:03:10 +0000
+Message-ID: <169702.patch.609663ab0052@nixpkgs.nixlore.dev>
 In-Reply-To: <169702@nixpkgs.nixlore.dev>
 References: <169702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169702/commits/1609d80562b99ab7dc5585a7e5f24629ea467460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169702/commits/609663ab0052bdbf6becff29c3c2b1ed5fd84e1c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/rinigus/pure-maps/releases/tag/3.0.0
 ---
- pkgs/development/libraries/mapbox-gl-qml/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/pure-maps/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mapbox-gl-qml/default.nix b/pkgs/development/libraries/mapbox-gl-qml/default.nix
-index 49a7f26220dd..a9a2ad64d7ad 100644
---- a/pkgs/development/libraries/mapbox-gl-qml/default.nix
-+++ b/pkgs/development/libraries/mapbox-gl-qml/default.nix
-@@ -6,31 +6,28 @@
- , curl
- , qtbase
- , qtlocation
--, mapbox-gl-native
-+, maplibre-gl-native
- }:
+diff --git a/pkgs/applications/misc/pure-maps/default.nix b/pkgs/applications/misc/pure-maps/default.nix
+index 0914d2599c22..d634f2dd4af9 100644
+--- a/pkgs/applications/misc/pure-maps/default.nix
++++ b/pkgs/applications/misc/pure-maps/default.nix
+@@ -6,13 +6,13 @@
  
  mkDerivation rec {
-   pname = "mapbox-gl-qml";
--  version = "1.7.7.1";
-+  version = "2.0.1";
+   pname = "pure-maps";
+-  version = "2.9.2";
++  version = "3.0.0";
  
    src = fetchFromGitHub {
      owner = "rinigus";
-     repo = "mapbox-gl-qml";
+     repo = "pure-maps";
      rev = version;
--    hash = "sha256-lmL9nawMY8rNNBV4zNF4N1gn9XZzIZ9Cw2ZRs9bjBaI=";
-+    hash = "sha256-EVZbQXV8pI0QTqFDTTynVglsqX1O5oK0Pl5Y/wp+/q0=";
+-    hash = "sha256-pMPjY6OXR6THiSQZ4mw9Kz+tAXJaOwzJEcpPOyZ+YKI=";
++    hash = "sha256-r36/Vpt4ZIWV1+VhqRBuo4uT7nmEGiFGIt3QGG3ijjs=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [ cmake pkg-config ];
--  buildInputs = [ curl qtlocation mapbox-gl-native ];
-+  buildInputs = [ curl qtlocation maplibre-gl-native ];
- 
-   postPatch = ''
-     substituteInPlace src/CMakeLists.txt \
-       --replace ' ''${QT_INSTALL_QML}' " $out/${qtbase.qtQmlPrefix}"
-   '';
- 
--  # Package expects qt5 subdirectory of mapbox-gl-native to be in the include path
--  NIX_CFLAGS_COMPILE = "-I${mapbox-gl-native}/include/qt5";
--
+@@ -37,6 +37,7 @@ mkDerivation rec {
    meta = with lib; {
-     description = "Unofficial Mapbox GL Native bindings for Qt QML";
-     homepage = "https://github.com/rinigus/mapbox-gl-qml";
+     description = "Display vector and raster maps, places, routes, and provide navigation instructions with a flexible selection of data and service providers";
+     homepage = "https://github.com/rinigus/pure-maps";
++    changelog = "https://github.com/rinigus/pure-maps/blob/${src.rev}/NEWS.md";
+     license = licenses.gpl3Only;
+     maintainers = [ maintainers.Thra11 ];
+     platforms = platforms.linux;
