@@ -1,17 +1,15 @@
-From: "skykanin" <skykanin@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ani-cli: 2.0 -> 2.1
-Date: Fri, 22 Apr 2022 20:32:42 +0000
-Message-ID: <169692.r950552555@nixpkgs.nixlore.dev>
-In-Reply-To: <169692@nixpkgs.nixlore.dev>
-References: <169692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/installer: unbreak, optimize
+Date: Fri, 22 Apr 2022 20:46:33 +0000
+Message-ID: <169842.c1106847009@nixpkgs.nixlore.dev>
+In-Reply-To: <169842@nixpkgs.nixlore.dev>
+References: <169842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169692#pullrequestreview-950552555
-X-GitHub-Login: skykanin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169842#issuecomment-1106847009
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: skykanin <skykanin@users.noreply.github.com>
+Nice!
