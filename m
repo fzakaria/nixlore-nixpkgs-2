@@ -1,39 +1,68 @@
-From: "drzln" <drzln@users.noreply.github.com>
+From: "luis de siqueira" <luis@pleme.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby: init at 2.4.4
-Date: Fri, 22 Apr 2022 01:13:50 +0000
-Message-ID: <169663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby: init at 2.4.4
+Date: Fri, 22 Apr 2022 01:13:51 +0000
+Message-ID: <169663.patch.2fbe71019a1f@nixpkgs.nixlore.dev>
+In-Reply-To: <169663@nixpkgs.nixlore.dev>
+References: <169663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169663/commits/2fbe71019a1fd7c616586499051c95721c700777
 X-GitHub-Login: drzln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169663
-base-commit: f53f90b66921488fb3681ac78528ce407b775590
+ pkgs/development/interpreters/ruby/default.nix   | 5 +++++
+ pkgs/development/interpreters/ruby/patchsets.nix | 1 +
+ pkgs/top-level/all-packages.nix                  | 2 ++
+ 3 files changed, 8 insertions(+)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index d30a2d2073ea..d64ed6771cc5 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -256,6 +256,11 @@ let
+     ) args; in self;
+ 
+ in {
++  ruby_2_4 = generic {
++    version = rubyVersion "2" "4" "4" "";
++    sha256 = "sha256-JU8cGnnkzIFNHnMgvFvdmV3FfghyfTCnZ2ZGGanIrlo=";
++  };
++
+   ruby_2_7 = generic {
+     version = rubyVersion "2" "7" "6" "";
+     sha256 = "042xrdk7hsv4072bayz3f8ffqh61i8zlhvck10nfshllq063n877";
+diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
+index a0e2b90b0f4a..f30089a0d567 100644
+--- a/pkgs/development/interpreters/ruby/patchsets.nix
++++ b/pkgs/development/interpreters/ruby/patchsets.nix
+@@ -1,6 +1,7 @@
+ { patchSet, useRailsExpress, ops, patchLevel, fetchpatch }:
+ 
+ {
++  "2.4.4" = [];
+   "2.7.6" = ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.7/head/railsexpress/01-fix-broken-tests-caused-by-ad.patch"
+     "${patchSet}/patches/ruby/2.7/head/railsexpress/02-improve-gc-stats.patch"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 61b19ec6ffaf..0eaae4804fd6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14423,6 +14423,7 @@ with pkgs;
+     inherit (darwin) libiconv libobjc libunwind;
+     inherit (darwin.apple_sdk.frameworks) Foundation;
+   })
++    ruby_2_4
+     ruby_2_7
+     ruby_3_0
+     ruby_3_1;
+@@ -14430,6 +14431,7 @@ with pkgs;
+   ruby = ruby_2_7;
+   rubyPackages = rubyPackages_2_7;
+ 
++  rubyPackages_2_4 = recurseIntoAttrs ruby_2_4.gems;
+   rubyPackages_2_7 = recurseIntoAttrs ruby_2_7.gems;
+   rubyPackages_3_0 = recurseIntoAttrs ruby_3_0.gems;
+   rubyPackages_3_1 = recurseIntoAttrs ruby_3_1.gems;
