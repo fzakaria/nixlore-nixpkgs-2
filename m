@@ -1,35 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyway: 8.5.1 -> 8.5.9
-Date: Fri, 22 Apr 2022 19:04:10 +0000
-Message-ID: <169841.patch.96993e273048@nixpkgs.nixlore.dev>
-In-Reply-To: <169841@nixpkgs.nixlore.dev>
-References: <169841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Python fixes
+Date: Fri, 22 Apr 2022 19:08:48 +0000
+Message-ID: <169681.c1106784647@nixpkgs.nixlore.dev>
+In-Reply-To: <169681@nixpkgs.nixlore.dev>
+References: <169681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169841/commits/96993e273048e0887b7b4b36e5564a9a145f4d51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169681#issuecomment-1106784647
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/flyway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Running nixpkgs-review has gotten stuck building openmoji. (Is there a build timeout feature?) But it appears there's 118 failures. We should sort through to figure out which if any of these are new and which are existing.
 
-diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
-index c7ecf4cace2d..3f3a2b190eb5 100644
---- a/pkgs/development/tools/flyway/default.nix
-+++ b/pkgs/development/tools/flyway/default.nix
-@@ -1,10 +1,10 @@
- { lib, stdenv, fetchurl, jre_headless, makeWrapper }:
- stdenv.mkDerivation rec{
-   pname = "flyway";
--  version = "8.5.1";
-+  version = "8.5.9";
-   src = fetchurl {
-     url = "mirror://maven/org/flywaydb/flyway-commandline/${version}/flyway-commandline-${version}.tar.gz";
--    sha256 = "sha256-aD8++IhpV89hgx6pIe8CDg07ps+44si4Z6RcZD8g1Fc=";
-+    sha256 = "sha256-AOfCYWjn8XyyFdz6BbYOysEE1TADfIk8CyPBHsQJTDE=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   dontBuild = true;
+Here's an abridged error log: https://gist.github.com/samuela/f4dad8455762fe70ef44044140081814
+
+In order to make this more manageable to run nixpkgs-review, I think it'd be simpler if we did separate, smaller PRs for each commit. Is there a reason these changes need to be in a single PR?
