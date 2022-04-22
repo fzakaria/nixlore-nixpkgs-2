@@ -1,22 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixStatic: make relocatable
-Date: Fri, 22 Apr 2022 14:14:00 +0000
-Message-ID: <161812.rc856274760@nixpkgs.nixlore.dev>
-In-Reply-To: <161812.rc814732519@nixpkgs.nixlore.dev>
-References: <161812@nixpkgs.nixlore.dev> <161812.rc814732519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] voms: init at 2021-05-04, xrootd: add voms support
+Date: Fri, 22 Apr 2022 14:28:50 +0000
+Message-ID: <161732.c1106573566@nixpkgs.nixlore.dev>
+In-Reply-To: <161732@nixpkgs.nixlore.dev>
+References: <161732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161812#discussion_r856274760
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161732#issuecomment-1106573566
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-> @@ -207,6 +210,21 @@ stdenv.mkDerivation {
->    passthru = {
->      inherit boehmgc;
->  
-> +    tests = lib.optionalAttrs enableStatic {
-
-I tried that but it's actually tricky. I didn't find a way to only apply that rule to the "out" output, and not the "dev" one.
+@GrahamcOfBorg build root
