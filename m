@@ -1,41 +1,62 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zuo: init at 2022-04-15
-Date: Fri, 22 Apr 2022 09:46:17 +0000
-Message-ID: <169752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zuo: init at 2022-04-15
+Date: Fri, 22 Apr 2022 09:46:18 +0000
+Message-ID: <169752.patch.683d310db70f@nixpkgs.nixlore.dev>
+In-Reply-To: <169752@nixpkgs.nixlore.dev>
+References: <169752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169752/commits/683d310db70ff530a2ab2f0d3ebd7f18a32a9f00
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add https://github.com/racket/zuo
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169752
-base-commit: a3c605936a1d4ac47c61c875cf63b3d9e0b4415d
+ pkgs/development/interpreters/zuo/default.nix | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/interpreters/zuo/default.nix
+
+diff --git a/pkgs/development/interpreters/zuo/default.nix b/pkgs/development/interpreters/zuo/default.nix
+new file mode 100644
+index 000000000000..f70e674eda64
+--- /dev/null
++++ b/pkgs/development/interpreters/zuo/default.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "zuo";
++  version = "unstable-2022-04-23";
++
++  src = fetchFromGitHub {
++    owner = "racket";
++    repo = "zuo";
++    rev = "2f3e23bd374f9a6504de6000989ebf2adf67c80c";
++    sha256 = "sha256-TxX3iinfL1hXFlQlGQ7x52O6zvYoJYXrMfEfSL4Axig=";
++  };
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "A Tiny Racket for Scripting";
++    homepage = "https://github.com/racket/zuo";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = [ maintainers.marsam ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 792b61ab0df2..b264e90bc9c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14146,6 +14146,8 @@ with pkgs;
+ 
+   wabt = callPackage ../development/tools/wabt { };
+ 
++  zuo = callPackage ../development/interpreters/zuo { };
++
+   ### LUA interpreters
+   luaInterpreters = callPackage ./../development/interpreters/lua-5 {};
+   inherit (luaInterpreters) lua5_1 lua5_2 lua5_2_compat lua5_3 lua5_3_compat lua5_4 lua5_4_compat luajit_2_1 luajit_2_0;
