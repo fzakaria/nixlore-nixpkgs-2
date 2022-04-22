@@ -1,32 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.ffcv: move pkgconfig to nativeBuildInputs
-Date: Fri, 22 Apr 2022 02:55:16 +0000
-Message-ID: <169681.patch.f7861fa5e02d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.onnx: fix script patching
+Date: Fri, 22 Apr 2022 02:55:17 +0000
+Message-ID: <169681.patch.740980190816@nixpkgs.nixlore.dev>
 In-Reply-To: <169681@nixpkgs.nixlore.dev>
 References: <169681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169681/commits/f7861fa5e02dda17c798df5933a52231cd67080b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169681/commits/7409801908168470ecfec6c6565bef46eb72464e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ffcv/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/onnx/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ffcv/default.nix b/pkgs/development/python-modules/ffcv/default.nix
-index 2aee132e294f..809a9ca696d8 100644
---- a/pkgs/development/python-modules/ffcv/default.nix
-+++ b/pkgs/development/python-modules/ffcv/default.nix
-@@ -35,7 +35,8 @@ buildPythonPackage rec {
-       --replace "'webdataset'," ""
+diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+index e873f3256084..2846042e8d45 100644
+--- a/pkgs/development/python-modules/onnx/default.nix
++++ b/pkgs/development/python-modules/onnx/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , buildPythonPackage
++, bash
+ , cmake
+ , fetchPypi
+ , isPy27
+@@ -43,8 +44,9 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     chmod +x tools/protoc-gen-mypy.sh.in
+-    patchShebangs tools/protoc-gen-mypy.sh.in tools/protoc-gen-mypy.py
+-
++    patchShebangs tools/protoc-gen-mypy.py
++    substituteInPlace tools/protoc-gen-mypy.sh.in \
++      --replace "/bin/bash" "${bash}/bin/bash"
+     substituteInPlace setup.py \
+       --replace "setup_requires.append('pytest-runner')" ""
    '';
- 
--  buildInputs = [ libjpeg pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ libjpeg ];
-   propagatedBuildInputs = [ opencv4 numba pandas pytorch-pfn-extras terminaltables tqdm ];
- 
-   # `ffcv._libffcv*.so` cannot be loaded in the nix build environment for some
