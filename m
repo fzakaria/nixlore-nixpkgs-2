@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fribidi: 1.0.11 -> 1.0.12
-Date: Fri, 22 Apr 2022 16:25:30 +0000
-Message-ID: <169819.patch.25a2da42f36c@nixpkgs.nixlore.dev>
-In-Reply-To: <169819@nixpkgs.nixlore.dev>
-References: <169819@nixpkgs.nixlore.dev>
+Subject: switch-to-configuration assertions
+Date: Fri, 22 Apr 2022 16:33:57 +0000
+Message-ID: <169820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169819/commits/25a2da42f36c67734e544f7cf1850f78b31f0ea9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169820
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fribidi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I am looking for a way to implement assertions for `nixos-rebuild switch`, that is, something that will allow me to test a condition at activation time and, if it is not satisfied, print an error and cancel activation entirely.
 
-diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
-index 3549368fecbc..3dae39b3c38a 100644
---- a/pkgs/development/libraries/fribidi/default.nix
-+++ b/pkgs/development/libraries/fribidi/default.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fribidi";
--  version = "1.0.11";
-+  version = "1.0.12";
- 
-   outputs = [ "out" "devdoc" ];
- 
-   # NOTE: Only URL tarball has "Have pre-generated man pages: true", which works-around upstream usage of some rare ancient `c2man` fossil application.
-   src = fetchurl {
-     url = "https://github.com/fribidi/fribidi/releases/download/v${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-MPk+nGPuYn0aLO3PWaw01FvzAkCYL5nkTG4BVGa05z0=";
-+    sha256 = "sha256-DNIz+X/IxnuzrCfOhEDe9dP/rPUWdluRwsxlRJgpNJU=";
-   };
- 
-   postPatch = ''
+My current approach is to write a custom activation script, however, as far as I can tell, errors from activation snippets are ignored (only a message is printed). I can also do `exit 1`, but, while it will terminate the activation script (i.e. no more snippets will be executed), all other steps (e.g. restarting units) will still happen.
+
+I was actually surprised by the facts that an error in an activation script does not cancel the activation, I would actually expect everything to fail in this case. However, I am not sure that changing this behaviour at this point is reasonable. But what about having something like an `$out/assertions` script that `switch-to-configuration.pl` will execute at the very beginning and cancel everything if it fails?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169820
