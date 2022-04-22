@@ -1,19 +1,15 @@
-From: "klDen" <klDen@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalprotect-openconnect: 1.3.4 -> 1.4.1
-Date: Fri, 22 Apr 2022 17:43:27 +0000
-Message-ID: <168424.c1106729044@nixpkgs.nixlore.dev>
-In-Reply-To: <168424@nixpkgs.nixlore.dev>
-References: <168424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/stage-1-systemd: ZFS support
+Date: Fri, 22 Apr 2022 19:37:06 +0000
+Message-ID: <168269.c1106803169@nixpkgs.nixlore.dev>
+In-Reply-To: <168269@nixpkgs.nixlore.dev>
+References: <168269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168424#issuecomment-1106729044
-X-GitHub-Login: klDen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168269#issuecomment-1106803169
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168424` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- globalprotect-openconnect
+This is waiting on the test to land, I assume?
