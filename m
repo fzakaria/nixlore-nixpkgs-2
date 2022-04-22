@@ -1,27 +1,26 @@
 From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mepo: 0.3 -> 0.4.1
-Date: Fri, 22 Apr 2022 19:04:10 +0000
-Message-ID: <165600.rc856498591@nixpkgs.nixlore.dev>
-In-Reply-To: <165600.rc834647929@nixpkgs.nixlore.dev>
-References: <165600@nixpkgs.nixlore.dev> <165600.rc834647929@nixpkgs.nixlore.dev>
+Date: Fri, 22 Apr 2022 19:04:59 +0000
+Message-ID: <165600.rc856499081@nixpkgs.nixlore.dev>
+In-Reply-To: <165600.rc835910437@nixpkgs.nixlore.dev>
+References: <165600@nixpkgs.nixlore.dev> <165600.rc835910437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165600#discussion_r856498591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165600#discussion_r856499081
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
-> @@ -8,22 +8,32 @@
-> [...]
->    };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27525,9 +27525,8 @@ with pkgs;
 >  
->    nativeBuildInputs = [ pkg-config zig ];
+>    merkaartor = libsForQt5.callPackage ../applications/misc/merkaartor { };
 >  
-> -  buildInputs = [ curl SDL2 SDL2_gfx SDL2_image SDL2_ttf ];
-> +  buildInputs = [
-> +    curl SDL2 SDL2_gfx SDL2_image SDL2_ttf # linked libraries
-> +    jq ncurses inconsolata-nerdfont # scripts' dependencies
+> -  mepo = callPackage ../applications/misc/mepo {
+> -    zig = zig_0_8_1;
+> -  };
+> +  mepo = callPackage ../applications/misc/mepo { };
+> +  mepo-wayland = callPackage ../applications/misc/mepo { withWayland = true; };
 
-Could you elaborate on how makeWrapper should be used, @SuperSandro2000?  I haven't been able to figure that out.
+This is needed for either Wayland or X11 but I think it's OK to default to Wayland.
