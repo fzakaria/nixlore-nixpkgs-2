@@ -1,15 +1,15 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Prometheus: 2.30.3 -> 2.35.0
-Date: Fri, 22 Apr 2022 08:56:56 +0000
-Message-ID: <168706.c1106210562@nixpkgs.nixlore.dev>
-In-Reply-To: <168706@nixpkgs.nixlore.dev>
-References: <168706@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 113: deno-1.19.1: 1 advisory [10.0]
+Date: Fri, 22 Apr 2022 09:30:17 +0000
+Message-ID: <168661.c1106241577@nixpkgs.nixlore.dev>
+In-Reply-To: <168661@nixpkgs.nixlore.dev>
+References: <168661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168706#issuecomment-1106210562
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168661#issuecomment-1106241577
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, tested on x86_64-linux through `gh pr checkout 168706 && nix -vL build .#nixosTests.prometheus`.
+It only affected unstable and the channel has picked up the change, so this is fixed.
