@@ -1,43 +1,41 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.parsec:_0.1.0_=E2=86=92_0.1.1?=
-Date: Fri, 22 Apr 2022 19:46:41 +0000
-Message-ID: <169846@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.parsec:_0.1.0_=E2=86=92_0.1.1?=
+Date: Fri, 22 Apr 2022 19:46:42 +0000
+Message-ID: <169846.patch.5c9211e92157@nixpkgs.nixlore.dev>
+In-Reply-To: <169846@nixpkgs.nixlore.dev>
+References: <169846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169846/commits/5c9211e92157a16edb94d4bbede4a60468f03aac
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Support for recent versions of Coq.
-
-cc maintainer @Zimmi48 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169846
-base-commit: b23ec41f14150780d12917e97fb01dc4bd886559
+ pkgs/development/coq-modules/parsec/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/parsec/default.nix b/pkgs/development/coq-modules/parsec/default.nix
+index fa1aa3c8399a..fc8fef5a4d67 100644
+--- a/pkgs/development/coq-modules/parsec/default.nix
++++ b/pkgs/development/coq-modules/parsec/default.nix
+@@ -11,12 +11,16 @@ mkCoqDerivation {
+   releaseRev = (v: "v${v}");
+ 
+   inherit version;
+-  defaultVersion = if versions.range "8.12" "8.13" coq.version then "0.1.0" else null;
++  defaultVersion = with versions; switch coq.version [
++    { case = range "8.12" "8.15"; out = "0.1.1"; }
++    { case = range "8.12" "8.13"; out = "0.1.0"; }
++  ] null;
++  release."0.1.1".sha256 = "sha256:1c0l18s68pzd4c8i3jimh2yz0pqm4g38pca4bm7fr18r8xmqf189";
+   release."0.1.0".sha256 = "sha256:01avfcqirz2b9wjzi9iywbhz9szybpnnj3672dgkfsimyg9jgnsr";
+ 
+   meta = {
+     description = "Library for serialization to S-expressions";
+-    license = licenses.mit;
++    license = licenses.bsd3;
+     maintainers = with maintainers; [ Zimmi48 ];
+   };
+ }
