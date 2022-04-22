@@ -1,77 +1,122 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "volisoft" <volisoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: github-runner impure environment
-Date: Fri, 22 Apr 2022 15:30:15 +0000
-Message-ID: <169812@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot: nixos-rebuild switch fails with non-zero exit status
+Date: Fri, 22 Apr 2022 15:33:43 +0000
+Message-ID: <169693.c1106630597@nixpkgs.nixlore.dev>
+In-Reply-To: <169693@nixpkgs.nixlore.dev>
+References: <169693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169812
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169693#issuecomment-1106630597
+X-GitHub-Login: volisoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-our `github-runner` package is failing some very basic tasks because `LD_LIBRARY_PATH` is injected into the environment
+May be a permission setup. It does work with sudo. However, I run `switch` command with sudo as well, but it still fails.
+Here's there `bootctl` commands output with sudo:
+ ```console
+[user@system:~]$ sudo bootctl status --no-variables
+System:
+     Firmware: UEFI 2.70 (EDK II 1.00)
+  Secure Boot: disabled
+   Setup Mode: user
+ TPM2 Support: no
+ Boot into FW: supported
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+Current Boot Loader:
+      Product: systemd-boot 249.7
+     Features: ✓ Boot counting
+               ✓ Menu timeout control
+               ✓ One-shot menu timeout control
+               ✓ Default entry control
+               ✓ One-shot entry control
+               ✓ Support for XBOOTLDR partition
+               ✓ Support for passing random seed to OS
+               ✓ Boot loader sets ESP information
+          ESP: /dev/disk/by-partuuid/bdd476a4-8770-4e2f-8ec3-913e47fdf753
+         File: └─/EFI/systemd/systemd-bootaa64.efi
 
-1. deploy `github-runner` on NixOS
-```nix
-{
-  services.github-runner.enable = true;
-  services.github-runner.url = "https://github.com/ORG_NAME";
-  services.github-runner.tokenFile = config.sops.secrets."github-runner/token".path;
-  services.github-runner.extraPackages = with pkgs; [ config.virtualisation.docker.package ];
+Random Seed:
+ Passed to OS: no
+ System Token: not set
+       Exists: yes
 
-  virtualisation.docker.enable = true;
+Available Boot Loaders on ESP:
+          ESP: /boot (/dev/disk/by-partuuid/bdd476a4-8770-4e2f-8ec3-913e47fdf753)
+         File: └─/EFI/systemd/systemd-bootaa64.efi (systemd-boot 249.7)
+         File: └─/EFI/BOOT/BOOTAA64.EFI (systemd-boot 249.7)
 
-  systemd.services.github-runner.serviceConfig.SupplementaryGroups = [ "docker" ];
-}
+Boot Loaders Listed in EFI Variables:
+        Title: Linux Boot Manager
+           ID: 0x0004
+       Status: active, boot-order
+    Partition: /dev/disk/by-partuuid/bdd476a4-8770-4e2f-8ec3-913e47fdf753
+         File: └─/EFI/systemd/systemd-bootaa64.efi
+
+Boot Loader Entries:
+        $BOOT: /boot (/dev/disk/by-partuuid/bdd476a4-8770-4e2f-8ec3-913e47fdf753)
+
+Default Boot Loader Entry:
+        title: NixOS (Generation 54 NixOS 22.05.20220109.8928525, Linux Kernel 5.15.13, Built on 2022-04-22)
+           id: nixos-generation-54.conf
+       source: /boot/loader/entries/nixos-generation-54.conf
+      version: Generation 54 NixOS 22.05.20220109.8928525, Linux Kernel 5.15.13, Built on 2022-04-22
+   machine-id: a1d2389f6ae3486fa5dac1d639e62d29
+        linux: /efi/nixos/zrqzpn9q5m45ah0i6psd2g79hsh0q431-linux-5.15.13-Image.efi
+       initrd: /efi/nixos/zr53q3rzfc92gv2afz58rwfjvrdj993v-initrd-linux-5.15.13-initrd.efi
+      options: init=/nix/store/8ama4mxlvbjrirkxiz1q0qm8karj4iz5-nixos-system-devbox-22.05.20220109.8928525/init console=tty0 loglevel=4
+
+
+[user@system:~]$ sudo bootctl --path /boot status; echo $?
+System:
+     Firmware: UEFI 2.70 (EDK II 1.00)
+  Secure Boot: disabled
+   Setup Mode: user
+ TPM2 Support: no
+ Boot into FW: supported
+
+Current Boot Loader:
+      Product: systemd-boot 249.7
+     Features: ✓ Boot counting
+               ✓ Menu timeout control
+               ✓ One-shot menu timeout control
+               ✓ Default entry control
+               ✓ One-shot entry control
+               ✓ Support for XBOOTLDR partition
+               ✓ Support for passing random seed to OS
+               ✓ Boot loader sets ESP information
+          ESP: /dev/disk/by-partuuid/bdd476a4-8770-4e2f-8ec3-913e47fdf753
+         File: └─/EFI/systemd/systemd-bootaa64.efi
+
+Random Seed:
+ Passed to OS: no
+ System Token: not set
+       Exists: yes
+
+Available Boot Loaders on ESP:
+          ESP: /boot (/dev/disk/by-partuuid/bdd476a4-8770-4e2f-8ec3-913e47fdf753)
+         File: └─/EFI/systemd/systemd-bootaa64.efi (systemd-boot 249.7)
+         File: └─/EFI/BOOT/BOOTAA64.EFI (systemd-boot 249.7)
+
+Boot Loaders Listed in EFI Variables:
+        Title: Linux Boot Manager
+           ID: 0x0004
+       Status: active, boot-order
+    Partition: /dev/disk/by-partuuid/bdd476a4-8770-4e2f-8ec3-913e47fdf753
+         File: └─/EFI/systemd/systemd-bootaa64.efi
+
+Boot Loader Entries:
+        $BOOT: /boot (/dev/disk/by-partuuid/bdd476a4-8770-4e2f-8ec3-913e47fdf753)
+
+Default Boot Loader Entry:
+        title: NixOS (Generation 54 NixOS 22.05.20220109.8928525, Linux Kernel 5.15.13, Built on 2022-04-22)
+           id: nixos-generation-54.conf
+       source: /boot/loader/entries/nixos-generation-54.conf
+      version: Generation 54 NixOS 22.05.20220109.8928525, Linux Kernel 5.15.13, Built on 2022-04-22
+   machine-id: a1d2389f6ae3486fa5dac1d639e62d29
+        linux: /efi/nixos/zrqzpn9q5m45ah0i6psd2g79hsh0q431-linux-5.15.13-Image.efi
+       initrd: /efi/nixos/zr53q3rzfc92gv2afz58rwfjvrdj993v-initrd-linux-5.15.13-initrd.efi
+      options: init=/nix/store/8ama4mxlvbjrirkxiz1q0qm8karj4iz5-nixos-system-devbox-22.05.20220109.8928525/init console=tty0 loglevel=4
+0
+
 ```
-2. add this to your repo under `.github/workflows/self-hosted-runner-bug.yml`:
-```yaml
-name: "LD_LIBRARY_PATH issue with github-runner package"
-on: [push, pull_request]
-jobs:
-  cargo-version:
-    runs-on: self-hosted
-    steps:
-    - name: demonstrate cargo failing because of mismatched libc version
-      run: nix run nixpkgs#cargo -- --version
-```
-3. push to your repo and watch the failure
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-i don't want `LD_LIBRARY_PATH` from our `github-runner` package pushed down to the execution environment
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-![Screenshot_20220422_112250](https://user-images.githubusercontent.com/7755101/164745065-8f1fc144-eb21-46af-9480-9692a1d422f9.png)
-
-### Additional context
-Add any other context about the problem here.
-
-https://github.com/NixOS/nixpkgs/blob/41929bd53f24b0758ffc33f70d3bd1ef109e4f6c/pkgs/development/tools/continuous-integration/github-runner/default.nix#L275-L279
-
-i'm fairly certain the use of `makeWrapper` and `LD_LIBRARY_PATH` is the problem here, specifically `cargo` specifies `curl` as a `buildInput` in its derivation, but `github-runner` pushes a `LD_LIBRARY_PATH` with a different `curl` into all execution environments
-
-shouldn't we be pushing `patchelf` instead of `makeWrapper` for [these lines](https://github.com/NixOS/nixpkgs/blob/41929bd53f24b0758ffc33f70d3bd1ef109e4f6c/pkgs/development/tools/continuous-integration/github-runner/default.nix#L285-L291)?
-
-### Notify maintainers
-
-ping @veehaitch @newAM
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-version of nix used on the machine running `github-runner`: 491ad20776074706da6befe0cb8334f2df23fc00
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/169812
