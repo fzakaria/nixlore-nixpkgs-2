@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ammonite: 2.5.2 -> 2.5.3
-Date: Fri, 22 Apr 2022 13:46:36 +0000
-Message-ID: <168845.merged.1650635196@nixpkgs.nixlore.dev>
-In-Reply-To: <168845@nixpkgs.nixlore.dev>
-References: <168845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kabeljau: init at 1.0.1
+Date: Fri, 22 Apr 2022 13:52:08 +0000
+Message-ID: <168930.c1106538239@nixpkgs.nixlore.dev>
+In-Reply-To: <168930@nixpkgs.nixlore.dev>
+References: <168930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168845
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168930#issuecomment-1106538239
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e94105fde8106c8ff65ec89a7800f8476dcd3993.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/492
