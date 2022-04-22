@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ejson2env: 2.0.4 -> 2.0.5
-Date: Fri, 22 Apr 2022 13:24:56 +0000
-Message-ID: <169788.patch.bf27f751bab6@nixpkgs.nixlore.dev>
-In-Reply-To: <169788@nixpkgs.nixlore.dev>
-References: <169788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd-autopilot: 0.3.2 -> 0.3.5
+Date: Fri, 22 Apr 2022 13:25:04 +0000
+Message-ID: <169696.merged.1650633904@nixpkgs.nixlore.dev>
+In-Reply-To: <169696@nixpkgs.nixlore.dev>
+References: <169696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169788/commits/bf27f751bab6d4bd1465e307f899fdcefa13e480
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169696
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/ejson2env/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/admin/ejson2env/default.nix b/pkgs/tools/admin/ejson2env/default.nix
-index 9cc65b4944ee..e7ac6d7426da 100644
---- a/pkgs/tools/admin/ejson2env/default.nix
-+++ b/pkgs/tools/admin/ejson2env/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "ejson2env";
--  version = "2.0.4";
-+  version = "2.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "Shopify";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Oc0fWihOUafYN5t9SxHxaYJEv5e46CCDNe4xo+Dcjrs=";
-+    sha256 = "sha256-HcUmFajbOUZ0T5Th6OA9WBtfTz646qLbXx8NVeJsVng=";
-   };
- 
--  vendorSha256 = "sha256-BY45WirK9AVhvFGB5uqI4dLxzO2WuNNhhJbQ6nsRXao=";
-+  vendorSha256 = "sha256-agWcD8vFNde1SCdkRovMNPf+1KODxV8wW1mXvE0w/CI=";
- 
-   ldflags = [
-     "-X main.version=${version}"
+Merged into master as 364370766e1e1dc9a03b8d8154603f321f7cc381.
