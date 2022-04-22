@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umoria: init at 5.7.15
-Date: Fri, 22 Apr 2022 02:03:15 +0000
-Message-ID: <169120.rc855711874@nixpkgs.nixlore.dev>
-In-Reply-To: <169120.rc855201953@nixpkgs.nixlore.dev>
-References: <169120@nixpkgs.nixlore.dev> <169120.rc855201953@nixpkgs.nixlore.dev>
+Subject: Re: RISC-V linux cross compilation failing since staging-next merge
+Date: Fri, 22 Apr 2022 02:28:20 +0000
+Message-ID: <169278.c1105940725@nixpkgs.nixlore.dev>
+In-Reply-To: <169278@nixpkgs.nixlore.dev>
+References: <169278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169120#discussion_r855711874
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169278#issuecomment-1105940725
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/umoria/default.nix b/pkgs/games/umoria/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +      by Robert Alan Koeneke, with its first public release in 1983.
-> +      The game was originally developed using VMS Pascal before being ported to the C
-> +      language by James E. Wilson in 1988, and released a Umoria.
-> +    '';
-> +    platforms = platforms.unix;
-> +    maintainers = [ maintainers.aciceri ];
-> +    license = licenses.gpl3Plus;
-> +  };
-
-You can read the messages OfBorg emits. They are useful for debugging sometimes.
+Maybe it's a chance to bump the default stdenv for riscv64-linux to gcc11? I'd like to test if it works out.
