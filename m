@@ -1,45 +1,99 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] prosody: 0.11.13 -> 0.12.0
-Date: Fri, 22 Apr 2022 14:25:29 +0000
-Message-ID: <169802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] luaPackages.luaunbound: init at 1.0.0-1
+Date: Fri, 22 Apr 2022 14:25:30 +0000
+Message-ID: <169802.patch.811f95f000d9@nixpkgs.nixlore.dev>
+In-Reply-To: <169802@nixpkgs.nixlore.dev>
+References: <169802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169802/commits/811f95f000d9610bd85cca1cf78ae9a069464d87
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's been quite a journey...
+Required for Prosody 0.12.0.
 
-Prosody 0.12 requires luaunbound, we package it on https://github.com/NixOS/nixpkgs/commit/811f95f000d9610bd85cca1cf78ae9a069464d87. See commit message for more details.  Cc @teto, you seem to be the one maintaining most of this packageset. 
+I first tried to run the bare
+./maintainers/scripts/update-luarocks-packages, however it did break a
+fair share of Lua packages.
 
-The last Slixmpp bump revealed a upstream bug. Fixing it on https://github.com/NixOS/nixpkgs/commit/0e630462da8c2e83b6d04eb935353d1e34549c32 to unbreak the prosody test. See commit message for more details. Cc @fabaff, you seem to be relying on slixmpp as well.
+In the end, I:
 
-We finally update prosody on https://github.com/NixOS/nixpkgs/commit/2585ca317fa51a0005b04cac01f70b1f68f71674. We remove the recently introduced wrappers in the process. I don't really get why they aren't necessary anymore. Cc @arcnmx
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+1. Added the luaunbound entry to luarocks-packages.csv
+2. Run the update-luprocks-packages.
+3. Cherry picked the luaunbound entry
+4. Reverted the rest of lua-modules/generated-packages.nix to what we
+   currently have in Nixpkgs.
+5. Injected the native unbound library via the lua-modules overrides.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169802
-base-commit: a585b1c70900a1ecf0a782eb0f6f09d405e5e6e3
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 25 +++++++++++++++++++
+ pkgs/development/lua-modules/overrides.nix    |  6 +++++
+ 3 files changed, 32 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index bdda8020a3da..2d903430520b 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -64,6 +64,7 @@ luasocket,,,,,,
+ luasql-sqlite3,,,,,,vyp
+ luassert,,,,,,
+ luasystem,,,,,,
++luaunbound,,,,,
+ luautf8,,,,,,pstn
+ luazip,,,,,,
+ lua-yajl,,,,,,pstn
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 4269d7eb0d7e..75c4426732d0 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -1944,6 +1944,31 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++luaunbound = callPackage({ buildLuarocksPackage, luaOlder, luaAtLeast
++, fetchurl, lua
++}:
++buildLuarocksPackage {
++  pname = "luaunbound";
++  version = "1.0.0-1";
++  knownRockspec = (fetchurl {
++    url    = "https://luarocks.org/luaunbound-1.0.0-1.rockspec";
++    sha256 = "1zlkibdwrj5p97nhs33cz8xx0323z3kiq5x7v0h3i7v6j0h8ppvn";
++  }).outPath;
++  src = fetchurl {
++    url    = "https://code.zash.se/dl/luaunbound/luaunbound-1.0.0.tar.gz";
++    sha256 = "1lsh0ylp5xskygxl5qdv6mhkm1x8xp0vfd5prk5hxkr19jk5mr3d";
++  };
++
++  disabled = with lua; (luaOlder "5.1") || (luaAtLeast "5.5");
++  propagatedBuildInputs = [ lua ];
++
++  meta = {
++    homepage = "https://www.zash.se/luaunbound.html";
++    description = "A binding to libunbound";
++    license.fullName = "MIT";
++  };
++}) {};
++
+ luautf8 = callPackage({ buildLuarocksPackage, luaOlder, luaAtLeast
+ , fetchurl, lua
+ }:
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index b659bd9382ad..b2d239774c73 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -257,6 +257,12 @@ with prev;
+     ];
+   });
+ 
++  luaunbound = prev.lib.overrideLuarocks prev.luaunbound(drv: {
++    externalDeps = [
++      { name = "libunbound"; dep = pkgs.unbound; }
++    ];
++  });
++
+   luuid = (prev.lib.overrideLuarocks prev.luuid (drv: {
+     externalDeps = [
+       { name = "LIBUUID"; dep = pkgs.libuuid; }
