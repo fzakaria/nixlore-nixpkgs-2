@@ -1,40 +1,49 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.qiskit: 0.36.0 -> 0.36.1
-Date: Fri, 22 Apr 2022 12:23:33 +0000
-Message-ID: <169773.patch.157133efdb3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.qiskit-terra: 0.20.0 -> 0.20.1
+Date: Fri, 22 Apr 2022 12:23:34 +0000
+Message-ID: <169773.patch.0de6bffc101d@nixpkgs.nixlore.dev>
 In-Reply-To: <169773@nixpkgs.nixlore.dev>
 References: <169773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169773/commits/157133efdb3f545c865dcc4c5c6410c43705352c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169773/commits/0de6bffc101d96ee02031e5ea20bbe42dcd242ec
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qiskit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/qiskit-terra/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
-index 74d227e22e90..b3c15b1b3855 100644
---- a/pkgs/development/python-modules/qiskit/default.nix
-+++ b/pkgs/development/python-modules/qiskit/default.nix
-@@ -28,7 +28,7 @@ in
+diff --git a/pkgs/development/python-modules/qiskit-terra/default.nix b/pkgs/development/python-modules/qiskit-terra/default.nix
+index 8289e3e24ec2..ca71de5dbbd6 100644
+--- a/pkgs/development/python-modules/qiskit-terra/default.nix
++++ b/pkgs/development/python-modules/qiskit-terra/default.nix
+@@ -55,7 +55,7 @@ in
+ 
  buildPythonPackage rec {
-   pname = "qiskit";
-   # NOTE: This version denotes a specific set of subpackages. See https://qiskit.org/documentation/release_notes.html#version-history
--  version = "0.36.0";
-+  version = "0.36.1";
+   pname = "qiskit-terra";
+-  version = "0.20.0";
++  version = "0.20.1";
  
-   disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.7";
  
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "Qiskit";
-     repo = "qiskit";
+@@ -63,7 +63,7 @@ buildPythonPackage rec {
+     owner = "qiskit";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-zTdvROru56/HNpoHKSVe3pQZeDSMFmaTCUAr1FOaE5A=";
-+    sha256 = "sha256-cprFWWvYgfoJXvK0Xoi67BwOXQfz7XeHT/JbfErqblk=";
+-    sha256 = "sha256-/t87IgazpJlfd8NT2Pkn5b6/Ut104DcJEFCubQ/bBiw=";
++    sha256 = "sha256-spKLPUlUXBmnIo/rnBPUFf72Vxd53xFhh409KzytpkI=";
+   };
+ 
+   nativeBuildInputs = [ setuptools-rust ] ++ (with rustPlatform; [ rust.rustc rust.cargo cargoSetupHook ]);
+@@ -71,7 +71,7 @@ buildPythonPackage rec {
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    sha256 = "sha256-tNiBXn32g1PTuTmKNXSac+4PLSc1Ao9n+oAMfvVYR30=";
++    sha256 = "sha256-KNx7c5Jc1AWIpldMQ1AcWYuMb4W+yLY/cgB87hzPuVY=";
    };
  
    propagatedBuildInputs = [
