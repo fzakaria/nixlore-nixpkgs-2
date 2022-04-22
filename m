@@ -1,37 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.policyuniverse: 1.5.0.20220420 -> 1.5.0.20220421
-Date: Fri, 22 Apr 2022 10:23:48 +0000
-Message-ID: <169758.patch.1d7c4641170b@nixpkgs.nixlore.dev>
-In-Reply-To: <169758@nixpkgs.nixlore.dev>
-References: <169758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Enable oomd
+Date: Fri, 22 Apr 2022 10:23:59 +0000
+Message-ID: <169613.c1106343352@nixpkgs.nixlore.dev>
+In-Reply-To: <169613@nixpkgs.nixlore.dev>
+References: <169613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169758/commits/1d7c4641170b92bded78ce13f71c89dbd0f9ce38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169613#issuecomment-1106343352
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/policyuniverse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@QuantMint that's why it's not enabled on the root slice.
+As far as I understand the documentation, only units in cgroups that are configured to use oomd will be killed.
+Since enabling oomd for -.slice is opt-in, the module doesn't really do anything until a slice/service is configured to be killed.
 
-diff --git a/pkgs/development/python-modules/policyuniverse/default.nix b/pkgs/development/python-modules/policyuniverse/default.nix
-index 9b03c3581bdf..39f3be83ca2d 100644
---- a/pkgs/development/python-modules/policyuniverse/default.nix
-+++ b/pkgs/development/python-modules/policyuniverse/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "policyuniverse";
--  version = "1.5.0.20220420";
-+  version = "1.5.0.20220421";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-HWyzwvsn3ikL5cbEPljMHShF2vQEOSP6umk08UZgQsI=";
-+    sha256 = "sha256-1rY77cIxqVcde+AYE6qfRgZzB8vb3yiQ3Bj+P0o1zFM=";
-   };
- 
-   # Tests are not shipped and there are no GitHub tags
+Please correct me if I'm wrong.
+
+**Edit**: That's also why I added the option for system.slice. I think that is a less intrusive way for users to experiment with it.
