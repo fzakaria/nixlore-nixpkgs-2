@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "whiteley" <whiteley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/nar-serve: Fix after nix version bump
-Date: Fri, 22 Apr 2022 18:02:55 +0000
-Message-ID: <166117.merged.1650650575@nixpkgs.nixlore.dev>
-In-Reply-To: <166117@nixpkgs.nixlore.dev>
-References: <166117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] zoom.us: darwin support
+Date: Fri, 22 Apr 2022 19:29:08 +0000
+Message-ID: <166428.c1106797928@nixpkgs.nixlore.dev>
+In-Reply-To: <166428@nixpkgs.nixlore.dev>
+References: <166428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166117
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166428#issuecomment-1106797928
+X-GitHub-Login: whiteley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f9af33e1f6dac8acf42b4b40da26d8594941ae1.
+@doronbehar that PR seems stalled for some issues, still think it's best to hold off on this? Thanks!
