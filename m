@@ -1,27 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patchSourcetimePath(Bash|Csh|Fish|Posix): init; root: fix thisroot.* setxrd.*
-Date: Fri, 22 Apr 2022 21:59:36 +0000
-Message-ID: <169579.rc856597579@nixpkgs.nixlore.dev>
-In-Reply-To: <169579.rc856571492@nixpkgs.nixlore.dev>
-References: <169579@nixpkgs.nixlore.dev> <169579.rc856571492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxysql: fix build
+Date: Fri, 22 Apr 2022 22:01:12 +0000
+Message-ID: <169832.c1106922464@nixpkgs.nixlore.dev>
+In-Reply-To: <169832@nixpkgs.nixlore.dev>
+References: <169832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169579#discussion_r856597579
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169832#issuecomment-1106922464
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
-> @@ -178,6 +195,54 @@ stdenv.mkDerivation rec {
-> [...]
-> +      done
-> +    }
-> +    patchCommandInplace "$out/bin/thisroot.sh" \
-> +      "grep" "${gnugrep}/bin/grep" \
-> +      "manpath" "${man}/bin/manpath" \
-> +      "man" "${man}/bin/man" \
-> +      "ps" "${procps}/bin/ps" \
-> +      "sed" "${gnused}/bin/sed"
+Well, this break the build on aarch64, because of #108305 (and #167726 not working).
 
-That is why you substitute "manpath" first?
+So… `stdenv = if stdenv.targetPlatform.isx86_64 then gcc10Stdenv else stdenv`?
