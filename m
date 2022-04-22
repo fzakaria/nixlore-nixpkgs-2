@@ -1,41 +1,98 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Congee" <congeec@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python310Packages.tpm2-pytss:_fix_build,_cleanup,_p?= =?utf-8?q?repare_executing_t=E2=80=A6?=
-Date: Fri, 22 Apr 2022 02:11:37 +0000
-Message-ID: <169672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.tpm2-pytss: fix build, cleanup, prepare executing tests
+Date: Fri, 22 Apr 2022 02:11:38 +0000
+Message-ID: <169672.patch.4b103773f7f9@nixpkgs.nixlore.dev>
+In-Reply-To: <169672@nixpkgs.nixlore.dev>
+References: <169672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169672/commits/4b103773f7f9ba8bdbe07b746e845a26832f04c5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…ests
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169672
-base-commit: a869b1863c7d3913a85dbee89c67c74f229dfde3
+ .../python-modules/tpm2-pytss/default.nix     | 55 +++++++++++++------
+ 1 file changed, 38 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
+index 77f778b00102..e003d075a158 100644
+--- a/pkgs/development/python-modules/tpm2-pytss/default.nix
++++ b/pkgs/development/python-modules/tpm2-pytss/default.nix
+@@ -1,37 +1,58 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonOlder
+-, pkg-config, swig
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, asn1crypto
++, cffi
++, cryptography
++, ibm-sw-tpm2
++, pkg-config
++, pkgconfig
++, pycparser
++, pytestCheckHook
++, python
++, setuptools-scm
+ , tpm2-tss
+-, cryptography, ibm-sw-tpm2
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tpm2-pytss";
+-
+-  # Last version on github is 0.2.4, but it looks
+-  # like a mistake (it's missing commits from 0.1.9)
+   version = "1.1.0";
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "sha256-O0d1b99/V8b3embg8veerTrJGSVb/prlPVb7qSHErdQ=";
+   };
+-  postPatch = ''
+-    substituteInPlace tpm2_pytss/config.py --replace \
+-      'SYSCONFDIR = CONFIG.get("sysconfdir", "/etc")' \
+-      'SYSCONFDIR = "${tpm2-tss}/etc"'
+-  '';
+ 
+-  nativeBuildInputs = [ pkg-config swig ];
+-  # The TCTI is dynamically loaded from tpm2-tss, we have to provide the library to the end-user
+-  propagatedBuildInputs = [ tpm2-tss ];
++  nativeBuildInputs = [
++    cffi
++    pkgconfig
++    # somehow propagating from pkgconfig does not work
++    pkg-config
++    setuptools-scm
++  ];
+ 
+-  checkInputs = [
++  buildInputs = [
++    tpm2-tss
++  ];
++
++  propagatedBuildInputs = [
++    cffi
++    asn1crypto
+     cryptography
+-    # provide tpm_server used as simulator for the tests
++  ];
++
++  # https://github.com/tpm2-software/tpm2-pytss/issues/341
++  doCheck = false;
++
++  checkInputs = [
+     ibm-sw-tpm2
++    pytestCheckHook
+   ];
+ 
++  pythonImportsCheck = [ "tpm2_pytss" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/tpm2-software/tpm2-pytss";
+     description = "TPM2 TSS Python bindings for Enhanced System API (ESYS)";
