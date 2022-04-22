@@ -1,13 +1,13 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fcitx5-rime: support custom data dir from environment variable for nixos and nix specially
-Date: Thu, 21 Apr 2022 18:03:31 +0000
-Message-ID: <167032.rc855453847@nixpkgs.nixlore.dev>
+Date: Fri, 22 Apr 2022 00:29:06 +0000
+Message-ID: <167032.rc855682606@nixpkgs.nixlore.dev>
 In-Reply-To: <167032.rc855379114@nixpkgs.nixlore.dev>
 References: <167032@nixpkgs.nixlore.dev> <167032.rc855379114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167032#discussion_r855453847
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167032#discussion_r855682606
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++    const char *sharedDataDir = getenv("NIX_RIME_DATA_DIR");
 > ++    if (!sharedDataDir) {
 
-It only supports a single directory. We will have to modify librime if we want support for multiple directories.
+The librime only supports for one dictory during built time. This patch is make that dictory working in runtime for fcitx5-rime. If we want suuport for multiple directories, we have to patch librime instead of this and the work may be huge.
