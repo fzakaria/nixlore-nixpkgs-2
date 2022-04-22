@@ -1,12 +1,12 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: Fixup most filesystem tasks
-Date: Fri, 22 Apr 2022 19:32:33 +0000
-Message-ID: <169047.rc856515974@nixpkgs.nixlore.dev>
+Date: Fri, 22 Apr 2022 19:41:16 +0000
+Message-ID: <169047.rc856521842@nixpkgs.nixlore.dev>
 In-Reply-To: <169047.rc851778948@nixpkgs.nixlore.dev>
 References: <169047@nixpkgs.nixlore.dev> <169047.rc851778948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169047#discussion_r856515974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169047#discussion_r856521842
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,6 @@ Content-Transfer-Encoding: 8bit
 >  {
 > +  options.boot.initrd.services.bcache.enable = (lib.mkEnableOption "bcache support in the initrd") // {
 
-I'm fine with landing this IFF we open a tracking issue on what defaults have changed.
+@ElvishJerricco https://github.com/NixOS/nixpkgs/projects/51#card-81007928
 
-Then we can refer and decide what to do before making the options visible.
+Is this sufficient for you, for now?
