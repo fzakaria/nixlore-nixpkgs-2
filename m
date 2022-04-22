@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapserver: don't open ports by default
-Date: Thu, 21 Apr 2022 17:40:20 +0000
-Message-ID: <155424.merged.1650562820@nixpkgs.nixlore.dev>
-In-Reply-To: <155424@nixpkgs.nixlore.dev>
-References: <155424@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 110: mruby-3.0.0: 3 advisories [9.8]
+Date: Fri, 22 Apr 2022 20:51:28 +0000
+Message-ID: <155337.c1106850714@nixpkgs.nixlore.dev>
+In-Reply-To: <155337@nixpkgs.nixlore.dev>
+References: <155337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155424
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155337#issuecomment-1106850714
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9309f43b3f1c038140662e6a80bfb190547c7b4.
+ - CVE-2022-0080: 3.0.0 **vulnerable**. Tested personally.
+ - CVE-2021-4110: 3.0.0 **vulnerable**. Tested personally.
+ - CVE-2021-4188: 3.0.0 not vulnerable, despite the misleading issue description. Version with issue is 6de0fcb which didn't have an updated internal version string. Tested personally.
