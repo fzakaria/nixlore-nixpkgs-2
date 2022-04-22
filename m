@@ -1,23 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: init at 31.0.0p1
-Date: Fri, 22 Apr 2022 07:37:28 +0000
-Message-ID: <124992.rc855856418@nixpkgs.nixlore.dev>
-In-Reply-To: <124992.patch.c57b309d32d7@nixpkgs.nixlore.dev>
-References: <124992@nixpkgs.nixlore.dev> <124992.patch.c57b309d32d7@nixpkgs.nixlore.dev>
+Subject: Re: UE5 (Unreal Engine 5 Game Engine)
+Date: Fri, 22 Apr 2022 11:54:34 +0000
+Message-ID: <124963.c1106439936@nixpkgs.nixlore.dev>
+In-Reply-To: <124963@nixpkgs.nixlore.dev>
+References: <124963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124992#discussion_r855856418
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124963#issuecomment-1106439936
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1039,6 +1039,10 @@ in
->  
->    analog = callPackage ../tools/admin/analog {};
->  
-> +  android-tools = lowPrio (callPackage ../tools/misc/android-tools {
-> +    stdenv = if stdenv.targetPlatform.isAarch64 then gcc10Stdenv else stdenv;
-
-Why is this needed?
+I poked around under his github account and found https://github.com/juliosueiras-nix/nix-ue5.  It just has one commit from 2021-06-23, but might be something of a starting point.
