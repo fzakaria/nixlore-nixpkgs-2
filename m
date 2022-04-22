@@ -1,63 +1,63 @@
 From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages/treelog: init at 1.0
-Date: Fri, 22 Apr 2022 07:08:28 +0000
-Message-ID: <169716.patch.a5d2d7d4e8a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages/stringly: init at 1.0b2
+Date: Fri, 22 Apr 2022 07:08:29 +0000
+Message-ID: <169716.patch.47def8d3f074@nixpkgs.nixlore.dev>
 In-Reply-To: <169716@nixpkgs.nixlore.dev>
 References: <169716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169716/commits/a5d2d7d4e8a3504e3ab09827b3a3a98d37e936ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169716/commits/47def8d3f074308bc38bcbf74edd4b176f519b7d
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/treelog/default.nix        | 24 +++++++++++++++++++
+ .../python-modules/stringly/default.nix       | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/treelog/default.nix
+ create mode 100644 pkgs/development/python-modules/stringly/default.nix
 
-diff --git a/pkgs/development/python-modules/treelog/default.nix b/pkgs/development/python-modules/treelog/default.nix
+diff --git a/pkgs/development/python-modules/stringly/default.nix b/pkgs/development/python-modules/stringly/default.nix
 new file mode 100644
-index 000000000000..5edf1502cb35
+index 000000000000..90e36426d0bb
 --- /dev/null
-+++ b/pkgs/development/python-modules/treelog/default.nix
++++ b/pkgs/development/python-modules/stringly/default.nix
 @@ -0,0 +1,24 @@
 +{ lib , buildPythonPackage , fetchPypi, typing-extensions }:
 +
 +buildPythonPackage rec {
-+  pname = "treelog";
-+  version = "1.0";
++  pname = "stringly";
++  version = "1.0b2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256:0hnivz4p4llky6djxgcsr9r3j4vr46mkjvp0ksybhpx0fsnhdi81";
++    sha256 = "sha256:09fi9dgf27v4qi0mwwms7hpwim9qpyalckd66p7nlmfp6c8bzppq";
 +  };
 +
-+  pythonImportsCheck = [ "treelog" ];
++  pythonImportsCheck = [ "stringly" ];
 +
 +  propagatedBuildInputs = [
 +    typing-extensions
 +  ];
 +
 +  meta = with lib; {
-+    description = "Logging framework that organizes messages in a tree structure";
-+    homepage = "https://github.com/evalf/treelog";
++    description = "Stringly: Human Readable Object Serialization";
++    homepage = "https://github.com/evalf/stringly";
 +    license = licenses.mit;
 +    maintainers = [ lib.maintainers.Scriptkiddi ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ed2d95217e4..1d1fa1011ca0 100644
+index 1d1fa1011ca0..344c761023a9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10254,6 +10254,8 @@ in {
+@@ -9786,6 +9786,8 @@ in {
  
-   transmissionrpc = callPackage ../development/python-modules/transmissionrpc { };
+   stringcase = callPackage ../development/python-modules/stringcase { };
  
-+  treelog = callPackage ../development/python-modules/treelog { };
++  stringly = callPackage ../development/python-modules/stringly { };
 +
-   treeo = callPackage ../development/python-modules/treeo { };
+   stripe = callPackage ../development/python-modules/stripe { };
  
-   treex = callPackage ../development/python-modules/treex { };
+   striprtf = callPackage ../development/python-modules/striprtf { };
