@@ -1,28 +1,33 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mautrix-*: update
-Date: Fri, 22 Apr 2022 14:14:19 +0000
-Message-ID: <169536.r950155775@nixpkgs.nixlore.dev>
-In-Reply-To: <169536@nixpkgs.nixlore.dev>
-References: <169536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclear: 0.6.6 -> unstable-2022-04-20
+Date: Fri, 22 Apr 2022 14:14:42 +0000
+Message-ID: <169347.rc856275494@nixpkgs.nixlore.dev>
+In-Reply-To: <169347.patch.06d4e1cc56c2@nixpkgs.nixlore.dev>
+References: <169347@nixpkgs.nixlore.dev> <169347.patch.06d4e1cc56c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169536#pullrequestreview-950155775
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169347#discussion_r856275494
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/nuclear/default.nix b/pkgs/applications/audio/nuclear/default.nix
+> @@ -17,8 +19,11 @@ in appimageTools.wrapType2 {
+>      mv $out/bin/${name} $out/bin/${pname}
+>  
+>      install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+> +
+> +    # Adding --no-sandbox as a temporary fix https://github.com/NixOS/nixpkgs/pull/169347#issuecomment-1105507295
+>      substituteInPlace $out/share/applications/${pname}.desktop \
+> -      --replace 'Exec=AppRun' 'Exec=${pname}'
+> +      --replace 'Exec=AppRun' 'Exec=${pname} --no-sandbox'
 
-Result of `nixpkgs-review pr 169536` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This way the fix only applies to the desktop file, so launching the app from the terminal would still cause issues. You should use `wrapProgram` instead:
 
-  6 packages built:
+```suggestion
+      --replace 'Exec=AppRun' 'Exec=${pname}'
 
-- heisenbridge
-- mautrix-facebook
-- mautrix-signal
-- mautrix-telegram
-- python310Packages.mautrix
-- python39Packages.mautrix
-
-Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
+      # Temporary fix for https://github.com/nukeop/nuclear/issues/1268
+      wrapProgram $out/bin/nuclear --add-flags "--no-sandbox"
+```
