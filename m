@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch ronn to a maintained fork
-Date: Fri, 22 Apr 2022 06:29:20 +0000
-Message-ID: <168103.c1106057498@nixpkgs.nixlore.dev>
-In-Reply-To: <168103@nixpkgs.nixlore.dev>
-References: <168103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/strings: optimise hasInfix function
+Date: Fri, 22 Apr 2022 07:41:41 +0000
+Message-ID: <168175.c1106115547@nixpkgs.nixlore.dev>
+In-Reply-To: <168175@nixpkgs.nixlore.dev>
+References: <168175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168103#issuecomment-1106057498
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168175#issuecomment-1106115547
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/NixOS/nixpkgs/pull/169617.
+> * inconsistent regex behavior:
+
+since the regex input is (should be) fully escaped in this PR there shouldn't be any behavioural differences. might be worth checking that `escapeRegex` correctly handles all metacharacters though
