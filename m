@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "volisoft" <volisoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frotz: 2.53 -> 2.54
-Date: Fri, 22 Apr 2022 20:10:20 +0000
-Message-ID: <169849.patch.e082e9302f1c@nixpkgs.nixlore.dev>
-In-Reply-To: <169849@nixpkgs.nixlore.dev>
-References: <169849@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot: nixos-rebuild switch fails with non-zero exit status
+Date: Fri, 22 Apr 2022 20:13:10 +0000
+Message-ID: <169693.c1106825232@nixpkgs.nixlore.dev>
+In-Reply-To: <169693@nixpkgs.nixlore.dev>
+References: <169693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169849/commits/e082e9302f1c55d803a19dd3859a85718d288d7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169693#issuecomment-1106825232
+X-GitHub-Login: volisoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/frotz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/frotz/default.nix b/pkgs/games/frotz/default.nix
-index 9b5256fc1c72..822ecd3094bd 100644
---- a/pkgs/games/frotz/default.nix
-+++ b/pkgs/games/frotz/default.nix
-@@ -10,7 +10,7 @@
- , lib, stdenv }:
- 
- stdenv.mkDerivation rec {
--  version = "2.53";
-+  version = "2.54";
-   pname = "frotz";
- 
-   src = fetchFromGitLab {
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     owner = "DavidGriffith";
-     repo = "frotz";
-     rev = version;
--    sha256 = "sha256-xVC/iE71W/Wdy5aPGH9DtcVAHWCcg3HkEA3iDV6OYUo=";
-+    sha256 = "sha256-rBLe6mHkjWfDoY4xBKYTHm54lPtPbIeOLvagwc6wLTs=";
-   };
- 
-   nativeBuildInputs = [ which pkg-config ];
+Boot has only permissions for root. Though, this doesn't explain why switch to new configuration fails, since I'm running the command as sudo. There's something with the upgrade of systemd to 250.4. 
+```console
+$ sudo ls -la /boot
+total 32
+drwx------  5 root root 16384 Jan  1  1970 .
+drwxr-xr-x 20 root root  4096 Feb 15 23:13 ..
+drwx------  2 root root  4096 Dec 16 22:40 cc111dcf9f9f45ef855a4a7cda35ac7a
+drwx------  6 root root  4096 Dec 16 22:40 EFI
+drwx------  3 root root  4096 Apr 22 02:24 loader
+```
