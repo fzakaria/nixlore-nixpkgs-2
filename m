@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jamesdsp: add PulseAudio support
-Date: Thu, 21 Apr 2022 14:10:15 +0000
-Message-ID: <163170.merged.1650550215@nixpkgs.nixlore.dev>
-In-Reply-To: <163170@nixpkgs.nixlore.dev>
-References: <163170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init r53-ddns at 1.0.1
+Date: Fri, 22 Apr 2022 20:27:09 +0000
+Message-ID: <163220.c1106833756@nixpkgs.nixlore.dev>
+In-Reply-To: <163220@nixpkgs.nixlore.dev>
+References: <163220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163170
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163220#issuecomment-1106833756
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 496254f7c573140aadaafee87e6ba5163ecfaf37.
+Separate package and module into two commits
+- `r53-ddns: init at 1.0.1`
+- `nixos/r53-ddns: init`
