@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make-darwin-bundle: Use output bin
-Date: Fri, 22 Apr 2022 11:04:09 +0000
-Message-ID: <165111.merged.1650625449@nixpkgs.nixlore.dev>
-In-Reply-To: <165111@nixpkgs.nixlore.dev>
-References: <165111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
+Date: Fri, 22 Apr 2022 19:10:47 +0000
+Message-ID: <165484.rc856502733@nixpkgs.nixlore.dev>
+In-Reply-To: <165484.rc854373916@nixpkgs.nixlore.dev>
+References: <165484@nixpkgs.nixlore.dev> <165484.rc854373916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165111
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r856502733
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1468e8f52d5de4f35a5563ab6fac1b09613bb508.
+> diff --git a/pkgs/development/python-modules/pyrevolve/default.nix b/pkgs/development/python-modules/pyrevolve/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    sha256 = "sha256-5a4zvyf2vfz8aI6vFMI2vxekYrcUi/YuPFvZnUOx+Zs=";
+> +  };
+> +
+> +  nativeBuildInputs = [ versioneer cython ];
+> +  propagatedBuildInputs = [ contexttimer ];
+> +
+> +  checkInputs = [ pytest numpy ];
+> +  # Using approach bellow bcs the tests fail with the pythonCheckHook
+
+done!
