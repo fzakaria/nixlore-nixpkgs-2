@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-29 -> 7.1.0-30
-Date: Fri, 22 Apr 2022 03:29:35 +0000
-Message-ID: <169597.c1105967027@nixpkgs.nixlore.dev>
-In-Reply-To: <169597@nixpkgs.nixlore.dev>
-References: <169597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] patchSourcetimePath(Bash|Csh|Fish|Posix): init; root: fix thisroot.* setxrd.*
+Date: Fri, 22 Apr 2022 03:31:32 +0000
+Message-ID: <169579.c1105967911@nixpkgs.nixlore.dev>
+In-Reply-To: <169579@nixpkgs.nixlore.dev>
+References: <169579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169597#issuecomment-1105967027
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169579#issuecomment-1105967911
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+> May have to patch llvm with [root-project/root@a9c961c](https://github.com/root-project/root/commit/a9c961cf4613ff1f0ea50f188e4a4b0eb749b17d)
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-169597-to-release-21.11 origin/release-21.11
-cd .worktree/backport-169597-to-release-21.11
-git checkout -b backport-169597-to-release-21.11
-ancref=$(git merge-base fdfe3394b9a8c9b5ab78a42d8d7ba33803010da1 1200c1c3e080048b9e3d00422dbefeded54d4b3d)
-git cherry-pick -x $ancref..1200c1c3e080048b9e3d00422dbefeded54d4b3d
-```
+@veprbl Should the patch goes directly to the `llvm_9` package in Nixpkgs, or should we customize that LLVM to inject into the 'buildInputs' here?
