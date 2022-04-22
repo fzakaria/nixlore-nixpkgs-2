@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.pytorch: migrate to cudaPackages
-Date: Fri, 22 Apr 2022 23:25:04 +0000
-Message-ID: <168745.c1107034929@nixpkgs.nixlore.dev>
-In-Reply-To: <168745@nixpkgs.nixlore.dev>
-References: <168745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gnomeExtensions: improve update script
+Date: Fri, 22 Apr 2022 23:31:50 +0000
+Message-ID: <168981.c1107040796@nixpkgs.nixlore.dev>
+In-Reply-To: <168981@nixpkgs.nixlore.dev>
+References: <168981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168745#issuecomment-1107034929
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168981#issuecomment-1107040796
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cudatoolkit.cc
+> Would be nicer to have single improvement per commit but woman_shrugging
 
-Ah, much it's much easier: it's because of magma, and it's part of runtime closure too
+Thx for the inputs. I've split the changes into multiple commits.
