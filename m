@@ -1,19 +1,24 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mathematica: Could not initialize GLX
-Date: Fri, 22 Apr 2022 15:02:44 +0000
-Message-ID: <169630.c1106603223@nixpkgs.nixlore.dev>
-In-Reply-To: <169630@nixpkgs.nixlore.dev>
-References: <169630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.openssh: fix build
+Date: Fri, 22 Apr 2022 15:04:38 +0000
+Message-ID: <169795.rc856323794@nixpkgs.nixlore.dev>
+In-Reply-To: <169795.patch.3d558abf6b5a@nixpkgs.nixlore.dev>
+References: <169795@nixpkgs.nixlore.dev> <169795.patch.3d558abf6b5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169630#issuecomment-1106603223
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169795#discussion_r856323794
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > [#66755 (comment)](https://github.com/NixOS/nixpkgs/issues/66755#issuecomment-657305962)
-> 
-> `QT_XCB_GL_INTEGRATION=none` makes it work, but it used to work without it in the past(1-2months ago) using the exact same version of Mathematica. I am using sway, that might be important.
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -37,6 +37,8 @@ stdenv.mkDerivation rec {
+>    patches = [
+>      ./locale_archive.patch
+>  
+> +    ./fix-undeclared-maxhostnamelen.patch
 
-Could you provide a git hash of the nixpkgs repo from which you installed Mathematica? I can try that out here. Because I did not find `fc696dbcf8d` in my earlier attempt.
+Can we fetch this from alpine (https://git.alpinelinux.org/aports/plain/main/openssh/gss-serv.c.patch?id=a7509603971ce2f3282486a43bb773b1b522af83) instead of making our own copy?
+
+(Since it's a static file in Alpine's repo, we can use `fetchurl` instead of `fetchpatch`, so it doesn't matter if openssh is in the bootstrap chain of `fetchpatch` — I think it might be.)
