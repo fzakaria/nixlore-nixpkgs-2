@@ -1,15 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[21.11]_gnome.epiphany:_41.2_=E2=86=92_41.4?=
-Date: Fri, 22 Apr 2022 15:15:33 +0000
-Message-ID: <169701.merged.1650640533@nixpkgs.nixlore.dev>
-In-Reply-To: <169701@nixpkgs.nixlore.dev>
-References: <169701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rawtherapee: Fix glibc-2.34 malloc build error
+Date: Fri, 22 Apr 2022 15:15:58 +0000
+Message-ID: <169732.c1106615148@nixpkgs.nixlore.dev>
+In-Reply-To: <169732@nixpkgs.nixlore.dev>
+References: <169732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169701
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169732#issuecomment-1106615148
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 0df1622bd11db3b7d0f936454e6762b1128d415a.
+@jcumming
+1) Done (didn't fixup because that'll bother the upstream people, thanks Github, but I can if you want me to).
+2) It wouldn't be straightforward, since the upstream commit does not cleanly apply to 5.8, and I had to modify the patch (i.e. add the last two hunks by hand since those functions are gone from the dev branch).
