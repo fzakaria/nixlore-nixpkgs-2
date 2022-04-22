@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-outdated: 0.11.0 -> 0.11.1
-Date: Fri, 22 Apr 2022 07:34:16 +0000
-Message-ID: <169721.patch.c91368ef3d38@nixpkgs.nixlore.dev>
-In-Reply-To: <169721@nixpkgs.nixlore.dev>
-References: <169721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: 1.2.5 -> 1.2.6
+Date: Fri, 22 Apr 2022 07:36:04 +0000
+Message-ID: <169711.c1106111295@nixpkgs.nixlore.dev>
+In-Reply-To: <169711@nixpkgs.nixlore.dev>
+References: <169711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169721/commits/c91368ef3d38fb91610b71249bdb4792df215668
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169711#issuecomment-1106111295
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/cargo-outdated/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 169711` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/package-management/cargo-outdated/default.nix b/pkgs/tools/package-management/cargo-outdated/default.nix
-index a1f783a7fe48..2013f15d1e1a 100644
---- a/pkgs/tools/package-management/cargo-outdated/default.nix
-+++ b/pkgs/tools/package-management/cargo-outdated/default.nix
-@@ -11,14 +11,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-outdated";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-43PqIM61MXY35BSprRNPTMyVUEVD15sq4+6PHS/P2o0=";
-+    sha256 = "sha256-vEgYmtRAashBRsGDExewqaGsVYF7EJ4ky+cE/PMFW38=";
-   };
- 
--  cargoSha256 = "sha256-ue93L8pyjKR+bxNdltQcsHSPJ3Iz+4gpeskIhhR2/wI=";
-+  cargoSha256 = "sha256-xstcKIXQDk4ngwWSzMueO47U2oFRHAqvvjRnDXFsPE8=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+  1 package built:
+
+- btop
