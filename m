@@ -1,27 +1,17 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] unpack-bootstrap-tools.sh: use patchelf to undo nuke-refs and nothing else
-Date: Fri, 22 Apr 2022 07:37:37 +0000
-Message-ID: <161925.rc855856543@nixpkgs.nixlore.dev>
-In-Reply-To: <161925.rc851718248@nixpkgs.nixlore.dev>
-References: <161925@nixpkgs.nixlore.dev> <161925.rc851718248@nixpkgs.nixlore.dev>
+Date: Fri, 22 Apr 2022 07:38:37 +0000
+Message-ID: <161925.c1106113197@nixpkgs.nixlore.dev>
+In-Reply-To: <161925@nixpkgs.nixlore.dev>
+References: <161925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161925#discussion_r855856543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161925#issuecomment-1106113197
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
-> @@ -21,18 +21,29 @@ fi
-> [...]
->  
-> -for i in $out/lib/librt-*.so $out/lib/libpcre*; do
-> +for i in $out/lib/lib*.so*; do
->      if [ -L "$i" ]; then continue; fi
-> +    # do not --set-rpath libgcc_s.so.1, because doing so will
-> +    # contaminate stdenv with forbidden references to bootstrap-tools
-> +    if [ "x$i" == "x$out/lib/libgcc_s.so.1" ]; then continue; fi
-> +    # do not --set-rpath if the library had no RPATH in the first place
+I have significantly cleaned this up and rewritten the commit message to clarify the motivation (duplicated as the top comment in this PR).
 
-Incorporated in latest push.
+Note that there are two commits in this PR; the first commit is #169746 which needs to be included here in order to pass CI.  Only the second commit is specific to this PR.
