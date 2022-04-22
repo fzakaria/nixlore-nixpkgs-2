@@ -1,39 +1,62 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pur: 5.4.2 -> 6.1.0
-Date: Fri, 22 Apr 2022 22:24:00 +0000
-Message-ID: <169864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pur: 5.4.2 -> 6.1.0
+Date: Fri, 22 Apr 2022 22:24:01 +0000
+Message-ID: <169864.patch.0972fd249445@nixpkgs.nixlore.dev>
+In-Reply-To: <169864@nixpkgs.nixlore.dev>
+References: <169864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169864/commits/0972fd249445dfc7a8bd26726ee0885a144c01c5
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169864
-base-commit: 3c0f57e36ed0cf9947281e3b31f1bebb7ce5d4a1
+ pkgs/development/tools/pur/default.nix | 21 +++++----------------
+ 1 file changed, 5 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/tools/pur/default.nix b/pkgs/development/tools/pur/default.nix
+index 359f3519acd6..fc6a46cbc0a8 100644
+--- a/pkgs/development/tools/pur/default.nix
++++ b/pkgs/development/tools/pur/default.nix
+@@ -3,34 +3,23 @@
+ , fetchFromGitHub
+ }:
+ 
+-let
+-  py = python3.override {
+-    packageOverrides = self: super: {
+-      # newest version doesn't support click >8.0 https://github.com/alanhamlett/pip-update-requirements/issues/38
+-      # Use click 7
+-      click = self.callPackage ../../../development/python2-modules/click/default.nix { };
+-    };
+-  };
+-  inherit (py.pkgs) buildPythonApplication click pytestCheckHook;
+-in
+-
+-buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "pur";
+-  version = "5.4.2";
++  version = "6.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "alanhamlett";
+     repo = "pip-update-requirements";
+     rev = version;
+-    sha256 = "sha256-coJO9AYm0Qx0arMf/e+pZFG/VxK6bnxxXRgw7x7V2hY=";
++    hash = "sha256-EcyDEXDgjicCRThXC+co/PwTjAxkRXVG1++JZtsSjZo=";
+   };
+ 
+   propagatedBuildInputs = [
+-    click
++    python3.pkgs.click
+   ];
+ 
+   checkInputs = [
+-    pytestCheckHook
++    python3.pkgs.pytestCheckHook
+   ];
+ 
+   pythonImportsCheck = [ "pur" ];
