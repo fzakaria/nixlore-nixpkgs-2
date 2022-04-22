@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot run test with raw-strings-qq - GHC 8.10.7, nixpkgs unstable
-Date: Fri, 22 Apr 2022 12:36:15 +0000
-Message-ID: <169332.c1106471312@nixpkgs.nixlore.dev>
-In-Reply-To: <169332@nixpkgs.nixlore.dev>
-References: <169332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: init at 9.9.0
+Date: Fri, 22 Apr 2022 13:12:49 +0000
+Message-ID: <169447.c1106501907@nixpkgs.nixlore.dev>
+In-Reply-To: <169447@nixpkgs.nixlore.dev>
+References: <169447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169332#issuecomment-1106471312
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#issuecomment-1106501907
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce, nixpkgs 1ffba9f2f68 (and entire system built against this version). My suspicion would be that different executables interacting here expect a different version of glibc possibly, leading to this internal symbol missing. Maybe nix-shell is the troublemaker as cabal-install and ghc should be using the same glibc version?
-
-Edit: That it's 8.10.7 only kind of contradicts my theory though…
+Should the 7z executable be under the `$out/bin/7z`? I guess the source code would need to be patched for that.
