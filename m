@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.175.1 -> 0.176.2
-Date: Fri, 22 Apr 2022 16:12:43 +0000
-Message-ID: <169818.patch.fb0687cf00b6@nixpkgs.nixlore.dev>
-In-Reply-To: <169818@nixpkgs.nixlore.dev>
-References: <169818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nickel: init at 0.1.0
+Date: Fri, 22 Apr 2022 16:19:16 +0000
+Message-ID: <169656.c1106667839@nixpkgs.nixlore.dev>
+In-Reply-To: <169656@nixpkgs.nixlore.dev>
+References: <169656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169818/commits/fb0687cf00b6145c48b5e4b064ecccd89d59c7f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169656#issuecomment-1106667839
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 8fcd53cf48f7..7d3cdaab0d33 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flow";
--  version = "0.175.1";
-+  version = "0.176.2";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "sha256-40Kc/Qg0ppTQLU2ySbKXZyhap3hH4BiIMhJeNDU6mKA=";
-+    sha256 = "sha256-/4wEafdmrXj4ALUVYx8DM9XyRP/wvbwAl0St1S/+9Ws=";
-   };
- 
-   makeFlags = [ "FLOW_RELEASE=1" ];
+https://discourse.nixos.org/t/first-release-of-nickel-0-1-0/18138/10
