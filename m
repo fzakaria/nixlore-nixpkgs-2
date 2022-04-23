@@ -1,119 +1,99 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.wandb: disable on older Python releases
-Date: Sat, 23 Apr 2022 11:15:47 +0000
-Message-ID: <169929.patch.002ab067def8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gns3-server: 2.2.29 -> 2.2.31
+Date: Sat, 23 Apr 2022 11:15:48 +0000
+Message-ID: <169929.patch.29770c619aec@nixpkgs.nixlore.dev>
 In-Reply-To: <169929@nixpkgs.nixlore.dev>
 References: <169929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169929/commits/002ab067def81d2a2221fb931f844538520b00c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169929/commits/29770c619aec2245e69c37da3c766f0b3105fd83
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wandb/default.nix          | 50 +++++++++++--------
- 1 file changed, 29 insertions(+), 21 deletions(-)
+ pkgs/applications/networking/gns3/server.nix | 58 ++++++++++++--------
+ 1 file changed, 36 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index 90a549c65955..f31708baef8b 100644
---- a/pkgs/development/python-modules/wandb/default.nix
-+++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -1,4 +1,6 @@
--{ azure-core
+diff --git a/pkgs/applications/networking/gns3/server.nix b/pkgs/applications/networking/gns3/server.nix
+index 818c01a89ab4..50a2453b0408 100644
+--- a/pkgs/applications/networking/gns3/server.nix
++++ b/pkgs/applications/networking/gns3/server.nix
+@@ -1,23 +1,20 @@
+-{ stable, branch, version, sha256Hash, mkOverride, commonOverrides }:
++{ stable
++, branch
++, version
++, sha256Hash
++, mkOverride
++, commonOverrides
++}:
+ 
+-{ lib, python3, fetchFromGitHub, packageOverrides ? self: super: {}
+- }:
 +{ lib
-+, stdenv
-+, azure-core
- , bokeh
- , buildPythonPackage
- , click
-@@ -9,7 +11,6 @@
- , GitPython
- , jsonref
- , jsonschema
--, lib
- , matplotlib
- , nbformat
- , pandas
-@@ -22,6 +23,7 @@
- , pytest-xdist
- , pytestCheckHook
- , python-dateutil
-+, pythonOlder
- , pyyaml
- , requests
- , scikit-learn
-@@ -29,13 +31,15 @@
- , setproctitle
- , setuptools
- , shortuuid
--, stdenv
- , tqdm
- }:
++, python3
++, fetchFromGitHub
++, packageOverrides ? self: super: {}
++}:
  
- buildPythonPackage rec {
-   pname = "wandb";
-   version = "0.12.15";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-@@ -62,6 +66,23 @@ buildPythonPackage rec {
-     shortuuid
-   ];
- 
-+  checkInputs = [
-+    azure-core
-+    bokeh
-+    flask
-+    jsonref
-+    jsonschema
-+    matplotlib
-+    nbformat
-+    pandas
-+    pydantic
-+    pytest-mock
-+    pytest-xdist
-+    pytestCheckHook
-+    scikit-learn
-+    tqdm
-+  ];
-+
-   # wandb expects git to be in PATH. See https://gist.github.com/samuela/57aeee710e41ab2bf361b7ed8fbbeabf
-   # for the error message, and an example usage here: https://github.com/wandb/client/blob/d5f655b7ca7e3eac2f3a67a84bc5c2a664a31baf/wandb/sdk/internal/meta.py#L128.
-   # See https://github.com/NixOS/nixpkgs/pull/164176#discussion_r828801621 as to
-@@ -112,26 +133,13 @@ buildPythonPackage rec {
- 
-   # Disable test that fails on darwin due to issue with python3Packages.psutil:
-   # https://github.com/giampaolo/psutil/issues/1219
--  disabledTests = lib.optional stdenv.isDarwin "test_tpu_system_stats";
+ let
+   defaultOverrides = commonOverrides ++ [
+     (self: super: {
+-      aiofiles = super.aiofiles.overridePythonAttrs (oldAttrs: rec {
+-        pname = "aiofiles";
+-        version = "0.7.0";
+-        src = fetchFromGitHub {
+-          owner = "Tinche";
+-          repo = pname;
+-          rev = "v${version}";
+-          sha256 = "sha256-njQ7eRYJO+dUrwO5pZwKHXn9nVSGYcEhwhs3x5BMc28=";
+-        };
+-        doCheck = false;
+-      });
 -
--  checkInputs = [
--    azure-core
--    bokeh
--    flask
--    jsonref
--    jsonschema
--    matplotlib
--    nbformat
--    pandas
--    pydantic
--    pytest-mock
--    pytest-xdist
--    pytestCheckHook
--    scikit-learn
--    tqdm
-+  disabledTests = lib.optional stdenv.isDarwin [
-+    "test_tpu_system_stats"
+       jsonschema = super.jsonschema.overridePythonAttrs (oldAttrs: rec {
+         version = "3.2.0";
+ 
+@@ -51,16 +48,33 @@ in python.pkgs.buildPythonApplication {
+ 
+   postPatch = ''
+     substituteInPlace requirements.txt \
+-      --replace "aiohttp==3.7.4" "aiohttp>=3.7.4" \
+-      --replace "Jinja2==3.0.1" "Jinja2>=3.0.1" \
+-      --replace "sentry-sdk==1.3.1" "sentry-sdk>=1.3.1" \
+-      --replace "async-timeout==3.0.1" "async-timeout>=3.0.1" \
++      --replace "aiohttp==" "aiohttp>=" \
++      --replace "aiofiles==" "aiofiles>=" \
++      --replace "Jinja2==" "Jinja2>=" \
++      --replace "sentry-sdk==" "sentry-sdk>=" \
++      --replace "async-timeout==" "async-timeout>=" \
++      --replace "psutil==" "psutil>=" \
++      --replace "distro==" "distro>=" \
++      --replace "py-cpuinfo==" "py-cpuinfo>=" \
++      --replace "setuptools==" "setuptools>="
+   '';
+ 
+   propagatedBuildInputs = with python.pkgs; [
+-    aiohttp-cors yarl aiohttp multidict setuptools
+-    jinja2 psutil zipstream sentry-sdk jsonschema distro async_generator aiofiles
+-    prompt-toolkit py-cpuinfo
++    aiofiles
++    aiohttp
++    aiohttp-cors
++    async_generator
++    distro
++    jinja2
++    jsonschema
++    multidict
++    prompt-toolkit
++    psutil
++    py-cpuinfo
++    sentry-sdk
++    setuptools
++    yarl
++    zipstream
    ];
  
--  pythonImportsCheck = [ "wandb" ];
-+  pythonImportsCheck = [
-+    "wandb"
-+  ];
- 
-   meta = with lib; {
-     description = "A CLI and library for interacting with the Weights and Biases API";
+   # Requires network access
