@@ -1,61 +1,27 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.platformdirs: 2.5.1 -> 2.5.2
-Date: Sat, 23 Apr 2022 10:57:19 +0000
-Message-ID: <169926.patch.e63edadf368a@nixpkgs.nixlore.dev>
-In-Reply-To: <169926@nixpkgs.nixlore.dev>
-References: <169926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epub-thumbnailer: init unstable-2022-02-10
+Date: Sat, 23 Apr 2022 10:57:25 +0000
+Message-ID: <169883.rc856879646@nixpkgs.nixlore.dev>
+In-Reply-To: <169883.rc856876137@nixpkgs.nixlore.dev>
+References: <169883@nixpkgs.nixlore.dev> <169883.rc856876137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169926/commits/e63edadf368acabccabb6377b4bc2b0eab0eda6c
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169883#discussion_r856879646
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/platformdirs/default.nix         | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/tools/graphics/epub-thumbnailer/default.nix b/pkgs/tools/graphics/epub-thumbnailer/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "0mv0zd74g4xfi2pvl8k0z6qvf1987lwk47ia8cyr51capk95p4rp";
+> +  };
+> +
+> +  # The installer is a simple python script, so no tests nor build steps are necessary
+> +  dontBuild = true;
+> +  doCheck = false;
 
-diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
-index 584d9361fb76..e04b40bc1e44 100644
---- a/pkgs/development/python-modules/platformdirs/default.nix
-+++ b/pkgs/development/python-modules/platformdirs/default.nix
-@@ -2,17 +2,17 @@
- , appdirs
- , buildPythonPackage
- , fetchFromGitHub
--, platformdirs
- , pytest-mock
- , pytestCheckHook
- , pythonOlder
--, setuptools-scm
-+, hatchling
-+, hatch-vcs
- }:
- 
- buildPythonPackage rec {
-   pname = "platformdirs";
--  version = "2.5.1";
--  format = "setuptools";
-+  version = "2.5.2";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -20,13 +20,14 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-z6WIwTWLlc/chNRxt3dqqa/IxYj1BBTcQ6OcfliHrvA=";
-+    sha256 = "sha256-c7gGgqOUVYA6wYU4+nQsYYw4Gn+DpMoIq2nP8nEdPcg=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
-   nativeBuildInputs = [
--    setuptools-scm
-+    hatchling
-+    hatch-vcs
-   ];
- 
-   checkInputs = [
+Please also at least add a `pythonImportsCheck` to have at least some kinda of testing.
