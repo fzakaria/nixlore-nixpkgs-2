@@ -1,43 +1,86 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: =?utf-8?q?=C3=81tila_Saraiva?= <atilasaraiva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kompute: init at 0.8.1
-Date: Sat, 23 Apr 2022 03:44:44 +0000
-Message-ID: <169891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kompute: init at 0.8.1
+Date: Sat, 23 Apr 2022 03:44:45 +0000
+Message-ID: <169891.patch.673e0e969fa5@nixpkgs.nixlore.dev>
+In-Reply-To: <169891@nixpkgs.nixlore.dev>
+References: <169891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169891/commits/673e0e969fa5d9339f86dec2f39a2075a9ca4564
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Kompute](https://kompute.cc/) is a vulkan GPGPU framework that allows developers to create applications that support practically every available GPU, including mobile gpus. It even can run on cpu using the Swiftshader shader.
-
-This derivation packages this library, but only the C++ version. There is also a python module available, but I will need some more studying to make it work within the same derivation, I kindly ask for your help in that regard.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169891
-base-commit: ccb9c0e53779ec8995d22b26cbc792ad13f8d503
+ .../development/libraries/kompute/default.nix | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/libraries/kompute/default.nix
+
+diff --git a/pkgs/development/libraries/kompute/default.nix b/pkgs/development/libraries/kompute/default.nix
+new file mode 100644
+index 000000000000..426aaf3c581e
+--- /dev/null
++++ b/pkgs/development/libraries/kompute/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, vulkan-headers
++, vulkan-loader
++, fmt
++, glslang
++, ninja
++}:
++
++stdenv.mkDerivation rec {
++  pname = "kompute";
++  version = "0.8.1";
++
++  src = fetchFromGitHub {
++    owner = "KomputeProject";
++    repo = "kompute";
++    rev = "v${version}";
++    sha256 = "sha256-OkVGYh8QrD7JNqWFBLrDTYlk6IYHdvt4i7UtC4sQTzo=";
++  };
++
++  cmakeFlags = [
++    "-DKOMPUTE_OPT_INSTALL=1"
++    "-DRELEASE=1"
++    "-DKOMPUTE_ENABLE_SPDLOG=1"
++  ];
++
++  nativeBuildInputs = [ cmake ninja ];
++  buildInputs = [ fmt ];
++  propagatedBuildInputs = [ glslang vulkan-headers vulkan-loader ];
++
++  meta = with lib; {
++    description = "General purpose GPU compute framework built on Vulkan";
++    longDescription = ''
++      General purpose GPU compute framework built on Vulkan to
++      support 1000s of cross vendor graphics cards (AMD,
++      Qualcomm, NVIDIA & friends). Blazing fast, mobile-enabled,
++      asynchronous and optimized for advanced GPU data
++      processing usecases. Backed by the Linux Foundation"
++    '';
++    homepage = "https://kompute.cc/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ atila ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7bb61f742383..c25c6251c3c2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33985,6 +33985,8 @@ with pkgs;
+ 
+   kompose = callPackage ../applications/networking/cluster/kompose { };
+ 
++  kompute = callPackage ../development/libraries/kompute { };
++
+   kontemplate = callPackage ../applications/networking/cluster/kontemplate { };
+ 
+   # In general we only want keep the last three minor versions around that
