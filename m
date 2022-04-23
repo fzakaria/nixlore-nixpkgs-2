@@ -1,26 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove ktosiek from the maintainers list
-Date: Sat, 23 Apr 2022 14:05:54 +0000
-Message-ID: <169948.rc856895851@nixpkgs.nixlore.dev>
-In-Reply-To: <169948.patch.1976ab0a528e@nixpkgs.nixlore.dev>
-References: <169948@nixpkgs.nixlore.dev> <169948.patch.1976ab0a528e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] kde/gear: 21.12.3 -> 22.04.0
+Date: Sat, 23 Apr 2022 14:07:57 +0000
+Message-ID: <169600.c1107477813@nixpkgs.nixlore.dev>
+In-Reply-To: <169600@nixpkgs.nixlore.dev>
+References: <169600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169948#discussion_r856895851
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169600#issuecomment-1107477813
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/d-feet/default.nix b/pkgs/development/tools/misc/d-feet/default.nix
-> @@ -89,6 +89,5 @@ python3.pkgs.buildPythonApplication rec {
->      homepage = "https://wiki.gnome.org/Apps/DFeet";
->      platforms = platforms.linux;
->      license = licenses.gpl2;
+Just looking through it. Should the falkon also be moved to the kde gear folder similar to how kalendar was?
 
-```suggestion
-    license = licenses.gpl2;
-    maintainers = teams.gnome.members;
-```
-
-I can maintain this.
+https://github.com/NixOS/nixpkgs/pull/169823
