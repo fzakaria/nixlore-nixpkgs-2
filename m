@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BUG: Linking issue in qrupdate, used by octave, on darwin
-Date: Tue, 19 Apr 2022 16:52:19 +0000
-Message-ID: <107747.closed.1650387139@nixpkgs.nixlore.dev>
-In-Reply-To: <107747@nixpkgs.nixlore.dev>
-References: <107747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [reverted] python2 and python3: reproducible builds
+Date: Sat, 23 Apr 2022 19:35:58 +0000
+Message-ID: <107965.c1107637335@nixpkgs.nixlore.dev>
+In-Reply-To: <107965@nixpkgs.nixlore.dev>
+References: <107965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107747
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107965#issuecomment-1107637335
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/why-is-the-nix-compiled-python-slower/18717/13
