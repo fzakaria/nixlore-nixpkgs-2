@@ -1,21 +1,37 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "ic4-y" <ic4-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chntpw: Fix build on macos
-Date: Sat, 23 Apr 2022 13:38:00 +0000
-Message-ID: <169560.c1107473536@nixpkgs.nixlore.dev>
-In-Reply-To: <169560@nixpkgs.nixlore.dev>
-References: <169560@nixpkgs.nixlore.dev>
+Subject: Performance regression in Gnome 41.1 on kernel >=5.16.10 with AMDGPU driven Navi 14 based cards
+Date: Sat, 23 Apr 2022 13:41:25 +0000
+Message-ID: <169949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169560#issuecomment-1107473536
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169949
+X-GitHub-Login: ic4-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should work properly now. I imported a handful of patches from debian (lifted from https://sources.debian.org/patches/chntpw/140201-1/). I tried running all the binaires (they all properly show the help text) and actually used chntpw rather in-depth, and it seems to be working nicely on my macbook M1.
+### Describe the bug
 
-I left out a few debian patches:
+Updating from kernel 5.16.9 to 5.16.10 and above (tested on 5.17.4) leads to performance degradation in Gnome 41.1 on AMDGPU driven Navi 14 based card in animations such as moving between workspaces, opening applications menu and moving of desktop windows.
 
-- [01_port_to_gcrypt.patch](https://sources.debian.org/patches/chntpw/140201-1/01_port_to_gcrypt.patch/) doesn't make much sense, openssl is fine for our use-cases.
-- [10_remove_static](https://sources.debian.org/patches/chntpw/140201-1/10_remove_static/) does something we already do in our own patch 01-chntpw-install-target.patch
-- [15_added_samunlock_binary](https://sources.debian.org/patches/chntpw/140201-1/15_added_samunlock_binary/) adds an entire new program called samunlock. It's not part of upstream's tools though, and it doesn't apply cleanly due to our own makefile patches, so I left it out.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. Update Linux kernel from 5.16.9 to 5.16.10 or above
+2. Run Gnome 41.1 with AMDGPU driver and AMD 5500XT Navi 14 based card on 4k@60Hz
+3. Move larger windows around with mouse, open app menu or switch between workspaces
+4. Enjoy sluggish animations!
+
+### Expected behavior
+
+Smooth animations on 4k@60hz as on kernel 5.16.9
+
+### Additional context
+
+I assume that the bug is due to some change in the Linux kernel from 5.16.9 to 5.16.10. Changelog for kernel 5.16.10 included several changes to AMDGPU drivers. Any help on how to go after the problem on my own are appreciated.
+
+### Notify maintainers
+@TredwellGit @Ma27 @NeQuissimus @alyssais @thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169949
