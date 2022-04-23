@@ -1,26 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd: fix qemu
-Date: Sat, 23 Apr 2022 01:51:21 +0000
-Message-ID: <119656.rc856754769@nixpkgs.nixlore.dev>
-In-Reply-To: <119656.patch.441f87f2eda9@nixpkgs.nixlore.dev>
-References: <119656@nixpkgs.nixlore.dev> <119656.patch.441f87f2eda9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] controller-tools: init at 0.5.0
+Date: Sat, 23 Apr 2022 08:18:04 +0000
+Message-ID: <120042.c1107427725@nixpkgs.nixlore.dev>
+In-Reply-To: <120042@nixpkgs.nixlore.dev>
+References: <120042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119656#discussion_r856754769
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120042#issuecomment-1107427725
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-> @@ -30,6 +31,12 @@ buildGoPackage rec {
->    postPatch = ''
->      substituteInPlace shared/usbid/load.go \
->        --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
-> +    # Nuke from orbit.
-
-Hilarious! Sure it helps?
-
-```nix
-# Substitute paths
-```
+controller-tools was since introduced in be04d53db2536d4e13ebb37023bc405a724ad447 / #135614
