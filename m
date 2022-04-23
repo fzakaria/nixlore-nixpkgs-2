@@ -1,93 +1,119 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.sentry-sdk: 1.5.8 -> 1.5.10
-Date: Sat, 23 Apr 2022 11:15:46 +0000
-Message-ID: <169929.patch.8af772780679@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.wandb: disable on older Python releases
+Date: Sat, 23 Apr 2022 11:15:47 +0000
+Message-ID: <169929.patch.002ab067def8@nixpkgs.nixlore.dev>
 In-Reply-To: <169929@nixpkgs.nixlore.dev>
 References: <169929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169929/commits/8af772780679441fcf2baaa3b518aa134320489d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169929/commits/002ab067def81d2a2221fb931f844538520b00c8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sentry-sdk/default.nix     | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ .../python-modules/wandb/default.nix          | 50 +++++++++++--------
+ 1 file changed, 29 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index 513e0a0acc4f..4cd80fbed809 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -28,6 +28,7 @@
- , pytest-forked
- , pytest-localserver
+diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+index 90a549c65955..f31708baef8b 100644
+--- a/pkgs/development/python-modules/wandb/default.nix
++++ b/pkgs/development/python-modules/wandb/default.nix
+@@ -1,4 +1,6 @@
+-{ azure-core
++{ lib
++, stdenv
++, azure-core
+ , bokeh
+ , buildPythonPackage
+ , click
+@@ -9,7 +11,6 @@
+ , GitPython
+ , jsonref
+ , jsonschema
+-, lib
+ , matplotlib
+ , nbformat
+ , pandas
+@@ -22,6 +23,7 @@
+ , pytest-xdist
  , pytestCheckHook
+ , python-dateutil
 +, pythonOlder
- , rq
- , sanic
- , sanic-testing
-@@ -40,14 +41,16 @@
+ , pyyaml
+ , requests
+ , scikit-learn
+@@ -29,13 +31,15 @@
+ , setproctitle
+ , setuptools
+ , shortuuid
+-, stdenv
+ , tqdm
+ }:
  
  buildPythonPackage rec {
-   pname = "sentry-sdk";
--  version = "1.5.8";
-+  version = "1.5.10";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
+   pname = "wandb";
+   version = "0.12.15";
++  format = "setuptools";
 +
++  disabled = pythonOlder "3.6";
+ 
    src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-python";
-     rev = version;
--    sha256 = "sha256-28MkwQog+Abk1PSDPWbah650YATiGCBWaTbFO52KgzY=";
-+    hash = "sha256-f5V2fMvPpyz+pU08Owzxq9xI48ZeZpH5SmUXtshqMm0=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -56,10 +59,12 @@ buildPythonPackage rec {
+     owner = pname;
+@@ -62,6 +66,23 @@ buildPythonPackage rec {
+     shortuuid
    ];
  
-   checkInputs = [
-+    aiohttp
-     asttokens
-     blinker
-     botocore
-     bottle
-+    celery
-     chalice
-     django
-     executing
-@@ -67,25 +72,22 @@ buildPythonPackage rec {
-     falcon
-     flask_login
-     gevent
-+    httpx
-     jsonschema
-     pure-eval
-+    pyramid
-+    pyspark
-     pytest-django
-     pytest-forked
-     pytest-localserver
-     pytestCheckHook
-     rq
-+    sanic
-+    sanic-testing
-     sqlalchemy
-     tornado
-     trytond
-     werkzeug
--  ] ++ lib.optionals isPy3k [
--    aiohttp
--    celery
--    httpx
--    pyramid
--    pyspark
--    sanic
--    sanic-testing
++  checkInputs = [
++    azure-core
++    bokeh
++    flask
++    jsonref
++    jsonschema
++    matplotlib
++    nbformat
++    pandas
++    pydantic
++    pytest-mock
++    pytest-xdist
++    pytestCheckHook
++    scikit-learn
++    tqdm
++  ];
++
+   # wandb expects git to be in PATH. See https://gist.github.com/samuela/57aeee710e41ab2bf361b7ed8fbbeabf
+   # for the error message, and an example usage here: https://github.com/wandb/client/blob/d5f655b7ca7e3eac2f3a67a84bc5c2a664a31baf/wandb/sdk/internal/meta.py#L128.
+   # See https://github.com/NixOS/nixpkgs/pull/164176#discussion_r828801621 as to
+@@ -112,26 +133,13 @@ buildPythonPackage rec {
+ 
+   # Disable test that fails on darwin due to issue with python3Packages.psutil:
+   # https://github.com/giampaolo/psutil/issues/1219
+-  disabledTests = lib.optional stdenv.isDarwin "test_tpu_system_stats";
+-
+-  checkInputs = [
+-    azure-core
+-    bokeh
+-    flask
+-    jsonref
+-    jsonschema
+-    matplotlib
+-    nbformat
+-    pandas
+-    pydantic
+-    pytest-mock
+-    pytest-xdist
+-    pytestCheckHook
+-    scikit-learn
+-    tqdm
++  disabledTests = lib.optional stdenv.isDarwin [
++    "test_tpu_system_stats"
    ];
  
-   doCheck = !stdenv.isDarwin;
+-  pythonImportsCheck = [ "wandb" ];
++  pythonImportsCheck = [
++    "wandb"
++  ];
+ 
+   meta = with lib; {
+     description = "A CLI and library for interacting with the Weights and Biases API";
