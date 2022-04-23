@@ -1,43 +1,34 @@
-From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
+From: "ivanbrennan" <ivan.brennan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rover: 0.4.8 -> 0.5.1
-Date: Sat, 23 Apr 2022 17:51:14 +0000
-Message-ID: <169981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rover: 0.4.8 -> 0.5.1
+Date: Sat, 23 Apr 2022 17:51:15 +0000
+Message-ID: <169981.patch.1bb806a08120@nixpkgs.nixlore.dev>
+In-Reply-To: <169981@nixpkgs.nixlore.dev>
+References: <169981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169981/commits/1bb806a081208bd0893943385576561a49e3c6da
 X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update rover from 0.4.8 to 0.5.1
-
-https://github.com/apollographql/rover/blob/main/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note that the librusty_v8 dependency was removed in
+https://github.com/apollographql/rover/commit/3e4781d3c476b743aa42a0cdcb802e1a05abe13b
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169981
-base-commit: 9cba3bc856e208cf2037d41ed2e087783db1ab35
+ pkgs/development/tools/rover/default.nix      | 12 ++---
+ pkgs/development/tools/rover/librusty_v8.nix  | 17 -------
+ pkgs/development/tools/rover/schema/etag.id   |  2 +-
+ .../tools/rover/schema/schema.graphql         | 44 +++++++++----------
+ pkgs/development/tools/rover/update.sh        | 21 ---------
+ 5 files changed, 26 insertions(+), 70 deletions(-)
+ delete mode 100644 pkgs/development/tools/rover/librusty_v8.nix
+
+[nixlore: this patch is 410844 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/tools/rover/default.nix b/pkgs/development/tools/rover/default.nix
+diff --git a/pkgs/development/tools/rover/librusty_v8.nix b/pkgs/development/tools/rover/librusty_v8.nix
+diff --git a/pkgs/development/tools/rover/schema/etag.id b/pkgs/development/tools/rover/schema/etag.id
+diff --git a/pkgs/development/tools/rover/schema/schema.graphql b/pkgs/development/tools/rover/schema/schema.graphql
+diff --git a/pkgs/development/tools/rover/update.sh b/pkgs/development/tools/rover/update.sh
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/1bb806a081208bd0893943385576561a49e3c6da.patch
