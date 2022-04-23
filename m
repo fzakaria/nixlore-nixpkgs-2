@@ -1,28 +1,28 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rapidfuzz-cpp: init at 1.0.1
-Date: Sat, 23 Apr 2022 21:37:56 +0000
-Message-ID: <170017.patch.4af99dd1dbf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] jarowinkler-cpp: init at 1.0.0
+Date: Sat, 23 Apr 2022 21:37:57 +0000
+Message-ID: <170017.patch.c01247905462@nixpkgs.nixlore.dev>
 In-Reply-To: <170017@nixpkgs.nixlore.dev>
 References: <170017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170017/commits/4af99dd1dbf17db66d29273fdc717a0ee97411e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170017/commits/c0124790546207ef5848c0563ec39aeb209b5fe1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/rapidfuzz-cpp/default.nix       | 41 +++++++++++++++++++
+ .../libraries/jarowinkler-cpp/default.nix     | 41 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
  2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/libraries/rapidfuzz-cpp/default.nix
+ create mode 100644 pkgs/development/libraries/jarowinkler-cpp/default.nix
 
-diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+diff --git a/pkgs/development/libraries/jarowinkler-cpp/default.nix b/pkgs/development/libraries/jarowinkler-cpp/default.nix
 new file mode 100644
-index 000000000000..2e1ad8080fa4
+index 000000000000..f89c54121ca1
 --- /dev/null
-+++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
++++ b/pkgs/development/libraries/jarowinkler-cpp/default.nix
 @@ -0,0 +1,41 @@
 +{ lib
 +, stdenv
@@ -32,14 +32,14 @@ index 000000000000..2e1ad8080fa4
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "rapidfuzz-cpp";
-+  version = "1.0.1";
++  pname = "jarowinkler-cpp";
++  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "maxbachmann";
-+    repo = "rapidfuzz-cpp";
++    repo = "jarowinkler-cpp";
 +    rev = "v${version}";
-+    hash = "sha256-331iW0nu5MlxuKNTgMkRSASnglxn+hEWBhRMnw0lY2Y=";
++    hash = "sha256-6dIyCyoPs/2wHyGqlE+NC0pwz5ggS5edhN4Jbltx0jg=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -58,23 +58,23 @@ index 000000000000..2e1ad8080fa4
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Rapid fuzzy string matching in C++ using the Levenshtein Distance";
-+    homepage = "https://github.com/maxbachmann/rapidfuzz-cpp";
++    description = "Fast Jaro and Jaro-Winkler distance";
++    homepage = "https://github.com/maxbachmann/jarowinkler-cpp";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +    platforms = lib.platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86330e68dff1..8974453e0f4f 100644
+index 8974453e0f4f..6aa60c826c6a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20181,6 +20181,8 @@ with pkgs;
+@@ -17890,6 +17890,8 @@ with pkgs;
  
-   rapidcheck = callPackage ../development/libraries/rapidcheck {};
+   jansson = callPackage ../development/libraries/jansson { };
  
-+  rapidfuzz-cpp = callPackage ../development/libraries/rapidfuzz-cpp { };
++  jarowinkler-cpp = callPackage ../development/libraries/jarowinkler-cpp { };
 +
-   rapidjson = callPackage ../development/libraries/rapidjson {};
+   jasper = callPackage ../development/libraries/jasper { };
  
-   rapidxml = callPackage ../development/libraries/rapidxml {};
+   jbig2dec = callPackage ../development/libraries/jbig2dec { };
