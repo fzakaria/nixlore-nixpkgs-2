@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] libwebp: 1.2.2 -> 1.2.3
-Date: Sat, 23 Apr 2022 15:25:40 +0000
-Message-ID: <169962.patch.964ee6f55f23@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] libnl: 3.5.0 -> 3.7.0
+Date: Sat, 23 Apr 2022 15:25:41 +0000
+Message-ID: <169962.patch.d1cc42ef5242@nixpkgs.nixlore.dev>
 In-Reply-To: <169962@nixpkgs.nixlore.dev>
 References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/964ee6f55f23058eead4bbfd3c3c037213a251f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/d1cc42ef52428320183f8e31ea41871a6a1209fd
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libwebp/default.nix | 4 ++--
+ pkgs/os-specific/linux/libnl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
-index f90de7fc6eff..48b91ffa159c 100644
---- a/pkgs/development/libraries/libwebp/default.nix
-+++ b/pkgs/development/libraries/libwebp/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/os-specific/linux/libnl/default.nix b/pkgs/os-specific/linux/libnl/default.nix
+index d6604f9e15b9..08a55134e773 100644
+--- a/pkgs/os-specific/linux/libnl/default.nix
++++ b/pkgs/os-specific/linux/libnl/default.nix
+@@ -3,13 +3,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libwebp";
--  version = "1.2.2";
-+  version = "1.2.3";
+   pname = "libnl";
+-  version = "3.5.0";
++  version = "3.7.0";
  
    src = fetchFromGitHub {
-     owner  = "webmproject";
-     repo   = pname;
-     rev    = "v${version}";
--    hash   = "sha256-WF2HZPS7mbotk+d1oLM/JC5l/FWfkrk+T3Z6EW9oYEI=";
-+    hash   = "sha256-t27d+eJR4iTHSLlI3J7RqHgsWACThjsI9O6R2Zb9F1g=";
+     repo = "libnl";
+     owner = "thom311";
+     rev = "libnl${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "1ak30jcx52gl5yz1691qq0b76ldbcp2z6vsvdr2mrrwqiplqbcs2";
++    sha256 = "sha256-Ty9NdWKWB29MTRfG5OJlSE0mSTN3Wy+sR4KtuExXcB4=";
    };
  
-   prePatch = "patchShebangs .";
+   outputs = [ "bin" "dev" "out" "man" ] ++ lib.optional pythonSupport "py";
