@@ -1,40 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.slither-analyzer: 0.8.2 -> 0.8.3
-Date: Sat, 23 Apr 2022 15:03:39 +0000
-Message-ID: <169958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.slither-analyzer: 0.8.2 -> 0.8.3
+Date: Sat, 23 Apr 2022 15:03:40 +0000
+Message-ID: <169958.patch.5c37b6361592@nixpkgs.nixlore.dev>
+In-Reply-To: <169958@nixpkgs.nixlore.dev>
+References: <169958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169958/commits/5c37b6361592f52d067a5a507e6fcbdfb2e28078
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/crytic/slither/releases/tag/0.8.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169958
-base-commit: 46561f089130ab1d23da7602325257005bd6ee8e
+ .../python-modules/slither-analyzer/default.nix  | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
+index 8eaf442fb5de..d3295cbb1f8b 100644
+--- a/pkgs/development/python-modules/slither-analyzer/default.nix
++++ b/pkgs/development/python-modules/slither-analyzer/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , makeWrapper
+ , pythonOlder
+ , crytic-compile
+@@ -13,12 +13,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "slither-analyzer";
+-  version = "0.8.2";
+-  disabled = pythonOlder "3.6";
++  version = "0.8.3";
++  format = "setuptools";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-77045eB7KvHBb0j61qz4zJTtEprg4/aH6MrPlQY1wiM=";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "crytic";
++    repo = "slither";
++    rev = version;
++    sha256 = "sha256-Kh5owlkRB9hDlfIRiS+aNFe4YtZj38CLeE3Fe+R7diM=";
+   };
+ 
+   nativeBuildInputs = [
