@@ -1,37 +1,36 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python310Packages.urllib3: 1.26.10 -> 1.26.11
-Date: Sat, 23 Apr 2022 15:25:04 +0000
-Message-ID: <169962.patch.4c1987ddb184@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] libass: 0.15.2 -> 0.16.0
+Date: Sat, 23 Apr 2022 15:25:05 +0000
+Message-ID: <169962.patch.51d1d82cc1cc@nixpkgs.nixlore.dev>
 In-Reply-To: <169962@nixpkgs.nixlore.dev>
 References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/4c1987ddb18460406e1b701a9328572804f6bbdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/51d1d82cc1cc34f997a934464a8700ec55cf4ba2
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/urllib3/default.nix | 4 ++--
+ pkgs/development/libraries/libass/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
-index ba10224e92ce..3cdbdd3a111b 100644
---- a/pkgs/development/python-modules/urllib3/default.nix
-+++ b/pkgs/development/python-modules/urllib3/default.nix
-@@ -20,12 +20,12 @@
+diff --git a/pkgs/development/libraries/libass/default.nix b/pkgs/development/libraries/libass/default.nix
+index 15e0396142f4..118238f5f5a9 100644
+--- a/pkgs/development/libraries/libass/default.nix
++++ b/pkgs/development/libraries/libass/default.nix
+@@ -11,11 +11,11 @@ assert fontconfigSupport -> fontconfig != null;
+ with lib;
+ stdenv.mkDerivation rec {
+   pname = "libass";
+-  version = "0.15.2";
++  version = "0.16.0";
  
- buildPythonPackage rec {
-   pname = "urllib3";
--  version = "1.26.10";
-+  version = "1.26.11";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-h5uk0eiWVNl2nOExIeD5QxDqMujS+M9Ye3fAi7zbMNY=";
-+    hash = "sha256-6m6PshCxnZUPq5O2DJAJImxjoogIvIOG4FMB4liDrAo=";
+   src = fetchurl {
+     url = "https://github.com/libass/libass/releases/download/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-G+LfnESFpX14uxjAqO0Ve8h6Wo3UjGYZYcYlyxEoMv0=";
++    sha256 = "sha256-Xb3p4iM5EZz47tWe6mxiOgdG71qQtonmigkBCQeOPAg=";
    };
  
-   # FIXME: remove backwards compatbility hack
+   configureFlags = [
