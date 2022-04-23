@@ -1,65 +1,167 @@
 From: "Tavi" <syncopegirl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/services.tinc: Add all generated /etc/ files to reloadTriggers
-Date: Sat, 23 Apr 2022 02:58:03 +0000
-Message-ID: <169887.patch.fa90a0dc5d9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/services.tinc: Fix whitespace
+Date: Sat, 23 Apr 2022 02:58:04 +0000
+Message-ID: <169887.patch.d9d1f16f01f4@nixpkgs.nixlore.dev>
 In-Reply-To: <169887@nixpkgs.nixlore.dev>
 References: <169887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169887/commits/fa90a0dc5d9c667a602989841b2a86a72e767b32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169887/commits/d9d1f16f01f464cda57677b0dc74d8f9293325d1
 X-GitHub-Login: tavi-vi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bug fix for issue #66431. Adds all files created as a result of
-hostSettings configuration to the created service's reloadTriggers.
+Fix indentation for previous commit
 ---
- nixos/modules/services/networking/tinc.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ nixos/modules/services/networking/tinc.nix | 136 ++++++++++-----------
+ 1 file changed, 68 insertions(+), 68 deletions(-)
 
 diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
-index 31731b60d484..e3eaff90587a 100644
+index e3eaff90587a..578e98eefb5f 100644
 --- a/nixos/modules/services/networking/tinc.nix
 +++ b/nixos/modules/services/networking/tinc.nix
-@@ -349,9 +349,9 @@ in
- 
-   ###### implementation
- 
--  config = mkIf (cfg.networks != { }) {
--
--    environment.etc = foldr (a: b: a // b) { }
-+  config = mkIf (cfg.networks != { }) (
-+    let
-+      etcConfig = foldr (a: b: a // b) { }
-       (flip mapAttrsToList cfg.networks (network: data:
-         flip mapAttrs' data.hosts (host: text: nameValuePair
-           ("tinc/${network}/hosts/${host}")
-@@ -366,6 +366,9 @@ in
-           };
-         }
+@@ -368,75 +368,75 @@ in
        ));
-+    in {
-+
-+    environment.etc = etcConfig;
+     in {
  
-     systemd.services = flip mapAttrs' cfg.networks (network: data: nameValuePair
-       ("tinc.${network}")
-@@ -373,7 +376,7 @@ in
-         description = "Tinc Daemon - ${network}";
-         wantedBy = [ "multi-user.target" ];
-         path = [ data.package ];
--        restartTriggers = [ config.environment.etc."tinc/${network}/tinc.conf".source ];
-+        reloadTriggers = [ (builtins.toJSON etcConfig) ];
-         serviceConfig = {
-           Type = "simple";
-           Restart = "always";
-@@ -433,7 +436,7 @@ in
-     users.groups = flip mapAttrs' cfg.networks (network: _:
-       nameValuePair "tinc.${network}" {}
-     );
--  };
-+  });
+-    environment.etc = etcConfig;
+-
+-    systemd.services = flip mapAttrs' cfg.networks (network: data: nameValuePair
+-      ("tinc.${network}")
+-      ({
+-        description = "Tinc Daemon - ${network}";
+-        wantedBy = [ "multi-user.target" ];
+-        path = [ data.package ];
+-        reloadTriggers = [ (builtins.toJSON etcConfig) ];
+-        serviceConfig = {
+-          Type = "simple";
+-          Restart = "always";
+-          RestartSec = "3";
+-          ExecReload = mkIf (versionAtLeast (getVersion data.package) "1.1pre") "${data.package}/bin/tinc -n ${network} reload";
+-          ExecStart = "${data.package}/bin/tincd -D -U tinc.${network} -n ${network} ${optionalString (data.chroot) "-R"} --pidfile /run/tinc.${network}.pid -d ${toString data.debugLevel}";
++      environment.etc = etcConfig;
++
++      systemd.services = flip mapAttrs' cfg.networks (network: data: nameValuePair
++        ("tinc.${network}")
++        ({
++          description = "Tinc Daemon - ${network}";
++          wantedBy = [ "multi-user.target" ];
++          path = [ data.package ];
++          reloadTriggers = [ (builtins.toJSON etcConfig) ];
++          serviceConfig = {
++            Type = "simple";
++            Restart = "always";
++            RestartSec = "3";
++            ExecReload = mkIf (versionAtLeast (getVersion data.package) "1.1pre") "${data.package}/bin/tinc -n ${network} reload";
++            ExecStart = "${data.package}/bin/tincd -D -U tinc.${network} -n ${network} ${optionalString (data.chroot) "-R"} --pidfile /run/tinc.${network}.pid -d ${toString data.debugLevel}";
++          };
++          preStart = ''
++            mkdir -p /etc/tinc/${network}/hosts
++            chown tinc.${network} /etc/tinc/${network}/hosts
++            mkdir -p /etc/tinc/${network}/invitations
++            chown tinc.${network} /etc/tinc/${network}/invitations
++
++            # Determine how we should generate our keys
++            if type tinc >/dev/null 2>&1; then
++              # Tinc 1.1+ uses the tinc helper application for key generation
++            ${if data.ed25519PrivateKeyFile != null then "  # ed25519 Keyfile managed by nix" else ''
++              # Prefer ED25519 keys (only in 1.1+)
++              [ -f "/etc/tinc/${network}/ed25519_key.priv" ] || tinc -n ${network} generate-ed25519-keys
++            ''}
++            ${if data.rsaPrivateKeyFile != null then "  # RSA Keyfile managed by nix" else ''
++              [ -f "/etc/tinc/${network}/rsa_key.priv" ] || tinc -n ${network} generate-rsa-keys 4096
++            ''}
++              # In case there isn't anything to do
++              true
++            else
++              # Tinc 1.0 uses the tincd application
++              [ -f "/etc/tinc/${network}/rsa_key.priv" ] || tincd -n ${network} -K 4096
++            fi
++          '';
++        })
++      );
++
++      environment.systemPackages = let
++        cli-wrappers = pkgs.stdenv.mkDerivation {
++          name = "tinc-cli-wrappers";
++          buildInputs = [ pkgs.makeWrapper ];
++          buildCommand = ''
++            mkdir -p $out/bin
++            ${concatStringsSep "\n" (mapAttrsToList (network: data:
++              optionalString (versionAtLeast data.package.version "1.1pre") ''
++                makeWrapper ${data.package}/bin/tinc "$out/bin/tinc.${network}" \
++                  --add-flags "--pidfile=/run/tinc.${network}.pid" \
++                  --add-flags "--config=/etc/tinc/${network}"
++              '') cfg.networks)}
++          '';
+         };
+-        preStart = ''
+-          mkdir -p /etc/tinc/${network}/hosts
+-          chown tinc.${network} /etc/tinc/${network}/hosts
+-          mkdir -p /etc/tinc/${network}/invitations
+-          chown tinc.${network} /etc/tinc/${network}/invitations
+-
+-          # Determine how we should generate our keys
+-          if type tinc >/dev/null 2>&1; then
+-            # Tinc 1.1+ uses the tinc helper application for key generation
+-          ${if data.ed25519PrivateKeyFile != null then "  # ed25519 Keyfile managed by nix" else ''
+-            # Prefer ED25519 keys (only in 1.1+)
+-            [ -f "/etc/tinc/${network}/ed25519_key.priv" ] || tinc -n ${network} generate-ed25519-keys
+-          ''}
+-          ${if data.rsaPrivateKeyFile != null then "  # RSA Keyfile managed by nix" else ''
+-            [ -f "/etc/tinc/${network}/rsa_key.priv" ] || tinc -n ${network} generate-rsa-keys 4096
+-          ''}
+-            # In case there isn't anything to do
+-            true
+-          else
+-            # Tinc 1.0 uses the tincd application
+-            [ -f "/etc/tinc/${network}/rsa_key.priv" ] || tincd -n ${network} -K 4096
+-          fi
+-        '';
+-      })
+-    );
+-
+-    environment.systemPackages = let
+-      cli-wrappers = pkgs.stdenv.mkDerivation {
+-        name = "tinc-cli-wrappers";
+-        buildInputs = [ pkgs.makeWrapper ];
+-        buildCommand = ''
+-          mkdir -p $out/bin
+-          ${concatStringsSep "\n" (mapAttrsToList (network: data:
+-            optionalString (versionAtLeast data.package.version "1.1pre") ''
+-              makeWrapper ${data.package}/bin/tinc "$out/bin/tinc.${network}" \
+-                --add-flags "--pidfile=/run/tinc.${network}.pid" \
+-                --add-flags "--config=/etc/tinc/${network}"
+-            '') cfg.networks)}
+-        '';
+-      };
+-    in [ cli-wrappers ];
+-
+-    users.users = flip mapAttrs' cfg.networks (network: _:
+-      nameValuePair ("tinc.${network}") ({
+-        description = "Tinc daemon user for ${network}";
+-        isSystemUser = true;
+-        group = "tinc.${network}";
+-      })
+-    );
+-    users.groups = flip mapAttrs' cfg.networks (network: _:
+-      nameValuePair "tinc.${network}" {}
+-    );
+-  });
++      in [ cli-wrappers ];
++
++      users.users = flip mapAttrs' cfg.networks (network: _:
++        nameValuePair ("tinc.${network}") ({
++          description = "Tinc daemon user for ${network}";
++          isSystemUser = true;
++          group = "tinc.${network}";
++        })
++      );
++      users.groups = flip mapAttrs' cfg.networks (network: _:
++        nameValuePair "tinc.${network}" {}
++      );
++    });
  
    meta.maintainers = with maintainers; [ minijackson mic92 ];
  }
