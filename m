@@ -1,43 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monotone: fix build by forcing C++11
-Date: Sat, 23 Apr 2022 06:07:35 +0000
-Message-ID: <169903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monotone: fix build by forcing C++11
+Date: Sat, 23 Apr 2022 06:07:36 +0000
+Message-ID: <169903.patch.2795e9345e47@nixpkgs.nixlore.dev>
+In-Reply-To: <169903@nixpkgs.nixlore.dev>
+References: <169903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169903/commits/2795e9345e473a7b5ed2851ca1249175aa4603db
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix Monotone build. C++17 adds some identifiers to `std::` causing conflicts.
-
-Single-leaf-package obvious build fix, so will self-merge after CI.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169903
-base-commit: 79d81ff4a80deddca317e46faab31d9d6df88cd4
+ pkgs/applications/version-management/monotone/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/version-management/monotone/default.nix b/pkgs/applications/version-management/monotone/default.nix
+index 6ea66b296d74..34c3e611d405 100644
+--- a/pkgs/applications/version-management/monotone/default.nix
++++ b/pkgs/applications/version-management/monotone/default.nix
+@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
+     sed -e 's@/usr/bin/less@${less}/bin/less@' -i src/unix/terminal.cc
+   '';
+ 
++  CXXFLAGS=" --std=c++11 ";
++
+   nativeBuildInputs = [ pkg-config autoreconfHook texinfo ];
+   buildInputs = [ boost zlib botan2 libidn lua pcre sqlite expect
+     openssl gmp bzip2 perl ];
