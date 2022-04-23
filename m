@@ -1,69 +1,31 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] epgstation: use gitUpdater
-Date: Sat, 23 Apr 2022 19:37:53 +0000
-Message-ID: <169999.patch.122b290dbe9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] paperwork: fix updateScript
+Date: Sat, 23 Apr 2022 19:37:54 +0000
+Message-ID: <169999.patch.b70e50558e56@nixpkgs.nixlore.dev>
 In-Reply-To: <169999@nixpkgs.nixlore.dev>
 References: <169999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169999/commits/122b290dbe9b1365708e5872088fe3e42c79156b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169999/commits/b70e50558e5639fc3e09eef25381573d576bad45
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/epgstation/default.nix | 6 ++----
- pkgs/applications/video/epgstation/update.nix  | 6 ++----
- 2 files changed, 4 insertions(+), 8 deletions(-)
+ pkgs/applications/office/paperwork/paperwork-gtk.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/video/epgstation/default.nix b/pkgs/applications/video/epgstation/default.nix
-index a8ec353d788a..b89193617274 100644
---- a/pkgs/applications/video/epgstation/default.nix
-+++ b/pkgs/applications/video/epgstation/default.nix
-@@ -1,8 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, common-updater-scripts
--, genericUpdater
-+, gitUpdater
- , writers
- , makeWrapper
- , bash
-@@ -130,8 +129,7 @@ let
-       inherit
-         pname
-         version
--        common-updater-scripts
--        genericUpdater
-+        gitUpdater
-         writers
-         jq
-         yq;
-diff --git a/pkgs/applications/video/epgstation/update.nix b/pkgs/applications/video/epgstation/update.nix
-index 5eb23be6c52b..387fbe0db62d 100644
---- a/pkgs/applications/video/epgstation/update.nix
-+++ b/pkgs/applications/video/epgstation/update.nix
-@@ -2,19 +2,17 @@
- , version
- , homepage
- , lib
--, common-updater-scripts
--, genericUpdater
-+, gitUpdater
- , writers
- , jq
- , yq
- }:
- 
- let
--  updater = genericUpdater {
-+  updater = gitUpdater {
-     inherit pname version;
-     attrPath = lib.toLower pname;
-     rev-prefix = "v";
--    versionLister = "${common-updater-scripts}/bin/list-git-tags --url=${homepage}";
-   };
-   updateScript = builtins.elemAt updater 0;
-   updateArgs = map (lib.escapeShellArg) (builtins.tail updater);
+diff --git a/pkgs/applications/office/paperwork/paperwork-gtk.nix b/pkgs/applications/office/paperwork/paperwork-gtk.nix
+index f80f40929a19..81fc8c075f1c 100644
+--- a/pkgs/applications/office/paperwork/paperwork-gtk.nix
++++ b/pkgs/applications/office/paperwork/paperwork-gtk.nix
+@@ -138,7 +138,7 @@ python3Packages.buildPythonApplication rec {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl common-updater-scripts
+-    version=$(list-git-tags https://gitlab.gnome.org/World/OpenPaperwork/paperwork.git | sed 's/^v//' | sort -V | tail -n1)
++    version=$(list-git-tags | sed 's/^v//' | sort -V | tail -n1)
+     update-source-version paperwork "$version" --file=pkgs/applications/office/paperwork/src.nix
+     docs_version="$(curl https://gitlab.gnome.org/World/OpenPaperwork/paperwork/-/raw/$version/paperwork-gtk/src/paperwork_gtk/model/help/screenshot.sh | grep TEST_DOCS_TAG= | cut -d'"' -f2)"
+     update-source-version paperwork.sample_docs "$docs_version" --file=pkgs/applications/office/paperwork/src.nix --version-key=rev
