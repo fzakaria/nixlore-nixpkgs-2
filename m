@@ -1,15 +1,50 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-preexec: 0.4.1 -> 0.5.0
-Date: Sat, 23 Apr 2022 16:43:46 +0000
-Message-ID: <169685.merged.1650732226@nixpkgs.nixlore.dev>
-In-Reply-To: <169685@nixpkgs.nixlore.dev>
-References: <169685@nixpkgs.nixlore.dev>
+Subject: haruna: request update 0.7.3 -> 0.8.0
+Date: Sat, 23 Apr 2022 16:46:22 +0000
+Message-ID: <169970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169685
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169970
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1161e52b7c36fb908fd1eb26f141278b544cddb5.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: haruna
+
+current version: 0.7.3
+desired version: 0.8.0
+
+###### Notify maintainers
+
+maintainers: @jojosch
+
+###### Note for maintainers
+
+I tried to update it myself, but when trying to open the result I get either:
+```
+fish: Job 1, '/nix/store/qjwn854dkqnbbx6pc6aw…' terminated by signal SIGSEGV (Address boundary error)
+```
+or:
+```
+unknown() : QQmlApplicationEngine failed to load component
+
+unknown() : qrc:/qml/main.qml:78:5: SettingsEditor is not a type
+```
+Some dependencies could be moved to `nativeBuildInputs`, since they are build time only.
+
+The project supports `yt-dlp` other than `youtube-dl`. Since `mpv` uses the former, maybe switching could be considered.
+
+The homepage is outdated. It's now "https://invent.kde.org/multimedia/haruna".
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169970
