@@ -1,38 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.can: add missing input
-Date: Sat, 23 Apr 2022 18:25:11 +0000
-Message-ID: <169992.patch.5aab7a2babd7@nixpkgs.nixlore.dev>
-In-Reply-To: <169992@nixpkgs.nixlore.dev>
-References: <169992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2022-04-20 -> 2022-04-23
+Date: Sat, 23 Apr 2022 18:25:45 +0000
+Message-ID: <169993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169992/commits/5aab7a2babd71a34d21392c6575de4fc43dfdbc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169993
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/can/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
+Update to latest upstream release 2022-04-23
 
-diff --git a/pkgs/development/python-modules/can/default.nix b/pkgs/development/python-modules/can/default.nix
-index 18077ce78cc8..8e7a8b7ea0e8 100644
---- a/pkgs/development/python-modules/can/default.nix
-+++ b/pkgs/development/python-modules/can/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , future
- , hypothesis
-+, packaging
- , parameterized
- , msgpack
- , pyserial
-@@ -29,6 +30,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     msgpack
-+    packaging
-     pyserial
-     typing-extensions
-     wrapt
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169993
+base-commit: c553acd27fdcbc5de4d8ec26a829d9fc2870901b
