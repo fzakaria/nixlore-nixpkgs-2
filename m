@@ -1,49 +1,101 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] freeglut: 3.2.1 -> 3.2.2
-Date: Sat, 23 Apr 2022 15:25:01 +0000
-Message-ID: <169962.patch.43f0842a919a@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] gnupg: 2.3.6 -> 2.3.7
+Date: Sat, 23 Apr 2022 15:25:02 +0000
+Message-ID: <169962.patch.bf817382e736@nixpkgs.nixlore.dev>
 In-Reply-To: <169962@nixpkgs.nixlore.dev>
 References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/43f0842a919aff11eb92334ad0c12f434c8c2b71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/bf817382e7364435fc460e43d2fb14c6d93b1b77
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Release announcement: https://dev.gnupg.org/T5947
+- Removed CVE-2022-34903 patch which is included in 2.3.7
 ---
- pkgs/development/libraries/freeglut/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ pkgs/tools/security/gnupg/23.nix              |  7 +--
+ ...led-status-messages-in-NOTATION_DATA.patch | 45 -------------------
+ 2 files changed, 2 insertions(+), 50 deletions(-)
+ delete mode 100644 pkgs/tools/security/gnupg/CVE-2022-34903-g10-fix-garbled-status-messages-in-NOTATION_DATA.patch
 
-diff --git a/pkgs/development/libraries/freeglut/default.nix b/pkgs/development/libraries/freeglut/default.nix
-index 0e81e2188af3..21b2d117558b 100644
---- a/pkgs/development/libraries/freeglut/default.nix
-+++ b/pkgs/development/libraries/freeglut/default.nix
-@@ -1,23 +1,14 @@
--{ lib, stdenv, fetchurl, fetchpatch, libXi, libXrandr, libXxf86vm, libGL, libGLU, xlibsWrapper, cmake }:
-+{ lib, stdenv, fetchurl, libXi, libXrandr, libXxf86vm, libGL, libGLU, xlibsWrapper, cmake }:
+diff --git a/pkgs/tools/security/gnupg/23.nix b/pkgs/tools/security/gnupg/23.nix
+index 13364f5498a8..b25cf9e28c16 100644
+--- a/pkgs/tools/security/gnupg/23.nix
++++ b/pkgs/tools/security/gnupg/23.nix
+@@ -15,11 +15,11 @@ assert guiSupport -> pinentry != null && enableMinimal == false;
  
  stdenv.mkDerivation rec {
-   pname = "freeglut";
--  version = "3.2.1";
-+  version = "3.2.2";
+   pname = "gnupg";
+-  version = "2.3.6";
++  version = "2.3.7";
  
    src = fetchurl {
-     url = "mirror://sourceforge/freeglut/freeglut-${version}.tar.gz";
--    sha256 = "0s6sk49q8ijgbsrrryb7dzqx2fa744jhx1wck5cz5jia2010w06l";
-+    sha256 = "sha256-xZRKCC3wu6lrV1bd2x910M1yzie1OVxsHd6Fwv8pelA=";
+     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-Iff+L8XC8hQYSrBQl37HqOME5Yv64qsJj+xp+Pq9qcE=";
++    sha256 = "sha256-7hY6X7nsmf/BsY5l+u+NCGgAxXE9FaZyq1fTeZ2oNmk=";
    };
  
--  patches = [
--    (fetchpatch {
--      # upstream build fix against -fno-common compilers like >=gcc-10
--      url = "https://github.com/dcnieho/FreeGLUT/commit/b9998bbc1e1c329f6bf69c24606a2be7a4973b8c.patch";
--      sha256 = "0j43vrnm22mz3r3c43szgcnil19cx9vcydzky9gwzqlyacr51swd";
--      stripLen = 2;
--    })
--  ];
--
-   outputs = [ "out" "dev" ];
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+@@ -35,9 +35,6 @@ stdenv.mkDerivation rec {
+     ./allow-import-of-previously-known-keys-even-without-UI.patch
+     ./accept-subkeys-with-a-good-revocation-but-no-self-sig.patch
  
-   nativeBuildInputs = [ cmake ];
+-    # Patch from upstream 34c649b36013, https://dev.gnupg.org/T6027
+-    ./CVE-2022-34903-g10-fix-garbled-status-messages-in-NOTATION_DATA.patch
+-
+     # Patch for DoS vuln from https://seclists.org/oss-sec/2022/q3/27
+     ./v3-0001-Disallow-compressed-signatures-and-certificates.patch
+   ];
+diff --git a/pkgs/tools/security/gnupg/CVE-2022-34903-g10-fix-garbled-status-messages-in-NOTATION_DATA.patch b/pkgs/tools/security/gnupg/CVE-2022-34903-g10-fix-garbled-status-messages-in-NOTATION_DATA.patch
+deleted file mode 100644
+index 4383475a1c83..000000000000
+--- a/pkgs/tools/security/gnupg/CVE-2022-34903-g10-fix-garbled-status-messages-in-NOTATION_DATA.patch
++++ /dev/null
+@@ -1,45 +0,0 @@
+-commit 34c649b3601383cd11dbc76221747ec16fd68e1b
+-Author: Werner Koch <wk@gnupg.org>
+-Date:   2022-06-14 11:33:27 +0200
+-
+-    g10: Fix garbled status messages in NOTATION_DATA
+-    
+-    * g10/cpr.c (write_status_text_and_buffer): Fix off-by-one
+-    --
+-    
+-    Depending on the escaping and line wrapping the computed remaining
+-    buffer length could be wrong.  Fixed by always using a break to
+-    terminate the escape detection loop.  Might have happened for all
+-    status lines which may wrap.
+-    
+-    GnuPG-bug-id: T6027
+-
+-diff --git a/g10/cpr.c b/g10/cpr.c
+-index 9bfdd3c34..fa8005d6f 100644
+---- a/g10/cpr.c
+-+++ b/g10/cpr.c
+-@@ -372,20 +372,15 @@ write_status_text_and_buffer (int no, const char *string,
+-             }
+-           first = 0;
+-         }
+--      for (esc=0, s=buffer, n=len; n && !esc; s++, n--)
+-+      for (esc=0, s=buffer, n=len; n; s++, n--)
+-         {
+-           if (*s == '%' || *(const byte*)s <= lower_limit
+-               || *(const byte*)s == 127 )
+-             esc = 1;
+-           if (wrap && ++count > wrap)
+--            {
+--              dowrap=1;
+--              break;
+--            }
+--        }
+--      if (esc)
+--        {
+--          s--; n++;
+-+            dowrap=1;
+-+          if (esc || dowrap)
+-+            break;
+-         }
+-       if (s != buffer)
+-         es_fwrite (buffer, s-buffer, 1, statusfp);
