@@ -1,32 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patchSourcetimePath(Bash|Csh|Fish|Posix): init; root: fix thisroot.* setxrd.*
-Date: Sat, 23 Apr 2022 01:03:45 +0000
-Message-ID: <169579.c1107118502@nixpkgs.nixlore.dev>
-In-Reply-To: <169579@nixpkgs.nixlore.dev>
-References: <169579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: remove samuelgrf from maintainers
+Date: Sat, 23 Apr 2022 01:08:43 +0000
+Message-ID: <169856.rc856731050@nixpkgs.nixlore.dev>
+In-Reply-To: <169856.patch.9e26e53a66fa@nixpkgs.nixlore.dev>
+References: <169856@nixpkgs.nixlore.dev> <169856.patch.9e26e53a66fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169579#issuecomment-1107118502
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169856#discussion_r856731050
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: builder for '/nix/store/rf3vrqywrdiy029hymva2y1s9jpm3dn5-llvm-9.0.1.drv' failed with exit code 1;
-       last 10 log lines:
-       can't find file to patch at input line 5
-       Perhaps you used the wrong -p or --strip option?
-       The text leading up to this was:
-       > --------------------------
-       > |diff --git a/llvm/tools/llvm-readobj/ELFDumper.cpp b/llvm/tools/llvm-readobj/ELFDumper.cpp
-       > |index 4e1cb7d544e7..972d41ea104b 100644
-       > |--- a/llvm/tools/llvm-readobj/ELFDumper.cpp
-       > |+++ b/llvm/tools/llvm-readobj/ELFDumper.cpp
-       > --------------------------
-       > File to patch:
-       > Skip this patch? [y]
-       > Skipping patch.
-       > 1 out of 1 hunk ignored
-       For full logs, run 'nix log /nix/store/rf3vrqywrdiy029hymva2y1s9jpm3dn5-llvm-9.0.1.drv'.
+> diff --git a/pkgs/tools/wayland/wl-clipboard-x11/default.nix b/pkgs/tools/wayland/wl-clipboard-x11/default.nix
+> @@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+>      description = "A wrapper to use wl-clipboard as a drop-in replacement for X11 clipboard tools";
+>      homepage = "https://github.com/brunelli/wl-clipboard-x11";
+>      license = licenses.gpl3Plus;
+> -    maintainers = with maintainers; [ samuelgrf ];
+> +    maintainers = with maintainers; [ ];
+
+```suggestion
+    maintainers = with maintainers; [ artturin ];
 ```
