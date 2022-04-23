@@ -1,49 +1,36 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] windows.mingw_w64: enable stripping
-Date: Sat, 23 Apr 2022 15:25:06 +0000
-Message-ID: <169962.patch.d82ce045579a@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] patchelf: 0.14.5 -> 0.15.0
+Date: Sat, 23 Apr 2022 15:25:07 +0000
+Message-ID: <169962.patch.c826b18a286e@nixpkgs.nixlore.dev>
 In-Reply-To: <169962@nixpkgs.nixlore.dev>
 References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/d82ce045579a36df43120d8174255ef49470e5e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/c826b18a286e27686495f6035d57167cf99a1109
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With 0507725 "setup-hooks/strip.sh: run RANLIB on static
-archives after stripping" it should now be safe to run strip
-on wider range of .a files.
-
-mingw-w64 is a good example where a reference was preserved
-to gcc from intermediate stage. Enabling stripping by default
-decreases `pkgsCross.mingw32` closure for 20%:
-
-Before:
-
-    $ nix path-info -rsSh $(nix-build -A pkgsCross.mingw32.stdenv)
-    ...
-    /nix/store/qzhkidff0wxhqf2gi97ng6qismzvpnbp-stdenv-linux 43.6K    1.0G
-
-After:
-
-    $ nix path-info -rsSh $(nix-build -A pkgsCross.mingw32.stdenv)
-    ...
-    /nix/store/fj4dv1n3sa3jgcb1j3nwn6njsf943n48-stdenv-linux 43.6K  792.4M
 ---
- pkgs/os-specific/windows/mingw-w64/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/tools/misc/patchelf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
-index 38293e65f70f..569b149868ff 100644
---- a/pkgs/os-specific/windows/mingw-w64/default.nix
-+++ b/pkgs/os-specific/windows/mingw-w64/default.nix
-@@ -21,7 +21,6 @@ in stdenv.mkDerivation {
-   enableParallelBuilding = true;
+diff --git a/pkgs/development/tools/misc/patchelf/default.nix b/pkgs/development/tools/misc/patchelf/default.nix
+index 855ae40fc5fb..7ce8b93e613e 100644
+--- a/pkgs/development/tools/misc/patchelf/default.nix
++++ b/pkgs/development/tools/misc/patchelf/default.nix
+@@ -7,11 +7,11 @@
  
-   buildInputs = [ windows.mingw_w64_headers ];
--  dontStrip = true;
-   hardeningDisable = [ "stackprotector" "fortify" ];
+ stdenv.mkDerivation rec {
+   pname = "patchelf";
+-  version = "0.14.5";
++  version = "0.15.0";
  
-   meta = {
+   src = fetchurl {
+     url = "https://github.com/NixOS/${pname}/releases/download/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-uaRvKYkyLrifpPYjfiCDbFe0VapDoyVF6gk7Qx2YL1w=";
++    sha256 = "sha256-9ANtPuTY4ijewb7/8PbkbYpA6eVw4AaOOdd+YuLIvcI=";
+   };
+ 
+   strictDeps = true;
