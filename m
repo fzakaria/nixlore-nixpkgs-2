@@ -1,44 +1,52 @@
-From: "Congee" <Congee@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: fix rpath for executable chrome_crashpad_handler
-Date: Sat, 23 Apr 2022 12:03:30 +0000
-Message-ID: <169854.c1107460346@nixpkgs.nixlore.dev>
-In-Reply-To: <169854@nixpkgs.nixlore.dev>
-References: <169854@nixpkgs.nixlore.dev>
+Subject: Mauiki index-fm 2.1.1 segfault when trying to start
+Date: Sat, 23 Apr 2022 12:03:53 +0000
+Message-ID: <169936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169854#issuecomment-1107460346
-X-GitHub-Login: Congee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169936
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+Trying to run index-fm 2.1.1 from unstable 
 
-  26 packages built:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Clone `nixpkgs` and run `nix-build -E 'with import /home/onny/projects/nixpkgs { }; libsForQt5.callPackage ./pkgs/applications/misc/index-fm/default.nix {}'`
+2. Run `result/bin/index`
+```
+QApplication: invalid style override 'adwaita-dark' passed, ignoring it.
+	Available styles: Breeze, qt5ct-style, Windows, Fusion
+CREATING INSTANCE OF MAUI APP
+QCommandLineParser: option not defined: "author"
+QCommandLineParser: option not defined: "license"
+QCommandLineParser: option not defined: "desktopfile"
+QFileSystemWatcher::addPaths: list is empty
+kf.kirigami: Failed to find a Kirigami platform plugin
+Setting PlacesList model (QVariant(int, 13), QVariant(int, 1), QVariant(int, 3), QVariant(int, 2))
+fish: Job 1, '/nix/store/a5a6s2n434q4jv6vh5mk…' terminated by signal SIGSEGV (Address boundary error)
+```
 
-- blockbench-electron
-- deltachat-desktop
-- electron (electron_18)
-- electron_15
-- electron_16
-- electron_17
-- element-desktop
-- element-desktop-wayland
-- freetube
-- indigenous-desktop
-- jitsi-meet-electron
-- logseq
-- micropad
-- morgen
-- nix-tour
-- obsidian
-- schildichat-desktop
-- schildichat-desktop-wayland
-- sharedown
-- stretchly
-- super-productivity
-- threema-desktop
-- todoist-electron
-- tutanota-desktop
-- uivonim
-- vieb
+### Expected behavior
+index-fm / index should run as it was already working with version 2.1.0.
+
+### Notify maintainers
+@dotlambda 
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.3-gnu, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `"nixos-21.11.337177.692729210d0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169936
