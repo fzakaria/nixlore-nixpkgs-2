@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: Fix crash when running in nix-shell
-Date: Sat, 23 Apr 2022 11:34:16 +0000
-Message-ID: <169440.merged.1650713656@nixpkgs.nixlore.dev>
-In-Reply-To: <169440@nixpkgs.nixlore.dev>
-References: <169440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: unconditionally disable pie
+Date: Sat, 23 Apr 2022 12:04:28 +0000
+Message-ID: <169212.c1107460491@nixpkgs.nixlore.dev>
+In-Reply-To: <169212@nixpkgs.nixlore.dev>
+References: <169212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169440
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169212#issuecomment-1107460491
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 06a022f786218e7a4d5c52009d75a463a9ad1292.
+This PR should be only a simplifying cleanup, no functional change.
+
+I think it's a no-op at least for x86_64. I initially suspected problematic "pie" on ia64 target but it ended up being an unrelated error.
