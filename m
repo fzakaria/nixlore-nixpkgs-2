@@ -1,128 +1,30 @@
 From: "Woze Parrot" <wozeparrot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] hyprland: init at 0.6.0beta
-Date: Sat, 23 Apr 2022 15:08:21 +0000
-Message-ID: <169960.patch.9449afccd96d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] hyprland: add a comment for future maintainers
+Date: Sat, 23 Apr 2022 15:08:22 +0000
+Message-ID: <169960.patch.33c35dda3f97@nixpkgs.nixlore.dev>
 In-Reply-To: <169960@nixpkgs.nixlore.dev>
 References: <169960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169960/commits/9449afccd96dabf4a7102c32b3c2c2d2480f209a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169960/commits/33c35dda3f97db8429e514f5907624d93246e384
 X-GitHub-Login: wozeparrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/hyprland/default.nix      | 78 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               | 13 ++++
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/applications/window-managers/hyprland/default.nix
+ pkgs/applications/window-managers/hyprland/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/window-managers/hyprland/default.nix b/pkgs/applications/window-managers/hyprland/default.nix
-new file mode 100644
-index 000000000000..a363ec7d28b6
---- /dev/null
+index a363ec7d28b6..cd186575561c 100644
+--- a/pkgs/applications/window-managers/hyprland/default.nix
 +++ b/pkgs/applications/window-managers/hyprland/default.nix
-@@ -0,0 +1,78 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, pkg-config
-+, libdrm
-+, libinput
-+, libxcb
-+, libxkbcommon
-+, mesa
-+, pango
-+, wayland
-+, wayland-protocols
-+, wayland-scanner
-+, wlroots
-+, xcbutilwm
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "hyprland";
-+  version = "0.6.0beta";
-+
-+  src = fetchFromGitHub {
-+    owner = "hyprwm";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-SHElAr8ZnLirEX8qd4vRyNaorUMi0lAEn/v5+GIlA5c=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    wayland-scanner
-+  ];
-+
-+  buildInputs = [
-+    libdrm
-+    libinput
-+    libxcb
-+    libxkbcommon
-+    mesa
-+    pango
-+    wayland
-+    wayland-protocols
-+    wlroots
-+    xcbutilwm
-+  ];
-+
-+  # patch includes to build using nix supplied header files instead of the submodule header files
-+  prePatch = ''
-+    sed -Ei 's/"\.\.\/wlroots\/include\/([a-zA-Z0-9./_-]+)"/<\1>/g' src/includes.hpp
-+  '';
-+
-+  postPatch = ''
-+    make protocols
-+  '';
-+
-+  postBuild = ''
-+    pushd ../hyprctl
-+    $CXX -std=c++20 -w ./main.cpp -o ./hyprctl
-+    popd
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    install -m755 ./Hyprland $out/bin
-+    install -m755 ../hyprctl/hyprctl $out/bin
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/vaxerski/Hyprland";
-+    description = "A dynamic tiling Wayland compositor that doesn't sacrifice on its looks";
-+    license = licenses.bsd3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ wozeparrot ];
-+    mainProgram = "Hyprland";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 71cf94a62c56..b1dd02b79e8d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3730,6 +3730,19 @@ with pkgs;
+@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+   pname = "hyprland";
+   version = "0.6.0beta";
  
-   humioctl = callPackage ../applications/logging/humioctl {};
- 
-+  hyprland = callPackage ../applications/window-managers/hyprland {
-+    wlroots = wlroots.overrideAttrs (_: {
-+      version = "unstable-2022-06-07";
-+      src = fetchFromGitLab {
-+        domain = "gitlab.freedesktop.org";
-+        owner = "wlroots";
-+        repo = "wlroots";
-+        rev = "b89ed9015c3fbe8d339e9d65cf70fdca6e5645bc";
-+        sha256 = "sha256-8y3u8CoigjoZOVbA2wCWBHlDNEakv0AVxU46/cOC00s=";
-+      };
-+    });
-+  };
-+
-   hyx = callPackage ../tools/text/hyx { };
- 
-   icdiff = callPackage ../tools/text/icdiff {};
++  # When updating Hyprland, the overridden wlroots commit must be bumped to match the commit upstream uses.
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = pname;
