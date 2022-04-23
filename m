@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epub-thumbnailer: init unstable-2022-02-10
-Date: Sat, 23 Apr 2022 10:35:00 +0000
-Message-ID: <169883.r950951197@nixpkgs.nixlore.dev>
-In-Reply-To: <169883@nixpkgs.nixlore.dev>
-References: <169883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.platformdirs: 2.5.1 -> 2.5.2
+Date: Sat, 23 Apr 2022 10:37:16 +0000
+Message-ID: <169917.c1107449782@nixpkgs.nixlore.dev>
+In-Reply-To: <169917@nixpkgs.nixlore.dev>
+References: <169917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169883#pullrequestreview-950951197
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169917#issuecomment-1107449782
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Im not massively familiar with python in nixpkgs but here are some issues that need fixing and some comments
+I'll target staging.
