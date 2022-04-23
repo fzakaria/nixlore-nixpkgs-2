@@ -1,27 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] gnomeExtensions: improve update script
-Date: Sat, 23 Apr 2022 15:54:05 +0000
-Message-ID: <168981.rc856934783@nixpkgs.nixlore.dev>
-In-Reply-To: <168981.rc856868629@nixpkgs.nixlore.dev>
-References: <168981@nixpkgs.nixlore.dev> <168981.rc856868629@nixpkgs.nixlore.dev>
+Date: Sat, 23 Apr 2022 20:20:24 +0000
+Message-ID: <168981.merged.1650745224@nixpkgs.nixlore.dev>
+In-Reply-To: <168981@nixpkgs.nixlore.dev>
+References: <168981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168981#discussion_r856934783
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168981
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-> @@ -48,28 +47,39 @@ def fetch_extension_data(uuid: str, version: str) -> Tuple[str, str]:
-> [...]
-> +    # TODO remove when Vitals@CoreCoding.com version != 53, this extension has a missing manifest.json
-> +    if url == 'https://extensions.gnome.org/extension-data/VitalsCoreCoding.com.v53.shell-extension.zip':
-> +        url = 'https://extensions.gnome.org/extension-data/VitalsCoreCoding.com.v53.shell-extension_v1BI2FB.zip'
->  
-> -    # The first time is for the maintainter, so they may have a personal backup to fix potential issues
-> +    # Yes, we download that file two times:
-> +
-> +    # The first time is for the maintainer, so they may have a personal backup to fix potential issues
-
-I agree it's not necessary. Also if you want to debug you can just get the dir out of the store.
+Merged into master as 67080603daccdc55182c151aa825ffc7b269439e.
