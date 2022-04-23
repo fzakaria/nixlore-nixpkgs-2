@@ -1,15 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] Merge staging-next into staging
-Date: Sat, 23 Apr 2022 16:15:32 +0000
-Message-ID: <169965.patch.cbc56d5cc346@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] rust-cbindgen: 0.22.0 -> 0.23.0
+Date: Sat, 23 Apr 2022 16:15:33 +0000
+Message-ID: <169965.patch.2165db62ee1e@nixpkgs.nixlore.dev>
 In-Reply-To: <169965@nixpkgs.nixlore.dev>
 References: <169965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169965/commits/cbc56d5cc346783465887e8b9b8a24e3b5d714ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169965/commits/2165db62ee1ec75f035c55e3e9f44ae84dad0127
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cbc56d5cc346783465887e8b9b8a24e3b5d714ed is a merge and has no patch of its own.]
+https://github.com/eqrion/cbindgen/releases/tag/v0.23.0
+---
+ pkgs/development/tools/rust/cbindgen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
+index e9281f0ae085..cab32c04a722 100644
+--- a/pkgs/development/tools/rust/cbindgen/default.nix
++++ b/pkgs/development/tools/rust/cbindgen/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rust-cbindgen";
+-  version = "0.22.0";
++  version = "0.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "eqrion";
+     repo = "cbindgen";
+     rev = "v${version}";
+-    sha256 = "sha256-njOAfD89I//buKniQ/FUGn7iW8//wDZlWdm9jW6k/e4=";
++    hash = "sha256-yux5VpN8UqBscu5TyojlZmu4q2uz8b9Tu++eNlPUj/M=";
+   };
+ 
+-  cargoSha256 = "sha256-1E2lmi0j3rGu+7Bxn2of+HjazREdnsYArZiXHUT8o0w=";
++  cargoSha256 = "sha256:1838dsmaqdlbd3j040bdy1fvl3z77xmcz73r11qmnqsga4yva6d7";
+ 
+   buildInputs = lib.optional stdenv.isDarwin Security;
+ 
