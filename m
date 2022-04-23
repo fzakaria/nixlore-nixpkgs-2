@@ -1,43 +1,71 @@
-From: "hypevhs" <hypevhs@users.noreply.github.com>
+From: "libjared" <libjared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.sensei: mark unbroken, override
-Date: Sat, 23 Apr 2022 23:20:18 +0000
-Message-ID: <170027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.sensei: mark unbroken, override
+Date: Sat, 23 Apr 2022 23:20:19 +0000
+Message-ID: <170027.patch.5724dddf1745@nixpkgs.nixlore.dev>
+In-Reply-To: <170027@nixpkgs.nixlore.dev>
+References: <170027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170027/commits/5724dddf1745ba3908d1e2db54fcdb36ec6f5184
 X-GitHub-Login: hypevhs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Sensei had an issue on NixOS relating to tmpfs, and 0.6.2 fixes that.
 But it still needs an override because it (the binary *and* the tests)
 require the git binary and latest hspec.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170027
-base-commit: 2541ef4282dba40710ae30ea69ebc4cf1c0e13c7
+ .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
+ .../configuration-hackage2nix/broken.yaml            |  1 -
+ .../development/haskell-modules/hackage-packages.nix |  2 --
+ 3 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index cf47ea821666..95271c1fc64d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -851,6 +851,18 @@ self: super: {
+   # test suite requires git and does a bunch of git operations
+   restless-git = dontCheck super.restless-git;
+ 
++  # requires git at test-time *and* runtime, but we'll just rely on users to
++  # bring their own git at runtime
++  sensei = overrideCabal (drv: {
++    testHaskellDepends = drv.testHaskellDepends or [] ++ [ self.hspec-meta_2_9_3 ];
++    testToolDepends = drv.testToolDepends or [] ++ [ pkgs.git ];
++  }) (super.sensei.overrideScope (self: super: {
++    hspec-meta = self.hspec-meta_2_9_3;
++    hspec = self.hspec_2_9_7;
++    hspec-core = dontCheck self.hspec-core_2_9_7;
++    hspec-discover = self.hspec-discover_2_9_7;
++  }));
++
+   # Depends on broken fluid.
+   fluid-idl-http-client = markBroken super.fluid-idl-http-client;
+   fluid-idl-scotty = markBroken super.fluid-idl-scotty;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index f18d261ce1a1..b942853b0bc5 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4467,7 +4467,6 @@ broken-packages:
+   - semigroups-actions
+   - sendgrid-haskell
+   - sendgrid-v3
+-  - sensei
+   - sensu-run
+   - sentry
+   - separated
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 7387c81da321..af58a443114a 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -241978,8 +241978,6 @@ self: {
+        testToolDepends = [ hspec-discover ];
+        description = "Automatically run Hspec tests on file modifications";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "sensenet" = callPackage
