@@ -1,53 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: disable EFI stripping
-Date: Sat, 23 Apr 2022 17:59:09 +0000
-Message-ID: <169985.patch.77a189e066a8@nixpkgs.nixlore.dev>
-In-Reply-To: <169985@nixpkgs.nixlore.dev>
-References: <169985@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot: nixos-rebuild switch fails with non-zero exit status
+Date: Sat, 23 Apr 2022 18:00:28 +0000
+Message-ID: <169693.c1107551431@nixpkgs.nixlore.dev>
+In-Reply-To: <169693@nixpkgs.nixlore.dev>
+References: <169693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169985/commits/77a189e066a839b1c8bb7cb8c125d434d15854ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169693#issuecomment-1107551431
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In Issue #169693 we found out that systemd-bootaa64.efi does not have
-required `#### LoaderInfo: systemd-boot 250.4 ####` marking.
-
-It is destroyed by `nixpkgs`'s `_doStrip` hook (part of `fixupOutputHooks`).
-It makes sense as PE32+ is a bit different from ELF where `.sdmagic` section
-is inserted.
-
-The change avoids stripping EFI files altogether by moving them out
-of default strip directories of _doStrip for the time while `fixupPhase`
-is running.
-
-Closes: https://github.com/NixOS/nixpkgs/issues/169693
----
- pkgs/os-specific/linux/systemd/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index e130abbf27ff..a32083850b57 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -666,6 +666,18 @@ stdenv.mkDerivation {
-     rm -rf $out/share/doc
-   '';
- 
-+  # Avoid *.EFI binary stripping. At least on aarch64-linux strip
-+  # removes too much from PE32+ files:
-+  #   https://github.com/NixOS/nixpkgs/issues/169693
-+  # The hack is to move EFI file out of lib/ before doStrip
-+  # run and return it after doStrip run.
-+  preFixup = lib.optionalString withEfi ''
-+    mv $out/lib/systemd/boot/efi $out/dont-strip-me
-+  '';
-+  postFixup = lib.optionalString withEfi ''
-+    mv $out/dont-strip-me $out/lib/systemd/boot/efi
-+  '';
-+
-   passthru = {
-     # The interface version prevents NixOS from switching to an
-     # incompatible systemd at runtime.  (Switching across reboots is
+Brave souls can try https://github.com/NixOS/nixpkgs/pull/169985. I wonder if it fixes the install for you.
