@@ -1,15 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lvm2: fix static compilation; mesa: disable withValgrind if valgrind-light is marked as broken
-Date: Sat, 23 Apr 2022 21:12:39 +0000
-Message-ID: <169343.c1107650272@nixpkgs.nixlore.dev>
-In-Reply-To: <169343@nixpkgs.nixlore.dev>
-References: <169343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6: init at 6.3.0
+Date: Sat, 23 Apr 2022 21:18:29 +0000
+Message-ID: <169296.c1107650988@nixpkgs.nixlore.dev>
+In-Reply-To: <169296@nixpkgs.nixlore.dev>
+References: <169296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169343#issuecomment-1107650272
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#issuecomment-1107650988
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-iirc the infinite recursion can also be solved by switching to `util-linuxMinimal`, although if `util-linux` is only used for this script/service, having it be optional entirely might be the better option
+> These "Generating" parts don't.
+
+thx for confirm
+
+i just dont see any signs of parallel-processing in https://code.qt.io/cgit/qt/qtbase.git/tree/src/tools/moc
+can you please add `ninjaFlags = [ "-d" "explain" ];` to your `qtbase.nix` and post some output?
+and/or can you post some of your `ps -eHF` process tree while moc is running?
+
+~~edit: seems like this is caused by cmake ... in that case, add `cmakeFlags = [ "--debug-output" ];` to `qtbase.nix`~~
+edit: no, the `[x/y]` progress is from ninja. cmake has `[x%]` progress
+
+edit: not this is probably an upstream bug, and should not block this PR
+maybe a buggy [cmake macro](https://cmake.org/cmake/help/latest/prop_tgt/AUTOMOC.html)?
