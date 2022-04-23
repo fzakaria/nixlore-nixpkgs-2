@@ -1,43 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] rust-cbindgen: 0.22.0 -> 0.23.0
-Date: Sat, 23 Apr 2022 16:15:33 +0000
-Message-ID: <169965.patch.2165db62ee1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] rust-cbindgen: adopt
+Date: Sat, 23 Apr 2022 16:15:34 +0000
+Message-ID: <169965.patch.b875cb256012@nixpkgs.nixlore.dev>
 In-Reply-To: <169965@nixpkgs.nixlore.dev>
 References: <169965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169965/commits/2165db62ee1ec75f035c55e3e9f44ae84dad0127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169965/commits/b875cb256012efa0f944a8fa50bf340bb8043783
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eqrion/cbindgen/releases/tag/v0.23.0
+Primary consumer of this package is firefox and spidermonkey, which I
+already invest a lot of time in anyway.
 ---
- pkgs/development/tools/rust/cbindgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/rust/cbindgen/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
-index e9281f0ae085..cab32c04a722 100644
+index cab32c04a722..347534329b1b 100644
 --- a/pkgs/development/tools/rust/cbindgen/default.nix
 +++ b/pkgs/development/tools/rust/cbindgen/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-cbindgen";
--  version = "0.22.0";
-+  version = "0.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "eqrion";
-     repo = "cbindgen";
-     rev = "v${version}";
--    sha256 = "sha256-njOAfD89I//buKniQ/FUGn7iW8//wDZlWdm9jW6k/e4=";
-+    hash = "sha256-yux5VpN8UqBscu5TyojlZmu4q2uz8b9Tu++eNlPUj/M=";
+@@ -33,6 +33,6 @@ rustPlatform.buildRustPackage rec {
+     description = "A project for generating C bindings from Rust code";
+     homepage = "https://github.com/eqrion/cbindgen";
+     license = licenses.mpl20;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ hexa ];
    };
- 
--  cargoSha256 = "sha256-1E2lmi0j3rGu+7Bxn2of+HjazREdnsYArZiXHUT8o0w=";
-+  cargoSha256 = "sha256:1838dsmaqdlbd3j040bdy1fvl3z77xmcz73r11qmnqsga4yva6d7";
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
+ }
