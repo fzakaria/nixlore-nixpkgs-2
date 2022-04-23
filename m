@@ -1,40 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pynetdicom: 2.0.1 -> 2.0.2
-Date: Sat, 23 Apr 2022 18:25:09 +0000
-Message-ID: <169992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pynetdicom: 2.0.1 -> 2.0.2
+Date: Sat, 23 Apr 2022 18:25:10 +0000
+Message-ID: <169992.patch.bafe6ab889bd@nixpkgs.nixlore.dev>
+In-Reply-To: <169992@nixpkgs.nixlore.dev>
+References: <169992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169992/commits/bafe6ab889bdc3c60136e20e8e316f2ca14d07d1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/pydicom/pynetdicom/releases/tag/v2.0.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169992
-base-commit: c8c2bbb27f7703177b43c402dcc334bfb6563f44
+ .../python-modules/pynetdicom/default.nix            | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pynetdicom/default.nix b/pkgs/development/python-modules/pynetdicom/default.nix
+index fa2b369aa2ba..32c93b50e55e 100644
+--- a/pkgs/development/python-modules/pynetdicom/default.nix
++++ b/pkgs/development/python-modules/pynetdicom/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pynetdicom";
+-  version = "2.0.1";
++  version = "2.0.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "pydicom";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-28SoOdS6sAj3KrfJT8PR2k8XLEY2zh0k9w1eq1y7V8M=";
++    sha256 = "sha256-/JWQUtFBW4uqCbs/nUxj1pRBfTCXV4wcqTkqvzpdFrM=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -40,14 +40,17 @@ buildPythonPackage rec {
+     "TestAEGoodAssociation"
+     "TestEchoSCP"
+     "TestEchoSCPCLI"
++    "TestEventHandlingAcceptor"
+     "TestFindSCP"
+     "TestFindSCPCLI"
+     "TestGetSCP"
+     "TestGetSCPCLI"
+     "TestMoveSCP"
+     "TestMoveSCPCLI"
++    "TestPrimitive_N_GET"
+     "TestQRGetServiceClass"
+     "TestQRMoveServiceClass"
++    "TestSearch"
+     "TestState"
+     "TestStorageServiceClass"
+     "TestStoreSCP"
+@@ -56,6 +59,11 @@ buildPythonPackage rec {
+     "TestStoreSCUCLI"
+   ];
+ 
++  disabledTestPaths = [
++    # Ignore apps tests
++    "pynetdicom/apps/tests/"
++  ];
++
+   pythonImportsCheck = [
+     "pynetdicom"
+   ];
