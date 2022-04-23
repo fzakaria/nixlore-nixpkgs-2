@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.faraday-plugins: 1.6.3 -> 1.6.4
-Date: Sat, 23 Apr 2022 09:46:27 +0000
-Message-ID: <169900.r950949444@nixpkgs.nixlore.dev>
-In-Reply-To: <169900@nixpkgs.nixlore.dev>
-References: <169900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.denonavr: 0.10.10 -> 0.10.11
+Date: Sat, 23 Apr 2022 09:46:45 +0000
+Message-ID: <169905.r950949459@nixpkgs.nixlore.dev>
+In-Reply-To: <169905@nixpkgs.nixlore.dev>
+References: <169905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169900#pullrequestreview-950949444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169905#pullrequestreview-950949459
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
