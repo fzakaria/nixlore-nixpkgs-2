@@ -1,24 +1,31 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muon: init at unstable-2022-09-24
-Date: Sat, 23 Apr 2022 15:16:59 +0000
-Message-ID: <169961.c1107519372@nixpkgs.nixlore.dev>
-In-Reply-To: <169961@nixpkgs.nixlore.dev>
-References: <169961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pur: 5.4.2 -> 6.1.0
+Date: Sat, 23 Apr 2022 15:17:06 +0000
+Message-ID: <169864.rc856931704@nixpkgs.nixlore.dev>
+In-Reply-To: <169864.patch.0972fd249445@nixpkgs.nixlore.dev>
+References: <169864@nixpkgs.nixlore.dev> <169864.patch.0972fd249445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169961#issuecomment-1107519372
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169864#discussion_r856931704
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current problems are:
+> diff --git a/pkgs/development/tools/pur/default.nix b/pkgs/development/tools/pur/default.nix
+> @@ -4,25 +4,17 @@
+> [...]
+> -      click = self.callPackage ../../../development/python2-modules/click/default.nix { };
+> -    };
+> -  };
+> -  inherit (py.pkgs) buildPythonApplication click pytestCheckHook;
+> +  inherit (python3.pkgs) buildPythonApplication click pytestCheckHook;
+>  in
+> -
+>  buildPythonApplication rec {
 
-- [x] libpkgconf is not being found (solved).
-- [x] `-Ddocs=enabled` fails (solved)
-- [ ] tests fail (because they try to find Python3 via `#!/usr/bin/env python3` and fail).
-- [ ] darwin hates everything
+Use `python3.pkgs` and remove the `let...in` as it's no longer needed.
 
-Related:
-
-https://github.com/NixOS/nix/pull/3160
+```suggestion
+python3.pkgs.buildPythonApplication rec {
+```
