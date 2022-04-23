@@ -1,17 +1,35 @@
-From: "valwithoutfriends" <valwithoutfriends@users.noreply.github.com>
+From: "armeenm" <armeenm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DaVinci Resolve Studio 18 Beta
-Date: Sat, 23 Apr 2022 18:49:11 +0000
-Message-ID: <169901.c1107614597@nixpkgs.nixlore.dev>
-In-Reply-To: <169901@nixpkgs.nixlore.dev>
-References: <169901@nixpkgs.nixlore.dev>
+Subject: mono: LLVM backend
+Date: Sat, 23 Apr 2022 18:51:06 +0000
+Message-ID: <169995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169901#issuecomment-1107614597
-X-GitHub-Login: valwithoutfriends
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169995
+X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [Davinci-resolve 17](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/video/davinci-resolve/default.nix) is already on master and `nixos-unstable`. Do you specifically need v18?
+###### Checklist
+The LLVM backend for Mono [looks like it could be bumped](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/mono/llvm.nix).
 
-18b has Cloud-based project libaries what I need as my daily use. And lost of new stuff comparing to 17
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: mono
+
+current version: 2017-02-15
+desired version: [2022-04-18](https://github.com/dotnet/llvm-project/commits/release/11.x)
+
+###### Notify maintainers
+
+maintainers: @thoughtpolice
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169995
