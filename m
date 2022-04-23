@@ -1,48 +1,71 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hmmlearn: fix build
-Date: Sat, 23 Apr 2022 17:31:52 +0000
-Message-ID: <169979.patch.6c5bdde0c47b@nixpkgs.nixlore.dev>
-In-Reply-To: <169979@nixpkgs.nixlore.dev>
-References: <169979@nixpkgs.nixlore.dev>
+Subject: Swiftshader not building
+Date: Sat, 23 Apr 2022 17:31:55 +0000
+Message-ID: <169980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169979/commits/6c5bdde0c47b18754256d291d001ceb019b270ae
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169980
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/hmmlearn/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+### Describe the bug
+The swiftshader derivation is not properly building.
 
-diff --git a/pkgs/development/python-modules/hmmlearn/default.nix b/pkgs/development/python-modules/hmmlearn/default.nix
-index bdeff30b7612..8c699af97526 100644
---- a/pkgs/development/python-modules/hmmlearn/default.nix
-+++ b/pkgs/development/python-modules/hmmlearn/default.nix
-@@ -1,4 +1,6 @@
--{ lib, fetchurl, buildPythonPackage, numpy, scikit-learn, setuptools-scm, cython, pytest }:
-+{ lib, fetchurl, buildPythonPackage
-+, numpy, scikit-learn, pybind11, setuptools-scm, cython
-+, pytestCheckHook }:
- 
- buildPythonPackage rec {
-   pname = "hmmlearn";
-@@ -9,13 +11,12 @@ buildPythonPackage rec {
-     sha256 = "sha256-a0snIPJ6912pNnq02Q3LAPONozFo322Rf57F3mZw9uE=";
-   };
- 
--  buildInputs = [ setuptools-scm cython ];
-+  buildInputs = [ setuptools-scm cython pybind11 ];
-   propagatedBuildInputs = [ numpy scikit-learn ];
--  checkInputs = [ pytest ];
-+  checkInputs = [ pytestCheckHook ];
- 
--  checkPhase = ''
--    pytest --pyargs hmmlearn
--  '';
-+  pythonImportsCheck = [ "hmmlearn" ];
-+  pytestFlagsArray = [ "--pyargs" "hmmlearn" ];
- 
-   meta = with lib; {
-     description = "Hidden Markov Models in Python with scikit-learn like API";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ...clone the nixpkgs repository master branch
+2. ...nix-build -A swiftshader
+
+### Expected behavior
+The expected behaviour is for the derivation to build, but it doesn't giving:
+```
+[...]
+[ 15%] [32mBuilding CXX object third_party/SPIRV-Tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/basic_block.cpp.o[0m
+In file included from [01m[K/build/SwiftShader-4ed9d34/tests/MathUnitTests/unittests.cpp:15[m[K:
+In member function '[01m[Ksw::RGB9E5::operator unsigned int() const[m[K',
+    inlined from '[01m[Kvirtual void MathTest_SharedExponentSparse_Test::TestBody()[m[K' at [01m[K/build/SwiftShader-4ed9d34/tests/MathUnitTests/unittests.cpp:91:42[m[K:
+[01m[K/build/SwiftShader-4ed9d34/src/System/../System/Half.hpp:115:68:[m[K [01;31m[Kerror: [m[K'[01m[K<anonymous>[m[K' is used uninitialized [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wuninitialized-Werror=uninitialized]8;;[m[K]
+  115 |                 return *reinterpret_cast<const unsigned int *>(this[01;31m[K)[m[K;
+      |                                                                    [01;31m[K^[m[K
+[01m[K/build/SwiftShader-4ed9d34/tests/MathUnitTests/unittests.cpp:[m[K In member function '[01m[Kvirtual void MathTest_SharedExponentSparse_Test::TestBody()[m[K':
+[01m[K/build/SwiftShader-4ed9d34/tests/MathUnitTests/unittests.cpp:91:56:[m[K [01;36m[Knote: [m[K'[01m[K<anonymous>[m[K' declared here
+   91 |                 unsigned int val = RGB9E5(f, 0.0f, 0.0f[01;36m[K)[m[K;
+      |                                                        [01;36m[K^[m[K
+In file included from [01m[K/build/SwiftShader-4ed9d34/tests/MathUnitTests/unittests.cpp:15[m[K:
+In member function '[01m[Ksw::RGB9E5::operator unsigned int() const[m[K',
+    inlined from '[01m[Kvirtual void MathTest_SharedExponentRandom_Test::TestBody()[m[K' at [01m[K/build/SwiftShader-4ed9d34/tests/MathUnitTests/unittests.cpp:112:36[m[K:
+[01m[K/build/SwiftShader-4ed9d34/src/System/../System/Half.hpp:115:68:[m[K [01;31m[Kerror: [m[K'[01m[K<anonymous>[m[K' is used uninitialized [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wuninitialized-Werror=uninitialized]8;;[m[K]
+  115 |                 return *reinterpret_cast<const unsigned int *>(this[01;31m[K)[m[K;
+      |                                                                    [01;31m[K^[m[K
+[01m[K/build/SwiftShader-4ed9d34/tests/MathUnitTests/unittests.cpp:[m[K In member function '[01m[Kvirtual void MathTest_SharedExponentRandom_Test::TestBody()[m[K':
+[01m[K/build/SwiftShader-4ed9d34/tests/MathUnitTests/unittests.cpp:112:50:[m[K [01;36m[Knote: [m[K'[01m[K<anonymous>[m[K' declared here
+  112 |                 unsigned int val = RGB9E5(r, g, b[01;36m[K)[m[K;
+      |                                                  [01;36m[K^[m[K
+In file included from [01m[K/build/SwiftShader-4ed9d34/tests/MathUnitTests/unittests.cpp:15[m[K:
+In member function '[01m[Ksw::RGB9E5::operator unsigned int() const[m[K',
+    inlined from '[01m[Kvirtual void MathTest_SharedExponentExhaustive_Test::TestBody()[m[K' at [01m[K/build/SwiftShader-4ed9d34/tests/MathUnitTests/unittests.cpp:129:42[m[K:
+[01m[K/build/SwiftShader-4ed9d34/src/System/../System/Half.hpp:115:68:[m[K [01;31m[Kerror: [m[K'[01m[K<anonymous>[m[K' is used uninitialized [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wuninitialized-Werror=uninitialized]8;;[m[K]
+  115 |                 return *reinterpret_cast<const unsigned int *>(this[01;31m[K)[m[K;
+      |                                                                    [01;31m[K^[m[K
+[01m[K/build/SwiftShader-4ed9d34/tests/MathUnitTests/unittests.cpp:[m[K In member function '[01m[Kvirtual void MathTest_SharedExponentExhaustive_Test::TestBody()[m[K':
+[01m[K/build/SwiftShader-4ed9d34/tests/MathUnitTests/unittests.cpp:129:56:[m[K [01;36m[Knote: [m[K'[01m[K<anonymous>[m[K' declared here
+  129 |                 unsigned int val = RGB9E5(f, 0.0f, 0.0f[01;36m[K)[m[K;
+      |                                                        [01;36m[K^[m[K
+cc1plus: all warnings being treated as errors
+make[2]: *** [tests/MathUnitTests/CMakeFiles/math-unittests.dir/build.make:90: tests/MathUnitTests/CMakeFiles/math-unittests.dir/unittests.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:2537: tests/MathUnitTests/CMakeFiles/math-unittests.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 15%] [32mBuilding CXX object third_party/SPIRV-Tools/source/CMakeFiles/SPIRV-Tools-shared.dir/val/construct.cpp.o[0m
+[...]
+```
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@expipiplus1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/169980
