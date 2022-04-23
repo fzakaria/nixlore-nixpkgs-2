@@ -1,65 +1,43 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "cid-chan" <cid-chan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tree-sitter-grammars.tree-sitter-pgn: init
-Date: Sat, 23 Apr 2022 16:26:24 +0000
-Message-ID: <169967.patch.4c83c0b02709@nixpkgs.nixlore.dev>
-In-Reply-To: <169967@nixpkgs.nixlore.dev>
-References: <169967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vapoursynth: R57 -> R58
+Date: Sat, 23 Apr 2022 16:35:35 +0000
+Message-ID: <169968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169967/commits/4c83c0b02709cc6f864485490f9120e8aef9755b
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169968
+X-GitHub-Login: cid-chan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/default.nix    |  1 +
- .../parsing/tree-sitter/grammars/tree-sitter-pgn.json | 11 +++++++++++
- pkgs/development/tools/parsing/tree-sitter/update.nix |  4 ++++
- 3 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-pgn.json
+###### Description of changes
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-index 6474e71c942c..cb083bd06c75 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-@@ -58,6 +58,7 @@
-   tree-sitter-ocaml = lib.importJSON ./tree-sitter-ocaml.json;
-   tree-sitter-org-nvim = lib.importJSON ./tree-sitter-org-nvim.json;
-   tree-sitter-perl = lib.importJSON ./tree-sitter-perl.json;
-+  tree-sitter-pgn = lib.importJSON ./tree-sitter-pgn.json;
-   tree-sitter-php = lib.importJSON ./tree-sitter-php.json;
-   tree-sitter-pioasm = lib.importJSON ./tree-sitter-pioasm.json;
-   tree-sitter-prisma = lib.importJSON ./tree-sitter-prisma.json;
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-pgn.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-pgn.json
-new file mode 100644
-index 000000000000..786fec353d5f
---- /dev/null
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-pgn.json
-@@ -0,0 +1,11 @@
-+{
-+  "url": "https://github.com/rolandwalker/tree-sitter-pgn",
-+  "rev": "e26ee30850f0cb81541480cf1e2c70385bdb013a",
-+  "date": "2021-08-25T17:57:38-04:00",
-+  "path": "/nix/store/fj882ab2hl3qrz45zvq366na6d2gqv8v-tree-sitter-pgn",
-+  "sha256": "1c4602jmq3p7p7splzip76863l1z3rgbjlbksqv0diqjxp7c42gq",
-+  "fetchLFS": false,
-+  "fetchSubmodules": false,
-+  "deepClone": false,
-+  "leaveDotGit": false
-+}
-diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
-index 5c10dbaf9c7d..54aa2c850a52 100644
---- a/pkgs/development/tools/parsing/tree-sitter/update.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
-@@ -184,6 +184,10 @@ let
-       orga = "bkegley";
-       repo = "tree-sitter-graphql";
-     };
-+    "tree-sitter-pgn" = {
-+      orga = "rolandwalker";
-+      repo = "tree-sitter-pgn";
-+    };
-     "tree-sitter-perl" = {
-       orga = "ganezdragon";
-       repo = "tree-sitter-perl";
+Update to R58.
+
+Did some simple testing with vapoursynth-editor and vspipe (including with ffms2 from nixpkgs)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169968
+base-commit: 40696c3e6f84d8ad6ed265541ef826c245fd5171
