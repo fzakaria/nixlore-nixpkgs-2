@@ -1,15 +1,18 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzflag: 2.4.22 -> 2.4.24
-Date: Thu, 21 Apr 2022 18:39:12 +0000
-Message-ID: <163758.merged.1650566352@nixpkgs.nixlore.dev>
-In-Reply-To: <163758@nixpkgs.nixlore.dev>
-References: <163758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-du: 0.4.1 -> 0.5.0
+Date: Sat, 23 Apr 2022 03:53:48 +0000
+Message-ID: <164039.c1107353811@nixpkgs.nixlore.dev>
+In-Reply-To: <164039@nixpkgs.nixlore.dev>
+References: <164039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163758
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164039#issuecomment-1107353811
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 187764481b2bb6ce7ee825b497d4c91095622a17.
+hmmm, not sure if you will know why, but on darwin, compilation fails with
+```
+The following warnings were emitted during compilation:warning: wrapper.cpp:142:41: error: use of undeclared identifier 'requireGcStore'warning:         for (auto &[storepath, links] : findroots(store)) {warning:                                         ^warning: wrapper.cpp:21:26: note: expanded from macro 'findroots'warning: #define findroots(store) requireGcStore(*store).findRoots(false)warning:                          ^warning: 1 error generated.
+```
