@@ -1,36 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django_compressor: 3.1 -> 4.0
-Date: Sat, 23 Apr 2022 16:47:05 +0000
-Message-ID: <169971.patch.a75fcf53f32f@nixpkgs.nixlore.dev>
-In-Reply-To: <169971@nixpkgs.nixlore.dev>
-References: <169971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vigra: fix build in enblend-enfuse-4.2
+Date: Sat, 23 Apr 2022 16:50:02 +0000
+Message-ID: <169969.c1107533180@nixpkgs.nixlore.dev>
+In-Reply-To: <169969@nixpkgs.nixlore.dev>
+References: <169969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169971/commits/a75fcf53f32f2f599eedaacd4ca25f6d5bcd6e98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169969#issuecomment-1107533180
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django_compressor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/python-modules/django_compressor/default.nix b/pkgs/development/python-modules/django_compressor/default.nix
-index 82684b52374a..f71582418449 100644
---- a/pkgs/development/python-modules/django_compressor/default.nix
-+++ b/pkgs/development/python-modules/django_compressor/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-     pname = "django_compressor";
--    version = "3.1";
-+    version = "4.0";
- 
-     src = fetchPypi {
-       inherit pname version;
--      sha256 = "c4a87bf65f9a534cfaf1c321a000a229c24e50c6d62ba6ab089482db42e819d9";
-+      sha256 = "sha256-HbkbbQQpNjami9Eyjce7kNY2sClfZ7HMbU+hArn9JfY=";
-     };
-     postPatch = ''
-       substituteInPlace setup.py \
+Result of `nixpkgs-review pr 169969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+5 packages built:
+
+- digikam
+- enblend-enfuse
+- hugin
+- saga
+- vigra
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+digikam:
+
+got build log for '/nix/store/b29r42dalj2ly0qhs25j3wwhryrqiw1h-digikam-7.4.0' from 'daemon'
+When evaluating attribute ‘digikam’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/graphics/digikam/default.nix:131:3:
+```
+    |
+131 |   meta = with lib; {
+    |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+warning: unclear-gpl
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/graphics/digikam/default.nix:133:5:
+```
+    |
+133 |     license = licenses.gpl2;
+    |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
+warning: build-tools-in-build-inputs
+bison is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/graphics/digikam/default.nix:67:3:
+```
+   |
+67 |   buildInputs = [
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
+warning: build-tools-in-build-inputs
+flex is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/graphics/digikam/default.nix:67:3:
+```
+   |
+67 |   buildInputs = [
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
