@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clash between awscli2 and aws-sam-cli's botocore
-Date: Tue, 19 Apr 2022 00:17:06 +0000
-Message-ID: <108516.c1101874080@nixpkgs.nixlore.dev>
-In-Reply-To: <108516@nixpkgs.nixlore.dev>
-References: <108516@nixpkgs.nixlore.dev>
+Subject: Re: Emacs tree-sitter packages don't work
+Date: Sat, 23 Apr 2022 20:08:39 +0000
+Message-ID: <108089.closed.1650744519@nixpkgs.nixlore.dev>
+In-Reply-To: <108089@nixpkgs.nixlore.dev>
+References: <108089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108516#issuecomment-1101874080
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108089
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
