@@ -1,47 +1,38 @@
-From: "bootstrap-prime" <bootstrap.prime@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] libfido2: depend on pcsclite to support nfc keys
-Date: Sat, 23 Apr 2022 15:24:59 +0000
-Message-ID: <169962.patch.e384d91be48f@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python310Packages.python-dbusmock: 0.28.3 -> 0.28.4
+Date: Sat, 23 Apr 2022 15:25:00 +0000
+Message-ID: <169962.patch.a885d2af2249@nixpkgs.nixlore.dev>
 In-Reply-To: <169962@nixpkgs.nixlore.dev>
 References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/e384d91be48f18fc28fdd0ac9be87b117c4c5806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/a885d2af2249f4c4d8868d3a1ab34547f0ba0ef6
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libfido2/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/python-dbusmock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
-index fb08aac071b4..3dd0465a9eea 100644
---- a/pkgs/development/libraries/libfido2/default.nix
-+++ b/pkgs/development/libraries/libfido2/default.nix
-@@ -8,6 +8,7 @@
- , openssl
- , udev
- , zlib
-+, pcsclite
- }:
+diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
+index 1be846aa2ae8..dc7a744693d8 100644
+--- a/pkgs/development/python-modules/python-dbusmock/default.nix
++++ b/pkgs/development/python-modules/python-dbusmock/default.nix
+@@ -12,13 +12,13 @@
  
- stdenv.mkDerivation rec {
-@@ -24,7 +25,7 @@ stdenv.mkDerivation rec {
+ buildPythonPackage rec {
+   pname = "python-dbusmock";
+-  version = "0.28.3";
++  version = "0.28.4";
  
-   buildInputs = [ libcbor openssl zlib ]
-     ++ lib.optionals stdenv.isDarwin [ hidapi ]
--    ++ lib.optionals stdenv.isLinux [ udev ];
-+    ++ lib.optionals stdenv.isLinux [ udev pcsclite ];
+   src = fetchFromGitHub {
+     owner = "martinpitt";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-LV94F2f0Ir2Ayzk2YLL76TqeUuC0f7e+bH3vC/xKgfU=";
++    sha256 = "sha256-gsGg9zHVyDTCVZmFUI8qqXDt0ui+o3hPwjRlsYUmShg=";
+   };
  
-   cmakeFlags = [
-     "-DUDEV_RULES_DIR=${placeholder "out"}/etc/udev/rules.d"
-@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
-     "-DUSE_HIDAPI=1"
-   ] ++ lib.optionals stdenv.isLinux [
-     "-DNFC_LINUX=1"
-+    "-DUSE_PCSC=1"
-   ];
- 
-   meta = with lib; {
+   postPatch = ''
