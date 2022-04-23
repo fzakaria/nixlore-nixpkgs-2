@@ -1,49 +1,57 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.11] prometheus-nextcloud-exporter: 0.4.0 -> 0.5.1
-Date: Sat, 23 Apr 2022 11:03:40 +0000
-Message-ID: <169928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus-nextcloud-exporter: 0.4.0 -> 0.5.0
+Date: Sat, 23 Apr 2022 11:03:41 +0000
+Message-ID: <169928.patch.d47c4841c090@nixpkgs.nixlore.dev>
+In-Reply-To: <169928@nixpkgs.nixlore.dev>
+References: <169928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169928/commits/d47c4841c090fd472eb193023223956b1fc09f0c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backport of #169807, #159696.
-Updates the prometheus libary internally to fix CVE-2022-21698
-
-Regarding the 0.5.0 update (https://github.com/xperimental/nextcloud-exporter/releases/tag/v0.5.0):
-
-* JSON support (rather than XML for information fetching) is supported by Nextcloud >=21, so no risk of breakage on Nextcloud versions supported by 21.11
-* However, there's one breaking change: the `nextcloud_auth_errors_total`-metric and merged with `nextcloud_scrape_errors_total`. Since it only counts auth errors encountered by the exporter I don't know how often it was used anyways.
-
-However, it's still a breaking change! OTOH I'm not very keen on messing around with the dependencies to get the latest prometheus library running on 0.4. Not sure whta's the right call here, hence I'm leaving it open for discussion.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 9d798e5103a37013ced544392682b3d605672198)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169928
-base-commit: 433b4266cdde34164a43d97bcc164015511bbe80
+ nixos/tests/prometheus-exporters.nix                      | 2 +-
+ pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 62deb3864951..87db41716bca 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -659,7 +659,7 @@ let
+             basicAuth.nextcloud-exporter = "snakeoilpw";
+             locations."/" = {
+               root = "${pkgs.prometheus-nextcloud-exporter.src}/serverinfo/testdata";
+-              tryFiles = "/negative-space.xml =404";
++              tryFiles = "/negative-space.json =404";
+             };
+           };
+         };
+diff --git a/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix b/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
+index e07c8a5a5c0b..4f96e516278f 100644
+--- a/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "prometheus-nextcloud-exporter";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xperimental";
+     repo = "nextcloud-exporter";
+     rev = "v${version}";
+-    sha256 = "0kq0ka2gjlibl7vhk3s4z15ja5ai7cmwl144gj4dyhylp2xzr72a";
++    sha256 = "sha256-73IxGxnKgbG50nr57Wft+hh0KT7redrwXc4EZFn25qs=";
+   };
+ 
+-  vendorSha256 = "0qs3p4jl8p0323bklrrhxzql7652pm6a1hj9ch9xyfhkwsx87l4d";
++  vendorSha256 = "sha256-vIhHUFg8m6raKF82DcXRGKCgSM2FJ2VTM+MdMjP7KUY=";
+ 
+   passthru.tests = { inherit (nixosTests.prometheus-exporters) nextcloud; };
+ 
