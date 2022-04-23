@@ -1,27 +1,35 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mg,oed,oksh: fix cross-compilation
-Date: Sat, 23 Apr 2022 02:01:55 +0000
-Message-ID: <169428.rc856762780@nixpkgs.nixlore.dev>
-In-Reply-To: <169428.patch.da727b72c93b@nixpkgs.nixlore.dev>
-References: <169428@nixpkgs.nixlore.dev> <169428.patch.da727b72c93b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: init at 9.9.0
+Date: Sat, 23 Apr 2022 02:02:17 +0000
+Message-ID: <169447.c1107201197@nixpkgs.nixlore.dev>
+In-Reply-To: <169447@nixpkgs.nixlore.dev>
+References: <169447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169428#discussion_r856762780
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#issuecomment-1107201197
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/mg/default.nix b/pkgs/applications/editors/mg/default.nix
-> @@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> +  postPatch = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-> +    substituteInPlace configure --replace "./conftest" "echo"
-> +  '';
-> +
->    enableParallelBuilding = true;
->  
->    makeFlags = [ "PKG_CONFIG=${buildPackages.pkg-config}/bin/${buildPackages.pkg-config.targetPrefix}pkg-config" ];
+The wrapQtAppsHook only wraps the binaries in $out/bin. The $out/lib/peazip/peazip is not wrapped. Why you what to execute it directly? This works well for me.
 
-Still used here
+```
+    # Binaries
+    install -Dm755 peazip $out/bin/peazip
+    install -Dm755 pea $out/bin/pea
+
+    ## Symlink the available compression algorithm programs.
+    mkdir -p $out/bin/res/bin/7z
+    ln -s ${_7zz}/bin/7zz $out/bin/res/bin/7z/7z
+    mkdir -p $out/bin/res/bin/arc
+    ln -s ${archiver}/bin/arc $out/bin/res/bin/arc/
+    mkdir -p $out/bin/res/bin/brotli
+    ln -s ${brotli}/bin/brotli $out/bin/res/bin/brotli/
+    mkdir -p $out/bin/res/bin/upx
+    ln -s ${upx}/bin/upx $out/bin/res/bin/upx/
+    mkdir -p $out/bin/res/bin/zpaq
+    ln -s ${zpaq}/bin/zpaq $out/bin/res/bin/zpaq/
+    mkdir -p $out/bin/res/bin/zstd
+    ln -s ${zstd}/bin/zstd $out/bin/res/bin/zstd/
+```
