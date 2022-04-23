@@ -1,27 +1,15 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Fri, 22 Apr 2022 19:10:47 +0000
-Message-ID: <165484.rc856502733@nixpkgs.nixlore.dev>
-In-Reply-To: <165484.rc854373916@nixpkgs.nixlore.dev>
-References: <165484@nixpkgs.nixlore.dev> <165484.rc854373916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: 5.16 -> 5.17
+Date: Sat, 23 Apr 2022 04:31:10 +0000
+Message-ID: <165224.c1107358839@nixpkgs.nixlore.dev>
+In-Reply-To: <165224@nixpkgs.nixlore.dev>
+References: <165224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r856502733
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165224#issuecomment-1107358839
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyrevolve/default.nix b/pkgs/development/python-modules/pyrevolve/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    sha256 = "sha256-5a4zvyf2vfz8aI6vFMI2vxekYrcUi/YuPFvZnUOx+Zs=";
-> +  };
-> +
-> +  nativeBuildInputs = [ versioneer cython ];
-> +  propagatedBuildInputs = [ contexttimer ];
-> +
-> +  checkInputs = [ pytest numpy ];
-> +  # Using approach bellow bcs the tests fail with the pythonCheckHook
-
-done!
+@fabianhjr: any issues during the rebuild?
