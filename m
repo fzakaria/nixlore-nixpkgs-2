@@ -1,52 +1,43 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libretro dosbox fails to build on unstable
-Date: Sat, 23 Apr 2022 22:48:36 +0000
-Message-ID: <170024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
+Date: Sat, 23 Apr 2022 22:54:59 +0000
+Message-ID: <170025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170024
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Be on nixpkgs git sha `875b41570c41386017d787caefedc008ddb6e31b` (I've not bisected it more closely)
-2. Have this config in your nixos config somewhere:
-   ```nix
-   environment.systemPackages = with pkgs; [retroarchFull]
-   ```
-3. `nixos-rebuild build`
+Add an update script and update Redmine to version 4.2.5.
 
-### Expected behavior
-For the build to be successful.
+Change log: https://www.redmine.org/projects/redmine/wiki/Changelog_4_2
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+###### Things done
 
-### Additional context
-`nix log /nix/store/arskaab9sggpqc5jfh5jvwinm0znhhag-libretro-dosbox-unstable-2022-04-08.drv`:
-https://paste.sr.ht/~x10an14/451f1df94f5fc9a63d6412e14cfe48916002b9f6
-
-### Notify maintainers
-
-@thiagokokada @kolbycrouch
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.16.14, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/170024
+GitHub: https://github.com/NixOS/nixpkgs/pull/170025
+base-commit: 5b40b128b3092e8e40b797fd2bdc461a84ae2914
