@@ -1,36 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] libass: 0.15.2 -> 0.16.0
-Date: Sat, 23 Apr 2022 15:25:05 +0000
-Message-ID: <169962.patch.51d1d82cc1cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] windows.mingw_w64: enable stripping
+Date: Sat, 23 Apr 2022 15:25:06 +0000
+Message-ID: <169962.patch.d82ce045579a@nixpkgs.nixlore.dev>
 In-Reply-To: <169962@nixpkgs.nixlore.dev>
 References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/51d1d82cc1cc34f997a934464a8700ec55cf4ba2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/d82ce045579a36df43120d8174255ef49470e5e3
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+With 0507725 "setup-hooks/strip.sh: run RANLIB on static
+archives after stripping" it should now be safe to run strip
+on wider range of .a files.
 
-diff --git a/pkgs/development/libraries/libass/default.nix b/pkgs/development/libraries/libass/default.nix
-index 15e0396142f4..118238f5f5a9 100644
---- a/pkgs/development/libraries/libass/default.nix
-+++ b/pkgs/development/libraries/libass/default.nix
-@@ -11,11 +11,11 @@ assert fontconfigSupport -> fontconfig != null;
- with lib;
- stdenv.mkDerivation rec {
-   pname = "libass";
--  version = "0.15.2";
-+  version = "0.16.0";
+mingw-w64 is a good example where a reference was preserved
+to gcc from intermediate stage. Enabling stripping by default
+decreases `pkgsCross.mingw32` closure for 20%:
+
+Before:
+
+    $ nix path-info -rsSh $(nix-build -A pkgsCross.mingw32.stdenv)
+    ...
+    /nix/store/qzhkidff0wxhqf2gi97ng6qismzvpnbp-stdenv-linux 43.6K    1.0G
+
+After:
+
+    $ nix path-info -rsSh $(nix-build -A pkgsCross.mingw32.stdenv)
+    ...
+    /nix/store/fj4dv1n3sa3jgcb1j3nwn6njsf943n48-stdenv-linux 43.6K  792.4M
+---
+ pkgs/os-specific/windows/mingw-w64/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
+index 38293e65f70f..569b149868ff 100644
+--- a/pkgs/os-specific/windows/mingw-w64/default.nix
++++ b/pkgs/os-specific/windows/mingw-w64/default.nix
+@@ -21,7 +21,6 @@ in stdenv.mkDerivation {
+   enableParallelBuilding = true;
  
-   src = fetchurl {
-     url = "https://github.com/libass/libass/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-G+LfnESFpX14uxjAqO0Ve8h6Wo3UjGYZYcYlyxEoMv0=";
-+    sha256 = "sha256-Xb3p4iM5EZz47tWe6mxiOgdG71qQtonmigkBCQeOPAg=";
-   };
+   buildInputs = [ windows.mingw_w64_headers ];
+-  dontStrip = true;
+   hardeningDisable = [ "stackprotector" "fortify" ];
  
-   configureFlags = [
+   meta = {
