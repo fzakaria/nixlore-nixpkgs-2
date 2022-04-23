@@ -1,22 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rabbitmq-server doesn't build on x86_64-darwin
-Date: Sat, 23 Apr 2022 14:52:33 +0000
-Message-ID: <169956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipmiview: 2.19.0 -> 2.20.0
+Date: Sat, 23 Apr 2022 14:54:19 +0000
+Message-ID: <169947.merged.1650725659@nixpkgs.nixlore.dev>
+In-Reply-To: <169947@nixpkgs.nixlore.dev>
+References: <169947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169956
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169947
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/pull/169684 we noticed that `rabbitmq-server` doesn't build on `x86_64-darwin` anymore despite no changes relevant to this.
-
-This is probably due to a cross-compilation issue in erlang on darwin. @reckenrode did some valuable research on this: https://github.com/NixOS/nixpkgs/pull/169684#issuecomment-1107470733
-
-Probably, `elixir` and `erlang` need to go to `depsBuildBuild`, but this doesn't fix the problem entirely.
-
-CC @armeenm @NixOS/darwin-maintainers
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/169956
+Merged into master as c2657131b21bfc32fdb23e51d34bf63e5b8153cf.
