@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/linux: remove perl enableThreading=false override from stage1
-Date: Sat, 23 Apr 2022 04:02:45 +0000
-Message-ID: <169746.c1107354982@nixpkgs.nixlore.dev>
-In-Reply-To: <169746@nixpkgs.nixlore.dev>
-References: <169746@nixpkgs.nixlore.dev>
+Subject: Re: github-runner impure environment
+Date: Sat, 23 Apr 2022 04:09:07 +0000
+Message-ID: <169812.c1107356137@nixpkgs.nixlore.dev>
+In-Reply-To: <169812@nixpkgs.nixlore.dev>
+References: <169812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169746#issuecomment-1107354982
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169812#issuecomment-1107356137
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest push breaks the dependency cycle between this PR and #161925, so they can be evaluated independently.
+I was unable to reproduce this with my system on 491ad20776074706da6befe0cb8334f2df23fc00.
+
+Hopefully @veehaitch can comment on `makeWrapper` vs `patchelf`.  I am not sure if there is any history or context I am missing there; I do agree that it seems odd, and is likely the cause of the bug you are seeing.
