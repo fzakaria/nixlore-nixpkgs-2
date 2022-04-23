@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snes9x: init at 1.61
-Date: Sat, 23 Apr 2022 10:34:16 +0000
-Message-ID: <169366.merged.1650710056@nixpkgs.nixlore.dev>
-In-Reply-To: <169366@nixpkgs.nixlore.dev>
-References: <169366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: make stage3.{gmp,mpfr,mpc,isl} do what the comment says
+Date: Sat, 23 Apr 2022 10:35:30 +0000
+Message-ID: <169378.c1107449584@nixpkgs.nixlore.dev>
+In-Reply-To: <169378@nixpkgs.nixlore.dev>
+References: <169378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169366
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169378#issuecomment-1107449584
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d359c16b4a252ead36fba2af44462330e8f48aa7.
+@ofborg eval
