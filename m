@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xconq: fix build by pinning C++ standard version
-Date: Sat, 23 Apr 2022 11:23:49 +0000
-Message-ID: <169920.merged.1650713029@nixpkgs.nixlore.dev>
-In-Reply-To: <169920@nixpkgs.nixlore.dev>
-References: <169920@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-builder:_42.0_=E2=86=92_42.1?=
+Date: Sat, 23 Apr 2022 11:25:04 +0000
+Message-ID: <169588.merged.1650713104@nixpkgs.nixlore.dev>
+In-Reply-To: <169588@nixpkgs.nixlore.dev>
+References: <169588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169920
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169588
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe3de85fbd4f9a304fede13a2b71e7dfb929ffb8.
+Merged into master as d34a472735236309e2ef27227c1716feaa6b1e6a.
