@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mauiki index-fm 2.1.1 segfault when trying to start
-Date: Sat, 23 Apr 2022 16:39:19 +0000
-Message-ID: <169936.c1107531678@nixpkgs.nixlore.dev>
-In-Reply-To: <169936@nixpkgs.nixlore.dev>
-References: <169936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: 0.21.0 -> 0.21.1
+Date: Sat, 23 Apr 2022 16:40:08 +0000
+Message-ID: <169934.c1107531786@nixpkgs.nixlore.dev>
+In-Reply-To: <169934@nixpkgs.nixlore.dev>
+References: <169934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169936#issuecomment-1107531678
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169934#issuecomment-1107531786
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Downgrading QT dependencies from 5.15 to 5.14 seems to solve the problem. I'm able to launch index-fm 2.1.1 (including mauikit dependencies @ 2.1.1). Maybe this is a upstream problem?
+Thanks a lot for the review. It looks like it's working, so I'm going to merge this and revert If I see weird failures when using it on a server.
+
+I'll most probably give the tests another go on the next version.
