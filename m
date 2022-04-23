@@ -1,40 +1,89 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apacheHttpdPackages.mod_python: 3.5.0 -> unstable-2022-04-18
-Date: Sat, 23 Apr 2022 14:38:53 +0000
-Message-ID: <169954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apacheHttpdPackages.mod_python: 3.5.0 -> unstable-2022-04-18
+Date: Sat, 23 Apr 2022 14:38:54 +0000
+Message-ID: <169954.patch.1f083b9f45a2@nixpkgs.nixlore.dev>
+In-Reply-To: <169954@nixpkgs.nixlore.dev>
+References: <169954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169954/commits/1f083b9f45a2b42c762f9819e6ae278719adfdcf
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Upstream](https://modpython.org/) seems to espouse a "live at HEAD" philosophy, so let's follow that and migrate to python3 in the process (#148779).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169954
-base-commit: 46561f089130ab1d23da7602325257005bd6ee8e
+ .../apache-modules/mod_python/default.nix     | 28 ++++++++++---------
+ .../apache-modules/mod_python/install.patch   | 12 --------
+ 2 files changed, 15 insertions(+), 25 deletions(-)
+ delete mode 100644 pkgs/servers/http/apache-modules/mod_python/install.patch
+
+diff --git a/pkgs/servers/http/apache-modules/mod_python/default.nix b/pkgs/servers/http/apache-modules/mod_python/default.nix
+index 1b8ef94fae95..441617fa3b3d 100644
+--- a/pkgs/servers/http/apache-modules/mod_python/default.nix
++++ b/pkgs/servers/http/apache-modules/mod_python/default.nix
+@@ -1,31 +1,33 @@
+-{ lib, stdenv, fetchurl, apacheHttpd, python2, libintl }:
++{ lib, stdenv, fetchFromGitHub, apacheHttpd, python3, libintl }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mod_python";
+-  version = "3.5.0";
++  version = "unstable-2022-04-18";
+ 
+-  src = fetchurl {
+-    url = "http://dist.modpython.org/dist/${pname}-${version}.tgz";
+-    sha256 = "146apll3yfqk05s8fkf4acmxzqncl08bgn4rv0c1rd4qxmc91w0f";
++  src = fetchFromGitHub {
++    owner = "grisha";
++    repo = "mod_python";
++    rev = "8fded887b664a5c57b6b015fbd82ef7ca9c31021";
++    hash = "sha256-IFSWZoVqTwNaW9qh78uojy5GFG4mn4vfgG5OKN+1bjw=";
+   };
+ 
+-  patches = [ ./install.patch ];
+-
+   postPatch = ''
+     substituteInPlace dist/version.sh \
+-        --replace 'GIT=`git describe --always`' "" \
+-        --replace '-$GIT' ""
++        --replace '$GIT' ""
+   '';
+ 
+-  installFlags = [ "LIBEXECDIR=${placeholder "out"}/modules" ];
++  installFlags = [
++    "DESTDIR=${placeholder "out"}"
++  ];
+ 
+-  preInstall = ''
+-    mkdir -p $out/modules $out/bin
++  postInstall = ''
++    mv $out/nix/store/*/* $out/
++    rm -rf $out/nix
+   '';
+ 
+   passthru = { inherit apacheHttpd; };
+ 
+-  buildInputs = [ apacheHttpd python2 ]
++  buildInputs = [ apacheHttpd python3 ]
+     ++ lib.optional stdenv.isDarwin libintl;
+ 
+   meta = {
+diff --git a/pkgs/servers/http/apache-modules/mod_python/install.patch b/pkgs/servers/http/apache-modules/mod_python/install.patch
+deleted file mode 100644
+index 29667e11ed8e..000000000000
+--- a/pkgs/servers/http/apache-modules/mod_python/install.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff -ru -x '*~' mod_python-3.5.0-orig/dist/Makefile.in mod_python-3.5.0/dist/Makefile.in
+---- mod_python-3.5.0-orig/dist/Makefile.in	2013-11-12 04:21:34.000000000 +0100
+-+++ mod_python-3.5.0/dist/Makefile.in	2014-11-07 11:28:24.466377733 +0100
+-@@ -34,7 +34,7 @@
+- install_py_lib: mod_python src
+- 	@cd src; $(MAKE) psp_parser.c
+- 	if test -z "$(DESTDIR)" ; then \
+--		$(PYTHON_BIN) setup.py install --optimize 2 --force ; \
+-+		$(PYTHON_BIN) setup.py install --optimize 2 --force --prefix $(out) ; \
+- 	else \
+- 		$(PYTHON_BIN) setup.py install --optimize 2 --force --root $(DESTDIR) ; \
+- 	fi
