@@ -1,34 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] groff: disable parallel building
-Date: Sat, 23 Apr 2022 16:15:15 +0000
-Message-ID: <169965.patch.7d677e703112@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python-wrapper: use makeBinaryWrapper
+Date: Sat, 23 Apr 2022 16:15:16 +0000
+Message-ID: <169965.patch.7f802c704651@nixpkgs.nixlore.dev>
 In-Reply-To: <169965@nixpkgs.nixlore.dev>
 References: <169965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169965/commits/7d677e7031123caa8a0c3c81440781c287b8e6fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169965/commits/7f802c704651baba3adb2abdd9cc6645c987b9ad
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added upstream link: https://savannah.gnu.org/bugs/?62084
+A "python" made with the wrapper is likely to be used as a shebang. On macOS,
+this requires a binary rather than another shebang'd script.
 ---
- pkgs/tools/text/groff/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/python/wrapper.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
-index 166ec1b28036..100c2b439075 100644
---- a/pkgs/tools/text/groff/default.nix
-+++ b/pkgs/tools/text/groff/default.nix
-@@ -19,7 +19,9 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
+index 514930db359b..b36662335abe 100644
+--- a/pkgs/development/interpreters/python/wrapper.nix
++++ b/pkgs/development/interpreters/python/wrapper.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildEnv, makeWrapper
++{ lib, stdenv, buildEnv, makeBinaryWrapper
  
-   outputs = [ "out" "man" "doc" "info" "perl" ];
+ # manually pased
+ , python
+@@ -27,7 +27,7 @@ let
+     inherit ignoreCollisions;
+     extraOutputsToInstall = [ "out" ] ++ extraOutputsToInstall;
  
--  enableParallelBuilding = true;
-+  # Parallel build is failing for missing depends. Known upstream as:
-+  #   https://savannah.gnu.org/bugs/?62084
-+  enableParallelBuilding = false;
+-    nativeBuildInputs = [ makeWrapper ];
++    nativeBuildInputs = [ makeBinaryWrapper ];
  
-   patches = [
-     ./0001-Fix-cross-compilation-by-looking-for-ar.patch
+     postBuild = ''
+       if [ -L "$out/bin" ]; then
