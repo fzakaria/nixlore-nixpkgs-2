@@ -1,87 +1,65 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.hatch-vcs: init at 0.2.0
-Date: Sat, 23 Apr 2022 09:43:01 +0000
-Message-ID: <169917.patch.f79d5cb0b13e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.platformdirs: 2.5.1 -> 2.5.2
+Date: Sat, 23 Apr 2022 09:43:02 +0000
+Message-ID: <169917.patch.90d5a08c95d3@nixpkgs.nixlore.dev>
 In-Reply-To: <169917@nixpkgs.nixlore.dev>
 References: <169917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169917/commits/f79d5cb0b13eb28469b5ebda59a1337612f0be2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169917/commits/90d5a08c95d36ef29e248265ae3139a8f237e8f2
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hatch-vcs/default.nix      | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/hatch-vcs/default.nix
+ .../python-modules/platformdirs/default.nix   | 23 ++++++++-----------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hatch-vcs/default.nix b/pkgs/development/python-modules/hatch-vcs/default.nix
-new file mode 100644
-index 000000000000..6e785d0c9a28
---- /dev/null
-+++ b/pkgs/development/python-modules/hatch-vcs/default.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
+index 584d9361fb76..367c0829734c 100644
+--- a/pkgs/development/python-modules/platformdirs/default.nix
++++ b/pkgs/development/python-modules/platformdirs/default.nix
+@@ -1,32 +1,29 @@
+ { lib
+ , appdirs
+ , buildPythonPackage
+-, fetchFromGitHub
+-, platformdirs
 +, fetchPypi
-+, pytestCheckHook
-+, pythonOlder
-+, git
+ , pytest-mock
+ , pytestCheckHook
+ , pythonOlder
+-, setuptools-scm
 +, hatchling
-+, setuptools-scm
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "hatch-vcs";
-+  version = "0.2.0";
++, hatch-vcs
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "platformdirs";
+-  version = "2.5.1";
+-  format = "setuptools";
++  version = "2.5.2";
 +  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-z6WIwTWLlc/chNRxt3dqqa/IxYj1BBTcQ6OcfliHrvA=";
 +  src = fetchPypi {
-+    pname = "hatch_vcs";
-+    inherit version;
-+    sha256 = "sha256-mRPXM7NO7JuwNF0GJsoyFlpK0t4V0c5kPDbQnKkIq/8=";
-+  };
-+
-+  nativeBuildInputs = [
++    inherit pname version;
++    sha256 = "sha256-WMirsH3LRB5u5LEdjfCshWA4+USrmLe+ayeyo8f+7xk=";
+   };
+ 
+-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-
+   nativeBuildInputs = [
+-    setuptools-scm
 +    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    hatchling
-+    setuptools-scm
-+  ];
-+
-+  checkInputs = [
-+    git
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "hatch_vcs"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A plugin for Hatch that uses your preferred version control system (like Git) to determine project versions";
-+    homepage = "https://github.com/ofek/hatch-vcs";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ cpcloud ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b38c5873e380..55f21622d22a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3747,6 +3747,8 @@ in {
++    hatch-vcs
+   ];
  
-   hatchling = callPackage ../development/python-modules/hatchling { };
- 
-+  hatch-vcs = callPackage ../development/python-modules/hatch-vcs { };
-+
-   haversine = callPackage ../development/python-modules/haversine { };
- 
-   hawkauthlib = callPackage ../development/python-modules/hawkauthlib { };
+   checkInputs = [
