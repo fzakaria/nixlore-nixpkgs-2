@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pngtools: init at unstable-2022-03-14
-Date: Sat, 23 Apr 2022 18:20:04 +0000
-Message-ID: <169875.rc856962056@nixpkgs.nixlore.dev>
-In-Reply-To: <169875.patch.268c17298a23@nixpkgs.nixlore.dev>
-References: <169875@nixpkgs.nixlore.dev> <169875.patch.268c17298a23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] kde/gear: 21.12.3 -> 22.04.0
+Date: Sat, 23 Apr 2022 18:21:18 +0000
+Message-ID: <169600.c1107568184@nixpkgs.nixlore.dev>
+In-Reply-To: <169600@nixpkgs.nixlore.dev>
+References: <169600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169875#discussion_r856962056
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169600#issuecomment-1107568184
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/pngtools/default.nix b/pkgs/tools/graphics/pngtools/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  buildInputs = [ libpng12 ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/mikalstill/pngtools";
-> +    description = "PNG manipulation tools";
-> +    maintainers = with maintainers; [ zendo ];
-> +    license = licenses.gpl2;
+@hqurve I considered that, but [from the website](https://www.falkon.org/) , it seems the latest published version is still 3.2.0, even though it seems to (also?) be published together with the kde/gear release. [Arch Linux](https://archlinux.org/packages/extra/x86_64/falkon/) seems to have moved to gear's version. Should we follow?
 
-There is no mentioning by upstream that later releases of the GPL are supported.
-
-```suggestion
-    license = licenses.gpl2Only;
-```
+Besides that, I'm still working on trying to get digikam to build. It broke with the update, and I'm using the opportunity to update it as well, even if not part of this group.
