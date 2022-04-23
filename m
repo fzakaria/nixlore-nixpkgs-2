@@ -1,17 +1,20 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonic-pi: use supercollider with sc3-plugins
-Date: Sat, 23 Apr 2022 14:56:01 +0000
-Message-ID: <169851.c1107516159@nixpkgs.nixlore.dev>
-In-Reply-To: <169851@nixpkgs.nixlore.dev>
-References: <169851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] ipmiview: 2.19.0 -> 2.20.0
+Date: Sat, 23 Apr 2022 14:58:43 +0000
+Message-ID: <169957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169851#issuecomment-1107516159
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169957
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm happy to add myself to the maintainer list if you'd like, since I'm involved on the Sonic Pi core team and have been working on Nix packaging for Sonic Pi
+Bot-based backport to `release-21.11`, triggered by a label in #169947.
 
-Yes, please do, that would really help!
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169957
+base-commit: 433b4266cdde34164a43d97bcc164015511bbe80
