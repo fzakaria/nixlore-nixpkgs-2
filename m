@@ -1,52 +1,45 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mauiki index-fm 2.1.1 segfault when trying to start
-Date: Sat, 23 Apr 2022 12:03:53 +0000
-Message-ID: <169936@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] Linux kernels 2022-04-20
+Date: Sat, 23 Apr 2022 12:03:56 +0000
+Message-ID: <169937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169936
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169937
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Trying to run index-fm 2.1.1 from unstable 
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Clone `nixpkgs` and run `nix-build -E 'with import /home/onny/projects/nixpkgs { }; libsForQt5.callPackage ./pkgs/applications/misc/index-fm/default.nix {}'`
-2. Run `result/bin/index`
-```
-QApplication: invalid style override 'adwaita-dark' passed, ignoring it.
-	Available styles: Breeze, qt5ct-style, Windows, Fusion
-CREATING INSTANCE OF MAUI APP
-QCommandLineParser: option not defined: "author"
-QCommandLineParser: option not defined: "license"
-QCommandLineParser: option not defined: "desktopfile"
-QFileSystemWatcher::addPaths: list is empty
-kf.kirigami: Failed to find a Kirigami platform plugin
-Setting PlacesList model (QVariant(int, 13), QVariant(int, 1), QVariant(int, 3), QVariant(int, 2))
-fish: Job 1, '/nix/store/a5a6s2n434q4jv6vh5mk…' terminated by signal SIGSEGV (Address boundary error)
-```
+* Updated Linux kernels to latest versions
+* Dropped 5.16 which is EOL
+* fixed the update script for hardened kernels
 
-### Expected behavior
-index-fm / index should run as it was already working with version 2.1.0.
+__Note:__ tests are still running, but I figured I'd open a (draft)-PR anyways to avoid duplicated work :)
 
-### Notify maintainers
-@dotlambda 
+###### Things done
 
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.3-gnu, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"nixos-21.11.337177.692729210d0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/169936
+GitHub: https://github.com/NixOS/nixpkgs/pull/169937
+base-commit: 112f4c7e93e2f6ae5c6fdc8829adbb04500bf6e1
