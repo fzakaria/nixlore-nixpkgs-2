@@ -1,21 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: make `profile.enabled` configurable
-Date: Sat, 23 Apr 2022 12:13:45 +0000
-Message-ID: <169932.r950959054@nixpkgs.nixlore.dev>
-In-Reply-To: <169932@nixpkgs.nixlore.dev>
-References: <169932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_3: fix build with gcc11
+Date: Sat, 23 Apr 2022 12:21:20 +0000
+Message-ID: <169830.merged.1650716480@nixpkgs.nixlore.dev>
+In-Reply-To: <169830@nixpkgs.nixlore.dev>
+References: <169830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169932#pullrequestreview-950959054
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169830
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-That's pretty shocking. Sounds like a really bad decision from upstream and hopefully they decide to better educate users and set the sane default of false.
-
-Thanks for catching this!
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Merged into master as 7cae5d4df1dc0bd4848587af82703a3ef798d39a.
