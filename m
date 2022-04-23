@@ -1,38 +1,41 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polymc: 1.1.1 -> 1.2.1
-Date: Sat, 23 Apr 2022 16:55:19 +0000
-Message-ID: <169972.patch.b94f33180893@nixpkgs.nixlore.dev>
-In-Reply-To: <169972@nixpkgs.nixlore.dev>
-References: <169972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3status-rust: 0.21.9 -> 0.21.10
+Date: Sat, 23 Apr 2022 17:00:02 +0000
+Message-ID: <169973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169972/commits/b94f331808931139dae7d316bf34c839362e05f0
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169973
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/polymc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/polymc/default.nix b/pkgs/games/polymc/default.nix
-index 57d6a0c9faae..ea8e598c5314 100644
---- a/pkgs/games/polymc/default.nix
-+++ b/pkgs/games/polymc/default.nix
-@@ -18,13 +18,13 @@
- 
- mkDerivation rec {
-   pname = "polymc";
--  version = "1.1.1";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "PolyMC";
-     repo = "PolyMC";
-     rev = version;
--    sha256 = "sha256-virXfnjCzuR2cJoyzapIopT9B+Yi1neff2ZqfOvsmxY=";
-+    sha256 = "sha256-pnMmmeIKAaX+z1YzzowotjaG/HKdiqcz2tJ5eGRR77I=";
-     fetchSubmodules = true;
-   };
- 
+###### Description of changes
+ChangeLog: https://github.com/greshake/i3status-rust/blob/v0.21.10/NEWS.md#i3status-rust-02110-not-released
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169973
+base-commit: 9cba3bc856e208cf2037d41ed2e087783db1ab35
