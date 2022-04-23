@@ -1,27 +1,22 @@
-From: "khaled" <khaled@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devspace: init at 5.18.4
-Date: Sat, 23 Apr 2022 17:22:40 +0000
-Message-ID: <169625.rc856942575@nixpkgs.nixlore.dev>
-In-Reply-To: <169625.rc856290157@nixpkgs.nixlore.dev>
-References: <169625@nixpkgs.nixlore.dev> <169625.rc856290157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geopandas: fix tests
+Date: Sat, 23 Apr 2022 17:22:53 +0000
+Message-ID: <169977.c1107537944@nixpkgs.nixlore.dev>
+In-Reply-To: <169977@nixpkgs.nixlore.dev>
+References: <169977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169625#discussion_r856942575
-X-GitHub-Login: khaled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169977#issuecomment-1107537944
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/devspace/default.nix b/pkgs/development/tools/misc/devspace/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "0s5117cgxgrxfki5drvg6d22dvrjffa03bi644zdl1p631r599r1";
-> +  };
-> +
-> +  vendorSha256 = null;
-> +
-> +  doCheck = false;
-> +
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sounds right
+  4 packages built:
+
+- python310Packages.geopandas
+- python310Packages.osmnx
+- python39Packages.geopandas
+- python39Packages.osmnx
