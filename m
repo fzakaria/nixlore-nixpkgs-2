@@ -1,31 +1,30 @@
 From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Apply suggestions from code review
-Date: Sat, 23 Apr 2022 00:22:59 +0000
-Message-ID: <169875.patch.568110b34f7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/tools/graphics/pngtools/default.nix
+Date: Sat, 23 Apr 2022 00:23:00 +0000
+Message-ID: <169875.patch.268c17298a23@nixpkgs.nixlore.dev>
 In-Reply-To: <169875@nixpkgs.nixlore.dev>
 References: <169875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169875/commits/568110b34f7a1c8378291b67aaf771e2d969759f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169875/commits/268c17298a23dedcca5a435d4ee6b3a87dd5ad09
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+Co-authored-by: Mario Rodas <marsam@users.noreply.github.com>
 ---
- pkgs/tools/graphics/pngtools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/graphics/pngtools/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/graphics/pngtools/default.nix b/pkgs/tools/graphics/pngtools/default.nix
-index 0f380c70a385..9bbd1eea4090 100644
+index 9bbd1eea4090..563c8af50ae8 100644
 --- a/pkgs/tools/graphics/pngtools/default.nix
 +++ b/pkgs/tools/graphics/pngtools/default.nix
-@@ -17,6 +17,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/mikalstill/pngtools";
+@@ -18,5 +18,6 @@ stdenv.mkDerivation {
      description = "PNG manipulation tools";
      maintainers = with maintainers; [ zendo ];
--    license = licenses.gpl2;
-+    license = licenses.gpl2Only;
+     license = licenses.gpl2Only;
++    platforms = platforms.all;
    };
  }
