@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-lightning: fix build, add deps
-Date: Sat, 23 Apr 2022 04:59:24 +0000
-Message-ID: <168406.c1107362214@nixpkgs.nixlore.dev>
-In-Reply-To: <168406@nixpkgs.nixlore.dev>
-References: <168406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/generators: uninline recursion depth tracking
+Date: Sat, 23 Apr 2022 10:59:43 +0000
+Message-ID: <168327.c1107452491@nixpkgs.nixlore.dev>
+In-Reply-To: <168327@nixpkgs.nixlore.dev>
+References: <168327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168406#issuecomment-1107362214
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168327#issuecomment-1107452491
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build is currently failing due to this release specifying an exact point release of `setuptools` -- need to either update `pytorch-lightning` or jailbreak `setuptools` in `requirements.txt`.
+Updated. Split `strings.repeat` into its own commit (along with the tests), restored the old `withRecursion` function and added new `withRecursionLimit` (name subject to bikeshedding); this keeps everything API compatible, except the output of `toPretty`, which I sincerely hope no one actually relies on.
