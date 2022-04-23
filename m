@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epub-thumbnailer: init unstable-2022-02-10
-Date: Sat, 23 Apr 2022 10:57:25 +0000
-Message-ID: <169883.rc856879646@nixpkgs.nixlore.dev>
-In-Reply-To: <169883.rc856876137@nixpkgs.nixlore.dev>
-References: <169883@nixpkgs.nixlore.dev> <169883.rc856876137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.platformdirs: 2.5.1 -> 2.5.2
+Date: Sat, 23 Apr 2022 10:57:31 +0000
+Message-ID: <169917.c1107452212@nixpkgs.nixlore.dev>
+In-Reply-To: <169917@nixpkgs.nixlore.dev>
+References: <169917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169883#discussion_r856879646
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169917#issuecomment-1107452212
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/epub-thumbnailer/default.nix b/pkgs/tools/graphics/epub-thumbnailer/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "0mv0zd74g4xfi2pvl8k0z6qvf1987lwk47ia8cyr51capk95p4rp";
-> +  };
-> +
-> +  # The installer is a simple python script, so no tests nor build steps are necessary
-> +  dontBuild = true;
-> +  doCheck = false;
-
-Please also at least add a `pythonImportsCheck` to have at least some kinda of testing.
+https://github.com/NixOS/nixpkgs/pull/169926
