@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: add stdenvBootstrapTools to top-level.nix
-Date: Sat, 23 Apr 2022 07:35:16 +0000
-Message-ID: <168650.c1107414050@nixpkgs.nixlore.dev>
-In-Reply-To: <168650@nixpkgs.nixlore.dev>
-References: <168650@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 113: mruby-3.0.0: 3 advisories [9.8]
+Date: Sat, 23 Apr 2022 16:06:17 +0000
+Message-ID: <168676.c1107527038@nixpkgs.nixlore.dev>
+In-Reply-To: <168676@nixpkgs.nixlore.dev>
+References: <168676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168650#issuecomment-1107414050
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168676#issuecomment-1107527038
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, yeah, I don't think that expression should be setting the `system` attribute... it leaves you with no way of saying "I want a native compile".  Or of using those expressions on any other `buildPlatform` than the one that is hardcoded in the `system` attribute.
-
-But I think that's a concern to be left for a separate PR.
+ - CVE-2022-1212: fixed in #168720
+ - CVE-2022-1106: the fix for this basically reverts a couple of lines to the state they were in in 3.0.0. Checked poc doesn't trigger asan.
+ - CVE-2022-1201: The troublesome dereference in doesn't exist in 3.0.0. Checked poc doesn't produce a segfault.
