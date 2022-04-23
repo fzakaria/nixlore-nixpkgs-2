@@ -1,48 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] curl: gate darwin workarounds behind stdenv.isDarwin to make life on linux easier
-Date: Sat, 23 Apr 2022 16:14:45 +0000
-Message-ID: <169965.patch.febceef0784a@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] meson: apply patch fixing exception during cross-compilation
+Date: Sat, 23 Apr 2022 16:14:46 +0000
+Message-ID: <169965.patch.e91229bf25f2@nixpkgs.nixlore.dev>
 In-Reply-To: <169965@nixpkgs.nixlore.dev>
 References: <169965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169965/commits/febceef0784aa0826b63af636c58afbcb25ffc60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169965/commits/e91229bf25f2c21ca0daa5adfe859b211739d475
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #3382
----
- pkgs/tools/networking/curl/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Fixes a traceback where you get the following error:
+- AttributeError: 'NoneType' object has no attribute 'get_command'
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 7c7f301552e7..a4056fd28a92 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -108,11 +108,6 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-       # Build without manual
-       "--disable-manual"
--      # Disable default CA bundle, use NIX_SSL_CERT_FILE or fallback
--      # to nss-cacert from the default profile.
--      # https://github.com/curl/curl/issues/8696 - fallback is not supported by HTTP3
--      (if http3Support then "--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt" else "--without-ca-bundle")
--      "--without-ca-path"
-       (lib.enableFeature c-aresSupport "ares")
-       (lib.enableFeature ldapSupport "ldap")
-       (lib.enableFeature ldapSupport "ldaps")
-@@ -136,6 +131,12 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals stdenv.hostPlatform.isWindows [
-       "--disable-shared"
-       "--enable-static"
-+    ] ++ lib.optionals stdenv.isDarwin [
-+      # Disable default CA bundle, use NIX_SSL_CERT_FILE or fallback to nss-cacert from the default profile.
-+      # Without this curl might detect /etc/ssl/cert.pem at build time on macOS, causing curl to ignore NIX_SSL_CERT_FILE.
-+      # https://github.com/curl/curl/issues/8696 - fallback is not supported by HTTP3
-+      (if http3Support then "--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt" else "--without-ca-bundle")
-+      "--without-ca-path"
-     ];
- 
-   CXX = "${stdenv.cc.targetPrefix}c++";
+This happened when cross-compiling e.g. harfbuzz.
+---
+ pkgs/development/tools/build-managers/meson/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index d8c92bc82d6e..f62bb22314de 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -58,6 +58,13 @@ python3.pkgs.buildPythonApplication rec {
+     # unsandboxed non-NixOS builds, see:
+     # https://github.com/NixOS/nixpkgs/issues/86131#issuecomment-711051774
+     ./boost-Do-not-add-system-paths-on-nix.patch
++
++    # https://github.com/mesonbuild/meson/pull/9841
++    # cross-compilation fix
++    (fetchpatch {
++      url = "https://github.com/mesonbuild/meson/commit/266e8acb5807b38a550cb5145cea0e19545a21d7.patch";
++      sha256 = "sha256-1GdKsm2xvq2GxTNeTyBH5O73hxboL0YI+w2BCoUeWXM=";
++    })
+   ] ++ lib.optionals withDarwinFrameworksGtkDocPatch [
+     # Fix building gtkdoc for GLib
+     # https://github.com/mesonbuild/meson/pull/10186
