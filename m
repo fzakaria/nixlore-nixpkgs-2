@@ -1,42 +1,44 @@
-From: "icelimetea" <icelimetea@users.noreply.github.com>
+From: "icelimetea" <fr3shtea@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polymc: 1.1.1 -> 1.2.1
-Date: Sat, 23 Apr 2022 06:00:02 +0000
-Message-ID: <169902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polymc: 1.1.1 -> 1.2.1
+Date: Sat, 23 Apr 2022 06:00:03 +0000
+Message-ID: <169902.patch.c8577c92b8fb@nixpkgs.nixlore.dev>
+In-Reply-To: <169902@nixpkgs.nixlore.dev>
+References: <169902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169902/commits/c8577c92b8fb897a1e19962b0bfc6728795bd4aa
 X-GitHub-Login: icelimetea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update PolyMC.
-Also use JDK 17 to build (based on upstream change: https://github.com/PolyMC/PolyMC/commit/6e6d495bc7d937d46b43f368b315f54f658e05f5)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169902
-base-commit: 79d81ff4a80deddca317e46faab31d9d6df88cd4
+ pkgs/games/polymc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/polymc/default.nix b/pkgs/games/polymc/default.nix
+index 57d6a0c9faae..4c5c8f6b7808 100644
+--- a/pkgs/games/polymc/default.nix
++++ b/pkgs/games/polymc/default.nix
+@@ -18,18 +18,18 @@
+ 
+ mkDerivation rec {
+   pname = "polymc";
+-  version = "1.1.1";
++  version = "1.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "PolyMC";
+     repo = "PolyMC";
+     rev = version;
+-    sha256 = "sha256-virXfnjCzuR2cJoyzapIopT9B+Yi1neff2ZqfOvsmxY=";
++    sha256 = "sha256-pnMmmeIKAaX+z1YzzowotjaG/HKdiqcz2tJ5eGRR77I=";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [ cmake file makeWrapper ];
+-  buildInputs = [ qtbase jdk8 zlib ];
++  buildInputs = [ qtbase jdk zlib ];
+ 
+   postPatch = ''
+     # hardcode jdk paths
