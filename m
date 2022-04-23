@@ -1,27 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: Add basic LUKS support
-Date: Fri, 22 Apr 2022 19:39:17 +0000
-Message-ID: <168554.rc856519758@nixpkgs.nixlore.dev>
-In-Reply-To: <168554.rc851660564@nixpkgs.nixlore.dev>
-References: <168554@nixpkgs.nixlore.dev> <168554.rc851660564@nixpkgs.nixlore.dev>
+Date: Sat, 23 Apr 2022 11:22:21 +0000
+Message-ID: <168554.c1107455347@nixpkgs.nixlore.dev>
+In-Reply-To: <168554@nixpkgs.nixlore.dev>
+References: <168554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168554#discussion_r856519758
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168554#issuecomment-1107455347
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-> @@ -853,6 +876,31 @@ in
-> [...]
-> +          message = "boot.initrd.luks.devices.<name>.fallbackToPassword is implied by systemd stage 1.";
-> +        }
-> +        { assertion = config.boot.initrd.systemd.enable -> all (dev: dev.preLVM) (attrValues luks.devices);
-> +          message = "boot.initrd.luks.devices.<name>.preLVM is not used by systemd stage 1.";
-> +        }
-> +        { assertion = config.boot.initrd.systemd.enable -> options.boot.initrd.luks.reusePassphrases.highestPrio == defaultPrio;
-> +          message = "boot.initrd.luks.reusePassphrases has no effect with systemd stage 1.";
-> +        }
-
-https://github.com/NixOS/nixpkgs/projects/51#card-81007876
+The tests don't succeed much on Hydra: https://hydra.nixos.org/eval/1757428#tabs-new
