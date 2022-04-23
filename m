@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] libvdpau: 1.4 -> 1.5
-Date: Sat, 23 Apr 2022 16:14:25 +0000
-Message-ID: <169965.patch.0a7ff58bef28@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] linuxHeaders: 5.16 -> 5.17
+Date: Sat, 23 Apr 2022 16:14:26 +0000
+Message-ID: <169965.patch.13426330aa1c@nixpkgs.nixlore.dev>
 In-Reply-To: <169965@nixpkgs.nixlore.dev>
 References: <169965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169965/commits/0a7ff58bef2835d5b7dab0e2d42c6ef499d71833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169965/commits/13426330aa1cbf09ea11197902816edde01dd25e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libvdpau/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel-headers/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libvdpau/default.nix b/pkgs/development/libraries/libvdpau/default.nix
-index a83893b01a7f..e3be4db26cd8 100644
---- a/pkgs/development/libraries/libvdpau/default.nix
-+++ b/pkgs/development/libraries/libvdpau/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+index 833598448878..0c1514d01c25 100644
+--- a/pkgs/os-specific/linux/kernel-headers/default.nix
++++ b/pkgs/os-specific/linux/kernel-headers/default.nix
+@@ -81,12 +81,12 @@ let
+ in {
+   inherit makeLinuxHeaders;
  
- stdenv.mkDerivation rec {
-   pname = "libvdpau";
--  version = "1.4";
-+  version = "1.5";
- 
-   src = fetchurl {
-     url = "https://gitlab.freedesktop.org/vdpau/libvdpau/-/archive/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "0c1zsfr6ypzwv8g9z50kdahpb7pirarq4z8avqqyyma5b9684n22";
-+    sha256 = "sha256-pdUKQrjCiP68BxUatkOsjeBqGERpZcckH4m06BCCGRM=";
-   };
-   patches = [ ./installdir.patch ];
- 
+-  linuxHeaders = let version = "5.16"; in
++  linuxHeaders = let version = "5.17"; in
+     makeLinuxHeaders {
+       inherit version;
+       src = fetchurl {
+         url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-        sha256 = "1fq86dbx2p124vi4j8nan68gj4zyw4xnqh4jxq9aqsdvi24pwz82";
++        sha256 = "1cdi43x4c3l4chznh57gm55szycj4wjlxl1dss1ilnfvvmhyypsm";
+       };
+       patches = [
+          ./no-relocs.patch # for building x86 kernel headers on non-ELF platforms
