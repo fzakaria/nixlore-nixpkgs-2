@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] podman: 3.4.4 -> 4.0.1
-Date: Sat, 23 Apr 2022 01:23:18 +0000
-Message-ID: <160410.rc856744728@nixpkgs.nixlore.dev>
+Date: Sat, 23 Apr 2022 01:47:11 +0000
+Message-ID: <160410.rc856754399@nixpkgs.nixlore.dev>
 In-Reply-To: <160410.rc856743592@nixpkgs.nixlore.dev>
 References: <160410@nixpkgs.nixlore.dev> <160410.rc856743592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160410#discussion_r856744728
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160410#discussion_r856754399
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      for s in contrib/systemd/**/*.in; do
 > +        substituteInPlace "$s" --replace "@@PODMAN@@" "podman" # don't use unwrapped binary
 
-Can't it be fixed in the module rather than in the wrapper?
+My scenario is Ubuntu.
