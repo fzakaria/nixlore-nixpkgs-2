@@ -1,39 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] systemd: remove null overwrites for gnupg
-Date: Sat, 23 Apr 2022 15:25:11 +0000
-Message-ID: <169962.patch.ddeaf73584fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] rsync: enable parallel building
+Date: Sat, 23 Apr 2022 15:25:12 +0000
+Message-ID: <169962.patch.6c93364cc2fb@nixpkgs.nixlore.dev>
 In-Reply-To: <169962@nixpkgs.nixlore.dev>
 References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/ddeaf73584feae32e1643fcaaff98fb60860ee82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/6c93364cc2fb61e6be2d2cad687d516959638763
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tested at -j48.
 ---
- pkgs/top-level/all-packages.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/applications/networking/sync/rsync/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a978d6810c52..cdbc71c1b28b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24401,16 +24401,6 @@ with pkgs;
-     gnupg = callPackage ../tools/security/gnupg/23.nix {
-       enableMinimal = true;
-       guiSupport = false;
--      pcsclite = null;
--      sqlite = null;
--      pinentry = null;
--      adns = null;
--      gnutls = null;
--      libusb1 = null;
--      openldap = null;
--      readline = null;
--      zlib = null;
--      bzip2 = null;
-     };
-   };
-   systemdMinimal = systemd.override {
+diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
+index f47c9c75367d..c2a1136c972d 100644
+--- a/pkgs/applications/networking/sync/rsync/default.nix
++++ b/pkgs/applications/networking/sync/rsync/default.nix
+@@ -62,6 +62,8 @@ stdenv.mkDerivation rec {
+   # https://github.com/WayneD/rsync/commit/b7fab6f285ff0ff3816b109a8c3131b6ded0b484
+   ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--enable-simd=no";
+ 
++  enableParallelBuilding = true;
++
+   passthru.tests = { inherit (nixosTests) rsyncd; };
+ 
+   meta = with lib; {
