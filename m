@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] libcap: 2.63 -> 2.65
-Date: Sat, 23 Apr 2022 15:26:11 +0000
-Message-ID: <169962.patch.09c616074602@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] Merge staging-next into staging
+Date: Sat, 23 Apr 2022 15:26:12 +0000
+Message-ID: <169962.patch.ba7495e55277@nixpkgs.nixlore.dev>
 In-Reply-To: <169962@nixpkgs.nixlore.dev>
 References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/09c6160746029dece28cd3677bbb0fad4eb2a97d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/ba7495e55277802e6e946bb7c9e7241b3ed425da
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libcap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/libcap/default.nix b/pkgs/os-specific/linux/libcap/default.nix
-index 1fa887dd2a3c..0577107fd026 100644
---- a/pkgs/os-specific/linux/libcap/default.nix
-+++ b/pkgs/os-specific/linux/libcap/default.nix
-@@ -7,11 +7,11 @@ assert usePam -> pam != null;
- 
- stdenv.mkDerivation rec {
-   pname = "libcap";
--  version = "2.63";
-+  version = "2.65";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/libs/security/linux-privs/libcap2/${pname}-${version}.tar.xz";
--    sha256 = "sha256-DGN7j0T8fYYneH6c9X8VrAbB3cy1PkH+7FSWvjRm938=";
-+    sha256 = "sha256-c+NQAgzDH+FTYIedGThP+jOVqCXwZfz2vaOlzfllvr0=";
-   };
- 
-   outputs = [ "out" "dev" "lib" "man" "doc" ]
+[nixlore: commit ba7495e55277802e6e946bb7c9e7241b3ed425da is a merge and has no patch of its own.]
