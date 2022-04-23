@@ -1,75 +1,41 @@
-From: "Travis A. Everett" <travis.a.everett@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bats: move installCheck into passthru.tests
-Date: Sat, 23 Apr 2022 21:42:46 +0000
-Message-ID: <170019.patch.a60c1dbb5135@nixpkgs.nixlore.dev>
-In-Reply-To: <170019@nixpkgs.nixlore.dev>
-References: <170019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stellarium: 0.22.0 -> 0.22.1
+Date: Sat, 23 Apr 2022 21:47:27 +0000
+Message-ID: <170020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170019/commits/a60c1dbb51350c3a7c7ec766c130014d46cdf1eb
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170020
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I happily painted myself into a corner when converting bats to use
-resholve. Since resholve tests itself with bats, all updates to
-resholve now require rebuilding bats. The build itself is quick, but
-the tests take a few minutes; moving them into passthru saves time. :)
----
- .../development/interpreters/bats/default.nix | 41 ++++++++++++-------
- 1 file changed, 26 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
-index 03984f9779fe..184d23b92b90 100644
---- a/pkgs/development/interpreters/bats/default.nix
-+++ b/pkgs/development/interpreters/bats/default.nix
-@@ -103,22 +103,33 @@ resholve.mkDerivation rec {
-     };
-   };
- 
--  inherit doInstallCheck;
--  installCheckInputs = [
--    ncurses
--    parallel # skips some tests if it can't detect
--    flock # skips some tests if it can't detect
--    ps
--  ] ++ lib.optionals stdenv.isDarwin [ lsof ];
--  installCheckPhase = ''
--    # TODO: cut if https://github.com/bats-core/bats-core/issues/418 allows
--    sed -i '/test works even if PATH is reset/a skip' test/bats.bats
-+  passthru.tests.upstream = bats.unresholved.overrideAttrs (old: {
-+    name = "${bats.name}-tests";
-+    installCheckInputs = [
-+      ncurses
-+      parallel # skips some tests if it can't detect
-+      flock # skips some tests if it can't detect
-+      ps
-+    ] ++ lib.optionals stdenv.isDarwin [ lsof ];
-+    inherit doInstallCheck;
-+    installCheckPhase = ''
-+      # TODO: cut if https://github.com/bats-core/bats-core/issues/418 allows
-+      sed -i '/test works even if PATH is reset/a skip "disabled for nix build"' test/bats.bats
-+      # TODO: cut when https://github.com/bats-core/bats-core/pull/554 allows
-+      substituteInPlace test/parallel.bats --replace '&& type -p shlock' '|| type -p shlock'
- 
--    # test generates file with absolute shebang dynamically
--    substituteInPlace test/install.bats --replace \
--      "/usr/bin/env bash" "${bash}/bin/bash"
--    bin/bats test
--  '';
-+      # skip tests that assume bats `install.sh` will be in BATS_ROOT
-+      rm test/root.bats
-+
-+      # test generates file with absolute shebang dynamically
-+      substituteInPlace test/install.bats --replace \
-+        "/usr/bin/env bash" "${bash}/bin/bash"
-+
-+      ${bats}/bin/bats test
-+      rm -rf $out
-+      touch $out
-+    '';
-+  });
- 
-   meta = with lib; {
-     homepage = "https://github.com/bats-core/bats-core";
+###### Description of changes
+ChangeLog: https://github.com/Stellarium/stellarium/releases/tag/v0.22.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170020
+base-commit: c0fae1093df48b31685ce457597265028884270a
