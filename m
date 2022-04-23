@@ -1,56 +1,124 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bats: improve package; move installCheck to passthru
-Date: Sat, 23 Apr 2022 21:42:44 +0000
-Message-ID: <170019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bats: improve package w/ new resholve features
+Date: Sat, 23 Apr 2022 21:42:45 +0000
+Message-ID: <170019.patch.749b97bb2345@nixpkgs.nixlore.dev>
+In-Reply-To: <170019@nixpkgs.nixlore.dev>
+References: <170019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170019/commits/749b97bb2345395e4f7d947c71ac603dbce01d72
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The resholve 0.8.0 release includes better support for intra-package
+references, making it possible to also resholve files in lib/libexec.
 
-- improve package w/ new resholve features
-- move installCheck into passthru.tests
-
-###### Things done
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- bash-preexec
-- bats
-
-Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- bash-preexec
-- bats
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This process helped shake loose 5 more unnoticed package dependencies,
+and enable bats' parallel execution support.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170019
-base-commit: 6e3f9459e3f095202dde1b7f793972f6158d293f
+ .../development/interpreters/bats/default.nix | 70 +++++++++++++++++--
+ 1 file changed, 66 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
+index da12e7a3e65f..03984f9779fe 100644
+--- a/pkgs/development/interpreters/bats/default.nix
++++ b/pkgs/development/interpreters/bats/default.nix
+@@ -6,6 +6,12 @@
+ , coreutils
+ , gnugrep
+ , ncurses
++, findutils
++, hostname
++, parallel
++, flock
++, ps
++, bats
+ , lsof
+ , doInstallCheck ? true
+ }:
+@@ -31,23 +37,79 @@ resholve.mkDerivation rec {
+ 
+   solutions = {
+     bats = {
+-      scripts = [ "bin/bats" ];
++      scripts = [
++        "bin/bats"
++        "libexec/bats-core/*"
++        "lib/bats-core/*"
++      ];
+       interpreter = "${bash}/bin/bash";
+-      inputs = [ bash coreutils gnugrep ];
++      inputs = [
++        bash
++        coreutils
++        gnugrep
++        ncurses
++        findutils
++        hostname
++        parallel
++        flock
++        "lib/bats-core"
++        "libexec/bats-core"
++      ];
+       fake = {
+-        external = [ "greadlink" ];
++        external = [
++          "greadlink"
++          "shlock"
++        ];
+       };
+       fix = {
+         "$BATS_ROOT" = [ "${placeholder "out"}" ];
++        "$BATS_LIBEXEC" = [ "${placeholder "out"}/libexec/bats-core" ];
+       };
+       keep = {
+         "${placeholder "out"}/libexec/bats-core/bats" = true;
++        source = [
++          "${placeholder "out"}/lib/bats-core/validator.bash"
++          "${placeholder "out"}/lib/bats-core/preprocessing.bash"
++          "$BATS_TEST_SOURCE"
++          "${placeholder "out"}/lib/bats-core/tracing.bash"
++          "${placeholder "out"}/lib/bats-core/test_functions.bash"
++          "$library_load_path"
++          "${placeholder "out"}/lib/bats-core/common.bash"
++          "${placeholder "out"}/lib/bats-core/semaphore.bash"
++          "${placeholder "out"}/lib/bats-core/formatter.bash"
++        ];
++        "$report_formatter" = true;
++        "$formatter" = true;
++        "$pre_command" = true;
++        "$BATS_TEST_NAME" = true;
++        "${placeholder "out"}/libexec/bats-core/bats-exec-test" = true;
+       };
++      execer = [
++        /*
++        both blatant lies for expedience; these can certainly exec args
++        they may be safe here, because they may always run things that
++        are ultimately in libexec?
++        TODO: handle parallel and flock in binlore/resholve
++        */
++        "cannot:${parallel}/bin/parallel"
++        "cannot:${flock}/bin/flock"
++
++        "cannot:libexec/bats-core/bats-preprocess"
++
++        # these do exec, but other internal files
++        "cannot:libexec/bats-core/bats-exec-file"
++        "cannot:libexec/bats-core/bats-exec-suite"
++      ];
+     };
+   };
+ 
+   inherit doInstallCheck;
+-  installCheckInputs = [ ncurses ] ++ lib.optionals stdenv.isDarwin [ lsof ];
++  installCheckInputs = [
++    ncurses
++    parallel # skips some tests if it can't detect
++    flock # skips some tests if it can't detect
++    ps
++  ] ++ lib.optionals stdenv.isDarwin [ lsof ];
+   installCheckPhase = ''
+     # TODO: cut if https://github.com/bats-core/bats-core/issues/418 allows
+     sed -i '/test works even if PATH is reset/a skip' test/bats.bats
