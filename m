@@ -1,41 +1,84 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] Revert "rsync: Work around upstream cross-compilation issue"
-Date: Sat, 23 Apr 2022 15:25:13 +0000
-Message-ID: <169962.patch.bf0aa680881d@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] groff: remove ? null from inputs
+Date: Sat, 23 Apr 2022 15:25:14 +0000
+Message-ID: <169962.patch.d11d06ba01c6@nixpkgs.nixlore.dev>
 In-Reply-To: <169962@nixpkgs.nixlore.dev>
 References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/bf0aa680881de6d6523b73b35b3f66977ded3c93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/d11d06ba01c6292121aac1cbc052dc4c09c1101d
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 49edde0905978bf3420498663c05ab4571da90a7.
-
-Our packaged rsync version now contains the fix.
 ---
- pkgs/applications/networking/sync/rsync/default.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ pkgs/tools/text/groff/default.nix | 16 ++++++++--------
+ pkgs/top-level/all-packages.nix   |  6 +-----
+ 2 files changed, 9 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
-index c2a1136c972d..5e0ddc69a46c 100644
---- a/pkgs/applications/networking/sync/rsync/default.nix
-+++ b/pkgs/applications/networking/sync/rsync/default.nix
-@@ -53,14 +53,7 @@ stdenv.mkDerivation rec {
-     # disable the included zlib explicitly as it otherwise still compiles and
-     # links them even.
-     "--with-included-zlib=no"
--  ]
--  # Work around issue with cross-compilation:
--  #     configure.sh: error: cannot run test program while cross compiling
--  # Remove once 3.2.4 or more recent is released.
--  # The following PR should fix the cross-compilation issue.
--  # Test using `nix-build -A pkgsCross.aarch64-multiplatform.rsync`.
--  # https://github.com/WayneD/rsync/commit/b7fab6f285ff0ff3816b109a8c3131b6ded0b484
--  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--enable-simd=no";
-+  ];
+diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
+index 100c2b439075..a38251557c09 100644
+--- a/pkgs/tools/text/groff/default.nix
++++ b/pkgs/tools/text/groff/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, fetchpatch, perl
+-, ghostscript #for postscript and html output
+-, psutils, netpbm #for html output
++, enableGhostscript ? false, ghostscript # for postscript and html output
++, enableHtml ? false, psutils, netpbm # for html output
+ , buildPackages
+ , autoreconfHook
+ , pkg-config
+@@ -38,11 +38,9 @@ stdenv.mkDerivation rec {
+     # BASH_PROG gets replaced with a path to the build bash which doesn't get automatically patched by patchShebangs
+     substituteInPlace contrib/gdiffmk/gdiffmk.sh \
+       --replace "@BASH_PROG@" "/bin/sh"
+-  '' + lib.optionalString (psutils != null) ''
+-    substituteInPlace src/preproc/html/pre-html.cpp \
+-      --replace "psselect" "${psutils}/bin/psselect"
+-  '' + lib.optionalString (netpbm != null) ''
++  '' + lib.optionalString enableHtml ''
+     substituteInPlace src/preproc/html/pre-html.cpp \
++      --replace "psselect" "${psutils}/bin/psselect" \
+       --replace "pnmcut" "${lib.getBin netpbm}/bin/pnmcut" \
+       --replace "pnmcrop" "${lib.getBin netpbm}/bin/pnmcrop" \
+       --replace "pnmtopng" "${lib.getBin netpbm}/bin/pnmtopng"
+@@ -53,8 +51,10 @@ stdenv.mkDerivation rec {
+   '';
  
-   enableParallelBuilding = true;
+   strictDeps = true;
+-  buildInputs = [ ghostscript psutils netpbm perl bash ];
+   nativeBuildInputs = [ autoreconfHook pkg-config texinfo ];
++  buildInputs = [ perl bash ]
++    ++ lib.optionals enableGhostscript [ ghostscript ]
++    ++ lib.optionals enableHtml [ psutils netpbm ];
  
+   # Builds running without a chroot environment may detect the presence
+   # of /usr/X11 in the host system, leading to an impure build of the
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--without-x"
+     "ac_cv_path_PERL=${buildPackages.perl}/bin/perl"
+-  ] ++ lib.optionals (ghostscript != null) [
++  ] ++ lib.optionals enableGhostscript [
+     "--with-gs=${ghostscript}/bin/gs"
+   ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+     "gl_cv_func_signbit=yes"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a978d6810c52..c8a522f808b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6979,11 +6979,7 @@ with pkgs;
+ 
+   grive2 = callPackage ../tools/filesystems/grive2 { };
+ 
+-  groff = callPackage ../tools/text/groff {
+-    ghostscript = null;
+-    psutils = null;
+-    netpbm = null;
+-  };
++  groff = callPackage ../tools/text/groff { };
+ 
+   gromit-mpx = callPackage ../tools/graphics/gromit-mpx {
+     gtk = gtk3;
