@@ -1,21 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flax: fix build
-Date: Sat, 23 Apr 2022 00:27:55 +0000
-Message-ID: <169874.c1107070754@nixpkgs.nixlore.dev>
-In-Reply-To: <169874@nixpkgs.nixlore.dev>
-References: <169874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo: 3.3.1 -> 3.3.2
+Date: Sat, 23 Apr 2022 00:29:30 +0000
+Message-ID: <169699.c1107071121@nixpkgs.nixlore.dev>
+In-Reply-To: <169699@nixpkgs.nixlore.dev>
+References: <169699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169874#issuecomment-1107070754
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169699#issuecomment-1107071121
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python39Packages.elegy
-- python39Packages.flax
-- python39Packages.treex
+@GrahamcOfBorg eval
