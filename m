@@ -1,15 +1,38 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] Merge staging-next into staging
-Date: Sat, 23 Apr 2022 15:25:39 +0000
-Message-ID: <169962.patch.b8dff84931b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] libwebp: 1.2.2 -> 1.2.3
+Date: Sat, 23 Apr 2022 15:25:40 +0000
+Message-ID: <169962.patch.964ee6f55f23@nixpkgs.nixlore.dev>
 In-Reply-To: <169962@nixpkgs.nixlore.dev>
 References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/b8dff84931b4192eb93c10c6bc06752e9c93f88e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/964ee6f55f23058eead4bbfd3c3c037213a251f0
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b8dff84931b4192eb93c10c6bc06752e9c93f88e is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/libwebp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
+index f90de7fc6eff..48b91ffa159c 100644
+--- a/pkgs/development/libraries/libwebp/default.nix
++++ b/pkgs/development/libraries/libwebp/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libwebp";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   src = fetchFromGitHub {
+     owner  = "webmproject";
+     repo   = pname;
+     rev    = "v${version}";
+-    hash   = "sha256-WF2HZPS7mbotk+d1oLM/JC5l/FWfkrk+T3Z6EW9oYEI=";
++    hash   = "sha256-t27d+eJR4iTHSLlI3J7RqHgsWACThjsI9O6R2Zb9F1g=";
+   };
+ 
+   prePatch = "patchShebangs .";
