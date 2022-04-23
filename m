@@ -1,44 +1,58 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] perlPackages.DBIxClass: 0.082842 -> 0.082843
-Date: Sat, 23 Apr 2022 15:26:09 +0000
-Message-ID: <169962.patch.a57fef4702c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] Revert "go_1_18: backport CL417615"
+Date: Sat, 23 Apr 2022 15:26:10 +0000
+Message-ID: <169962.patch.b18e7a181364@nixpkgs.nixlore.dev>
 In-Reply-To: <169962@nixpkgs.nixlore.dev>
 References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/a57fef4702c564d82263801c022bfa6e8cee9395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962/commits/b18e7a1813647896bbdcbe726ef7a71a75ca5dc9
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+This reverts commit 4d1e04c00fe2ab1dd485ae198be56f97b7fff41f.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 04aeb2c5f3f1..803978dc0e64 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -6420,18 +6420,11 @@ let
+fixed in 1.18.5
+---
+ pkgs/development/compilers/go/1.18.nix | 13 +------------
+ 1 file changed, 1 insertion(+), 12 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
+index 644e407b9cbc..d36cbc5e3c29 100644
+--- a/pkgs/development/compilers/go/1.18.nix
++++ b/pkgs/development/compilers/go/1.18.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , stdenv
+-, fetchpatch
+ , fetchurl
+ , tzdata
+ , iana-etc
+@@ -173,11 +172,7 @@ stdenv.mkDerivation rec {
+     touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
+   '';
  
-   DBIxClass = buildPerlPackage {
-     pname = "DBIx-Class";
--    version = "0.082842";
-+    version = "0.082843";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RI/RIBASUSHI/DBIx-Class-0.082842.tar.gz";
--      sha256 = "1rh7idjjbibc1zmiaaarask434lh0lx7f2xyfwmy37k9fa0xcpmh";
-+      url = "mirror://cpan/authors/id/R/RI/RIBASUSHI/DBIx-Class-0.082843.tar.gz";
-+      sha256 = "sha256-NB4Lbssp2MSRdKbAnXxtvzhym6QBXuf9cDYKT/7h8lE=";
-     };
--    patches = [
--      # https://github.com/Perl5/DBIx-Class/pull/141
--      (fetchpatch {
--        url = "https://github.com/Perl5/DBIx-Class/commit/fb896701d23fa4da622b5b1b2afbbba3da2dd8f3.patch";
--        sha256 = "sha256-MSbV9UfHu90NCdC5IFwuy/vpSDw4atfellYh7Ydvkm4=";
--      })
--    ];
-     buildInputs = [ DBDSQLite TestDeep TestException TestWarn ];
-     propagatedBuildInputs = [ ClassAccessorGrouped ClassC3Componentised ConfigAny ContextPreserve DBI DataDumperConcise DataPage DevelGlobalDestruction ModuleFind PathClass SQLAbstractClassic ScopeGuard SubName namespaceclean ];
-     meta = {
+-  patches = let
+-    fetchBase64Patch = args: (fetchpatch args).overrideAttrs (o: {
+-      postFetch = "mv $out p; base64 -d p > $out; " + o.postFetch;
+-    });
+-  in [
++  patches = [
+     ./remove-tools-1.11.patch
+     ./ssl-cert-file-1.16.patch
+     ./remove-test-pie-1.15.patch
+@@ -187,12 +182,6 @@ stdenv.mkDerivation rec {
+     ./skip-nohup-tests.patch
+     ./skip-cgo-tests-1.15.patch
+     ./go_no_vendor_checks-1.16.patch
+-
+-    # https://go-review.googlesource.com/c/go/+/417615/
+-    (fetchBase64Patch {
+-      url = "https://go-review.googlesource.com/changes/go~417615/revisions/3/patch";
+-      sha256 = "sha256-Gu5eZUwGGch7et75A/BNynbs4VlQUBClVUxjxPkdjOs=";
+-    })
+   ];
+ 
+   postPatch = ''
