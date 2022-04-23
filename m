@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Linux kernels 2022-04-20
-Date: Sat, 23 Apr 2022 16:51:08 +0000
-Message-ID: <169937.c1107533315@nixpkgs.nixlore.dev>
-In-Reply-To: <169937@nixpkgs.nixlore.dev>
-References: <169937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonic-pi: use supercollider with sc3-plugins
+Date: Sat, 23 Apr 2022 16:51:57 +0000
+Message-ID: <169851.c1107533412@nixpkgs.nixlore.dev>
+In-Reply-To: <169851@nixpkgs.nixlore.dev>
+References: <169851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169937#issuecomment-1107533315
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169851#issuecomment-1107533412
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The older hardened kernels didn't compile because this doesn't seem to work with gcc11.
+> Yes, please do, that would really help!
+
+Done! I'll probably have more PRs later backporting some of the improvements from my development package (like having a .desktop file, stripping the `app` directory, or the `{,native}buildInputs` QA issue in the nixpkgs-review comment above)
