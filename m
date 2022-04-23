@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: init at 0.1.0
-Date: Sat, 23 Apr 2022 14:15:24 +0000
-Message-ID: <169656.merged.1650723324@nixpkgs.nixlore.dev>
-In-Reply-To: <169656@nixpkgs.nixlore.dev>
-References: <169656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alerta-server: add missing input
+Date: Sat, 23 Apr 2022 14:15:57 +0000
+Message-ID: <169950.c1107486802@nixpkgs.nixlore.dev>
+In-Reply-To: <169950@nixpkgs.nixlore.dev>
+References: <169950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169656
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169950#issuecomment-1107486802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abe23368deeeed74efab6c426afb775923bb458b.
+Result of `nixpkgs-review pr 169950` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- alerta-server
