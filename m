@@ -1,29 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peazip: init at 9.9.0
-Date: Sat, 23 Apr 2022 02:39:43 +0000
-Message-ID: <169447.c1107309204@nixpkgs.nixlore.dev>
-In-Reply-To: <169447@nixpkgs.nixlore.dev>
-References: <169447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-review: 2.2.0 -> 2.3.0
+Date: Sat, 23 Apr 2022 02:40:43 +0000
+Message-ID: <169269.c1107310485@nixpkgs.nixlore.dev>
+In-Reply-To: <169269@nixpkgs.nixlore.dev>
+References: <169269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#issuecomment-1107309204
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169269#issuecomment-1107310485
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I run `nix-build -A peazip` then
+Result of `nixpkgs-review pr 169269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-$ /nix/store/iv3ik33w16948b5h2xhicljdrwdfhai3-peazip-8.6.0/bin/peazip 
-TControl.ChangeBounds test(1)LabelConf:TLabel Old=775,0,0,15 New=775,2036762873,0,15 Real=775,2036762873,0,15
-TControl.ChangeBounds test(2)LabelConf:TLabel Old=775,0,0,15 New=775,2036762873,0,15 Real=775,2036762873,0,15
-TControl.ChangeBounds test(3)LabelConf:TLabel Old=775,0,0,15 New=775,2036762873,0,15 Real=775,2036762873,0,15
-TControl.ChangeBounds test(4)LabelConf:TLabel Old=775,0,0,15 New=775,2036762873,0,15 Real=775,2036762873,0,15
-TControl.ChangeBounds test(1)LabelConf:TLabel Old=775,2036762873,0,15 New=775,2036762873,3,15 Real=775,2036762873,3,15
-TControl.ChangeBounds test(2)LabelConf:TLabel Old=775,2036762873,0,15 New=775,2036762873,3,15 Real=775,2036762873,3,15
-TControl.ChangeBounds test(3)LabelConf:TLabel Old=775,2036762873,0,15 New=775,2036762873,3,15 Real=775,2036762873,3,15
-TControl.ChangeBounds test(4)LabelConf:TLabel Old=775,2036762873,0,15 New=775,2036762873,3,15 Real=775,2036762873,3,15
-```
+  1 package built:
 
-I don't know what the defference is.
+- git-review
