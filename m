@@ -1,17 +1,22 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "PixelyIon" <PixelyIon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: add support for open-source opus codec
-Date: Sat, 23 Apr 2022 08:07:11 +0000
-Message-ID: <167885.r950943023@nixpkgs.nixlore.dev>
-In-Reply-To: <167885@nixpkgs.nixlore.dev>
-References: <167885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update Android Studio
+Date: Sat, 23 Apr 2022 10:30:34 +0000
+Message-ID: <168036.c1107449018@nixpkgs.nixlore.dev>
+In-Reply-To: <168036@nixpkgs.nixlore.dev>
+References: <168036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167885#pullrequestreview-950943023
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168036#issuecomment-1107449018
+X-GitHub-Login: PixelyIon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 168036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
+  4 packages built:
+
+- android-studio (androidStudioPackages.stable)
+- androidStudioPackages.beta
+- androidStudioPackages.canary
+- androidStudioPackages.dev
