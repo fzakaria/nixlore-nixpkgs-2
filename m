@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Android Studio
-Date: Sat, 23 Apr 2022 10:31:22 +0000
-Message-ID: <168036.merged.1650709882@nixpkgs.nixlore.dev>
-In-Reply-To: <168036@nixpkgs.nixlore.dev>
-References: <168036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler: check targetPlatform for Cabal Paths module patch
+Date: Sat, 23 Apr 2022 16:54:57 +0000
+Message-ID: <167934.merged.1650732897@nixpkgs.nixlore.dev>
+In-Reply-To: <167934@nixpkgs.nixlore.dev>
+References: <167934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168036
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167934
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccfb911ea3ad5c15d30a8514cea1261bb1cdf2d1.
+Merged into master as 9cba3bc856e208cf2037d41ed2e087783db1ab35.
