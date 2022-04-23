@@ -1,63 +1,15 @@
-From: "libjared" <libjared@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.sensei: add libjared as maintainer
-Date: Sat, 23 Apr 2022 23:20:20 +0000
-Message-ID: <170027.patch.a36d45337678@nixpkgs.nixlore.dev>
-In-Reply-To: <170027@nixpkgs.nixlore.dev>
-References: <170027@nixpkgs.nixlore.dev>
+Subject: Re: haruna: request update 0.7.3 -> 0.8.0
+Date: Sat, 23 Apr 2022 23:26:58 +0000
+Message-ID: <169970.c1107664923@nixpkgs.nixlore.dev>
+In-Reply-To: <169970@nixpkgs.nixlore.dev>
+References: <169970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170027/commits/a36d4533767804b0cada4645f4c18cbb811d0b3d
-X-GitHub-Login: hypevhs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169970#issuecomment-1107664923
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                            | 7 +++++++
- .../haskell-modules/configuration-hackage2nix/main.yaml    | 2 ++
- pkgs/development/haskell-modules/hackage-packages.nix      | 1 +
- 3 files changed, 10 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b20b473dc679..1e5b0d83e149 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7173,6 +7173,13 @@
-     githubId = 1769386;
-     name = "Liam Diprose";
-   };
-+  libjared = {
-+    email = "jared@perrycode.com";
-+    github = "libjared";
-+    githubId = 3746656;
-+    matrix = "@libjared:matrix.org";
-+    name = "Jared Perry";
-+  };
-   liff = {
-     email = "liff@iki.fi";
-     github = "liff";
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 48a3181014cc..58f344593a7e 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -251,6 +251,8 @@ package-maintainers:
-     - mattermost-api
-     - mattermost-api-qc
-     - Unique
-+  libjared:
-+    - sensei
-   maralorn:
-     - cabal-fmt
-     - ema
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index af58a443114a..b672d5d58349 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -241978,6 +241978,7 @@ self: {
-        testToolDepends = [ hspec-discover ];
-        description = "Automatically run Hspec tests on file modifications";
-        license = lib.licenses.mit;
-+       maintainers = with lib.maintainers; [ libjared ];
-      }) {};
- 
-   "sensenet" = callPackage
+Can you (re)produce #170026 after this update?
