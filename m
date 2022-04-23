@@ -1,53 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.slither-analyzer: 0.8.2 -> 0.8.3
-Date: Sat, 23 Apr 2022 15:03:40 +0000
-Message-ID: <169958.patch.5c37b6361592@nixpkgs.nixlore.dev>
-In-Reply-To: <169958@nixpkgs.nixlore.dev>
-References: <169958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nginxStable: add patch for CVE-2021-3618
+Date: Sat, 23 Apr 2022 15:04:00 +0000
+Message-ID: <169959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169958/commits/5c37b6361592f52d067a5a507e6fcbdfb2e28078
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169959
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/slither-analyzer/default.nix  | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #168941.
 
-diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
-index 8eaf442fb5de..d3295cbb1f8b 100644
---- a/pkgs/development/python-modules/slither-analyzer/default.nix
-+++ b/pkgs/development/python-modules/slither-analyzer/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , makeWrapper
- , pythonOlder
- , crytic-compile
-@@ -13,12 +13,16 @@
- 
- buildPythonPackage rec {
-   pname = "slither-analyzer";
--  version = "0.8.2";
--  disabled = pythonOlder "3.6";
-+  version = "0.8.3";
-+  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-77045eB7KvHBb0j61qz4zJTtEprg4/aH6MrPlQY1wiM=";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "crytic";
-+    repo = "slither";
-+    rev = version;
-+    sha256 = "sha256-Kh5owlkRB9hDlfIRiS+aNFe4YtZj38CLeE3Fe+R7diM=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/169959
+base-commit: 433b4266cdde34164a43d97bcc164015511bbe80
