@@ -1,41 +1,67 @@
-From: "iwanb" <iwanb@users.noreply.github.com>
+From: "Iwan Briquemont" <tracnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transcribe: install icon, desktop and mime types
-Date: Sat, 23 Apr 2022 14:16:04 +0000
-Message-ID: <169951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transcribe: install icon, desktop and mime types
+Date: Sat, 23 Apr 2022 14:16:05 +0000
+Message-ID: <169951.patch.b57e7944b8bb@nixpkgs.nixlore.dev>
+In-Reply-To: <169951@nixpkgs.nixlore.dev>
+References: <169951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169951/commits/b57e7944b8bbe7ee6b136efcd97c10d74b052a36
 X-GitHub-Login: iwanb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The icons, .desktop and mime types were not properly installed and registered by Gnome, this fixes it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169951
-base-commit: abe23368deeeed74efab6c426afb775923bb458b
+ pkgs/applications/audio/transcribe/default.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/transcribe/default.nix b/pkgs/applications/audio/transcribe/default.nix
+index d10a0d879418..1e728c6d35fa 100644
+--- a/pkgs/applications/audio/transcribe/default.nix
++++ b/pkgs/applications/audio/transcribe/default.nix
+@@ -2,6 +2,8 @@
+ , fetchzip
+ , lib
+ , wrapGAppsHook
++, xdg-utils
++, which
+ , alsa-lib
+ , atk
+ , cairo
+@@ -31,7 +33,11 @@ stdenv.mkDerivation rec {
+         }
+     else throw "Platform not supported";
+ 
+-  nativeBuildInputs = [ wrapGAppsHook ];
++  nativeBuildInputs = [
++    which
++    xdg-utils
++    wrapGAppsHook
++  ];
+ 
+   buildInputs = with gst_all_1; [
+     gst-plugins-base
+@@ -65,8 +71,13 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/bin $out/libexec $out/share/doc
+     cp transcribe $out/libexec
+     cp xschelp.htb readme_gtk.html $out/share/doc
+-    cp -r gtkicons $out/share/icons
+     ln -s $out/share/doc/xschelp.htb $out/libexec
++    # The script normally installs to the home dir
++    sed -i -E 's!BIN_DST=.*!BIN_DST=$out!' install-linux.sh
++    sed -i -e 's!Exec=''${BIN_DST}/transcribe/transcribe!Exec=transcribe!' install-linux.sh
++    sed -i -e 's!''${BIN_DST}/transcribe!''${BIN_DST}/libexec!' install-linux.sh
++    rm -f xschelp.htb readme_gtk.html *.so
++    XDG_DATA_HOME=$out/share bash install-linux.sh -i
+     patchelf \
+       --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) \
+       $out/libexec/transcribe
+@@ -96,6 +107,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://www.seventhstring.com/xscribe/";
+     license = licenses.unfree;
++    maintainers = with maintainers; [ iwanb ];
+     platforms = platforms.linux;
+   };
+ }
