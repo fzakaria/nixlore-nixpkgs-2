@@ -1,43 +1,70 @@
-From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
+From: "Tom" <twitchyliquid64@ciphersink.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tailscale: 1.22.2 -> 1.24.0
-Date: Sat, 23 Apr 2022 04:18:45 +0000
-Message-ID: <169896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailscale: 1.22.2 -> 1.24.0
+Date: Sat, 23 Apr 2022 04:18:46 +0000
+Message-ID: <169896.patch.c7b93bcdd189@nixpkgs.nixlore.dev>
+In-Reply-To: <169896@nixpkgs.nixlore.dev>
+References: <169896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169896/commits/c7b93bcdd1899399f92f9e5eb1f1fbf8b38e62c0
 X-GitHub-Login: twitchyliquid64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to new release: https://github.com/tailscale/tailscale/releases/tag/v1.24.0
-
-Also adding myself as a maintainer since I joined Tailscale :)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169896
-base-commit: 79d81ff4a80deddca317e46faab31d9d6df88cd4
+ pkgs/servers/tailscale/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix    | 4 +++-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index 7c7bb84e15b7..2ccabb3f21b9 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -2,20 +2,20 @@
+ 
+ buildGoModule rec {
+   pname = "tailscale";
+-  version = "1.22.2";
++  version = "1.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    sha256 = "sha256-W4BcUDMxUZKFXueSI/Xlml17Jabi/hnnOyXgitao76A=";
++    sha256 = "12dn2dkk86ni7wqpl7zaxb8n840fnvg8kcjsg1lvf9k432dqhksn";
+   };
+ 
+   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
+ 
+   CGO_ENABLED = 0;
+ 
+-  vendorSha256 = "sha256-Bu0a9JI0rlsA4wvvX9Mj4+QH0ot6Jdl+t246HbXu6OA=";
++  vendorSha256 = "01hh8v3mvl7fgv4w4y78jg50b383lgxfy876lkn7wg0sgg336dc8";
+ 
+   doCheck = false;
+ 
+@@ -35,6 +35,6 @@ buildGoModule rec {
+     homepage = "https://tailscale.com";
+     description = "The node agent for Tailscale, a mesh VPN built on WireGuard";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ danderson mbaillie ];
++    maintainers = with maintainers; [ danderson mbaillie twitchyliquid64 ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 16ee7ddc6fef..81064c2338f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22463,7 +22463,9 @@ with pkgs;
+ 
+   systemd-journal2gelf = callPackage ../tools/system/systemd-journal2gelf { };
+ 
+-  tailscale = callPackage ../servers/tailscale { };
++  tailscale = callPackage ../servers/tailscale {
++    buildGoModule = buildGo118Module;
++  };
+ 
+   thanos = callPackage ../servers/monitoring/thanos { };
+ 
