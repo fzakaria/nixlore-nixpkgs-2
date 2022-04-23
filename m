@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils-unwrapped-all-targets: fix libctf breakage
-Date: Sat, 23 Apr 2022 07:19:12 +0000
-Message-ID: <169907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils-unwrapped-all-targets: fix libctf breakage
+Date: Sat, 23 Apr 2022 07:19:13 +0000
+Message-ID: <169907.patch.27f20550b495@nixpkgs.nixlore.dev>
+In-Reply-To: <169907@nixpkgs.nixlore.dev>
+References: <169907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169907/commits/27f20550b495fcd95e02b68b36686cc656baed10
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,31 +23,35 @@ libraries and use local copies. They are not mechanically interchangeable.
 
 Ideally binutils' upstream build system should allow linking external
 `libbfd`/`libopcodes`/`libctf` but we are not there yet.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/169907
-base-commit: 4812a3e06052db8aa86370a38b4ce22a92c7630b
+ pkgs/development/tools/misc/binutils/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 93b018b0d8b0..da2b4864552e 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -21,7 +21,7 @@ in
+ , enableGold ? execFormatIsELF stdenv.targetPlatform
+ , enableShared ? !stdenv.hostPlatform.isStatic
+   # WARN: Enabling all targets increases output size to a multiple.
+-, withAllTargets ? false, libbfd, libopcodes
++, withAllTargets ? false
+ }:
+ 
+ # WARN: configure silently disables ld.gold if it's unsupported, so we need to
+@@ -183,11 +183,9 @@ stdenv.mkDerivation {
+   # Fails
+   doCheck = false;
+ 
+-  postFixup = lib.optionalString (enableShared && withAllTargets) ''
+-    rm "$out"/lib/lib{bfd,opcodes}-${version}.so
+-    ln -s '${lib.getLib libbfd}/lib/libbfd-${version}.so' "$out/lib/"
+-    ln -s '${lib.getLib libopcodes}/lib/libopcodes-${version}.so' "$out/lib/"
+-  '';
++  # Remove on next bump. It's a vestige of past conditional. Stays here to avoid
++  # mass rebuild.
++  postFixup = "";
+ 
+   # INFO: Otherwise it fails with:
+   # `./sanity.sh: line 36: $out/bin/size: not found`
