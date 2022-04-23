@@ -1,24 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epub-thumbnailer: init unstable-2022-02-10
-Date: Sat, 23 Apr 2022 10:18:27 +0000
-Message-ID: <169883.rc856876458@nixpkgs.nixlore.dev>
-In-Reply-To: <169883.patch.023a0686e575@nixpkgs.nixlore.dev>
-References: <169883@nixpkgs.nixlore.dev> <169883.patch.023a0686e575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stevenblack: init
+Date: Sat, 23 Apr 2022 10:19:00 +0000
+Message-ID: <169694.rc856876512@nixpkgs.nixlore.dev>
+In-Reply-To: <169694.rc856836789@nixpkgs.nixlore.dev>
+References: <169694@nixpkgs.nixlore.dev> <169694.rc856836789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169883#discussion_r856876458
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169694#discussion_r856876512
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5295,6 +5295,8 @@ with pkgs;
->  
->    epubcheck = callPackage ../tools/text/epubcheck { };
->  
-> +  epub-thumbnailer = callPackage ../tools/graphics/epub-thumbnailer { };
+> diff --git a/nixos/modules/config/stevenblack.nix b/nixos/modules/config/stevenblack.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  hostsPath = "${pkgs.stevenblack-blocklist}/alternates/" + concatStringsSep "-" activatedHosts + "/hosts";
+> +in
+> +{
+> +  options.networking.stevenblack = {
+> +    enable = mkEnableOption "Enable the stevenblack hosts file blocklist.";
+> +
+> +    block = {
 
-Maybe use `python3Packages.callPackage` and then you can import plover directly rather than through `python3Packages` ?
-
-https://github.com/NixOS/nixpkgs/commit/bd250532981d7a1fa6fbab117b2424c170cd786f
+Hmm, I don't think it's possible to do it that way, the blocklist allows for multiple combinations and they have to be in a specific order (i.e. if `fakenews` is activated then it has to be the first in the `activatedHosts` list so the folder exists [here](https://github.com/StevenBlack/hosts/tree/master/alternates)).
