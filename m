@@ -1,32 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.geographiclib: 1.52 -> 2.0
-Date: Sat, 23 Apr 2022 18:31:53 +0000
-Message-ID: <169991.r951078587@nixpkgs.nixlore.dev>
-In-Reply-To: <169991@nixpkgs.nixlore.dev>
-References: <169991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2022-04-20 -> 2022-04-23
+Date: Sat, 23 Apr 2022 18:32:30 +0000
+Message-ID: <169993.c1107597133@nixpkgs.nixlore.dev>
+In-Reply-To: <169993@nixpkgs.nixlore.dev>
+References: <169993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169991#pullrequestreview-951078587
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169993#issuecomment-1107597133
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 169993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-downstream dependency failed:
-```
-error: builder for '/nix/store/7j2s803whx635qc5zrgkz317vq0044dr-python3.10-geopy-2.2.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > adding 'geopy-2.2.0.dist-info/RECORD'
-       > removing build/bdist.linux-x86_64/wheel
-       > Finished executing setuptoolsBuildPhase
-       > installing
-       > Executing pipInstallPhase
-       > /build/source/dist /build/source
-       > Processing ./geopy-2.2.0-py3-none-any.whl
-       > ERROR: Could not find a version that satisfies the requirement geographiclib<2,>=1.49 (from geopy) (from versions: none)
-       > ERROR: No matching distribution found for geographiclib<2,>=1.49
-       >
-       For full logs, run 'nix log /nix/store/7j2s803whx635qc5zrgkz317vq0044dr-python3.10-geopy-2.2.0.drv'.
-```
+  1 package built:
+
+- exploitdb
