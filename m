@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxStable: add patch for CVE-2021-3618
-Date: Sat, 23 Apr 2022 15:04:02 +0000
-Message-ID: <168941.c1107517403@nixpkgs.nixlore.dev>
-In-Reply-To: <168941@nixpkgs.nixlore.dev>
-References: <168941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gnomeExtensions: improve update script
+Date: Sat, 23 Apr 2022 15:54:05 +0000
+Message-ID: <168981.rc856934783@nixpkgs.nixlore.dev>
+In-Reply-To: <168981.rc856868629@nixpkgs.nixlore.dev>
+References: <168981@nixpkgs.nixlore.dev> <168981.rc856868629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168941#issuecomment-1107517403
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168981#discussion_r856934783
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #169959 for `release-21.11`.
+> diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
+> @@ -48,28 +47,39 @@ def fetch_extension_data(uuid: str, version: str) -> Tuple[str, str]:
+> [...]
+> +    # TODO remove when Vitals@CoreCoding.com version != 53, this extension has a missing manifest.json
+> +    if url == 'https://extensions.gnome.org/extension-data/VitalsCoreCoding.com.v53.shell-extension.zip':
+> +        url = 'https://extensions.gnome.org/extension-data/VitalsCoreCoding.com.v53.shell-extension_v1BI2FB.zip'
+>  
+> -    # The first time is for the maintainter, so they may have a personal backup to fix potential issues
+> +    # Yes, we download that file two times:
+> +
+> +    # The first time is for the maintainer, so they may have a personal backup to fix potential issues
+
+I agree it's not necessary. Also if you want to debug you can just get the dir out of the store.
