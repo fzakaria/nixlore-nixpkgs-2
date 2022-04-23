@@ -1,27 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.platformdirs: 2.5.1 -> 2.5.2
-Date: Sat, 23 Apr 2022 15:29:13 +0000
-Message-ID: <169926.rc856932755@nixpkgs.nixlore.dev>
-In-Reply-To: <169926.patch.e63edadf368a@nixpkgs.nixlore.dev>
-References: <169926@nixpkgs.nixlore.dev> <169926.patch.e63edadf368a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] cc-wrapper, clang-tools: move libcxx before cflags
+Date: Sat, 23 Apr 2022 15:29:15 +0000
+Message-ID: <169962.c1107521129@nixpkgs.nixlore.dev>
+In-Reply-To: <169962@nixpkgs.nixlore.dev>
+References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169926#discussion_r856932755
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962#issuecomment-1107521129
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
-> @@ -1,32 +1,29 @@
-> [...]
->    disabled = pythonOlder "3.7";
->  
-> -  src = fetchFromGitHub {
-> -    owner = pname;
-> -    repo = pname;
-> -    rev = version;
-> -    sha256 = "sha256-z6WIwTWLlc/chNRxt3dqqa/IxYj1BBTcQ6OcfliHrvA=";
-> +  src = fetchPypi {
+This looks safe to do if the C++ library used is libc++, as I notice in many of its headers that it can handle libc on the path, e.g, for `math.h`:
+```
+#include_next <math.h>
 
-Why do we need to switch to use the source from PyPI?
+// redefines some macros from math.h as functions
+```
+I am not sure about other C++ standard libraries.
