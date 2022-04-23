@@ -1,19 +1,21 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] droidmote: init at 3.0.6
-Date: Sat, 23 Apr 2022 15:58:44 +0000
-Message-ID: <169963.r951013006@nixpkgs.nixlore.dev>
-In-Reply-To: <169963@nixpkgs.nixlore.dev>
-References: <169963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: 0.21.0 -> 0.21.1
+Date: Sat, 23 Apr 2022 16:02:15 +0000
+Message-ID: <169934.c1107526357@nixpkgs.nixlore.dev>
+In-Reply-To: <169934@nixpkgs.nixlore.dev>
+References: <169934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169963#pullrequestreview-951013006
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169934#issuecomment-1107526357
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @kira-bruneau noticed you posted something last time about darwin breakage. I couldn't find a way to fix the breakage on darwin and was imagining that most usage was on linux anyway. Sorry about the disturbance!
 
-It is a new package, so it fits the criteria for backporting. This PR has been worked on for quite some time and I think it is stable enough to be part of 21.11 release.
+Oh no problem! That's probably still a fair assumption 😅. We use vector as part of our dev flake at work and I just noticed the darwin build broke trying to do an update. It's not exactly a huge deal though, since we can just to pin to the old version for now.
 
-Reviewed-by: AtilaSaraiva <AtilaSaraiva@users.noreply.github.com>
+Do you have an idea of what was wrong with using kafka? I can spend a bit of time looking into this at some point 🙂 I kind of let my maintenance slide though, and I have a blacklog of other things I probably want to get through first 😓
+
+I'm just waiting on the Linux build to finish right now, but it looks like you just pushed some changes to disable the tests 😅
