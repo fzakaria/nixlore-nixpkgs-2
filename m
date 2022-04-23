@@ -1,15 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peazip: init at 9.9.0
-Date: Sat, 23 Apr 2022 01:27:28 +0000
-Message-ID: <169447.c1107144519@nixpkgs.nixlore.dev>
-In-Reply-To: <169447@nixpkgs.nixlore.dev>
-References: <169447@nixpkgs.nixlore.dev>
+Subject: Re: "nix profile install nixpkgs#gnome.nautilus" ends with an error (...nautilus-42.0-dev': No such file or directory)
+Date: Sat, 23 Apr 2022 01:34:36 +0000
+Message-ID: <169431.c1107154881@nixpkgs.nixlore.dev>
+In-Reply-To: <169431@nixpkgs.nixlore.dev>
+References: <169431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#issuecomment-1107144519
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169431#issuecomment-1107154881
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the debian and rpm package have this `libQt5Pas.so.1` file in `/usr/lib/` and `/usr/lib/peazip/`. Is that file important? Is it related to the previous comment?
+This has been fixed, either change nix to nixUnstable or update to get nix 2.8 once it's in the channels
