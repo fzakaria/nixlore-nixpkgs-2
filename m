@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: Add Felix Singer as maintainer
-Date: Sun, 24 Apr 2022 02:30:19 +0000
-Message-ID: <170033.c1107689387@nixpkgs.nixlore.dev>
-In-Reply-To: <170033@nixpkgs.nixlore.dev>
-References: <170033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minigalaxy: set strictDeps to false
+Date: Sun, 24 Apr 2022 02:32:36 +0000
+Message-ID: <169919.merged.1650767556@nixpkgs.nixlore.dev>
+In-Reply-To: <169919@nixpkgs.nixlore.dev>
+References: <169919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170033#issuecomment-1107689387
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169919
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 4d0a3ed2e818988000c0d6a905fbcd488c2d1386.
