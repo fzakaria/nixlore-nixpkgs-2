@@ -1,15 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/stage-1-systemd: ZFS support
-Date: Sun, 24 Apr 2022 18:55:59 +0000
-Message-ID: <168269.c1107897574@nixpkgs.nixlore.dev>
-In-Reply-To: <168269@nixpkgs.nixlore.dev>
-References: <168269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebsockets: 4.3.0 -> 4.3.1
+Date: Sun, 24 Apr 2022 19:16:57 +0000
+Message-ID: <168304.rc857167791@nixpkgs.nixlore.dev>
+In-Reply-To: <168304.rc854395772@nixpkgs.nixlore.dev>
+References: <168304@nixpkgs.nixlore.dev> <168304.rc854395772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168269#issuecomment-1107897574
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168304#discussion_r857167791
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lovesegfault Yea I'm ultimately waiting on https://github.com/NixOS/nixpkgs/pull/169113 to get the zfsroot test, but I'm not sure what to do about its `pivot_root` issue.
+> diff --git a/pkgs/development/libraries/libwebsockets/default.nix b/pkgs/development/libraries/libwebsockets/default.nix
+> @@ -76,7 +79,13 @@ in {
+> [...]
+>  
+>    libwebsockets_4_3 = generic {
+> -    version = "4.3.0";
+> -    sha256 = "13lxb487mqlzbsbv6fbj50r1717mfwdy87ps592lgfy3307yqpr4";
+> +    version = "4.3.1";
+> +    sha256 = "sha256-lB3JHh058cQc5rycLnHk3JAOgtku0nRCixN5U6lPKq8=";
+> +    patches = [
+> +      (fetchpatch {
+
+Added, thanks.
