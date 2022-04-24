@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-crypt: 0.6.0 -> 0.7.0
-Date: Sun, 24 Apr 2022 23:37:21 +0000
-Message-ID: <169651.merged.1650843441@nixpkgs.nixlore.dev>
-In-Reply-To: <169651@nixpkgs.nixlore.dev>
-References: <169651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
+Date: Sun, 24 Apr 2022 23:49:09 +0000
+Message-ID: <170025.rc857193209@nixpkgs.nixlore.dev>
+In-Reply-To: <170025.rc857050982@nixpkgs.nixlore.dev>
+References: <170025@nixpkgs.nixlore.dev> <170025.rc857050982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169651
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025#discussion_r857193209
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 889e84c7d0870382206145bb53f8ee1b8fd959e0.
+> diff --git a/pkgs/applications/version-management/redmine/gemset.nix b/pkgs/applications/version-management/redmine/gemset.nix
+> @@ -405,12 +395,12 @@
+> [...]
+>    nokogiri = {
+> -    dependencies = ["mini_portile2" "racc"];
+> +    dependencies = ["racc"];
+>      groups = ["default" "test"];
+>      platforms = [];
+>      source = {
+>        remotes = ["https://rubygems.org"];
+> -      sha256 = "1vrn31385ix5k9b0yalnlzv360isv6dincbcvi8psllnwz4sjxj9";
+
+So we're going to run into this issue again next time we update `redmine`, right? Should we talk to upstream `bundix` and see what we need to adjust?
