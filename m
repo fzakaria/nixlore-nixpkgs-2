@@ -1,42 +1,40 @@
-From: "f0x52" <f0x52@users.noreply.github.com>
+From: "f0x52" <f@0x52.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pebble: 2.3.1 -> 2.4.0
-Date: Sun, 24 Apr 2022 20:53:56 +0000
-Message-ID: <170138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pebble: 2.3.1 -> 2.4.0
+Date: Sun, 24 Apr 2022 20:53:57 +0000
+Message-ID: <170138.patch.83a83784ed65@nixpkgs.nixlore.dev>
+In-Reply-To: <170138@nixpkgs.nixlore.dev>
+References: <170138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170138/commits/83a83784ed655ecfdd15e020c1968449eb6a1ec4
 X-GitHub-Login: f0x52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-- Add a blocklist for Order identifiers
-- Add manpages for pebble, pebble-challtestsrv
-- Add certificate lifetime config option
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170138
-base-commit: ddf408ed6db215e4c84349b955b41a9bde8dfa5e
+ pkgs/tools/admin/pebble/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/pebble/default.nix b/pkgs/tools/admin/pebble/default.nix
+index 0d6d2f57df14..ba2a0b8c1e22 100644
+--- a/pkgs/tools/admin/pebble/default.nix
++++ b/pkgs/tools/admin/pebble/default.nix
+@@ -6,7 +6,7 @@
+ 
+ buildGoPackage rec {
+   pname = "pebble";
+-  version = "2.3.1";
++  version = "2.4.0";
+ 
+   goPackagePath = "github.com/letsencrypt/${pname}";
+ 
+@@ -14,7 +14,7 @@ buildGoPackage rec {
+     owner = "letsencrypt";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-S9+iRaTSRt4F6yMKK0OJO6Zto9p0dZ3q/mULaipudVo=";
++    sha256 = "sha256-0sh67bzq3hlagk73w2kp45viq15g2rcxm760jk9fqshamq784m6m";
+   };
+ 
+   passthru.tests = {
