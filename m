@@ -1,44 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.fivem-api: init at 0.1.2
-Date: Sun, 24 Apr 2022 16:56:46 +0000
-Message-ID: <170111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.fivem-api: init at 0.1.2
+Date: Sun, 24 Apr 2022 16:56:47 +0000
+Message-ID: <170111.patch.6c89269afc19@nixpkgs.nixlore.dev>
+In-Reply-To: <170111@nixpkgs.nixlore.dev>
+References: <170111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170111/commits/6c89269afc1938b706e6bab3aa16e40064b6e773
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Module for interacting with FiveM servers
-
-https://github.com/Sander0542/fivem-api
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170111
-base-commit: 458a8fee0d3071a44927b3be1f4c78cde3da2061
+ .../python-modules/fivem-api/default.nix      | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fivem-api/default.nix
+
+diff --git a/pkgs/development/python-modules/fivem-api/default.nix b/pkgs/development/python-modules/fivem-api/default.nix
+new file mode 100644
+index 000000000000..aef6fc342129
+--- /dev/null
++++ b/pkgs/development/python-modules/fivem-api/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, setuptools-scm
++}:
++
++buildPythonPackage rec {
++  pname = "fivem-api";
++  version = "0.1.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-6llrMGWbDRmysEw+B6B115hLS5xlktQEXiSHzPLbV5s=";
++  };
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "fivem"
++  ];
++
++  meta = with lib; {
++    description = "Module for interacting with FiveM servers";
++    homepage = "https://github.com/Sander0542/fivem-api";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e2a37a9419cf..17416c8a3be0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2930,6 +2930,8 @@ in {
+ 
+   fitbit = callPackage ../development/python-modules/fitbit { };
+ 
++  fivem-api = callPackage ../development/python-modules/fivem-api { };
++
+   fixerio = callPackage ../development/python-modules/fixerio { };
+ 
+   fixtures = callPackage ../development/python-modules/fixtures { };
