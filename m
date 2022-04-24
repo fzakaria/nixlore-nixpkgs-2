@@ -1,51 +1,39 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] barrier: pick up new commit to fix compilation
-Date: Sun, 24 Apr 2022 23:40:35 +0000
-Message-ID: <170157.patch.725c990db09b@nixpkgs.nixlore.dev>
-In-Reply-To: <170157@nixpkgs.nixlore.dev>
-References: <170157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python310Packages.ffcv: fix build
+Date: Sun, 24 Apr 2022 23:40:52 +0000
+Message-ID: <170158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170157/commits/725c990db09b4c887b2cce157cfc78ae8d69c64d
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170158
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes #170103. Details about the compilation error are in the
-issue. In brief, a header that used to be inferred now needs to be
-explicitly added.
----
- pkgs/applications/misc/barrier/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/barrier/default.nix b/pkgs/applications/misc/barrier/default.nix
-index 63a04d181156..66ad4046d1fb 100644
---- a/pkgs/applications/misc/barrier/default.nix
-+++ b/pkgs/applications/misc/barrier/default.nix
-@@ -1,6 +1,7 @@
- { lib, fetchFromGitHub, cmake, curl, xorg, avahi, qtbase, mkDerivation,
-   openssl, wrapGAppsHook,
--  avahiWithLibdnssdCompat ? avahi.override { withLibdnssdCompat = true; }
-+  avahiWithLibdnssdCompat ? avahi.override { withLibdnssdCompat = true; },
-+  fetchpatch
- }:
- 
- mkDerivation rec {
-@@ -15,6 +16,16 @@ mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    # This patch can be removed when a new version of barrier (greater than 2.4.0)
-+    # is released, which will contain this commit.
-+    (fetchpatch {
-+      name = "add-missing-cstddef-header.patch";
-+      url = "https://github.com/debauchee/barrier/commit/4b12265ae5d324b942698a3177e1d8b1749414d7.patch";
-+      sha256 = "sha256-ajMxP7szBFi4h8cMT3qswfa3k/QiJ1FGI3q9fkCFQQk=";
-+    })
-+  ];
-+
-   buildInputs = [ curl xorg.libX11 xorg.libXext xorg.libXtst avahiWithLibdnssdCompat qtbase ];
-   nativeBuildInputs = [ cmake wrapGAppsHook ];
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170158
+base-commit: 889e84c7d0870382206145bb53f8ee1b8fd959e0
