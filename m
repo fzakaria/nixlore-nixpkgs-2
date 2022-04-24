@@ -1,27 +1,22 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] segyio: init at 1.9.9
-Date: Sun, 24 Apr 2022 22:14:00 +0000
-Message-ID: <170113.rc857185330@nixpkgs.nixlore.dev>
-In-Reply-To: <170113.rc857156221@nixpkgs.nixlore.dev>
-References: <170113@nixpkgs.nixlore.dev> <170113.rc857156221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gay: fix build
+Date: Sun, 24 Apr 2022 22:14:17 +0000
+Message-ID: <170062.rc857185356@nixpkgs.nixlore.dev>
+In-Reply-To: <170062.rc857154529@nixpkgs.nixlore.dev>
+References: <170062@nixpkgs.nixlore.dev> <170062.rc857154529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170113#discussion_r857185330
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170062#discussion_r857185356
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/segyio/default.nix b/pkgs/development/python-modules/segyio/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +, ninja
-> +, python
-> +, scikit-build
-> +, pytest
-> +, numpy
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/misc/gay/default.nix b/pkgs/tools/misc/gay/default.nix
+> @@ -13,6 +13,12 @@ python3Packages.buildPythonApplication rec {
+>      sha256 = "sha256-vouEFybcz27bcw/CpAGjFY8NYWQC+V0IE7h1a8XufZ0=";
+>    };
+>  
+> +  preBuild = ''
 
-I can try using it but I'd much prefer use the default installation option. I actually tried using the python/setup.py before and it was not a nice experience.
+Also maybe explain why/how this fixes the build?
