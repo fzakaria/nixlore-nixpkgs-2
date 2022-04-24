@@ -1,22 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gay: fix build
-Date: Sun, 24 Apr 2022 22:14:17 +0000
-Message-ID: <170062.rc857185356@nixpkgs.nixlore.dev>
-In-Reply-To: <170062.rc857154529@nixpkgs.nixlore.dev>
-References: <170062@nixpkgs.nixlore.dev> <170062.rc857154529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] segyio: init at 1.9.9
+Date: Sun, 24 Apr 2022 22:14:24 +0000
+Message-ID: <170113.rc857185373@nixpkgs.nixlore.dev>
+In-Reply-To: <170113.rc857184465@nixpkgs.nixlore.dev>
+References: <170113@nixpkgs.nixlore.dev> <170113.rc857184465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170062#discussion_r857185356
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170113#discussion_r857185373
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gay/default.nix b/pkgs/tools/misc/gay/default.nix
-> @@ -13,6 +13,12 @@ python3Packages.buildPythonApplication rec {
->      sha256 = "sha256-vouEFybcz27bcw/CpAGjFY8NYWQC+V0IE7h1a8XufZ0=";
->    };
->  
-> +  preBuild = ''
+> diff --git a/pkgs/development/python-modules/segyio/default.nix b/pkgs/development/python-modules/segyio/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    owner = "equinor";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-L3u5BHS5tARS2aIiQbumADkuzw1Aw4Yuav8H8tRNYNg=";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ninja python ];
+> +  buildInputs = [ scikit-build ];
 
-Also maybe explain why/how this fixes the build?
+I was in doubt but I agree
