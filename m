@@ -1,78 +1,44 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speedometer: remove
-Date: Sun, 24 Apr 2022 20:46:25 +0000
-Message-ID: <170132.patch.84958d12dc99@nixpkgs.nixlore.dev>
-In-Reply-To: <170132@nixpkgs.nixlore.dev>
-References: <170132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.arris-tg2492lg: init at 2.1.0
+Date: Sun, 24 Apr 2022 20:46:33 +0000
+Message-ID: <170133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170132/commits/84958d12dc99c31eb39fd3db33bbce4085415ce7
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170133
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../os-specific/linux/speedometer/default.nix | 26 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 28 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/speedometer/default.nix
+###### Description of changes
+Library to connect to an Arris TG2492LG"
 
-diff --git a/pkgs/os-specific/linux/speedometer/default.nix b/pkgs/os-specific/linux/speedometer/default.nix
-deleted file mode 100644
-index 2802fddf8ce5..000000000000
---- a/pkgs/os-specific/linux/speedometer/default.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{ lib, fetchurl, python2Packages }:
--
--python2Packages.buildPythonApplication rec {
--  pname = "speedometer";
--  version = "2.8";
--
--  src = fetchurl {
--    url = "https://excess.org/speedometer/speedometer-${version}.tar.gz";
--    sha256 = "060bikv3gwr203jbdmvawsfhc0yq0bg1m42dk8czx1nqvwvgv6fm";
--  };
--
--  propagatedBuildInputs = [ python2Packages.urwid ];
--
--  postPatch = ''
--    sed -i "/'entry_points': {/d" setup.py
--    sed -i "/'console_scripts': \['speedometer = speedometer:console'\],},/d" setup.py
--  '';
--
--  meta = with lib; {
--    description = "Measure and display the rate of data across a network connection or data being stored in a file";
--    homepage = "https://excess.org/speedometer/";
--    license = licenses.lgpl21Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ Baughn ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6a42ebc5b5be..c6cf3ddcd4cd 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1196,6 +1196,7 @@ mapAliases ({
-   spaceOrbit = throw "'spaceOrbit' has been renamed to/replaced by 'space-orbit'"; # Converted to throw 2022-02-22
-   spectral = neochat; # Added 2020-12-27
-   speech_tools = throw "'speech_tools' has been renamed to/replaced by 'speech-tools'"; # Converted to throw 2022-02-22
-+  speedometer = throw "speedometer has been removed: abandoned by upstream"; # Added 2022-04-24
-   speedtest_cli = throw "'speedtest_cli' has been renamed to/replaced by 'speedtest-cli'"; # Converted to throw 2022-02-22
-   spice_gtk = throw "'spice_gtk' has been renamed to/replaced by 'spice-gtk'"; # Converted to throw 2022-02-22
-   spice_protocol = throw "'spice_protocol' has been renamed to/replaced by 'spice-protocol'"; # Converted to throw 2022-02-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b9fef9911001..de79f6804e6e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23592,8 +23592,6 @@ with pkgs;
- 
-   solo5 = callPackage ../os-specific/solo5 { };
- 
--  speedometer = callPackage ../os-specific/linux/speedometer { };
--
-   statik = callPackage ../development/tools/statik { };
- 
-   statifier = callPackage ../os-specific/linux/statifier { };
+https://github.com/vanbalken/arris-tg2492lg
+
+This is a home Assistant dependency.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170133
+base-commit: 4f61af421a95d2d552e8c828458570a323b675cb
