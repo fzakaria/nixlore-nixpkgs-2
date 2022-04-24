@@ -1,45 +1,31 @@
-From: "D Anzorge" <d.anzorge@gmail.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xonotic: fix compiling with GCC11
-Date: Sun, 24 Apr 2022 01:57:44 +0000
-Message-ID: <170036.patch.94c28e5c199c@nixpkgs.nixlore.dev>
-In-Reply-To: <170036@nixpkgs.nixlore.dev>
-References: <170036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
+Date: Sun, 24 Apr 2022 01:57:47 +0000
+Message-ID: <170025.rc857053768@nixpkgs.nixlore.dev>
+In-Reply-To: <170025.rc857050982@nixpkgs.nixlore.dev>
+References: <170025@nixpkgs.nixlore.dev> <170025.rc857050982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170036/commits/94c28e5c199c6f6a21f4484681018f1596cc7b0b
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025#discussion_r857053768
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue: https://gitlab.com/xonotic/darkplaces/-/issues/361
----
- pkgs/games/xonotic/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/version-management/redmine/gemset.nix b/pkgs/applications/version-management/redmine/gemset.nix
+> @@ -405,12 +395,12 @@
+> [...]
+>    nokogiri = {
+> -    dependencies = ["mini_portile2" "racc"];
+> +    dependencies = ["racc"];
+>      groups = ["default" "test"];
+>      platforms = [];
+>      source = {
+>        remotes = ["https://rubygems.org"];
+> -      sha256 = "1vrn31385ix5k9b0yalnlzv360isv6dincbcvi8psllnwz4sjxj9";
 
-diff --git a/pkgs/games/xonotic/default.nix b/pkgs/games/xonotic/default.nix
-index 46b0b594d724..208608f0c15b 100644
---- a/pkgs/games/xonotic/default.nix
-+++ b/pkgs/games/xonotic/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchzip, makeWrapper, runCommand, makeDesktopItem
-+{ lib, stdenv, fetchurl, fetchpatch, fetchzip, makeWrapper, runCommand, makeDesktopItem
- , xonotic-data, copyDesktopItems
- , # required for both
-   unzip, libjpeg, zlib, libvorbis, curl
-@@ -64,6 +64,15 @@ let
-       sha256 = "0axxw04fyz6jlfqd0kp7hdrqa0li31sx1pbipf2j5qp9wvqicsay";
-     };
- 
-+    patches = [
-+      # Fix to make darkplaces compile under GCC 11
-+      (fetchpatch {
-+        name = "fix-darkplaces-gcc11";
-+        url = "https://gitlab.com/xonotic/darkplaces/-/commit/5e9e998c1759bc0085c3273fc39f9ea6f72a7dc8.patch";
-+        sha256 = "sha256-s0JettSg0AYr8V2mXKJ2QU125bBcX1BAu/yDciTWC5o=";
-+      })
-+    ];
-+
-     nativeBuildInputs = [ unzip ];
-     buildInputs = [ libjpeg zlib libvorbis curl gmp ]
-       ++ lib.optional withGLX [ libX11.dev libGLU.dev libGL.dev libXpm.dev libXext.dev libXxf86vm.dev alsa-lib.dev ]
+The output of bundix says 1.11.7 is downloaded. So my guess is wrong.
+```
+path is '/nix/store/mix7sp02x07130wdc6rfyma3l9ndb0dc-nokogiri-1.11.7-x86_64-linux.gem'
+1z4v7djv4gxqldy5b7wnzng2r6c71sq20bjb9bxizvigg8g79nbs => nokogiri-1.11.7-x86_64-linux.gem
+```
