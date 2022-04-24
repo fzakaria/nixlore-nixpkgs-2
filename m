@@ -1,51 +1,42 @@
-From: "Bryan Honof" <bryanhonof@gmail.com>
+From: "danth" <danth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Grafana Mimir: Add maintainers
-Date: Sun, 24 Apr 2022 12:52:55 +0000
-Message-ID: <170089.patch.ac44058dc360@nixpkgs.nixlore.dev>
-In-Reply-To: <170089@nixpkgs.nixlore.dev>
-References: <170089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib/strings: call toString within hasInfix
+Date: Sun, 24 Apr 2022 12:58:35 +0000
+Message-ID: <170090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170089/commits/ac44058dc3603adddc6d2cca2c7f6f39e094893b
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170090
+X-GitHub-Login: danth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add happysalada and myself as a maintainer of the Grafana Mimir Nix
-package.
+###### Description of changes
 
-Signed-off-by: Bryan Honof <bryanhonof@gmail.com>
+This change should fix [this issue](https://github.com/NixOS/nixpkgs/pull/168175#issuecomment-1107830574), and any similar problems which may arise.
+It also allows `hasInfix` to be used over derivations as was previously possible.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- maintainers/maintainer-list.nix           | 6 ++++++
- pkgs/servers/monitoring/mimir/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b20b473dc679..84459fbb6414 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14392,4 +14392,10 @@
-     github = "melias122";
-     githubId = 1027766;
-   };
-+  bryanhonof = {
-+    name = "Bryan Honof";
-+    email = "bryanhonof@gmail.com";
-+    github = "bryanhonof";
-+    githubId = 5932804;
-+  };
- }
-diff --git a/pkgs/servers/monitoring/mimir/default.nix b/pkgs/servers/monitoring/mimir/default.nix
-index 854cc861db9f..db5c45f2fd37 100644
---- a/pkgs/servers/monitoring/mimir/default.nix
-+++ b/pkgs/servers/monitoring/mimir/default.nix
-@@ -29,7 +29,7 @@ buildGoModule rec {
-       "Grafana Mimir provides horizontally scalable, highly available, multi-tenant, long-term storage for Prometheus. ";
-     homepage = "https://github.com/grafana/mimir";
-     license = licenses.agpl3Only;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ happysalada bryanhonof ];
-     platforms = platforms.unix;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/170090
+base-commit: b27e64c703ab5e53498e43ee1e34c61212b01e50
