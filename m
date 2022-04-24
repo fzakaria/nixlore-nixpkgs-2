@@ -1,15 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.bisect_ppx: 2.6.1 -> 2.7.1
-Date: Sat, 23 Apr 2022 17:33:49 +0000
-Message-ID: <159621.closed.1650735229@nixpkgs.nixlore.dev>
-In-Reply-To: <159621@nixpkgs.nixlore.dev>
-References: <159621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailman: drop
+Date: Sun, 24 Apr 2022 01:43:02 +0000
+Message-ID: <159892.c1107682993@nixpkgs.nixlore.dev>
+In-Reply-To: <159892@nixpkgs.nixlore.dev>
+References: <159892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159621
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159892#issuecomment-1107682993
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Will fix.
+
+You didn't. Now it's time for removal: https://github.com/NixOS/nixpkgs/pull/170035
