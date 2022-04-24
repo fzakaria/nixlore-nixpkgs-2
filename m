@@ -1,41 +1,101 @@
-From: "kira64xyz" <kira64xyz@users.noreply.github.com>
+From: "Ashley Chiara" <ashley@kira64.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prboom-plus: init at 2.6.2
-Date: Sun, 24 Apr 2022 13:00:50 +0000
-Message-ID: <170092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prboom-plus: init at 2.6.2
+Date: Sun, 24 Apr 2022 13:00:51 +0000
+Message-ID: <170092.patch.ded34c9cb000@nixpkgs.nixlore.dev>
+In-Reply-To: <170092@nixpkgs.nixlore.dev>
+References: <170092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170092/commits/ded34c9cb0002f25a0bfe3afe1342384f16fad17
 X-GitHub-Login: kira64xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds the popular PrBoom+ Doom source port (https://github.com/coelckers/prboom-plus)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170092
-base-commit: a3c605936a1d4ac47c61c875cf63b3d9e0b4415d
+ pkgs/games/prboom-plus/default.nix | 62 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/games/prboom-plus/default.nix
+
+diff --git a/pkgs/games/prboom-plus/default.nix b/pkgs/games/prboom-plus/default.nix
+new file mode 100644
+index 000000000000..a249a4585bd8
+--- /dev/null
++++ b/pkgs/games/prboom-plus/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, SDL2
++, SDL2_mixer
++, SDL2_image
++, SDL2_net
++, fluidsynth
++, soundfont-fluid
++, portmidi
++, dumb
++, libvorbis
++, libmad
++, pcre
++}:
++
++stdenv.mkDerivation rec {
++  pname = "prboom-plus";
++  version = "2.6.2";
++
++  src = fetchFromGitHub {
++    owner = "coelckers";
++    repo = "prboom-plus";
++    rev = "v${version}";
++    sha256 = "iK70PMRLJiZHcK1jCQ2s88LgEMbcfG2pXjwCDVG7zUM=";
++  };
++
++  sourceRoot = "source/prboom2";
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    SDL2
++    SDL2_mixer
++    SDL2_image
++    SDL2_net
++    fluidsynth
++    portmidi
++    dumb
++    libvorbis
++    libmad
++    pcre
++  ];
++
++  # Fixes impure path to soundfont
++  prePatch = ''
++    substituteInPlace src/m_misc.c --replace \
++      "/usr/share/sounds/sf3/default-GM.sf3" \
++      "${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2"
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/coelckers/prboom-plus";
++    description = "An advanced, Vanilla-compatible Doom engine based on PrBoom";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.ashley ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d72316c089c9..91a4d70ef11f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31861,6 +31861,8 @@ with pkgs;
+ 
+   prboom = callPackage ../games/prboom { };
+ 
++  prboom-plus = callPackage ../games/prboom-plus { };
++
+   pysolfc = python3Packages.callPackage ../games/pysolfc { };
+ 
+   qqwing = callPackage ../games/qqwing { };
