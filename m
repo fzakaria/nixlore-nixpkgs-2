@@ -1,15 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.packages.platformsh: init at 3.78.0
-Date: Sun, 24 Apr 2022 07:43:19 +0000
-Message-ID: <169938.c1107781860@nixpkgs.nixlore.dev>
-In-Reply-To: <169938@nixpkgs.nixlore.dev>
-References: <169938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.tali: 40.6 -> 40.7
+Date: Sun, 24 Apr 2022 07:47:12 +0000
+Message-ID: <170052.c1107782454@nixpkgs.nixlore.dev>
+In-Reply-To: <170052@nixpkgs.nixlore.dev>
+References: <170052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169938#issuecomment-1107781860
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170052#issuecomment-1107782454
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can add them for all php packages if wanted :)
+Changelog and upstream diff look reasonable, tested on x86_64-linux.
