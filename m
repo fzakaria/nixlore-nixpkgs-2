@@ -1,28 +1,33 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epub-thumbnailer: init unstable-2022-02-10
-Date: Sun, 24 Apr 2022 01:14:51 +0000
-Message-ID: <169883.rc857050972@nixpkgs.nixlore.dev>
-In-Reply-To: <169883.rc856876137@nixpkgs.nixlore.dev>
-References: <169883@nixpkgs.nixlore.dev> <169883.rc856876137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
+Date: Sun, 24 Apr 2022 01:15:08 +0000
+Message-ID: <170025.rc857050982@nixpkgs.nixlore.dev>
+In-Reply-To: <170025.patch.21458a47a5dd@nixpkgs.nixlore.dev>
+References: <170025@nixpkgs.nixlore.dev> <170025.patch.21458a47a5dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169883#discussion_r857050972
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025#discussion_r857050982
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/epub-thumbnailer/default.nix b/pkgs/tools/graphics/epub-thumbnailer/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/applications/version-management/redmine/gemset.nix b/pkgs/applications/version-management/redmine/gemset.nix
+> @@ -405,12 +395,12 @@
 > [...]
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "0mv0zd74g4xfi2pvl8k0z6qvf1987lwk47ia8cyr51capk95p4rp";
-> +  };
-> +
-> +  # The installer is a simple python script, so no tests nor build steps are necessary
-> +  dontBuild = true;
-> +  doCheck = false;
+>    nokogiri = {
+> -    dependencies = ["mini_portile2" "racc"];
+> +    dependencies = ["racc"];
+>      groups = ["default" "test"];
+>      platforms = [];
+>      source = {
+>        remotes = ["https://rubygems.org"];
+> -      sha256 = "1vrn31385ix5k9b0yalnlzv360isv6dincbcvi8psllnwz4sjxj9";
 
-Thanks for the review guys! Unless I set those options to the way they are, the build fails, I can get the error log if necessary.
-@thiagokokada  does using pythonImportsChecks inside buildPythonApplications allowed? I gonna test it but since it isn't a module per se I don't see how it could be imported.
+Are you seeing this too?
+```
+error: hash mismatch in fixed-output derivation '/nix/store/1h2cfzdd32rhvnlwkq16z84rc525rri9-nokogiri-1.11.7.gem.drv':
+         specified: sha256-etl0Hnov7h/7SksuILAOh5ksnv2Wn1V8o7g/smU7m/w=
+            got:    sha256-SXapyeeWUn1R3GwxG5vZOgIz9qeWKg9WmqXHgkYYNu8=
+
+```
