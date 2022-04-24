@@ -1,15 +1,25 @@
-From: "NoraCodes" <NoraCodes@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git: Bad configuration option: gssapikexalgorithms (on Fedora)
-Date: Sun, 24 Apr 2022 18:53:13 +0000
-Message-ID: <160527.c1107897154@nixpkgs.nixlore.dev>
-In-Reply-To: <160527@nixpkgs.nixlore.dev>
-References: <160527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flake: add Nixpkgs default arguments as input
+Date: Sun, 24 Apr 2022 21:33:22 +0000
+Message-ID: <160061.rc857181723@nixpkgs.nixlore.dev>
+In-Reply-To: <160061.patch.fd55dc9c6b49@nixpkgs.nixlore.dev>
+References: <160061@nixpkgs.nixlore.dev> <160061.patch.fd55dc9c6b49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160527#issuecomment-1107897154
-X-GitHub-Login: NoraCodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160061#discussion_r857181723
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still have the problem when using Morph. Had to edit `/etc/ssh/ssh_config.d/50-redhat.conf`to be able to deploy.
+> diff --git a/flake.nix b/flake.nix
+> @@ -3,7 +3,9 @@
+>  {
+>    description = "A collection of packages for the Nix package manager";
+>  
+> -  outputs = { self }:
+> +  inputs.parameters.url = "github:NixOS/nixpkgs/default-parameters";
+
+```suggestion
+  inputs.parameters.url = ./default-params;
+```
