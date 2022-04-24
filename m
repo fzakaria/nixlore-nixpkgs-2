@@ -1,27 +1,15 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] segyio: init at 1.9.9
-Date: Sun, 24 Apr 2022 22:14:24 +0000
-Message-ID: <170113.rc857185373@nixpkgs.nixlore.dev>
-In-Reply-To: <170113.rc857184465@nixpkgs.nixlore.dev>
-References: <170113@nixpkgs.nixlore.dev> <170113.rc857184465@nixpkgs.nixlore.dev>
+Subject: Re: scipy doesn't build on Darwin
+Date: Sun, 24 Apr 2022 22:14:42 +0000
+Message-ID: <170143.c1107928298@nixpkgs.nixlore.dev>
+In-Reply-To: <170143@nixpkgs.nixlore.dev>
+References: <170143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170113#discussion_r857185373
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170143#issuecomment-1107928298
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/segyio/default.nix b/pkgs/development/python-modules/segyio/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    owner = "equinor";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "sha256-L3u5BHS5tARS2aIiQbumADkuzw1Aw4Yuav8H8tRNYNg=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ninja python ];
-> +  buildInputs = [ scikit-build ];
-
-I was in doubt but I agree
+The too many open files sounds like it could be related to the very low default limit on open files on macOS. For me it defaults to 256, I think more recent versions have increased the limit but it's still lower than for Linux and the tests were probably written with that in mind.
