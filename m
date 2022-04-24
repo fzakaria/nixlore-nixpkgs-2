@@ -1,15 +1,15 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] alan: init at 3.0beta8
-Date: Thu, 21 Apr 2022 14:31:28 +0000
-Message-ID: <164982.c1105297064@nixpkgs.nixlore.dev>
-In-Reply-To: <164982@nixpkgs.nixlore.dev>
-References: <164982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jira: set home for jira user
+Date: Sun, 24 Apr 2022 12:27:33 +0000
+Message-ID: <164650.merged.1650803253@nixpkgs.nixlore.dev>
+In-Reply-To: <164650@nixpkgs.nixlore.dev>
+References: <164650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164982#issuecomment-1105297064
-X-GitHub-Login: neilmayhew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164650
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 0d8c3cf64b0fd724c335f5fc5e3976447452152d.
