@@ -1,17 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/strings: call toString within hasInfix
-Date: Sun, 24 Apr 2022 13:58:39 +0000
-Message-ID: <170090.r951209510@nixpkgs.nixlore.dev>
-In-Reply-To: <170090@nixpkgs.nixlore.dev>
-References: <170090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] gitlab: 14.9.2 -> 14.9.3
+Date: Sun, 24 Apr 2022 14:19:01 +0000
+Message-ID: <170096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170090#pullrequestreview-951209510
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170096
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-21.11`, triggered by a label in #168402.
 
-This is still different from the original. It's going to need a bunch of test cases. You can add those in `lib/tests/misc.nix`.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170096
+base-commit: 778e2dc4027e41b44154996ef77d729d40e89977
