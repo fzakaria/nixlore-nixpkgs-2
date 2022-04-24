@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-check: 1.2.0 -> 1.3.4
-Date: Sun, 24 Apr 2022 00:57:47 +0000
-Message-ID: <169799.rc857049971@nixpkgs.nixlore.dev>
-In-Reply-To: <169799.patch.b99ffee0c16f@nixpkgs.nixlore.dev>
-References: <169799@nixpkgs.nixlore.dev> <169799.patch.b99ffee0c16f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
+Date: Sun, 24 Apr 2022 01:03:18 +0000
+Message-ID: <170025.rc857050289@nixpkgs.nixlore.dev>
+In-Reply-To: <170025.patch.21458a47a5dd@nixpkgs.nixlore.dev>
+References: <170025@nixpkgs.nixlore.dev> <170025.patch.21458a47a5dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169799#discussion_r857049971
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025#discussion_r857050289
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hydra-check/default.nix b/pkgs/development/python-modules/hydra-check/default.nix
-> @@ -2,46 +2,39 @@
-> [...]
-> -    sha256 = "EegoQ8qTrFGFYbCDsbAOE4Afg9haLjYdC0Cux/yvSk8=";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-voSbpOPJUPjwzdMLVt2TC/FIi6LKk01PLd/GczOAUR8=";
->    };
+> diff --git a/pkgs/applications/version-management/redmine/Gemfile.lock b/pkgs/applications/version-management/redmine/Gemfile.lock
+> @@ -206,7 +204,7 @@ GEM
+>        webrick (~> 1.7.0)
 >  
-> +  nativeBuildInputs = [ poetry-core ];
->    propagatedBuildInputs = [
-> -    docopt
+>  PLATFORMS
+> -  ruby
+> +  x86_64-linux
 
-Still required https://github.com/nix-community/hydra-check/blob/master/pyproject.toml#L39
+I guess this line needs to be reverted?
