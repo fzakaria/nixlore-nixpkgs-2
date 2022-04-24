@@ -1,20 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/test-driver: shellopts with execute + timeout
-Date: Sun, 24 Apr 2022 09:46:19 +0000
-Message-ID: <167838.r951180082@nixpkgs.nixlore.dev>
+Date: Sun, 24 Apr 2022 09:50:13 +0000
+Message-ID: <167838.merged.1650793813@nixpkgs.nixlore.dev>
 In-Reply-To: <167838@nixpkgs.nixlore.dev>
 References: <167838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167838#pullrequestreview-951180082
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167838
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This change has been tested on a sufficient number of tests and we've found no issues with it.
-There might be a test out there that's affected by this, but I expect more to be affected by the insidious status quo.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Merged into master as 2656cb99bd618abb969a6c86bf703bd391eb68d6.
