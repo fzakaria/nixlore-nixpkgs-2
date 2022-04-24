@@ -1,43 +1,111 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkmanager: make VPN bloat optional
-Date: Sun, 24 Apr 2022 16:46:53 +0000
-Message-ID: <170109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkmanager: make VPN bloat optional
+Date: Sun, 24 Apr 2022 16:46:54 +0000
+Message-ID: <170109.patch.ed2a08e82dbd@nixpkgs.nixlore.dev>
+In-Reply-To: <170109@nixpkgs.nixlore.dev>
+References: <170109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170109/commits/ed2a08e82dbd8b66d2267895d0eff4db84f386e1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Enabling networkmangler pulls in a freak show of VPN plugins that depend on Gnome and Javascript.
-
-Add an option to disable this.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+These plugins depend on Gnome and Javascript.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170109
-base-commit: 8b0c96390da616d6a3aa25f656c688bff5561eda
+ .../services/networking/networkmanager.nix    | 51 +++++++++++--------
+ 1 file changed, 30 insertions(+), 21 deletions(-)
+
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index 242afd548df3..7fbd26abbd02 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -385,6 +385,16 @@ in {
+         '';
+       };
+ 
++      enablePlugins =  mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Enable some VPN plugins.
++          Disable this if you do not configure VPNs with
++          networkmanager and wish to reduce bloat.
++        '';
++      };
++
+       enableStrongSwan = mkOption {
+         type = types.bool;
+         default = false;
+@@ -465,12 +475,7 @@ in {
+ 
+     environment.systemPackages = packages;
+ 
+-    users.groups = {
+-      networkmanager.gid = config.ids.gids.networkmanager;
+-      nm-openvpn.gid = config.ids.gids.nm-openvpn;
+-    };
+-
+-    users.users = {
++    users.users = mkIf cfg.enablePlugins {
+       nm-openvpn = {
+         uid = config.ids.uids.nm-openvpn;
+         group = "nm-openvpn";
+@@ -482,15 +487,21 @@ in {
+       };
+     };
+ 
++    users.groups = {
++      networkmanager.gid = config.ids.gids.networkmanager;
++    } // (mkIf cfg.enablePlugins {
++      nm-openvpn.gid = config.ids.gids.nm-openvpn;
++    });
++
+     systemd.packages = packages;
+ 
+     systemd.tmpfiles.rules = [
+       "d /etc/NetworkManager/system-connections 0700 root root -"
+       "d /etc/ipsec.d 0700 root root -"
+-      "d /var/lib/NetworkManager-fortisslvpn 0700 root root -"
+ 
+       "d /var/lib/misc 0755 root root -" # for dnsmasq.leases
+-    ];
++    ] ++ lib.optional cfg.enablePlugins
++      "d /var/lib/NetworkManager-fortisslvpn 0700 root root -";
+ 
+     systemd.services.NetworkManager = {
+       wantedBy = [ "network.target" ];
+@@ -526,21 +537,19 @@ in {
+       })
+ 
+       {
+-        networkmanager.plugins = with pkgs; [
+-          networkmanager-fortisslvpn
+-          networkmanager-iodine
+-          networkmanager-l2tp
+-          networkmanager-openconnect
+-          networkmanager-openvpn
+-          networkmanager-vpnc
+-          networkmanager-sstp
+-        ];
++        networkmanager.plugins = with pkgs;
++          lib.optionals cfg.enablePlugins [
++            networkmanager-openconnect
++            networkmanager-fortisslvpn
++            networkmanager-iodine
++            networkmanager-l2tp
++            networkmanager-openvpn
++            networkmanager-sstp
++            networkmanager-vpnc
++          ] ++ lib.optional cfg.enableStrongSwan
++            networkmanager_strongswan;
+       }
+ 
+-      (mkIf cfg.enableStrongSwan {
+-        networkmanager.plugins = [ pkgs.networkmanager_strongswan ];
+-      })
+-
+       (mkIf enableIwd {
+         wireless.iwd.enable = true;
+       })
