@@ -1,17 +1,23 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whoogle-search: create new package
-Date: Sun, 24 Apr 2022 12:36:24 +0000
-Message-ID: <167249.c1107832625@nixpkgs.nixlore.dev>
-In-Reply-To: <167249@nixpkgs.nixlore.dev>
-References: <167249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlr-randr: add wayland-scanner to nativeBuildInputs
+Date: Sun, 24 Apr 2022 21:30:40 +0000
+Message-ID: <167531.c1107922248@nixpkgs.nixlore.dev>
+In-Reply-To: <167531@nixpkgs.nixlore.dev>
+References: <167531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#issuecomment-1107832625
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167531#issuecomment-1107922248
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it even possible to test the Nix module without actually running the NixOS?
+Result of `nixpkgs-review pr 167531` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You could use the testing facilities that the module system provides (uses KVM) or just fire up a nixos VM on your own.
+  3 packages built:
+
+- nwg-panel
+- nwg-wrapper
+- wlr-randr
+
+nix build github:nickcao/nixpkgs/wlr-randr-cross#pkgsCross.aarch64-multiplatform.wlr-randr builds.
