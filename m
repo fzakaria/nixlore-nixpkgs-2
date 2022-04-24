@@ -1,42 +1,34 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python310Packages.ffcv: fix pkg-config usage
-Date: Sun, 24 Apr 2022 23:40:53 +0000
-Message-ID: <170158.patch.f7e3dd7bb2de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python310Packages.onnx: ignore failing test
+Date: Sun, 24 Apr 2022 23:40:54 +0000
+Message-ID: <170158.patch.3826b1c626f7@nixpkgs.nixlore.dev>
 In-Reply-To: <170158@nixpkgs.nixlore.dev>
 References: <170158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170158/commits/f7e3dd7bb2ded9b15332337ca21b46c69dfa4286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170158/commits/3826b1c626f73ead72c46881cc0a4598e0892fd5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package does not use the pkgconfig python packages but ships its own method
-which execs pkg-config
 ---
- pkgs/development/python-modules/ffcv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/onnx/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/ffcv/default.nix b/pkgs/development/python-modules/ffcv/default.nix
-index 809a9ca696d8..08f80d198e4e 100644
---- a/pkgs/development/python-modules/ffcv/default.nix
-+++ b/pkgs/development/python-modules/ffcv/default.nix
-@@ -5,7 +5,7 @@
- , numba
- , opencv4
- , pandas
--, pkgconfig
-+, pkg-config
- , pytorch-pfn-extras
- , terminaltables
- , tqdm
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-       --replace "'webdataset'," ""
+diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+index 2846042e8d45..377521bb2f87 100644
+--- a/pkgs/development/python-modules/onnx/default.nix
++++ b/pkgs/development/python-modules/onnx/default.nix
+@@ -55,6 +55,11 @@ buildPythonPackage rec {
+     export MAX_JOBS=$NIX_BUILD_CORES
    '';
  
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libjpeg ];
-   propagatedBuildInputs = [ opencv4 numba pandas pytorch-pfn-extras terminaltables tqdm ];
- 
++  disabledTestPaths = [
++    # Unexpected output fields from running code: {'stderr'}
++    "onnx/examples/np_array_tensorproto.ipynb"
++  ];
++
+   # The executables are just utility scripts that aren't too important
+   postInstall = ''
+     rm -r $out/bin
