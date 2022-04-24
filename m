@@ -1,101 +1,41 @@
-From: "Soner Sayakci" <s.sayakci@shopware.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastly: init at v2.0.0
-Date: Sun, 24 Apr 2022 09:53:15 +0000
-Message-ID: <170077.patch.b64861f095fe@nixpkgs.nixlore.dev>
-In-Reply-To: <170077@nixpkgs.nixlore.dev>
-References: <170077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vpnc: enable parallel building
+Date: Sun, 24 Apr 2022 10:10:13 +0000
+Message-ID: <170078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170077/commits/b64861f095fe7e17948cd46d2f97b6c87143d2fa
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170078
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/fastly/default.nix    | 62 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/misc/fastly/default.nix
+###### Description of changes
 
-diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-new file mode 100644
-index 000000000000..bf855f625686
---- /dev/null
-+++ b/pkgs/misc/fastly/default.nix
-@@ -0,0 +1,62 @@
-+{ stdenv, fetchurl, writeShellScript, lib, installShellFiles, curl, jq, common-updater-scripts }:
-+
-+let
-+  pname = "fastly";
-+  version = "2.0.0";
-+
-+  sources = {
-+    "x86_64-linux" = fetchurl {
-+      url = "https://github.com/fastly/cli/releases/download/${version}/fastly_v${version}_linux-amd64.tar.gz";
-+      sha256 = "1498y544hr3dfhkql7prknwrv3s6v1g9qh9iw18s320qz6w47233";
-+    };
-+    "i686-linux" = fetchurl {
-+      url = "https://github.com/fastly/cli/releases/download/${version}/fastly_v${version}_linux-386.tar.gz";
-+      sha256 = "0zfpad0lv63qbw2y1zligcx98rgzydlxx7prdbd2f1pbbpiqznrv";
-+    };
-+    "aarch64-linux" = fetchurl {
-+      url = "https://github.com/fastly/cli/releases/download/${version}/fastly_v${version}_linux-arm64.tar.gz";
-+      sha256 = "1s369i1f0ww72902pn3apxc0xvcmn6k4q1m7ms1ialxjwmsa95qx";
-+    };
-+    "aarch64-darwin" = fetchurl {
-+      url = "https://github.com/fastly/cli/releases/download/${version}/fastly_v${version}_darwin-arm64.tar.gz";
-+      sha256 = "1h2iypjzsc3nfdf7fbdlb88sm70dgfsxicr6z260d1q3qd71q75j";
-+    };
-+    "x86_64-darwin" = fetchurl {
-+      url = "https://github.com/fastly/cli/releases/download/${version}/fastly_v${version}_darwin-amd64.tar.gz";
-+      sha256 = "19h8b1skwgdqps6bj9gm11p5j4365256za3lk5mqy3fq7sgxdywa";
-+    };
-+  };
-+in
-+stdenv.mkDerivation {
-+  inherit pname version;
-+
-+  src = sources.${stdenv.hostPlatform.system};
-+
-+  setSourceRoot = ''
-+    sourceRoot=$PWD
-+  '';
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    HOME=/tmp ./fastly --completion-script-zsh > fastly.zsh
-+    HOME=/tmp ./fastly --completion-script-bash > fastly.bash
-+
-+    installShellCompletion fastly.{bash,zsh}
-+
-+    mkdir -p $out/bin
-+    install fastly $out/bin/fastly
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Command line tool for interacting with the Fastly API";
-+    license = licenses.asl20;
-+    homepage = "https://github.com/fastly/cli";
-+    maintainers = with maintainers; [ shyim ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" "i686-linux" "x86_64-darwin" "aarch64-darwin" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c93ca619777d..26b9064b7c30 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3386,6 +3386,8 @@ with pkgs;
- 
-   extrude = callPackage ../tools/security/extrude { };
- 
-+  fastly = callPackage ../misc/fastly {};
-+
-   f2 = callPackage ../tools/misc/f2 {};
- 
-   f3 = callPackage ../tools/filesystems/f3 { };
+Built successfully at -j48.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170078
+base-commit: 2656cb99bd618abb969a6c86bf703bd391eb68d6
