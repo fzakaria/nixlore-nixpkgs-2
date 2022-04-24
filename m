@@ -1,15 +1,19 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
-Date: Sun, 24 Apr 2022 00:29:50 +0000
-Message-ID: <170025.c1107673055@nixpkgs.nixlore.dev>
-In-Reply-To: <170025@nixpkgs.nixlore.dev>
-References: <170025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] retroarch: 1.10.2 -> 1.10.3; libretro: unstable-2022-04-08 -> unstable-2022-04-21
+Date: Sun, 24 Apr 2022 00:31:31 +0000
+Message-ID: <169619.r951136744@nixpkgs.nixlore.dev>
+In-Reply-To: <169619@nixpkgs.nixlore.dev>
+References: <169619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025#issuecomment-1107673055
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169619#pullrequestreview-951136744
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :) I added a script to do that. So it's somewhat documented.
+Approved.
+
+LGTM :+1:
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
