@@ -1,108 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] retroarch: 1.10.2 -> 1.10.3; libretro: unstable-2022-04-08 -> unstable-2022-04-21
-Date: Sun, 24 Apr 2022 09:10:03 +0000
-Message-ID: <169619.c1107798418@nixpkgs.nixlore.dev>
+Date: Sun, 24 Apr 2022 09:10:22 +0000
+Message-ID: <169619.merged.1650791422@nixpkgs.nixlore.dev>
 In-Reply-To: <169619@nixpkgs.nixlore.dev>
 References: <169619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169619#issuecomment-1107798418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169619
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169619` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  90 packages built:
-
-- kodiPackages.libretro-genplus
-- kodiPackages.libretro-mgba
-- kodiPackages.libretro-snes9x
-- libretro.atari800
-- libretro.beetle-gba
-- libretro.beetle-lynx
-- libretro.beetle-ngp
-- libretro.beetle-pce-fast
-- libretro.beetle-pcfx
-- libretro.beetle-psx
-- libretro.beetle-psx-hw
-- libretro.beetle-saturn
-- libretro.beetle-snes
-- libretro.beetle-supergrafx
-- libretro.beetle-vb
-- libretro.beetle-wswan
-- libretro.blastem
-- libretro.bluemsx
-- libretro.bsnes
-- libretro.bsnes-hd
-- libretro.bsnes-mercury
-- libretro.bsnes-mercury-balanced
-- libretro.bsnes-mercury-performance
-- libretro.citra
-- libretro.desmume
-- libretro.desmume2015
-- libretro.dolphin
-- libretro.dosbox
-- libretro.eightyone
-- libretro.fbalpha2012
-- libretro.fbneo
-- libretro.fceumm
-- libretro.flycast
-- libretro.fmsx
-- libretro.freeintv
-- libretro.gambatte
-- libretro.genesis-plus-gx
-- libretro.gpsp
-- libretro.gw
-- libretro.handy
-- libretro.hatari
-- libretro.mame
-- libretro.mame2000
-- libretro.mame2003
-- libretro.mame2003-plus
-- libretro.mame2010
-- libretro.mame2015
-- libretro.mame2016
-- libretro.melonds
-- libretro.mesen
-- libretro.mesen-s
-- libretro.meteor
-- libretro.mgba
-- libretro.mupen64plus
-- libretro.neocd
-- libretro.nestopia
-- libretro.np2kai
-- libretro.o2em
-- libretro.opera
-- libretro.parallel-n64
-- libretro.pcsx2
-- libretro.pcsx_rearmed
-- libretro.picodrive
-- libretro.play
-- libretro.ppsspp
-- libretro.prboom
-- libretro.prosystem
-- libretro.quicknes
-- libretro.sameboy
-- libretro.scummvm
-- libretro.smsplus-gx
-- libretro.snes9x
-- libretro.snes9x2002
-- libretro.snes9x2005
-- libretro.snes9x2005-plus
-- libretro.snes9x2010
-- libretro.stella
-- libretro.stella2014
-- libretro.swanstation
-- libretro.tgbdual
-- libretro.thepowdertoy
-- libretro.tic80
-- libretro.vba-m
-- libretro.vba-next
-- libretro.vecx
-- libretro.virtualjaguar
-- libretro.yabause
-- retroarch
-- retroarchBare
-- retroarchFull
+Merged into master as 9a3bee902bbe11c8ecf3fbaa6356396c9d6cadea.
