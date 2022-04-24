@@ -1,88 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flask-restful: update pname
-Date: Sun, 24 Apr 2022 09:18:46 +0000
-Message-ID: <170068.patch.7d81750f21bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-restful: update pname
+Date: Sun, 24 Apr 2022 09:19:28 +0000
+Message-ID: <170068.c1107800163@nixpkgs.nixlore.dev>
 In-Reply-To: <170068@nixpkgs.nixlore.dev>
 References: <170068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170068/commits/7d81750f21bff6d599ce4e08c3e13be23b5104b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170068#issuecomment-1107800163
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add pythonImportsCheck
-- disable on older Python releases
----
- .../python-modules/flask-restful/default.nix  | 30 ++++++++++++-------
- 1 file changed, 20 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/flask-restful/default.nix b/pkgs/development/python-modules/flask-restful/default.nix
-index 1af875d4bbc5..25f02b87c9e7 100644
---- a/pkgs/development/python-modules/flask-restful/default.nix
-+++ b/pkgs/development/python-modules/flask-restful/default.nix
-@@ -1,23 +1,28 @@
- { lib
-+, aniso8601
-+, blinker
- , buildPythonPackage
- , fetchPypi
--, aniso8601
- , flask
--, pytz
--, six
--, blinker
- , mock
- , nose
- , pytestCheckHook
-+, pythonOlder
-+, pytz
-+, six
- }:
- 
- buildPythonPackage rec {
--  pname = "Flask-RESTful";
-+  pname = "flask-restful";
-   version = "0.3.9";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "0gm5dz088v3d2k1dkcp9b3nnqpkk0fp2jly870hijj2xhc5nbv6c";
-+    pname = "Flask-RESTful";
-+    inherit version;
-+    hash = "sha256-zOxlC4NdSBkhOMhTKa4Dc15s7VjpstnCFG1shMBvpT4=";
-   };
- 
-   patches = [
-@@ -32,19 +37,24 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    pytestCheckHook
-+    blinker
-     mock
-     nose
--    blinker
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "flask_restful"
-   ];
- 
-   meta = with lib; {
-+    description = "Framework for creating REST APIs";
-     homepage = "https://flask-restful.readthedocs.io";
--    description = "Simple framework for creating REST APIs";
-     longDescription = ''
-       Flask-RESTful provides the building blocks for creating a great
-       REST API.
-     '';
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
-   };
- }
+@ofborg build python39Packages.flask-restful python310Packages.flask-restful:
