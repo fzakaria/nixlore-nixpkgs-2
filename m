@@ -1,78 +1,73 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.db-dtypes: init at 1.0.0
-Date: Sun, 24 Apr 2022 02:26:29 +0000
-Message-ID: <170040.patch.c5aa93e1a9c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.google-cloud-bigquery: fix build
+Date: Sun, 24 Apr 2022 02:26:30 +0000
+Message-ID: <170040.patch.b5058d029c70@nixpkgs.nixlore.dev>
 In-Reply-To: <170040@nixpkgs.nixlore.dev>
 References: <170040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170040/commits/c5aa93e1a9c74c7df80b506c89fe2f3ce336e2ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170040/commits/b5058d029c70e92930c9c4c13bfe3ade59283ab1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/db-dtypes/default.nix      | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/db-dtypes/default.nix
+ .../google-cloud-bigquery/default.nix             | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/db-dtypes/default.nix b/pkgs/development/python-modules/db-dtypes/default.nix
-new file mode 100644
-index 000000000000..883439aba462
---- /dev/null
-+++ b/pkgs/development/python-modules/db-dtypes/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, numpy
-+, packaging
-+, pandas
-+, pyarrow
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "db-dtypes";
-+  version = "1.0.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "3070d1a8d86ff0b5d9b16f15c5fab9c18893c6b3d5723cd95ee397b169049454";
-+  };
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    packaging
-+    pandas
-+    pyarrow
+diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
+index e6b2ba11f676..3a5142a9ceff 100644
+--- a/pkgs/development/python-modules/google-cloud-bigquery/default.nix
++++ b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
+@@ -2,7 +2,9 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pytestCheckHook
++, db-dtypes
+ , freezegun
++, google-cloud-bigquery-storage
+ , google-cloud-core
+ , google-cloud-datacatalog
+ , google-cloud-storage
+@@ -27,13 +29,15 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [
+-    google-resumable-media
+     google-cloud-core
++    google-cloud-bigquery-storage
++    google-resumable-media
+     proto-plus
+     pyarrow
+   ];
+ 
+   checkInputs = [
++    db-dtypes
+     freezegun
+     google-cloud-testutils
+     ipython
+@@ -54,8 +58,8 @@ buildPythonPackage rec {
+     # requires credentials
+     "test_bigquery_magic"
+     "TestBigQuery"
++    "test_context_with_no_query_cache_from_context"
+     "test_arrow_extension_types_same_for_storage_and_REST_APIs_894"
+-    "test_query_retry_539"
+     "test_list_rows_empty_table"
+     "test_list_rows_page_size"
+     "test_list_rows_scalars"
+@@ -75,6 +79,13 @@ buildPythonPackage rec {
+     "test__initiate_resumable_upload_with_retry"
+   ];
+ 
++  disabledTestPaths = [
++    # requires credentials
++    "tests/system/test_query.py"
++    "tests/system/test_job_retry.py"
++    "tests/system/test_pandas.py"
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "db_dtypes" ];
-+
-+  meta = with lib; {
-+    description = "Pandas Data Types for SQL systems (BigQuery, Spanner)";
-+    homepage = "https://github.com/googleapis/python-db-dtypes-pandas";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4296ec59bb6c..68365eb10d96 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2099,6 +2099,8 @@ in {
- 
-   dbutils = callPackage ../development/python-modules/dbutils { };
- 
-+  db-dtypes = callPackage ../development/python-modules/db-dtypes { };
-+
-   dcmstack = callPackage ../development/python-modules/dcmstack { };
- 
-   ddt = callPackage ../development/python-modules/ddt { };
+   pythonImportsCheck = [
+     "google.cloud.bigquery"
+     "google.cloud.bigquery_v2"
