@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.tali: 40.6 -> 40.7
-Date: Sun, 24 Apr 2022 07:47:37 +0000
-Message-ID: <170052.merged.1650786457@nixpkgs.nixlore.dev>
-In-Reply-To: <170052@nixpkgs.nixlore.dev>
-References: <170052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.packages.platformsh: init at 3.78.0
+Date: Sun, 24 Apr 2022 07:49:57 +0000
+Message-ID: <169938.c1107783101@nixpkgs.nixlore.dev>
+In-Reply-To: <169938@nixpkgs.nixlore.dev>
+References: <169938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170052
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169938#issuecomment-1107783101
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 347647008b6366890bf013aa3098a50f4faeffc4.
+I know there is already a bot which does it automatically if the hosting repository is GitHub.
+
+However, could you, just for my personal knowledge explain in a few words how you trigger that script ?
