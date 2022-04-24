@@ -1,30 +1,27 @@
-From: "Jens Nolte" <git@queezle.net>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc922: use dbus_1_2_24
-Date: Sun, 24 Apr 2022 22:29:58 +0000
-Message-ID: <170151.patch.a5212a77687a@nixpkgs.nixlore.dev>
-In-Reply-To: <170151@nixpkgs.nixlore.dev>
-References: <170151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] segyio: init at 1.9.9
+Date: Sun, 24 Apr 2022 22:30:43 +0000
+Message-ID: <170113.rc857186705@nixpkgs.nixlore.dev>
+In-Reply-To: <170113.rc857156221@nixpkgs.nixlore.dev>
+References: <170113@nixpkgs.nixlore.dev> <170113.rc857156221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170151/commits/a5212a77687aec9b55c0ba22863ff5c9b63a8cd1
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170113#discussion_r857186705
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/segyio/default.nix b/pkgs/development/python-modules/segyio/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +, ninja
+> +, python
+> +, scikit-build
+> +, pytest
+> +, numpy
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 3a9e9f06fbe9..87d9f8f36324 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -80,6 +80,7 @@ self: super: {
-   constraints = doJailbreak super.constraints;
-   cpphs = overrideCabal (drv: { postPatch = "sed -i -e 's,time >=1.5 && <1.11,time >=1.5 \\&\\& <1.12,' cpphs.cabal";}) super.cpphs;
-   data-fix = doJailbreak super.data-fix;
-+  dbus = super.dbus_1_2_24;
-   dec = doJailbreak super.dec;
-   ed25519 = doJailbreak super.ed25519;
-   ghc-byteorder = doJailbreak super.ghc-byteorder;
+I have no idea of how to do it. Nevertheless, do you insist on using buildPythonPackage? I'd be much happier otherwise.
