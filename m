@@ -1,17 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haruna: request update 0.7.3 -> 0.8.0
-Date: Sun, 24 Apr 2022 00:28:57 +0000
-Message-ID: <169970.c1107672965@nixpkgs.nixlore.dev>
-In-Reply-To: <169970@nixpkgs.nixlore.dev>
-References: <169970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
+Date: Sun, 24 Apr 2022 00:29:50 +0000
+Message-ID: <170025.c1107673055@nixpkgs.nixlore.dev>
+In-Reply-To: <170025@nixpkgs.nixlore.dev>
+References: <170025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169970#issuecomment-1107672965
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025#issuecomment-1107673055
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an issue requesting an update, not a pull request (edited the title to be more clear).
-
-Still, with the update I tried to do by myself I couldn't open Haruna in the first place.
+Thanks :) I added a script to do that. So it's somewhat documented.
