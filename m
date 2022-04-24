@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protobuf: add cmake builder, protobuf3_2{0,1}: init
-Date: Sun, 24 Apr 2022 18:02:56 +0000
-Message-ID: <169497.c1107889333@nixpkgs.nixlore.dev>
-In-Reply-To: <169497@nixpkgs.nixlore.dev>
-References: <169497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: Installer tests for systemd stage 1
+Date: Sun, 24 Apr 2022 19:00:30 +0000
+Message-ID: <169113.c1107898236@nixpkgs.nixlore.dev>
+In-Reply-To: <169113@nixpkgs.nixlore.dev>
+References: <169113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169497#issuecomment-1107889333
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169113#issuecomment-1107898236
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @bjornfor, addressed :)
+Maybe mark as ready to review so people get notified about this?
