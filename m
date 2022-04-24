@@ -1,35 +1,30 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimalloc: don't build shared libraries in static build
-Date: Sun, 24 Apr 2022 13:03:49 +0000
-Message-ID: <170042.rc857123470@nixpkgs.nixlore.dev>
-In-Reply-To: <170042.patch.d1e56f87c89b@nixpkgs.nixlore.dev>
-References: <170042@nixpkgs.nixlore.dev> <170042.patch.d1e56f87c89b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epub-thumbnailer: init unstable-2022-02-10
+Date: Sun, 24 Apr 2022 13:11:09 +0000
+Message-ID: <169883.rc857124372@nixpkgs.nixlore.dev>
+In-Reply-To: <169883.rc856876137@nixpkgs.nixlore.dev>
+References: <169883@nixpkgs.nixlore.dev> <169883.rc856876137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170042#discussion_r857123470
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169883#discussion_r857124372
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mimalloc/default.nix b/pkgs/development/libraries/mimalloc/default.nix
-> @@ -32,7 +33,11 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/graphics/epub-thumbnailer/default.nix b/pkgs/tools/graphics/epub-thumbnailer/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
->  
->    nativeBuildInputs = [ cmake ninja ];
-> -  cmakeFlags = [ "-DMI_INSTALL_TOPLEVEL=ON" ] ++ lib.optional secureBuild [ "-DMI_SECURE=ON" ];
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "0mv0zd74g4xfi2pvl8k0z6qvf1987lwk47ia8cyr51capk95p4rp";
+> +  };
 > +
-> +  cmakeFlags = [ "-DMI_INSTALL_TOPLEVEL=ON" ]
-> +    ++ lib.optional secureBuild "-DMI_SECURE=ON"
-> +    ++ lib.optional (overrideMalloc != null) "-DMI_OVERRIDE=${if overrideMalloc then "ON" else "OFF"}"
-> +    ++ lib.optionals stdenv.hostPlatform.isStatic [ "-DMI_BUILD_SHARED=OFF" "-DMI_BUILD_TESTS=OFF" ];
+> +  # The installer is a simple python script, so no tests nor build steps are necessary
+> +  dontBuild = true;
+> +  doCheck = false;
 
-```suggestion
-  cmakeFlags = [ "-DMI_INSTALL_TOPLEVEL=ON" "-DMI_OVERRIDE=${if overrideMalloc then "ON" else "OFF"}" ]
-    ++ lib.optional secureBuild "-DMI_SECURE=ON"
-    ++ lib.optionals stdenv.hostPlatform.isStatic [ "-DMI_BUILD_SHARED=OFF" "-DMI_BUILD_TESTS=OFF" ];
-```
+When you asked about the installCheckPhase I imagined that I'd try to use something like `epub-thumbnailer --help` but the script in question does not support it, nor the '-h' flag. So I thought about using the script with some epub file but that would require a reliable url for an epub that would not break, so I'm not sure where to find one.
+It does support an url as an input but it would make the derivation impure. With that in mind I could use fetchurl to get the file, but it does not solve the problem with url reliability.
 
-> instead of the null approach which falls back to whatever the upstream mimalloc does at any point in time.
-
-I believe we'd like to be explicit with this in that case.
+I was thinking that maybe I should just check that the script file exists in the `$out/bin/` folder in the installCheckPhase.
