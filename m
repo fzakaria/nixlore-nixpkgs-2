@@ -1,28 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-check: 1.2.0 -> 1.3.4
-Date: Sun, 24 Apr 2022 22:20:39 +0000
-Message-ID: <169799.rc857185881@nixpkgs.nixlore.dev>
-In-Reply-To: <169799.rc857049971@nixpkgs.nixlore.dev>
-References: <169799@nixpkgs.nixlore.dev> <169799.rc857049971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.11] prometheus-nextcloud-exporter: 0.4.0 -> 0.5.1
+Date: Sun, 24 Apr 2022 22:24:39 +0000
+Message-ID: <169928.c1107929954@nixpkgs.nixlore.dev>
+In-Reply-To: <169928@nixpkgs.nixlore.dev>
+References: <169928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169799#discussion_r857185881
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169928#issuecomment-1107929954
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hydra-check/default.nix b/pkgs/development/python-modules/hydra-check/default.nix
-> @@ -2,46 +2,39 @@
-> [...]
-> -    sha256 = "EegoQ8qTrFGFYbCDsbAOE4Afg9haLjYdC0Cux/yvSk8=";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-voSbpOPJUPjwzdMLVt2TC/FIi6LKk01PLd/GczOAUR8=";
->    };
->  
-> +  nativeBuildInputs = [ poetry-core ];
->    propagatedBuildInputs = [
-> -    docopt
-
-builds for me on master
-also the processing line is `python3.10-hydra-check> Processing ./hydra_check-1.3.4-py3-none-any.whl`
+Hm, not sure if we have any policy on this, but it's always hard to strike a balance between "this is somehow minimally backwards incompatible" vs. "this fixes a (DoS) vulnerability".
+Especially since we don't know who uses this and how.
