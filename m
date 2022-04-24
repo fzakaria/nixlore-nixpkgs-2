@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prosody: 0.11.13 -> 0.12.0
-Date: Sun, 24 Apr 2022 22:35:30 +0000
-Message-ID: <169802.rc857187160@nixpkgs.nixlore.dev>
-In-Reply-To: <169802.rc856673037@nixpkgs.nixlore.dev>
-References: <169802@nixpkgs.nixlore.dev> <169802.rc856673037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra-check: 1.2.0 -> 1.3.4
+Date: Sun, 24 Apr 2022 22:50:51 +0000
+Message-ID: <169799.rc857188431@nixpkgs.nixlore.dev>
+In-Reply-To: <169799.rc857049971@nixpkgs.nixlore.dev>
+References: <169799@nixpkgs.nixlore.dev> <169799.rc857049971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169802#discussion_r857187160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169799#discussion_r857188431
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/slixmpp/default.nix b/pkgs/development/python-modules/slixmpp/default.nix
-> @@ -39,6 +39,8 @@ buildPythonPackage rec {
->        src = ./hardcode-gnupg-path.patch;
->        inherit gnupg;
->      })
-> +    # Upstream MR: https://lab.louiz.org/poezio/slixmpp/-/merge_requests/198
-> +    ./0001-xep_0030-allow-extra-args-in-get_info_from_domain.patch
+> diff --git a/pkgs/development/python-modules/hydra-check/default.nix b/pkgs/development/python-modules/hydra-check/default.nix
+> @@ -2,46 +2,39 @@
+> [...]
+> -    sha256 = "EegoQ8qTrFGFYbCDsbAOE4Afg9haLjYdC0Cux/yvSk8=";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-voSbpOPJUPjwzdMLVt2TC/FIi6LKk01PLd/GczOAUR8=";
+>    };
+>  
+> +  nativeBuildInputs = [ poetry-core ];
+>    propagatedBuildInputs = [
+> -    docopt
 
-Please put that in the comment or filter the files with fetchpatch.
+Turns out I had some old overlay which I forgot about... Sorry about the noise.
