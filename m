@@ -1,33 +1,60 @@
 From: "Daniel Thwaites" <danthwaites30@btinternet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/strings: convert to string within hasInfix
-Date: Sun, 24 Apr 2022 12:58:36 +0000
-Message-ID: <170090.patch.e888c2133fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/tests: add tests for hasInfix
+Date: Sun, 24 Apr 2022 12:58:37 +0000
+Message-ID: <170090.patch.7b5be1a0f8e8@nixpkgs.nixlore.dev>
 In-Reply-To: <170090@nixpkgs.nixlore.dev>
 References: <170090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170090/commits/e888c2133fb703d0161a6d7fb45f899289cb9729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170090/commits/7b5be1a0f8e8b0298dd71d78ec01de704d151f3b
 X-GitHub-Login: danth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix the issue mentioned here:
-https://github.com/NixOS/nixpkgs/pull/168175#issuecomment-1107830574
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
 ---
- lib/strings.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/tests/misc.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/lib/strings.nix b/lib/strings.nix
-index d3ef748fb71e..328f64cf1b61 100644
---- a/lib/strings.nix
-+++ b/lib/strings.nix
-@@ -254,7 +254,7 @@ rec {
-       => false
-   */
-   hasInfix = infix: content:
--    builtins.match ".*${escapeRegex infix}.*" content != null;
-+    builtins.match ".*${escapeRegex infix}.*" "${content}" != null;
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index c5d1d431677a..a0be581d37fb 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -271,6 +271,36 @@ runTests {
+     '';
+   };
  
-   /* Convert a string to a list of characters (i.e. singleton strings).
-      This allows you to, e.g., map a function over each character.  However,
++  testHasInfixFalse = {
++    expr = hasInfix "c" "abde";
++    expected = false;
++  };
++
++  testHasInfixTrue = {
++    expr = hasInfix "c" "abcde";
++    expected = true;
++  };
++
++  testHasInfixDerivation = {
++    expr = hasInfix "hello" (import ../.. { system = "x86_64-linux"; }).hello;
++    expected = true;
++  };
++
++  testHasInfixPath = {
++    expr = hasInfix "tests" ./.;
++    expected = true;
++  };
++
++  testHasInfixPathStoreDir = {
++    expr = hasInfix builtins.storeDir ./.;
++    expected = true;
++  };
++
++  testHasInfixToString = {
++    expr = hasInfix "a" { __toString = _: "a"; };
++    expected = true;
++  };
++
+ # LISTS
+ 
+   testFilter = {
