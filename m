@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zlib: Version 1.2.12 does not produce a shared object when cross-compiled
-Date: Sun, 24 Apr 2022 21:35:27 +0000
-Message-ID: <170002.c1107922865@nixpkgs.nixlore.dev>
-In-Reply-To: <170002@nixpkgs.nixlore.dev>
-References: <170002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: fixed login bug
+Date: Sun, 24 Apr 2022 21:41:43 +0000
+Message-ID: <169895.c1107923751@nixpkgs.nixlore.dev>
+In-Reply-To: <169895@nixpkgs.nixlore.dev>
+References: <169895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170002#issuecomment-1107922865
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169895#issuecomment-1107923751
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+I think it this fixes it for you than it should be fine to merge as is.
+
+It maybe something strange in my system. I tried to debug why but run out of ideas.
