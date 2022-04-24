@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gajim: Add missing dependency 'packaging'
-Date: Sun, 24 Apr 2022 07:18:08 +0000
-Message-ID: <170028.merged.1650784688@nixpkgs.nixlore.dev>
-In-Reply-To: <170028@nixpkgs.nixlore.dev>
-References: <170028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-buildtools: 5.0.1 -> 5.1.0
+Date: Sun, 24 Apr 2022 07:23:41 +0000
+Message-ID: <169703.merged.1650785021@nixpkgs.nixlore.dev>
+In-Reply-To: <169703@nixpkgs.nixlore.dev>
+References: <169703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170028
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169703
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c45271b05d58f2e2ea27c2b4bdc37895007c23a.
+Merged into master as c3a0ba0b11cf397ddb9563b64e05776664ba6a41.
