@@ -1,27 +1,27 @@
 From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subnetcalc: init at 2.4.19
-Date: Sun, 24 Apr 2022 20:02:08 +0000
-Message-ID: <170104.rc857172590@nixpkgs.nixlore.dev>
-In-Reply-To: <170104.rc857171570@nixpkgs.nixlore.dev>
-References: <170104@nixpkgs.nixlore.dev> <170104.rc857171570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] segyio: init at 1.9.9
+Date: Sun, 24 Apr 2022 20:04:32 +0000
+Message-ID: <170113.rc857172828@nixpkgs.nixlore.dev>
+In-Reply-To: <170113.rc857156221@nixpkgs.nixlore.dev>
+References: <170113@nixpkgs.nixlore.dev> <170113.rc857156221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170104#discussion_r857172590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170113#discussion_r857172828
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/subnetcalc/default.nix b/pkgs/tools/networking/subnetcalc/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/development/python-modules/segyio/default.nix b/pkgs/development/python-modules/segyio/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +      it prints the addresses in binary format for better understandability.
-> +      Furthermore, it prints useful information on specific address types (e.g.
-> +      type, scope, interface ID, etc.).
-> +    '';
-> +    homepage = "https://www.uni-due.de/~be0001/subnetcalc/";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ atila ];
-> +    platform = platforms.unix;
+> +, ninja
+> +, python
+> +, scikit-build
+> +, pytest
+> +, numpy
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-What a silly mistake haha, thx!
+Thx for your review as always, let us wait for @SuperSandro2000 to save us all.
