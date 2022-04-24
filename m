@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.rapidfuzz: 2.0.8 -> 2.0.11
-Date: Sun, 24 Apr 2022 22:08:02 +0000
-Message-ID: <170017.r951253330@nixpkgs.nixlore.dev>
-In-Reply-To: <170017@nixpkgs.nixlore.dev>
-References: <170017@nixpkgs.nixlore.dev>
+Subject: Re: wezterm fails to boot
+Date: Sun, 24 Apr 2022 22:14:13 +0000
+Message-ID: <169998.c1107928211@nixpkgs.nixlore.dev>
+In-Reply-To: <169998@nixpkgs.nixlore.dev>
+References: <169998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170017#pullrequestreview-951253330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169998#issuecomment-1107928211
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+``/run/opengl-driver/`` is pretty impure and needs a restart to be up to date. Similar to #80936
