@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: timeline: crashes on file dialog
-Date: Sat, 23 Apr 2022 09:16:45 +0000
-Message-ID: <164127.c1107439366@nixpkgs.nixlore.dev>
-In-Reply-To: <164127@nixpkgs.nixlore.dev>
-References: <164127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.signond: 8.60 -> 8.61
+Date: Sun, 24 Apr 2022 10:16:14 +0000
+Message-ID: <164233.merged.1650795374@nixpkgs.nixlore.dev>
+In-Reply-To: <164233@nixpkgs.nixlore.dev>
+References: <164233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164127#issuecomment-1107439366
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164233
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried using `wrapGAppsHook` and `striceDeps = false`, and it still errors out
+Merged into staging as 600fefc990a378ff23d2c2944df923af1a1c4d99.
