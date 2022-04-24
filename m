@@ -1,43 +1,75 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "Bryan Honof" <bryanhonof@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Grafana Mimir: init at v2.0.0
-Date: Sun, 24 Apr 2022 12:52:53 +0000
-Message-ID: <170089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Grafana Mimir: init at v2.0.0
+Date: Sun, 24 Apr 2022 12:52:54 +0000
+Message-ID: <170089.patch.97e3a42f09d4@nixpkgs.nixlore.dev>
+In-Reply-To: <170089@nixpkgs.nixlore.dev>
+References: <170089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170089/commits/97e3a42f09d42580da9db8111bb597a2ce6bdc49
 X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-NixPkgs & eventual NixOS support for [Grafana Mimir](https://grafana.com/oss/mimir/).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 Refs: #170083
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170089
-base-commit: 2ea2f7b6d0cb7ce0712f2aa80303cda08deb0de2
+ pkgs/servers/monitoring/mimir/default.nix | 35 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/mimir/default.nix
+
+diff --git a/pkgs/servers/monitoring/mimir/default.nix b/pkgs/servers/monitoring/mimir/default.nix
+new file mode 100644
+index 000000000000..854cc861db9f
+--- /dev/null
++++ b/pkgs/servers/monitoring/mimir/default.nix
+@@ -0,0 +1,35 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++buildGoModule rec {
++  pname = "mimir";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    rev = "${pname}-${version}";
++    owner = "grafana";
++    repo = pname;
++    sha256 = "T1lljhC/TS3eoIc9AFo9Oy9/COM/XnfcwtkU618YCdM=";
++  };
++
++  vendorSha256 = null;
++
++  subPackages = [ "cmd/mimir" ];
++
++  ldflags = let t = "github.com/grafana/mimir/pkg/util/version";
++  in [
++    ''-extldflags "-static"''
++    "-s"
++    "-w"
++    "-X ${t}.Version=${version}"
++    "-X ${t}.Revision=unknown"
++    "-X ${t}.Branch=unknown"
++  ];
++
++  meta = with lib; {
++    description =
++      "Grafana Mimir provides horizontally scalable, highly available, multi-tenant, long-term storage for Prometheus. ";
++    homepage = "https://github.com/grafana/mimir";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 866f6b2011b4..bd7160704af8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21641,6 +21641,8 @@ with pkgs;
+ 
+   grafana-loki = callPackage ../servers/monitoring/loki { };
+ 
++  grafana-mimir = callPackage ../servers/monitoring/mimir { };
++
+   promtail = grafana-loki.overrideAttrs (o: {
+     pname = "promtail";
+     subPackages = ["clients/cmd/promtail"];
