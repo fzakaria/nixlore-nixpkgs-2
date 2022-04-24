@@ -1,39 +1,71 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ripser: fix build against c++, use pytestCheckHook
-Date: Sun, 24 Apr 2022 23:36:35 +0000
-Message-ID: <170156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ripser: fix build against c++, use pytestCheckHook
+Date: Sun, 24 Apr 2022 23:36:36 +0000
+Message-ID: <170156.patch.9d99081d5633@nixpkgs.nixlore.dev>
+In-Reply-To: <170156@nixpkgs.nixlore.dev>
+References: <170156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170156/commits/9d99081d56337cbcf3b2b1487d59d6fde20a5330
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170156
-base-commit: 050b25ede8b132bf591997d6faecf75600981206
+ .../python-modules/ripser/default.nix          | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ripser/default.nix b/pkgs/development/python-modules/ripser/default.nix
+index 6c510f577e46..5317b39f083a 100644
+--- a/pkgs/development/python-modules/ripser/default.nix
++++ b/pkgs/development/python-modules/ripser/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , buildPythonPackage
++, fetchpatch
+ , fetchPypi
+ , pythonOlder
+ , cython
+@@ -7,7 +8,7 @@
+ , scipy
+ , scikit-learn
+ , persim
+-, pytest
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -20,8 +21,11 @@ buildPythonPackage rec {
+     sha256 = "335112a0f94532ccbe686db7826ee8d0714b32f65891abf92c0a02f3cb0fc5fd";
+   };
+ 
+-  checkInputs = [
+-    pytest
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/scikit-tda/ripser.py/commit/4baa248994cee9a65d710fac91809bad8ed4e5f1.patch";
++      sha256 = "sha256-J/nxMOGOUiBueojJrUlAaXwktHDploYG/XL8/siF2kY=";
++    })
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -32,13 +36,15 @@ buildPythonPackage rec {
+     persim
+   ];
+ 
+-  checkPhase = ''
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
+     # specifically needed for darwin
+     export HOME=$(mktemp -d)
+     mkdir -p $HOME/.matplotlib
+     echo "backend: ps" > $HOME/.matplotlib/matplotlibrc
+-
+-    pytest
+   '';
+ 
+   meta = with lib; {
