@@ -1,81 +1,15 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mauikit-texteditor: init at 2.1.1
-Date: Sun, 24 Apr 2022 16:59:35 +0000
-Message-ID: <170112.patch.ca2cc60b0793@nixpkgs.nixlore.dev>
-In-Reply-To: <170112@nixpkgs.nixlore.dev>
-References: <170112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: make VPN bloat optional
+Date: Sun, 24 Apr 2022 17:00:33 +0000
+Message-ID: <170109.c1107878930@nixpkgs.nixlore.dev>
+In-Reply-To: <170109@nixpkgs.nixlore.dev>
+References: <170109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170112/commits/ca2cc60b0793590e1664b5c1b09a097e02aeea7e
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170109#issuecomment-1107878930
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/mauikit-texteditor/default.nix  | 42 +++++++++++++++++++
- pkgs/top-level/qt5-packages.nix               |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/libraries/mauikit-texteditor/default.nix
-
-diff --git a/pkgs/development/libraries/mauikit-texteditor/default.nix b/pkgs/development/libraries/mauikit-texteditor/default.nix
-new file mode 100644
-index 000000000000..a405fd851bd7
---- /dev/null
-+++ b/pkgs/development/libraries/mauikit-texteditor/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, mkDerivation
-+, fetchFromGitLab
-+, cmake
-+, extra-cmake-modules
-+, kconfig
-+, kio
-+, mauikit
-+, syntax-highlighting
-+}:
-+
-+mkDerivation rec {
-+  pname = "mauikit-texteditor";
-+  version = "2.1.1";
-+
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "maui";
-+    repo = "mauikit-texteditor";
-+    rev = "v${version}";
-+    sha256 = "sha256-C0EOc0CE6Ef7vnmOKRqTzeJUamGXsvREpHRPGTcAaIc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+  ];
-+
-+  buildInputs = [
-+    kconfig
-+    kio
-+    mauikit
-+    syntax-highlighting
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://invent.kde.org/maui/mauikit-texteditor";
-+    description = "MauiKit Text Editor components";
-+    license = licenses.lgpl2Plus;
-+    maintainers = with maintainers; [ onny ];
-+  };
-+}
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index 081fa0c85026..31aaf68477c9 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -146,6 +146,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
- 
-   mauikit-filebrowsing = callPackage ../development/libraries/mauikit-filebrowsing { };
- 
-+  mauikit-texteditor = callPackage ../development/libraries/mauikit-texteditor { };
-+
-   mlt = callPackage ../development/libraries/mlt/qt-5.nix { };
- 
-   openbr = callPackage ../development/libraries/openbr { };
+https://github.com/NixOS/nixpkgs/pull/164531 merged 14 days ago
