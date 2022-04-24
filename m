@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flrig: 1.3.54 -> 1.4.5
-Date: Sun, 24 Apr 2022 01:21:26 +0000
-Message-ID: <170011.merged.1650763286@nixpkgs.nixlore.dev>
-In-Reply-To: <170011@nixpkgs.nixlore.dev>
-References: <170011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
+Date: Sun, 24 Apr 2022 01:21:53 +0000
+Message-ID: <170025.rc857051424@nixpkgs.nixlore.dev>
+In-Reply-To: <170025.rc857050982@nixpkgs.nixlore.dev>
+References: <170025@nixpkgs.nixlore.dev> <170025.rc857050982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170011
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025#discussion_r857051424
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eb26bdaac8ff7983d65d979da56d7c8c92b7e31.
+> diff --git a/pkgs/applications/version-management/redmine/gemset.nix b/pkgs/applications/version-management/redmine/gemset.nix
+> @@ -405,12 +395,12 @@
+> [...]
+>    nokogiri = {
+> -    dependencies = ["mini_portile2" "racc"];
+> +    dependencies = ["racc"];
+>      groups = ["default" "test"];
+>      platforms = [];
+>      source = {
+>        remotes = ["https://rubygems.org"];
+> -      sha256 = "1vrn31385ix5k9b0yalnlzv360isv6dincbcvi8psllnwz4sjxj9";
+
+Just tried to build. Yes, I'm getting this too.
