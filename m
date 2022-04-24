@@ -1,26 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: unbreak by adding some more explicit dependencies
-Date: Sun, 24 Apr 2022 19:35:57 +0000
-Message-ID: <170106.rc857169827@nixpkgs.nixlore.dev>
-In-Reply-To: <170106.patch.9a4208b06fb4@nixpkgs.nixlore.dev>
-References: <170106@nixpkgs.nixlore.dev> <170106.patch.9a4208b06fb4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pocketsphinx/sphinxbase/parlatype: remove
+Date: Sun, 24 Apr 2022 19:39:12 +0000
+Message-ID: <170124.c1107905225@nixpkgs.nixlore.dev>
+In-Reply-To: <170124@nixpkgs.nixlore.dev>
+References: <170124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170106#discussion_r857169827
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170124#issuecomment-1107905225
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-> @@ -35,6 +35,8 @@ python3Packages.buildPythonApplication rec {
->      # See https://github.com/Flexget/Flexget/blob/master/requirements.in
->      APScheduler
->      beautifulsoup4
-> +    click
-> +    colorama
+Other than the haskell package removal, LGTM. That probably needs to be done in another way, hopefully @NixOS/haskell can assist with that.
 
-`colorama` is already a dependency of logru
-```suggestion
-```
-Besides that, LGTM
+Also would be nice if the commits were split up for each package removal.
