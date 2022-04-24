@@ -1,42 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.sentry-sdk: 1.5.8 -> 1.5.10
-Date: Sun, 24 Apr 2022 13:24:06 +0000
-Message-ID: <169929.c1107841562@nixpkgs.nixlore.dev>
-In-Reply-To: <169929@nixpkgs.nixlore.dev>
-References: <169929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epub-thumbnailer: init unstable-2022-02-10
+Date: Sun, 24 Apr 2022 13:29:26 +0000
+Message-ID: <169883.rc857126757@nixpkgs.nixlore.dev>
+In-Reply-To: <169883.rc856877339@nixpkgs.nixlore.dev>
+References: <169883@nixpkgs.nixlore.dev> <169883.rc856877339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169929#issuecomment-1107841562
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169883#discussion_r857126757
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169929` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/graphics/epub-thumbnailer/default.nix b/pkgs/tools/graphics/epub-thumbnailer/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/marianosimone/epub-thumbnailer";
+> +    description = "Script to extract the cover of an epub book and create a thumbnail for it";
+> +    license = licenses.unlicense;
 
-  3 packages marked as broken and skipped:
-
-- python39Packages.spacy
-- python39Packages.spacy-transformers
-- python39Packages.textacy
-
-  1 package failed to build:
-
-- octoprint
-
-  14 packages built:
-
-- alerta-server
-- cura
-- gns3-gui
-- gns3-server
-- home-assistant-component-tests.sentry
-- moodle-dl
-- moz-phab
-- netbox
-- openai (python39Packages.openai)
-- python39Packages.django-rq
-- python39Packages.sentry-sdk
-- python39Packages.spacy-loggers
-- python39Packages.wandb
-- tribler
+Fixed!
