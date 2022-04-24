@@ -1,27 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] yottadb: init at r2.02, nixos/yottadb: init
-Date: Sun, 24 Apr 2022 19:21:56 +0000
-Message-ID: <167220.rc857168315@nixpkgs.nixlore.dev>
-In-Reply-To: <167220.patch.3c51f6449706@nixpkgs.nixlore.dev>
-References: <167220@nixpkgs.nixlore.dev> <167220.patch.3c51f6449706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [21.11] calibre-web: 0.6.13 -> 0.6.17
+Date: Sun, 24 Apr 2022 19:48:11 +0000
+Message-ID: <167072.c1107906519@nixpkgs.nixlore.dev>
+In-Reply-To: <167072@nixpkgs.nixlore.dev>
+References: <167072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167220#discussion_r857168315
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167072#issuecomment-1107906519
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/yottadb/default.nix b/pkgs/development/yottadb/default.nix
-> @@ -0,0 +1,198 @@
-> [...]
-> +    git reset --hard
-> +  '';
-> +
-> +  # NOTE: Setting exec_prefix=@@YDB_EXEDIR@@, includedir=@@YDB_INCDIR@@
-> +  # and libdir=@@YDB_LIBDIR@@ breaks dependent software (YDBRust for
-> +  # instance) for some reason.
-> +  yottadbPkgConfigTemplate = writeText "yottadb.pc.in" ''
-> +prefix=@@YDB_DIST@@
+> @pborzenkov Could you please redo this by cherry-picking commits as outlined in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#backporting-changes ? I can hit merge then.
 
-This can be indented normally, using spaces, because the string builder removes the spaces. I think. Maybe verify that…
+@maxeaubrey It's done
