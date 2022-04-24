@@ -1,19 +1,27 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
-Date: Sun, 24 Apr 2022 00:57:09 +0000
-Message-ID: <170025.c1107675863@nixpkgs.nixlore.dev>
-In-Reply-To: <170025@nixpkgs.nixlore.dev>
-References: <170025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra-check: 1.2.0 -> 1.3.4
+Date: Sun, 24 Apr 2022 00:57:47 +0000
+Message-ID: <169799.rc857049971@nixpkgs.nixlore.dev>
+In-Reply-To: <169799.patch.b99ffee0c16f@nixpkgs.nixlore.dev>
+References: <169799@nixpkgs.nixlore.dev> <169799.patch.b99ffee0c16f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025#issuecomment-1107675863
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169799#discussion_r857049971
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Awesome! Any chance you want to take over as maintainer of this package+module?
+> diff --git a/pkgs/development/python-modules/hydra-check/default.nix b/pkgs/development/python-modules/hydra-check/default.nix
+> @@ -2,46 +2,39 @@
+> [...]
+> -    sha256 = "EegoQ8qTrFGFYbCDsbAOE4Afg9haLjYdC0Cux/yvSk8=";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-voSbpOPJUPjwzdMLVt2TC/FIi6LKk01PLd/GczOAUR8=";
+>    };
+>  
+> +  nativeBuildInputs = [ poetry-core ];
+>    propagatedBuildInputs = [
+> -    docopt
 
-Sounds like you are planning to leave the maintainership? I wouldn't like to do that alone, since I still consider myself as a NixOS beginner.
-
-So I agree if you also stay as a maintainer. I am happy to help :)
+Still required https://github.com/nix-community/hydra-check/blob/master/pyproject.toml#L39
