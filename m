@@ -1,29 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] segyio: init at 1.9.9
-Date: Sun, 24 Apr 2022 17:21:53 +0000
-Message-ID: <170113.rc857156062@nixpkgs.nixlore.dev>
-In-Reply-To: <170113.patch.7346b0410045@nixpkgs.nixlore.dev>
-References: <170113@nixpkgs.nixlore.dev> <170113.patch.7346b0410045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-upnp-client: 0.27.0 -> 0.28.0
+Date: Sun, 24 Apr 2022 17:22:39 +0000
+Message-ID: <170100.merged.1650820959@nixpkgs.nixlore.dev>
+In-Reply-To: <170100@nixpkgs.nixlore.dev>
+References: <170100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170113#discussion_r857156062
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170100
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/segyio/default.nix b/pkgs/development/python-modules/segyio/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    sha256 = "sha256-L3u5BHS5tARS2aIiQbumADkuzw1Aw4Yuav8H8tRNYNg=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ninja python ];
-> +  buildInputs = [ scikit-build ];
-> +
-> +  doCheck = true;
-> +  checkInputs = [ pytest numpy ];
-
-```suggestion
-  checkInputs = [ pytestCheckHook numpy ];
-```
+Merged into master as b6dcacb35a37883a7f37629565db570549a7c6be.
