@@ -1,15 +1,21 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] gitlab: 14.9.2 -> 14.9.3
-Date: Sun, 24 Apr 2022 15:42:03 +0000
-Message-ID: <170096.merged.1650814923@nixpkgs.nixlore.dev>
-In-Reply-To: <170096@nixpkgs.nixlore.dev>
-References: <170096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subnetcalc: init at 2.4.19
+Date: Sun, 24 Apr 2022 15:44:56 +0000
+Message-ID: <170104.r951222119@nixpkgs.nixlore.dev>
+In-Reply-To: <170104@nixpkgs.nixlore.dev>
+References: <170104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170096
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170104#pullrequestreview-951222119
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as bba2203c18fe55e6143a5f89aa9decc0fdd3d208.
+Approved.
+
+Package builds correctly; binary and manpage working as expected.
+
+LGTM
+
+Reviewed-by: Misterio77 <Misterio77@users.noreply.github.com>
