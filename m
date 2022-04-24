@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krita 5.0.2: fails to build
+Subject: Re: [PATCH 0/2] libraw: switch the default back to 0.20
 Date: Sun, 24 Apr 2022 19:53:51 +0000
-Message-ID: <170091.closed.1650830031@nixpkgs.nixlore.dev>
-In-Reply-To: <170091@nixpkgs.nixlore.dev>
-References: <170091@nixpkgs.nixlore.dev>
+Message-ID: <170108.merged.1650830031@nixpkgs.nixlore.dev>
+In-Reply-To: <170108@nixpkgs.nixlore.dev>
+References: <170108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170108
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 268163a63a8d6271bde795dc331e62137fb4d73c.
