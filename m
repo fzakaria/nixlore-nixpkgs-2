@@ -1,12 +1,12 @@
 From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nb: init at 5.7.8
-Date: Sun, 24 Apr 2022 00:29:16 +0000
-Message-ID: <110962.rc857048330@nixpkgs.nixlore.dev>
+Date: Sun, 24 Apr 2022 00:29:37 +0000
+Message-ID: <110962.rc857048350@nixpkgs.nixlore.dev>
 In-Reply-To: <110962.rc857048275@nixpkgs.nixlore.dev>
 References: <110962@nixpkgs.nixlore.dev> <110962.rc857048275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110962#discussion_r857048330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110962#discussion_r857048350
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +}
 
-I tried to make the wrapProgram function work for both nb and bookmark with a for statement but that didn't work. Is there another way than just cloning it for bookmark?
+Also, should be optional dependencies be included here or not?
