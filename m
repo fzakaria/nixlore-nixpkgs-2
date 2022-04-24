@@ -1,17 +1,22 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Systemd shutdown ramfs fixup
-Date: Sun, 24 Apr 2022 18:58:41 +0000
-Message-ID: <170123.c1107897950@nixpkgs.nixlore.dev>
-In-Reply-To: <170123@nixpkgs.nixlore.dev>
-References: <170123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libraw: switch the default back to 0.20
+Date: Sun, 24 Apr 2022 19:01:52 +0000
+Message-ID: <170108.rc857166127@nixpkgs.nixlore.dev>
+In-Reply-To: <170108.patch.255fe81ed63a@nixpkgs.nixlore.dev>
+References: <170108@nixpkgs.nixlore.dev> <170108.patch.255fe81ed63a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170123#issuecomment-1107897950
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170108#discussion_r857166127
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I have it print something like `Syncing ZFS pools...` in case it causes people to worry about their shutdown taking some time?
+> diff --git a/pkgs/development/libraries/libraw/default.nix b/pkgs/development/libraries/libraw/default.nix
+> @@ -1,14 +1,14 @@
+>  { lib, stdenv, fetchFromGitHub, autoreconfHook, lcms2, pkg-config }:
+>  
+> -stdenv.mkDerivation {
+> +stdenv.mkDerivation rec {
 
-Also, I *believe* this means we can get rid of the horrible `zfs set` hack here: https://github.com/NixOS/nixpkgs/blob/41b500b737e0ee3d9bfb4e0175d7d3bc88c59111/nixos/modules/tasks/filesystems/zfs.nix#L593-L609
+rec?
