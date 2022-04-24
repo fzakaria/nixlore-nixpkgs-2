@@ -1,27 +1,19 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
-Date: Sun, 24 Apr 2022 20:02:00 +0000
-Message-ID: <170025.rc857172566@nixpkgs.nixlore.dev>
-In-Reply-To: <170025.rc857050982@nixpkgs.nixlore.dev>
-References: <170025@nixpkgs.nixlore.dev> <170025.rc857050982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: 2.54.0 -> 2.54.1
+Date: Sun, 24 Apr 2022 20:03:22 +0000
+Message-ID: <169910.c1107908850@nixpkgs.nixlore.dev>
+In-Reply-To: <169910@nixpkgs.nixlore.dev>
+References: <169910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025#discussion_r857172566
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169910#issuecomment-1107908850
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/redmine/gemset.nix b/pkgs/applications/version-management/redmine/gemset.nix
-> @@ -405,12 +395,12 @@
-> [...]
->    nokogiri = {
-> -    dependencies = ["mini_portile2" "racc"];
-> +    dependencies = ["racc"];
->      groups = ["default" "test"];
->      platforms = [];
->      source = {
->        remotes = ["https://rubygems.org"];
-> -      sha256 = "1vrn31385ix5k9b0yalnlzv360isv6dincbcvi8psllnwz4sjxj9";
+This also improves cross-compilation support since it was failing due to the mandatory tools.
 
-I changed according lines manually now. This is not the right place to discuss this.
+Some minor tweaks may be needed to get that fully working again, will submit a patch after this goes in.
+
+(for anyone already interested, it'd be looking something like this: https://github.com/mindavi/nixpkgs/commit/fd9d997d0dd6cc3cf5f6ce8f7abdd2a4248e3e81)
