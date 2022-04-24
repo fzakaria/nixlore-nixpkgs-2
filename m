@@ -1,19 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.6.5 -> 3.6.6
-Date: Sun, 24 Apr 2022 14:39:30 +0000
-Message-ID: <170034.r951214569@nixpkgs.nixlore.dev>
-In-Reply-To: <170034@nixpkgs.nixlore.dev>
-References: <170034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] treewide: fix updateScripts for all packages using gitUpdater
+Date: Sun, 24 Apr 2022 14:40:20 +0000
+Message-ID: <169999.c1107854926@nixpkgs.nixlore.dev>
+In-Reply-To: <169999@nixpkgs.nixlore.dev>
+References: <169999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170034#pullrequestreview-951214569
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169999#issuecomment-1107854926
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 169999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nixpkgs-review` reveals no new failures, nixos x86_64. Passthru tests pass.
+  2 packages built:
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+- common-updater-scripts
+- hubstaff
