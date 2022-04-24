@@ -1,70 +1,25 @@
-From: "AtilaSaraiva" <atilasaraiva@gmail.com>
+From: "danth" <danth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subnetcalc: init at 2.4.19
-Date: Sun, 24 Apr 2022 15:32:56 +0000
-Message-ID: <170104.patch.c60d862933db@nixpkgs.nixlore.dev>
-In-Reply-To: <170104@nixpkgs.nixlore.dev>
-References: <170104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroad: prefer extracting data locally
+Date: Sun, 24 Apr 2022 15:34:05 +0000
+Message-ID: <170081.c1107864609@nixpkgs.nixlore.dev>
+In-Reply-To: <170081@nixpkgs.nixlore.dev>
+References: <170081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170104/commits/c60d862933db1847e09f3e57b4bd69dfb3bea7e3
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170081#issuecomment-1107864609
+X-GitHub-Login: danth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/subnetcalc/default.nix | 31 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/tools/networking/subnetcalc/default.nix
+I'm connecting to a store through [`nix-serve`](https://github.com/edolstra/nix-serve), which doesn't compress packages before serving them. So for me, downloading the 1.2GB tarball and then extracting it will take less time than downloading 2GB uncompressed. Perhaps this is more of an issue with nix-serve.
 
-diff --git a/pkgs/tools/networking/subnetcalc/default.nix b/pkgs/tools/networking/subnetcalc/default.nix
-new file mode 100644
-index 000000000000..db8c983be096
---- /dev/null
-+++ b/pkgs/tools/networking/subnetcalc/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, ninja }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "subnetcalc";
-+  version = "2.4.19";
-+
-+  src = fetchFromGitHub {
-+    owner = "dreibh";
-+    repo = pname;
-+    rev = "${pname}-${version}";
-+    sha256 = "sha256-70OHHcdCsZBa95KQEEYhs6LfpjPg+ULOB+A+VrQVltU=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ninja ];
-+
-+  meta = with lib; {
-+    description = "SubNetCalc is an IPv4/IPv6 subnet address calculator";
-+    longDescription = ''
-+      SubNetCalc is an IPv4/IPv6 subnet address calculator. For given IPv4 or
-+      IPv6 address and netmask or prefix length, it calculates network address,
-+      broadcast address, maximum number of hosts and host address range. Also,
-+      it prints the addresses in binary format for better understandability.
-+      Furthermore, it prints useful information on specific address types (e.g.
-+      type, scope, interface ID, etc.).
-+    '';
-+    homepage = "https://www.uni-due.de/~be0001/subnetcalc/";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ atila ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b9fef9911001..33acfebde100 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -839,6 +839,8 @@ with pkgs;
- 
-   srcOnly = callPackage ../build-support/src-only { };
- 
-+  subnetcalc = callPackage ../tools/networking/subnetcalc { };
-+
-   substitute = callPackage ../build-support/substitute/substitute.nix { };
- 
-   substituteAll = callPackage ../build-support/substitute/substitute-all.nix { };
+Do you know the compressed size of the data package, for comparison? If it's less than or equal to the original tarball then I would say this PR isn't necessary.
+
+> the speed to the cache I use is larger than the speed to wildfiregames' servers.
+
+The source tarball is usually cached too, so you can still get the benefit of the faster connection to the cache if this is applied.
+
+> Decompression of cached packages also feels quicker because they can be extracted while being downloaded.
+
+Since the data package isn't available on [cache.nixos.org](https://cache.nixos.org/), anyone who is only using the default cache will already have the experience of downloading the data (directly from wildfiregames) and unpacking it.
