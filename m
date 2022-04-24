@@ -1,90 +1,112 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5: use 5.15 LTS for certain packages
-Date: Sun, 24 Apr 2022 07:25:10 +0000
-Message-ID: <170061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5: use 1t5.15 LTS for certain packages
+Date: Sun, 24 Apr 2022 07:25:11 +0000
+Message-ID: <170061.patch.cc4300eccde4@nixpkgs.nixlore.dev>
+In-Reply-To: <170061@nixpkgs.nixlore.dev>
+References: <170061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170061/commits/cc4300eccde4ed1c53de3c078cf916190dc79b07
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Use qt5.15 LTS instead of qt5.14 for packages currently not building due to broken qtwebengine 5.14
+use qt5.15 LTS instead of 5.14 for packages currently
+not building due to broken qtwebengine 5.14
 (see https://github.com/NixOS/nixpkgs/issues/169996)
 
-packages were checked on hydra and if broken, tried to build with qt 5.15. If this succeeded, they were upgraded here.
+packages were checked on hydra and if broken, tried to build
+with qt 5.15. If this succeeded, they were upgraded here.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-This is a semi-automatic executed nixpkgs-review with nixpkgs-review-checks extension. It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-
-Result of nixpkgs-review run on x86_64-linux 1
-
-3 packages failed to build and already failed to build on hydra master:
-
-- linuxKernel.packages.linux_4_14_hardened.virtualbox: log was empty
-- linuxKernel.packages.linux_4_19_hardened.virtualbox: log was empty
-- linuxKernel.packages.linux_5_4_hardened.virtualbox: log was empty
-
-1 package failed to build and are new build failure:
-
-- colmapWithCuda: log was empty
-
-29 packages built:
-
-- colmap
-- digitalbitbox
-- golden-cheetah
-- librecad
-- linuxKernel.packages.linux_4_14.virtualbox
-- linuxKernel.packages.linux_4_19.virtualbox
-- linuxKernel.packages.linux_4_9.virtualbox
-- linuxKernel.packages.linux_5_10.virtualbox
-- linuxKernel.packages.linux_5_10_hardened.virtualbox
-- linuxKernel.packages.linux_5_15.virtualbox
-- linuxKernel.packages.linux_hardened.virtualbox (linuxKernel.packages.linux_5_15_hardened.virtualbox)
-- linuxKernel.packages.linux_5_16.virtualbox
-- linuxKernel.packages.linux_5_17.virtualbox
-- linuxKernel.packages.linux_5_4.virtualbox
-- linuxKernel.packages.linux_latest_libre.virtualbox
-- linuxKernel.packages.linux_libre.virtualbox
-- linuxKernel.packages.linux_lqx.virtualbox
-- linuxKernel.packages.linux_testing_bcachefs.virtualbox
-- linuxKernel.packages.linux_xanmod.virtualbox
-- linuxKernel.packages.linux_xanmod_latest.virtualbox
-- linuxKernel.packages.linux_zen.virtualbox
-- mendeley
-- nixnote2
-- nmapsi4
-- qlandkartegt
-- virtualbox
-- virtualboxHardened
-- virtualboxWithExtpack
-- wpsoffice
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170061
-base-commit: c3a0ba0b11cf397ddb9563b64e05776664ba6a41
+ pkgs/top-level/all-packages.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 84bbec974b6c..2d7d066d40a6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7725,7 +7725,7 @@ with pkgs;
+ 
+   ninka = callPackage ../development/tools/misc/ninka { };
+ 
+-  nixnote2 = libsForQt514.callPackage ../applications/misc/nixnote2 { };
++  nixnote2 = libsForQt5.callPackage ../applications/misc/nixnote2 { };
+ 
+   nodenv = callPackage ../development/tools/nodenv { };
+ 
+@@ -8663,7 +8663,7 @@ with pkgs;
+ 
+   nmap-formatter = callPackage ../tools/security/nmap-formatter { };
+ 
+-  nmapsi4 = libsForQt514.callPackage ../tools/security/nmap/qt.nix { };
++  nmapsi4 = libsForQt5.callPackage ../tools/security/nmap/qt.nix { };
+ 
+   nnn = callPackage ../applications/misc/nnn { };
+ 
+@@ -12186,7 +12186,7 @@ with pkgs;
+ 
+   colm = callPackage ../development/compilers/colm { };
+ 
+-  colmap = libsForQt514.callPackage ../applications/science/misc/colmap { };
++  colmap = libsForQt5.callPackage ../applications/science/misc/colmap { };
+   colmapWithCuda = colmap.override { cudaSupport = true; cudatoolkit = cudatoolkit_11; };
+ 
+   chickenPackages_4 = callPackage ../development/compilers/chicken/4 { };
+@@ -27552,7 +27552,7 @@ with pkgs;
+ 
+   libowlevelzs = callPackage ../development/libraries/libowlevelzs { };
+ 
+-  librecad = libsForQt514.callPackage ../applications/misc/librecad {
++  librecad = libsForQt5.callPackage ../applications/misc/librecad {
+     boost = boost175;
+   };
+ 
+@@ -27833,8 +27833,7 @@ with pkgs;
+ 
+   meme-suite = callPackage ../applications/science/biology/meme-suite { };
+ 
+-  # Needs qtwebkit which is broken on qt5.15
+-  mendeley = libsForQt514.callPackage ../applications/office/mendeley {
++  mendeley = libsForQt5.callPackage ../applications/office/mendeley {
+     gconf = gnome2.GConf;
+   };
+ 
+@@ -28945,7 +28944,7 @@ with pkgs;
+ 
+   qimgv = libsForQt5.callPackage ../applications/graphics/qimgv { };
+ 
+-  qlandkartegt = libsForQt514.callPackage ../applications/misc/qlandkartegt {
++  qlandkartegt = libsForQt5.callPackage ../applications/misc/qlandkartegt {
+     gdal = gdal.override {
+       libgeotiff = libgeotiff.override { proj = proj_7; };
+       libspatialite = libspatialite.override { proj = proj_7; };
+@@ -30119,7 +30118,7 @@ with pkgs;
+ 
+   virtual-ans = callPackage ../applications/audio/virtual-ans {};
+ 
+-  virtualbox = libsForQt514.callPackage ../applications/virtualization/virtualbox {
++  virtualbox = libsForQt5.callPackage ../applications/virtualization/virtualbox {
+     stdenv = stdenv_32bit;
+     inherit (gnome2) libIDL;
+     jdk = openjdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+@@ -30402,7 +30401,7 @@ with pkgs;
+ 
+   worldengine-cli = python3Packages.worldengine;
+ 
+-  wpsoffice = libsForQt514.callPackage ../applications/office/wpsoffice {};
++  wpsoffice = libsForQt5.callPackage ../applications/office/wpsoffice {};
+ 
+   wrapFirefox = callPackage ../applications/networking/browsers/firefox/wrapper.nix { };
+ 
+@@ -34867,7 +34866,7 @@ with pkgs;
+     inherit pkgs lib stdenv;
+   };
+ 
+-  golden-cheetah = libsForQt514.callPackage ../applications/misc/golden-cheetah {};
++  golden-cheetah = libsForQt5.callPackage ../applications/misc/golden-cheetah {};
+ 
+   linkchecker = callPackage ../tools/networking/linkchecker { };
+ 
