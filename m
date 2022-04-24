@@ -1,21 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "oati" <oati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elkm1-lib: 1.3.1 -> 1.3.4
-Date: Sun, 24 Apr 2022 09:40:40 +0000
-Message-ID: <170071.c1107803905@nixpkgs.nixlore.dev>
-In-Reply-To: <170071@nixpkgs.nixlore.dev>
-References: <170071@nixpkgs.nixlore.dev>
+Subject: `python310Packages.jupyter_server` fails to build due to DeprecationWarning
+Date: Sun, 24 Apr 2022 09:52:33 +0000
+Message-ID: <170074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170071#issuecomment-1107803905
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170074
+X-GitHub-Login: oati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170071` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Output
+```
+error: builder for '/nix/store/qdlp99232d45idldfxpvp9v21r53jk9f-python3.10-jupyterlab_server-2.12.0.drv' failed with exit code 5;
+       last 10 log lines:
+       > jupyterlab_server/translation_utils.py:48
+       >   /build/jupyterlab_server-2.12.0/jupyterlab_server/translation_utils.py:48: DeprecationWarning: invalid escape sequence '\.'
+       >     "jupyter\.lab\.toolbars/.*/label": "toolbar",
+       >
+       > jupyterlab_server/app.py:31
+       >   /build/jupyterlab_server-2.12.0/jupyterlab_server/app.py:31: DeprecationWarning: metadata {'default': '2.12.0'} was set from the constructor. With traitlets 4.1, metadata should be set using the .tag() method, e.g., Int().tag(key1='value1', key2='value2')
+       >     app_version = Unicode('', help='The version of the application.',
+       >
+       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+       > ============================= 6 warnings in 2.23s ==============================
+       For full logs, run 'nix log /nix/store/qdlp99232d45idldfxpvp9v21r53jk9f-python3.10-jupyterlab_server-2.12.0.drv'.
+```
 
-  3 packages built:
+### Full Logs
+https://gist.github.com/oati/e1487741dc2f8aa55a0c15244cf17787
 
-- home-assistant-component-tests.elkm1
-- python310Packages.elkm1-lib
-- python39Packages.elkm1-lib
+### Notify maintainers
+@elohmeier
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170074
