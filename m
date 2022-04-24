@@ -1,27 +1,26 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Systemd shutdown ramfs fixup
-Date: Sun, 24 Apr 2022 19:31:30 +0000
-Message-ID: <170123.rc857169336@nixpkgs.nixlore.dev>
-In-Reply-To: <170123.rc857167372@nixpkgs.nixlore.dev>
-References: <170123@nixpkgs.nixlore.dev> <170123.rc857167372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: unbreak by adding some more explicit dependencies
+Date: Sun, 24 Apr 2022 19:35:57 +0000
+Message-ID: <170106.rc857169827@nixpkgs.nixlore.dev>
+In-Reply-To: <170106.patch.9a4208b06fb4@nixpkgs.nixlore.dev>
+References: <170106@nixpkgs.nixlore.dev> <170106.patch.9a4208b06fb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170123#discussion_r857169336
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170106#discussion_r857169827
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/shutdown.nix b/nixos/modules/system/boot/systemd/shutdown.nix
-> @@ -1,31 +1,57 @@
-> [...]
-> -  options.boot.systemd.shutdown = {
-> +  options.systemd.shutdownRamfs = {
->      enable = lib.mkEnableOption "pivoting back to an initramfs for shutdown" // { default = true; };
-> +    contents = lib.mkOption {
-> +      description = "Set of files that have to be linked into the shutdown ramfs";
-> +      example = lib.literalExpression ''
-> +        {
-> +          "/lib/systemd/system-shutdown/zpool-export".source = writeShellScript "zpool" "exec ''${zfs}/bin/zpool export -a"
+> diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+> @@ -35,6 +35,8 @@ python3Packages.buildPythonApplication rec {
+>      # See https://github.com/Flexget/Flexget/blob/master/requirements.in
+>      APScheduler
+>      beautifulsoup4
+> +    click
+> +    colorama
 
-Sorry, I mistook it with `runCommand` :(
+`colorama` is already a dependency of logru
+```suggestion
+```
+Besides that, LGTM
