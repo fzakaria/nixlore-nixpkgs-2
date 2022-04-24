@@ -1,163 +1,112 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Derivation/configuration to download game data from Steam?
-Date: Sat, 23 Apr 2022 08:03:12 +0000
-Message-ID: <110698.c1107422359@nixpkgs.nixlore.dev>
-In-Reply-To: <110698@nixpkgs.nixlore.dev>
-References: <110698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nb: init at 5.7.8
+Date: Sun, 24 Apr 2022 00:27:46 +0000
+Message-ID: <110962.rc857048275@nixpkgs.nixlore.dev>
+In-Reply-To: <110962.patch.6a444722f916@nixpkgs.nixlore.dev>
+References: <110962@nixpkgs.nixlore.dev> <110962.patch.6a444722f916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110698#issuecomment-1107422359
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110962#discussion_r857048275
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just set up a starbound server. It boils down to a script like this:
-```bash
-#!/usr/bin/env bash
+> diff --git a/pkgs/applications/misc/nb/default.nix b/pkgs/applications/misc/nb/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +      of features. `nb` is flexible.
+> +    '';
+> +    homepage = "https://xwmx.github.io/nb/";
+> +    license = licenses.agpl3Plus;
+> +    maintainers = [ maintainers.toonn ];
+> +    platforms = platforms.all;
+> +  };
+> +}
 
-set -eu
+```suggestion
+{ stdenv
+, lib
+, fetchFromGitHub
+, makeWrapper
+, installShellFiles
+, bash
+, git
+}:
 
-if ! [[ -v STATE_DIRECTORY  &&  -v CREDENTIALS_DIRECTORY ]]; then
-    echo "Error: Runtime dir or credential not set"
-    exit 1
-fi
+stdenv.mkDerivation rec {
+  version = "6.10.2";
+  pname = "nb";
 
-# Update the server to the latest version
-echo "Updating/installing starbound"
+  src = fetchFromGitHub {
+    owner = "xwmx";
+    repo = "nb";
+    rev = version;
+    sha256 = "sha256-n87NT+qzBq8J1n0aT2Di7iBEN9inDWXAb8c7Qd2y0TA=";
+  };
 
-mkdir -p "${STATE_DIRECTORY}/.steamcmd"
-# TODO: verify if steamcmd keeps a history
-steamcmd <<EOF
-force_install_dir $STATE_DIRECTORY
-login tlater $(cat "$CREDENTIALS_DIRECTORY/steam")
-app_update 211820
-quit
-EOF
+  nativeBuildInputs = [ makeWrapper installShellFiles ];
 
-echo "Updating config"
-if [ -f "$1" ]; then
-    mkdir -p ./storage
-    cp "$1" ./storage/starbound_server.config
-fi
+  dontBuild = true;
 
-echo "Running starbound server"
-patchelf --set-interpreter '@interpreter@' ./linux/starbound_server
-# Must be run from the directory that the binary is in (why do game
-# devs do this?)
-cd linux
-./starbound_server
-```
-Hooked up to a service like this:
-```nix
-{
-  pkgs,
-  lib,
-  ...
-}: let
-  inherit (lib) concatStringsSep;
-in {
-  systemd.services.starbound = {
-    description = "Starbound";
-    after = ["network.target"];
+  postPatch = ''
+    patchShebangs ./nb ./bin/bookmark
+  '';
 
-    serviceConfig = {
-      ExecStart = "${pkgs.local.starbound}/bin/launch-starbound ${./configs/starbound.json}";
+  installPhase = ''
+    mkdir -p $out/bin
+    mv nb $out/bin/
+    mv bin/bookmark $out/bin/
+    wrapProgram $out/bin/nb --prefix PATH : "${lib.makeBinPath [
+      bash
+      git
+    ]}"
+    
+    runHook postInstall
+  '';
 
-      Type = "simple";
+  postInstall = ''
+    installShellCompletion etc/nb-completion.{bash,zsh}
+  '';
 
-      # Credential loading for steam auth (if necessary; prefer
-      # anonymous login wherever possible).
-      LoadCredential = "steam:/run/secrets/steam";
+  meta = with lib; {
+    description = "A command line note-taking, bookmarking, archiving, and knowledge base application";
+    longDescription = ''
+      `nb` creates notes in text-based formats like Markdown, Emacs Org mode,
+      and LaTeX, can work with files in any format, can import and export notes
+      to many document formats, and can create private, password-protected
+      encrypted notes and bookmarks. With `nb`, you can write notes using Vim,
+      Emacs, VS Code, Sublime Text, and any other text editor you like. `nb`
+      works in any standard Linux / Unix environment, including macOS and
+      Windows via WSL. Optional dependencies can be installed to enhance
+      functionality, but `nb` works great without them.
 
-      # Security settings
-      DynamicUser = true;
+      `nb` is also a powerful text-based CLI bookmarking system. Page
+      information is automatically downloaded, compiled, and saved into normal
+      Markdown documents made for humans, so bookmarks are easy to edit just
+      like any other note.
 
-      # This is where the StateDirectory ends up
-      WorkingDirectory = "/var/lib/starbound";
-      # Creates /var/lib/starbound (or rather, a symlink there to
-      # /var/lib/private/starbound), and sets it up to be writeable to
-      # by the dynamic user.
-      StateDirectory = "starbound";
+      `nb` uses Git in the background to automatically record changes and sync
+      notebooks with remote repositories. `nb` can also be configured to sync
+      notebooks using a general purpose syncing utility like Dropbox so notes
+      can be edited in other apps on any device.
 
-      # Note some settings below are basically tautologous with
-      # `NoNewPrivileges`, but they all work slightly differently so
-      # add additional layers in case of bugs.
-
-      ## THESE SETTINGS ARE A GOOD IDEA BUT THE STEAM CLIENT IS
-      ## REALLY, REALLY ANNOYING:
-      ##
-      # To guarantee that some settings work (only permits 64-bit syscalls, 32-bit
-      # syscalls can circumvent certain restrictions).
-      #
-      # Obviously, if running a 32 bit game server, change this.
-      # SystemCallArchitectures = "native";
-      # Game servers shouldn't need to create new namespaces ever.
-      #
-      # TODO: Since steam uses namespaces for things *entirely
-      # unrelated* to installing game servers, we need to allow
-      # namespace access. Ideally I'd instead do this in an
-      # ExecStartPre, but alas, this isn't possible because of
-      # https://github.com/systemd/systemd/issues/19604.
-      #
-      # RestrictNamespaces = true;
-
-      # Don't need to let the game server see other user accounts
-      PrivateUsers = true;
-      # *Probably* not harmful for game servers, which probably don't update dynamically
-      ProtectHostname = true;
-      # Yeah, if a game server tries to edit the hardware clock something's fishy
-      ProtectClock = true;
-      # Don't let game servers modify kernel settings, duh
-      ProtectKernelTunables = true;
-      ProtectKernelModules = true;
-      ProtectKernelLogs = true;
-      # Game servers shouldn't use cgroups themselves either
-      ProtectControlGroups = true;
-      # Most game servers will never need other socket types
-      RestrictAddressFamilies = ["AF_UNIX AF_INET AF_INET6"];
-      # Also a no-brainer, no game server should ever need this
-      LockPersonality = true;
-      # Some game servers will probably try to set this, but they
-      # don't need it. It's only required for audio processing and
-      # such, which the server end doesn't need to do.
-      RestrictRealtime = true;
-      # Don't allow a variety of syscalls that gameservers have no
-      # business using anyway
-      SystemCallFilter =
-        "~"
-        + (concatStringsSep " " [
-          "@clock"
-          "@cpu-emulation"
-          "@debug"
-          "@keyring"
-          "@memlock"
-          "@module"
-          # "@mount"  TODO: Consider adding when steamcmd is run in ExecStartPre
-          "@obsolete"
-          "@raw-io"
-          "@reboot"
-          "@resources"
-          "@setuid"
-          "@swap"
-        ]);
-      # Normally only "read-only", but steamcmd will puke if there is
-      # no home directory to write to (though the nix package will
-      # implicitly symlink to the path that we set in its override, so
-      # no actual files are created, besides a symlink).
-      ProtectHome = "tmpfs";
-
-      # Implied by DynamicUser anyway, but it doesn't hurt to add
-      # these explicitly, at least for reference.
-      RemoveIPC = true;
-      PrivateTmp = true;
-      PrivateDevices = true;
-      NoNewPrivileges = true;
-      RestrictSUIDSGID = true;
-      ProtectSystem = "strict";
-      # ProtectHome = "read-only"; # See further up
-    };
+      `nb` is designed to be portable, future-focused, and vendor independent,
+      providing a full-featured and intuitive experience within a highly
+      composable user-centric text interface. The entire program is a single
+      well-tested shell script that can be installed, copied, or curled almost
+      anywhere and just work, using progressive enhancement for various
+      experience improvements in more capable environments. `nb` works great
+      whether you have one notebook with just a few notes or dozens of
+      notebooks containing thousands of notes, bookmarks, and other items. `nb`
+      makes it easy to incorporate other tools, writing apps, and workflows.
+      `nb` can be used a little, a lot, once in a while, or for just a subset
+      of features. `nb` is flexible.
+    '';
+    homepage = "https://xwmx.github.io/nb/";
+    license = licenses.agpl3Plus;
+    maintainers = with maintainers; [ toonn ];
+    platforms = platforms.all;
   };
 }
 ```
-The steamcmd restrictions are a bit annoying, I'm unhappy with giving game servers any permissions whatsoever, let alone enough to access namespaces. I might sit down and figure out a way to run steamcmd as a separate set of systemd services that download the servers periodically instead, so that the game servers can have absolute minimal permissions, while giving steamcmd as little as possible too. Maybe I'll build some generic modules out of this, and package it all up in a flake.
