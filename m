@@ -1,71 +1,46 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linkFarm: allow entries to be an attrset
-Date: Sun, 24 Apr 2022 04:05:26 +0000
-Message-ID: <170048.patch.a93aed5bab97@nixpkgs.nixlore.dev>
-In-Reply-To: <170048@nixpkgs.nixlore.dev>
-References: <170048@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gnome.gnome-maps:_42.0_=E2=86=92_42.1?=
+Date: Sun, 24 Apr 2022 04:07:17 +0000
+Message-ID: <170049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170048/commits/a93aed5bab972d3b5201d6067ecec998d8d62eaa
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170049
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/trivial-builders.nix | 32 +++++++++++++++++--------
- 1 file changed, 22 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index 31313a30fa13..bd74ff7bb532 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -458,8 +458,11 @@ rec {
-    *
-    * This creates a simple derivation with symlinks to all inputs.
-    *
--   * entries is a list of attribute sets like
--   * { name = "name" ; path = "/nix/store/..."; }
-+   * entries can be a list of attribute sets like
-+   * [ { name = "name" ; path = "/nix/store/..."; } ]
-+   *
-+   * or an attribute set name -> path like:
-+   * { name = "/nix/store/..."; other = "/nix/store/..."; }
-    *
-    * Example:
-    *
-@@ -475,17 +478,26 @@ rec {
-    *
-    * See the note on symlinkJoin for the difference between linkFarm and symlinkJoin.
-    */
--   linkFarm = name: entries: runCommand name {
--     preferLocalBuild = true;
--     allowSubstitutes = false;
--     passthru = lib.listToAttrs (map (x: lib.nameValuePair x.name x.path) entries);
-+  linkFarm = name: entries:
-+  let
-+    entries' =
-+      if (lib.isAttrs entries) then entries
-+      else if (lib.isList entries) then lib.listToAttrs (map (x: lib.nameValuePair x.name x.path) entries)
-+      else throw "linkFarm entries must be either attrs or a list!";
-+
-+    linkCommands = lib.mapAttrsToList (name: path: ''
-+      mkdir -p "$(dirname ${lib.escapeShellArg "${name}"})"
-+      ln -s ${lib.escapeShellArg "${path}"} ${lib.escapeShellArg "${name}"}
-+    '') entries';
-+  in
-+  runCommand name {
-+    preferLocalBuild = true;
-+    allowSubstitutes = false;
-+    passthru.entries = entries';
-    } ''
-     mkdir -p $out
-     cd $out
--    ${lib.concatMapStrings (x: ''
--      mkdir -p "$(dirname ${lib.escapeShellArg x.name})"
--      ln -s ${lib.escapeShellArg "${x.path}"} ${lib.escapeShellArg x.name}
--    '') entries}
-+    ${lib.concatStrings linkCommands}
-   '';
- 
-   /*
+###### Description of changes
+
+https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/v42.0...v42.1
+
+ - Update GWeather dependency to version 4
+ - Update the Resrobot public transit plugin to use the v2.1 API
+ - Don't optimize away keep left/right instructions for turn-by-turn routes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170049
+base-commit: 7b782b4da3fb12102e72e0e92ae00dd008967aa5
