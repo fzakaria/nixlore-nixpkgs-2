@@ -1,15 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: many python builds failing due to DeprecationWarning
-Date: Sun, 24 Apr 2022 10:58:29 +0000
-Message-ID: <170080.c1107816531@nixpkgs.nixlore.dev>
-In-Reply-To: <170080@nixpkgs.nixlore.dev>
-References: <170080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-30 -> 7.1.0-31
+Date: Sun, 24 Apr 2022 11:14:25 +0000
+Message-ID: <170082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170080#issuecomment-1107816531
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170082
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This recently broke flax (https://github.com/NixOS/nixpkgs/issues/169504). What changed caused this?
+Bot-based backport to `release-21.11`, triggered by a label in #170004.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170082
+base-commit: ada85b7a7021012962a562a14ac525b0c771e335
