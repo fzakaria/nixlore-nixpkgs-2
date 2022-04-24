@@ -1,42 +1,33 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "Daniel Thwaites" <danthwaites30@btinternet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/strings: call toString within hasInfix
-Date: Sun, 24 Apr 2022 12:58:35 +0000
-Message-ID: <170090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/strings: convert to string within hasInfix
+Date: Sun, 24 Apr 2022 12:58:36 +0000
+Message-ID: <170090.patch.e888c2133fb7@nixpkgs.nixlore.dev>
+In-Reply-To: <170090@nixpkgs.nixlore.dev>
+References: <170090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170090/commits/e888c2133fb703d0161a6d7fb45f899289cb9729
 X-GitHub-Login: danth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This change should fix [this issue](https://github.com/NixOS/nixpkgs/pull/168175#issuecomment-1107830574), and any similar problems which may arise.
-It also allows `hasInfix` to be used over derivations as was previously possible.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This should fix the issue mentioned here:
+https://github.com/NixOS/nixpkgs/pull/168175#issuecomment-1107830574
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170090
-base-commit: b27e64c703ab5e53498e43ee1e34c61212b01e50
+ lib/strings.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/strings.nix b/lib/strings.nix
+index d3ef748fb71e..328f64cf1b61 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -254,7 +254,7 @@ rec {
+       => false
+   */
+   hasInfix = infix: content:
+-    builtins.match ".*${escapeRegex infix}.*" content != null;
++    builtins.match ".*${escapeRegex infix}.*" "${content}" != null;
+ 
+   /* Convert a string to a list of characters (i.e. singleton strings).
+      This allows you to, e.g., map a function over each character.  However,
