@@ -1,19 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump pocketsphinx/sphinxbase
-Date: Sun, 24 Apr 2022 19:10:26 +0000
-Message-ID: <169609.c1107900090@nixpkgs.nixlore.dev>
-In-Reply-To: <169609@nixpkgs.nixlore.dev>
-References: <169609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandoc: don't use remove-references-to with haskellPackages.HTTP
+Date: Sun, 24 Apr 2022 19:17:21 +0000
+Message-ID: <169705.c1107901333@nixpkgs.nixlore.dev>
+In-Reply-To: <169705@nixpkgs.nixlore.dev>
+References: <169705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169609#issuecomment-1107900090
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169705#issuecomment-1107901333
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't be opposed to removing it altogether. Only parlatype seems to depend on this, and parlatype is unmaintained in nixpkgs as well (the only bumps I've seen are from r-ryantm and the original submitter @melchips never left any review comments on bumps). (Parlatype is still working though, I tested it with this PR)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-There's also a haskell package (cut-the-crap) depending on this, but it's marked broken...
-
-So I think it may be better to remove these packages.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/824
