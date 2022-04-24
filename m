@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-30 -> 7.1.0-31
-Date: Sun, 24 Apr 2022 11:14:25 +0000
-Message-ID: <170082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: 7.1.0-30 -> 7.1.0-31
+Date: Sun, 24 Apr 2022 11:14:26 +0000
+Message-ID: <170082.patch.f339e10146b9@nixpkgs.nixlore.dev>
+In-Reply-To: <170082@nixpkgs.nixlore.dev>
+References: <170082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170082/commits/f339e10146b96551f31bb0cf3bd730cf63c4839d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #170004.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 006e2faea5879acd796133bdb1dd245546b6efa1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170082
-base-commit: ada85b7a7021012962a562a14ac525b0c771e335
+ pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index c0b8f1e903ce..56636dabc53b 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
+@@ -18,13 +18,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "imagemagick";
+-  version = "7.1.0-30";
++  version = "7.1.0-31";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     rev = version;
+-    hash = "sha256-FfZJfjuQmYvYuOi18cZdr3Nam98/j+ZTGRwsd1sslsY=";
++    hash = "sha256-Pf+x3TnmvKTCDL3dGLyAr6JUl5E3BRi/XW/dkuCr2YA=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
