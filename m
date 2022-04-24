@@ -1,15 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_yabridge,_yabridgectl:_3.8.0_=E2=86=92_3.8.1?=
-Date: Sun, 24 Apr 2022 02:36:28 +0000
-Message-ID: <170006.merged.1650767788@nixpkgs.nixlore.dev>
-In-Reply-To: <170006@nixpkgs.nixlore.dev>
-References: <170006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] kde/gear: 21.12.3 -> 22.04.0
+Date: Sun, 24 Apr 2022 02:47:14 +0000
+Message-ID: <169600.rc857057325@nixpkgs.nixlore.dev>
+In-Reply-To: <169600.patch.69b03815604f@nixpkgs.nixlore.dev>
+References: <169600@nixpkgs.nixlore.dev> <169600.patch.69b03815604f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170006
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169600#discussion_r857057325
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1844e4c5ff4bcd955643bb2a316666ffd0a7dca.
+> diff --git a/pkgs/applications/kde/falkon.nix b/pkgs/applications/kde/falkon.nix
+> @@ -27,21 +19,14 @@ mkDerivation rec {
+> [...]
+> -    cmake
+> -    extra-cmake-modules
+> -    pkg-config
+> -    qmake
+> -    qttools
+> -    wrapQtAppsHook
+> -  ];
+> +  nativeBuildInputs = [ cmake extra-cmake-modules pkg-config qttools wrapQtAppsHook ];
+
+Nitpick: I think you should keep it as separate lines since changing the format makes it harder to see what you changed. Keeping it as separate lines or keeping it as a single line (if it was already like that) makes the diff easy to read on github.
