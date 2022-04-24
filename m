@@ -1,15 +1,19 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scryer-prolog: v0.8.127 -> v0.9.0
-Date: Sun, 24 Apr 2022 10:36:32 +0000
-Message-ID: <164153.merged.1650796592@nixpkgs.nixlore.dev>
-In-Reply-To: <164153@nixpkgs.nixlore.dev>
-References: <164153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signify: 30 -> 31
+Date: Sun, 24 Apr 2022 11:12:56 +0000
+Message-ID: <164142.c1107818947@nixpkgs.nixlore.dev>
+In-Reply-To: <164142@nixpkgs.nixlore.dev>
+References: <164142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164142#issuecomment-1107818947
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81e716daedf7fb3a9c296a2439db293289b3aab9.
+Result of `nixpkgs-review pr 164142` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signify
