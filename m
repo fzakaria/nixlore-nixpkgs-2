@@ -1,24 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.zwave-js-server-python: 0.35.3 -> 0.36.0
-Date: Sun, 24 Apr 2022 12:38:48 +0000
-Message-ID: <170084.c1107833270@nixpkgs.nixlore.dev>
-In-Reply-To: <170084@nixpkgs.nixlore.dev>
-References: <170084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [21.11] vim: 8.2.4186 -> 8.2.4816
+Date: Sun, 24 Apr 2022 12:39:05 +0000
+Message-ID: <170086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170084#issuecomment-1107833270
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170086
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170084` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  1 package failed to build:
+Fix #166703 and #168689.
 
-- home-assistant-component-tests.zwave_js
+###### Things done
 
-  2 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.zwave-js-server-python
-- python39Packages.zwave-js-server-python
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170086
+base-commit: 3139fc6e354fb4f06175f969afb628a9db8b174e
