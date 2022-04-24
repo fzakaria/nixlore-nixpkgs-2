@@ -1,15 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] retroarch: 1.10.2 -> 1.10.3; libretro: unstable-2022-04-08 -> unstable-2022-04-21
-Date: Sun, 24 Apr 2022 09:10:22 +0000
-Message-ID: <169619.merged.1650791422@nixpkgs.nixlore.dev>
-In-Reply-To: <169619@nixpkgs.nixlore.dev>
-References: <169619@nixpkgs.nixlore.dev>
+Subject: Re: libretro dosbox fails to build on unstable
+Date: Sun, 24 Apr 2022 09:10:51 +0000
+Message-ID: <170024.c1107798543@nixpkgs.nixlore.dev>
+In-Reply-To: <170024@nixpkgs.nixlore.dev>
+References: <170024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170024#issuecomment-1107798543
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a3bee902bbe11c8ecf3fbaa6356396c9d6cadea.
+With https://github.com/NixOS/nixpkgs/pull/169619 merged, this should be fixed.
