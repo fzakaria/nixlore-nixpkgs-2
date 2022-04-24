@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-check: 1.2.0 -> 1.3.4
-Date: Sun, 24 Apr 2022 22:50:51 +0000
-Message-ID: <169799.rc857188431@nixpkgs.nixlore.dev>
-In-Reply-To: <169799.rc857049971@nixpkgs.nixlore.dev>
-References: <169799@nixpkgs.nixlore.dev> <169799.rc857049971@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot: nixos-rebuild switch fails with non-zero exit status
+Date: Sun, 24 Apr 2022 23:18:40 +0000
+Message-ID: <169693.c1107937481@nixpkgs.nixlore.dev>
+In-Reply-To: <169693@nixpkgs.nixlore.dev>
+References: <169693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169799#discussion_r857188431
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169693#issuecomment-1107937481
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hydra-check/default.nix b/pkgs/development/python-modules/hydra-check/default.nix
-> @@ -2,46 +2,39 @@
-> [...]
-> -    sha256 = "EegoQ8qTrFGFYbCDsbAOE4Afg9haLjYdC0Cux/yvSk8=";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-voSbpOPJUPjwzdMLVt2TC/FIi6LKk01PLd/GczOAUR8=";
->    };
->  
-> +  nativeBuildInputs = [ poetry-core ];
->    propagatedBuildInputs = [
-> -    docopt
-
-Turns out I had some old overlay which I forgot about... Sorry about the noise.
+Yes, if you installed the bad version of the bootloader, even after you've gotten a nixpkgs with the issue fixed, you'll have to either remove those files or add the flag to replace them once to get a set with the right identifiers installed. Further updates will work properly though.
