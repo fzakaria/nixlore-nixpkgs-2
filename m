@@ -1,15 +1,22 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [21.11] minio: 2021-10-27T16-29-42Z -> 2022-01-08T03-11-54Z
-Date: Sun, 24 Apr 2022 11:38:53 +0000
-Message-ID: <170022.merged.1650800333@nixpkgs.nixlore.dev>
-In-Reply-To: <170022@nixpkgs.nixlore.dev>
-References: <170022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] kde/gear: 21.12.3 -> 22.04.0
+Date: Sun, 24 Apr 2022 12:01:52 +0000
+Message-ID: <169600.rc857115603@nixpkgs.nixlore.dev>
+In-Reply-To: <169600.rc857056290@nixpkgs.nixlore.dev>
+References: <169600@nixpkgs.nixlore.dev> <169600.rc857056290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170022
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169600#discussion_r857115603
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 7dc0826bf6e2810ad98b75174833e36f023c7b29.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -590,6 +591,7 @@ mapAliases ({
+>    k3d = throw "k3d has been removed because it was broken and has seen no release since 2016"; # Added 2022-01-04
+>    k9copy = throw "k9copy has been removed from nixpkgs, as there is no upstream activity"; # Added 2020-11-06
+>    kafkacat = kcat; # Added 2021-10-07
+> +  kalendar = libsForQt5.kdeGear.kalendar; # Added 2022-04-21
+
+Also for `skanpage`.
