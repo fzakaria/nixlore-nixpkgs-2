@@ -1,92 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "armeenm" <armeenm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lapce: fix build on darwin
-Date: Sun, 24 Apr 2022 21:01:35 +0000
-Message-ID: <170139.patch.55c3e3b030b7@nixpkgs.nixlore.dev>
-In-Reply-To: <170139@nixpkgs.nixlore.dev>
-References: <170139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xtreemfs: switch to python3
+Date: Sun, 24 Apr 2022 21:06:02 +0000
+Message-ID: <170140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170139/commits/55c3e3b030b7628ce1b9cb7593f50bbe0cc78292
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170140
+X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/lapce/default.nix | 22 +++++++++++++++++++--
- pkgs/top-level/all-packages.nix             |  5 ++++-
- 2 files changed, 24 insertions(+), 3 deletions(-)
+###### Description of changes
+AFAICT python is only needed during the build process and this builds fine. I don't have the means to properly test things, though.
 
-diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
-index 2da2a1f46773..d13b4c05302d 100644
---- a/pkgs/applications/editors/lapce/default.nix
-+++ b/pkgs/applications/editors/lapce/default.nix
-@@ -17,6 +17,13 @@
- , vulkan-loader
- , copyDesktopItems
- , makeDesktopItem
-+, openssl
-+, libobjc
-+, Security
-+, CoreServices
-+, ApplicationServices
-+, Carbon
-+, AppKit
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -40,7 +47,12 @@ rustPlatform.buildRustPackage rec {
-     copyDesktopItems
-   ];
- 
-+  # Get openssl-sys to use pkg-config
-+  OPENSSL_NO_VENDOR = 1;
-+
-   buildInputs = [
-+    openssl
-+  ] ++ lib.optionals stdenv.isLinux [
-     freetype
-     fontconfig
-     libxkbcommon
-@@ -50,10 +62,17 @@ rustPlatform.buildRustPackage rec {
-     libXrandr
-     libXi
-     vulkan-loader
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    libobjc
-+    Security
-+    CoreServices
-+    ApplicationServices
-+    Carbon
-+    AppKit
-   ];
- 
-   # Add missing vulkan dependency to rpath
--  preFixup = ''
-+  preFixup = lib.optionalString stdenv.isLinux ''
-     patchelf --add-needed ${vulkan-loader}/lib/libvulkan.so.1 $out/bin/lapce
-   '';
- 
-@@ -76,6 +95,5 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/lapce/lapce";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ elliot ];
--    broken = stdenv.isDarwin;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fa47a38e3918..609a42d05837 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3739,7 +3739,10 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
--  lapce = callPackage ../applications/editors/lapce { };
-+  lapce = callPackage ../applications/editors/lapce {
-+    inherit (darwin) libobjc;
-+    inherit (darwin.apple_sdk.frameworks) Security CoreServices ApplicationServices Carbon AppKit;
-+  };
- 
-   lcdproc = callPackage ../servers/monitoring/lcdproc { };
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170140
+base-commit: 80c94d2204d3617b9d098a439ed3c5179e311d9b
