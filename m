@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] retroarch: 1.10.2 -> 1.10.3; libretro: unstable-2022-04-08 -> unstable-2022-04-21
-Date: Sun, 24 Apr 2022 00:31:31 +0000
-Message-ID: <169619.r951136744@nixpkgs.nixlore.dev>
-In-Reply-To: <169619@nixpkgs.nixlore.dev>
-References: <169619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.qiskit-ibmq-provider: 0.19.0 -> 0.19.1
+Date: Sun, 24 Apr 2022 00:33:03 +0000
+Message-ID: <169773.r951136802@nixpkgs.nixlore.dev>
+In-Reply-To: <169773@nixpkgs.nixlore.dev>
+References: <169773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169619#pullrequestreview-951136744
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169773#pullrequestreview-951136802
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM :+1:
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Diff LGTM.
