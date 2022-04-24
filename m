@@ -1,13 +1,13 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] GCC11 Fixes
-Date: Sun, 24 Apr 2022 02:56:48 +0000
-Message-ID: <169978.rc857058018@nixpkgs.nixlore.dev>
+Date: Sun, 24 Apr 2022 03:08:25 +0000
+Message-ID: <169978.rc857058889@nixpkgs.nixlore.dev>
 In-Reply-To: <169978.rc857057675@nixpkgs.nixlore.dev>
 References: <169978@nixpkgs.nixlore.dev> <169978.rc857057675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169978#discussion_r857058018
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169978#discussion_r857058889
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchzip {
 > +    url = "https://sourceforge.net/code-snapshots/hg/e/en/enblend/code/enblend-code-0f423c72e51872698fe2985ca3bd453961ffe4e0.zip";
 
-¿Could you retry now?
+Yeah I went to investigate and ended up at https://sourceforge.net/p/enblend/code/ci/default/tarball, which linked to the same URL.
+
+It seems to work now... hopefully just some temporary stupidity from SF.
