@@ -1,26 +1,31 @@
-From: "hamburger1984" <hamburger1984@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] kde/gear: 21.12.3 -> 22.04.0
-Date: Sun, 24 Apr 2022 13:34:08 +0000
-Message-ID: <169600.rc857127444@nixpkgs.nixlore.dev>
-In-Reply-To: <169600.patch.69b03815604f@nixpkgs.nixlore.dev>
-References: <169600@nixpkgs.nixlore.dev> <169600.patch.69b03815604f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pngtools: init at unstable-2022-03-14
+Date: Sun, 24 Apr 2022 13:44:38 +0000
+Message-ID: <169875.rc857128883@nixpkgs.nixlore.dev>
+In-Reply-To: <169875.patch.268c17298a23@nixpkgs.nixlore.dev>
+References: <169875@nixpkgs.nixlore.dev> <169875.patch.268c17298a23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169600#discussion_r857127444
-X-GitHub-Login: hamburger1984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169875#discussion_r857128883
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/falkon.nix b/pkgs/applications/kde/falkon.nix
-> @@ -1,21 +1,13 @@
->  { stdenv, mkDerivation, lib, fetchFromGitHub, fetchpatch
-> -, cmake, extra-cmake-modules, pkg-config, qmake
-> +, cmake, extra-cmake-modules, pkg-config
->  , libpthreadstubs, libxcb, libXdmcp
->  , qtsvg, qttools, qtwebengine, qtx11extras
->  , qtwayland, wrapQtAppsHook
-> -, kwallet
-> +, kwallet, kpurpose, karchive, kio, pyside2, shiboken2
+> diff --git a/pkgs/tools/graphics/pngtools/default.nix b/pkgs/tools/graphics/pngtools/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  buildInputs = [ libpng12 ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/mikalstill/pngtools";
+> +    description = "PNG manipulation tools";
+> +    maintainers = with maintainers; [ zendo ];
+> +    license = licenses.gpl2Only;
 
-I'm unable to build with pyside2 and shiboken2 in here.
+```suggestion
+    license = licenses.gpl2Only;
+    platforms = platforms.all;
+```
+Besides that, LGTM.
