@@ -1,46 +1,36 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] ocaml-lsp update
-Date: Sun, 24 Apr 2022 21:14:21 +0000
-Message-ID: <170142@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] ocamlPackages.ocamlformat-rpc-lib: 0.19.0 -> 0.21.0
+Date: Sun, 24 Apr 2022 21:14:22 +0000
+Message-ID: <170142.patch.7398520e8d3d@nixpkgs.nixlore.dev>
+In-Reply-To: <170142@nixpkgs.nixlore.dev>
+References: <170142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170142/commits/7398520e8d3d544f77f656463488f66d5ef3b4b7
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-tested as:
-`nix build -f. ocaml-ng.ocamlPackages_4_{06,07,08,09,10,11,12,13}.ocaml-lsp --keep-going`
-
-and on a real project with ocaml 4.08, 12, and 13
-
-4.14 ppxlib does not build so untested.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170142
-base-commit: 69d1acda00eddcfe51292f69ffea231925c5f66e
+ .../development/ocaml-modules/ocamlformat-rpc-lib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocamlformat-rpc-lib/default.nix b/pkgs/development/ocaml-modules/ocamlformat-rpc-lib/default.nix
+index 9a1d26f21f0c..95046e670adc 100644
+--- a/pkgs/development/ocaml-modules/ocamlformat-rpc-lib/default.nix
++++ b/pkgs/development/ocaml-modules/ocamlformat-rpc-lib/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildDunePackage rec {
+   pname = "ocamlformat-rpc-lib";
+-  version = "0.19.0";
++  version = "0.21.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml-ppx/ocamlformat/releases/download/${version}/ocamlformat-${version}.tbz";
+-    sha256 = "sha256-YvxGqujwpKM85/jXcm1xCb/2Fepvy1DRSC8h0g7lD0Y=";
++    sha256 = "sha256-KhgX9rxYH/DM6fCqloe4l7AnJuKrdXSe6Y1XY3BXMy0=";
+   };
+ 
+   minimumOCamlVersion = "4.08";
