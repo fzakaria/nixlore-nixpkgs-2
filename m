@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml: 3.11.0 -> 4.0.0
-Date: Sun, 24 Apr 2022 14:39:08 +0000
-Message-ID: <167874.r951214524@nixpkgs.nixlore.dev>
-In-Reply-To: <167874@nixpkgs.nixlore.dev>
-References: <167874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] resholve: 0.6.9 -> 0.8.0 + API reorganization
+Date: Sun, 24 Apr 2022 21:25:50 +0000
+Message-ID: <167905.c1107921516@nixpkgs.nixlore.dev>
+In-Reply-To: <167905@nixpkgs.nixlore.dev>
+References: <167905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167874#pullrequestreview-951214524
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167905#issuecomment-1107921516
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@tejing noticed your new public uses of resholveScript and resholveScriptBin today; just wanted to make sure this rename doesn't surprise you later :)
 
-This PR is SPAM.
+See post above for replacements.
