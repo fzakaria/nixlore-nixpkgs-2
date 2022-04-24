@@ -1,27 +1,29 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.sensei: mark unbroken, override
-Date: Sun, 24 Apr 2022 01:43:08 +0000
-Message-ID: <170027.rc857052813@nixpkgs.nixlore.dev>
-In-Reply-To: <170027.patch.5724dddf1745@nixpkgs.nixlore.dev>
-References: <170027@nixpkgs.nixlore.dev> <170027.patch.5724dddf1745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
+Date: Sun, 24 Apr 2022 01:44:48 +0000
+Message-ID: <170025.rc857052886@nixpkgs.nixlore.dev>
+In-Reply-To: <170025.rc857050982@nixpkgs.nixlore.dev>
+References: <170025@nixpkgs.nixlore.dev> <170025.rc857050982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170027#discussion_r857052813
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025#discussion_r857052886
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -851,6 +851,27 @@ self: super: {
+> diff --git a/pkgs/applications/version-management/redmine/gemset.nix b/pkgs/applications/version-management/redmine/gemset.nix
+> @@ -405,12 +395,12 @@
 > [...]
-> +    };
-> +    hspec-meta = self.hspec-meta_2_9_3;
-> +    hspec-wai = self.hspec-wai.override {
-> +      inherit hspec hspec-core;
-> +    };
-> +  in overrideCabal (drv: {
-> +    testHaskellDepends = drv.testHaskellDepends or [] ++ [ hspec-meta ];
-> +    executableSystemDepends = drv.executableSystemDepends or [] ++ [ pkgs.git ];
+>    nokogiri = {
+> -    dependencies = ["mini_portile2" "racc"];
+> +    dependencies = ["racc"];
+>      groups = ["default" "test"];
+>      platforms = [];
+>      source = {
+>        remotes = ["https://rubygems.org"];
+> -      sha256 = "1vrn31385ix5k9b0yalnlzv360isv6dincbcvi8psllnwz4sjxj9";
 
-I think this should probably be `testSystemDepends`, since `git` is needed when running tests, right?  (If `git` also needs to be available at runtime, then you'll likely need something like `wrapProgram`.  Or just rely on users having `git` in their `PATH`.)
+I think I found the issue... For some reason, bundix doesn't update the version string of nokogiri. It's still 1.11.7.
+
+So I guess the hash is correct, but the version string is wrong causing Nix to download the wrong file.
