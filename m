@@ -1,40 +1,27 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapper: remove python2 as build dependency
-Date: Sun, 24 Apr 2022 21:53:34 +0000
-Message-ID: <170148.patch.72818f956387@nixpkgs.nixlore.dev>
-In-Reply-To: <170148@nixpkgs.nixlore.dev>
-References: <170148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] segyio: init at 1.9.9
+Date: Sun, 24 Apr 2022 22:03:20 +0000
+Message-ID: <170113.rc857184438@nixpkgs.nixlore.dev>
+In-Reply-To: <170113.rc857156062@nixpkgs.nixlore.dev>
+References: <170113@nixpkgs.nixlore.dev> <170113.rc857156062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170148/commits/72818f956387304cae4b85b6367e565b814cde97
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170113#discussion_r857184438
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/snapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/segyio/default.nix b/pkgs/development/python-modules/segyio/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    sha256 = "sha256-L3u5BHS5tARS2aIiQbumADkuzw1Aw4Yuav8H8tRNYNg=";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ninja python ];
+> +  buildInputs = [ scikit-build ];
+> +
+> +  doCheck = true;
+> +  checkInputs = [ pytest numpy ];
 
-diff --git a/pkgs/tools/misc/snapper/default.nix b/pkgs/tools/misc/snapper/default.nix
-index 72e239229b3f..e14d3732d76c 100644
---- a/pkgs/tools/misc/snapper/default.nix
-+++ b/pkgs/tools/misc/snapper/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub
- , autoreconfHook, pkg-config, docbook_xsl, libxslt, docbook_xml_dtd_45
- , acl, attr, boost, btrfs-progs, dbus, diffutils, e2fsprogs, libxml2
--, lvm2, pam, python2, util-linux, json_c, nixosTests
-+, lvm2, pam, util-linux, json_c, nixosTests
- , ncurses }:
- 
- stdenv.mkDerivation rec {
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   ];
-   buildInputs = [
-     acl attr boost btrfs-progs dbus diffutils e2fsprogs libxml2
--    lvm2 pam python2 util-linux json_c ncurses
-+    lvm2 pam util-linux json_c ncurses
-   ];
- 
-   passthru.tests.snapper = nixosTests.snapper;
+Please add a comment with that information.
