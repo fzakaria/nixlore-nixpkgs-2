@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 113: radare2-5.6.4: 3 advisories [7.5]
-Date: Sun, 24 Apr 2022 19:11:43 +0000
-Message-ID: <168686.closed.1650827503@nixpkgs.nixlore.dev>
-In-Reply-To: <168686@nixpkgs.nixlore.dev>
-References: <168686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages.nix: add stdenvBootstrapTools to top-level.nix
+Date: Sun, 24 Apr 2022 19:32:19 +0000
+Message-ID: <168650.c1107904085@nixpkgs.nixlore.dev>
+In-Reply-To: <168650@nixpkgs.nixlore.dev>
+References: <168650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168686
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168650#issuecomment-1107904085
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ah, I see.  Rebuilding the stdenvs is relatively expensive, but I expect it wouldn't happen often, except on changes that already rebuild very many packages anyway.
