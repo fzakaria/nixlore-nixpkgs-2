@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitleaks: 8.8.1 -> 8.8.2
-Date: Sun, 24 Apr 2022 20:55:44 +0000
-Message-ID: <170137.c1107916753@nixpkgs.nixlore.dev>
-In-Reply-To: <170137@nixpkgs.nixlore.dev>
-References: <170137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pebble: 2.3.1 -> 2.4.0
+Date: Sun, 24 Apr 2022 20:55:51 +0000
+Message-ID: <170138.r951248271@nixpkgs.nixlore.dev>
+In-Reply-To: <170138@nixpkgs.nixlore.dev>
+References: <170138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170137#issuecomment-1107916753
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170138#pullrequestreview-951248271
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170137` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Diff LGTM.
 
-- gitleaks
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
