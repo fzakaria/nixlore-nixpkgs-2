@@ -1,60 +1,39 @@
-From: "Daniel Thwaites" <danthwaites30@btinternet.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/tests: add tests for hasInfix
-Date: Sun, 24 Apr 2022 12:58:37 +0000
-Message-ID: <170090.patch.7b5be1a0f8e8@nixpkgs.nixlore.dev>
-In-Reply-To: <170090@nixpkgs.nixlore.dev>
-References: <170090@nixpkgs.nixlore.dev>
+Subject: krita 5.0.2: fails to build
+Date: Sun, 24 Apr 2022 12:58:55 +0000
+Message-ID: <170091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170090/commits/7b5be1a0f8e8b0298dd71d78ec01de704d151f3b
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170091
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
----
- lib/tests/misc.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+### Describe the bug
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index c5d1d431677a..a0be581d37fb 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -271,6 +271,36 @@ runTests {
-     '';
-   };
- 
-+  testHasInfixFalse = {
-+    expr = hasInfix "c" "abde";
-+    expected = false;
-+  };
-+
-+  testHasInfixTrue = {
-+    expr = hasInfix "c" "abcde";
-+    expected = true;
-+  };
-+
-+  testHasInfixDerivation = {
-+    expr = hasInfix "hello" (import ../.. { system = "x86_64-linux"; }).hello;
-+    expected = true;
-+  };
-+
-+  testHasInfixPath = {
-+    expr = hasInfix "tests" ./.;
-+    expected = true;
-+  };
-+
-+  testHasInfixPathStoreDir = {
-+    expr = hasInfix builtins.storeDir ./.;
-+    expected = true;
-+  };
-+
-+  testHasInfixToString = {
-+    expr = hasInfix "a" { __toString = _: "a"; };
-+    expected = true;
-+  };
-+
- # LISTS
- 
-   testFilter = {
+Krita fails to build with the following error
+
+```
+/build/krita-5.0.2/plugins/impex/raw/3rdparty/libkdcraw/src/kdcraw.cpp: In member function 'bool KDcrawIface::KDcraw::extractRAWData(const QString&, QByteArray&, KDcrawIface::DcrawInfoContainer&, unsigned int)'
+:
+/build/krita-5.0.2/plugins/impex/raw/3rdparty/libkdcraw/src/kdcraw.cpp:386:24: error: 'struct libraw_output_params_t' has no member named 'shot_select'
+  386 |     raw.imgdata.params.shot_select = shotSelect;
+      |                        ^~~~~~~~~~~
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+Build `/nix/store/phqfm6gn6k7ql57i27ypmnvdxmz21q03-krita-5.0.2.drv`
+
+### Expected behavior
+
+Krita should build.
+
+### Metadata
+
+nixpkgs @ c157bf1222949b63073821678cbef211d9b6129f
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170091
