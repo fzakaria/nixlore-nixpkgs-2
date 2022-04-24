@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.openssh: fix build
-Date: Sun, 24 Apr 2022 10:34:55 +0000
-Message-ID: <169795.c1107813017@nixpkgs.nixlore.dev>
-In-Reply-To: <169795@nixpkgs.nixlore.dev>
-References: <169795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Python fixes
+Date: Sun, 24 Apr 2022 10:36:47 +0000
+Message-ID: <169681.c1107813292@nixpkgs.nixlore.dev>
+In-Reply-To: <169681@nixpkgs.nixlore.dev>
+References: <169681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169795#issuecomment-1107813017
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169681#issuecomment-1107813292
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Great first PR.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgss-current-development-workflow-is-not-sustainable/18741/50
