@@ -1,40 +1,43 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gay: fix build
-Date: Sun, 24 Apr 2022 08:11:36 +0000
-Message-ID: <170062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gay: fix build
+Date: Sun, 24 Apr 2022 08:11:37 +0000
+Message-ID: <170062.patch.c083780b326a@nixpkgs.nixlore.dev>
+In-Reply-To: <170062@nixpkgs.nixlore.dev>
+References: <170062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170062/commits/c083780b326ada46cd8a6d6e6d97e353409c8463
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix hydra failure https://hydra.nixos.org/build/174026296
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170062
-base-commit: 550162327f99a99e928739ca4d61a741b17653a2
+ pkgs/tools/misc/gay/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/misc/gay/default.nix b/pkgs/tools/misc/gay/default.nix
+index 799473a4b9f2..471ac86afcb7 100644
+--- a/pkgs/tools/misc/gay/default.nix
++++ b/pkgs/tools/misc/gay/default.nix
+@@ -1,16 +1,12 @@
+-{ lib, python3Packages, fetchFromGitHub }:
++{ lib, python3Packages }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "gay";
+   version = "1.2.8";
+ 
+-  src = fetchFromGitHub {
+-    owner = "ms-jpq";
+-    repo = "gay";
+-    # The repo doesn't have any tags
+-    # This references version 1.2.8
+-    rev = "1e3e96815c68214533a925c86a52b0acf832a359";
+-    sha256 = "sha256-vouEFybcz27bcw/CpAGjFY8NYWQC+V0IE7h1a8XufZ0=";
++  src = python3Packages.fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-/4IHqAoJthKvNyKqUgnGOQkgbC0aBEZ+x6dmKWUHXh0=";
+   };
+ 
+   meta = with lib; {
