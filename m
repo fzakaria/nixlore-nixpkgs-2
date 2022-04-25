@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-haxe: init at 0.8.0
-Date: Mon, 25 Apr 2022 12:45:27 +0000
-Message-ID: <169606.c1108523809@nixpkgs.nixlore.dev>
-In-Reply-To: <169606@nixpkgs.nixlore.dev>
-References: <169606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vapoursynth: R57 -> R58
+Date: Mon, 25 Apr 2022 13:02:02 +0000
+Message-ID: <169968.merged.1650891722@nixpkgs.nixlore.dev>
+In-Reply-To: <169968@nixpkgs.nixlore.dev>
+References: <169968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169606#issuecomment-1108523809
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169968
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/828
+Merged into master as a123332653226efa2607be580fa2e009630b8f4e.
