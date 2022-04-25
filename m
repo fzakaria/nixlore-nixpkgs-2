@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rbreslow" <rbreslow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Mon, 25 Apr 2022 13:33:15 +0000
-Message-ID: <165484.rc857631574@nixpkgs.nixlore.dev>
-In-Reply-To: <165484@nixpkgs.nixlore.dev>
-References: <165484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dcm2niix: add support for configuring optional compile-time modules
+Date: Mon, 25 Apr 2022 14:47:16 +0000
+Message-ID: <165477.c1108673196@nixpkgs.nixlore.dev>
+In-Reply-To: <165477@nixpkgs.nixlore.dev>
+References: <165477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r857631574
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165477#issuecomment-1108673196
+X-GitHub-Login: rbreslow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devito/update.py b/pkgs/development/python-modules/devito/update.py
-> @@ -0,0 +1,85 @@
-> [...]
-> +    derivation[lineDer] = f"""    --replace "{requirements[lineReq]}" "" \ \n;"""
-> +
-> +    key = "pytest-cov"
-> +    lineReq = findLine(key,requirements)[0]
-> +    lineDer = findLine(key,derivation)[0]
-> +    derivation[lineDer] = f"""    --replace "{requirements[lineReq]}" "" \ \n;"""
-> +
-> +    return derivation
-
-This could be easily replaced with a one sed script that removes everything after the first match of ``[<>]=`` and then we can scrap the entire updater script and use the unstable-updater.
+Thank you, all!
