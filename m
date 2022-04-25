@@ -1,64 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/21] libinput: fix docs build
-Date: Mon, 25 Apr 2022 16:17:42 +0000
-Message-ID: <170284.patch.eda888e82165@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/21] Merge staging-next-21.11 into staging-21.11
+Date: Mon, 25 Apr 2022 16:17:43 +0000
+Message-ID: <170284.patch.679f48a0dece@nixpkgs.nixlore.dev>
 In-Reply-To: <170284@nixpkgs.nixlore.dev>
 References: <170284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170284/commits/eda888e821659ea15075dd21676f42e902c65da0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170284/commits/679f48a0dece1028532b39900e8ac01b30bbdf5e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 818de15e48953cf0a3ffc65ae42d07ffe83acca7)
----
- .../libraries/libinput/default.nix            | 27 ++++++++++---------
- 1 file changed, 14 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 30919baf5c04..89bdc15ff62c 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -11,6 +11,7 @@
- , documentationSupport ? false
- , doxygen
- , graphviz
-+, runCommand
- , eventGUISupport ? false
- , cairo
- , glib
-@@ -26,19 +27,19 @@ let
-   mkFlag = optSet: flag: "-D${flag}=${lib.boolToString optSet}";
- 
-   sphinx-build =
--    python3.pkgs.sphinx.overrideAttrs (attrs: {
--      propagatedBuildInputs =
--        attrs.propagatedBuildInputs
--        ++ (with python3.pkgs; [
--          recommonmark
--          sphinx_rtd_theme
--        ]);
--
--      postFixup = attrs.postFixup or "" + ''
--        # Do not propagate Python
--        rm $out/nix-support/propagated-build-inputs
--      '';
--    });
-+    let
-+      env = python3.withPackages (pp: with pp; [
-+        sphinx
-+        recommonmark
-+        sphinx_rtd_theme
-+      ]);
-+    in
-+    # Expose only the sphinx-build binary to avoid contaminating
-+    # everything with Sphinx’s Python environment.
-+    runCommand "sphinx-build" { } ''
-+      mkdir -p "$out/bin"
-+      ln -s "${env}/bin/sphinx-build" "$out/bin"
-+    '';
- in
- 
- stdenv.mkDerivation rec {
+[nixlore: commit 679f48a0dece1028532b39900e8ac01b30bbdf5e is a merge and has no patch of its own.]
