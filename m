@@ -1,17 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igrep: 0.2.0 -> 0.5.0
-Date: Mon, 25 Apr 2022 21:02:57 +0000
-Message-ID: <170120.c1109037479@nixpkgs.nixlore.dev>
-In-Reply-To: <170120@nixpkgs.nixlore.dev>
-References: <170120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Alternative lisp modules
+Date: Mon, 25 Apr 2022 21:15:03 +0000
+Message-ID: <170149.c1109047624@nixpkgs.nixlore.dev>
+In-Reply-To: <170149@nixpkgs.nixlore.dev>
+References: <170149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170120#issuecomment-1109037479
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170149#issuecomment-1109047624
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-happy to wait next time!
-(it's hard for me to know who is active and who isn't)
-I'll remember that you are.
+I added it as `pkgs.lispPackages_new` without touching the current code, this might be cleaner, do you agree?
