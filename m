@@ -1,92 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] swaglyrics: update imput name
-Date: Mon, 25 Apr 2022 12:14:26 +0000
-Message-ID: <170243.patch.fa0d07bd15d9@nixpkgs.nixlore.dev>
-In-Reply-To: <170243@nixpkgs.nixlore.dev>
-References: <170243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clementine: 1.4.0rc1 -> unstable-2022-04-11
+Date: Mon, 25 Apr 2022 12:17:04 +0000
+Message-ID: <170244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170243/commits/fa0d07bd15d9718e6cf2c859335985be3a0e2352
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170244
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/swaglyrics/default.nix | 38 ++++++++++++++++++++------
- 1 file changed, 30 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/swaglyrics/default.nix b/pkgs/tools/misc/swaglyrics/default.nix
-index cc1835c55498..8fff712c323f 100644
---- a/pkgs/tools/misc/swaglyrics/default.nix
-+++ b/pkgs/tools/misc/swaglyrics/default.nix
-@@ -1,18 +1,38 @@
--{ lib, python3, fetchFromGitHub, ncurses }:
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, ncurses
-+}:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "swaglyrics";
-   version = "unstable-2021-06-17";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "SwagLyrics";
-     repo = "SwagLyrics-For-Spotify";
-     rev = "99fe764a9e45cac6cb9fcdf724c7d2f8cb4524fb";
--    sha256 = "sha256-O48T1WsUIVnNQb8gmzSkFFHTOiFOKVSAEYhF9zUqZz0=";
-+    hash = "sha256-O48T1WsUIVnNQb8gmzSkFFHTOiFOKVSAEYhF9zUqZz0=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
--    unidecode colorama beautifulsoup4 flask requests swspotify
-+    beautifulsoup4
-+    colorama
-+    flask
-+    requests
-+    swspotify
-+    unidecode
-+  ];
-+
-+  checkInputs = with python3.pkgs; [
-+    blinker
-+    flask
-+    flask-testing
-+    mock
-+    pytestCheckHook
-+  ] ++ [
-+    ncurses
-   ];
- 
-   preConfigure = ''
-@@ -22,10 +42,12 @@ python3.pkgs.buildPythonApplication rec {
-       --replace 'flask==2.0.1' 'flask>=2.0.1'
-   '';
- 
--  preBuild = "export HOME=$NIX_BUILD_TOP";
-+  preBuild = ''
-+    export HOME=$(mktemp -d)
-+  '';
- 
--  # disable tests which touch network
-   disabledTests = [
-+     # Disable tests which touch network
-      "test_database_for_unsupported_song"
-      "test_that_lyrics_works_for_unsupported_songs"
-      "test_that_get_lyrics_works"
-@@ -33,9 +55,9 @@ python3.pkgs.buildPythonApplication rec {
-      "test_songchanged_can_raise_songplaying"
-   ];
- 
--  checkInputs = with python3.pkgs;
--    [ blinker swspotify pytestCheckHook flask mock flask_testing ]
--    ++ [ ncurses ];
-+  pythonImportsCheck = [
-+    "swaglyrics"
-+  ];
- 
-   meta = with lib; {
-     description = "Lyrics fetcher for currently playing Spotify song";
+Build failed due to a linking error, due to an incompatibility between protobuf and qt 5.14.  See https://github.com/NixOS/nixpkgs/issues/169996#issuecomment-1107909736  I tried overriding the stdenv for protobuf, but that didn't fix the issue so let's upgrade to the git version of clementine (which works with qt 5.15) instead.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170244
+base-commit: e156f171622433601ce6ff5566166ba2c86296a5
