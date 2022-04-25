@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apkeep: 0.10.0 -> 0.11.0
-Date: Mon, 25 Apr 2022 19:22:02 +0000
-Message-ID: <170169.merged.1650914522@nixpkgs.nixlore.dev>
-In-Reply-To: <170169@nixpkgs.nixlore.dev>
-References: <170169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bingo: 0.5.2 -> 0.6.0
+Date: Mon, 25 Apr 2022 19:42:06 +0000
+Message-ID: <170178.closed.1650915726@nixpkgs.nixlore.dev>
+In-Reply-To: <170178@nixpkgs.nixlore.dev>
+References: <170178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170169
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170178
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61fbff2be71407c6346992b9ac3e85c66471b2f5.
+Closed without merging.
