@@ -1,19 +1,23 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patchSourcetimePath(Bash|Csh|Fish|Posix): init; root: fix thisroot.* setxrd.*
-Date: Mon, 25 Apr 2022 15:37:11 +0000
-Message-ID: <169579.c1108733586@nixpkgs.nixlore.dev>
-In-Reply-To: <169579@nixpkgs.nixlore.dev>
-References: <169579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-vkcapture: init at 1.1.3
+Date: Mon, 25 Apr 2022 15:40:14 +0000
+Message-ID: <169882.r952079120@nixpkgs.nixlore.dev>
+In-Reply-To: <169882@nixpkgs.nixlore.dev>
+References: <169882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169579#issuecomment-1108733586
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169882#pullrequestreview-952079120
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorrf for the trouble. I just realize that the LLVM package is built against the official source tarballs of each release.
+Approved.
 
-Should we make a patch for that source tarball, and rewrite one every time the llvm_9 is updated?
+Result of `nixpkgs-review pr 169882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I believe there is an one-off approach to patch it with awk, but my knowledge toward awk is very limited.
+  1 package built:
+
+- obs-studio-plugins.obs-vkcapture
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
