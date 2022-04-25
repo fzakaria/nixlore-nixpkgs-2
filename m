@@ -1,81 +1,41 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webrtc-audio-processing: enable powerpc64le
-Date: Mon, 25 Apr 2022 03:46:42 +0000
-Message-ID: <170191.patch.dbf7109d7e45@nixpkgs.nixlore.dev>
-In-Reply-To: <170191@nixpkgs.nixlore.dev>
-References: <170191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel-watcher: 0.14.0 -> 0.16.2
+Date: Mon, 25 Apr 2022 04:07:10 +0000
+Message-ID: <170192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170191/commits/dbf7109d7e451a82f61ef47dcf5106b6add9ad50
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170192
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit enables powerpc64le for webrtc-audio-processing, following
-the pattern established by riscv64 support in f13cf5ef4779.
----
- .../libraries/webrtc-audio-processing/0.3.nix |  5 ++-
- .../enable-powerpc.patch                      | 37 +++++++++++++++++++
- 2 files changed, 41 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/webrtc-audio-processing/enable-powerpc.patch
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/webrtc-audio-processing/0.3.nix b/pkgs/development/libraries/webrtc-audio-processing/0.3.nix
-index 1ce3c2d9fa8b..c9fafdd27667 100644
---- a/pkgs/development/libraries/webrtc-audio-processing/0.3.nix
-+++ b/pkgs/development/libraries/webrtc-audio-processing/0.3.nix
-@@ -9,7 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "1gsx7k77blfy171b6g3m0k0s0072v6jcawhmx1kjs9w5zlwdkzd0";
-   };
- 
--  patches = [ ./enable-riscv.patch ];
-+  patches = [
-+    ./enable-riscv.patch
-+    ./enable-powerpc.patch
-+  ];
- 
-   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ ApplicationServices ]);
- 
-diff --git a/pkgs/development/libraries/webrtc-audio-processing/enable-powerpc.patch b/pkgs/development/libraries/webrtc-audio-processing/enable-powerpc.patch
-new file mode 100644
-index 000000000000..636cae4df854
---- /dev/null
-+++ b/pkgs/development/libraries/webrtc-audio-processing/enable-powerpc.patch
-@@ -0,0 +1,37 @@
-+This patch was extracted from the Gentoo powerpc64le-qtwebengine
-+patchset, referenced here:
-+
-+  https://gitweb.gentoo.org/repo/gentoo.git/tree/dev-qt/qtwebengine/qtwebengine-5.15.3_p20220406.ebuild
-+
-+and downloaded from here:
-+
-+  https://dev.gentoo.org/~asturm/distfiles/${PN}-5.15.3_p20220406-patchset.tar.xz
-+
-+From 4bbb4482e14ad27cf0bd5032b1b5d4abba29dc99 Mon Sep 17 00:00:00 2001
-+From: Georgy Yakovlev <gyakovlev@gentoo.org>
-+Date: Fri, 27 Nov 2020 13:05:45 -0800
-+Subject: [PATCH] 5.15.2 ppc64le patchet
-+
-+diff --git a/webrtc/typedefs.h b/webrtc/typedefs.h
-+index ce1f3e8..fd39a16 100644
-+--- a/webrtc/typedefs.h
-++++ b/webrtc/typedefs.h
-+@@ -38,6 +38,18 @@
-+ #define WEBRTC_ARCH_X86
-+ #define WEBRTC_ARCH_32_BITS
-+ #define WEBRTC_ARCH_LITTLE_ENDIAN
-++#elif defined(__PPC__)
-++#define WEBRTC_ARCH_PPC_FAMILY
-++#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-++#define WEBRTC_ARCH_LITTLE_ENDIAN
-++#else
-++#define WEBRTC_ARCH_BIG_ENDIAN
-++#endif
-++#if defined(__LP64__)
-++#define WEBRTC_ARCH_64_BITS
-++#else
-++#define WEBRTC_ARCH_32_BITS
-++#endif
-+ #elif defined(__ARMEL__)
-+ // TODO(ajm): We'd prefer to control platform defines here, but this is
-+ // currently provided by the Android makefiles. Commented to avoid duplicate
+Update `bazel-watcher`, and fix it on darwin. `bazel-watcher` specifies a bazel version now: https://github.com/bazelbuild/bazel-watcher/blob/v0.16.2/.bazelversion so it's not useful as a downstream test for bazel 3 and 4, so removed it from there.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170192
+base-commit: 2683fa17f2a8ed466edc5622923e8c62be19c81f
