@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [reverted] python2 and python3: reproducible builds
-Date: Sat, 23 Apr 2022 19:35:58 +0000
-Message-ID: <107965.c1107637335@nixpkgs.nixlore.dev>
-In-Reply-To: <107965@nixpkgs.nixlore.dev>
-References: <107965@nixpkgs.nixlore.dev>
+Subject: Re: [Package request]: Prometheus: speedtest_exporter
+Date: Mon, 25 Apr 2022 03:06:34 +0000
+Message-ID: <107588.c1108019211@nixpkgs.nixlore.dev>
+In-Reply-To: <107588@nixpkgs.nixlore.dev>
+References: <107588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107965#issuecomment-1107637335
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107588#issuecomment-1108019211
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-is-the-nix-compiled-python-slower/18717/13
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
