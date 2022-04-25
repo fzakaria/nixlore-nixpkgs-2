@@ -1,27 +1,39 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nuclear: Remove Package
-Date: Mon, 25 Apr 2022 18:53:52 +0000
-Message-ID: <170283.c1108923149@nixpkgs.nixlore.dev>
-In-Reply-To: <170283@nixpkgs.nixlore.dev>
-References: <170283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.29.1 -> 3.30.0
+Date: Mon, 25 Apr 2022 18:58:36 +0000
+Message-ID: <170306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170283#issuecomment-1108923149
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170306
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @Lunarequest, thanks for this PR.
+###### Description of changes
 
-We don't typically evaluate the morals of authors when considering what to include in the package set. If we did, I think it would be very easy to find lots of examples of packaged software which would be also be extremely technically challenging to remove.
+###### Things done
 
-I do think it is a good idea to, as a user, consider the origins of software I'm using. I choose all the time to use less good software in exchange for supporting people, projects, and ideals I agree with. Not to be too blunt about it, but choosing open source software at all often involves this very tradeoff.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It is my inclination to not accept this PR on this basis.
-
-I appreciate this is probably not the answer you were hoping for, and I am sorry. Those screenshots are despicable. The racism and xenophobia is awful. The rising tide of mistreatment, violence, and the erosion of trans rights is frightening. As a project, it is the Nix community's and the NixOS Foundation's goal to create a welcoming and safe environment.
-
-As Alyssa said, and I fully stand behind this: bigots are not welcome in the Nix community. It is not acceptable to behave here as your screenshots depict.
-
-So, that's my piece. It is really hard, as a project, to manage the tensions and needs of different users and groups and the complicated ways this interdependent web of people and software tie us together. It is my hope and goal that it continues to feel safe to participating in the project and in community, even with ugly corners of the package set.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170306
+base-commit: 5e7a5acf20308ddce37f1d2ca3c47744caac7385
