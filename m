@@ -1,40 +1,52 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Bump wmii_hg and libixp_hg
-Date: Mon, 25 Apr 2022 14:12:25 +0000
-Message-ID: <170259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libixp_hg: hg-2012-12-02 -> unstable-2022-04-04
+Date: Mon, 25 Apr 2022 14:12:26 +0000
+Message-ID: <170259.patch.434d86b2bc3f@nixpkgs.nixlore.dev>
+In-Reply-To: <170259@nixpkgs.nixlore.dev>
+References: <170259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170259/commits/434d86b2bc3f58bdf0e6a9f9f25917ce610f8fc7
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-These packages have moved homes and haven't been touched in 10 years. This PR also removes Python support from wmii_hg as it depends on python2.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170259
-base-commit: 5f3eeb9c5282b8c0f3cfe3397b8dc500dfc420b4
+ pkgs/development/libraries/libixp-hg/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/libixp-hg/default.nix b/pkgs/development/libraries/libixp-hg/default.nix
+index 0aeef61dae9e..16b714cb7aeb 100644
+--- a/pkgs/development/libraries/libixp-hg/default.nix
++++ b/pkgs/development/libraries/libixp-hg/default.nix
+@@ -1,13 +1,14 @@
+-{ lib, stdenv, fetchurl, unzip, txt2tags }:
++{ lib, stdenv, fetchFromGitHub, unzip, txt2tags }:
+ 
+ stdenv.mkDerivation rec {
+-  rev = "148";
+-  version = "hg-2012-12-02";
+   pname = "libixp";
++  version = "unstable-2022-04-04";
+ 
+-  src = fetchurl {
+-    url = "https://storage.googleapis.com/google-code-archive-source/v2/code.google.com/libixp/source-archive.zip";
+-    sha256 = "0kcdvdcrkw6q39v563ncis6d7ini64xbgn5fd3b4aa95fp9sj3is";
++  src = fetchFromGitHub {
++    owner = "0intro";
++    repo = "libixp";
++    rev = "ca2acb2988e4f040022f0e2094c69ab65fa6ec53";
++    hash = "sha256-S25DmXJ7fN0gXLV0IzUdz8hXPTYEHmaSG7Mnli6GQVc=";
+   };
+ 
+   configurePhase = ''
+@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ txt2tags ];
+ 
+   meta = {
+-    homepage = "http://repo.cat-v.org/libixp/"; # see also https://libs.suckless.org/deprecated/libixp
++    homepage = "https://github.com/0intro/libixp";
+     description = "Portable, simple C-language 9P client and server libary";
+     maintainers = with lib.maintainers; [ kovirobi ];
+     license = lib.licenses.mit;
