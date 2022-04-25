@@ -1,40 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.collections-extended: add missing input
-Date: Mon, 25 Apr 2022 09:24:47 +0000
-Message-ID: <170234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.collections-extended: add missing input
+Date: Mon, 25 Apr 2022 09:24:48 +0000
+Message-ID: <170234.patch.01a46a981727@nixpkgs.nixlore.dev>
+In-Reply-To: <170234@nixpkgs.nixlore.dev>
+References: <170234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170234/commits/01a46a981727d5c04b21cd841667d0d5f198c787
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/174137128)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170234
-base-commit: e76c8952c938d4b49e70e5e24f6d7568749c7b5d
+ .../python-modules/collections-extended/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/collections-extended/default.nix b/pkgs/development/python-modules/collections-extended/default.nix
+index b51a458109c9..867226c327b4 100644
+--- a/pkgs/development/python-modules/collections-extended/default.nix
++++ b/pkgs/development/python-modules/collections-extended/default.nix
+@@ -1,10 +1,12 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pythonOlder
++, hypothesis
+ , poetry-core
+ , pytestCheckHook
++, pythonOlder
+ }:
++
+ buildPythonPackage rec {
+   pname = "collections-extended";
+   version = "2.0.2";
+@@ -16,7 +18,7 @@ buildPythonPackage rec {
+     owner = "mlenzen";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-cK13+CQUELKSiLpG747+C+RB5b6luu0mWLLXTT+uGH4=";
++    hash = "sha256-cK13+CQUELKSiLpG747+C+RB5b6luu0mWLLXTT+uGH4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -24,14 +26,17 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
++    hypothesis
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "collections_extended" ];
++  pythonImportsCheck = [
++    "collections_extended"
++  ];
+ 
+   meta = with lib; {
++    description = "Extra Python Collections - bags (multisets), setlists (unique list/indexed set), RangeMap and IndexedDict";
+     homepage = "https://github.com/mlenzen/collections-extended";
+-    description = "Extra Python Collections - bags (multisets), setlists (unique list / indexed set), RangeMap and IndexedDict";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ exarkun ];
+   };
