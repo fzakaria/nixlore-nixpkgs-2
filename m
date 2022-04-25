@@ -1,41 +1,79 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buho: Add missing dependencies
-Date: Mon, 25 Apr 2022 13:26:58 +0000
-Message-ID: <170251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsForQt5.mauikit-accounts: init at 2.1.1
+Date: Mon, 25 Apr 2022 13:26:59 +0000
+Message-ID: <170251.patch.9b4f18aeee4e@nixpkgs.nixlore.dev>
+In-Reply-To: <170251@nixpkgs.nixlore.dev>
+References: <170251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170251/commits/9b4f18aeee4ef233d3b1da78f8000f8c227bb524
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add dependencies which were accidentally missing in a previous PR for the app buho https://github.com/NixOS/nixpkgs/pull/153838
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170251
-base-commit: cdb1067df41058dfe369b1d61349daf9385d7475
+ .../libraries/mauikit-accounts/default.nix    | 40 +++++++++++++++++++
+ pkgs/top-level/qt5-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/libraries/mauikit-accounts/default.nix
+
+diff --git a/pkgs/development/libraries/mauikit-accounts/default.nix b/pkgs/development/libraries/mauikit-accounts/default.nix
+new file mode 100644
+index 000000000000..a102bd7f36a2
+--- /dev/null
++++ b/pkgs/development/libraries/mauikit-accounts/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, mkDerivation
++, fetchFromGitLab
++, cmake
++, extra-cmake-modules
++, kconfig
++, kio
++, mauikit
++}:
++
++mkDerivation rec {
++  pname = "mauikit-accounts";
++  version = "2.1.1";
++
++  src = fetchFromGitLab {
++    domain = "invent.kde.org";
++    owner = "maui";
++    repo = "mauikit-accounts";
++    rev = "v${version}";
++    sha256 = "sha256-B0VmgE0L8kBOqR/lrWCHO3psCQ7GZVPIGljGAwpuymE=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++  ];
++
++  buildInputs = [
++    kconfig
++    kio
++    mauikit
++  ];
++
++  meta = with lib; {
++    homepage = "https://invent.kde.org/maui/mauikit-accounts";
++    description = "MauiKit utilities to handle User Accounts";
++    license = licenses.lgpl2Plus;
++    maintainers = with maintainers; [ onny ];
++  };
++}
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 0b1324b86727..5d9604c0f13d 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -146,6 +146,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
+ 
+   mauikit = callPackage ../development/libraries/mauikit { };
+ 
++  mauikit-accounts = callPackage ../development/libraries/mauikit-accounts { };
++
+   mauikit-filebrowsing = callPackage ../development/libraries/mauikit-filebrowsing { };
+ 
+   mlt = callPackage ../development/libraries/mlt/qt-5.nix { };
