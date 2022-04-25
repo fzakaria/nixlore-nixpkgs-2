@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/plymouth: Add systemd stage 1 support
-Date: Mon, 25 Apr 2022 22:09:05 +0000
-Message-ID: <170136.rc858065104@nixpkgs.nixlore.dev>
+Date: Mon, 25 Apr 2022 22:13:16 +0000
+Message-ID: <170136.rc858067221@nixpkgs.nixlore.dev>
 In-Reply-To: <170136.rc858055926@nixpkgs.nixlore.dev>
 References: <170136@nixpkgs.nixlore.dev> <170136.rc858055926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170136#discussion_r858065104
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170136#discussion_r858067221
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      sed -i '/loginctl/d' $out/etc/udev/rules.d/71-seat.rules
 > +    '') ];
 
-Yea I just tested it. Adding `withLogind = true;` to `systemdStage1` left a minimal qemu-vm initrd at the same size of 13M. I also tried setting `systemdStage1 = systemd` just to see what would happen and *shockingly* it's only 16M.
+Yeah, I'd argue we ought to just enable `withLogind` then.
