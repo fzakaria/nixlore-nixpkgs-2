@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simpleitk: move headers to dev output
-Date: Mon, 25 Apr 2022 09:42:47 +0000
-Message-ID: <170165.rc857443930@nixpkgs.nixlore.dev>
-In-Reply-To: <170165.patch.fd595b397244@nixpkgs.nixlore.dev>
-References: <170165@nixpkgs.nixlore.dev> <170165.patch.fd595b397244@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"webkitgtk:_2.34.6_=E2=86=92_2.36.0"?=
+Date: Mon, 25 Apr 2022 09:44:10 +0000
+Message-ID: <170070.c1108336814@nixpkgs.nixlore.dev>
+In-Reply-To: <170070@nixpkgs.nixlore.dev>
+References: <170070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170165#discussion_r857443930
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170070#issuecomment-1108336814
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/simpleitk/default.nix b/pkgs/development/libraries/simpleitk/default.nix
-> @@ -4,6 +4,8 @@ stdenv.mkDerivation rec {
->    pname = "simpleitk";
->    version = "2.1.1";
->  
-> +  output = [ "out" "dev" ];
+> We shouldn't break stuff on the stable branch.
 
-```suggestion
-  outputs = [ "out" "dev" ];
-```
+Agreed, but we cannot just leave webkitgtk insecure since it is used in untrusted contexts (e.g. web browsers).
+
+1. So we would either need to set
+
+`environment.variables.WEBKIT_DISABLE_COMPOSITING_MODE = "1";`
+
+in some NixOS module,
+
+2. Pass the variable to all apps using webkitgtk (see e.g. [PR that disabled the HW-accelerated compositing in Evolution e-mail client](https://github.com/NixOS/nixpkgs/pull/169170).
+
+3. Re-introduce the insecure webkitgtk and have packages that work with HTML that breaks the compositing use that.
