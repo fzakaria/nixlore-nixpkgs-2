@@ -1,27 +1,27 @@
-From: "serge-belov" <serge-belov@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add KACST TrueType Arabic fonts
-Date: Mon, 25 Apr 2022 23:12:39 +0000
-Message-ID: <166166.rc858094075@nixpkgs.nixlore.dev>
-In-Reply-To: <166166.rc857186419@nixpkgs.nixlore.dev>
-References: <166166@nixpkgs.nixlore.dev> <166166.rc857186419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ansible: prune old versions; restructure
+Date: Mon, 25 Apr 2022 23:21:16 +0000
+Message-ID: <166447.rc858097505@nixpkgs.nixlore.dev>
+In-Reply-To: <166447.patch.0f946e28754e@nixpkgs.nixlore.dev>
+References: <166447@nixpkgs.nixlore.dev> <166447.patch.0f946e28754e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166166#discussion_r858094075
-X-GitHub-Login: serge-belov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166447#discussion_r858097505
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/kacst/default.nix b/pkgs/data/fonts/kacst/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
+> @@ -77,10 +72,6 @@ buildPythonPackage rec {
 > [...]
-> +    url = "mirror://debian/pool/main/f/fonts-kacst/fonts-kacst_${version}+mry.orig.tar.bz2";
-> +    sha256 = "6f2899ce9622314ea426cf8d48849f1cf17302726d73cb683486d5fdf2a23338";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/fonts/kacst
-> +    cp kacst/*.ttf $out/share/fonts/kacst
-> +  '';
+>    doCheck = false;
+>  
+> -  passthru = {
+> -    collections = ansible-collections;
+> -  };
+> -
+>    meta = with lib; {
+>      description = "Radically simple IT automation";
 
-@SuperSandro2000 thanks for your feedback, I'll change it.
+If that would only be true for packaging it. 😂
