@@ -1,15 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 92 on Sway - Menus are invisible and freeze the whole UI
-Date: Mon, 25 Apr 2022 03:41:07 +0000
-Message-ID: <137649.closed.1650858067@nixpkgs.nixlore.dev>
-In-Reply-To: <137649@nixpkgs.nixlore.dev>
-References: <137649@nixpkgs.nixlore.dev>
+Subject: Re: packaging request: PSScriptAnalyzer
+Date: Mon, 25 Apr 2022 07:03:30 +0000
+Message-ID: <137967.c1108151634@nixpkgs.nixlore.dev>
+In-Reply-To: <137967@nixpkgs.nixlore.dev>
+References: <137967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137649
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137967#issuecomment-1108151634
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
