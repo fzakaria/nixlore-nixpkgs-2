@@ -1,17 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtreemfs: switch to python3
-Date: Mon, 25 Apr 2022 16:14:44 +0000
-Message-ID: <170140.c1108775010@nixpkgs.nixlore.dev>
-In-Reply-To: <170140@nixpkgs.nixlore.dev>
-References: <170140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.scikit-learn-extra: disable failing test
+Date: Mon, 25 Apr 2022 17:47:14 +0000
+Message-ID: <170159.r952239770@nixpkgs.nixlore.dev>
+In-Reply-To: <170159@nixpkgs.nixlore.dev>
+References: <170159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170140#issuecomment-1108775010
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170159#pullrequestreview-952239770
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, demo.xtreemfs.org has since decayed… pity
+Approved.
 
-(at least the tool does complain properly about that)
+Reviewed-by: yl3dy <yl3dy@users.noreply.github.com>
