@@ -1,17 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix failing build on Darwin
-Date: Mon, 25 Apr 2022 17:51:45 +0000
-Message-ID: <170291.r952244424@nixpkgs.nixlore.dev>
-In-Reply-To: <170291@nixpkgs.nixlore.dev>
-References: <170291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: fix errors related to dlls
+Date: Mon, 25 Apr 2022 17:57:11 +0000
+Message-ID: <170296.r952251844@nixpkgs.nixlore.dev>
+In-Reply-To: <170296@nixpkgs.nixlore.dev>
+References: <170296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170291#pullrequestreview-952244424
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170296#pullrequestreview-952251844
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I believe the convention we use is to add `CoreServices` to the function arguments, and then add it to the callPackage argument set in top-level with `inherit`. If you search through top-level you'll see a better example -- apologies for the terrible explanation.
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
