@@ -1,15 +1,17 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: fix wrapping of OpenDebugAD7
-Date: Thu, 21 Apr 2022 21:50:54 +0000
-Message-ID: <151228.c1105795698@nixpkgs.nixlore.dev>
-In-Reply-To: <151228@nixpkgs.nixlore.dev>
-References: <151228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vscode-with-extensions: allow extensions from user home
+Date: Mon, 25 Apr 2022 10:20:57 +0000
+Message-ID: <151219.c1108378939@nixpkgs.nixlore.dev>
+In-Reply-To: <151219@nixpkgs.nixlore.dev>
+References: <151219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151228#issuecomment-1105795698
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151219#issuecomment-1108378939
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most likely fix issue #166797.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/827
