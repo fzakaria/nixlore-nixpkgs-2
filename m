@@ -1,15 +1,15 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsMacport: get rid of stdenv override, fix aarch64-darwin build
-Date: Fri, 22 Apr 2022 21:31:04 +0000
-Message-ID: <138424.closed.1650663064@nixpkgs.nixlore.dev>
-In-Reply-To: <138424@nixpkgs.nixlore.dev>
-References: <138424@nixpkgs.nixlore.dev>
+Subject: Re: wasmer fails to install on aarch64-darwin
+Date: Mon, 25 Apr 2022 07:00:08 +0000
+Message-ID: <138538.c1108148346@nixpkgs.nixlore.dev>
+In-Reply-To: <138538@nixpkgs.nixlore.dev>
+References: <138538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138424
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138538#issuecomment-1108148346
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
