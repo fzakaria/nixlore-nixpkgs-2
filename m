@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "deinferno" <deinferno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailman: drop
-Date: Mon, 25 Apr 2022 11:51:41 +0000
-Message-ID: <170035.c1108472314@nixpkgs.nixlore.dev>
-In-Reply-To: <170035@nixpkgs.nixlore.dev>
-References: <170035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/vmware-host: init at 16.2.3
+Date: Mon, 25 Apr 2022 12:09:17 +0000
+Message-ID: <169966.c1108488251@nixpkgs.nixlore.dev>
+In-Reply-To: <169966@nixpkgs.nixlore.dev>
+References: <169966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170035#issuecomment-1108472314
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169966#issuecomment-1108488251
+X-GitHub-Login: deinferno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * The package still builds
-
-It doesn't. Try `nix-build -A python310.pkgs.mailman`.
+I changed module a bit to start `vmware-networks.service` conditionally and not to fail instead, `vmware-networks-configuration.service` now starts properly too.
