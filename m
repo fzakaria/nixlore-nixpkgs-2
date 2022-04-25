@@ -1,43 +1,53 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git: fix failing build on Darwin
-Date: Mon, 25 Apr 2022 17:09:32 +0000
-Message-ID: <170291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git: fix failing build on Darwin
+Date: Mon, 25 Apr 2022 17:09:33 +0000
+Message-ID: <170291.patch.0e5763e31bd6@nixpkgs.nixlore.dev>
+In-Reply-To: <170291@nixpkgs.nixlore.dev>
+References: <170291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170291/commits/0e5763e31bd697fcd907dcef8d5ea916937f8286
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes Darwin build failure in staging.
-
-* `sandbox` is set to relaxed.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170291
-base-commit: 1fe6b643496271d362acaf826f64578637d97f17
+ .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ pkgs/top-level/all-packages.nix                               | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 7f63f4bc8ce9..b3e6ea9e0ae0 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -13,7 +13,7 @@
+ , pythonSupport ? true
+ , withpcre2 ? true
+ , sendEmailSupport ? false
+-, darwin
++, Security, CoreServices
+ , nixosTests
+ , withLibsecret ? false
+ , pkg-config, glib, libsecret
+@@ -79,7 +79,7 @@ stdenv.mkDerivation {
+     ++ lib.optionals perlSupport [ perlPackages.perl ]
+     ++ lib.optionals guiSupport [tcl tk]
+     ++ lib.optionals withpcre2 [ pcre2 ]
+-    ++ lib.optionals stdenv.isDarwin [ darwin.Security ]
++    ++ lib.optionals stdenv.isDarwin [ Security CoreServices ]
+     ++ lib.optionals withLibsecret [ pkg-config glib libsecret ];
+ 
+   # required to support pthread_cancel()
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 862eb7c2344c..6bc32c8ed9c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26495,6 +26495,7 @@ with pkgs;
+   };
+ 
+   git = callPackage ../applications/version-management/git-and-tools/git {
++    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+     perlLibs = [perlPackages.LWP perlPackages.URI perlPackages.TermReadKey];
+     smtpPerlLibs = [
+       perlPackages.libnet perlPackages.NetSMTPSSL
