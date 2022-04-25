@@ -1,17 +1,21 @@
-From: "BesterCoder" <BesterCoder@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nuclear: Remove Package
-Date: Mon, 25 Apr 2022 18:01:51 +0000
-Message-ID: <170283.c1108873520@nixpkgs.nixlore.dev>
-In-Reply-To: <170283@nixpkgs.nixlore.dev>
-References: <170283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: fix failing build on Darwin
+Date: Mon, 25 Apr 2022 18:02:33 +0000
+Message-ID: <170291.c1108874395@nixpkgs.nixlore.dev>
+In-Reply-To: <170291@nixpkgs.nixlore.dev>
+References: <170291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170283#issuecomment-1108873520
-X-GitHub-Login: BesterCoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170291#issuecomment-1108874395
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> its disturbing to see corporations firing people or taking actions against them for things they say on their (personal) Facebook or Twitter accounts, when they aren't representing that corporation on those accounts
+> Please cherry-pick against `staging-next` branch instead (and force-push).
 
-The point of not accepting hate speech is not to protect the brand. The point is to you know, to not accept hate speech. So it shouldn't be allowed on any platform
+Done.
+
+> I believe the convention we use is to add `CoreServices` to the function arguments, and then add it to the callPackage argument set in top-level with `inherit`. If you search through top-level you'll see a better example -- apologies for the terrible explanation.
+
+No worries. I know what you mean. I originally avoided it here since I assumed git was doing it for a reason with `darwin.Security`. I went ahead and changed it to pass `Security` and `CoreServices` via `callPackage`.
