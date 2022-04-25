@@ -1,43 +1,46 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [py]qtwebengine: meta.platforms; use in qutebrowser, calibre
-Date: Mon, 25 Apr 2022 05:26:08 +0000
-Message-ID: <170196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] qtwebengine: implement meta.platforms correctly
+Date: Mon, 25 Apr 2022 05:26:09 +0000
+Message-ID: <170196.patch.cf3d9c3cf1c4@nixpkgs.nixlore.dev>
+In-Reply-To: <170196@nixpkgs.nixlore.dev>
+References: <170196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170196/commits/cf3d9c3cf1c48bc7b5294bdfbdde5e13693b73bc
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This four-patch series does the following:
-
-1. `qtwebengine`: implement `meta.platforms` correctly, based on the    current state as of qtwebengine 5.15.8.  Previously, meta.platforms    was simply set to platforms.unix, which is certainly not correct.    In particular, powerpc64le is not supported right now (but see below)
-
-2. `pyqtwebengine`: do not claim enablement for a platform which is    unsupported by `qtwebengine`.
-
-3. `qutebrowser`: do not claim enablement on platforms where the    underlying backend (`pyqtwebkit` or `pyqtwebengine`) is not    enabled.  This is straightforward; if the chosen backend does not    work then `qutebrowser` cannot do much.
-
-4. `calibre`: on platforms where `qtwebengine` is not enabled, simply    omit `qtwebengine` rather than failing the build.  Most of calibre's    functionality does not require a web browser, so disabling calibre    simply because `qtwebengine` is unavailable is overaggressive.
-
-As of this moment `qtwebengine` is not supported on powerpc64le. However that is likely to change soon; the upstream chromium has a full javascript JIT for powerpc64le (which is already used in `nodejs` on powerpc64le), and gentoo is shipping a usable qtwebengine on ppc64:
-
-  https://packages.gentoo.org/packages/dev-qt/qtwebengine
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] powerpc64le-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170196
-base-commit: e41216311472a24c403dde92a2240842fe88171b
+ .../libraries/qt-5/modules/qtwebengine.nix      | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 3c5256908d88..ce087d49b5fa 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -240,7 +240,22 @@ qtModule {
+   meta = with lib; {
+     description = "A web engine based on the Chromium web browser";
+     maintainers = with maintainers; [ matthewbauer ];
+-    platforms = platforms.unix;
++
++    # qtwebengine-5.15.8: "QtWebEngine can only be built for x86,
++    # x86-64, ARM, Aarch64, and MIPSel architectures."
++    platforms =
++      lib.trivial.pipe lib.systems.doubles.all [
++        (map (double: lib.systems.elaborate { system = double; }))
++        (lib.lists.filter (parsedPlatform: with parsedPlatform;
++          isUnix &&
++          (isx86_32  ||
++           isx86_64  ||
++           isAarch32 ||
++           isAarch64 ||
++           (isMips && isLittleEndian))))
++        (map (plat: plat.system))
++      ];
++
+     # This build takes a long time; particularly on slow architectures
+     timeout = 24 * 3600;
+     # we are still stuck with MacOS SDK 10.12 on x86_64-darwin
