@@ -1,15 +1,19 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [21.11] calibre-web: 0.6.13 -> 0.6.17
-Date: Sun, 24 Apr 2022 20:06:54 +0000
-Message-ID: <167072.merged.1650830814@nixpkgs.nixlore.dev>
-In-Reply-To: <167072@nixpkgs.nixlore.dev>
-References: <167072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] `formats.javaProperties`: add type coercions
+Date: Mon, 25 Apr 2022 01:17:54 +0000
+Message-ID: <167172.r951272569@nixpkgs.nixlore.dev>
+In-Reply-To: <167172@nixpkgs.nixlore.dev>
+References: <167172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167072
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167172#pullrequestreview-951272569
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as c254b8c915ac912ae9ee9dc74eac555ccbf33795.
+Approved.
+
+Tests passed and I don't spot anything glaringly wrong
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
