@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factorio: Refactor update.py
-Date: Mon, 25 Apr 2022 02:54:12 +0000
-Message-ID: <142027.c1108011817@nixpkgs.nixlore.dev>
-In-Reply-To: <142027@nixpkgs.nixlore.dev>
-References: <142027@nixpkgs.nixlore.dev>
+Subject: Re: programs.neovim.configure doesn't work
+Date: Mon, 25 Apr 2022 06:56:37 +0000
+Message-ID: <141982.c1108145052@nixpkgs.nixlore.dev>
+In-Reply-To: <141982@nixpkgs.nixlore.dev>
+References: <141982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142027#issuecomment-1108011817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141982#issuecomment-1108145052
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
