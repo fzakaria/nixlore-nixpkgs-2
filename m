@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bingo: 0.5.2 -> 0.6.0
-Date: Mon, 25 Apr 2022 19:42:06 +0000
-Message-ID: <170178.closed.1650915726@nixpkgs.nixlore.dev>
-In-Reply-To: <170178@nixpkgs.nixlore.dev>
-References: <170178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igrep: 0.2.0 -> 0.5.0
+Date: Mon, 25 Apr 2022 20:59:53 +0000
+Message-ID: <170120.c1109034999@nixpkgs.nixlore.dev>
+In-Reply-To: <170120@nixpkgs.nixlore.dev>
+References: <170120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170178
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170120#issuecomment-1109034999
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the update,
+
+Could you please not self-merge without a review in such a short window (for non-security impacting changes).
+I'd like to have a chance to review and approve (maybe 24h).
