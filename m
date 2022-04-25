@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failures to build with remote builders (aborted)
-Date: Mon, 25 Apr 2022 09:12:39 +0000
-Message-ID: <138369.c1108300439@nixpkgs.nixlore.dev>
-In-Reply-To: <138369@nixpkgs.nixlore.dev>
-References: <138369@nixpkgs.nixlore.dev>
+Subject: Re: Package SILE with a different Lua interpreter
+Date: Mon, 25 Apr 2022 09:14:13 +0000
+Message-ID: <138420.c1108302418@nixpkgs.nixlore.dev>
+In-Reply-To: <138420@nixpkgs.nixlore.dev>
+References: <138420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138369#issuecomment-1108300439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138420#issuecomment-1108302418
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
