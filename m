@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nuclear: Remove Package
-Date: Mon, 25 Apr 2022 17:43:50 +0000
-Message-ID: <170283.c1108858774@nixpkgs.nixlore.dev>
-In-Reply-To: <170283@nixpkgs.nixlore.dev>
-References: <170283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-udev-rules: 2019-05-30 -> 2021-09-10
+Date: Mon, 25 Apr 2022 17:48:03 +0000
+Message-ID: <170287.merged.1650908883@nixpkgs.nixlore.dev>
+In-Reply-To: <170287@nixpkgs.nixlore.dev>
+References: <170287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170283#issuecomment-1108858774
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170287
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you accept the work of bigoted people, you are also accepting their opinions. Code doesn't exist in a vacuum.
-
-Just for the record, there have been cases where upstream authors came to Nix* spaces demanding we do not package their nominally opensource software, and in some cases the authors were effectively told to go away, and the packages stayed. I do not like the incentives we will get in that context…
-
-(«the only surefire way to get what you want is to attack people in a clearly unacceptable way» is not a good incentive structure)
+Merged into master as 5d875c6a9a2b5e7e9ba71ce16c2608d9254acc55.
