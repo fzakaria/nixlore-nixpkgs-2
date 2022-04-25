@@ -1,15 +1,15 @@
-From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Erlang: fix cross compilation
-Date: Wed, 20 Apr 2022 06:55:42 +0000
-Message-ID: <100835.c1103535922@nixpkgs.nixlore.dev>
-In-Reply-To: <100835@nixpkgs.nixlore.dev>
-References: <100835@nixpkgs.nixlore.dev>
+Subject: Re: Virtualbox install from NixOS 20.03 ISO does not start X, in Virtualbox version 5.2.42
+Date: Mon, 25 Apr 2022 12:19:40 +0000
+Message-ID: <100879.c1108498775@nixpkgs.nixlore.dev>
+In-Reply-To: <100879@nixpkgs.nixlore.dev>
+References: <100879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100835#issuecomment-1103535922
-X-GitHub-Login: DianaOlympos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100879#issuecomment-1108498775
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still interested, still no time. And tbh, i am not sure there is an easy solution here, because the bootstrapping is getting my head spinning. I do think i would appreciate some help from someone with a bit of experience. I may have to look at how other interpreters and/or runtime do it. If they do.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
