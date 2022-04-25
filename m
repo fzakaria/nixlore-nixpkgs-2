@@ -1,16 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Desktop files created by Chromium should point to wrapper
-Date: Tue, 19 Apr 2022 18:47:40 +0000
-Message-ID: <138572.c1102974151@nixpkgs.nixlore.dev>
-In-Reply-To: <138572@nixpkgs.nixlore.dev>
-References: <138572@nixpkgs.nixlore.dev>
+Subject: Re: sleuthkit package is not building JNI libraries needed by clients like autopsy
+Date: Mon, 25 Apr 2022 07:01:01 +0000
+Message-ID: <138724.c1108149132@nixpkgs.nixlore.dev>
+In-Reply-To: <138724@nixpkgs.nixlore.dev>
+References: <138724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138572#issuecomment-1102974151
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138724#issuecomment-1108149132
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/155430 (as @Artturin already mentioned) would probably work for Chromium too.
-Just in case someone's still interested and has time and motivation to test it and submit a PR ;)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
