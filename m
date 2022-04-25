@@ -1,15 +1,27 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Mon, 25 Apr 2022 13:19:30 +0000
-Message-ID: <165484.c1108562734@nixpkgs.nixlore.dev>
+Date: Mon, 25 Apr 2022 13:33:15 +0000
+Message-ID: <165484.rc857631574@nixpkgs.nixlore.dev>
 In-Reply-To: <165484@nixpkgs.nixlore.dev>
 References: <165484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#issuecomment-1108562734
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r857631574
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 , it seems like the problem was resolved with the most recent updates, so I changed the derivation version to the unstable format and also wrote an update script.
+> diff --git a/pkgs/development/python-modules/devito/update.py b/pkgs/development/python-modules/devito/update.py
+> @@ -0,0 +1,85 @@
+> [...]
+> +    derivation[lineDer] = f"""    --replace "{requirements[lineReq]}" "" \ \n;"""
+> +
+> +    key = "pytest-cov"
+> +    lineReq = findLine(key,requirements)[0]
+> +    lineDer = findLine(key,derivation)[0]
+> +    derivation[lineDer] = f"""    --replace "{requirements[lineReq]}" "" \ \n;"""
+> +
+> +    return derivation
+
+This could be easily replaced with a one sed script that removes everything after the first match of ``[<>]=`` and then we can scrap the entire updater script and use the unstable-updater.
