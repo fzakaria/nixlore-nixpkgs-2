@@ -1,22 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.pixiecore: add quick option
-Date: Mon, 25 Apr 2022 10:40:42 +0000
-Message-ID: <168215.rc857490981@nixpkgs.nixlore.dev>
-In-Reply-To: <168215.patch.f11c09b21df2@nixpkgs.nixlore.dev>
-References: <168215@nixpkgs.nixlore.dev> <168215.patch.f11c09b21df2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.8.1 -> 3.8.2
+Date: Mon, 25 Apr 2022 12:44:13 +0000
+Message-ID: <168515.r951800245@nixpkgs.nixlore.dev>
+In-Reply-To: <168515@nixpkgs.nixlore.dev>
+References: <168515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168215#discussion_r857490981
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168515#pullrequestreview-951800245
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pixiecore.nix b/nixos/modules/services/networking/pixiecore.nix
-> @@ -38,6 +38,12 @@ in
->          description = "Handle DHCP traffic without binding to the DHCP server port";
->        };
->  
-> +      quick = mkOption {
+Approved.
 
-Shouldn't this option be used somewhere?
+LGTM:
+
+```
+$ nixpkgs-review pr 168515 
+
+...
+
+2 packages built:
+kubernetes-helm telepresence2
+```
+
+``` 
+$ helm version
+version.BuildInfo{Version:"v3.8.2", GitCommit:"6e3701edea09e5d55a8ca2aae03a68917630e91b", GitTreeState:"", GoVersion:"go1.17.9"}
+```
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
