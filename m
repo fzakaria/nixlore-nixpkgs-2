@@ -1,42 +1,42 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet ecosystem: various fixes
-Date: Mon, 25 Apr 2022 18:15:15 +0000
-Message-ID: <170300.c1108888211@nixpkgs.nixlore.dev>
-In-Reply-To: <170300@nixpkgs.nixlore.dev>
-References: <170300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vault-bin: 1.10.0 -> 1.10.1
+Date: Mon, 25 Apr 2022 18:15:43 +0000
+Message-ID: <170302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170300#issuecomment-1108888211
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170302
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, do any of you happen to know if I could add `pkgs/build-support/dotnet` to CODEOWNERS? I'd like to get notified and review the changes when someone touches it.
+###### Description of changes
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Binaries have finally been uploaded
+https://github.com/hashicorp/vault/releases/tag/v1.10.1
 
-  1 package failed to build:
+###### Things done
 
-- netcoredbg
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  16 packages built:
-
-- ArchiSteamFarm
-- alttpr-opentracker
-- baget
-- btcpayserver
-- depotdownloader
-- discordchatexporter-cli
-- formula
-- inklecate
-- jackett
-- nbxplorer
-- opentabletdriver
-- osu-lazer
-- pinta
-- python-language-server
-- ryujinx
-- wasabibackend
-
-I've confirmed that `netcoredbg` also fails to build on master, that's not a regression.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170302
+base-commit: 24a9d6b163629148cbb546f4c0c0204ee7bde6bf
