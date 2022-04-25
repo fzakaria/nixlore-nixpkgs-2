@@ -1,27 +1,21 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libtmux: 0.10.3 -> 0.11.0, tmuxp: 1.9.2 -> 1.11.0
-Date: Mon, 25 Apr 2022 19:45:03 +0000
-Message-ID: <170276.rc857970012@nixpkgs.nixlore.dev>
-In-Reply-To: <170276.rc857953067@nixpkgs.nixlore.dev>
-References: <170276@nixpkgs.nixlore.dev> <170276.rc857953067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.update-dotdee: disable failing test
+Date: Mon, 25 Apr 2022 19:46:35 +0000
+Message-ID: <170312.c1108971156@nixpkgs.nixlore.dev>
+In-Reply-To: <170312@nixpkgs.nixlore.dev>
+References: <170312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170276#discussion_r857970012
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170312#issuecomment-1108971156
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tmuxp/default.nix b/pkgs/tools/misc/tmuxp/default.nix
-> @@ -6,11 +6,11 @@ let
-> [...]
->  
->    src = pypkgs.fetchPypi {
->      inherit pname version;
-> -    sha256 = "sha256-3RlTbIq7UGvEESMvncq97bhjJw8O4m+0aFVZgBQOwkM=";
-> +    sha256 = "sha256-N5kZ+e17ZgLOCvV/lcT/hdG1VNqLxh98QOQyM0BmZCA=";
->    };
->  
->    # No tests in archive
+Result of `nixpkgs-review pr 170312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am not intending to change how the package is done but upgrade it to fix the build error now in master.
+  3 packages built:
+
+- python310Packages.update-dotdee
+- update-dotdee (python39Packages.update-dotdee)
+- rotate-backups
