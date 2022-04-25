@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.neo4j-driver: 4.4.2 -> 4.4.3
-Date: Mon, 25 Apr 2022 19:21:17 +0000
-Message-ID: <170308.patch.ca47537b9d42@nixpkgs.nixlore.dev>
-In-Reply-To: <170308@nixpkgs.nixlore.dev>
-References: <170308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtmux: 0.10.3 -> 0.11.0, tmuxp: 1.9.2 -> 1.11.0
+Date: Mon, 25 Apr 2022 19:22:15 +0000
+Message-ID: <170276.rc857953067@nixpkgs.nixlore.dev>
+In-Reply-To: <170276.patch.b69a38ffbe06@nixpkgs.nixlore.dev>
+References: <170276@nixpkgs.nixlore.dev> <170276.patch.b69a38ffbe06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170308/commits/ca47537b9d4293233783e27180fa7fa6d90e40bd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170276#discussion_r857953067
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/neo4j-driver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/tmuxp/default.nix b/pkgs/tools/misc/tmuxp/default.nix
+> @@ -6,11 +6,11 @@ let
+> [...]
+>  
+>    src = pypkgs.fetchPypi {
+>      inherit pname version;
+> -    sha256 = "sha256-3RlTbIq7UGvEESMvncq97bhjJw8O4m+0aFVZgBQOwkM=";
+> +    sha256 = "sha256-N5kZ+e17ZgLOCvV/lcT/hdG1VNqLxh98QOQyM0BmZCA=";
+>    };
+>  
+>    # No tests in archive
 
-diff --git a/pkgs/development/python-modules/neo4j-driver/default.nix b/pkgs/development/python-modules/neo4j-driver/default.nix
-index 63a2efafbd6e..c86ae1b00c4f 100644
---- a/pkgs/development/python-modules/neo4j-driver/default.nix
-+++ b/pkgs/development/python-modules/neo4j-driver/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "neo4j-driver";
--  version = "4.4.2";
-+  version = "4.4.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "neo4j";
-     repo = "neo4j-python-driver";
-     rev = version;
--    sha256 = "sha256-rYedmxQvT+RjVdbDckLv00J4YuEQtMuIc8Q5FGWr3Rw=";
-+    sha256 = "sha256-YApj4EA0e3Q9V+ujnJC7/eSS0DybnZH22LnnSla/mw4=";
-   };
- 
-   propagatedBuildInputs = [
+But there are tests on GitHub. Can we run those?
