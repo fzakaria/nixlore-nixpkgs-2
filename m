@@ -1,41 +1,95 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kotatogram-desktop: fix build with KF5.94
-Date: Mon, 25 Apr 2022 01:41:46 +0000
-Message-ID: <170173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kotatogram-desktop: fix build with KF5.94
+Date: Mon, 25 Apr 2022 01:41:47 +0000
+Message-ID: <170173.patch.18833d2d94f6@nixpkgs.nixlore.dev>
+In-Reply-To: <170173@nixpkgs.nixlore.dev>
+References: <170173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170173/commits/18833d2d94f6c937edea83ead19d7dde8bc4bca6
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix build after KDE frameworks updates
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170173
-base-commit: b43d3db76831cb80db01dd2ed50d66175fa2a325
+ .../telegram/kotatogram-desktop/default.nix   |  1 +
+ .../telegram/kotatogram-desktop/kf594.patch   | 57 +++++++++++++++++++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/kf594.patch
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+index f46a918d3c61..d7dbff715bac 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+@@ -98,6 +98,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   patches = [
++    ./kf594.patch
+     ./shortcuts-binary-path.patch
+     # let it build with nixpkgs 10.12 sdk
+     ./kotato-10.12-sdk.patch
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/kf594.patch b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/kf594.patch
+new file mode 100644
+index 000000000000..0fa2d8bc8f6e
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/kf594.patch
+@@ -0,0 +1,57 @@
++diff --git a/Telegram/SourceFiles/platform/linux/linux_wayland_integration.cpp b/Telegram/SourceFiles/platform/linux/linux_wayland_integration.cpp
++index 7641579aa..3c195e397 100644
++--- a/Telegram/SourceFiles/platform/linux/linux_wayland_integration.cpp
+++++ b/Telegram/SourceFiles/platform/linux/linux_wayland_integration.cpp
++@@ -9,10 +9,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
++ 
++ #include "base/platform/base_platform_info.h"
++ 
++-#include <connection_thread.h>
++-#include <registry.h>
++-#include <surface.h>
++-#include <plasmashell.h>
+++#include <KWayland/Client/connection_thread.h>
+++#include <KWayland/Client/registry.h>
+++#include <KWayland/Client/surface.h>
+++#include <KWayland/Client/plasmashell.h>
++ 
++ using namespace KWayland::Client;
++ 
++Submodule Telegram/lib_base contains modified content
++diff --git a/Telegram/lib_base/base/platform/linux/base_linux_wayland_integration.cpp b/Telegram/lib_base/base/platform/linux/base_linux_wayland_integration.cpp
++index 32f0de6..30a087f 100644
++--- a/Telegram/lib_base/base/platform/linux/base_linux_wayland_integration.cpp
+++++ b/Telegram/lib_base/base/platform/linux/base_linux_wayland_integration.cpp
++@@ -13,11 +13,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
++ #include <QtCore/QPointer>
++ #include <QtGui/QWindow>
++ 
++-#include <connection_thread.h>
++-#include <registry.h>
++-#include <surface.h>
++-#include <xdgforeign.h>
++-#include <idleinhibit.h>
+++#include <KWayland/Client/connection_thread.h>
+++#include <KWayland/Client/registry.h>
+++#include <KWayland/Client/surface.h>
+++#include <KWayland/Client/xdgforeign.h>
+++#include <KWayland/Client/idleinhibit.h>
++ 
++ using namespace KWayland::Client;
++ 
++Submodule Telegram/lib_ui contains modified content
++diff --git a/Telegram/lib_ui/ui/platform/linux/ui_linux_wayland_integration.cpp b/Telegram/lib_ui/ui/platform/linux/ui_linux_wayland_integration.cpp
++index 01f1e80..163cb6a 100644
++--- a/Telegram/lib_ui/ui/platform/linux/ui_linux_wayland_integration.cpp
+++++ b/Telegram/lib_ui/ui/platform/linux/ui_linux_wayland_integration.cpp
++@@ -24,8 +24,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
++ #include <private/qwaylandwindow_p.h>
++ #include <private/qwaylandshellsurface_p.h>
++ 
++-#include <connection_thread.h>
++-#include <registry.h>
+++#include <KWayland/Client/connection_thread.h>
+++#include <KWayland/Client/registry.h>
++ 
++ Q_DECLARE_METATYPE(QMargins);
++ 
