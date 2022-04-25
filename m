@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: use one line per IP in /etc/hosts
-Date: Tue, 19 Apr 2022 08:16:02 +0000
-Message-ID: <119236.c1102265586@nixpkgs.nixlore.dev>
-In-Reply-To: <119236@nixpkgs.nixlore.dev>
-References: <119236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] uboot: Init ubootLibretechAC, using buildUBootMesonGXL
+Date: Mon, 25 Apr 2022 02:54:42 +0000
+Message-ID: <119371.c1108012045@nixpkgs.nixlore.dev>
+In-Reply-To: <119371@nixpkgs.nixlore.dev>
+References: <119371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119236#issuecomment-1102265586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119371#issuecomment-1108012045
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
