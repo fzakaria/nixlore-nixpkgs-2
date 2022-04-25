@@ -1,99 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.limits: enable tests
-Date: Mon, 25 Apr 2022 22:09:12 +0000
-Message-ID: <170334.patch.a14a3f1e3c66@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python39Packages.limits: 2.4.0 -> 2.6.1
+Date: Mon, 25 Apr 2022 22:09:13 +0000
+Message-ID: <170334.patch.22f5d327101d@nixpkgs.nixlore.dev>
 In-Reply-To: <170334@nixpkgs.nixlore.dev>
 References: <170334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170334/commits/a14a3f1e3c66e93b9403d3fd9dd38b099e1574db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170334/commits/22f5d327101dbf13c072761417f460ed413725e8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/limits/default.nix         | 62 ++++++++++++++++---
- 1 file changed, 55 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/limits/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/limits/default.nix b/pkgs/development/python-modules/limits/default.nix
-index 7cb622df047e..ba31679ebac3 100644
+index ba31679ebac3..451bcb4466a1 100644
 --- a/pkgs/development/python-modules/limits/default.nix
 +++ b/pkgs/development/python-modules/limits/default.nix
-@@ -1,21 +1,69 @@
--{ lib, fetchPypi, buildPythonPackage, six }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hiro
-+, pymemcache
-+, pymongo
-+, pytest-asyncio
-+, pytest-lazy-fixture
-+, pytestCheckHook
-+, pythonOlder
-+, redis
-+, setuptools
-+}:
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
    pname = "limits";
-   version = "2.4.0";
-+  format = "setuptools";
+-  version = "2.4.0";
++  version = "2.6.1";
+   format = "setuptools";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-jiK2PfJjECB6d7db1HRZnwpGE6fZFjZQ7TpCjpzHrjU=";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "alisaifee";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-KSYcIdLQ6TZpimxXyV88/V35GbBJ/9k9+UBM2KTMRR4=";
+   disabled = pythonOlder "3.7";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "alisaifee";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-KSYcIdLQ6TZpimxXyV88/V35GbBJ/9k9+UBM2KTMRR4=";
++    hash = "sha256-4Njai0LT72U9Ra4pgHU0ZjF9oZexbijUgLFYaZi/LgE=";
    };
  
--  propagatedBuildInputs = [ six ];
-+  propagatedBuildInputs = [
-+    setuptools
-+    redis
-+    pymemcache
-+    pymongo
-+  ];
-+
-+  checkInputs = [
-+    hiro
-+    pytest-asyncio
-+    pytest-lazy-fixture
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pytest.ini \
-+      --replace "--cov=limits" "" \
-+      --replace "-K" ""
-+    # redis-py-cluster doesn't support redis > 4
-+    substituteInPlace tests/conftest.py \
-+      --replace "import rediscluster" ""
-+  '';
- 
--  doCheck = false; # ifilter
-+  pythonImportsCheck = [
-+    "limits"
-+  ];
-+
-+  pytestFlagsArray = [
-+    # All other tests require a running Docker instance
-+    "tests/test_limits.py"
-+    "tests/test_ratelimit_parser.py"
-+    "tests/test_limit_granularities.py"
-+  ];
- 
-   meta = with lib; {
-     description = "Rate limiting utilities";
--    license = licenses.mit;
-     homepage = "https://limits.readthedocs.org/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+   propagatedBuildInputs = [
