@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jm-g" <jm-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devspace: init at 5.18.4
-Date: Mon, 25 Apr 2022 07:02:32 +0000
-Message-ID: <169625.c1108150552@nixpkgs.nixlore.dev>
-In-Reply-To: <169625@nixpkgs.nixlore.dev>
-References: <169625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk: 11.0.12+7 -> 11.0.15.+10, 17.0.1+12 -> 17.0.3.+7
+Date: Mon, 25 Apr 2022 08:24:56 +0000
+Message-ID: <169581.c1108241789@nixpkgs.nixlore.dev>
+In-Reply-To: <169581@nixpkgs.nixlore.dev>
+References: <169581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169625#issuecomment-1108150552
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169581#issuecomment-1108241789
+X-GitHub-Login: jm-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/826
+What is holding this back?
