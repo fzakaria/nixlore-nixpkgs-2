@@ -1,51 +1,101 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.dropbox: Clean up package and enable more tests
-Date: Mon, 25 Apr 2022 16:50:26 +0000
-Message-ID: <170289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dropbox: Clean up package and enable more tests
+Date: Mon, 25 Apr 2022 16:50:27 +0000
+Message-ID: <170289.patch.e0516f24a9a8@nixpkgs.nixlore.dev>
+In-Reply-To: <170289@nixpkgs.nixlore.dev>
+References: <170289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170289/commits/e0516f24a9a8db7cd6e0c7dcfc8180b8c113b52e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Followup to #170261 .
-Clean up dependencies, enable the unittests at least.
-
-~Open issue (tips welcome):~
-```
-$ ls result/lib/python3.9/site-packages/
-dropbox  dropbox-0.0.0.dist-info
-```
-~Any idea why this would get a 0.0.0 version? This (probably) causes `maestral` to fail to find a matching version.~
-
-@peterhoeg
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170289
-base-commit: 6a323903ad07de6680169bb0423c5cea9db41d82
+ .../python-modules/dropbox/default.nix        | 46 +++++++++++++++----
+ 1 file changed, 36 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dropbox/default.nix b/pkgs/development/python-modules/dropbox/default.nix
+index 77abbc938eb4..59b9b8fe0af7 100644
+--- a/pkgs/development/python-modules/dropbox/default.nix
++++ b/pkgs/development/python-modules/dropbox/default.nix
+@@ -1,12 +1,13 @@
+ { lib
+ , buildPythonPackage
++, pythonOlder
+ , fetchFromGitHub
+ , requests
+-, urllib3
+-, mock
+-, setuptools
++, six
+ , stone
+-, pythonOlder
++, mock
++, pytest-mock
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -20,29 +21,54 @@ buildPythonPackage rec {
+     owner = "dropbox";
+     repo = "dropbox-sdk-python";
+     rev = "v${version}";
+-    sha256 = "sha256-pq/LkyOCS0PnujfN9aIx42aeZ8tw4XvRQ4Vid/nXgWE=";
++    hash = "sha256-pq/LkyOCS0PnujfN9aIx42aeZ8tw4XvRQ4Vid/nXgWE=";
+   };
+ 
+   propagatedBuildInputs = [
+     requests
+-    urllib3
+-    mock
+-    setuptools
++    six
+     stone
+   ];
+ 
++  checkInputs = [
++    mock
++    pytest-mock
++    pytestCheckHook
++  ];
++
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace "'pytest-runner == 5.2.0'," ""
+   '';
+ 
+-  # Set DROPBOX_TOKEN environment variable to a valid token.
+-  doCheck = false;
++  doCheck = true;
+ 
+   pythonImportsCheck = [
+     "dropbox"
+   ];
+ 
++  # Set SCOPED_USER_DROPBOX_TOKEN environment variable to a valid value.
++  disabledTests = [
++    "test_default_oauth2_urls"
++    "test_bad_auth"
++    "test_multi_auth"
++    "test_refresh"
++    "test_app_auth"
++    "test_downscope"
++    "test_rpc"
++    "test_upload_download"
++    "test_bad_upload_types"
++    "test_clone_when_user_linked"
++    "test_with_path_root_constructor"
++    "test_path_root"
++    "test_path_root_err"
++    "test_versioned_route"
++    "test_team"
++    "test_as_user"
++    "test_as_admin"
++    "test_clone_when_team_linked"
++  ];
++
+   meta = with lib; {
+     description = "Python library for Dropbox's HTTP-based Core and Datastore APIs";
+     homepage = "https://github.com/dropbox/dropbox-sdk-python";
