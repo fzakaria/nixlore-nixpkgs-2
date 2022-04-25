@@ -1,27 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] webrtc-audio-processing: enable powerpc64le
-Date: Mon, 25 Apr 2022 05:49:38 +0000
-Message-ID: <170191.rc857275586@nixpkgs.nixlore.dev>
-In-Reply-To: <170191.rc857274485@nixpkgs.nixlore.dev>
-References: <170191@nixpkgs.nixlore.dev> <170191.rc857274485@nixpkgs.nixlore.dev>
+Date: Mon, 25 Apr 2022 05:59:00 +0000
+Message-ID: <170191.c1108108167@nixpkgs.nixlore.dev>
+In-Reply-To: <170191@nixpkgs.nixlore.dev>
+References: <170191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170191#discussion_r857275586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170191#issuecomment-1108108167
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/webrtc-audio-processing/enable-powerpc.patch b/pkgs/development/libraries/webrtc-audio-processing/enable-powerpc.patch
-> @@ -0,0 +1,18 @@
-> [...]
-> + #define WEBRTC_ARCH_X86
-> + #define WEBRTC_ARCH_32_BITS
-> + #define WEBRTC_ARCH_LITTLE_ENDIAN
-> ++#elif defined(__powerpc64__)
-> ++#define WEBRTC_ARCH_64_BITS
-> ++// TODO/FIXME: detect big-endian
-> ++#define WEBRTC_ARCH_LITTLE_ENDIAN
-> ++#elif defined(__powerpc__)
-
-You're right.  Hang on.
+Okay, let's see if I remember how to change the base branch without mass-inviting every single nixpkgs reviewer.... ::crosses fingers::
