@@ -1,86 +1,62 @@
 From: "=" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mkNugetSource: fix bug in metadata generation
-Date: Mon, 25 Apr 2022 18:13:22 +0000
-Message-ID: <170300.patch.aa8dcefedc36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] buildDotnetModule: nuget source cleanup
+Date: Mon, 25 Apr 2022 18:13:23 +0000
+Message-ID: <170300.patch.eb9124ee572e@nixpkgs.nixlore.dev>
 In-Reply-To: <170300@nixpkgs.nixlore.dev>
 References: <170300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170300/commits/aa8dcefedc36de87d906a102383151257cf7965c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170300/commits/eb9124ee572e2deb4f06df2b54a2bc2f4f601318
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This improves the metadata generation, previously it would take any
-"license" entry from the nuspec, and tried to match it to an spdx ID from
-"lib.licenses".
+There used to be a few issues with the way we generate the nuget source:
 
-Sometimes however licenses are provided in plain-text, which we
-obviously cannot cleanly resolve. This resulted in in useless information
-("LICENSE.txt") being written to "meta.license".
+* The derivation generated for the deps would have "nuget-deps" in them twice:
+  /nix/store/...-foo-1.0-nuget-deps-nuget-deps
+
+* We always tried to generate the dependencies for "projectReferences"
+  even when it wasn't set, causing a warning.
+
+This fixes those issues :)
 ---
- .../dotnet/make-nuget-source/default.nix      | 44 +++++++++++--------
- 1 file changed, 26 insertions(+), 18 deletions(-)
+ .../dotnet/build-dotnet-module/default.nix        | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/build-support/dotnet/make-nuget-source/default.nix b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-index 0690a05aa2bc..8dc77f3aac03 100644
---- a/pkgs/build-support/dotnet/make-nuget-source/default.nix
-+++ b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-@@ -1,30 +1,38 @@
- { dotnetPackages, lib, xml2, stdenvNoCC }:
--{ name, description ? "", deps ? [] }:
-+
-+{ name
-+, description ? ""
-+, deps ? []
-+}:
-+
- let
--  _nuget-source = stdenvNoCC.mkDerivation rec {
-+  nuget-source = stdenvNoCC.mkDerivation rec {
-     inherit name;
--    meta.description = description;
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+index b5651d72a920..6e7388a4a75e 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+@@ -74,13 +74,16 @@ let
+     inherit dotnet-sdk dotnet-test-sdk disabledTests nuget-source dotnet-runtime runtimeDeps buildType;
+   }) dotnetConfigureHook dotnetBuildHook dotnetCheckHook dotnetInstallHook dotnetFixupHook;
  
-+    meta.description = description;
-     nativeBuildInputs = [ dotnetPackages.Nuget xml2 ];
+-  _nugetDeps = mkNugetDeps { name = "${name}-nuget-deps"; nugetDeps = import nugetDeps; };
+-  _localDeps = linkFarmFromDrvs "${name}-local-nuget-deps" projectReferences;
++  localDeps = if (projectReferences != [])
++    then linkFarmFromDrvs "${name}-project-references" projectReferences
++    else null;
 +
-     buildCommand = ''
-       export HOME=$(mktemp -d)
-       mkdir -p $out/{lib,share}
++  _nugetDeps = mkNugetDeps { inherit name; nugetDeps = import nugetDeps; };
  
--      nuget sources Add -Name nixos -Source "$out/lib"
--      ${ lib.concatMapStringsSep "\n" (dep:
--          ''nuget init "${dep}" "$out/lib"''
--        ) deps }
-+      ${lib.concatMapStringsSep "\n" (dep: ''
-+        nuget init "${dep}" "$out/lib"
-+      '') deps}
+   nuget-source = mkNugetSource {
+-    name = "${args.pname}-nuget-source";
+-    description = "A Nuget source with the dependencies for ${args.pname}";
+-    deps = [ _nugetDeps _localDeps ];
++    name = "${name}-nuget-source";
++    description = "A Nuget source with the dependencies for ${name}";
++    deps = [ _nugetDeps ] ++ lib.optional (localDeps != null) localDeps;
+   };
  
--      # Generates a list of all unique licenses' spdx ids.
-+      # Generates a list of all licenses' spdx ids, if available.
-+      # Note that this currently ignores any license provided in plain text (e.g. "LICENSE.txt")
-       find "$out/lib" -name "*.nuspec" -exec sh -c \
--        "xml2 < {} | grep "license=" | cut -d'=' -f2" \; | sort -u > $out/share/licenses
-+        "NUSPEC=\$(xml2 < {}) && echo "\$NUSPEC" | grep license/@type=expression | tr -s \  '\n' | grep "license=" | cut -d'=' -f2" \
-+      \; | sort -u > $out/share/licenses
-     '';
--} // { # This is done because we need data from `$out` for `meta`. We have to use overrides as to not hit infinite recursion.
--  meta.licence = let
--    depLicenses = lib.splitString "\n" (builtins.readFile "${_nuget-source}/share/licenses");
--    getLicence = spdx: lib.filter (license: license.spdxId or null == spdx) (builtins.attrValues lib.licenses);
--  in (lib.flatten (lib.forEach depLicenses (spdx:
--    if (getLicence spdx) != [] then (getLicence spdx) else [] ++ lib.optional (spdx != "") spdx
--  )));
--};
--in _nuget-source
-+  } // { # We need data from `$out` for `meta`, so we have to use overrides as to not hit infinite recursion.
-+    meta.licence = let
-+      depLicenses = lib.splitString "\n" (builtins.readFile "${nuget-source}/share/licenses");
-+    in (lib.flatten (lib.forEach depLicenses (spdx:
-+      if (spdx != "")
-+        then lib.getLicenseFromSpdxId spdx
-+        else []
-+    )));
-+  };
-+in nuget-source
+ in stdenvNoCC.mkDerivation (args // {
+@@ -103,6 +106,8 @@ in stdenvNoCC.mkDerivation (args // {
+   dontWrapGApps = args.dontWrapGApps or true;
+ 
+   passthru = {
++    inherit nuget-source;
++
+     fetch-deps = writeScript "fetch-${pname}-deps" ''
+       set -euo pipefail
+       cd "$(dirname "''${BASH_SOURCE[0]}")"
