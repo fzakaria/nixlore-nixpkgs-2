@@ -1,38 +1,20 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "senorsmile" <senorsmile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: omnisharp can't find libhostfxr.so
-Date: Mon, 25 Apr 2022 17:22:08 +0000
-Message-ID: <166543.c1108841516@nixpkgs.nixlore.dev>
-In-Reply-To: <166543@nixpkgs.nixlore.dev>
-References: <166543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ansible: prune old versions; restructure
+Date: Mon, 25 Apr 2022 21:37:17 +0000
+Message-ID: <166447.c1109065655@nixpkgs.nixlore.dev>
+In-Reply-To: <166447@nixpkgs.nixlore.dev>
+References: <166447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166543#issuecomment-1108841516
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166447#issuecomment-1109065655
+X-GitHub-Login: senorsmile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some investigation, the issue with System.Config.ConfigurationManager in upstream repo was fixed by https://github.com/OmniSharp/omnisharp-roslyn/pull/2359
+I was about to submit a simple PR to update ansible and ansible-core:
+https://github.com/NixOS/nixpkgs/compare/master...senorsmile:ansible-core-2.12.5
 
-This was fixed by removing the problematic dll during build, causing omnisharp-roslyn to find the dll in dotnet sdk folder, and bind properly. But since it was added to the build.cake file, which nix build doesn't use, the fix did not carry over to nixpkgs.
+But then I found this PR.  
 
-The simple solution is to add a manual removal of dlls to the `installPhase`, mimicking the hack upstream. This causes omnisharp to work again on my machine:
-
-```nix
-  omnisharp-roslyn = super.omnisharp-roslyn.overrideAttrs (old: rec {
-    installPhase = ''
-      mkdir -p $out/bin
-      cp -r bin/Release/OmniSharp.Stdio.Driver/net6.0 $out/src
-
-      # Delete files to mimick hacks in https://github.com/OmniSharp/omnisharp-roslyn/blob/bdc14ca/build.cake#L594
-      rm $out/src/NuGet.*.dll
-      rm $out/src/System.Configuration.ConfigurationManager.dll
-
-      makeWrapper $out/src/OmniSharp $out/bin/omnisharp \
-        --prefix DOTNET_ROOT : ${super.dotnet-sdk} \
-        --suffix PATH : ${super.dotnet-sdk}/bin
-    '';
-  });
-```
-
-I'm going to try adding the above fix in a PR to nixpkgs.
+I'd be happy to help test these changes and contribute, although I've just started learning Nix.
