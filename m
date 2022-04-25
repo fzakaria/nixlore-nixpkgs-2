@@ -1,39 +1,50 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jitsi-meet-electron: 2022.1.1 -> 2022.3.1
-Date: Mon, 25 Apr 2022 18:33:11 +0000
-Message-ID: <170303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jitsi-meet-electron: 2022.1.1 -> 2022.3.1
+Date: Mon, 25 Apr 2022 18:33:12 +0000
+Message-ID: <170303.patch.3164b93ebcfa@nixpkgs.nixlore.dev>
+In-Reply-To: <170303@nixpkgs.nixlore.dev>
+References: <170303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170303/commits/3164b93ebcfa7fe49a5eababa04c5c33635dda74
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170303
-base-commit: 7f4a8f37d4621b27fc0c4eeb3880ecf1cb055371
+ .../instant-messengers/jitsi-meet-electron/default.nix        | 4 ++--
+ pkgs/top-level/all-packages.nix                               | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
+index 2395a196f605..75c8ff93f5a9 100644
+--- a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
++++ b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jitsi-meet-electron";
+-  version = "2022.1.1";
++  version = "2022.3.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/jitsi/jitsi-meet-electron/releases/download/v${version}/jitsi-meet-x86_64.AppImage";
+-    sha256 = "0x3fdqgjnsd570b7nszfx3h8l5c8x2kg32ig85n2a2g481c7xi6l";
++    sha256 = "sha256-/5WpjmTLwQN73m7nHg4DKPbXIbD9WyJ+YBbFMD4ZDfg=";
+     name = "${pname}-${version}.AppImage";
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 792b61ab0df2..e2c0b12dde61 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35158,7 +35158,7 @@ with pkgs;
+     jami-daemon jami-libclient jami-client-gnome jami-client-qt;
+ 
+   jitsi-meet-electron = callPackage ../applications/networking/instant-messengers/jitsi-meet-electron {
+-    electron = electron_16;
++    electron = electron_17;
+   };
+ 
+   zenstates = callPackage ../os-specific/linux/zenstates {};
