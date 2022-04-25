@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wakeonwlan: init WoWLAN service
-Date: Mon, 18 Apr 2022 18:15:46 +0000
-Message-ID: <135063.c1101624410@nixpkgs.nixlore.dev>
-In-Reply-To: <135063@nixpkgs.nixlore.dev>
-References: <135063@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Gnome Layout Switcher
+Date: Mon, 25 Apr 2022 12:21:56 +0000
+Message-ID: <135336.c1108501040@nixpkgs.nixlore.dev>
+In-Reply-To: <135336@nixpkgs.nixlore.dev>
+References: <135336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135063#issuecomment-1101624410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135336#issuecomment-1108501040
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
