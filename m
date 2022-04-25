@@ -1,19 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gay: fix build
-Date: Mon, 25 Apr 2022 04:11:56 +0000
-Message-ID: <170062.c1108056178@nixpkgs.nixlore.dev>
-In-Reply-To: <170062@nixpkgs.nixlore.dev>
-References: <170062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpdf: 4.03 -> 4.04
+Date: Mon, 25 Apr 2022 04:32:54 +0000
+Message-ID: <170179.r951336358@nixpkgs.nixlore.dev>
+In-Reply-To: <170179@nixpkgs.nixlore.dev>
+References: <170179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170062#issuecomment-1108056178
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170179#pullrequestreview-951336358
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170062` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- gay
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
