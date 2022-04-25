@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Systemd shutdown ramfs fixup
-Date: Mon, 25 Apr 2022 11:50:39 +0000
-Message-ID: <170123.r951738674@nixpkgs.nixlore.dev>
-In-Reply-To: <170123@nixpkgs.nixlore.dev>
-References: <170123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Grafana Mimir: init at v2.0.0
+Date: Mon, 25 Apr 2022 12:01:20 +0000
+Message-ID: <170089.merged.1650888080@nixpkgs.nixlore.dev>
+In-Reply-To: <170089@nixpkgs.nixlore.dev>
+References: <170089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170123#pullrequestreview-951738674
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170089
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Can we update the VM test (and assert for some more outputs that should be visible in stdout)?
+Merged into master as c3c33251e2894d05e3fb7ff3bb7857f543f09055.
