@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-remote: 2.3.6 -> 2.3.7
-Date: Mon, 25 Apr 2022 23:20:23 +0000
-Message-ID: <170177.merged.1650928823@nixpkgs.nixlore.dev>
-In-Reply-To: <170177@nixpkgs.nixlore.dev>
-References: <170177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shortwave: 2.0.1 -> 3.0.0
+Date: Mon, 25 Apr 2022 23:30:25 +0000
+Message-ID: <170168.merged.1650929425@nixpkgs.nixlore.dev>
+In-Reply-To: <170168@nixpkgs.nixlore.dev>
+References: <170168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170177
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170168
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40f8a638c285c8480da17b167bfba1e775c873e2.
+Merged into master as ff1989edb34baccde895a65efe09fa4bedae3021.
