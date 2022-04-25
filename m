@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [WIP] soundux: init at 0.2.7
-Date: Mon, 25 Apr 2022 10:20:56 +0000
-Message-ID: <160181.c1108378928@nixpkgs.nixlore.dev>
-In-Reply-To: <160181@nixpkgs.nixlore.dev>
-References: <160181@nixpkgs.nixlore.dev>
+Date: Mon, 25 Apr 2022 12:24:36 +0000
+Message-ID: <160181.rc857568441@nixpkgs.nixlore.dev>
+In-Reply-To: <160181.patch.f085d17a21ba@nixpkgs.nixlore.dev>
+References: <160181@nixpkgs.nixlore.dev> <160181.patch.f085d17a21ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160181#issuecomment-1108378928
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160181#discussion_r857568441
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/audio/soundux/default.nix b/pkgs/applications/audio/soundux/default.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://soundux.rocks/";
+> +    description = "cross-platform soundboard";
+> +    license = licenses.gpl3Only;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ dandellion ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/827
+Is it intentional that you are not listed as maintainer?
