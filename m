@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs tree-sitter packages don't work
-Date: Sat, 23 Apr 2022 20:08:39 +0000
-Message-ID: <108089.closed.1650744519@nixpkgs.nixlore.dev>
-In-Reply-To: <108089@nixpkgs.nixlore.dev>
-References: <108089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caprine-bin: init at 2.55.2
+Date: Mon, 25 Apr 2022 06:14:45 +0000
+Message-ID: <108400.c1108118926@nixpkgs.nixlore.dev>
+In-Reply-To: <108400@nixpkgs.nixlore.dev>
+References: <108400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108089
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108400#issuecomment-1108118926
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This worked for me up until recently. If I checkout this branch and merge latest master into it it works again for me. @SuperSandro2000 seems all your requests were satisfied, mind looking again?
