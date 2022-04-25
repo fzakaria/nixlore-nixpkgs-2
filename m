@@ -1,86 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "armeenm" <armeenm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.update-dotdee: disable failing test
-Date: Mon, 25 Apr 2022 19:42:26 +0000
-Message-ID: <170312.patch.0dc64213dc7d@nixpkgs.nixlore.dev>
-In-Reply-To: <170312@nixpkgs.nixlore.dev>
-References: <170312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mruby-zest: 3.0.5 -> 3.0.6
+Date: Mon, 25 Apr 2022 19:43:21 +0000
+Message-ID: <170280.rc857968594@nixpkgs.nixlore.dev>
+In-Reply-To: <170280.rc857950216@nixpkgs.nixlore.dev>
+References: <170280@nixpkgs.nixlore.dev> <170280.rc857950216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170312/commits/0dc64213dc7d792ea07deda5da31ad53ec8b40f8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170280#discussion_r857968594
+X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update inputs
-- add pythonImportsCheck
-- switch to pytestCheckHook
-- disable on older Python releases
----
- .../python-modules/update-dotdee/default.nix  | 45 +++++++++++++++++--
- 1 file changed, 42 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/audio/zynaddsubfx/mruby-zest/default.nix b/pkgs/applications/audio/zynaddsubfx/mruby-zest/default.nix
+> @@ -55,22 +56,21 @@ let
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = pname;
+>      repo = "${pname}-build";
+>      rev = version;
+> -    sha256 = "0fxljrgamgz2rm85mclixs00b0f2yf109jc369039n1vf0l5m57d";
+> +    hash = "sha256-rIb6tQimwrUj+623IU5zDyKNWsNYYBElLQClOsP+5Dc=";
+>      fetchSubmodules = true;
 
-diff --git a/pkgs/development/python-modules/update-dotdee/default.nix b/pkgs/development/python-modules/update-dotdee/default.nix
-index 1532fca78c4c..a89f0df403c3 100644
---- a/pkgs/development/python-modules/update-dotdee/default.nix
-+++ b/pkgs/development/python-modules/update-dotdee/default.nix
-@@ -1,17 +1,56 @@
--{ lib, buildPythonPackage, fetchFromGitHub, executor, naturalsort }:
-+{ lib
-+, buildPythonPackage
-+, coloredlogs
-+, executor
-+, fetchFromGitHub
-+, humanfriendly
-+, naturalsort
-+, property-manager
-+, pytestCheckHook
-+, pythonOlder
-+, six
-+}:
- 
- buildPythonPackage rec {
-   pname = "update-dotdee";
-   version = "6.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "xolox";
-     repo = "python-update-dotdee";
-     rev = version;
--    sha256 = "sha256-2k7FdgWM0ESHQb2za87yhXGaR/rbMYLVcv10QexUH1A=";
-+    hash = "sha256-2k7FdgWM0ESHQb2za87yhXGaR/rbMYLVcv10QexUH1A=";
-   };
- 
--  propagatedBuildInputs = [ executor naturalsort ];
-+  propagatedBuildInputs = [
-+    coloredlogs
-+    executor
-+    humanfriendly
-+    naturalsort
-+    property-manager
-+    six
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace tox.ini \
-+      --replace " --cov --showlocals --verbose" ""
-+  '';
-+
-+  pythonImportsCheck = [
-+    "update_dotdee"
-+  ];
-+
-+  disabledTests = [
-+    # TypeError: %o format: an integer is required, not str
-+    "test_executable"
-+  ];
- 
-   meta = with lib; {
-     description = "Generic modularized configuration file manager";
+As per the comment above `postPatch`, I think we can keep it and simply remove the submodule overrides that are being symlinked in. Builds/runs fine doing so.
