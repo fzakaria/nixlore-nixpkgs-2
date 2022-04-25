@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling Clang_12 for aarch64
-Date: Wed, 20 Apr 2022 20:51:31 +0000
-Message-ID: <140813.closed.1650487891@nixpkgs.nixlore.dev>
-In-Reply-To: <140813@nixpkgs.nixlore.dev>
-References: <140813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtcreator: 4.14.0 -> 5.0.2
+Date: Mon, 25 Apr 2022 02:54:57 +0000
+Message-ID: <140693.c1108012186@nixpkgs.nixlore.dev>
+In-Reply-To: <140693@nixpkgs.nixlore.dev>
+References: <140693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140813
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140693#issuecomment-1108012186
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
