@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rsynnest" <rsynnest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
-Date: Sun, 24 Apr 2022 17:27:51 +0000
-Message-ID: <164712.c1107883767@nixpkgs.nixlore.dev>
-In-Reply-To: <164712@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsvc: 1.2.4 -> 1.3.0
+Date: Mon, 25 Apr 2022 05:29:33 +0000
+Message-ID: <164629.r951359671@nixpkgs.nixlore.dev>
+In-Reply-To: <164629@nixpkgs.nixlore.dev>
+References: <164629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#issuecomment-1107883767
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164629#pullrequestreview-951359671
+X-GitHub-Login: rsynnest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/nixpkgss-current-development-workflow-is-not-sustainable/18741/53
+LGTM, tested with unifi-video, no issues.
+
+Reviewed-by: rsynnest <rsynnest@users.noreply.github.com>
