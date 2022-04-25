@@ -1,24 +1,23 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gay: fix build
-Date: Mon, 25 Apr 2022 02:59:05 +0000
-Message-ID: <170062.rc857228273@nixpkgs.nixlore.dev>
-In-Reply-To: <170062.rc857154529@nixpkgs.nixlore.dev>
-References: <170062@nixpkgs.nixlore.dev> <170062.rc857154529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.ffcv: fix build
+Date: Mon, 25 Apr 2022 02:59:07 +0000
+Message-ID: <170158.rc857228282@nixpkgs.nixlore.dev>
+In-Reply-To: <170158.patch.f7e3dd7bb2de@nixpkgs.nixlore.dev>
+References: <170158@nixpkgs.nixlore.dev> <170158.patch.f7e3dd7bb2de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170062#discussion_r857228273
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170158#discussion_r857228282
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gay/default.nix b/pkgs/tools/misc/gay/default.nix
-> @@ -13,6 +13,12 @@ python3Packages.buildPythonApplication rec {
->      sha256 = "sha256-vouEFybcz27bcw/CpAGjFY8NYWQC+V0IE7h1a8XufZ0=";
->    };
->  
-> +  preBuild = ''
+> diff --git a/pkgs/development/python-modules/ffcv/default.nix b/pkgs/development/python-modules/ffcv/default.nix
+> @@ -5,7 +5,7 @@
+>  , numba
+>  , opencv4
+>  , pandas
+> -, pkgconfig
+> +, pkg-config
 
-I find the better way to solve this (i.e. without _weirdly_ removing directories).
-But the problem was gay's setup.py does not exclude docker/ and preview/ directory 
-so setuptools *thinks* they are one of python packages despite the actual fact it's not.
+What's the difference between `pkgconfig` and `pkg-config`?
