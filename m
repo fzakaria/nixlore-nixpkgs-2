@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: Add description attribute from GitHub metadata.
-Date: Tue, 19 Apr 2022 14:16:06 +0000
-Message-ID: <90257.c1102711463@nixpkgs.nixlore.dev>
-In-Reply-To: <90257@nixpkgs.nixlore.dev>
-References: <90257@nixpkgs.nixlore.dev>
+Subject: Re: caprine
+Date: Mon, 25 Apr 2022 10:04:03 +0000
+Message-ID: <90375.closed.1650881043@nixpkgs.nixlore.dev>
+In-Reply-To: <90375@nixpkgs.nixlore.dev>
+References: <90375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90257#issuecomment-1102711463
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90375
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
