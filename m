@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv2: remove python2 option
-Date: Mon, 25 Apr 2022 19:23:18 +0000
-Message-ID: <170271.r952347228@nixpkgs.nixlore.dev>
-In-Reply-To: <170271@nixpkgs.nixlore.dev>
-References: <170271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonInterpreters.graalpython37: remove
+Date: Mon, 25 Apr 2022 19:24:59 +0000
+Message-ID: <170288.c1108951866@nixpkgs.nixlore.dev>
+In-Reply-To: <170288@nixpkgs.nixlore.dev>
+References: <170288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170271#pullrequestreview-952347228
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170288#issuecomment-1108951866
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Can we add an alias for it? If not easily we can skip that.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I didn't find a way to do it. The alias in `pythonPackages` will not work, so there doesn't seem to be a way to use it.
+
+Not that I think people will care. This package is broken for at least 1 year already.
