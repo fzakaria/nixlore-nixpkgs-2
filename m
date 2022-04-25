@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vscode-extensions: update installed extensions
-Date: Mon, 25 Apr 2022 19:40:38 +0000
-Message-ID: <170248.merged.1650915638@nixpkgs.nixlore.dev>
-In-Reply-To: <170248@nixpkgs.nixlore.dev>
-References: <170248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: disable test_write_disk_hardlink test
+Date: Mon, 25 Apr 2022 19:40:56 +0000
+Message-ID: <170310.c1108966198@nixpkgs.nixlore.dev>
+In-Reply-To: <170310@nixpkgs.nixlore.dev>
+References: <170310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170248
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170310#issuecomment-1108966198
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0dfb45812dce27df42b11e45adc8363b06d9bf3.
+Should go into staging-next maybe? https://github.com/NixOS/nixpkgs/pull/169965
