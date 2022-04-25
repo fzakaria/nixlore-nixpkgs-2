@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: update 2022-04-25
-Date: Mon, 25 Apr 2022 05:32:24 +0000
-Message-ID: <170190.merged.1650864744@nixpkgs.nixlore.dev>
-In-Reply-To: <170190@nixpkgs.nixlore.dev>
-References: <170190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webrtc-audio-processing: enable powerpc64le
+Date: Mon, 25 Apr 2022 05:46:48 +0000
+Message-ID: <170191.rc857274485@nixpkgs.nixlore.dev>
+In-Reply-To: <170191.patch.dbf7109d7e45@nixpkgs.nixlore.dev>
+References: <170191@nixpkgs.nixlore.dev> <170191.patch.dbf7109d7e45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170190
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170191#discussion_r857274485
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5774e76bb8c3145eac524be62375c937143b80c.
+> diff --git a/pkgs/development/libraries/webrtc-audio-processing/enable-powerpc.patch b/pkgs/development/libraries/webrtc-audio-processing/enable-powerpc.patch
+> @@ -0,0 +1,18 @@
+> [...]
+> + #define WEBRTC_ARCH_X86
+> + #define WEBRTC_ARCH_32_BITS
+> + #define WEBRTC_ARCH_LITTLE_ENDIAN
+> ++#elif defined(__powerpc64__)
+> ++#define WEBRTC_ARCH_64_BITS
+> ++// TODO/FIXME: detect big-endian
+> ++#define WEBRTC_ARCH_LITTLE_ENDIAN
+> ++#elif defined(__powerpc__)
+
+(Just from context) does this need  #define WEBRTC_ARCH_32_BITS too?
