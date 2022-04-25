@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wheelsandmetal" <wheelsandmetal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] redis-plus-plus: init at 1.3.3
-Date: Mon, 25 Apr 2022 10:24:27 +0000
-Message-ID: <162641.merged.1650882267@nixpkgs.nixlore.dev>
+Date: Mon, 25 Apr 2022 11:17:02 +0000
+Message-ID: <162641.c1108437756@nixpkgs.nixlore.dev>
 In-Reply-To: <162641@nixpkgs.nixlore.dev>
 References: <162641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162641
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162641#issuecomment-1108437756
+X-GitHub-Login: wheelsandmetal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ea2f7b6d0cb7ce0712f2aa80303cda08deb0de2.
+No problem :slightly_smiling_face:! Thanks for the reviews both!
