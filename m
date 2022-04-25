@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.teslajsonpy: 2.0.1 -> 2.0.3
-Date: Mon, 25 Apr 2022 07:28:31 +0000
-Message-ID: <170174.merged.1650871711@nixpkgs.nixlore.dev>
-In-Reply-To: <170174@nixpkgs.nixlore.dev>
-References: <170174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformsh: init at v3.78.0
+Date: Mon, 25 Apr 2022 07:32:22 +0000
+Message-ID: <170065.r951450648@nixpkgs.nixlore.dev>
+In-Reply-To: <170065@nixpkgs.nixlore.dev>
+References: <170065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170174
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170065#pullrequestreview-951450648
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5aabfc4e1a29314928238be71db6f4fb2bb8c012.
+Approved.
+
+LGTM.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
