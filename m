@@ -1,42 +1,106 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lookatme: remove
-Date: Mon, 25 Apr 2022 00:09:14 +0000
-Message-ID: <170162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lookatme: remove
+Date: Mon, 25 Apr 2022 00:09:15 +0000
+Message-ID: <170162.patch.c83d28b8b439@nixpkgs.nixlore.dev>
+In-Reply-To: <170162@nixpkgs.nixlore.dev>
+References: <170162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170162/commits/c83d28b8b439af732b4a4b96ea72d40f88a4f0bc
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-It doesn't look like `lookatme` will be switching to Click 8 anytime soon, so the python2 dep will stay:
-https://github.com/d0c-s4vage/lookatme/issues/131
-https://github.com/NixOS/nixpkgs/pull/158323
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170162
-base-commit: 691b73c588f54f07542391e5965cc583601a6d0e
+ pkgs/tools/misc/lookatme/default.nix | 67 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 -
+ 2 files changed, 69 deletions(-)
+ delete mode 100644 pkgs/tools/misc/lookatme/default.nix
+
+diff --git a/pkgs/tools/misc/lookatme/default.nix b/pkgs/tools/misc/lookatme/default.nix
+deleted file mode 100644
+index 7d2f7338ec24..000000000000
+--- a/pkgs/tools/misc/lookatme/default.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{ lib, python3, fetchFromGitHub }:
+-
+-let
+-  py = python3.override {
+-    packageOverrides = self: super: {
+-      self = py;
+-      # use click 7
+-      click = self.callPackage ../../../development/python2-modules/click/default.nix { };
+-      # needs pyyaml 5
+-      pyyaml = super.pyyaml.overridePythonAttrs (oldAttrs: rec {
+-        name = "${oldAttrs.pname}-${version}";
+-        version = "5.4.1";
+-        src = fetchFromGitHub {
+-          owner = "yaml";
+-          repo = "pyyaml";
+-          rev = version;
+-          sha256 = "sha256-VUqnlOF/8zSOqh6JoEYOsfQ0P4g+eYqxyFTywgCS7gM=";
+-        };
+-        checkPhase = ''
+-          runHook preCheck
+-          PYTHONPATH="tests/lib3:$PYTHONPATH" ${self.python.interpreter} -m test_all
+-          runHook postCheck
+-        '';
+-      });
+-    };
+-  };
+-in
+-with py.pkgs;
+-
+-buildPythonApplication rec {
+-  pname = "lookatme";
+-  version = "2.3.2";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-qIZMkgOm5jXmxTFLTqMBhpLBhfCL8xvUxxqpS6NjcVw=";
+-  };
+-
+-  checkInputs = [
+-    pytest-mock
+-    pytestCheckHook
+-    six
+-  ];
+-
+-  disabledTests = [
+-    # https://github.com/d0c-s4vage/lookatme/issues/126
+-    "test_sanity_check_that_errors_are_detected"
+-    "test_styles_defaults"
+-  ];
+-
+-  propagatedBuildInputs = [
+-    click
+-    pyyaml
+-    pygments
+-    marshmallow
+-    mistune
+-    urwid
+-  ];
+-
+-  meta = with lib; {
+-    description = "An interactive, terminal-based markdown presenter";
+-    homepage = "https://github.com/d0c-s4vage/lookatme";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ ameer ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b9fef9911001..9c898f0d0399 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27690,8 +27690,6 @@ with pkgs;
+     inherit (luajitPackages) luafilesystem;
+   };
+ 
+-  lookatme = callPackage ../tools/misc/lookatme {};
+-
+   looking-glass-client = callPackage ../applications/virtualization/looking-glass-client { };
+ 
+   ltc-tools = callPackage ../applications/audio/ltc-tools { };
