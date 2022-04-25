@@ -1,77 +1,40 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "armeenm" <armeenm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfdiff: 0.92 -> 0.93
-Date: Mon, 25 Apr 2022 02:49:59 +0000
-Message-ID: <170181.patch.02b2dfa9f5a2@nixpkgs.nixlore.dev>
-In-Reply-To: <170181@nixpkgs.nixlore.dev>
-References: <170181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lighthouse: remove
+Date: Mon, 25 Apr 2022 02:54:45 +0000
+Message-ID: <170182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170181/commits/02b2dfa9f5a2e65b56b9261238843636a43c8494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170182
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pdfdiff/default.nix | 31 ++++++++++++----------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+###### Description of changes
+Hasn't seen activity in [5+ years](https://github.com/emgram769/lighthouse) and depends on python2.
 
-diff --git a/pkgs/applications/misc/pdfdiff/default.nix b/pkgs/applications/misc/pdfdiff/default.nix
-index e21b06bf25ca..c80396840e41 100644
---- a/pkgs/applications/misc/pdfdiff/default.nix
-+++ b/pkgs/applications/misc/pdfdiff/default.nix
-@@ -1,37 +1,40 @@
--{ lib, python2Packages, fetchurl, xpdf }:
-+{ lib
-+, fetchFromGitHub
-+, python3Packages
-+, xpdf
-+}:
- 
--python2Packages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "pdfdiff";
--  version = "0.92";
-+  version = "0.93";
- 
--  src = fetchurl {
--    url = "https://www.cs.ox.ac.uk/people/cas.cremers/downloads/software/pdfdiff.py";
--    sha256 = "0zxwjjbklz87wkbhkmsvhc7xmv5php7m2a9vm6ydhmhlxsybf836";
-+  src = fetchFromGitHub {
-+    owner = "cascremers";
-+    repo = "pdfdiff";
-+    rev = version;
-+    hash = "sha256-NPki/PFm0b71Ksak1mimR4w6J2a0jBCbQDTMQR4uZFI=";
-   };
- 
--  buildInputs = [  python2Packages.wrapPython ];
-+  format = "other";
- 
-   dontConfigure = true;
-   dontBuild = true;
-   doCheck = false;
- 
--  unpackPhase = "cp $src pdfdiff.py";
--
-   postPatch = ''
--    sed -i -r 's|pdftotextProgram = "pdftotext"|pdftotextProgram = "${xpdf}/bin/pdftotext"|' pdfdiff.py
--    sed -i -r 's|progName = "pdfdiff.py"|progName = "pdfdiff"|' pdfdiff.py
-+    substituteInPlace pdfdiff.py \
-+      --replace 'pdftotextProgram = "pdftotext"' 'pdftotextProgram = "${xpdf}/bin/pdftotext"' \
-+      --replace 'progName = "pdfdiff.py"' 'progName = "pdfdiff"'
-     '';
- 
-   installPhase = ''
-     mkdir -p $out/bin
-     cp pdfdiff.py $out/bin/pdfdiff
-     chmod +x $out/bin/pdfdiff
--
--    substituteInPlace $out/bin/pdfdiff --replace "#!/usr/bin/python" "#!${python2Packages.python.interpreter}"
-     '';
- 
-   meta = with lib; {
--    homepage = "http://www.cs.ox.ac.uk/people/cas.cremers/misc/pdfdiff.html";
-+    homepage = "https://github.com/cascremers/pdfdiff";
-     description = "Tool to view the difference between two PDF or PS files";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170182
+base-commit: 550162327f99a99e928739ca4d61a741b17653a2
