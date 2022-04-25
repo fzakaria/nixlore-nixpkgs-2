@@ -1,50 +1,46 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.testtools: use setuptoolsDepsVersionsHook
-Date: Mon, 25 Apr 2022 23:38:51 +0000
-Message-ID: <170346.patch.2db12bd4dc54@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] bikeshed: use setuptoolsDepsVersionsHook
+Date: Mon, 25 Apr 2022 23:38:52 +0000
+Message-ID: <170346.patch.68db68ce0d05@nixpkgs.nixlore.dev>
 In-Reply-To: <170346@nixpkgs.nixlore.dev>
 References: <170346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170346/commits/2db12bd4dc54f5dc1ea6151cc88d02d7af57865c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170346/commits/68db68ce0d05a3994b521ff133e5a31e6f39b36a
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/testtools/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/bikeshed/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/testtools/default.nix b/pkgs/development/python-modules/testtools/default.nix
-index 84900ad5477e..6ed819d760b6 100644
---- a/pkgs/development/python-modules/testtools/default.nix
-+++ b/pkgs/development/python-modules/testtools/default.nix
-@@ -7,6 +7,7 @@
- , unittest2
- , traceback2
- , testscenarios
+diff --git a/pkgs/applications/misc/bikeshed/default.nix b/pkgs/applications/misc/bikeshed/default.nix
+index 330235b80d73..dcd39a4a5237 100644
+--- a/pkgs/applications/misc/bikeshed/default.nix
++++ b/pkgs/applications/misc/bikeshed/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonApplication
+ , fetchPypi
 +, setuptoolsDepsVersionsHook
- }:
- 
- buildPythonPackage rec {
-@@ -18,6 +19,7 @@ buildPythonPackage rec {
-     sha256 = "57c13433d94f9ffde3be6534177d10fb0c1507cc499319128958ca91a65cb23f";
+ # build inputs
+ , aiofiles
+ , aiohttp
+@@ -29,12 +30,10 @@ buildPythonApplication rec {
+     sha256 = "sha256-vJW4yNbKCZraJ5vx8FheNsBl+zObGoLFgAVqoU0p9QQ=";
    };
  
+-  # Relax requirements from "==" to ">="
 +  nativeBuildInputs = [ setuptoolsDepsVersionsHook ];
-   propagatedBuildInputs = [ pbr python-mimeparse extras ];
-   buildInputs = [ traceback2 ];
- 
-@@ -25,10 +27,7 @@ buildPythonPackage rec {
-   doCheck = false;
-   checkInputs = [ testscenarios ];
- 
--  # testtools 2.0.0 and up has a circular run-time dependency on futures
++
+   # https://github.com/tabatkins/bikeshed/issues/2178
 -  postPatch = ''
--    substituteInPlace requirements.txt --replace "fixtures>=1.3.0" ""
+-    substituteInPlace requirements.txt \
+-      --replace "==" ">="
 -  '';
-+  removePythonDeps = [ "fixtures" ];
++  relaxPythonDeps = true;
  
-   meta = {
-     description = "A set of extensions to the Python standard library's unit testing framework";
+   propagatedBuildInputs = [
+     aiofiles
