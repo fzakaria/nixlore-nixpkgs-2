@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.7.1_=E2=86=92_2.8.0?=
-Date: Mon, 25 Apr 2022 19:46:38 +0000
-Message-ID: <168727.c1108971216@nixpkgs.nixlore.dev>
-In-Reply-To: <168727@nixpkgs.nixlore.dev>
-References: <168727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.jsonb_deep_sum: init at unstable-2021-12-24
+Date: Mon, 25 Apr 2022 22:03:54 +0000
+Message-ID: <168701.rc858062445@nixpkgs.nixlore.dev>
+In-Reply-To: <168701.rc851560180@nixpkgs.nixlore.dev>
+References: <168701@nixpkgs.nixlore.dev> <168701.rc851560180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168727#issuecomment-1108971216
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168701#discussion_r858062445
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1002,6 +1002,7 @@ mapAliases ({
+>  
+>    # postgresql plugins
+>    cstore_fdw = postgresqlPackages.cstore_fdw;
+> +  jsonb_deep_sum = postgresqlPackages.jsonb_deep_sum;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/830
+Thanks!
