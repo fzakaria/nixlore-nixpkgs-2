@@ -1,15 +1,26 @@
-From: "pborzenkov" <pborzenkov@users.noreply.github.com>
+From: "olafklingt" <olafklingt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 112: calibre-web-0.6.13: 2 advisories [9.9]
-Date: Mon, 25 Apr 2022 09:45:28 +0000
-Message-ID: <166620.closed.1650879928@nixpkgs.nixlore.dev>
-In-Reply-To: <166620@nixpkgs.nixlore.dev>
-References: <166620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5-rime: support custom data dir from environment variable for nixos and nix specially
+Date: Mon, 25 Apr 2022 11:07:27 +0000
+Message-ID: <167032.c1108426733@nixpkgs.nixlore.dev>
+In-Reply-To: <167032@nixpkgs.nixlore.dev>
+References: <167032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166620
-X-GitHub-Login: pborzenkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167032#issuecomment-1108426733
+X-GitHub-Login: olafklingt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Vonfry unfortunately i have problems to setup your patch after the change. 
+for yesterdays version I needed to use this in my .bashrc:
+```
+export GTK_IM_MODULE=fcitx5
+export XMODIFIERS=@im=fcitx5
+export QT_IM_Module=fcitx5
+```
+but it worked 
+the new version I tested with and without environment variables in .bashrc but rime appears to be not available.
+
+
+how do you setup fcifx5 with rime?
