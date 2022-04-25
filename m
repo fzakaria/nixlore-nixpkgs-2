@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.amply: 0.1.4 -> 0.1.5
-Date: Mon, 25 Apr 2022 14:54:11 +0000
-Message-ID: <170236.r952002440@nixpkgs.nixlore.dev>
-In-Reply-To: <170236@nixpkgs.nixlore.dev>
-References: <170236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.asciimatics: 1.13.0 -> 1.14.0
+Date: Mon, 25 Apr 2022 14:54:29 +0000
+Message-ID: <170239.r952002903@nixpkgs.nixlore.dev>
+In-Reply-To: <170239@nixpkgs.nixlore.dev>
+References: <170239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170236#pullrequestreview-952002440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170239#pullrequestreview-952002903
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,13 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 170236 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
+Result of nixpkgs-review pr 170239 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
 
-- snakemake    6 packages built:
-
-- python310Packages.amply
-- python310Packages.pulp
-- python310Packages.pyschedule
-- python39Packages.amply
-- python39Packages.pulp
-- python39Packages.pyschedule
+- bukut
+- present
+- python310Packages.aria2p
+- python310Packages.asciimatics
+- python39Packages.aria2p
+- python39Packages.asciimatics
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
