@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uxplay: init at 1.50
-Date: Mon, 25 Apr 2022 01:45:44 +0000
-Message-ID: <169599.c1107977963@nixpkgs.nixlore.dev>
-In-Reply-To: <169599@nixpkgs.nixlore.dev>
-References: <169599@nixpkgs.nixlore.dev>
+Subject: Re: composeAndroidPackages does not allow the user to specify the cmdline-tools package
+Date: Mon, 25 Apr 2022 01:53:49 +0000
+Message-ID: <169627.c1107982401@nixpkgs.nixlore.dev>
+In-Reply-To: <169627@nixpkgs.nixlore.dev>
+References: <169627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169599#issuecomment-1107977963
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169627#issuecomment-1107982401
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/825
+Hmm this is a good point. I've used Flutter before with androidenv before, I wonder what's up...
