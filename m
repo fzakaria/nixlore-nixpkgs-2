@@ -1,10 +1,12 @@
-From: "jhh" <jhh@users.noreply.github.com>
+From: "Jeff Hutchison" <jeff@jeffhutchison.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nut: fix compile error
-Date: Mon, 25 Apr 2022 21:01:46 +0000
-Message-ID: <170322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nut: fix compile error
+Date: Mon, 25 Apr 2022 21:01:47 +0000
+Message-ID: <170322.patch.7e66d64ed57d@nixpkgs.nixlore.dev>
+In-Reply-To: <170322@nixpkgs.nixlore.dev>
+References: <170322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170322/commits/7e66d64ed57d3446d5fc33983e86cfa13c717ae9
 X-GitHub-Login: jhh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,33 +15,20 @@ Content-Transfer-Encoding: 8bit
 Compile was failing with: ISO C++17 does not allow dynamic exception specifications
 
 Installed and tested on x86_64-linux.
-
-###### Description of changes
-
-Added `NIX_CFLAGS_COMPILE = "-std=c++14";` to derivation.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170322
-base-commit: 6a323903ad07de6680169bb0423c5cea9db41d82
+ pkgs/applications/misc/nut/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/misc/nut/default.nix b/pkgs/applications/misc/nut/default.nix
+index 41f46ff1c003..e0e196ac1432 100644
+--- a/pkgs/applications/misc/nut/default.nix
++++ b/pkgs/applications/misc/nut/default.nix
+@@ -36,6 +36,8 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
++
+   postInstall = ''
+     wrapProgram $out/bin/nut-scanner --prefix LD_LIBRARY_PATH : \
+       "$out/lib:${neon}/lib:${libusb-compat-0_1.out}/lib:${avahi}/lib:${freeipmi}/lib"
