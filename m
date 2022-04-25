@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dasel: 1.24.1 -> 1.24.3
-Date: Mon, 25 Apr 2022 19:17:07 +0000
-Message-ID: <170205.merged.1650914227@nixpkgs.nixlore.dev>
-In-Reply-To: <170205@nixpkgs.nixlore.dev>
-References: <170205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mruby-zest: 3.0.5 -> 3.0.6
+Date: Mon, 25 Apr 2022 19:18:12 +0000
+Message-ID: <170280.rc857950216@nixpkgs.nixlore.dev>
+In-Reply-To: <170280.patch.2ca690cab4f6@nixpkgs.nixlore.dev>
+References: <170280@nixpkgs.nixlore.dev> <170280.patch.2ca690cab4f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170205
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170280#discussion_r857950216
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9add5cd2ebbc1d752f6db675546676765cc8413e.
+> diff --git a/pkgs/applications/audio/zynaddsubfx/mruby-zest/default.nix b/pkgs/applications/audio/zynaddsubfx/mruby-zest/default.nix
+> @@ -55,22 +56,21 @@ let
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = pname;
+>      repo = "${pname}-build";
+>      rev = version;
+> -    sha256 = "0fxljrgamgz2rm85mclixs00b0f2yf109jc369039n1vf0l5m57d";
+> +    hash = "sha256-rIb6tQimwrUj+623IU5zDyKNWsNYYBElLQClOsP+5Dc=";
+>      fetchSubmodules = true;
+
+Do we replace all submodules? If so we should drop this.
