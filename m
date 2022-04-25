@@ -1,41 +1,68 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clementine: 1.4.0rc1 -> unstable-2022-04-11
-Date: Mon, 25 Apr 2022 12:17:04 +0000
-Message-ID: <170244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clementine: 1.4.0rc1 -> unstable-2022-04-11
+Date: Mon, 25 Apr 2022 12:17:05 +0000
+Message-ID: <170244.patch.1a9e59acb740@nixpkgs.nixlore.dev>
+In-Reply-To: <170244@nixpkgs.nixlore.dev>
+References: <170244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170244/commits/1a9e59acb740170445dc5d7f5c11d72c32d85e3f
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Build failed due to a linking error, due to an incompatibility between protobuf and qt 5.14.  See https://github.com/NixOS/nixpkgs/issues/169996#issuecomment-1107909736  I tried overriding the stdenv for protobuf, but that didn't fix the issue so let's upgrade to the git version of clementine (which works with qt 5.15) instead.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170244
-base-commit: e156f171622433601ce6ff5566166ba2c86296a5
+ pkgs/applications/audio/clementine/default.nix | 13 +++----------
+ pkgs/top-level/all-packages.nix                |  4 ++--
+ 2 files changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+index 550100574db4..3c9e35c8726b 100644
+--- a/pkgs/applications/audio/clementine/default.nix
++++ b/pkgs/applications/audio/clementine/default.nix
+@@ -51,24 +51,17 @@ let
+   withCD = config.clementine.cd or true;
+   withCloud = config.clementine.cloud or true;
+ 
+-  # On the update after all 1.4rc, qt5.15 and protobuf 3.15 will be supported.
+-  version = "1.4.0rc1";
++  version = "unstable-2022-04-11";
+ 
+   src = fetchFromGitHub {
+     owner = "clementine-player";
+     repo = "Clementine";
+-    rev = version;
+-    sha256 = "1rqk0hrsn8f8bjk0j0vq1af0ygy6xx7qi9fw0jjw2cmj6kzckyi2";
++    rev = "250024e117fbe5fae7c62b9c8e655d66412a6ed7";
++    sha256 = "06fcbs3wig3mh711iypyj49qm5246f7qhvgvv8brqfrd8cqyh6qf";
+   };
+ 
+   patches = [
+     ./clementine-spotify-blob.patch
+-    (fetchpatch {
+-      # "short-term" fix for execution on wayland (1.4.0rc1-131-g2179027a6)
+-      # for https://github.com/clementine-player/Clementine/issues/6587
+-      url = "https://github.com/clementine-player/Clementine/commit/2179027a6d97530c857e43be873baacd696ff332.patch";
+-      sha256 = "0344bfcyvjim5ph8w4km6zkg96rj5g9ybp9x14qgyw2gkdksimn6";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 23880ad0816b..94207b8b6627 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4536,10 +4536,10 @@ with pkgs;
+ 
+   cksfv = callPackage ../tools/networking/cksfv { };
+ 
+-  clementine = libsForQt514.callPackage ../applications/audio/clementine {
++  clementine = libsForQt5.callPackage ../applications/audio/clementine {
+     gst_plugins =
+       with gst_all_1; [ gst-plugins-base gst-plugins-good gst-plugins-ugly gst-libav ];
+-    protobuf = protobuf3_14;
++    protobuf = protobuf3_19;
+   };
+ 
+   clementineUnfree = clementine.unfree;
