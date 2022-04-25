@@ -1,15 +1,29 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phosh: 0.16.0 -> 0.17.0
-Date: Mon, 25 Apr 2022 18:10:12 +0000
-Message-ID: <167374.merged.1650910212@nixpkgs.nixlore.dev>
-In-Reply-To: <167374@nixpkgs.nixlore.dev>
-References: <167374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whoogle-search: create new package
+Date: Mon, 25 Apr 2022 23:41:16 +0000
+Message-ID: <167249.rc858105423@nixpkgs.nixlore.dev>
+In-Reply-To: <167249.patch.1a6070c96849@nixpkgs.nixlore.dev>
+References: <167249@nixpkgs.nixlore.dev> <167249.patch.1a6070c96849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167374
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#discussion_r858105423
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f95a75dfaa466ccb70599baa45a4cbee842b1da.
+> diff --git a/pkgs/applications/networking/whoogle-search/default.nix b/pkgs/applications/networking/whoogle-search/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    itsdangerous
+> +    jinja2
+> +    markupsafe
+> +    more-itertools
+> +    packaging
+> +    pluggy
+> +    py
+> +    pycodestyle
+
+```suggestion
+```
+dev tool
