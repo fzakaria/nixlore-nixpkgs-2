@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gnomeExtensions: improve update script
-Date: Mon, 25 Apr 2022 10:00:46 +0000
-Message-ID: <168981.c1108354039@nixpkgs.nixlore.dev>
-In-Reply-To: <168981@nixpkgs.nixlore.dev>
-References: <168981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kabeljau: init at 1.0.1
+Date: Mon, 25 Apr 2022 10:02:43 +0000
+Message-ID: <168930.merged.1650880963@nixpkgs.nixlore.dev>
+In-Reply-To: <168930@nixpkgs.nixlore.dev>
+References: <168930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168981#issuecomment-1108354039
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168930
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very nice, thanks.
+Merged into master as 2d928b6c61397c48cf3eef5d9cdec4ec4fffa2d0.
