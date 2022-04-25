@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapProgram: move the wrapped binary to `$out/libexec` instead of leaving it in place (usually `$out/bin`)
-Date: Mon, 25 Apr 2022 03:06:55 +0000
-Message-ID: <142674.c1108019442@nixpkgs.nixlore.dev>
-In-Reply-To: <142674@nixpkgs.nixlore.dev>
-References: <142674@nixpkgs.nixlore.dev>
+Subject: Re: Build of `rustup` fails in tests: Text file busy
+Date: Mon, 25 Apr 2022 03:06:57 +0000
+Message-ID: <142629.c1108019454@nixpkgs.nixlore.dev>
+In-Reply-To: <142629@nixpkgs.nixlore.dev>
+References: <142629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142674#issuecomment-1108019442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142629#issuecomment-1108019454
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
