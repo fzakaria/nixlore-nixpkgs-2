@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.vts: fix build on gcc11
-Date: Mon, 25 Apr 2022 07:14:49 +0000
-Message-ID: <170102.c1108163673@nixpkgs.nixlore.dev>
-In-Reply-To: <170102@nixpkgs.nixlore.dev>
-References: <170102@nixpkgs.nixlore.dev>
+Subject: Re: krita 5.0.2: fails to build
+Date: Mon, 25 Apr 2022 07:18:46 +0000
+Message-ID: <170091.c1108168193@nixpkgs.nixlore.dev>
+In-Reply-To: <170091@nixpkgs.nixlore.dev>
+References: <170091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170102#issuecomment-1108163673
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170091#issuecomment-1108168193
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recommend using `@ofBorg build foo` to test other platforms as well.  (generally; but it would've helped here in particular)
+Installing kirta is showing
+``` 
+building '/nix/store/phqfm6gn6k7ql57i27ypmnvdxmz21q03-krita-5.0.2.drv'
+```
+like it's not in the cache, any idea why?
