@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hdhomerun-config-gui: install path correction and warning about libhdhomerun version added
-Date: Mon, 25 Apr 2022 02:56:08 +0000
-Message-ID: <123390.c1108012820@nixpkgs.nixlore.dev>
+Date: Mon, 25 Apr 2022 07:56:40 +0000
+Message-ID: <123390.merged.1650873400@nixpkgs.nixlore.dev>
 In-Reply-To: <123390@nixpkgs.nixlore.dev>
 References: <123390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123390#issuecomment-1108012820
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123390
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Merged into master as 8540876319735c0891f25c8c7c9d8475159ae8fe.
