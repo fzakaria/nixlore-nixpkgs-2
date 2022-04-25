@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liuhh666233" <liuhh666233@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.0.320 -> 0.0.323
-Date: Mon, 25 Apr 2022 08:27:31 +0000
-Message-ID: <170223.patch.d11118ecfbc0@nixpkgs.nixlore.dev>
-In-Reply-To: <170223@nixpkgs.nixlore.dev>
-References: <170223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.imbox: init at 0.1.0
+Date: Mon, 25 Apr 2022 08:28:02 +0000
+Message-ID: <170213.rc857378534@nixpkgs.nixlore.dev>
+In-Reply-To: <170213.rc857343162@nixpkgs.nixlore.dev>
+References: <170213@nixpkgs.nixlore.dev> <170213.rc857343162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170223/commits/d11118ecfbc06f02a93a4ce94aa6b519197e77b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170213#discussion_r857378534
+X-GitHub-Login: liuhh666233
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/imbox/default.nix b/pkgs/development/python-modules/imbox/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, buildPythonPackage, fetchFromGitHub, setuptools, chardet }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "imbox";
+> +  version = "0.1.0";
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 720467ac4cd5..87b6ddfa923e 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.0.320";
-+  version = "0.0.323";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    sha256 = "sha256-hljQzMdA+dfZDQMqehkdZ1giv56IRygby4UF57Cogq8=";
-+    sha256 = "sha256-7mPZ4p7fb49Lc+sx7/jEw+oFdFaYtEJcSzFS5haC6NM=";
-   };
- 
--  vendorSha256 = "sha256-8+EYVaWOppzv4bV/rBWyTTdAFSx7QI0a3+oplBglxyQ=";
-+  vendorSha256 = "sha256-dTeFeDdT44k1HxIEuvTU/A8xAa1VhVv4ZFbvg1PagPw=";
- 
-   subPackages = [ "." ];
- 
+Sorry
