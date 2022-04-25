@@ -1,15 +1,19 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yubihsm-connector: init at 3.0.2
-Date: Mon, 25 Apr 2022 11:24:52 +0000
-Message-ID: <169682.c1108446364@nixpkgs.nixlore.dev>
-In-Reply-To: <169682@nixpkgs.nixlore.dev>
-References: <169682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: 2022.4.8 -> 2022.4.21
+Date: Mon, 25 Apr 2022 11:27:10 +0000
+Message-ID: <169880.c1108448820@nixpkgs.nixlore.dev>
+In-Reply-To: <169880@nixpkgs.nixlore.dev>
+References: <169880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169682#issuecomment-1108446364
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169880#issuecomment-1108448820
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac Thank you very much for the help on this, it has made my life easier. It's unlikely that they'll merge your fix any time soon considering the age of the code, however I've applied your suggestions and went with the option of applying the lockfile fixes as a patch, whilst we wait for upstream.
+Result of `nixpkgs-review pr 169880` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pipenv
