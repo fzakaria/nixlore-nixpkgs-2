@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix __bootPackages when overriding
-Date: Wed, 20 Apr 2022 22:57:52 +0000
-Message-ID: <136804.c1104532830@nixpkgs.nixlore.dev>
-In-Reply-To: <136804@nixpkgs.nixlore.dev>
-References: <136804@nixpkgs.nixlore.dev>
+Subject: Re: gitlab: Does not render `.rst` files
+Date: Mon, 25 Apr 2022 12:26:07 +0000
+Message-ID: <137021.c1108505301@nixpkgs.nixlore.dev>
+In-Reply-To: <137021@nixpkgs.nixlore.dev>
+References: <137021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136804#issuecomment-1104532830
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137021#issuecomment-1108505301
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh that's convenient!
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
