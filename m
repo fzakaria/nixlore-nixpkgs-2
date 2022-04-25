@@ -1,129 +1,43 @@
-From: =?utf-8?q?=C3=81tila_Saraiva?= <atilasaraiva@gmail.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swaytools: 0.1.0 -> 0.1.1
-Date: Mon, 25 Apr 2022 17:15:46 +0000
-Message-ID: <170293.patch.c6ecf3733804@nixpkgs.nixlore.dev>
-In-Reply-To: <170293@nixpkgs.nixlore.dev>
-References: <170293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fwupd: 1.7.6 -> 1.7.7
+Date: Mon, 25 Apr 2022 17:16:00 +0000
+Message-ID: <170294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170293/commits/c6ecf3733804e7ff62f92650b45d6f7837c4a40d
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170294
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/swaytools/default.nix | 16 +++----
- pkgs/tools/wayland/swaytools/update.py   | 58 ------------------------
- pkgs/top-level/all-packages.nix          |  2 +-
- 3 files changed, 9 insertions(+), 67 deletions(-)
- delete mode 100755 pkgs/tools/wayland/swaytools/update.py
+- https://github.com/fwupd/fwupd/releases/tag/1.7.7
 
-diff --git a/pkgs/tools/wayland/swaytools/default.nix b/pkgs/tools/wayland/swaytools/default.nix
-index 4c254c9a5932..e4584436c4eb 100644
---- a/pkgs/tools/wayland/swaytools/default.nix
-+++ b/pkgs/tools/wayland/swaytools/default.nix
-@@ -1,18 +1,18 @@
--{ lib, python3Packages, slurp }:
-+{ lib, buildPythonApplication, fetchFromGitHub, slurp }:
- 
--python3Packages.buildPythonApplication rec {
-+buildPythonApplication rec {
-   pname = "swaytools";
--  version = "0.1.0";
-+  version = "0.1.1";
- 
--  src = python3Packages.fetchPypi {
--    inherit pname version;
--    sha256 = "1eb89259cbe027a0fa6bfc06ecf94e89b15e6f7b4965104e5b661c916ce7408c";
-+  src = fetchFromGitHub {
-+    owner = "tmccombs";
-+    repo = "swaytools";
-+    rev = version;
-+    sha256 = "sha256-6Ec7MPqBia0PW+pBTAItLusWMg1wlFfEaxoh20/2uHg=";
-   };
- 
-   propagatedBuildInputs = [ slurp ];
- 
--  passthru.updateScript = ./update.py;
--
-   meta = with lib; {
-     homepage = "https://github.com/tmccombs/swaytools";
-     description = "Collection of simple tools for sway (and i3)";
-diff --git a/pkgs/tools/wayland/swaytools/update.py b/pkgs/tools/wayland/swaytools/update.py
-deleted file mode 100755
-index 141566848e38..000000000000
---- a/pkgs/tools/wayland/swaytools/update.py
-+++ /dev/null
-@@ -1,58 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -i python -p python39Packages.requests python39Packages.pip python39Packages.packaging
--
--import requests
--import json
--import subprocess
--try:
--    from packaging.version import parse
--except ImportError:
--    from pip._vendor.packaging.version import parse
--
--
--URL_PATTERN = 'https://pypi.python.org/pypi/{package}/json'
--
--def findLine(key,derivation):
--    count = 0
--    lines = []
--    for line in derivation:
--        if key in line:
--            lines.append(count)
--        count += 1
--    return lines
--
--def get_version(package, url_pattern=URL_PATTERN):
--    """Return version of package on pypi.python.org using json."""
--    req = requests.get(url_pattern.format(package=package))
--    version = parse('0')
--    if req.status_code == requests.codes.ok:
--        j = json.loads(req.text.encode(req.encoding))
--        releases = j.get('releases', [])
--        for release in releases:
--            ver = parse(release)
--            if not ver.is_prerelease:
--                if ver > version:
--                    version = ver
--                    sha256  = j["releases"][release][-1]["digests"]["sha256"]
--    return version, sha256
--
--
--if __name__ == '__main__':
--
--    nixpkgs         = subprocess.check_output(["git", "rev-parse", "--show-toplevel"]).decode("utf-8").strip('\n')
--    swaytoolsFolder = "/pkgs/tools/wayland/swaytools/"
--    with open(nixpkgs + swaytoolsFolder + "default.nix", 'r') as arq:
--        derivation = arq.readlines()
--
--    version, sha256 = get_version('swaytools')
--
--    key = "version = "
--    line = findLine(key,derivation)[0]
--    derivation[line] = f'  version = "{version}";\n'
--
--    key = "sha256 = "
--    line = findLine(key,derivation)[0]
--    derivation[line] = f'    sha256 = "{sha256}";\n'
--
--    with open(nixpkgs + swaytoolsFolder + "default.nix", 'w') as arq:
--        arq.writelines(derivation)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e8e0de86d1ff..bd53de8e2866 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3014,7 +3014,7 @@ with pkgs;
- 
-   swaysome = callPackage ../tools/wayland/swaysome { };
- 
--  swaytools = callPackage ../tools/wayland/swaytools { };
-+  swaytools = python3Packages.callPackage ../tools/wayland/swaytools { };
- 
-   wayland-utils = callPackage ../tools/wayland/wayland-utils { };
- 
+###### Description of changes
+
+The redfish test fix didn't make it into the 1.7.x branch so can't drop it yet.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170294
+base-commit: 5e7a5acf20308ddce37f1d2ca3c47744caac7385
