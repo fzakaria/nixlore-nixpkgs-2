@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: disable test_write_disk_hardlink test
-Date: Mon, 25 Apr 2022 20:04:22 +0000
-Message-ID: <170310.closed.1650917062@nixpkgs.nixlore.dev>
-In-Reply-To: <170310@nixpkgs.nixlore.dev>
-References: <170310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: fix failing build on Darwin
+Date: Mon, 25 Apr 2022 20:09:03 +0000
+Message-ID: <170291.r952397559@nixpkgs.nixlore.dev>
+In-Reply-To: <170291@nixpkgs.nixlore.dev>
+References: <170291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170310
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170291#pullrequestreview-952397559
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
