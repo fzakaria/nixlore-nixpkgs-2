@@ -1,31 +1,41 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cpufetch: update meta.license
-Date: Mon, 25 Apr 2022 07:46:27 +0000
-Message-ID: <170217.patch.a40607f7afa1@nixpkgs.nixlore.dev>
-In-Reply-To: <170217@nixpkgs.nixlore.dev>
-References: <170217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel_4, bazel_5: disable sandbox debug
+Date: Mon, 25 Apr 2022 07:54:44 +0000
+Message-ID: <170218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170217/commits/a40607f7afa163c7ad89715b2aaa76c82e59cd00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170218
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cpufetch/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/cpufetch/default.nix b/pkgs/tools/misc/cpufetch/default.nix
-index 80909d63e35f..1407f875b21b 100644
---- a/pkgs/tools/misc/cpufetch/default.nix
-+++ b/pkgs/tools/misc/cpufetch/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Simplistic yet fancy CPU architecture fetching tool";
--    license = licenses.mit;
-+    license = licenses.gpl2Only;
-     homepage = "https://github.com/Dr-Noob/cpufetch";
-     changelog = "https://github.com/Dr-Noob/cpufetch/releases/tag/v${version}";
-     maintainers = with maintainers; [ devhell ];
+I enabled it ages ago because I was building it on macOS, but its utility is very low and it drowns out all information on linux: https://logs.nix.ci/?key=nixos/nixpkgs.170192&attempt_id=c609b84d-d3b0-445e-953c-9410ecc4b666.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170218
+base-commit: d37df254550a0a3a36e5cddd6f9aad750b660221
