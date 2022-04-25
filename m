@@ -1,27 +1,17 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devspace: init at 5.18.4
-Date: Mon, 25 Apr 2022 10:40:29 +0000
-Message-ID: <169625.rc857490818@nixpkgs.nixlore.dev>
-In-Reply-To: <169625.rc857389007@nixpkgs.nixlore.dev>
-References: <169625@nixpkgs.nixlore.dev> <169625.rc857389007@nixpkgs.nixlore.dev>
+Subject: Re: rabbitmq-server doesn't build on x86_64-darwin
+Date: Mon, 25 Apr 2022 11:02:04 +0000
+Message-ID: <169956.c1108420687@nixpkgs.nixlore.dev>
+In-Reply-To: <169956@nixpkgs.nixlore.dev>
+References: <169956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169625#discussion_r857490818
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169956#issuecomment-1108420687
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/devspace/default.nix b/pkgs/development/tools/misc/devspace/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X main.version=${version}"
-> +  ];
-> +
-> +  doCheck = false;
+> Does it surprise you that Hydra was green on this job recently? At least this is how I read it: https://hydra.nixos.org/build/174137098
 
-I had some trouble with the test framework that devspace uses, it involved deploying a working k8s cluster ([see their Github Actions](https://github.com/loft-sh/devspace/blob/master/.github/workflows/e2e-tests.yaml)) and I don't think it's worth it
+If that's a question for me, then no, not at all. The suspected failure is x86_64-darwin erlang running under Rosetta 2, but the machine that built rabbitmq-server (`f402c2c2`) is native x86_64-darwin. (Slight assumption on my part, based on the hydra machine status page showing it only supporting x86_64-darwin, and having a different naming scheme to the aarch64-darwin machines).
