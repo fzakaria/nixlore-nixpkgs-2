@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"webkitgtk:_2.34.6_=E2=86=92_2.36.0"?=
-Date: Mon, 25 Apr 2022 09:44:10 +0000
-Message-ID: <170070.c1108336814@nixpkgs.nixlore.dev>
-In-Reply-To: <170070@nixpkgs.nixlore.dev>
-References: <170070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.ffcv: fix build
+Date: Mon, 25 Apr 2022 09:44:17 +0000
+Message-ID: <170158.rc857445217@nixpkgs.nixlore.dev>
+In-Reply-To: <170158.rc857228282@nixpkgs.nixlore.dev>
+References: <170158@nixpkgs.nixlore.dev> <170158.rc857228282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170070#issuecomment-1108336814
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170158#discussion_r857445217
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We shouldn't break stuff on the stable branch.
+> diff --git a/pkgs/development/python-modules/ffcv/default.nix b/pkgs/development/python-modules/ffcv/default.nix
+> @@ -5,7 +5,7 @@
+>  , numba
+>  , opencv4
+>  , pandas
+> -, pkgconfig
+> +, pkg-config
 
-Agreed, but we cannot just leave webkitgtk insecure since it is used in untrusted contexts (e.g. web browsers).
-
-1. So we would either need to set
-
-`environment.variables.WEBKIT_DISABLE_COMPOSITING_MODE = "1";`
-
-in some NixOS module,
-
-2. Pass the variable to all apps using webkitgtk (see e.g. [PR that disabled the HW-accelerated compositing in Evolution e-mail client](https://github.com/NixOS/nixpkgs/pull/169170).
-
-3. Re-introduce the insecure webkitgtk and have packages that work with HTML that breaks the compositing use that.
+pkgconfig in pkgs is an alisa to pkg-config, the package which contains the pkg-config binary. In python3.pkgs/python3Packages it points to https://pypi.org/project/pkgconfig/ which is a python module wrapping pkg-config.
