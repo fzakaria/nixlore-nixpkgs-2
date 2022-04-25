@@ -1,47 +1,34 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omnisharp-roslyn: fix errors related to dlls
-Date: Mon, 25 Apr 2022 17:26:20 +0000
-Message-ID: <170296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omnisharp-roslyn: fix errors related to dlls Mimick the hack in the upstream omnisharp repository, which fixes omnisharp giving errors about being unable to find specific libraries
+Date: Mon, 25 Apr 2022 17:26:21 +0000
+Message-ID: <170296.patch.49d3cbee1836@nixpkgs.nixlore.dev>
+In-Reply-To: <170296@nixpkgs.nixlore.dev>
+References: <170296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170296/commits/49d3cbee1836e1f4d4b152c9c7d922f23d278947
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As described here: https://github.com/NixOS/nixpkgs/issues/166543#issuecomment-1108841516
-
-Mimick the hack in the upstream omnisharp repository, which
-fixes omnisharp giving errors about being unable to find
-specific libraries
-
-Closes #166543
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170296
-base-commit: 38a2f779d5dec2de5205949db89cfdfd2abea89e
+ pkgs/development/tools/omnisharp-roslyn/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
+index d40248a5234a..a76e57ad4265 100644
+--- a/pkgs/development/tools/omnisharp-roslyn/default.nix
++++ b/pkgs/development/tools/omnisharp-roslyn/default.nix
+@@ -95,6 +95,11 @@ in stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out/bin
+     cp -r bin/Release/OmniSharp.Stdio.Driver/net6.0 $out/src
++
++    # Delete files to mimick hacks in https://github.com/OmniSharp/omnisharp-roslyn/blob/bdc14ca/build.cake#L594
++    rm $out/src/NuGet.*.dll
++    rm $out/src/System.Configuration.ConfigurationManager.dll
++
+     makeWrapper $out/src/OmniSharp $out/bin/omnisharp \
+       --prefix DOTNET_ROOT : ${dotnet-sdk} \
+       --suffix PATH : ${dotnet-sdk}/bin
