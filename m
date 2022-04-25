@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jdk16: No release version is packaged
-Date: Mon, 25 Apr 2022 09:23:59 +0000
-Message-ID: <138219.c1108314610@nixpkgs.nixlore.dev>
-In-Reply-To: <138219@nixpkgs.nixlore.dev>
-References: <138219@nixpkgs.nixlore.dev>
+Subject: Re: buku fails to install on Darwin aarch64
+Date: Mon, 25 Apr 2022 09:25:39 +0000
+Message-ID: <138085.c1108316624@nixpkgs.nixlore.dev>
+In-Reply-To: <138085@nixpkgs.nixlore.dev>
+References: <138085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138219#issuecomment-1108314610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138085#issuecomment-1108316624
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
