@@ -1,44 +1,86 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "=" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dotnet ecosystem: various fixes
-Date: Mon, 25 Apr 2022 18:13:21 +0000
-Message-ID: <170300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mkNugetSource: fix bug in metadata generation
+Date: Mon, 25 Apr 2022 18:13:22 +0000
+Message-ID: <170300.patch.aa8dcefedc36@nixpkgs.nixlore.dev>
+In-Reply-To: <170300@nixpkgs.nixlore.dev>
+References: <170300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170300/commits/aa8dcefedc36de87d906a102383151257cf7965c
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This fixes a few annoying bugs in `buildDotnetModule` and some of the functions it uses. Most notably flags like `dotnetFlags` and `makeWrapperArgs` we not properly interpreted from the child derivation, causing some issues if they contained spaces. As a workaround some derivations set those flags through bash, but that's obviously not great. I'll create a PR fixing those after this gets merged :+1:
+This improves the metadata generation, previously it would take any
+"license" entry from the nuspec, and tried to match it to an spdx ID from
+"lib.licenses".
 
-For more information see the commit descriptions.
-
-cc @SuperSandro2000 @Mic92 @jonringer @prusnak
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Sometimes however licenses are provided in plain-text, which we
+obviously cannot cleanly resolve. This resulted in in useless information
+("LICENSE.txt") being written to "meta.license".
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170300
-base-commit: 71417284baae82ab3637a1e65c02ba94048cb07d
+ .../dotnet/make-nuget-source/default.nix      | 44 +++++++++++--------
+ 1 file changed, 26 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/build-support/dotnet/make-nuget-source/default.nix b/pkgs/build-support/dotnet/make-nuget-source/default.nix
+index 0690a05aa2bc..8dc77f3aac03 100644
+--- a/pkgs/build-support/dotnet/make-nuget-source/default.nix
++++ b/pkgs/build-support/dotnet/make-nuget-source/default.nix
+@@ -1,30 +1,38 @@
+ { dotnetPackages, lib, xml2, stdenvNoCC }:
+-{ name, description ? "", deps ? [] }:
++
++{ name
++, description ? ""
++, deps ? []
++}:
++
+ let
+-  _nuget-source = stdenvNoCC.mkDerivation rec {
++  nuget-source = stdenvNoCC.mkDerivation rec {
+     inherit name;
+-    meta.description = description;
+ 
++    meta.description = description;
+     nativeBuildInputs = [ dotnetPackages.Nuget xml2 ];
++
+     buildCommand = ''
+       export HOME=$(mktemp -d)
+       mkdir -p $out/{lib,share}
+ 
+-      nuget sources Add -Name nixos -Source "$out/lib"
+-      ${ lib.concatMapStringsSep "\n" (dep:
+-          ''nuget init "${dep}" "$out/lib"''
+-        ) deps }
++      ${lib.concatMapStringsSep "\n" (dep: ''
++        nuget init "${dep}" "$out/lib"
++      '') deps}
+ 
+-      # Generates a list of all unique licenses' spdx ids.
++      # Generates a list of all licenses' spdx ids, if available.
++      # Note that this currently ignores any license provided in plain text (e.g. "LICENSE.txt")
+       find "$out/lib" -name "*.nuspec" -exec sh -c \
+-        "xml2 < {} | grep "license=" | cut -d'=' -f2" \; | sort -u > $out/share/licenses
++        "NUSPEC=\$(xml2 < {}) && echo "\$NUSPEC" | grep license/@type=expression | tr -s \  '\n' | grep "license=" | cut -d'=' -f2" \
++      \; | sort -u > $out/share/licenses
+     '';
+-} // { # This is done because we need data from `$out` for `meta`. We have to use overrides as to not hit infinite recursion.
+-  meta.licence = let
+-    depLicenses = lib.splitString "\n" (builtins.readFile "${_nuget-source}/share/licenses");
+-    getLicence = spdx: lib.filter (license: license.spdxId or null == spdx) (builtins.attrValues lib.licenses);
+-  in (lib.flatten (lib.forEach depLicenses (spdx:
+-    if (getLicence spdx) != [] then (getLicence spdx) else [] ++ lib.optional (spdx != "") spdx
+-  )));
+-};
+-in _nuget-source
++  } // { # We need data from `$out` for `meta`, so we have to use overrides as to not hit infinite recursion.
++    meta.licence = let
++      depLicenses = lib.splitString "\n" (builtins.readFile "${nuget-source}/share/licenses");
++    in (lib.flatten (lib.forEach depLicenses (spdx:
++      if (spdx != "")
++        then lib.getLicenseFromSpdxId spdx
++        else []
++    )));
++  };
++in nuget-source
