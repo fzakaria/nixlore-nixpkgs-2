@@ -1,88 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pilkit: 2.0 -> unstable-2022-02-17
-Date: Mon, 25 Apr 2022 14:50:09 +0000
-Message-ID: <170267.patch.1e59f0516753@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sigal: 2.2 -> 2.3
+Date: Mon, 25 Apr 2022 14:50:10 +0000
+Message-ID: <170267.patch.559f41b0ec70@nixpkgs.nixlore.dev>
 In-Reply-To: <170267@nixpkgs.nixlore.dev>
 References: <170267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170267/commits/1e59f05167538c6f87cdc428ce064beede2609c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170267/commits/559f41b0ec701712e506477bfaee6c68c249a1c5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pilkit/default.nix         | 46 ++++++++++++-------
- 1 file changed, 29 insertions(+), 17 deletions(-)
+ pkgs/applications/misc/sigal/default.nix | 30 ++++++++++++++----------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pilkit/default.nix b/pkgs/development/python-modules/pilkit/default.nix
-index bc21d6bf465e..49a070006671 100644
---- a/pkgs/development/python-modules/pilkit/default.nix
-+++ b/pkgs/development/python-modules/pilkit/default.nix
-@@ -1,36 +1,48 @@
- { lib
- , buildPythonPackage
--, fetchPypi
--, pillow
--, nose_progressive
--, nose
-+, fetchFromGitHub
- , mock
--, blessings
-+, pillow
-+, pytestCheckHook
-+, pythonOlder
- }:
+diff --git a/pkgs/applications/misc/sigal/default.nix b/pkgs/applications/misc/sigal/default.nix
+index 20b944efd5d5..928a71b69047 100644
+--- a/pkgs/applications/misc/sigal/default.nix
++++ b/pkgs/applications/misc/sigal/default.nix
+@@ -1,17 +1,19 @@
+-{ lib, python3Packages, ffmpeg }:
++{ lib
++, python3
++, ffmpeg
++}:
  
- buildPythonPackage rec {
-   pname = "pilkit";
--  version = "2.0";
-+  version = "unstable-2022-02-17";
+-python3Packages.buildPythonApplication rec {
+-  version = "2.2";
+-  pname   = "sigal";
++python3.pkgs.buildPythonApplication rec {
++  pname = "sigal";
++  version = "2.3";
 +  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "ddb30c2f0198a147e56b151476c3bb9fe045fbfd5b0a0fa2a3148dba62d1559f";
-+  src = fetchFromGitHub {
-+    owner = "matthewwithanm";
-+    repo = pname;
-+    rev = "09ffa2ad33318ae5fd3464655c14c7f01ffc2097";
-+    hash = "sha256-jtnFffKr0yhSv2jBmXzPa6iP2r41MbmGukfmnvgABhk=";
+-  src = python3Packages.fetchPypi {
++  src = python3.pkgs.fetchPypi {
+     inherit version pname;
+-    sha256 = "sha256-49XsNdZuicsiYJZuF1UdqMA4q33Ly/Ug/Hc4ybJKmPo=";
++    hash = "sha256-4Zsb/OBtU/jV0gThEYe8bcrb+6hW+hnzQS19q1H409Q=";
    };
  
--  preConfigure = ''
--    substituteInPlace setup.py --replace 'nose==1.2.1' 'nose'
--  '';
-+  buildInputs = [
-+    pillow
-+  ];
+-  disabled = !(python3Packages.pythonAtLeast "3.6");
+-
+-  propagatedBuildInputs = with python3Packages; [
++  propagatedBuildInputs = with python3.pkgs; [
+     # install_requires
+     jinja2
+     markdown
+@@ -29,16 +31,18 @@ python3Packages.buildPythonApplication rec {
  
--  # tests fail, see https://github.com/matthewwithanm/pilkit/issues/9
--  doCheck = false;
-+  checkInputs = [
-+    mock
-+    pytestCheckHook
-+  ];
+   checkInputs = [
+     ffmpeg
+-  ] ++ (with python3Packages; [
++  ] ++ (with python3.pkgs; [
+     pytestCheckHook
+   ]);
  
--  buildInputs = [ pillow nose_progressive nose mock blessings ];
-+  postPatch = ''
-+    substituteInPlace tox.ini \
-+      --replace " --cov --cov-report term-missing:skip-covered" ""
-+  '';
-+
-+  pythonImportsCheck = [
-+    "pilkit"
+-  makeWrapperArgs = [ "--prefix PATH : ${ffmpeg}/bin" ];
++  makeWrapperArgs = [
++    "--prefix PATH : ${lib.makeBinPath [ ffmpeg ]}"
 +  ];
  
    meta = with lib; {
--    homepage = "https://github.com/matthewwithanm/pilkit/";
-     description = "A collection of utilities and processors for the Python Imaging Libary";
-+    homepage = "https://github.com/matthewwithanm/pilkit/";
-     license = licenses.bsd0;
-     maintainers = with maintainers; [ domenkozar ];
+     description = "Yet another simple static gallery generator";
+-    homepage    = "http://sigal.saimon.org/en/latest/index.html";
+-    license     = licenses.mit;
++    homepage = "http://sigal.saimon.org/";
++    license = licenses.mit;
+     maintainers = with maintainers; [ domenkozar matthiasbeyer ];
    };
--
  }
