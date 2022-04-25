@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: MTG Arena Tool
-Date: Mon, 25 Apr 2022 03:06:42 +0000
-Message-ID: <142257.c1108019305@nixpkgs.nixlore.dev>
-In-Reply-To: <142257@nixpkgs.nixlore.dev>
-References: <142257@nixpkgs.nixlore.dev>
+Subject: Re: Plasma hard-kills Brave browser on session end
+Date: Mon, 25 Apr 2022 03:06:46 +0000
+Message-ID: <142263.c1108019332@nixpkgs.nixlore.dev>
+In-Reply-To: <142263@nixpkgs.nixlore.dev>
+References: <142263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142257#issuecomment-1108019305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142263#issuecomment-1108019332
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
