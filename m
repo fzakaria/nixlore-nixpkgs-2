@@ -1,42 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awslogs: relax jmespath constraint
-Date: Mon, 25 Apr 2022 06:42:29 +0000
-Message-ID: <170208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awslogs: relax jmespath constraint
+Date: Mon, 25 Apr 2022 06:42:30 +0000
+Message-ID: <170208.patch.5af0d861aaee@nixpkgs.nixlore.dev>
+In-Reply-To: <170208@nixpkgs.nixlore.dev>
+References: <170208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170208/commits/5af0d861aaee215ee998d71803d64b61cb506696
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/174006288)
-
 - add pythonImportsCheck
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170208
-base-commit: ba6e4194ad566c58c2167f34711df6e0f98d2616
+ pkgs/tools/admin/awslogs/default.nix | 39 +++++++++++++++++++++-------
+ 1 file changed, 30 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/admin/awslogs/default.nix b/pkgs/tools/admin/awslogs/default.nix
+index 5b61e4828ef6..2f60e414d74a 100644
+--- a/pkgs/tools/admin/awslogs/default.nix
++++ b/pkgs/tools/admin/awslogs/default.nix
+@@ -1,30 +1,51 @@
+-{ lib, fetchFromGitHub, python3Packages }:
++{ lib
++, fetchFromGitHub
++, python3
++}:
+ 
+-python3Packages.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "awslogs";
+   version = "0.14.0";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "jorgebastida";
+-    repo = "awslogs";
++    repo = pname;
+     rev = version;
+-    sha256 = "1gyry8b64psvmjcb2lb3yilpa7b17yllga06svls4hi69arvrd8f";
++    sha256 = "sha256-DrW8s0omQqLp1gaoR6k/YR11afRjUbGYrFtfYhby2b8=";
+   };
+ 
+-  propagatedBuildInputs = with python3Packages; [
+-    boto3 termcolor python-dateutil docutils setuptools jmespath
++  propagatedBuildInputs = with python3.pkgs; [
++    boto3
++    termcolor
++    python-dateutil
++    docutils
++    setuptools
++    jmespath
+   ];
+ 
+-  checkInputs = [ python3Packages.pytestCheckHook ];
++  checkInputs = with python3.pkgs; [
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "jmespath>=0.7.1,<1.0.0" "jmespath>=0.7.1"
++  '';
++
+   disabledTests = [
+     "test_main_get_query"
+     "test_main_get_with_color"
+   ];
+ 
++  pythonImportsCheck = [
++    "awslogs"
++  ];
++
+   meta = with lib; {
+-    homepage = "https://github.com/jorgebastida/awslogs";
+     description = "AWS CloudWatch logs for Humans";
+-    maintainers = with maintainers; [ dbrock ];
++    homepage = "https://github.com/jorgebastida/awslogs";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ dbrock ];
+   };
+ }
