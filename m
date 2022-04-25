@@ -1,17 +1,15 @@
-From: "t1lde" <t1lde@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Simpler ZFS/ZED enableMail setup
-Date: Sat, 23 Apr 2022 15:00:35 +0000
-Message-ID: <132464.c1107516886@nixpkgs.nixlore.dev>
-In-Reply-To: <132464@nixpkgs.nixlore.dev>
-References: <132464@nixpkgs.nixlore.dev>
+Subject: Re: package request: keyd - "A key remapping daemon for linux"
+Date: Mon, 25 Apr 2022 09:18:21 +0000
+Message-ID: <132474.c1108307536@nixpkgs.nixlore.dev>
+In-Reply-To: <132474@nixpkgs.nixlore.dev>
+References: <132474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132464#issuecomment-1107516886
-X-GitHub-Login: t1lde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132474#issuecomment-1108307536
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the config example, & for updating the wiki. 
-
-I do think it could still be hard to discover this solution. Ideally, available override variables/package configurations would be represented in the options, *especially* if other options rely on them.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
