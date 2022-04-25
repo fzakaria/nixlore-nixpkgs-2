@@ -1,20 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailman: drop
-Date: Mon, 25 Apr 2022 09:26:30 +0000
-Message-ID: <170035.c1108317643@nixpkgs.nixlore.dev>
-In-Reply-To: <170035@nixpkgs.nixlore.dev>
-References: <170035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolution-data-server: 3.44.0 -> 3.44.1
+Date: Mon, 25 Apr 2022 09:48:42 +0000
+Message-ID: <169886.merged.1650880122@nixpkgs.nixlore.dev>
+In-Reply-To: <169886@nixpkgs.nixlore.dev>
+References: <169886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170035#issuecomment-1108317643
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169886
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even assuming the premise of this PR is correct, the implementation isn't:
-- it does not add a `throw` alias
-- It does not remove the module
-- The package still builds
-- The maintainers still respond, they just seem to have been busy with other stuff for a while
-- The changelog doesn't mention the removal
+Merged into master as 8b62eae04069ef0cd821f91759ad11d5ef94261d.
