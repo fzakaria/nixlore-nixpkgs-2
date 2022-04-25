@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blender: Cycles rendering too bright in NixOS 21.05
-Date: Mon, 25 Apr 2022 03:07:06 +0000
-Message-ID: <142701.c1108019547@nixpkgs.nixlore.dev>
-In-Reply-To: <142701@nixpkgs.nixlore.dev>
-References: <142701@nixpkgs.nixlore.dev>
+Subject: Re: js8call
+Date: Mon, 25 Apr 2022 03:07:07 +0000
+Message-ID: <142790.c1108019558@nixpkgs.nixlore.dev>
+In-Reply-To: <142790@nixpkgs.nixlore.dev>
+References: <142790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142701#issuecomment-1108019547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142790#issuecomment-1108019558
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
