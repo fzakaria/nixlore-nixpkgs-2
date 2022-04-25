@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow sharing of store paths between multiple initramfs variants
-Date: Mon, 25 Apr 2022 07:03:27 +0000
-Message-ID: <138631.c1108151567@nixpkgs.nixlore.dev>
-In-Reply-To: <138631@nixpkgs.nixlore.dev>
-References: <138631@nixpkgs.nixlore.dev>
+Subject: Re: Permission issue with ksysguard
+Date: Mon, 25 Apr 2022 09:10:30 +0000
+Message-ID: <138611.c1108297579@nixpkgs.nixlore.dev>
+In-Reply-To: <138611@nixpkgs.nixlore.dev>
+References: <138611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138631#issuecomment-1108151567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138611#issuecomment-1108297579
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
