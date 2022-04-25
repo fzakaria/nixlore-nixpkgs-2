@@ -1,40 +1,38 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] gcc: make --with-long-double-format configurable by targetPlatform.gcc
-Date: Mon, 25 Apr 2022 07:27:19 +0000
-Message-ID: <170215.patch.29b395309fbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] gcc: only pass --with-long-double-format if gcc allows it
+Date: Mon, 25 Apr 2022 07:27:20 +0000
+Message-ID: <170215.patch.deda18bae8a3@nixpkgs.nixlore.dev>
 In-Reply-To: <170215@nixpkgs.nixlore.dev>
 References: <170215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170215/commits/29b395309fbd55626087ed60e319aa86e5b70264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170215/commits/deda18bae8a38ec76c9366e227e3a2b8610ad697
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/common/platform-flags.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/gcc/common/platform-flags.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/gcc/common/platform-flags.nix b/pkgs/development/compilers/gcc/common/platform-flags.nix
-index fc068c194d2b..111af8ed430d 100644
+index 111af8ed430d..c0593cd781ed 100644
 --- a/pkgs/development/compilers/gcc/common/platform-flags.nix
 +++ b/pkgs/development/compilers/gcc/common/platform-flags.nix
-@@ -1,7 +1,8 @@
- { lib, targetPlatform }:
- 
- let
--  p =  targetPlatform.gcc or {}
-+  gcc = targetPlatform.gcc or {};
-+  p =  gcc
-     // targetPlatform.parsed.abi;
- in lib.concatLists [
-   (lib.optional (!targetPlatform.isx86_64 && p ? arch) "--with-arch=${p.arch}") # --with-arch= is unknown flag on x86_64
-@@ -15,6 +16,6 @@ in lib.concatLists [
+@@ -14,7 +14,14 @@ in lib.concatLists [
+   (lib.optionals targetPlatform.isPower64
+     # musl explicitly rejects 128-bit long double on
      # powerpc64; see musl/arch/powerpc64/bits/float.h
-     (lib.optionals (!targetPlatform.isMusl) [
+-    (lib.optionals (!targetPlatform.isMusl) [
++    (lib.optionals
++      (!targetPlatform.isMusl
++       && (targetPlatform.isLittleEndian ||
++           # "... --with-long-double-format is only supported if the default cpu is power7 or newer"
++           #  https://github.com/NixOS/nixpkgs/pull/170215#issuecomment-1202164709
++           (lib.lists.elem
++             (lib.strings.substring 0 6 (p.cpu or ""))
++             [ "power7" "power8" "power9" "power1"/*0, 11, etc*/ ]))) [
        "--with-long-double-128"
--      "--with-long-double-format=ieee"
-+      "--with-long-double-format=${gcc.long-double-format or "ieee"}"
+       "--with-long-double-format=${gcc.long-double-format or "ieee"}"
      ]))
- ]
