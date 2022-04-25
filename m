@@ -1,29 +1,31 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] srb2: init at 2.2.10
-Date: Mon, 25 Apr 2022 17:18:12 +0000
-Message-ID: <170295.patch.4454cd0441f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] srb2kart: init at 1.3
+Date: Mon, 25 Apr 2022 17:18:13 +0000
+Message-ID: <170295.patch.9b2060f517b0@nixpkgs.nixlore.dev>
 In-Reply-To: <170295@nixpkgs.nixlore.dev>
 References: <170295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170295/commits/4454cd0441f8027d6e920bfbeb688eaa8f9cc045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170295/commits/9b2060f517b0af90efea13e85694d04f6e242b7c
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/srb2/default.nix     | 128 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |   2 +
- 2 files changed, 130 insertions(+)
- create mode 100644 pkgs/games/srb2/default.nix
+ pkgs/games/srb2kart/default.nix               | 125 ++++++++++++++++++
+ pkgs/games/srb2kart/dont-install-assets.patch |  27 ++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 3 files changed, 154 insertions(+)
+ create mode 100644 pkgs/games/srb2kart/default.nix
+ create mode 100644 pkgs/games/srb2kart/dont-install-assets.patch
 
-diff --git a/pkgs/games/srb2/default.nix b/pkgs/games/srb2/default.nix
+diff --git a/pkgs/games/srb2kart/default.nix b/pkgs/games/srb2kart/default.nix
 new file mode 100644
-index 000000000000..87d0b4c49778
+index 000000000000..a74dd41f36ee
 --- /dev/null
-+++ b/pkgs/games/srb2/default.nix
-@@ -0,0 +1,128 @@
++++ b/pkgs/games/srb2kart/default.nix
+@@ -0,0 +1,125 @@
 +{ lib
 +, stdenv
 +, fetchFromGitLab
@@ -43,12 +45,13 @@ index 000000000000..87d0b4c49778
 +}:
 +
 +let
-+  version = "2.2.10";
++  version = "1.3";
 +
 +  assets = fetchzip {
-+    name = "srb2-assets";
-+    url = "https://github.com/STJr/SRB2/releases/download/SRB2_release_${version}/SRB2-v${lib.replaceStrings ["."] [""] version}-Full.zip";
-+    sha256 = "sha256-SXMX2fbjPHEEcBaPr7r/2K5vg9Wy0N0krXQ96aSxY7c=";
++    name = "srb2kart-assets";
++    url = "https://github.com/STJr/Kart-Public/releases/download/v${version}/srb2kart-v${lib.replaceStrings ["."] [""] version}-Installer.exe";
++    sha256 = "sha256-WDE7noJTy+JLsSh5ETcTFe1b4jz2RgZ/zuYFkQ2U+w8=";
++    extension = "zip";
 +    stripRoot = false;
 +    postFetch = ''
 +      rm $out/*.dll $out/*.exe $out/*.bat
@@ -56,18 +59,24 @@ index 000000000000..87d0b4c49778
 +  };
 +
 +in stdenv.mkDerivation rec {
-+  pname = "srb2";
++  pname = "srb2kart";
 +  inherit version;
 +
 +  # There is also a GitHub mirror, but their own gitlab seems to be the main one
 +  # ...but assets are only published on GitHub
 +  src = fetchFromGitLab {
 +    domain = "git.do.srb2.org";
-+    owner = "STJr";
-+    repo = "SRB2";
-+    rev = "SRB2_release_${version}";
-+    sha256 = "sha256-7wWkTFsp0kT+tG5joAEVC1WI13v2WRN1yV40koBFaAw=";
++    owner = "KartKrew";
++    repo = "Kart-Public";
++    rev = "v${version}";
++    sha256 = "sha256-iXh0RPnt6Zzt8aj+HX4dHU57Qft+ME0n+BvGxOpKL4w=";
 +  };
++
++  patches = [
++    # We add a reference to the assets derivation in postPatch
++    # TODO send upstream a patch to add SRB2_ASSET_INSTALL here too
++    ./dont-install-assets.patch
++  ];
 +
 +  postPatch = ''
 +    # '#include "SDL_thing.h"' -> '#include <SDL2/SDL_thing.h>'
@@ -76,7 +85,7 @@ index 000000000000..87d0b4c49778
 +    sed -ie 's@<SDL.h>@<SDL2/SDL.h>@' src/sdl/i_threads.c
 +
 +    # Change default assets location from FHS to the assets derivation
-+    sed -ie 's@/usr/local/share/games/SRB2@${assets}@' src/sdl/i_system.c
++    sed -ie 's@/usr/local/share/games/SRB2Kart@${assets}@' src/sdl/i_system.c
 +  '';
 +
 +  nativeBuildInputs = [
@@ -103,8 +112,6 @@ index 000000000000..87d0b4c49778
 +
 +  cmakeFlags = [
 +    "-DSRB2_ASSET_DIRECTORY=${assets}"
-+    # We add a reference to the assets derivation in postPatch
-+    "-DSRB2_ASSET_INSTALL=OFF"
 +    # Some includes are not detected automatically for some reason.
 +    "-DSDL2_INCLUDE_DIR=${SDL2}/include"
 +    "-DGME_INCLUDE_DIR=${libgme}/include"
@@ -112,11 +119,11 @@ index 000000000000..87d0b4c49778
 +  ];
 +
 +  desktopItems = [ (makeDesktopItem {
-+    name = "srb2";
-+    desktopName = "Sonic Robo Blast 2";
++    name = "srb2kart";
++    desktopName = "Sonic Robo Blast 2 Kart";
 +    comment = meta.description;
-+    exec = "srb2";
-+    icon = "srb2";
++    exec = "srb2kart";
++    icon = "srb2kart";
 +    terminal = false;
 +    type = "Application";
 +    startupNotify = false;
@@ -124,26 +131,18 @@ index 000000000000..87d0b4c49778
 +  }) ];
 +
 +  postInstall = ''
-+    rm $out/lsdlsrb2
++    rm $out/srb2kart
 +    mkdir -p $out/bin
-+    mv $out/lsdlsrb2-* $out/bin/srb2
-+    mkdir -p $out/share/srb2/doc
-+    mv $out/*.txt $out/share/srb2/doc/
-+    install -Dm644 ../src/sdl/SDL_icon.xpm $out/share/pixmaps/srb2.xpm
++    mv $out/srb2kart-* $out/bin/srb2kart
++    mkdir -p $out/share/srb2kart/doc
++    mv $out/*.txt $out/share/srb2kart/doc/
++    install -Dm644 ../src/sdl/SDL_icon.xpm $out/share/pixmaps/srb2kart.xpm
 +  '';
 +
 +  meta = with lib; {
-+    homepage = "https://www.srb2.org/";
-+    downloadPage = "https://www.srb2.org/download/";
-+    description = "A free 3D Sonic the Hedgehog fangame closely inspired by the original Sonic games on the Sega Genesis";
-+    longDescription = ''
-+      Sonic Robo Blast 2 is a 3D open-source Sonic the Hedgehog fangame built
-+      using a modified version of the Doom Legacy port of Doom. SRB2 is closely
-+      inspired by the original Sonic games from the Sega Genesis, and attempts
-+      to recreate the design in 3D. While SRB2 isn't fully completed, it already
-+      features tons of levels, enemies, speed, and quite a lot of the fun that
-+      the original Sonic games provided.
-+    '';
++    homepage = "https://wiki.srb2.org/wiki/SRB2Kart";
++    downloadPage = "https://github.com/STJr/Kart-Public/releases/";
++    description = "A kart racing mod based on the 3D Sonic the Hedgehog fangame Sonic Robo Blast 2";
 +    license = licenses.gpl2Plus;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ fgaz ];
@@ -152,15 +151,48 @@ index 000000000000..87d0b4c49778
 +    broken = stdenv.isDarwin;
 +  };
 +}
+diff --git a/pkgs/games/srb2kart/dont-install-assets.patch b/pkgs/games/srb2kart/dont-install-assets.patch
+new file mode 100644
+index 000000000000..8e5b73fb8ed6
+--- /dev/null
++++ b/pkgs/games/srb2kart/dont-install-assets.patch
+@@ -0,0 +1,27 @@
++diff --git a/assets/CMakeLists.txt b/assets/CMakeLists.txt
++index 1eab62cc..6a742be9 100644
++--- a/assets/CMakeLists.txt
+++++ b/assets/CMakeLists.txt
++@@ -41,20 +41,13 @@ endforeach()
++ 
++ if(${CMAKE_SYSTEM} MATCHES Darwin)
++ 	get_target_property(outname SRB2SDL2 OUTPUT_NAME)
++-	install(DIRECTORY "${SRB2_ASSET_DIRECTORY}/"
++-		DESTINATION "${outname}.app/Contents/Resources"
++-	)
++ 	install(FILES ${SRB2_ASSET_DOCS}
++ 		DESTINATION .
++ 		OPTIONAL
++ 	)
++ else()
++-	install(DIRECTORY "${SRB2_ASSET_DIRECTORY}/"
+++	install(FILES ${SRB2_ASSET_DOCS}
++ 		DESTINATION .
+++		OPTIONAL
++ 	)
++-	# Docs are assumed to be located in SRB2_ASSET_DIRECTORY, so don't install again
++-	#install(FILES ${SRB2_ASSET_DOCS}
++-	#	DESTINATION .
++-	#	OPTIONAL
++-	#)
++ endif()
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7bf1b3daa468..543b8486708d 100644
+index 543b8486708d..7189693880da 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32196,6 +32196,8 @@ with pkgs;
+@@ -32198,6 +32198,8 @@ with pkgs;
  
-   ssl-cert-check = callPackage ../tools/admin/ssl-cert-check { };
+   srb2 = callPackage ../games/srb2 { };
  
-+  srb2 = callPackage ../games/srb2 { };
++  srb2kart = callPackage ../games/srb2kart { };
 +
    stardust = callPackage ../games/stardust { };
  
