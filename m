@@ -1,15 +1,27 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amberol: init at 0.3.0
-Date: Mon, 25 Apr 2022 03:42:34 +0000
-Message-ID: <169012.c1108042538@nixpkgs.nixlore.dev>
-In-Reply-To: <169012@nixpkgs.nixlore.dev>
-References: <169012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kabeljau: init at 1.0.1
+Date: Mon, 25 Apr 2022 06:55:25 +0000
+Message-ID: <168930.rc857308353@nixpkgs.nixlore.dev>
+In-Reply-To: <168930.rc857222865@nixpkgs.nixlore.dev>
+References: <168930@nixpkgs.nixlore.dev> <168930.rc857222865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169012#issuecomment-1108042538
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168930#discussion_r857308353
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, tested it all works.
+> diff --git a/pkgs/games/kabeljau/default.nix b/pkgs/games/kabeljau/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +    cp ${pname}.sh $out/bin/${pname}
+> +    wrapProgram $out/bin/${pname} --prefix PATH : ${
+> +      lib.makeBinPath [ bash dialog ]
+
+You mean we don't need bash in the PATH? dialog is needed. I mean, that's not in the shebang.
