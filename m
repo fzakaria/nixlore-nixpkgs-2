@@ -1,15 +1,15 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: astroid mail sending is broken
-Date: Mon, 25 Apr 2022 19:46:15 +0000
-Message-ID: <168381.c1108970668@nixpkgs.nixlore.dev>
-In-Reply-To: <168381@nixpkgs.nixlore.dev>
-References: <168381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc865Binary: add powerpc64le bootstrap
+Date: Mon, 25 Apr 2022 20:06:11 +0000
+Message-ID: <168213.c1108987379@nixpkgs.nixlore.dev>
+In-Reply-To: <168213@nixpkgs.nixlore.dev>
+References: <168213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168381#issuecomment-1108970668
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168213#issuecomment-1108987379
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to astroidmail/astroid#715 which is fixed in astroidmail/astroid#716.
+I say we merge this after branch-off, as we're targeting post 22.05 staging with the powerpc64le fixes? We can backport it off course if the fixes work out and are as well, wdyt?
