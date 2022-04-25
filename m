@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sleuthkit package is not building JNI libraries needed by clients like autopsy
-Date: Mon, 25 Apr 2022 07:01:01 +0000
-Message-ID: <138724.c1108149132@nixpkgs.nixlore.dev>
-In-Reply-To: <138724@nixpkgs.nixlore.dev>
-References: <138724@nixpkgs.nixlore.dev>
+Subject: Re: Allow sharing of store paths between multiple initramfs variants
+Date: Mon, 25 Apr 2022 07:03:27 +0000
+Message-ID: <138631.c1108151567@nixpkgs.nixlore.dev>
+In-Reply-To: <138631@nixpkgs.nixlore.dev>
+References: <138631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138724#issuecomment-1108149132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138631#issuecomment-1108151567
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
