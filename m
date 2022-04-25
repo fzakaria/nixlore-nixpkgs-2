@@ -1,41 +1,107 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: Simplify negated uses of versionAtLeast, versionOlder
-Date: Mon, 25 Apr 2022 20:45:04 +0000
-Message-ID: <170320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coq: Rename internal versionAtLeast helper to coqAtLeast
+Date: Mon, 25 Apr 2022 20:45:05 +0000
+Message-ID: <170320.patch.00e66f10fa11@nixpkgs.nixlore.dev>
+In-Reply-To: <170320@nixpkgs.nixlore.dev>
+References: <170320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170320/commits/00e66f10fa1120875201eace3b0a238f7d1b39ca
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+To avoid potential confusion with lib.versionAtLeast.
 
-Simplify `!lib.versionAtLeast v1 v2` to `lib.versionOlder v1 v2`, and `!lib.versionOlder v1 v2` to `lib.versionAtLeast v1 v2`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170320
-base-commit: c552713c8a03f31ad64f49ba1afa46d9b8788851
+ .../science/logic/coq/default.nix             | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index a9fb21681586..c078287b85ee 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -56,8 +56,8 @@ let
+     args.version;
+   version = fetched.version;
+   coq-version = args.coq-version or (if version != "dev" then versions.majorMinor version else "dev");
+-  versionAtLeast = v: (coq-version == "dev") || (lib.versionAtLeast coq-version v);
+-  ideFlags = optionalString (buildIde && !versionAtLeast "8.10")
++  coqAtLeast = v: coq-version == "dev" || versionAtLeast coq-version v;
++  ideFlags = optionalString (buildIde && !coqAtLeast "8.10")
+     "-lablgtkdir ${ocamlPackages.lablgtk}/lib/ocaml/*/site-lib/lablgtk2 -coqide opt";
+   csdpPatch = if csdp != null then ''
+     substituteInPlace plugins/micromega/sos.ml --replace "; csdp" "; ${csdp}/bin/csdp"
+@@ -71,11 +71,11 @@ let
+       { case = range "8.5" "8.6";   out = ocamlPackages_4_05; }
+     ] ocamlPackages_4_12;
+   ocamlNativeBuildInputs = [ ocamlPackages.ocaml ocamlPackages.findlib ]
+-    ++ optional (versionAtLeast "8.14") ocamlPackages.dune_2;
++    ++ optional (coqAtLeast "8.14") ocamlPackages.dune_2;
+   ocamlBuildInputs = []
+-    ++ optional (!versionAtLeast "8.10") ocamlPackages.camlp5
+-    ++ optional (!versionAtLeast "8.13") ocamlPackages.num
+-    ++ optional (versionAtLeast "8.13") ocamlPackages.zarith;
++    ++ optional (!coqAtLeast "8.10") ocamlPackages.camlp5
++    ++ optional (!coqAtLeast "8.13") ocamlPackages.num
++    ++ optional (coqAtLeast "8.13") ocamlPackages.zarith;
+ self = stdenv.mkDerivation {
+   pname = "coq";
+   inherit (fetched) version src;
+@@ -134,11 +134,11 @@ self = stdenv.mkDerivation {
+   nativeBuildInputs = [ pkg-config ]
+     ++ ocamlNativeBuildInputs
+     ++ optional buildIde copyDesktopItems
+-    ++ optional (buildIde && versionAtLeast "8.10") wrapGAppsHook
+-    ++ optional (!versionAtLeast "8.6") gnumake42;
++    ++ optional (buildIde && coqAtLeast "8.10") wrapGAppsHook
++    ++ optional (!coqAtLeast "8.6") gnumake42;
+   buildInputs = [ ncurses ] ++ ocamlBuildInputs
+     ++ optionals buildIde
+-      (if versionAtLeast "8.10"
++      (if coqAtLeast "8.10"
+        then [ ocamlPackages.lablgtk3-sourceview3 glib gnome.adwaita-icon-theme ]
+        else [ ocamlPackages.lablgtk ])
+   ;
+@@ -147,7 +147,7 @@ self = stdenv.mkDerivation {
+     UNAME=$(type -tp uname)
+     RM=$(type -tp rm)
+     substituteInPlace tools/beautify-archive --replace "/bin/rm" "$RM"
+-    ${if !versionAtLeast "8.7" then "substituteInPlace configure.ml --replace \"md5 -q\" \"md5sum\"" else ""}
++    ${if !coqAtLeast "8.7" then "substituteInPlace configure.ml --replace \"md5 -q\" \"md5sum\"" else ""}
+     ${csdpPatch}
+   '';
+ 
+@@ -161,7 +161,7 @@ self = stdenv.mkDerivation {
+     addEnvHooks "$targetOffset" addCoqPath
+   '';
+ 
+-  preConfigure = if versionAtLeast "8.10" then ''
++  preConfigure = if coqAtLeast "8.10" then ''
+     patchShebangs dev/tools/
+   '' else ''
+     configureFlagsArray=(
+@@ -171,7 +171,7 @@ self = stdenv.mkDerivation {
+ 
+   prefixKey = "-prefix ";
+ 
+-  buildFlags = [ "revision" "coq" ] ++ optional buildIde "coqide" ++ optional (!versionAtLeast "8.14") "bin/votour";
++  buildFlags = [ "revision" "coq" ] ++ optional buildIde "coqide" ++ optional (!coqAtLeast "8.14") "bin/votour";
+   enableParallelBuilding = true;
+ 
+   createFindlibDestdir = true;
+@@ -185,10 +185,10 @@ self = stdenv.mkDerivation {
+     categories = [ "Development" "Science" "Math" "IDE" "GTK" ];
+   });
+ 
+-  postInstall = let suffix = if versionAtLeast "8.14" then "-core" else ""; in ''
++  postInstall = let suffix = if coqAtLeast "8.14" then "-core" else ""; in ''
+     cp bin/votour $out/bin/
+     ln -s $out/lib/coq${suffix} $OCAMLFIND_DESTDIR/coq${suffix}
+-  '' + optionalString (versionAtLeast "8.14") ''
++  '' + optionalString (coqAtLeast "8.14") ''
+     ln -s $out/lib/coqide-server $OCAMLFIND_DESTDIR/coqide-server
+   '' + optionalString buildIde ''
+     mkdir -p "$out/share/pixmaps"
