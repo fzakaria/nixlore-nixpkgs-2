@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bullet: 3.22b -> 3.23
-Date: Mon, 25 Apr 2022 03:23:23 +0000
-Message-ID: <170187.patch.be5ebdd7a3fc@nixpkgs.nixlore.dev>
-In-Reply-To: <170187@nixpkgs.nixlore.dev>
-References: <170187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gstreamer: add bluezSupport flag
+Date: Mon, 25 Apr 2022 03:30:21 +0000
+Message-ID: <170188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170187/commits/be5ebdd7a3fc791fd022675a302e15b02b22fce3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170188
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/bullet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/bullet/default.nix b/pkgs/development/libraries/bullet/default.nix
-index e37da386cd6d..9a882fd7418b 100644
---- a/pkgs/development/libraries/bullet/default.nix
-+++ b/pkgs/development/libraries/bullet/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bullet";
--  version = "3.22b";
-+  version = "3.23";
- 
-   src = fetchFromGitHub {
-     owner = "bulletphysics";
-     repo = "bullet3";
-     rev = version;
--    sha256 = "sha256-hf2b7enh9mziPKFcdU8NwLdhcxhV7Ididf9Bwwa+5/M=";
-+    sha256 = "sha256-XZpwCVfSJD3W93BJrGefy3dGrevNzChU+TrKalMpY4Q=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This allows the option of compiling gstreamer (and packages depending upon it) without bluetooth support.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170188
+base-commit: f529aef3dd8daff2a8d342736974d97e1b9adde8
