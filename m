@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/chrony: systemd service hardening
-Date: Tue, 19 Apr 2022 14:16:17 +0000
-Message-ID: <104944.c1102711727@nixpkgs.nixlore.dev>
-In-Reply-To: <104944@nixpkgs.nixlore.dev>
-References: <104944@nixpkgs.nixlore.dev>
+Subject: Re: [KDE] KIO/KApplicationTrader never seems to remember default?
+Date: Mon, 25 Apr 2022 06:58:24 +0000
+Message-ID: <104932.c1108146720@nixpkgs.nixlore.dev>
+In-Reply-To: <104932@nixpkgs.nixlore.dev>
+References: <104932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104944#issuecomment-1102711727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104932#issuecomment-1108146720
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
