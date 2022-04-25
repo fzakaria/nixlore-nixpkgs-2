@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libhandy: 1.6.1 -> 1.6.2
-Date: Mon, 25 Apr 2022 09:57:29 +0000
-Message-ID: <169908.c1108350649@nixpkgs.nixlore.dev>
-In-Reply-To: <169908@nixpkgs.nixlore.dev>
-References: <169908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.rapidfuzz: 2.0.8 -> 2.0.11
+Date: Mon, 25 Apr 2022 10:01:56 +0000
+Message-ID: <170017.c1108355369@nixpkgs.nixlore.dev>
+In-Reply-To: <170017@nixpkgs.nixlore.dev>
+References: <170017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169908#issuecomment-1108350649
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170017#issuecomment-1108355369
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libhandy.glade
+Might as well also update to https://github.com/maxbachmann/RapidFuzz/releases/tag/v2.0.11 to make packaging easier.
