@@ -1,39 +1,43 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: use soapysdr-with-plugins
-Date: Mon, 25 Apr 2022 14:54:43 +0000
-Message-ID: <170253.c1108682237@nixpkgs.nixlore.dev>
-In-Reply-To: <170253@nixpkgs.nixlore.dev>
-References: <170253@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_n8n:_0.173.1_=E2=86=92_0.174.0?=
+Date: Mon, 25 Apr 2022 14:55:12 +0000
+Message-ID: <170269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170253#issuecomment-1108682237
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170269
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello and thanks for the patch. TBH, I prefer not to merge it as is, because it will add a lot of dependencies which not necessarily all users will want to have on their system, and disabling these extra deps will require recompiling GR. Reading this:
+###### Description of changes
 
-https://github.com/NixOS/nixpkgs/blob/79d81ff4a80deddca317e46faab31d9d6df88cd4/pkgs/applications/radio/soapysdr/default.nix#L38-L47
+Now with 100% more Visual Comments(tm)
 
-I conclude we can work out something here:
+https://github.com/n8n-io/n8n/blob/master/CHANGELOG.md#01740-2022-04-25
 
-https://github.com/NixOS/nixpkgs/blob/79d81ff4a80deddca317e46faab31d9d6df88cd4/pkgs/applications/radio/gnuradio/wrapper.nix#L144-L157
+###### Things done
 
-As a start, could you please try without any modifications to nixpkgs to use `extraMakeWrapperArgs` with an override, and add to it something like this:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```nix
-gnuradio.override {
-  extraMakeWrapperArgs = [
-    "--prefix" "SOAPY_SDR_PLUGIN_PATH" ":" extraPackagesSearchPath
-  };
-}
-```
-
-? `extraPackagesSearchPath` is defined as in `soapysdr/default.nix`.
-
-The point is that we need to check whether the compilation of the unwrapped GR comes out differently depending on the existence of the plugins added here:
-
-https://github.com/NixOS/nixpkgs/blob/79d81ff4a80deddca317e46faab31d9d6df88cd4/pkgs/applications/radio/soapysdr/default.nix#L39-L42
-
-I have a feeling setting only `SOAPY_SDR_PLUGIN_PATH` will be enough.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170269
+base-commit: aedd51b084df24886ed8222b3b63b322ac1a1fbf
