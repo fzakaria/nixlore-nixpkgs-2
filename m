@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchCargoTarball: support vendoring extra manifests
-Date: Tue, 19 Apr 2022 14:16:24 +0000
-Message-ID: <104281.c1102711875@nixpkgs.nixlore.dev>
-In-Reply-To: <104281@nixpkgs.nixlore.dev>
-References: <104281@nixpkgs.nixlore.dev>
+Subject: Re: split dns with systemd-resolved + tailscale stop working after a deploy
+Date: Mon, 25 Apr 2022 09:12:49 +0000
+Message-ID: <104414.c1108300658@nixpkgs.nixlore.dev>
+In-Reply-To: <104414@nixpkgs.nixlore.dev>
+References: <104414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104281#issuecomment-1102711875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104414#issuecomment-1108300658
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
