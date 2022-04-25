@@ -1,15 +1,15 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.types.submoduleWith`: Avoid `_key` collisions after `extendModules` (issue #168767)
-Date: Mon, 25 Apr 2022 12:38:56 +0000
-Message-ID: <168778.c1108517729@nixpkgs.nixlore.dev>
-In-Reply-To: <168778@nixpkgs.nixlore.dev>
-References: <168778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.kexec: better test if we are in a new system
+Date: Mon, 25 Apr 2022 15:17:32 +0000
+Message-ID: <168945.merged.1650899852@nixpkgs.nixlore.dev>
+In-Reply-To: <168945@nixpkgs.nixlore.dev>
+References: <168945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168778#issuecomment-1108517729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168945
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @infinisil
+Merged into master as ecc66a886eb7eec1d671ddfce2a0cccd12bc4807.
