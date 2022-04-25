@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: comctl32.dll fails to initialize after enabling virtual desktop
-Date: Mon, 25 Apr 2022 06:58:29 +0000
-Message-ID: <142555.c1108146803@nixpkgs.nixlore.dev>
-In-Reply-To: <142555@nixpkgs.nixlore.dev>
-References: <142555@nixpkgs.nixlore.dev>
+Subject: Re: Need guidance for fixing dict network dictionary lookup for users properly.
+Date: Mon, 25 Apr 2022 06:59:47 +0000
+Message-ID: <142363.c1108148052@nixpkgs.nixlore.dev>
+In-Reply-To: <142363@nixpkgs.nixlore.dev>
+References: <142363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142555#issuecomment-1108146803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142363#issuecomment-1108148052
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
