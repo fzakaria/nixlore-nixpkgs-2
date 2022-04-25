@@ -1,101 +1,40 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "armeenm" <armeenm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fmsynth: remove
-Date: Mon, 25 Apr 2022 15:22:55 +0000
-Message-ID: <170277.patch.22188b647031@nixpkgs.nixlore.dev>
-In-Reply-To: <170277@nixpkgs.nixlore.dev>
-References: <170277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lumo: remove
+Date: Mon, 25 Apr 2022 15:29:03 +0000
+Message-ID: <170278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170277/commits/22188b647031ea6f8a701be17fd2adf87951912c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170278
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/fmsynth/default.nix | 49 ---------------------
- pkgs/top-level/aliases.nix                  |  1 +
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 1 insertion(+), 51 deletions(-)
- delete mode 100644 pkgs/applications/audio/fmsynth/default.nix
+###### Description of changes
+Hasn't seen a commit in [2 years](https://github.com/anmonteiro/lumo/commits/master) and depends on python2.
 
-diff --git a/pkgs/applications/audio/fmsynth/default.nix b/pkgs/applications/audio/fmsynth/default.nix
-deleted file mode 100644
-index 57b4bec50adb..000000000000
---- a/pkgs/applications/audio/fmsynth/default.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, gtkmm2, lv2, lvtk, pkg-config }:
--stdenv.mkDerivation {
--  pname = "fmsynth-unstable";
--  version = "2015-02-07";
--  src = fetchFromGitHub {
--    owner = "Themaister";
--    repo = "libfmsynth";
--    rev = "9ffa1d2fea287f1209b210d2dbde2f0f60f37176";
--    sha256 = "1bk0bpr069hzx2508rgfbwpxiqgr7dmdkhqdywmd2i4rmibgrm1q";
--  };
--
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ gtkmm2 lv2 lvtk ];
--
--  buildPhase = ''
--    cd lv2
--    substituteInPlace GNUmakefile --replace "/usr/lib/lv2" "$out/lib/lv2"
--    make  SIMD=0
--  '';
--
--  preInstall = "mkdir -p $out/lib/lv2";
--
--  meta = {
--    description = "a flexible 8 operator FM synthesizer for LV2";
--    longDescription = ''
--      The synth core supports:
--
--      - Arbitrary amounts of polyphony
--      - 8 operators
--      - No fixed "algorithms"
--      - Arbitrary modulation, every operator can modulate any other operator, even itself
--      - Arbitrary carrier selection, every operator can be a carrier
--      - Sine LFO, separate LFO per voice, modulates amplitude and frequency of operators
--      - Envelope per operator
--      - Carrier stereo panning
--      - Velocity sensitivity per operator
--      - Mod wheel sensitivity per operator
--      - Pitch bend
--      - Keyboard scaling
--      - Sustain, sustained keys can overlap each other for a very rich sound
--      - Full floating point implementation optimized for SIMD
--      - Hard real-time constraints
--    '';
--    homepage = "https://github.com/Themaister/libfmsynth";
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.magnetophon ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 3522b805e304..5e392e1262d1 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -395,6 +395,7 @@ mapAliases ({
-   flutter-dev = throw "Non-stable versions of Flutter have been removed. You can use flutterPackages.mkFlutter to generate a package for other Flutter versions"; # Added 2020-01-15
-   flvtool2 = throw "flvtool2 has been removed"; # Added 2020-11-03
-   fme = throw "fme was removed, because it is old and uses Glade, a discontinued library"; # Added 2022-01-26
-+  fmsynth = throw "fmsynth has been removed: abandoned by upstream"; # Added 2022-04-25
-   foldingathome = fahclient; # Added 2020-09-03
-   font-awesome-ttf = throw "'font-awesome-ttf' has been renamed to/replaced by 'font-awesome'"; # Converted to throw 2022-02-22
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 17451a6c98f8..07bd0d2b8a47 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26022,8 +26022,6 @@ with pkgs;
- 
-   fmit = libsForQt5.callPackage ../applications/audio/fmit { };
- 
--  fmsynth = callPackage ../applications/audio/fmsynth { };
--
-   fnc = callPackage ../applications/version-management/fnc { };
- 
-   focuswriter = libsForQt5.callPackage ../applications/editors/focuswriter { };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170278
+base-commit: fcfb2f1317b7eaa6873b44599eaa33d4ea61aa30
