@@ -1,30 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.flake8-bugbear: add missing input
-Date: Mon, 25 Apr 2022 16:00:17 +0000
-Message-ID: <170281.patch.594924fb6467@nixpkgs.nixlore.dev>
-In-Reply-To: <170281@nixpkgs.nixlore.dev>
-References: <170281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nixos/prometheus-nginx-exporter: fix argument syntax
+Date: Mon, 25 Apr 2022 16:04:57 +0000
+Message-ID: <170282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170281/commits/594924fb6467c33d925fbba33bf144be6337e4c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170282
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flake8-bugbear/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-21.11`, triggered by a label in #149704.
 
-diff --git a/pkgs/development/python-modules/flake8-bugbear/default.nix b/pkgs/development/python-modules/flake8-bugbear/default.nix
-index 026d34625d94..a2fb820c1e5f 100644
---- a/pkgs/development/python-modules/flake8-bugbear/default.nix
-+++ b/pkgs/development/python-modules/flake8-bugbear/default.nix
-@@ -4,6 +4,7 @@
- , attrs
- , flake8
- , pytestCheckHook
-+, pythonOlder
- , hypothesis
- , hypothesmith
- }:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170282
+base-commit: 33812349fa190d6d3adc01ac5f9c83fd4af501b2
