@@ -1,24 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dropbox: Clean up package and enable more tests
-Date: Mon, 25 Apr 2022 17:22:59 +0000
-Message-ID: <170289.c1108842214@nixpkgs.nixlore.dev>
-In-Reply-To: <170289@nixpkgs.nixlore.dev>
-References: <170289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dropbox: Add sfrijters as maintainer
+Date: Mon, 25 Apr 2022 17:26:01 +0000
+Message-ID: <170261.c1108844440@nixpkgs.nixlore.dev>
+In-Reply-To: <170261@nixpkgs.nixlore.dev>
+References: <170261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170289#issuecomment-1108842214
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170261#issuecomment-1108844440
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170289` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- git-annex-remote-dbx
-- maestral (python39Packages.maestral)
-- maestral-gui
-- python310Packages.dropbox
-- python310Packages.maestral
-- python39Packages.dropbox
+Thanks for picking up maintenance for this package.
