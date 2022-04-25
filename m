@@ -1,17 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "khrj" <khrj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buho: Add missing dependencies
-Date: Mon, 25 Apr 2022 13:42:11 +0000
-Message-ID: <170251.r951884352@nixpkgs.nixlore.dev>
-In-Reply-To: <170251@nixpkgs.nixlore.dev>
-References: <170251@nixpkgs.nixlore.dev>
+Subject: spacedrive: Packaging request
+Date: Mon, 25 Apr 2022 13:50:02 +0000
+Message-ID: <170254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170251#pullrequestreview-951884352
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170254
+X-GitHub-Login: khrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Project description**
+Cross platform file manager supporting cloud providers
 
-Commit messages should start with `libsForQt5.`
+**Metadata**
+
+* homepage URL: https://www.spacedrive.app/
+* source URL: https://github.com/spacedriveapp/spacedrive
+* license: GPL-3.0
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170254
