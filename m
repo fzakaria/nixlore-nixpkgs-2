@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx5-mozc: add support for mozc UT
-Date: Mon, 25 Apr 2022 06:58:06 +0000
-Message-ID: <142250.c1108146437@nixpkgs.nixlore.dev>
-In-Reply-To: <142250@nixpkgs.nixlore.dev>
-References: <142250@nixpkgs.nixlore.dev>
+Subject: Re: phpstorm: Doesnt uses Jetbrains JRE
+Date: Mon, 25 Apr 2022 06:58:29 +0000
+Message-ID: <142550.c1108146807@nixpkgs.nixlore.dev>
+In-Reply-To: <142550@nixpkgs.nixlore.dev>
+References: <142550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142250#issuecomment-1108146437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142550#issuecomment-1108146807
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
