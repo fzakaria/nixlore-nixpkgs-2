@@ -1,28 +1,15 @@
-From: "J0" <J0@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GoTrue
-Date: Mon, 25 Apr 2022 06:19:32 +0000
-Message-ID: <170203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: add upstream patch for /var/lib/bluetooth
+Date: Mon, 25 Apr 2022 06:19:52 +0000
+Message-ID: <170194.c1108122585@nixpkgs.nixlore.dev>
+In-Reply-To: <170194@nixpkgs.nixlore.dev>
+References: <170194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170203
-X-GitHub-Login: J0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170194#issuecomment-1108122585
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Hoping to package GoTrue: https://github.com/supabase/gotrue
-
-Will do it if there's no one else who's keen to take it up
-
-Relates to #159878
-
-**Metadata**
-
-* homepage URL: https://github.com/supabase/gotrue
-* source URL: https://github.com/supabase/gotrue
-* license: Apache2
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/170203
+Thanks to @tomberek for helping with this one.
