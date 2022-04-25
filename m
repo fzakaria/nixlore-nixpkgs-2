@@ -1,29 +1,42 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] qutebrowser: take meta.platforms from pyqtweb{engine,kit}
-Date: Mon, 25 Apr 2022 05:26:11 +0000
-Message-ID: <170196.patch.d53c8e99ee73@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] calibre: omit pyqtwebengine on unsupported platforms
+Date: Mon, 25 Apr 2022 05:26:12 +0000
+Message-ID: <170196.patch.e134ec7dbb7b@nixpkgs.nixlore.dev>
 In-Reply-To: <170196@nixpkgs.nixlore.dev>
 References: <170196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170196/commits/d53c8e99ee73615b064f4ca2327896e48fda04e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170196/commits/e134ec7dbb7b44e05f4c7dd87c84b84978038567
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/misc/calibre/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index ecce98c9b46a..2e96266fd737 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -132,5 +132,6 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
-     description = "Keyboard-focused browser with a minimal GUI";
-     license     = licenses.gpl3Plus;
-     maintainers = with maintainers; [ jagajaga rnhmjoj ebzzry dotlambda ];
-+    inherit (backendPackage.meta) platforms;
-   };
- }
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index b3754fed1796..8f672deb693b 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -104,7 +104,6 @@ mkDerivation rec {
+       pillow
+       pyqt-builder
+       pyqt5
+-      pyqtwebengine
+       python
+       regex
+       sip
+@@ -114,6 +113,11 @@ mkDerivation rec {
+       pycryptodome
+       # the following are distributed with calibre, but we use upstream instead
+       odfpy
++    ] ++ lib.optionals (lib.lists.any (p: p == stdenv.hostPlatform.system) pyqtwebengine.meta.platforms) [
++      # much of calibre's functionality is usable without a web
++      # browser, so we enable building on platforms which qtwebengine
++      # does not support by simply omitting qtwebengine.
++      pyqtwebengine
+     ] ++ lib.optional (unrarSupport) unrardll
+   );
+ 
