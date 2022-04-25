@@ -1,16 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmfuse: 0.2.1 -> 0.2.3
-Date: Mon, 25 Apr 2022 04:07:38 +0000
-Message-ID: <139480.c1108053393@nixpkgs.nixlore.dev>
-In-Reply-To: <139480@nixpkgs.nixlore.dev>
-References: <139480@nixpkgs.nixlore.dev>
+Subject: Re: nixopsUnstable broke after upgrade recently
+Date: Mon, 25 Apr 2022 06:56:48 +0000
+Message-ID: <139532.c1108145177@nixpkgs.nixlore.dev>
+In-Reply-To: <139532@nixpkgs.nixlore.dev>
+References: <139532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139480#issuecomment-1108053393
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139532#issuecomment-1108145177
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basic evaluation checks failed on 2683fa1, maybe caused by this PR?
-https://github.com/NixOS/nixpkgs/runs/6151568663?check_suite_focus=true
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
