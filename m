@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pencompy: init at 0.0.4
-Date: Mon, 25 Apr 2022 20:02:13 +0000
-Message-ID: <170313.c1108983957@nixpkgs.nixlore.dev>
-In-Reply-To: <170313@nixpkgs.nixlore.dev>
-References: <170313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet-electron: respect NIXOS_OZONE_WL
+Date: Mon, 25 Apr 2022 20:03:58 +0000
+Message-ID: <170304.r952390933@nixpkgs.nixlore.dev>
+In-Reply-To: <170304@nixpkgs.nixlore.dev>
+References: <170304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170313#issuecomment-1108983957
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170304#pullrequestreview-952390933
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170313` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python310Packages.pencompy
-- python39Packages.pencompy
+Reviewed-by: wmertens <wmertens@users.noreply.github.com>
