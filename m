@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjdk: 11.0.12+7 -> 11.0.15.+10, 17.0.1+12 -> 17.0.3.+7
-Date: Mon, 25 Apr 2022 11:47:23 +0000
-Message-ID: <169581.c1108468713@nixpkgs.nixlore.dev>
-In-Reply-To: <169581@nixpkgs.nixlore.dev>
-References: <169581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailman: drop
+Date: Mon, 25 Apr 2022 11:51:41 +0000
+Message-ID: <170035.c1108472314@nixpkgs.nixlore.dev>
+In-Reply-To: <170035@nixpkgs.nixlore.dev>
+References: <170035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169581#issuecomment-1108468713
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170035#issuecomment-1108472314
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build openjdk11 openjdk17
+> * The package still builds
+
+It doesn't. Try `nix-build -A python310.pkgs.mailman`.
