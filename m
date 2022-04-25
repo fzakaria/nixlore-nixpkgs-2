@@ -1,40 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.seventeentrack: 2022.04.5 -> 2022.04.6
-Date: Mon, 25 Apr 2022 18:15:01 +0000
-Message-ID: <170301.patch.1adabbf5b36e@nixpkgs.nixlore.dev>
-In-Reply-To: <170301@nixpkgs.nixlore.dev>
-References: <170301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnet ecosystem: various fixes
+Date: Mon, 25 Apr 2022 18:15:15 +0000
+Message-ID: <170300.c1108888211@nixpkgs.nixlore.dev>
+In-Reply-To: <170300@nixpkgs.nixlore.dev>
+References: <170300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170301/commits/1adabbf5b36ef6c2481405bf1c5d166b058d5a99
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170300#issuecomment-1108888211
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/seventeentrack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+By the way, do any of you happen to know if I could add `pkgs/build-support/dotnet` to CODEOWNERS? I'd like to get notified and review the changes when someone touches it.
 
-diff --git a/pkgs/development/python-modules/seventeentrack/default.nix b/pkgs/development/python-modules/seventeentrack/default.nix
-index edce6b728347..8e70b4af51d4 100644
---- a/pkgs/development/python-modules/seventeentrack/default.nix
-+++ b/pkgs/development/python-modules/seventeentrack/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "seventeentrack";
--  version = "2022.04.5";
-+  version = "2022.04.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "McSwindler";
-     repo = pname;
-     rev = version;
--    hash = "sha256-IaR0Cfs3FL4Vguc2NLdPaunk23zC8B93Iyqe9xY/hWY=";
-+    hash = "sha256-vMdRXcd0es/LjgsVyWItSLFzlSTEa3oaA6lr/NL4i8U=";
-   };
- 
-   nativeBuildInputs = [
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- netcoredbg
+
+  16 packages built:
+
+- ArchiSteamFarm
+- alttpr-opentracker
+- baget
+- btcpayserver
+- depotdownloader
+- discordchatexporter-cli
+- formula
+- inklecate
+- jackett
+- nbxplorer
+- opentabletdriver
+- osu-lazer
+- pinta
+- python-language-server
+- ryujinx
+- wasabibackend
+
+I've confirmed that `netcoredbg` also fails to build on master, that's not a regression.
