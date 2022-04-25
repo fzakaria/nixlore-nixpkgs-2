@@ -1,15 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-direnv: 2.0.0 -> 2.0.1
-Date: Mon, 25 Apr 2022 22:38:55 +0000
-Message-ID: <170255.merged.1650926335@nixpkgs.nixlore.dev>
-In-Reply-To: <170255@nixpkgs.nixlore.dev>
-References: <170255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gortr: enable tests
+Date: Mon, 25 Apr 2022 22:39:39 +0000
+Message-ID: <170343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170255
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170343
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 031bd93ee6d10859d6d27bc1bc78a3f39269d13d.
+gortr: Enable tests
+```
+@nix { "action": "setPhase", "phase": "checkPhase" }
+running tests
+=== RUN   TestComputeDiff
+--- PASS: TestComputeDiff (0.00s)
+=== RUN   TestApplyDiff
+--- PASS: TestApplyDiff (0.00s)
+PASS
+ok  	github.com/cloudflare/gortr/lib	0.002s
+=== RUN   TestDecodeJSON
+--- PASS: TestDecodeJSON (0.00s)
+=== RUN   TestFilterOnROAs
+--- PASS: TestFilterOnROAs (0.00s)
+=== RUN   TestAssertROAs
+--- PASS: TestAssertROAs (0.00s)
+PASS
+ok  	github.com/cloudflare/gortr/prefixfile	0.002s
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170343
+base-commit: 031bd93ee6d10859d6d27bc1bc78a3f39269d13d
