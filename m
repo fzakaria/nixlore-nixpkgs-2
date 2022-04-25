@@ -1,54 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyrogram: 1.4.16 -> 2.0.13
-Date: Mon, 25 Apr 2022 21:28:46 +0000
-Message-ID: <170327.patch.092dad1b2a23@nixpkgs.nixlore.dev>
-In-Reply-To: <170327@nixpkgs.nixlore.dev>
-References: <170327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ranger: add optional python dependencies
+Date: Mon, 25 Apr 2022 21:30:18 +0000
+Message-ID: <170328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170327/commits/092dad1b2a238e6dfd86bffc54bc3a0e1e2b81ca
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170328
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.pyrogram.org/releases/v2.0
----
- .../python-modules/pyrogram/default.nix           | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+Ranger has some [optional python
+dependencies](https://github.com/ranger/ranger#dependencies).
+Also, for use with the rnvimr NeoVim plugin, the pynvim packgage needs
+to be included (see https://github.com/kevinhwang91/rnvimr/issues/110).
 
-diff --git a/pkgs/development/python-modules/pyrogram/default.nix b/pkgs/development/python-modules/pyrogram/default.nix
-index d4d49fd26268..c8f7dccc4f0f 100644
---- a/pkgs/development/python-modules/pyrogram/default.nix
-+++ b/pkgs/development/python-modules/pyrogram/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildPythonPackage
- , pythonOlder
--, fetchPypi
-+, fetchFromGitHub
- , pyaes
- , pysocks
- , async-lru
-@@ -12,14 +12,15 @@
- 
- buildPythonPackage rec {
-   pname = "pyrogram";
--  version = "1.4.16";
-+  version = "2.0.13";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    pname = "Pyrogram";
--    inherit version;
--    hash = "sha256-ZYAPaAa92z3KtciVHOexdZf9bwZjKQ9WKg6+We0dW+Q=";
-+  src = fetchFromGitHub {
-+    owner = "pyrogram";
-+    repo = "pyrogram";
-+    rev = "v${version}";
-+    hash = "sha256-8mnGfW8/2RbU4gFS8e72KAxMGGkb8XrhsyK01wD97rI=";
-   };
- 
-   propagatedBuildInputs = [
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170328
+base-commit: 6a323903ad07de6680169bb0423c5cea9db41d82
