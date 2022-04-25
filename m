@@ -1,25 +1,63 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] etesync-web: init at 0.6.1, nixos/etesync-web: init module and test
-Date: Mon, 25 Apr 2022 00:02:50 +0000
-Message-ID: <130680.c1107944520@nixpkgs.nixlore.dev>
-In-Reply-To: <130680@nixpkgs.nixlore.dev>
-References: <130680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Evolution etesync
+Date: Mon, 25 Apr 2022 12:07:45 +0000
+Message-ID: <130686.rc857555215@nixpkgs.nixlore.dev>
+In-Reply-To: <130686.patch.7f4f37a0e2b4@nixpkgs.nixlore.dev>
+References: <130686@nixpkgs.nixlore.dev> <130686.patch.7f4f37a0e2b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130680#issuecomment-1107944520
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130686#discussion_r857555215
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-trying https://registry.yarnpkg.com/wait-for-expect/-/wait-for-expect-3.0.2.tgz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100  9368  100  9368    0     0   411k      0 --:--:-- --:--:-- --:--:--  415k
-100  343k    0  343k    0     0   276k      0 --:--:--  0:00:01 --:--:-- 1703k
-unpacking source archive /private/tmp/nix-build-source.drv-0/v0.6.1.tar.gz
-hash mismatch in fixed-output derivation '/nix/store/qwc3hdwa9n9chnx97bjayhmal8sin0wg-source':
-  wanted: sha256:12y9syl159q71xqa0dcsxc2ir5y8yi5rs51p9f7h36h8imnljhw9
-  got:    sha256:1mnxp7s32kx6hx5faviq06zsa8596y6bidlfs40vg3q389w5n2k5
+> diff --git a/pkgs/development/libraries/libetebase/default.nix b/pkgs/development/libraries/libetebase/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    openssl
+> +  ];
+> +
+> +  checkInputs = with rustPlatform; [
+> +    cargoCheckHook
+> +  ];
+> +
+> +  installFlags = [ "PREFIX=$out" ];
+
+You cannot use shell variable syntax in `installFlags`, make will not be able to interpolate them. You either need to use Makefile syntax `$(out)`, or a Nix placeholder.
+
+You also need to use `makeFlags` since otherwise an incorrect `PREFIX` will be stored in the `.pc` file, making Evolution fail to find the header.
+
+```patch
+--- a/pkgs/applications/networking/mailreaders/evolution/evolution-etesync/default.nix
++++ b/pkgs/applications/networking/mailreaders/evolution/evolution-etesync/default.nix
+@@ -34,7 +34,6 @@ stdenv.mkDerivation rec {
+     gettext
+     intltool
+     pkg-config
+-    autoPatchelfHook
+   ];
+ 
+   buildInputs = [
+diff --git a/pkgs/development/libraries/libetebase/default.nix b/pkgs/development/libraries/libetebase/default.nix
+index aff75edabd7..335843324b9 100644
+--- a/pkgs/development/libraries/libetebase/default.nix
++++ b/pkgs/development/libraries/libetebase/default.nix
+@@ -37,12 +37,12 @@ stdenv.mkDerivation rec {
+     cargoCheckHook
+   ];
+ 
+-  installFlags = [ "PREFIX=$out" ];
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++  ];
+ 
+   postInstall = ''
+-    # For references in evolution-etesync
+-    mkdir -p $out/include
+-    ln -s $out/include/etebase/etebase.h $out/include/etebase.h
++    # Install symlink matching soname
+     ln -s $out/lib/libetebase.so $out/lib/libetebase.so.0
+   '';
+ 
 ```
