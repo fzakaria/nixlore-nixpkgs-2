@@ -1,15 +1,19 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gromacs: 2022 -> 2022.1
-Date: Mon, 25 Apr 2022 11:33:51 +0000
-Message-ID: <170240.c1108456221@nixpkgs.nixlore.dev>
-In-Reply-To: <170240@nixpkgs.nixlore.dev>
-References: <170240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cpufetch: 1.01 -> 1.02
+Date: Mon, 25 Apr 2022 11:40:57 +0000
+Message-ID: <170217.r951728550@nixpkgs.nixlore.dev>
+In-Reply-To: <170217@nixpkgs.nixlore.dev>
+References: <170217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170240#issuecomment-1108456221
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170217#pullrequestreview-951728550
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gromacs gromacsMpi
+Approved.
+
+Tested on Linux and macOS.
+
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
