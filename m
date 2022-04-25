@@ -1,20 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 0.18.0 -> 0.18.1
-Date: Mon, 25 Apr 2022 07:26:22 +0000
-Message-ID: <168915.c1108176765@nixpkgs.nixlore.dev>
-In-Reply-To: <168915@nixpkgs.nixlore.dev>
-References: <168915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amberol: init at 0.3.0
+Date: Mon, 25 Apr 2022 08:37:14 +0000
+Message-ID: <169012.merged.1650875834@nixpkgs.nixlore.dev>
+In-Reply-To: <169012@nixpkgs.nixlore.dev>
+References: <169012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168915#issuecomment-1108176765
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169012
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 168915` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- openai (python39Packages.openai)
-- python310Packages.openai
+Merged into master as f1363a5be4186d768db6fb1bb3bb629229c84764.
