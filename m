@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlr-randr: add wayland-scanner to nativeBuildInputs
-Date: Sun, 24 Apr 2022 21:30:45 +0000
-Message-ID: <167531.merged.1650835845@nixpkgs.nixlore.dev>
-In-Reply-To: <167531@nixpkgs.nixlore.dev>
-References: <167531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/networkd: reimplement useDHCP in a sensible way
+Date: Mon, 25 Apr 2022 15:24:54 +0000
+Message-ID: <167327.c1108719746@nixpkgs.nixlore.dev>
+In-Reply-To: <167327@nixpkgs.nixlore.dev>
+References: <167327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167531
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167327#issuecomment-1108719746
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddb509e04cec36f165db19741b078d300581f8bd.
+>revert the changes in `nixos-generate-config`
+
+I think it still makes sense to generate config for known interfaces in order to reduce the impact of the `wait-online` issue.
