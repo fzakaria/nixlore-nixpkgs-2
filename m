@@ -1,43 +1,43 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caddy: 2.4.6 -> 2.5.0
-Date: Mon, 25 Apr 2022 21:54:47 +0000
-Message-ID: <170333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caddy: 2.4.6 -> 2.5.0
+Date: Mon, 25 Apr 2022 21:54:48 +0000
+Message-ID: <170333.patch.5231446ebd35@nixpkgs.nixlore.dev>
+In-Reply-To: <170333@nixpkgs.nixlore.dev>
+References: <170333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170333/commits/5231446ebd352df3290eebc87a90b359b088ca91
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-@onny @aanderse you might be interested in this
-
-https://github.com/caddyserver/caddy/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170333
-base-commit: 7f4a8f37d4621b27fc0c4eeb3880ecf1cb055371
+ pkgs/servers/caddy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
+index 46ce2a94a6b3..5c273743453f 100644
+--- a/pkgs/servers/caddy/default.nix
++++ b/pkgs/servers/caddy/default.nix
+@@ -1,6 +1,6 @@
+ { lib, buildGoModule, fetchFromGitHub, nixosTests }:
+ let
+-  version = "2.4.6";
++  version = "2.5.0";
+   dist = fetchFromGitHub {
+     owner = "caddyserver";
+     repo = "dist";
+@@ -18,10 +18,10 @@ buildGoModule {
+     owner = "caddyserver";
+     repo = "caddy";
+     rev = "v${version}";
+-    sha256 = "sha256-xNCxzoNpXkj8WF9+kYJfO18ux8/OhxygkGjA49+Q4vY=";
++    sha256 = "sha256-V9iIz/93n6EBJZ9v3MDKD6FivtplRFN9a/e0o7YX0/w=";
+   };
+ 
+-  vendorSha256 = "sha256-NomgHqIiugSISbEtvIbJDn5GRn6Dn72adLPkAvLbUQU=";
++  vendorSha256 = "sha256-xu3klc9yb4Ws8fvXRV286IDhi/zQVN1PKCiFKb8VJBo=";
+ 
+   postInstall = ''
+     install -Dm644 ${dist}/init/caddy.service ${dist}/init/caddy-api.service -t $out/lib/systemd/system
