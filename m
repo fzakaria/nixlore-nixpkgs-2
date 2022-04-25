@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.jsonb_deep_sum: init at unstable-2021-12-24
-Date: Mon, 25 Apr 2022 00:09:15 +0000
-Message-ID: <168701.merged.1650845355@nixpkgs.nixlore.dev>
-In-Reply-To: <168701@nixpkgs.nixlore.dev>
-References: <168701@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 113: vim-8.2.4186: 2 advisories [9.8]
+Date: Mon, 25 Apr 2022 17:19:32 +0000
+Message-ID: <168689.closed.1650907172@nixpkgs.nixlore.dev>
+In-Reply-To: <168689@nixpkgs.nixlore.dev>
+References: <168689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168701
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168689
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef319b883e94b1e29c4952a56b270f4c4b2b030a.
+Closed.
