@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-kasa: 0.4.3 -> 0.5.0
-Date: Tue, 26 Apr 2022 20:11:53 +0000
-Message-ID: <170478.c1110204802@nixpkgs.nixlore.dev>
-In-Reply-To: <170478@nixpkgs.nixlore.dev>
-References: <170478@nixpkgs.nixlore.dev>
+Subject: Re: ledger-live-desktop bubblewrapping is ... aggressive? Seems to break the application
+Date: Tue, 26 Apr 2022 20:12:04 +0000
+Message-ID: <170475.c1110204970@nixpkgs.nixlore.dev>
+In-Reply-To: <170475@nixpkgs.nixlore.dev>
+References: <170475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170478#issuecomment-1110204802
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170475#issuecomment-1110204970
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python39Packages.python-kasa python310Packages.python-kasa
+Is it possible that `/home` is not being auto-binded in since it's a mount point for me, regular than a regular dir?
