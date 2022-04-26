@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assaultcube: 1.2.0.2 -> 1.3.0.2
-Date: Tue, 26 Apr 2022 09:37:26 +0000
-Message-ID: <169975.c1109577160@nixpkgs.nixlore.dev>
-In-Reply-To: <169975@nixpkgs.nixlore.dev>
-References: <169975@nixpkgs.nixlore.dev>
+Subject: Re: intel-graphics-compiler is not being fetched from the cache and the compilation fails
+Date: Tue, 26 Apr 2022 10:17:24 +0000
+Message-ID: <169729.c1109616388@nixpkgs.nixlore.dev>
+In-Reply-To: <169729@nixpkgs.nixlore.dev>
+References: <169729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169975#issuecomment-1109577160
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169729#issuecomment-1109616388
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+The problem is in this:
+```
+/build/source/IGC/Compiler/Optimizer/OpenCLPasses/JointMatrixFuncsResolutionPass.cpp: In function 'llvm::Type* getIntegerEquivalent(llvm::Type*)':
+/build/source/IGC/Compiler/Optimizer/OpenCLPasses/JointMatrixFuncsResolutionPass.cpp:213:51: error: 'this' pointer is null [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnonnull-Werror=nonnull8;;]
+  213 |         unsigned size = matTy->getScalarSizeInBits();
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from /nix/store/ida6b9zgxsw5xa7z8s1y0n42z60lzw2q-llvm-11.1.0-dev/include/llvm/IR/DerivedTypes.h:23,
+                 from /nix/store/ida6b9zgxsw5xa7z8s1y0n42z60lzw2q-llvm-11.1.0-dev/include/llvm/IR/DataLayout.h:26,
+                 from /nix/store/ida6b9zgxsw5xa7z8s1y0n42z60lzw2q-llvm-11.1.0-dev/include/llvm/IR/Module.h:25,
+                 from /build/source/IGC/common/igc_resourceDimTypes.h:12,
+                 from /build/source/IGC/Compiler/CodeGenPublic.h:18,
+                 from /build/source/IGC/Compiler/Optimizer/OpenCLPasses/JointMatrixFuncsResolutionPass.h:11,
+                 from /build/source/IGC/Compiler/Optimizer/OpenCLPasses/JointMatrixFuncsResolutionPass.cpp:9:
+```
+It seams that upstream has fixed it long ago: https://github.com/intel/intel-graphics-compiler/issues/209
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/832
+Upgrading at least to 1.0.9289 could fix the problem.
