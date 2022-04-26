@@ -1,20 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using ZFS on desktop with stock kernel is bad experience
-Date: Tue, 26 Apr 2022 16:05:30 +0000
-Message-ID: <169457.c1109979378@nixpkgs.nixlore.dev>
-In-Reply-To: <169457@nixpkgs.nixlore.dev>
-References: <169457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] lxqt: 1.0.0 -> 1.1.0
+Date: Tue, 26 Apr 2022 16:35:52 +0000
+Message-ID: <169144.r953699876@nixpkgs.nixlore.dev>
+In-Reply-To: <169144@nixpkgs.nixlore.dev>
+References: <169144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169457#issuecomment-1109979378
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169144#pullrequestreview-953699876
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for me personally i would not bet on that's exact that setting.
-i noticed sound shuttering in situations of higher IO load, when having higher memory pressure (eG having ~ 30% free memory oh the system, which has 32G), which i did not have on my old installation. So thats just observation on my side but sounds similar to what OP has described on the upstream ticket.
- 
-But for me the combination of having memory pressure AND IO load is needed for that to happen, which differs a otc to OPs description in detail or better, adds an additional layer which may be the root cause.
+Approved.
 
-Sadly i hadn't yet the time for a kernel compilation with the suggested settings to check if that also "fixes" my issue, or if its something different, but a system which freaks out on IO when having "just" 10G RAM left free sounds like a bad experience for me... :)
+LGTM
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
