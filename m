@@ -1,15 +1,15 @@
-From: "brhoades" <brhoades@users.noreply.github.com>
+From: "LutzCle" <LutzCle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrok: 2.3.40 -> 3.0.4
-Date: Tue, 26 Apr 2022 15:06:35 +0000
-Message-ID: <168505.c1109913556@nixpkgs.nixlore.dev>
-In-Reply-To: <168505@nixpkgs.nixlore.dev>
-References: <168505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: Wayland support (2nd try)
+Date: Tue, 26 Apr 2022 17:25:31 +0000
+Message-ID: <168497.c1110061454@nixpkgs.nixlore.dev>
+In-Reply-To: <168497@nixpkgs.nixlore.dev>
+References: <168497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168505#issuecomment-1109913556
-X-GitHub-Login: brhoades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168497#issuecomment-1110061454
+X-GitHub-Login: LutzCle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobvanderlinden let me know if there's anything I can do to make this easier to review. Thanks!
+@dmadisetti I don't think these issues are related. But maybe you can check if you're Tor Browser is using Wayland or XWayland in about:support -> Window Protocol
