@@ -1,18 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keycloak: CRC errors on keycloak 17.0.1
-Date: Tue, 26 Apr 2022 23:43:57 +0000
-Message-ID: <170539.c1110352305@nixpkgs.nixlore.dev>
-In-Reply-To: <170539@nixpkgs.nixlore.dev>
-References: <170539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adguardhome: fix eval error when source does not exist and source for `aarch64-darwin`
+Date: Tue, 26 Apr 2022 23:48:02 +0000
+Message-ID: <170509.c1110354109@nixpkgs.nixlore.dev>
+In-Reply-To: <170509@nixpkgs.nixlore.dev>
+References: <170509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170539#issuecomment-1110352305
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170509#issuecomment-1110354109
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I'm able to reproduce the tests, trying on the target server to understand better.
-It seems like my precise configuration is preventing the package to be built.
+Result of `nixpkgs-review pr 170509` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-EDIT: can reproduce the test on the server too…
+  1 package built:
+
+- adguardhome
