@@ -1,23 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: improve reproducibility
-Date: Tue, 26 Apr 2022 13:24:28 +0000
-Message-ID: <169080.rc858709849@nixpkgs.nixlore.dev>
-In-Reply-To: <169080.rc858703549@nixpkgs.nixlore.dev>
-References: <169080@nixpkgs.nixlore.dev> <169080.rc858703549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclear: 0.6.6 -> unstable-2022-04-20
+Date: Tue, 26 Apr 2022 14:34:21 +0000
+Message-ID: <169347.rc858792032@nixpkgs.nixlore.dev>
+In-Reply-To: <169347.rc856275494@nixpkgs.nixlore.dev>
+References: <169347@nixpkgs.nixlore.dev> <169347.rc856275494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169080#discussion_r858709849
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169347#discussion_r858792032
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-> @@ -225,14 +225,17 @@ in (buildEnv {
+> diff --git a/pkgs/applications/audio/nuclear/default.nix b/pkgs/applications/audio/nuclear/default.nix
+> @@ -17,8 +19,11 @@ in appimageTools.wrapType2 {
+>      mv $out/bin/${name} $out/bin/${pname}
 >  
->      perl `type -P mktexlsr.pl` --sort ./share/texmf
->      ${bin.texlinks}/bin/texlinks "$out/bin" && wrapBin
-> -    perl `type -P fmtutil.pl` --sys --all | grep '^fmtutil' # too verbose
-> +    FORCE_SOURCE_DATE=1 perl `type -P fmtutil.pl` --sys --all | grep '^fmtutil' # too verbose
+>      install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+> +
+> +    # Adding --no-sandbox as a temporary fix https://github.com/NixOS/nixpkgs/pull/169347#issuecomment-1105507295
+>      substituteInPlace $out/share/applications/${pname}.desktop \
+> -      --replace 'Exec=AppRun' 'Exec=${pname}'
+> +      --replace 'Exec=AppRun' 'Exec=${pname} --no-sandbox'
 
-the page you link states that FORCE_SOURCE_DATE is non-standard
+Unfortunately I still get a `wrapProgram: command not found`. I'm using `makeWrapper` as an input.
