@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycoolmasternet-async: 0.1.2 -> 0.1.3
-Date: Tue, 26 Apr 2022 07:11:55 +0000
-Message-ID: <170365.merged.1650957115@nixpkgs.nixlore.dev>
-In-Reply-To: <170365@nixpkgs.nixlore.dev>
-References: <170365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensmtpd: support cross compile
+Date: Tue, 26 Apr 2022 07:13:46 +0000
+Message-ID: <170379.c1109432350@nixpkgs.nixlore.dev>
+In-Reply-To: <170379@nixpkgs.nixlore.dev>
+References: <170379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170365
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170379#issuecomment-1109432350
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf662233ea5d8ace7d45438de1d49c9a40ba05d8.
+> Have you sent this patch upstream as well? This seems fairly small and non-controversial to apply.
+
+Just linked an upstream PR.
