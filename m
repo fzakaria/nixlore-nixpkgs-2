@@ -1,56 +1,65 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python39Packages.einops: add pythonImportsCheck
-Date: Tue, 26 Apr 2022 22:03:40 +0000
-Message-ID: <170517.patch.2571d4badb4e@nixpkgs.nixlore.dev>
-In-Reply-To: <170517@nixpkgs.nixlore.dev>
-References: <170517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.amqp: 5.1.0 -> 5.1.1
+Date: Tue, 26 Apr 2022 22:05:20 +0000
+Message-ID: <170512.c1110295481@nixpkgs.nixlore.dev>
+In-Reply-To: <170512@nixpkgs.nixlore.dev>
+References: <170512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170517/commits/2571d4badb4e436b47f46f73ecc49287ecd13a94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170512#issuecomment-1110295481
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/einops/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 170512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/einops/default.nix b/pkgs/development/python-modules/einops/default.nix
-index 6678ff63efc5..32f18fb12b28 100644
---- a/pkgs/development/python-modules/einops/default.nix
-+++ b/pkgs/development/python-modules/einops/default.nix
-@@ -12,11 +12,15 @@
- , mxnet
- , tensorflow
- , keras
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "einops";
-   version = "0.4.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "arogozhnikov";
-@@ -54,10 +58,14 @@ buildPythonPackage rec {
-     nosetests -v -w tests
-   '';
- 
--  meta = {
-+  pythonImportsCheck = [
-+    "einops"
-+  ];
-+
-+  meta = with lib; {
-     description = "Flexible and powerful tensor operations for readable and reliable code";
-     homepage = "https://github.com/arogozhnikov/einops";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ yl3dy ];
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ yl3dy ];
-   };
- }
+  3 packages marked as broken and skipped:
+
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+
+  1 package failed to build:
+
+- octoprint
+
+  37 packages built:
+
+- alerta-server
+- cura
+- gns3-gui
+- gns3-server
+- home-assistant-component-tests.sentry
+- moodle-dl
+- moz-phab
+- netbox
+- openai (python39Packages.openai)
+- python310Packages.amqp
+- python310Packages.celery
+- python310Packages.django-raster
+- python310Packages.djmail
+- python310Packages.flower
+- python310Packages.kombu
+- python39Packages.amqp
+- python39Packages.celery
+- python39Packages.django-raster
+- python39Packages.django-rq
+- python39Packages.djmail
+- python39Packages.flower
+- python39Packages.kombu
+- python39Packages.sentry-sdk
+- python39Packages.spacy-loggers
+- python39Packages.wandb
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- tribler
