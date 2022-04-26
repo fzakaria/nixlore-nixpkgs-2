@@ -1,27 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] ocaml-lsp update
-Date: Tue, 26 Apr 2022 19:49:06 +0000
-Message-ID: <170142.rc859088641@nixpkgs.nixlore.dev>
-In-Reply-To: <170142.rc859046447@nixpkgs.nixlore.dev>
-References: <170142@nixpkgs.nixlore.dev> <170142.rc859046447@nixpkgs.nixlore.dev>
+Date: Tue, 26 Apr 2022 19:50:01 +0000
+Message-ID: <170142.r953922892@nixpkgs.nixlore.dev>
+In-Reply-To: <170142@nixpkgs.nixlore.dev>
+References: <170142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170142#discussion_r859088641
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170142#pullrequestreview-953922892
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
-> @@ -10,10 +10,14 @@
-> [...]
-> +    sha256 = "sha256-jqiqGB6wXSXtWyqOAS/zZNPa0ezHthQdeLtYI0gc1qQ=";
-> +  } else if lib.versionAtLeast ocaml.version "4.13"
-> +  then {
-> +    version = "1.10.5";
-> +    sha256 = "sha256-TeJS6t1ruWhWPvWNatrnSUWI6T17XKiosHLYizBDDcw=";
->    } else if lib.versionAtLeast ocaml.version "4.12"
->    then {
->      version = "1.9.0";
+Approved.
 
-1.9.1 targets ocaml 4.13 only.
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
