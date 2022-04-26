@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunar segfault after a background process finishes
-Date: Tue, 26 Apr 2022 13:32:28 +0000
-Message-ID: <170167.c1109802977@nixpkgs.nixlore.dev>
-In-Reply-To: <170167@nixpkgs.nixlore.dev>
-References: <170167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kotatogram-desktop: fix build with KF5.94
+Date: Tue, 26 Apr 2022 14:15:08 +0000
+Message-ID: <170173.merged.1650982508@nixpkgs.nixlore.dev>
+In-Reply-To: <170173@nixpkgs.nixlore.dev>
+References: <170173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170167#issuecomment-1109802977
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170173
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I was not able to replicate this. I'm using nixos-unstable with i3 and I run thunar in daemon mode (although I also tried killing the daemon and spawning a new thunar process to try and replicate this).
+Merged into master as 54ca88eaa9126fd8aac1c4cc3a5d9a069068915d.
