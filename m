@@ -1,302 +1,452 @@
-From: "PerplexativeKhat" <26174769+PerplexativeKhat@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espon-201401w, pridecat: removal
+Subject: [PATCH 1/1] dd-agent: remove
 Date: Tue, 26 Apr 2022 13:48:43 +0000
-Message-ID: <170422.patch.40a95cbb3d40@nixpkgs.nixlore.dev>
-In-Reply-To: <170422@nixpkgs.nixlore.dev>
-References: <170422@nixpkgs.nixlore.dev>
+Message-ID: <170423.patch.8a76ec108128@nixpkgs.nixlore.dev>
+In-Reply-To: <170423@nixpkgs.nixlore.dev>
+References: <170423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170422/commits/40a95cbb3d40caacf7f30aab0e2e50aad4735757
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170423/commits/8a76ec108128e44dc36a36eb68752c94ca3c4a4b
+X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing Lunarequest's packages, maintainer info at her request.
 ---
- maintainers/maintainer-list.nix               |   6 --
- pkgs/misc/drivers/epson-201401w/default.nix   |  67 ------------
- .../misc/drivers/epson-201401w/fixbuild.patch | 101 ------------------
- pkgs/tools/misc/pridecat/default.nix          |  23 ----
- pkgs/tools/misc/pridecat/fix_install.patch    |  20 ----
- pkgs/top-level/all-packages.nix               |   4 -
- 6 files changed, 221 deletions(-)
- delete mode 100644 pkgs/misc/drivers/epson-201401w/default.nix
- delete mode 100644 pkgs/misc/drivers/epson-201401w/fixbuild.patch
- delete mode 100644 pkgs/tools/misc/pridecat/default.nix
- delete mode 100644 pkgs/tools/misc/pridecat/fix_install.patch
+ nixos/modules/module-list.nix                 |   1 -
+ .../monitoring/dd-agent/dd-agent-defaults.nix |   8 -
+ .../services/monitoring/dd-agent/dd-agent.nix | 236 ------------------
+ .../dd-agent/update-dd-agent-defaults         |   9 -
+ pkgs/tools/networking/dd-agent/5.nix          | 111 --------
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   1 -
+ 7 files changed, 1 insertion(+), 366 deletions(-)
+ delete mode 100644 nixos/modules/services/monitoring/dd-agent/dd-agent-defaults.nix
+ delete mode 100644 nixos/modules/services/monitoring/dd-agent/dd-agent.nix
+ delete mode 100755 nixos/modules/services/monitoring/dd-agent/update-dd-agent-defaults
+ delete mode 100644 pkgs/tools/networking/dd-agent/5.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 36d7ae48119f..b95faa0d8554 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7272,12 +7272,6 @@
-     githubId = 22085373;
-     name = "Luis Hebendanz";
-   };
--  lunarequest = {
--    email = "nullarequest@vivlaid.net";
--    github = "Lunarequest";
--    githubId = 30698906;
--    name = "Luna D Dragon";
--  };
-   LunNova = {
-     email = "nixpkgs-maintainer@lunnova.dev";
-     github = "LunNova";
-diff --git a/pkgs/misc/drivers/epson-201401w/default.nix b/pkgs/misc/drivers/epson-201401w/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index dcd9bb8aff1d..0b6aceee70cd 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -647,7 +647,6 @@
+   ./services/monitoring/collectd.nix
+   ./services/monitoring/das_watchdog.nix
+   ./services/monitoring/datadog-agent.nix
+-  ./services/monitoring/dd-agent/dd-agent.nix
+   ./services/monitoring/do-agent.nix
+   ./services/monitoring/fusion-inventory.nix
+   ./services/monitoring/grafana.nix
+diff --git a/nixos/modules/services/monitoring/dd-agent/dd-agent-defaults.nix b/nixos/modules/services/monitoring/dd-agent/dd-agent-defaults.nix
 deleted file mode 100644
-index cffa631cfe33..000000000000
---- a/pkgs/misc/drivers/epson-201401w/default.nix
+index 045128197421..000000000000
+--- a/nixos/modules/services/monitoring/dd-agent/dd-agent-defaults.nix
 +++ /dev/null
-@@ -1,67 +0,0 @@
--{ lib, stdenv, fetchurl, rpmextract, autoreconfHook, file, libjpeg, cups }:
+@@ -1,8 +0,0 @@
+-# Generated using update-dd-agent-default, please re-run after updating dd-agent. DO NOT EDIT MANUALLY.
+-[
+-  "auto_conf"
+-  "agent_metrics.yaml.default"
+-  "disk.yaml.default"
+-  "network.yaml.default"
+-  "ntp.yaml.default"
+-]
+diff --git a/nixos/modules/services/monitoring/dd-agent/dd-agent.nix b/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
+deleted file mode 100644
+index a290dae8d4b9..000000000000
+--- a/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
++++ /dev/null
+@@ -1,236 +0,0 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
 -
 -let
--  version = "1.0.0";
--  filterVersion = "1.0.0";
--in stdenv.mkDerivation {
--  pname = "epson-201401w";
--  inherit version;
+-  cfg = config.services.dd-agent;
 -
--  src = fetchurl {
--    # NOTE: Don't forget to update the webarchive link too!
--    urls = [
--      "https://download3.ebz.epson.net/dsc/f/03/00/03/45/41/92e9c9254f0ee4230a069545ba27ec2858a2c457/epson-inkjet-printer-201401w-1.0.0-1lsb3.2.src.rpm"
--      "https://web.archive.org/web/20200725175832/https://download3.ebz.epson.net/dsc/f/03/00/03/45/41/92e9c9254f0ee4230a069545ba27ec2858a2c457/epson-inkjet-printer-201401w-1.0.0-1lsb3.2.src.rpm"
--    ];
--    sha256 = "0c60m1sd59s4sda38dc5nniwa7dh1b0kv1maajr0x9d38gqlyk3x";
+-  ddConf = pkgs.writeText "datadog.conf" ''
+-    [Main]
+-    dd_url: https://app.datadoghq.com
+-    skip_ssl_validation: no
+-    api_key: ${cfg.api_key}
+-    ${optionalString (cfg.hostname != null) "hostname: ${cfg.hostname}"}
+-
+-    collector_log_file: /var/log/datadog/collector.log
+-    forwarder_log_file: /var/log/datadog/forwarder.log
+-    dogstatsd_log_file: /var/log/datadog/dogstatsd.log
+-    pup_log_file:       /var/log/datadog/pup.log
+-
+-    # proxy_host: my-proxy.com
+-    # proxy_port: 3128
+-    # proxy_user: user
+-    # proxy_password: password
+-
+-    # tags: mytag0, mytag1
+-    ${optionalString (cfg.tags != null ) "tags: ${concatStringsSep ", " cfg.tags }"}
+-
+-    # collect_ec2_tags: no
+-    # recent_point_threshold: 30
+-    # use_mount: no
+-    # listen_port: 17123
+-    # graphite_listen_port: 17124
+-    # non_local_traffic: no
+-    # use_curl_http_client: False
+-    # bind_host: localhost
+-
+-    # use_pup: no
+-    # pup_port: 17125
+-    # pup_interface: localhost
+-    # pup_url: http://localhost:17125
+-
+-    # dogstatsd_port : 8125
+-    # dogstatsd_interval : 10
+-    # dogstatsd_normalize : yes
+-    # statsd_forward_host: address_of_own_statsd_server
+-    # statsd_forward_port: 8125
+-
+-    # device_blacklist_re: .*\/dev\/mapper\/lxc-box.*
+-
+-    # ganglia_host: localhost
+-    # ganglia_port: 8651
+-  '';
+-
+-  diskConfig = pkgs.writeText "disk.yaml" ''
+-    init_config:
+-
+-    instances:
+-      - use_mount: no
+-  '';
+-
+-  networkConfig = pkgs.writeText "network.yaml" ''
+-    init_config:
+-
+-    instances:
+-      # Network check only supports one configured instance
+-      - collect_connection_state: false
+-        excluded_interfaces:
+-          - lo
+-          - lo0
+-  '';
+-
+-  postgresqlConfig = pkgs.writeText "postgres.yaml" cfg.postgresqlConfig;
+-  nginxConfig = pkgs.writeText "nginx.yaml" cfg.nginxConfig;
+-  mongoConfig = pkgs.writeText "mongo.yaml" cfg.mongoConfig;
+-  jmxConfig = pkgs.writeText "jmx.yaml" cfg.jmxConfig;
+-  processConfig = pkgs.writeText "process.yaml" cfg.processConfig;
+-
+-  etcfiles =
+-    let
+-      defaultConfd = import ./dd-agent-defaults.nix;
+-    in
+-      listToAttrs (map (f: {
+-        name = "dd-agent/conf.d/${f}";
+-        value.source = "${pkgs.dd-agent}/agent/conf.d-system/${f}";
+-      }) defaultConfd) //
+-      {
+-        "dd-agent/datadog.conf".source = ddConf;
+-        "dd-agent/conf.d/disk.yaml".source = diskConfig;
+-        "dd-agent/conf.d/network.yaml".source = networkConfig;
+-      } //
+-      (optionalAttrs (cfg.postgresqlConfig != null)
+-      {
+-        "dd-agent/conf.d/postgres.yaml".source = postgresqlConfig;
+-      }) //
+-      (optionalAttrs (cfg.nginxConfig != null)
+-      {
+-        "dd-agent/conf.d/nginx.yaml".source = nginxConfig;
+-      }) //
+-      (optionalAttrs (cfg.mongoConfig != null)
+-      {
+-        "dd-agent/conf.d/mongo.yaml".source = mongoConfig;
+-      }) //
+-      (optionalAttrs (cfg.processConfig != null)
+-      {
+-        "dd-agent/conf.d/process.yaml".source = processConfig;
+-      }) //
+-      (optionalAttrs (cfg.jmxConfig != null)
+-      {
+-        "dd-agent/conf.d/jmx.yaml".source = jmxConfig;
+-      });
+-
+-in {
+-  options.services.dd-agent = {
+-    enable = mkOption {
+-      description = ''
+-        Whether to enable the dd-agent v5 monitoring service.
+-        For datadog-agent v6, see <option>services.datadog-agent.enable</option>.
+-      '';
+-      default = false;
+-      type = types.bool;
+-    };
+-
+-    api_key = mkOption {
+-      description = ''
+-        The Datadog API key to associate the agent with your account.
+-
+-        Warning: this key is stored in cleartext within the world-readable
+-        Nix store! Consider using the new v6
+-        <option>services.datadog-agent</option> module instead.
+-      '';
+-      example = "ae0aa6a8f08efa988ba0a17578f009ab";
+-      type = types.str;
+-    };
+-
+-    tags = mkOption {
+-      description = "The tags to mark this Datadog agent";
+-      example = [ "test" "service" ];
+-      default = null;
+-      type = types.nullOr (types.listOf types.str);
+-    };
+-
+-    hostname = mkOption {
+-      description = "The hostname to show in the Datadog dashboard (optional)";
+-      default = null;
+-      example = "mymachine.mydomain";
+-      type = types.nullOr types.str;
+-    };
+-
+-    postgresqlConfig = mkOption {
+-      description = "Datadog PostgreSQL integration configuration";
+-      default = null;
+-      type = types.nullOr types.lines;
+-    };
+-
+-    nginxConfig = mkOption {
+-      description = "Datadog nginx integration configuration";
+-      default = null;
+-      type = types.nullOr types.lines;
+-    };
+-
+-    mongoConfig = mkOption {
+-      description = "MongoDB integration configuration";
+-      default = null;
+-      type = types.nullOr types.lines;
+-    };
+-
+-    jmxConfig = mkOption {
+-      description = "JMX integration configuration";
+-      default = null;
+-      type = types.nullOr types.lines;
+-    };
+-
+-    processConfig = mkOption {
+-      description = ''
+-        Process integration configuration
+-        See <link xlink:href="https://docs.datadoghq.com/integrations/process/"/>
+-      '';
+-      default = null;
+-      type = types.nullOr types.lines;
+-    };
+-
 -  };
--  patches = [ ./fixbuild.patch ];
 -
--  nativeBuildInputs = [ rpmextract autoreconfHook file ];
+-  config = mkIf cfg.enable {
+-    environment.systemPackages = [ pkgs.dd-agent pkgs.sysstat pkgs.procps ];
 -
--  buildInputs = [ libjpeg cups ];
+-    users.users.datadog = {
+-      description = "Datadog Agent User";
+-      uid = config.ids.uids.datadog;
+-      group = "datadog";
+-      home = "/var/log/datadog/";
+-      createHome = true;
+-    };
 -
--  unpackPhase = ''
--    rpmextract $src
--    tar -zxf epson-inkjet-printer-201401w-${version}.tar.gz
--    tar -zxf epson-inkjet-printer-filter-${filterVersion}.tar.gz
--    for ppd in epson-inkjet-printer-201401w-${version}/ppds/*; do
--      substituteInPlace $ppd --replace "/opt/epson-inkjet-printer-201401w" "$out"
--      substituteInPlace $ppd --replace "/cups/lib" "/lib/cups"
--    done
--    cd epson-inkjet-printer-filter-${filterVersion}
--  '';
+-    users.groups.datadog.gid = config.ids.gids.datadog;
 -
--  preConfigure = ''
--    chmod +x configure
--  '';
--
--  postInstall = ''
--    cd ../epson-inkjet-printer-201401w-${version}
--    cp -a lib64 resource watermark $out
--    mkdir -p $out/share/cups/model/epson-inkjet-printer-201401w
--    cp -a ppds $out/share/cups/model/epson-inkjet-printer-201401w/
--    cp -a Manual.txt $out/doc/
--    cp -a README $out/doc/README.driver
--  '';
--
--  meta = with lib; {
--    homepage = "https://www.openprinting.org/driver/epson-201401w";
--    description =
--      "Epson printer driver (L456, L455, L366, L365, L362, L360, L312, L310, L222, L220, L132, L130)";
--    longDescription = ''
--      This software is a filter program used with the Common UNIX Printing
--      System (CUPS) under Linux. It supplies high quality printing with
--      Seiko Epson Color Ink Jet Printers.
--
--      To use the driver adjust your configuration.nix file:
--        services.printing = {
--          enable = true;
--          drivers = [ pkgs.epson-201401w ];
+-    systemd.services = let
+-      makeService = attrs: recursiveUpdate {
+-        path = [ pkgs.dd-agent pkgs.python pkgs.sysstat pkgs.procps pkgs.gohai ];
+-        wantedBy = [ "multi-user.target" ];
+-        serviceConfig = {
+-          User = "datadog";
+-          Group = "datadog";
+-          Restart = "always";
+-          RestartSec = 2;
+-          PrivateTmp = true;
 -        };
--    '';
--    license = with licenses; [ lgpl21 epson ];
--    platforms = platforms.linux;
--    maintainers = [ maintainers.lunarequest ];
+-        restartTriggers = [ pkgs.dd-agent ddConf diskConfig networkConfig postgresqlConfig nginxConfig mongoConfig jmxConfig processConfig ];
+-      } attrs;
+-    in {
+-      dd-agent = makeService {
+-        description = "Datadog agent monitor";
+-        serviceConfig.ExecStart = "${pkgs.dd-agent}/bin/dd-agent foreground";
+-      };
+-
+-      dogstatsd = makeService {
+-        description = "Datadog statsd";
+-        environment.TMPDIR = "/run/dogstatsd";
+-        serviceConfig = {
+-          ExecStart = "${pkgs.dd-agent}/bin/dogstatsd start";
+-          Type = "forking";
+-          PIDFile = "/run/dogstatsd/dogstatsd.pid";
+-          RuntimeDirectory = "dogstatsd";
+-        };
+-      };
+-
+-      dd-jmxfetch = lib.mkIf (cfg.jmxConfig != null) {
+-        description = "Datadog JMX Fetcher";
+-        path = [ pkgs.dd-agent pkgs.python pkgs.sysstat pkgs.procps pkgs.jdk ];
+-        serviceConfig.ExecStart = "${pkgs.dd-agent}/bin/dd-jmxfetch";
+-      };
+-    };
+-
+-    environment.etc = etcfiles;
 -  };
 -}
-diff --git a/pkgs/misc/drivers/epson-201401w/fixbuild.patch b/pkgs/misc/drivers/epson-201401w/fixbuild.patch
-deleted file mode 100644
-index 4baa029a5739..000000000000
---- a/pkgs/misc/drivers/epson-201401w/fixbuild.patch
+diff --git a/nixos/modules/services/monitoring/dd-agent/update-dd-agent-defaults b/nixos/modules/services/monitoring/dd-agent/update-dd-agent-defaults
+deleted file mode 100755
+index 76724173171a..000000000000
+--- a/nixos/modules/services/monitoring/dd-agent/update-dd-agent-defaults
 +++ /dev/null
-@@ -1,101 +0,0 @@
--diff --git a/src/pagemanager/pagemanager.c b/src/pagemanager/pagemanager.c
--index 029e6d3..3c1f450 100644
----- a/src/pagemanager/pagemanager.c
--+++ b/src/pagemanager/pagemanager.c
--@@ -22,7 +22,7 @@
-- #include "epcgdef.h"
-- #include "debuglog.h"
-- #include "memory.h"
---#include "raster.h"
--+#include "raster-helper.h"
-- #include "pagemanager.h"
--
-- extern int JobCanceled;
--@@ -45,7 +45,7 @@ fetchRaster(EpsPageManager *pageManager)
-- 	int error = 0;
-- 	int did_fetch = 0;
-- 	int read_bytes = 0;
---	int nraster;
--+	size_t nraster;
--
-- 	while (error == 0 && did_fetch == 0 && JobCanceled == 0) {
-- 		eps_raster_fetch(privateData->raster_h, NULL, 0, 0, &status);
--@@ -212,7 +212,7 @@ int pageManagerGetPageRegion(EpsPageManager *pageManager, EpsPageRegion *pageReg
-- 	return EPS_OK;
-- }
--
---int pageManagerGetRaster(EpsPageManager *pageManager, char *buf, int bufSize)
--+size_t pageManagerGetRaster(EpsPageManager *pageManager, char *buf, int bufSize)
-- {
-- 	PageManagerPrivateData  *privateData = NULL;
-- 	int error = EPS_OK;
--diff --git a/src/pagemanager/pagemanager.h b/src/pagemanager/pagemanager.h
--index 87fbbd5..c9743fb 100644
----- a/src/pagemanager/pagemanager.h
--+++ b/src/pagemanager/pagemanager.h
--@@ -31,7 +31,7 @@ extern "C"
-- #define	EPS_ERROR	-1
-- #define	EPS_OK		0
--
---typedef int (*EpsRasterSource)(char *buf, int bufSize);
--+typedef size_t (*EpsRasterSource)(char *buf, int bufSize);
--
-- typedef struct {
-- 	EpsRasterSource		rasterSource;
--@@ -47,7 +47,7 @@ typedef struct {
-- EpsPageManager* pageManagerCreate(EpsPageRegion pageRegion, EpsFilterPrintOption filterPrintOption, EpsRasterSource rasterSource);
-- void pageManagerDestroy(EpsPageManager *pageManager);
-- int pageManagerGetPageRegion(EpsPageManager *pageManager, EpsPageRegion *pageRegion);
---int pageManagerGetRaster(EpsPageManager *pageManager, char *buf, int bufSize);
--+size_t pageManagerGetRaster(EpsPageManager *pageManager, char *buf, int bufSize);
-- int pageManagerIsNextPage(EpsPageManager *pageManager);
--
-- #ifdef __cplusplus
--diff --git a/src/raster/raster.c b/src/raster/raster.c
--index 7e4946b..dd5aef6 100644
----- a/src/raster/raster.c
--+++ b/src/raster/raster.c
--@@ -218,7 +218,7 @@ eps_raster_init (RASTER * handle, EpsRasterOpt * data, EpsRasterPipeline * pipel
--
-- /* if raster_p equals NULL means that it is need to flush a page. */
-- int
---eps_raster_print (RASTER handle, char * raster_p, int raster_bytes, int pixel_num, int * outraster)
--+eps_raster_print (RASTER handle, char * raster_p, int raster_bytes, int pixel_num, size_t * outraster)
-- {
-- 	EpsRaster * raster = (EpsRaster *) handle;
-- 	EpsRasterPipeline * pipeline = NULL;
--diff --git a/src/raster/raster.h b/src/raster/raster.h
--index 9be0977..cc5054d 100644
----- a/src/raster/raster.h
--+++ b/src/raster/raster.h
--@@ -143,7 +143,7 @@ typedef enum {
-- } EpsRasterFetchStatus;
--
-- int eps_raster_init (RASTER *, EpsRasterOpt *, EpsRasterPipeline *);
---int eps_raster_print (RASTER, char *, int, int, int *);
--+int eps_raster_print (RASTER, char *, int, int, size_t *);
-- int eps_raster_fetch (RASTER, char *, int, int, EpsRasterFetchStatus *);
-- int eps_raster_free (RASTER);
--
--diff --git a/src/raster_to_epson.c b/src/raster_to_epson.c
--index 6e621c8..a0811d6 100644
----- a/src/raster_to_epson.c
--+++ b/src/raster_to_epson.c
--@@ -33,7 +33,7 @@
-- #include <cups/ppd.h>
-- #include <cups/raster.h>
--
---#include "raster.h"
--+#include "raster-helper.h"
-- #include "memory.h"
-- #include "raster_to_epson.h"
-- #include "pagemanager.h"
--@@ -75,7 +75,7 @@ static int page_no = 0;
-- static int pageHeight = 0;
-- #endif
--
---int rasterSource(char *buf, int bufSize)
--+size_t rasterSource(char *buf, int bufSize)
-- {
-- 	int readBytes = 0;
-- 	if (JobCanceled == 0) {
-diff --git a/pkgs/tools/misc/pridecat/default.nix b/pkgs/tools/misc/pridecat/default.nix
+@@ -1,9 +0,0 @@
+-#!/usr/bin/env bash
+-dd=$(nix-build --no-out-link -A dd-agent ../../../..)
+-echo '# Generated using update-dd-agent-default, please re-run after updating dd-agent. DO NOT EDIT MANUALLY.' > dd-agent-defaults.nix
+-echo '[' >> dd-agent-defaults.nix
+-echo '  "auto_conf"' >> dd-agent-defaults.nix
+-for f in $(find $dd/agent/conf.d-system -maxdepth 1 -type f | grep -v '\.example' | sort); do
+-  echo "  \"$(basename $f)\"" >> dd-agent-defaults.nix
+-done
+-echo ']' >> dd-agent-defaults.nix
+diff --git a/pkgs/tools/networking/dd-agent/5.nix b/pkgs/tools/networking/dd-agent/5.nix
 deleted file mode 100644
-index d7bf2b86d6da..000000000000
---- a/pkgs/tools/misc/pridecat/default.nix
+index 744fd482ab18..000000000000
+--- a/pkgs/tools/networking/dd-agent/5.nix
 +++ /dev/null
-@@ -1,23 +0,0 @@
--{ lib, stdenv, fetchFromGitHub }:
+@@ -1,111 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, python2
+-, unzip, makeWrapper }:
+-let
+-  python' = python2.override {
+-    packageOverrides = self: super: {
+-      docker = self.buildPythonPackage rec {
+-        name = "docker-${version}";
+-        version = "1.10.6";
 -
--stdenv.mkDerivation {
--  pname = "pridecat";
--  version = "unstable-2020-06-19";
+-        src = fetchFromGitHub {
+-          owner = "docker";
+-          repo = "docker-py";
+-          rev = version;
+-          sha256 = "1awzpbrkh4fympqzddz5i3ml81b7f0i0nwkvbpmyxjjfqx6l0m4m";
+-        };
+-
+-        propagatedBuildInputs = with self; [
+-          six
+-          requests
+-          websocket-client
+-          ipaddress
+-          docker_pycreds
+-          uptime
+-        ] ++ lib.optionals (self.pythonOlder "3.7") [ backports_ssl_match_hostname ];
+-
+-        # due to flake8
+-        doCheck = false;
+-      };
+-
+-      pymongo = super.pymongo.overridePythonAttrs (oldAttrs: rec {
+-        version = "2.9.5";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "912516ac6a355d7624374a38337b8587afe3eb535c0a5456b3bd12df637a6e70";
+-        };
+-      });
+-    };
+-  };
+-
+-in stdenv.mkDerivation rec {
+-  version = "5.11.2";
+-  pname = "dd-agent";
 -
 -  src = fetchFromGitHub {
--    owner = "lunasorcery";
--    repo = "pridecat";
--    rev = "92396b11459e7a4b5e8ff511e99d18d7a1589c96";
--    sha256 = "sha256-PyGLbbsh9lFXhzB1Xn8VQ9zilivycGFEIc7i8KXOxj8=";
+-    owner  = "datadog";
+-    repo   = "dd-agent";
+-    rev    = version;
+-    sha256 = "1iqxvgpsqibqw3vk79158l2pnb6y4pjhjp2d6724lm5rpz4825lx";
 -  };
 -
--  # fixes the install path in the Makefile
--  patches = [ ./fix_install.patch ];
+-  patches = [ ./40103-iostat-fix.patch ];
 -
--  meta = with lib; {
--    description = "Like cat, but more colorful";
--    homepage = "https://github.com/lunasorcery/pridecat";
--    license = licenses.cc-by-nc-sa-40;
--    maintainers = with maintainers; [ lunarequest ];
+-  nativeBuildInputs = [ unzip ];
+-  buildInputs = [
+-    makeWrapper
+-  ] ++ (with python'.pkgs; [
+-    requests
+-    psycopg2
+-    psutil
+-    ntplib
+-    simplejson
+-    pyyaml
+-    pymongo
+-    python-etcd
+-    consul
+-    docker
+-  ]);
+-  propagatedBuildInputs = with python'.pkgs; [ python tornado ];
+-
+-  buildCommand = ''
+-    mkdir -p $out/bin
+-    cp -R $src $out/agent
+-    chmod u+w -R $out
+-    (cd $out/agent; patchPhase)
+-    PYTHONPATH=$out/agent:$PYTHONPATH
+-    ln -s $out/agent/agent.py $out/bin/dd-agent
+-    ln -s $out/agent/dogstatsd.py $out/bin/dogstatsd
+-    ln -s $out/agent/ddagent.py $out/bin/dd-forwarder
+-
+-    # Move out default conf.d so that /etc/dd-agent/conf.d is used
+-    mv $out/agent/conf.d $out/agent/conf.d-system
+-
+-    cat > $out/bin/dd-jmxfetch <<EOF
+-    #!/usr/bin/env bash
+-    exec ${python'.interpreter} $out/agent/jmxfetch.py $@
+-    EOF
+-    chmod a+x $out/bin/dd-jmxfetch
+-
+-    wrapProgram $out/bin/dd-forwarder \
+-      --prefix PYTHONPATH : $PYTHONPATH
+-    wrapProgram $out/bin/dd-agent \
+-      --prefix PYTHONPATH : $PYTHONPATH
+-    wrapProgram $out/bin/dogstatsd \
+-      --prefix PYTHONPATH : $PYTHONPATH
+-    wrapProgram $out/bin/dd-jmxfetch \
+-      --prefix PYTHONPATH : $PYTHONPATH
+-
+-    patchShebangs $out
+-  '';
+-
+-  meta = {
+-    description = ''
+-      Event collector for the DataDog analysis service
+-      -- v5 Python implementation
+-    '';
+-    homepage    = "https://www.datadoghq.com";
+-    license     = lib.licenses.bsd3;
+-    platforms   = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ thoughtpolice domenkozar ];
 -  };
 -}
-diff --git a/pkgs/tools/misc/pridecat/fix_install.patch b/pkgs/tools/misc/pridecat/fix_install.patch
-deleted file mode 100644
-index 3d05721ccab8..000000000000
---- a/pkgs/tools/misc/pridecat/fix_install.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git a/Makefile b/Makefile
--index 815c27e..1556807 100644
----- a/Makefile
--+++ b/Makefile
--@@ -1,4 +1,5 @@
-- CXX ?= clang
--+out ?= /usr/local
-- 
-- all: pridecat
-- 
--@@ -6,7 +7,8 @@ pridecat: main.cpp
-- 	$(CXX) main.cpp -o pridecat -std=c++11 -lstdc++ -Wall -Wextra -O3
-- 
-- install: pridecat
---	cp pridecat /usr/local/bin/pridecat
--+	mkdir -p ${out}/bin	
--+	cp pridecat ${out}/bin/pridecat
-- 
-- uninstall:
-- 	rm -f /usr/local/bin/pridecat
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index fcfce41aac13..15b512605217 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -283,6 +283,7 @@ mapAliases ({
+   dbus_libs = throw "'dbus_libs' has been renamed to/replaced by 'dbus'"; # Converted to throw 2022-02-22
+   dbus_tools = throw "'dbus_tools' has been renamed to/replaced by 'dbus.out'"; # Converted to throw 2022-02-22
+   dbvisualizer = throw "dbvisualizer has been removed from nixpkgs, as it's unmaintained"; # Added 2020-09-20
++  dd-agent = throw "dd-agent has been removed in favor of the newer datadog-agent"; # Added 2022-04-26
+   ddar = throw "ddar has been removed: abandoned by upstream"; # Added 2022-03-18
+   deadbeef-mpris2-plugin = throw "'deadbeef-mpris2-plugin' has been renamed to/replaced by 'deadbeefPlugins.mpris2'"; # Converted to throw 2022-02-22
+   deadpixi-sam = deadpixi-sam-unstable;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 716a90be9ce7..4eb892c3def5 100644
+index d57f89d88814..e22957552fb9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -385,8 +385,6 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
+@@ -25589,7 +25589,6 @@ with pkgs;
+ 
+   das_watchdog = callPackage ../tools/system/das_watchdog { };
+ 
+-  dd-agent = callPackage ../tools/networking/dd-agent/5.nix { };
+   datadog-agent = callPackage ../tools/networking/dd-agent/datadog-agent.nix {
+     pythonPackages = datadog-integrations-core {};
    };
- 
--  pridecat = callPackage ../tools/misc/pridecat { };
--
-   proto-contrib = callPackage ../development/tools/proto-contrib { };
- 
-   protoc-gen-doc = callPackage ../development/tools/protoc-gen-doc { };
-@@ -33640,8 +33638,6 @@ with pkgs;
- 
-   epson_201207w = callPackage ../misc/drivers/epson_201207w { };
- 
--  epson-201401w = callPackage ../misc/drivers/epson-201401w { };
--
-   epson-201106w = callPackage ../misc/drivers/epson-201106w { };
- 
-   epson-workforce-635-nx625-series = callPackage ../misc/drivers/epson-workforce-635-nx625-series { };
