@@ -1,27 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "serge-belov" <serge-belov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible: core->2.12.5 and collections->5.6.0
-Date: Tue, 26 Apr 2022 04:18:23 +0000
-Message-ID: <170341.r952729165@nixpkgs.nixlore.dev>
-In-Reply-To: <170341@nixpkgs.nixlore.dev>
-References: <170341@nixpkgs.nixlore.dev>
+Subject: Unicode Sinhala font by Lanka Linux User Group"
+Date: Tue, 26 Apr 2022 04:18:32 +0000
+Message-ID: <170372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170341#pullrequestreview-952729165
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170372
+X-GitHub-Login: serge-belov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-LGTM
+_describe the project a little_
 
-Result of nixpkgs-review pr 170341 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+**Metadata**
 
-- ansible (python39Packages.ansible-core)
-- ansible-lint (python39Packages.ansible-lint)
-- ansible_2_11
-- python310Packages.ansible-core
-- python310Packages.ansible-lint
+* homepage URL: http://www.lug.lk/fonts/lklug
+* source URL: http://archive.ubuntu.com/ubuntu/pool/main/f/fonts-lklug-sinhala/fonts-lklug-sinhala_0.6.orig.tar.xz
+* license: gpl2Plus
+* platforms: all
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170372
