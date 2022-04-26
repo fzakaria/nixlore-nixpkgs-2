@@ -1,34 +1,42 @@
-From: "Chuang Zhu" <git@chuang.cz>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtbase: use -pthread instead of -lpthread
-Date: Tue, 26 Apr 2022 10:05:04 +0000
-Message-ID: <170399.patch.235c1c17662b@nixpkgs.nixlore.dev>
-In-Reply-To: <170399@nixpkgs.nixlore.dev>
-References: <170399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: backport cda41ce0 from gcc 11.1.0 if isPower64 && isMusl
+Date: Tue, 26 Apr 2022 10:09:03 +0000
+Message-ID: <170400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170399/commits/235c1c17662bca229537a560b79bd33b5fd3131b
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170400
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes "undefined reference to `__atomic_*'" errors when building
-qt5.qtdeclarative on riscv64-linux.
----
- pkgs/development/libraries/qt-5/modules/qtbase.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index c3da951ca523..ba5f959ea441 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -116,6 +116,9 @@ stdenv.mkDerivation {
-     sed -i '/PATHS.*NO_DEFAULT_PATH/ d' src/corelib/Qt5CoreMacros.cmake
-     sed -i 's/NO_DEFAULT_PATH//' src/gui/Qt5GuiConfigExtras.cmake.in
-     sed -i '/PATHS.*NO_DEFAULT_PATH/ d' mkspecs/features/data/cmake/Qt5BasicConfig.cmake.in
-+
-+    # https://bugs.gentoo.org/803470
-+    sed -i 's/-lpthread/-pthread/' mkspecs/common/linux.conf src/corelib/configure.json
-   '' + lib.optionalString (compareVersion "5.15.0" >= 0) ''
-     patchShebangs ./bin
-   '' + (
+A bug in libgcc, which manifests when building static binaries using musl-libc, was fixed in gcc 11.1.0.  The fix has not been backported to gcc 10.  This commit cherry-picks the commit from upstream and applies it in the case `(isPower64 && isMusl)` where it matters:
+
+  https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=cda41ce0e8414aec59e6b9fbe645d96e6e8193e2
+
+The big payoff here is that this now works:
+
+```
+nix-build . -A pkgsStatic.nix_2_4
+```
+
+... that, plus the bootstrap-files (#168199, merged) mean that people can now try out nixpkgs on powerpc64le without having to figure out which bazillion different packages from their host distribution are needed in order for nix to compile.  They can just grab a statically-linked nix binary (maybe Hydra could build this?) and bootstrap using that.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] powerpc64le-linux
+  - [ ] x86_64-linux (in progress)
+  - [ ] mips64el-linux (in progress)
+  - [ ] aarch64-linux (in progress)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170400
+base-commit: d12430a3e79a869a7b0c20d36353d621aa4fa0ec
