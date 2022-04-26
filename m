@@ -1,41 +1,52 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tracy: 0.8 -> 0.8.1
-Date: Tue, 26 Apr 2022 22:42:51 +0000
-Message-ID: <170530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tracy: 0.8 -> 0.8.1
+Date: Tue, 26 Apr 2022 22:42:52 +0000
+Message-ID: <170530.patch.2a08573b1eca@nixpkgs.nixlore.dev>
+In-Reply-To: <170530@nixpkgs.nixlore.dev>
+References: <170530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170530/commits/2a08573b1ecac12293afe33c3869ab97fef9ac93
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/wolfpld/tracy/releases/tag/v0.8.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170530
-base-commit: 0ad99dd32eee7d811a03b7a02462caef26fb139e
+ pkgs/development/tools/tracy/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/tracy/default.nix b/pkgs/development/tools/tracy/default.nix
+index fa0f472463c3..2904e20c99fc 100644
+--- a/pkgs/development/tools/tracy/default.nix
++++ b/pkgs/development/tools/tracy/default.nix
+@@ -1,23 +1,25 @@
+-{ stdenv, lib, darwin, fetchFromGitHub, tbb, gtk3, glfw, pkg-config, freetype, Carbon, AppKit, capstone }:
++{ stdenv, lib, darwin, fetchFromGitHub
++, tbb, gtk3, glfw, pkg-config, freetype, Carbon, AppKit, capstone, dbus
++}:
+ 
+ let
+   disableLTO = stdenv.cc.isClang && stdenv.isDarwin;  # workaround issue #19098
+ in stdenv.mkDerivation rec {
+   pname = "tracy";
+-  version = "0.8";
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "wolfpld";
+     repo = "tracy";
+     rev = "v${version}";
+-    sha256 = "sha256-wsb2pOF8Y+cFHHSkDSJngTyWeLKCtFNK/mm+usyo+0k=";
++    sha256 = "sha256-4z3tos/sQUCL5UAcvqHzIzwoxo1fCGldNpmKsCXKJDs=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ glfw capstone ]
+     ++ lib.optionals stdenv.isDarwin [ Carbon AppKit freetype ]
+-    ++ lib.optionals stdenv.isLinux [ gtk3 tbb ];
++    ++ lib.optionals stdenv.isLinux [ gtk3 tbb dbus ];
+ 
+   NIX_CFLAGS_COMPILE = [ ]
+     # Apple's compiler finds a format string security error on
