@@ -1,29 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.requests-cache: 0.9.3 -> 0.9.4
-Date: Tue, 26 Apr 2022 20:55:38 +0000
-Message-ID: <170495.c1110240105@nixpkgs.nixlore.dev>
-In-Reply-To: <170495@nixpkgs.nixlore.dev>
-References: <170495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.requests-pkcs12: 1.13 -> 1.14
+Date: Tue, 26 Apr 2022 20:58:01 +0000
+Message-ID: <170494.c1110241836@nixpkgs.nixlore.dev>
+In-Reply-To: <170494@nixpkgs.nixlore.dev>
+References: <170494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170495#issuecomment-1110240105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170494#issuecomment-1110241836
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170495` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 170494` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  4 packages built:
 
-- python310Packages.tvdb_api
-- python39Packages.tvdb_api
-
-  6 packages built:
-
-- cryptop
-- mnamer
-- python310Packages.pysychonaut
-- python310Packages.requests-cache
-- python39Packages.pysychonaut
-- python39Packages.requests-cache
+- python310Packages.pytenable
+- python310Packages.requests-pkcs12
+- python39Packages.pytenable
+- python39Packages.requests-pkcs12
