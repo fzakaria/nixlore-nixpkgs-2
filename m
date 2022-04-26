@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] natscli: 0.0.30 -> 0.0.32
-Date: Tue, 26 Apr 2022 08:33:30 +0000
-Message-ID: <170386.c1109510962@nixpkgs.nixlore.dev>
-In-Reply-To: <170386@nixpkgs.nixlore.dev>
-References: <170386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] evtest: update sha256 hash
+Date: Tue, 26 Apr 2022 08:35:42 +0000
+Message-ID: <170388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170386#issuecomment-1109510962
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170388
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170386` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #170349.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- natscli
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170388
+base-commit: 3a9e0f239d80fa134e8fcbdee4dfc793902da37e
