@@ -1,30 +1,22 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aliases: Add tokodon alias at the top level
-Date: Tue, 26 Apr 2022 19:04:17 +0000
-Message-ID: <170466.patch.1750c8a3be3e@nixpkgs.nixlore.dev>
-In-Reply-To: <170466@nixpkgs.nixlore.dev>
-References: <170466@nixpkgs.nixlore.dev>
+Subject: Re: nix run disabled by default on NixOS 22.05
+Date: Tue, 26 Apr 2022 19:08:38 +0000
+Message-ID: <170465.c1110152615@nixpkgs.nixlore.dev>
+In-Reply-To: <170465@nixpkgs.nixlore.dev>
+References: <170465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170466/commits/1750c8a3be3ef34e59887e13d70279bd67a67a94
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170465#issuecomment-1110152615
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix | 1 +
- 1 file changed, 1 insertion(+)
+`nix` now points to `nix_2_8` while on 21.11 it still pointed to `nix_2_3`
+see https://discourse.nixos.org/t/nix-2-4-and-what-s-next/16257 from november of last year for some more info
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index dfef1baf367f..ad2822a69be2 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1513,6 +1513,7 @@ mapAliases ({
-   timetable = throw "timetable has been removed, as the upstream project has been abandoned"; # Added 2021-09-05
-   tkcvs = tkrev; # Added 2022-03-07
-   togglesg-download = throw "togglesg-download was removed 2021-04-30 as it's unmaintained"; # Added 2021-04-30
-+  tokodon = plasma5Packages.tokodon;
-   tomboy = throw "tomboy is not actively developed anymore and was removed"; # Added 2022-01-27
-   tomcat7 = throw "tomcat7 has been removed from nixpkgs as it has reached end of life"; # Added 2021-06-16
-   tomcat8 = throw "tomcat8 has been removed from nixpkgs as it has reached end of life"; # Added 2021-06-16
+if you enable `nix-command` then you'll be able to do
+`nix run -f '<nixpkgs>' geekbench`
+
+if you don't want to enable it you'll have to use the legacy commands
+`nix-shell -p geekbench --command geekbench`
