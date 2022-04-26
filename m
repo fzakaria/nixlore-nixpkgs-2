@@ -1,17 +1,19 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsNativeComp: nearly half native-compiled eln files for builtin libs are missing
-Date: Tue, 26 Apr 2022 18:27:23 +0000
-Message-ID: <170426.c1110118339@nixpkgs.nixlore.dev>
-In-Reply-To: <170426@nixpkgs.nixlore.dev>
-References: <170426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] openjdk: 11.0.12+7 -> 11.0.15.+10, 17.0.1+12 -> 17.0.3.+7
+Date: Tue, 26 Apr 2022 18:28:32 +0000
+Message-ID: <170455.r953833489@nixpkgs.nixlore.dev>
+In-Reply-To: <170455@nixpkgs.nixlore.dev>
+References: <170455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170426#issuecomment-1110118339
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170455#pullrequestreview-953833489
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The difference between the two versions is that one is built from the tarball, while the other is built from Git. The tarball includes byte-compiled (`.elc`) files but not native-compiled (`.eln`) files. The build notices the `.elc` files and does not rebuild them, but native-compilation is a side-effect of byte-compilation and so the `.eln` files aren't built either.
+Approved.
 
-(Almost all of the `.eln` files you see for the new version are trampolines, there are only 3 non-trampoline files.)
+The upstream releases are collections of important security fixes that should definitely be backported.
+
+Reviewed-by: das-g <das-g@users.noreply.github.com>
