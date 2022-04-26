@@ -1,48 +1,36 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] chromium{Beta,Dev}: Fix a build error by disabling PGO
-Date: Tue, 26 Apr 2022 22:08:14 +0000
-Message-ID: <170519.patch.84e28f3e9035@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] chromium: 100.0.4896.88 -> 100.0.4896.127
+Date: Tue, 26 Apr 2022 22:08:15 +0000
+Message-ID: <170519.patch.1bfaa31adf76@nixpkgs.nixlore.dev>
 In-Reply-To: <170519@nixpkgs.nixlore.dev>
 References: <170519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170519/commits/84e28f3e90358fdc98aefcd8d4e61592eb506b2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170519/commits/1bfaa31adf761fa4820daab5f7cb9b1445bbb5fc
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes build errors like this:
-error: Could not read profile ../../chrome/build/pgo_profiles/chrome-linux-4951-1649181099-528ef6669805f2d3db6f3ad7429cfa57a6078271.profdata: unsupported instrumentation profile format version
-
-We already package the most recent stable LLVM version for Chromium but Google
-relies on unreleased (Git) versions (thanks...). This isn't ideal but I
-don't have the time to package yet another LLVM version so it'll have to
-cut it for now.
-
-See build/config/compiler/pgo/pgo.gni:
-- 0 : Means that PGO is turned off.
-- 1 : Used during the PGI (instrumentation) phase.
-- 2 : Used during the PGO (optimization) phase.
-
-With is_official_build the default is chrome_pgo_phase = 2.
-
-(cherry picked from commit 15623bcb654b0c5ef9b455ca1f7b7fb0ffcaea26)
+(cherry picked from commit a6a25ec43d65f9dbf77ed52d28f582fb6ed03d68)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index ebf769e98ca2..167545379211 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -288,6 +288,9 @@ let
-       enable_widevine = true;
-       # Provides the enable-webrtc-pipewire-capturer flag to support Wayland screen capture:
-       rtc_use_pipewire = true;
-+    } // optionalAttrs (chromiumVersionAtLeast "101") {
-+      # Disable PGO because the profile data requires a newer compiler version (LLVM 14 isn't sufficient):
-+      chrome_pgo_phase = 0;
-     } // optionalAttrs proprietaryCodecs {
-       # enable support for the H.264 codec
-       proprietary_codecs = true;
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 3d1400f4d3fd..3d27f5b2f4cc 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -19,9 +19,9 @@
+     }
+   },
+   "beta": {
+-    "version": "101.0.4951.26",
+-    "sha256": "1wpdi5l0bic0z9ydvx5vj35z6fh21b3n8dsxyvcbm0rq4fca5zcg",
+-    "sha256bin64": "13mx2jxq5pjzp6dxvnzkfs83krhvpbw0pim7z4c7hhyphjc4fhzr",
++    "version": "101.0.4951.34",
++    "sha256": "1pqglzc8k31a4x06jn9pd6y8m4nmmb7rv5b3zancmh0d3z0nz3v5",
++    "sha256bin64": "1zhif47j8nqglaj1z3ism3dl6z8n5ilyyr835an32mf6igkfj217",
+     "deps": {
+       "gn": {
+         "version": "2022-03-14",
