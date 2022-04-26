@@ -1,26 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: Build from git instead of tarball to fix native compilation
-Date: Tue, 26 Apr 2022 19:19:14 +0000
-Message-ID: <170467.rc859064197@nixpkgs.nixlore.dev>
-In-Reply-To: <170467.patch.54e795706d9f@nixpkgs.nixlore.dev>
-References: <170467@nixpkgs.nixlore.dev> <170467.patch.54e795706d9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.network_cmds: switch openssl to libressl
+Date: Tue, 26 Apr 2022 19:20:14 +0000
+Message-ID: <170454.c1110162283@nixpkgs.nixlore.dev>
+In-Reply-To: <170454@nixpkgs.nixlore.dev>
+References: <170454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170467#discussion_r859064197
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170454#issuecomment-1110162283
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-> @@ -59,8 +60,9 @@ let emacs = stdenv.mkDerivation (lib.optionalAttrs nativeComp {
->  
->    patches = patches fetchpatch;
->  
-> -  src = fetchurl {
-> -    url = "mirror://gnu/emacs/${name}.tar.xz";
-> +  src = fetchFromSavannah {
-> +    repo = "emacs";
-> +    rev = "28.1";
-
-`version`, perhaps? Or `name`, not sure.
+A lot of those look related to SANE. I don’t know if the derivations are individually marked broken, but `sane-backends` doesn’t build currently on Darwin, so they wouldn’t build regardless. I’ve opened PR #169510 to fix that.
