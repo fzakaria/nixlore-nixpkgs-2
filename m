@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pybullet: 3.2.2 -> 3.2.4
-Date: Tue, 26 Apr 2022 10:47:37 +0000
-Message-ID: <170408.patch.86f05ffd7d3d@nixpkgs.nixlore.dev>
-In-Reply-To: <170408@nixpkgs.nixlore.dev>
-References: <170408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenmpt: 0.6.2 -> 0.6.3
+Date: Tue, 26 Apr 2022 10:47:58 +0000
+Message-ID: <170207.r953166668@nixpkgs.nixlore.dev>
+In-Reply-To: <170207@nixpkgs.nixlore.dev>
+References: <170207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170408/commits/86f05ffd7d3dc8f079d2f2390c40ad66ea41eca4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170207#pullrequestreview-953166668
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pybullet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pybullet/default.nix b/pkgs/development/python-modules/pybullet/default.nix
-index df9c1a0d21ea..24c0014a1184 100644
---- a/pkgs/development/python-modules/pybullet/default.nix
-+++ b/pkgs/development/python-modules/pybullet/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "pybullet";
--  version = "3.2.2";
-+  version = "3.2.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Rtq2RZ2CjgS2YbuA4BS8+xPJ8bpAwCLl6xEy78/guOA=";
-+    sha256 = "sha256-lZ6FvABRMkucSroj15Nlt33iFvnO68OS+dVR/mOg68Y=";
-   };
- 
-   buildInputs = [
+The included player binary & Audacious play MOD files fine, rebuild size is too large for me to run nixpkgs-review on it.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
