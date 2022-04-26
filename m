@@ -1,39 +1,42 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_pam_ldapd: switch to python3
-Date: Tue, 26 Apr 2022 13:39:49 +0000
-Message-ID: <170420.patch.621558e406a7@nixpkgs.nixlore.dev>
-In-Reply-To: <170420@nixpkgs.nixlore.dev>
-References: <170420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.rtl8723ds: init at unstable-2022-10-20
+Date: Tue, 26 Apr 2022 13:41:25 +0000
+Message-ID: <170421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170420/commits/621558e406a7cf5cf16673b8767a87f85a446d6a
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170421
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/nss-pam-ldapd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/nss-pam-ldapd/default.nix b/pkgs/tools/networking/nss-pam-ldapd/default.nix
-index c4ba4c869a2d..0cdbd52f6f6a 100644
---- a/pkgs/tools/networking/nss-pam-ldapd/default.nix
-+++ b/pkgs/tools/networking/nss-pam-ldapd/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl
- , pkg-config, makeWrapper, autoreconfHook
--, openldap, python2, pam
-+, openldap, python3, pam
- }:
- 
- stdenv.mkDerivation rec {
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config makeWrapper autoreconfHook ];
--  buildInputs = [ openldap pam python2 ];
-+  buildInputs = [ openldap pam python3 ];
- 
-   preConfigure = ''
-     substituteInPlace Makefile.in --replace "install-data-local: " "# install-data-local: "
+Added driver for RTL8723DS. This code is upstreamed from https://github.com/chuangzhu/nixos-sun20iw1p1. Tested on a RISC-V board (LicheeRV Dock).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] riscv64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170421
+base-commit: 8c73cb0d741b8822ac9164f08df8186374a59b64
