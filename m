@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/meta: add getExe to get the main program of a drv
-Date: Tue, 26 Apr 2022 18:42:23 +0000
-Message-ID: <167247.merged.1650998543@nixpkgs.nixlore.dev>
-In-Reply-To: <167247@nixpkgs.nixlore.dev>
-References: <167247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] invidious: unstable-2022-03-16 -> unstable-2022-05-04
+Date: Tue, 26 Apr 2022 20:19:25 +0000
+Message-ID: <167195.c1110211175@nixpkgs.nixlore.dev>
+In-Reply-To: <167195@nixpkgs.nixlore.dev>
+References: <167195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167247
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167195#issuecomment-1110211175
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c95f5e185e06d1938fc86af0f82fcf36597905df.
+lsquic requires a specific version of boringssl, see <https://github.com/litespeedtech/lsquic#Requirements>.
+
+I am not sure if this is really necessary and no newer boringssl version can be used, but I cannot judge that.
