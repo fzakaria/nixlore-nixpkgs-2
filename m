@@ -1,49 +1,58 @@
-From: "juliosueiras" <juliosueiras@users.noreply.github.com>
+From: "Julio Tain Sueiras" <juliosueiras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] ue5: init at 5.0.1
-Date: Tue, 26 Apr 2022 16:27:50 +0000
-Message-ID: <170443@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] ue5: init at 5.0.1
+Date: Tue, 26 Apr 2022 16:27:51 +0000
+Message-ID: <170443.patch.934fb44e2088@nixpkgs.nixlore.dev>
+In-Reply-To: <170443@nixpkgs.nixlore.dev>
+References: <170443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170443/commits/934fb44e2088faf03d2c545a2d64ecf10b4a7ef7
 X-GitHub-Login: juliosueiras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add Unreal Engine 5 at version 5.0.1
-
-Closes #124963
-
-Todolist:
-- [ ] wrap build with workdir similar to UE4 but with buildFHSUserEnvBubblewrap
-
-Potential Caveat that may need patching:
-- Default RHI(Graphic interface) for C++ based project is set to DirectX instead of Vulkan which cause crash after creating project(temporary fix would be to create the project first, then edit the DefaultEngine file in Config and change the DirectX RHI to Vulkan RHI, then start the project)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170443
-base-commit: 3d695c5eab054d963cd4ffc6d65ea5d082f72a03
+ maintainers/maintainer-list.nix          |     6 +
+ pkgs/games/ue5/SetupDotnet.sh            |    25 +
+ pkgs/games/ue5/cdn-deps.nix              | 22900 +++++++++++++++++++++
+ pkgs/games/ue5/default.nix               |    95 +
+ pkgs/games/ue5/fhs/chrootenv/chrootenv.c |   169 +
+ pkgs/games/ue5/fhs/chrootenv/default.nix |    16 +
+ pkgs/games/ue5/fhs/chrootenv/meson.build |     5 +
+ pkgs/games/ue5/fhs/default.nix           |    49 +
+ pkgs/games/ue5/fhs/env.nix               |   213 +
+ pkgs/games/ue5/fhsenv.nix                |    26 +
+ pkgs/games/ue5/nuget-deps.nix            |    92 +
+ pkgs/games/ue5/os-release                |     2 +
+ pkgs/top-level/all-packages.nix          |     2 +
+ 13 files changed, 23600 insertions(+)
+ create mode 100755 pkgs/games/ue5/SetupDotnet.sh
+ create mode 100644 pkgs/games/ue5/cdn-deps.nix
+ create mode 100644 pkgs/games/ue5/default.nix
+ create mode 100644 pkgs/games/ue5/fhs/chrootenv/chrootenv.c
+ create mode 100644 pkgs/games/ue5/fhs/chrootenv/default.nix
+ create mode 100644 pkgs/games/ue5/fhs/chrootenv/meson.build
+ create mode 100644 pkgs/games/ue5/fhs/default.nix
+ create mode 100644 pkgs/games/ue5/fhs/env.nix
+ create mode 100644 pkgs/games/ue5/fhsenv.nix
+ create mode 100644 pkgs/games/ue5/nuget-deps.nix
+ create mode 100644 pkgs/games/ue5/os-release
+
+[nixlore: this patch is 1549288 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+diff --git a/pkgs/games/ue5/SetupDotnet.sh b/pkgs/games/ue5/SetupDotnet.sh
+diff --git a/pkgs/games/ue5/cdn-deps.nix b/pkgs/games/ue5/cdn-deps.nix
+diff --git a/pkgs/games/ue5/default.nix b/pkgs/games/ue5/default.nix
+diff --git a/pkgs/games/ue5/fhs/chrootenv/chrootenv.c b/pkgs/games/ue5/fhs/chrootenv/chrootenv.c
+diff --git a/pkgs/games/ue5/fhs/chrootenv/default.nix b/pkgs/games/ue5/fhs/chrootenv/default.nix
+diff --git a/pkgs/games/ue5/fhs/chrootenv/meson.build b/pkgs/games/ue5/fhs/chrootenv/meson.build
+diff --git a/pkgs/games/ue5/fhs/default.nix b/pkgs/games/ue5/fhs/default.nix
+diff --git a/pkgs/games/ue5/fhs/env.nix b/pkgs/games/ue5/fhs/env.nix
+diff --git a/pkgs/games/ue5/fhsenv.nix b/pkgs/games/ue5/fhsenv.nix
+diff --git a/pkgs/games/ue5/nuget-deps.nix b/pkgs/games/ue5/nuget-deps.nix
+diff --git a/pkgs/games/ue5/os-release b/pkgs/games/ue5/os-release
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/934fb44e2088faf03d2c545a2d64ecf10b4a7ef7.patch
