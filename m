@@ -1,26 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wrapGAppsHook: use makeBinaryWrapper
-Date: Tue, 26 Apr 2022 16:13:08 +0000
-Message-ID: <164163.rc858910232@nixpkgs.nixlore.dev>
-In-Reply-To: <164163.rc858527297@nixpkgs.nixlore.dev>
-References: <164163@nixpkgs.nixlore.dev> <164163.rc858527297@nixpkgs.nixlore.dev>
+Date: Tue, 26 Apr 2022 16:14:06 +0000
+Message-ID: <164163.c1109988406@nixpkgs.nixlore.dev>
+In-Reply-To: <164163@nixpkgs.nixlore.dev>
+References: <164163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#discussion_r858910232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#issuecomment-1109988406
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix
-> @@ -19,12 +18,14 @@ rec {
->    '';
->  
->    expectSomeLineContainingYInFileXToMentionZ = file: filter: expected: ''
-> -    if ! cat "${file}" | grep "${filter}"; then
-> -        ${fail "The file “${file}” should include a line containing “${filter}”."}
-> +    file=${lib.escapeShellArg file} filter=${lib.escapeShellArg filter} expected=${lib.escapeShellArg expected}
-
-> I think it's just obvious plumbing code that should take as little space as possible, so I'll wait for a third vote.
-
-It's OK, keep it that way.
+@ncfavier Did you test somehow that the `grep --quiet` commands work as expected?
