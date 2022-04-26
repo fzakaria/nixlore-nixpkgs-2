@@ -1,17 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "gi-yt" <gi-yt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Enforce" better commit messages for Nixpkgs
-Date: Mon, 25 Apr 2022 18:18:20 +0000
-Message-ID: <160745.c1108891296@nixpkgs.nixlore.dev>
-In-Reply-To: <160745@nixpkgs.nixlore.dev>
-References: <160745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add a package for ble.sh
+Date: Tue, 26 Apr 2022 17:35:42 +0000
+Message-ID: <160857.rc858982660@nixpkgs.nixlore.dev>
+In-Reply-To: <160857.rc841193984@nixpkgs.nixlore.dev>
+References: <160857@nixpkgs.nixlore.dev> <160857.rc841193984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160745#issuecomment-1108891296
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160857#discussion_r858982660
+X-GitHub-Login: gi-yt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also like the recent change to the contributing guidelines to link the release notes in a commit message, making it easier to see what changed and possibly spot why a package regressed or doesn't do what you expect anymore. https://github.com/NixOS/nixpkgs/pull/167264
+> diff --git a/pkgs/misc/blesh/default.nix b/pkgs/misc/blesh/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/akinomyoga/ble.sh";
+> +    description = "A full-featured line editor written in pure Bash";
+> +    longDescription = "A full-featured line editor written in pure Bash with Syntax highlighting, auto suggestions, vim modes, etc. in Bash interactive sessions!";
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ aryak ];
+> +    platforms = platforms.linux;
 
-Adding it explicitly to the contributing checkmark makes most sense to me to prevent adding more checkmarks.
+i have not tested it on macos. so i have mentioned just linux... if someone can confirm that it works on macos i would add it too.
