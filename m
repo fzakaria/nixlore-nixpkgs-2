@@ -1,40 +1,75 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpf: remove
-Date: Tue, 26 Apr 2022 14:13:03 +0000
-Message-ID: <170427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpf: remove
+Date: Tue, 26 Apr 2022 14:13:04 +0000
+Message-ID: <170427.patch.1be5ae112f4d@nixpkgs.nixlore.dev>
+In-Reply-To: <170427@nixpkgs.nixlore.dev>
+References: <170427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170427/commits/1be5ae112f4d42c1dfecd9ab555e098edfe4c401
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The [homepage](http://www.cs.uu.nl/wiki/bin/view/Martin/XmlPipesAndFilters) doesn't appear to be up and it depends on python2.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170427
-base-commit: 6e4f70e8804273cff4e256e33c0568c202aa24b3
+ pkgs/tools/text/xml/xpf/default.nix | 21 ---------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ pkgs/top-level/all-packages.nix     |  4 ----
+ 3 files changed, 1 insertion(+), 25 deletions(-)
+ delete mode 100644 pkgs/tools/text/xml/xpf/default.nix
+
+diff --git a/pkgs/tools/text/xml/xpf/default.nix b/pkgs/tools/text/xml/xpf/default.nix
+deleted file mode 100644
+index ce0813c2ef4a..000000000000
+--- a/pkgs/tools/text/xml/xpf/default.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{lib, stdenv, fetchurl, python2, libxml2}:
+-
+-assert libxml2.pythonSupport == true;
+-
+-stdenv.mkDerivation rec {
+-  pname = "xpf";
+-  version = "0.2";
+-
+-  src = fetchurl {
+-    url = "http://tarballs.nixos.org/xpf-${version}.tar.gz";
+-    sha256 = "0ljx91w68rnh4871c0xlq2whlmhqz8dr39wcdczfjjpniqz1fmpz";
+-  };
+-
+-  buildInputs = [ python2 libxml2 ];
+-
+-  meta = {
+-    description = "XML Pipes and Filters - command line tools for manipulating and querying XML data";
+-    homepage = "http://www.cs.uu.nl/wiki/bin/view/Martin/XmlPipesAndFilters";
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index fcfce41aac13..9beb8d48c295 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1384,6 +1384,7 @@ mapAliases ({
+   xmonad_log_applet_gnome3 = throw "'xmonad_log_applet_gnome3' has been renamed to/replaced by 'xmonad_log_applet'"; # Converted to throw 2022-02-22
+   xmpppy = throw "xmpppy has been removed from nixpkgs as it is unmaintained and python2-only";
+   xp-pen-g430 = pentablet-driver; # Added 2020-05-03
++  xpf = throw "xpf has been removed: abandoned by upstream"; # Added 2022-04-26
+   xf86_video_nouveau = throw "'xf86_video_nouveau' has been renamed to/replaced by 'xorg.xf86videonouveau'"; # Converted to throw 2022-02-22
+   xf86_input_mtrack = throw ''
+     xf86_input_mtrack has been removed from nixpkgs as it is broken and
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d57f89d88814..8f6d059d26e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11727,10 +11727,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) AppKit;
+   };
+ 
+-  xpf = callPackage ../tools/text/xml/xpf {
+-    libxml2 = libxml2Python;
+-  };
+-
+   xsecurelock = callPackage ../tools/X11/xsecurelock { };
+ 
+   xsel = callPackage ../tools/misc/xsel { };
