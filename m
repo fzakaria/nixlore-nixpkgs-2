@@ -1,22 +1,25 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "terinjokes" <terinjokes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protolint: init at 0.37.1
-Date: Tue, 26 Apr 2022 14:17:11 +0000
-Message-ID: <168566.c1109854420@nixpkgs.nixlore.dev>
-In-Reply-To: <168566@nixpkgs.nixlore.dev>
-References: <168566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Prometheus: 2.30.3 -> 2.35.0
+Date: Tue, 26 Apr 2022 20:32:43 +0000
+Message-ID: <168706.rc859119608@nixpkgs.nixlore.dev>
+In-Reply-To: <168706.patch.c6fae8bb0e34@nixpkgs.nixlore.dev>
+References: <168706@nixpkgs.nixlore.dev> <168706.patch.c6fae8bb0e34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168566#issuecomment-1109854420
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168706#discussion_r859119608
+X-GitHub-Login: terinjokes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> $ ./results/protolint/bin/protolint version
-> protolint version master(latest)
-> ```
-> 
-> It looks like maybe some version injection is missing.
+> diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
+> @@ -30,131 +28,85 @@
+>  }:
+>  
+>  let
+> -  version = "2.30.3";
+> +  version = "2.35.0";
+>  
+>    src = fetchFromGitHub {
 
-Right, my bad. Done, it matches the release files now.
+Should be possible to move this into `buildGoModule` as it's no longer needed by other variables.
