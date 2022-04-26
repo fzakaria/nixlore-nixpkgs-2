@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wrapGAppsHook: use makeBinaryWrapper
-Date: Tue, 26 Apr 2022 10:17:48 +0000
-Message-ID: <164163.rc858540763@nixpkgs.nixlore.dev>
+Date: Tue, 26 Apr 2022 10:28:07 +0000
+Message-ID: <164163.rc858550308@nixpkgs.nixlore.dev>
 In-Reply-To: <164163.rc858527297@nixpkgs.nixlore.dev>
 References: <164163@nixpkgs.nixlore.dev> <164163.rc858527297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#discussion_r858540763
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#discussion_r858550308
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -        ${fail "The file “${file}” should include a line containing “${filter}”."}
 > +    file=${lib.escapeShellArg file} filter=${lib.escapeShellArg filter} expected=${lib.escapeShellArg expected}
 
-I just didn't know that multiple variables could be assigned like that in a row. I'd separate them for readability.
+I think it's just obvious plumbing code that should take as little space as possible, so I'll wait for a third vote.
