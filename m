@@ -1,41 +1,35 @@
-From: "akshaymankar" <akshaymankar@users.noreply.github.com>
+From: "Akshay Mankar" <itsakshaymankar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] abra: init at 0.4.1-alpha
-Date: Tue, 26 Apr 2022 06:40:42 +0000
-Message-ID: <170381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add akshaymankar
+Date: Tue, 26 Apr 2022 06:40:43 +0000
+Message-ID: <170381.patch.e90994d090fc@nixpkgs.nixlore.dev>
+In-Reply-To: <170381@nixpkgs.nixlore.dev>
+References: <170381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170381/commits/e90994d090fc6360fd9cd7c3b1f14277e3b126a8
 X-GitHub-Login: akshaymankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-abra is the command line tool to control [the Co-op Cloud](https://coopcloud.tech/). The code can be found here: https://git.coopcloud.tech/coop-cloud/abra.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170381
-base-commit: e47fb605eff515b0b570d5390d1f3ed5df4ef951
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 715244aab685..1795286e9299 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -453,6 +453,12 @@
+     githubId = 786394;
+     name = "Alexander Krupenkin ";
+   };
++  akshaymankar = {
++    name = "Akshay Mankar";
++    email = "itsakshaymankar@gmail.com";
++    github = "akshaymankar";
++    githubId = 649161;
++  };
+   akshgpt7 = {
+     email = "akshgpt7@gmail.com";
+     github = "akshgpt7";
