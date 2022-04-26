@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ansible-later: 2.0.10 -> 2.0.11
-Date: Tue, 26 Apr 2022 09:17:56 +0000
-Message-ID: <170391.patch.e6194ec45c9f@nixpkgs.nixlore.dev>
-In-Reply-To: <170391@nixpkgs.nixlore.dev>
-References: <170391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] abra: init at 0.4.1-alpha
+Date: Tue, 26 Apr 2022 09:19:07 +0000
+Message-ID: <170381.rc858486213@nixpkgs.nixlore.dev>
+In-Reply-To: <170381.patch.4c30f096386e@nixpkgs.nixlore.dev>
+References: <170381@nixpkgs.nixlore.dev> <170381.patch.4c30f096386e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170391/commits/e6194ec45c9f44745c3e1979d4fc535a64d7156e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170381#discussion_r858486213
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible-later/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/coop-cloud/abra.nix b/pkgs/applications/networking/cluster/coop-cloud/abra.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "abra";
+> +  version = "0.4.1-alpha";
+> +  src = fetchFromGitea {
+> +    domain = "git.coopcloud.tech";
+> +    owner = "coop-cloud";
+> +    repo = "abra";
+> +    rev = "4ba15df9b702fdeec4cc2089a826da7ef69fd711";
 
-diff --git a/pkgs/development/python-modules/ansible-later/default.nix b/pkgs/development/python-modules/ansible-later/default.nix
-index 567c4a66ac13..e8f40a109ab8 100644
---- a/pkgs/development/python-modules/ansible-later/default.nix
-+++ b/pkgs/development/python-modules/ansible-later/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-later";
--  version = "2.0.10";
-+  version = "2.0.11";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -29,8 +29,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "thegeeklab";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-EwWoRLTA1vm8Su3VpXTrRVtmtneEsO/+SuuY1k1yeMQ=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-K4GResTKKWXQ0OHpBwqTLnptQ8ipuQ9iaGZDlPqRUaI=";
-   };
- 
-   nativeBuildInputs = [
+`rev = "refs/tags/${version}";` maybe?
