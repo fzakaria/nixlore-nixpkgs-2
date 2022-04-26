@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] minio: 2021-10-27T16-29-42Z -> 2022-01-08T03-11-54Z
-Date: Sun, 24 Apr 2022 11:39:11 +0000
-Message-ID: <155376.closed.1650800351@nixpkgs.nixlore.dev>
-In-Reply-To: <155376@nixpkgs.nixlore.dev>
-References: <155376@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 110: nomad-1.0.13: 1 advisory [8.8]
+Date: Tue, 26 Apr 2022 19:25:48 +0000
+Message-ID: <155339.c1110166918@nixpkgs.nixlore.dev>
+In-Reply-To: <155339@nixpkgs.nixlore.dev>
+References: <155339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155376
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155339#issuecomment-1110166918
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed in #170329
