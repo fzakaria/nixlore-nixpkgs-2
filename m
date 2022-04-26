@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"webkitgtk:_2.34.6_=E2=86=92_2.36.0"?=
-Date: Tue, 26 Apr 2022 11:34:12 +0000
-Message-ID: <170070.c1109685370@nixpkgs.nixlore.dev>
-In-Reply-To: <170070@nixpkgs.nixlore.dev>
-References: <170070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simpleitk: move headers to dev output
+Date: Tue, 26 Apr 2022 12:27:11 +0000
+Message-ID: <170165.merged.1650976031@nixpkgs.nixlore.dev>
+In-Reply-To: <170165@nixpkgs.nixlore.dev>
+References: <170165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170070#issuecomment-1109685370
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, forgot about that. Though that will likely make element-heavy sites like YouTube unusable in WebkitGTK-based browsers.
+Merged into master as ca3c297d867f59859ba464c5b818086385b76e8c.
