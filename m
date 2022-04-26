@@ -1,73 +1,39 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] chromium: remove unused GConf dependency
-Date: Tue, 26 Apr 2022 22:08:08 +0000
-Message-ID: <170519.patch.54c5d88e4a75@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] chromium: get-commit-message.py: Support releases with 0 security fixes
+Date: Tue, 26 Apr 2022 22:08:09 +0000
+Message-ID: <170519.patch.359d5e14e02a@nixpkgs.nixlore.dev>
 In-Reply-To: <170519@nixpkgs.nixlore.dev>
 References: <170519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170519/commits/54c5d88e4a75567bf702a126df0f92419a3be643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170519/commits/359d5e14e02a57c398770d4879e225a93334e062
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GConf has been deprecated for ages and support for it removed from Chromium a while ago:
+Wow, a Chrome release without any (known!) security fixes:
+https://chromereleases.googleblog.com/2022/03/stable-channel-update-for-desktop_20.html
 
-- Removal of `use_gconf` gn build system flag:
-  https://chromium.googlesource.com/chromium/src/+/a28f4d062f4c030eeddd085f261988d7958db2ba
-
-(cherry picked from commit e3e625ffe4f256440699717bdb8b7f6d52d9084d)
+(cherry picked from commit 688d6d243589cc57e326e2b2eca52329db7997aa)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix  | 4 +---
- pkgs/applications/networking/browsers/chromium/default.nix | 3 +--
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ .../networking/browsers/chromium/get-commit-message.py      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index d0d858f1a7fb..ebf769e98ca2 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -39,13 +39,12 @@
- , glibc # gconv + locale
- 
- # Package customization:
--, gnomeSupport ? false, gnome2 ? null
- , cupsSupport ? true, cups ? null
- , proprietaryCodecs ? true
- , pulseSupport ? false, libpulseaudio ? null
- , ungoogled ? false, ungoogled-chromium
- # Optional dependencies:
--, libgcrypt ? null # gnomeSupport || cupsSupport
-+, libgcrypt ? null # cupsSupport
- , systemdSupport ? stdenv.isLinux
- , systemd
- }:
-@@ -160,7 +159,6 @@ let
-       curl
-       libepoxy
-     ] ++ optional systemdSupport systemd
--      ++ optionals gnomeSupport [ gnome2.GConf libgcrypt ]
-       ++ optionals cupsSupport [ libgcrypt cups ]
-       ++ optional pulseSupport libpulseaudio;
- 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index f45dc9c56955..bb0939fc9491 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -8,7 +8,6 @@
- # package customization
- # Note: enable* flags should not require full rebuilds (i.e. only affect the wrapper)
- , channel ? "stable"
--, gnomeSupport ? false, gnome2 ? null
- , proprietaryCodecs ? true
- , enableWideVine ? false
- , ungoogled ? false # Whether to build chromium or ungoogled-chromium
-@@ -45,7 +44,7 @@ let
- 
-     mkChromiumDerivation = callPackage ./common.nix ({
-       inherit channel chromiumVersionAtLeast versionRange;
--      inherit gnome2 gnomeSupport proprietaryCodecs
-+      inherit proprietaryCodecs
-               cupsSupport pulseSupport ungoogled;
-       gnChromium = gn.overrideAttrs (oldAttrs: {
-         inherit (upstream-info.deps.gn) version;
+diff --git a/pkgs/applications/networking/browsers/chromium/get-commit-message.py b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+index 85ebb8a7b935..833b6b8283d0 100755
+--- a/pkgs/applications/networking/browsers/chromium/get-commit-message.py
++++ b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+@@ -38,9 +38,9 @@ for entry in feed.entries:
+     else:
+         print('chromium: TODO -> ' + version + '\n')
+     print(url)
+-    if fixes := re.search(r'This update includes .+ security fixes\.', content).group(0):
+-        zero_days = re.search(r'Google is aware( of reports)? th(e|at) .+ in the wild\.', content)
+-        if zero_days:
++    if fixes := re.search(r'This update includes .+ security fixes\.', content):
++        fixes = fixes.group(0)
++        if zero_days := re.search(r'Google is aware( of reports)? th(e|at) .+ in the wild\.', content):
+             fixes += " " + zero_days.group(0)
+         print('\n' + '\n'.join(textwrap.wrap(fixes, width=72)))
+     if cve_list := re.findall(r'CVE-[^: ]+', content):
