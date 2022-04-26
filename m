@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ansible: prune old versions; restructure
-Date: Tue, 26 Apr 2022 00:50:47 +0000
-Message-ID: <166447.rc858131474@nixpkgs.nixlore.dev>
+Date: Tue, 26 Apr 2022 09:09:10 +0000
+Message-ID: <166447.rc858475376@nixpkgs.nixlore.dev>
 In-Reply-To: <166447.rc858097858@nixpkgs.nixlore.dev>
 References: <166447@nixpkgs.nixlore.dev> <166447.rc858097858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166447#discussion_r858131474
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166447#discussion_r858475376
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  ansible = ansible_2_12;
 > +  ansible_2_12 = python3Packages.toPythonApplication python3Packages.ansible-core;
 
-but neither me nor mweinelt want to maintain more versions than necessary.
+Tracking multiple ansible versions is not unusual, so I will keep this as is.
+
+With 2.11 I decided to drop it, because we can't support it throughout the 22.05 release.
