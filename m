@@ -1,27 +1,21 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Noise repellent : 0.1.5 -> 0.2.1
-Date: Tue, 26 Apr 2022 19:29:04 +0000
-Message-ID: <170316.rc859072338@nixpkgs.nixlore.dev>
-In-Reply-To: <170316.rc858111286@nixpkgs.nixlore.dev>
-References: <170316@nixpkgs.nixlore.dev> <170316.rc858111286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Build from git instead of tarball to fix native compilation
+Date: Tue, 26 Apr 2022 19:33:31 +0000
+Message-ID: <170467.r953906508@nixpkgs.nixlore.dev>
+In-Reply-To: <170467@nixpkgs.nixlore.dev>
+References: <170467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170316#discussion_r859072338
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170467#pullrequestreview-953906508
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audio/libspecbleach/default.nix b/pkgs/development/libraries/audio/libspecbleach/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "C library for audio noise reduction";
-> +    homepage    = "https://github.com/lucianodato/libspecbleach";
-> +    license     = licenses.lgpl2;
-> +    maintainers = [ maintainers.magnetophon ];
-> +    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "i686-darwin"  ];
+Approved.
 
-Seems it does: https://github.com/lucianodato/noise-repellent/commit/508fc294fb79d51779339452fd579a48059cde9b.
+Thanks for the fix!
+
+(I find it interesting that both `https://git.savannah.gnu.org/cgit/emacs.git/snapshot/emacs-28.1.tar.gz` and `https://git.savannah.gnu.org/cgit/emacs.git/snapshot/emacs-emacs-28.1.tar.gz` exist and extract to the same thing!)
+
+Reviewed-by: collares <collares@users.noreply.github.com>
