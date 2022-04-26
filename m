@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] barrier: pick up new commit to fix compilation
-Date: Tue, 26 Apr 2022 17:18:55 +0000
-Message-ID: <170157.c1110055282@nixpkgs.nixlore.dev>
-In-Reply-To: <170157@nixpkgs.nixlore.dev>
-References: <170157@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"webkitgtk:_2.34.6_=E2=86=92_2.36.0"?=
+Date: Tue, 26 Apr 2022 17:21:27 +0000
+Message-ID: <170070.c1110057603@nixpkgs.nixlore.dev>
+In-Reply-To: <170070@nixpkgs.nixlore.dev>
+References: <170070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170157#issuecomment-1110055282
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170070#issuecomment-1110057603
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+if gnucash is the one of the exceptions, we should probably avoid doing system wide changes and just wrap the affected applications with  `WEBKIT_DISABLE_COMPOSITING_MODE=1` before running
