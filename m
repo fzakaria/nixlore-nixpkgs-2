@@ -1,164 +1,43 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hare: init at 0.pre+date=2022-04-27
-Date: Tue, 26 Apr 2022 02:33:23 +0000
-Message-ID: <170359.patch.b597b5c3fc97@nixpkgs.nixlore.dev>
-In-Reply-To: <170359@nixpkgs.nixlore.dev>
-References: <170359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Pantheon 7 updates 2022-04-25
+Date: Tue, 26 Apr 2022 02:36:21 +0000
+Message-ID: <170360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170359/commits/b597b5c3fc97ea661692eb5ddfb7387af16fc7a4
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170360
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/hare/config-template.mk         | 27 ++++++
- pkgs/development/compilers/hare/hare.nix      | 91 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 119 insertions(+)
- create mode 100644 pkgs/development/compilers/hare/config-template.mk
- create mode 100644 pkgs/development/compilers/hare/hare.nix
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/hare/config-template.mk b/pkgs/development/compilers/hare/config-template.mk
-new file mode 100644
-index 000000000000..1d0783b118d3
---- /dev/null
-+++ b/pkgs/development/compilers/hare/config-template.mk
-@@ -0,0 +1,27 @@
-+## Template to generate config.mk via substitute-all
-+
-+# set PREFIX externally
-+BINDIR = $(PREFIX)/bin
-+MANDIR = $(PREFIX)/share/man
-+SRCDIR = $(PREFIX)/src
-+STDLIB = $(SRCDIR)/hare/stdlib
-+
-+HAREPATH = $(SRCDIR)/hare/stdlib:$(SRCDIR)/hare/third-party
-+
-+## Build configuration
-+
-+# Platform to build for
-+PLATFORM = @platform@
-+ARCH = @arch@
-+
-+# External tools and flags
-+HAREC = harec
-+HAREFLAGS = @hareflags@
-+QBE = qbe
-+AS = as
-+LD = ld
-+AR = ar
-+SCDOC = scdoc
-+
-+# Where to store build artifacts
-+# set HARECACHE externally
-diff --git a/pkgs/development/compilers/hare/hare.nix b/pkgs/development/compilers/hare/hare.nix
-new file mode 100644
-index 000000000000..4effebf0f84a
---- /dev/null
-+++ b/pkgs/development/compilers/hare/hare.nix
-@@ -0,0 +1,91 @@
-+{ lib
-+, stdenv
-+, fetchFromSourcehut
-+, binutils-unwrapped
-+, harec
-+, makeWrapper
-+, qbe
-+, scdoc
-+, substituteAll
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "hare";
-+  version = "0.pre+date=2022-04-27";
-+
-+  src = fetchFromSourcehut {
-+    name = pname + "-src";
-+    owner = "~sircmpwn";
-+    repo = pname;
-+    rev = "1bfb2e6dee850c675a8831b41420800d3c62c2a0";
-+    hash = "sha256-1b7U5u3PM3jmnH/OnY9O++GTPyVOdFkJ0fwJBoDZgSU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    binutils-unwrapped
-+    harec
-+    makeWrapper
-+    qbe
-+    scdoc
-+  ];
-+
-+  buildInputs = [
-+    binutils-unwrapped
-+    harec
-+    qbe
-+  ];
-+
-+  strictDeps = true;
-+
-+  configurePhase =
-+    let
-+      # https://harelang.org/platforms/
-+      arch =
-+        if stdenv.isx86_64 then "x86_64"
-+        else if stdenv.isAarch64 then "aarch64"
-+        else if stdenv.isRiscV64 then "riscv64"
-+        else "unsupported";
-+      platform =
-+        if stdenv.isLinux then "linux"
-+        else if stdenv.isFreeBSD then "freebsd"
-+        else "unsupported";
-+      hareflags = "";
-+      config-file = substituteAll {
-+        src = ./config-template.mk;
-+        inherit arch platform hareflags;
-+      };
-+    in
-+      ''
-+        runHook preConfigure
-+
-+        export HARECACHE="$NIX_BUILD_TOP/.harecache"
-+        cat ${config-file} > config.mk
-+
-+        runHook postConfigure
-+      '';
-+
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-+  postInstall =
-+    let
-+      binPath = lib.makeBinPath [
-+        binutils-unwrapped
-+        harec
-+        qbe
-+      ];
-+    in
-+      ''
-+        wrapProgram $out/bin/hare --prefix PATH : ${binPath}
-+      '';
-+
-+  meta = with lib; {
-+    homepage = "http://harelang.org/";
-+    description =
-+      "A systems programming language designed to be simple, stable, and robust";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    inherit (harec.meta) platforms badPlatforms;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b7c50bec8573..5e8cc3a635e4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6800,6 +6800,7 @@ with pkgs;
-   };
- 
-   harec = callPackage ../development/compilers/hare/harec.nix { };
-+  hare = callPackage ../development/compilers/hare/hare.nix { };
- 
-   ham = pkgs.perlPackages.ham;
- 
+#170361
+
+This fixes the weird `pantheon.epiphany` headerbar padding.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170360
+base-commit: d9e593ed5889f3906dc72811c45bf684be8865cf
