@@ -1,19 +1,15 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inochi2D: do not publish in-repo with branding
-Date: Tue, 26 Apr 2022 04:21:56 +0000
-Message-ID: <170315.c1109314232@nixpkgs.nixlore.dev>
-In-Reply-To: <170315@nixpkgs.nixlore.dev>
-References: <170315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evans: 0.10.3 -> 0.10.5
+Date: Tue, 26 Apr 2022 04:25:06 +0000
+Message-ID: <170216.merged.1650947106@nixpkgs.nixlore.dev>
+In-Reply-To: <170216@nixpkgs.nixlore.dev>
+References: <170216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170315#issuecomment-1109314232
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170216
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you wish your software be packaged without branding, change your license, simple. Add a clause such as:
-```
-I reserve the right to demand removal from any package repositories I personally do not like.
-```
-But then please also add a big fat warning that your project is proprietary and stop using all opensource/free software. We just had this discussion, you literally now judge a whole Linux distribution, by the fact that we refused to remove a package because the author happens to be a bigot and an asshole.
+Merged into master as fdb3f6b6e4fcd833a270b50cf3b867051aedf120.
