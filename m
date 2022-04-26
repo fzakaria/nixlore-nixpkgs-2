@@ -1,40 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python39Packages.nest-asyncio: 1.5.4 -> 1.5.5
-Date: Tue, 26 Apr 2022 22:03:35 +0000
-Message-ID: <170517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python39Packages.nest-asyncio: 1.5.4 -> 1.5.5
+Date: Tue, 26 Apr 2022 22:03:36 +0000
+Message-ID: <170517.patch.40161cea5307@nixpkgs.nixlore.dev>
+In-Reply-To: <170517@nixpkgs.nixlore.dev>
+References: <170517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170517/commits/40161cea53076876fa6ff13fffd23648730e8cc8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update to latest upstream release 1.5.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170517
-base-commit: e10d017d242ab94cf6f5098a7af3cfbd2150ca47
+ .../python-modules/nest-asyncio/default.nix   | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nest-asyncio/default.nix b/pkgs/development/python-modules/nest-asyncio/default.nix
+index 384b6db360b9..410d89120e35 100644
+--- a/pkgs/development/python-modules/nest-asyncio/default.nix
++++ b/pkgs/development/python-modules/nest-asyncio/default.nix
+@@ -1,23 +1,31 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, pythonAtLeast
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.5.4";
+-  pname = "nest_asyncio";
+-  disabled = !(pythonAtLeast "3.5");
++  pname = "nest-asyncio";
++  version = "1.5.5";
++  format = "setuptools";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "f969f6013a16fadb4adcf09d11a68a4f617c6049d7af7ac2c676110169a63abd";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "erdewit";
++    repo = "nest_asyncio";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-gk29RZhWIaBfiCtOC64rgP/KNqpxQadYbOj7IshN7RA=";
+   };
+ 
+-  # tests not packaged with source dist as of 1.3.2/1.3.2, and
+-  # can't check tests out of GitHub easily without specific commit IDs (no tagged releases)
+-  doCheck = false;
+-  pythonImportsCheck = [ "nest_asyncio" ];
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "nest_asyncio"
++  ];
+ 
+   meta = with lib; {
+     description = "Patch asyncio to allow nested event loops";
