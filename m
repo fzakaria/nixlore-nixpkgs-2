@@ -1,30 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/tools/graphics/pixel2svg/default.nix
-Date: Tue, 26 Apr 2022 20:24:46 +0000
-Message-ID: <170487.patch.6ec4d79ae246@nixpkgs.nixlore.dev>
-In-Reply-To: <170487@nixpkgs.nixlore.dev>
-References: <170487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.weconnect: 0.38.1 -> 0.39.0, python3Packages.weconnect-mqtt: 0.32.0 -> 0.33.0
+Date: Tue, 26 Apr 2022 20:25:59 +0000
+Message-ID: <170338.c1110216857@nixpkgs.nixlore.dev>
+In-Reply-To: <170338@nixpkgs.nixlore.dev>
+References: <170338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170487/commits/6ec4d79ae2467b93406c6bb5f7ce6eb2f251653d
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170338#issuecomment-1110216857
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/pixel2svg/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/tools/graphics/pixel2svg/default.nix b/pkgs/tools/graphics/pixel2svg/default.nix
-index bfb00804b870..630e896ee75b 100644
---- a/pkgs/tools/graphics/pixel2svg/default.nix
-+++ b/pkgs/tools/graphics/pixel2svg/default.nix
-@@ -15,7 +15,6 @@ python310Packages.buildPythonPackage rec {
-     homepage = "https://florian-berger.de/en/software/pixel2svg/";
-     description = "Converts pixel art to SVG - pixel by pixel";
-     license = licenses.gpl3Plus;
--    platform = platforms.all;
-     maintainers = with maintainers; [ papojari ];
-   };
- }
+@ofborg build python39Packages.weconnect python310Packages.weconnect python39Packages.weconnect-mqtt python310Packages.weconnect-mqtt
