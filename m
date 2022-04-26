@@ -1,15 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "akshaymankar" <akshaymankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `gstreamermm` fails to build
-Date: Tue, 26 Apr 2022 16:29:11 +0000
-Message-ID: <170186.c1110003819@nixpkgs.nixlore.dev>
-In-Reply-To: <170186@nixpkgs.nixlore.dev>
-References: <170186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] abra: init at 0.4.1-alpha
+Date: Tue, 26 Apr 2022 16:29:39 +0000
+Message-ID: <170381.rc858925920@nixpkgs.nixlore.dev>
+In-Reply-To: <170381.rc858486213@nixpkgs.nixlore.dev>
+References: <170381@nixpkgs.nixlore.dev> <170381.rc858486213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170186#issuecomment-1110003819
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170381#discussion_r858925920
+X-GitHub-Login: akshaymankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`obs-gstreamer` does not actually seem to require `gstreamermm` at all. I'm working on a PR now to update `obs-gstreamer` and just have it depend on `gstreamer` and `gst-plugins-base`
+> diff --git a/pkgs/applications/networking/cluster/coop-cloud/abra.nix b/pkgs/applications/networking/cluster/coop-cloud/abra.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "abra";
+> +  version = "0.4.1-alpha";
+> +  src = fetchFromGitea {
+> +    domain = "git.coopcloud.tech";
+> +    owner = "coop-cloud";
+> +    repo = "abra";
+> +    rev = "4ba15df9b702fdeec4cc2089a826da7ef69fd711";
+
+The `-X main.commit` `ldflag` needs this, so is it OK if I leave this here?
