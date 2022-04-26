@@ -1,54 +1,21 @@
-From: "Congee" <congeec@qq.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpm2-pkcs11: 1.7.0 -> 1.8.0
-Date: Tue, 26 Apr 2022 23:29:43 +0000
-Message-ID: <170541.patch.d4643f9ef9aa@nixpkgs.nixlore.dev>
-In-Reply-To: <170541@nixpkgs.nixlore.dev>
-References: <170541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openalSoft: 1.21.1 -> 1.22.0
+Date: Tue, 26 Apr 2022 23:32:32 +0000
+Message-ID: <170535.c1110346466@nixpkgs.nixlore.dev>
+In-Reply-To: <170535@nixpkgs.nixlore.dev>
+References: <170535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170541/commits/d4643f9ef9aa701d24757fe3b797fd1d8b242143
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170535#issuecomment-1110346466
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d7e4753f87ceb329b86ee8da82a75ffa5b95a094)
----
- pkgs/misc/tpm2-pkcs11/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> How did you determine the patch is obsolete?
 
-diff --git a/pkgs/misc/tpm2-pkcs11/default.nix b/pkgs/misc/tpm2-pkcs11/default.nix
-index f332688de4bb..87a9a0f979e5 100644
---- a/pkgs/misc/tpm2-pkcs11/default.nix
-+++ b/pkgs/misc/tpm2-pkcs11/default.nix
-@@ -1,18 +1,18 @@
- { stdenv, lib, fetchFromGitHub, substituteAll
- , pkg-config, autoreconfHook, autoconf-archive, makeWrapper, patchelf
--, tpm2-tss, tpm2-tools, opensc, openssl, sqlite, python37, glibc, libyaml
-+, tpm2-tss, tpm2-tools, opensc, openssl, sqlite, python3, glibc, libyaml
- , abrmdSupport ? true, tpm2-abrmd ? null
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "tpm2-pkcs11";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "tpm2-software";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Z9w6mIFen8Lf1l59XrMtR/Je2BZZycsOLxKS0VS4r4c=";
-+    sha256 = "sha256-f5wi0nIM071yaQCwPkY1agKc7OEQa/IxHJc4V2i0Q9I=";
-   };
- 
-   patches = lib.singleton (
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-   ];
-   buildInputs = [
-     tpm2-tss tpm2-tools opensc openssl sqlite libyaml
--    (python37.withPackages (ps: [ ps.pyyaml ps.cryptography ps.pyasn1-modules ]))
-+    (python3.withPackages (ps: [ ps.pyyaml ps.cryptography ps.pyasn1-modules ps.tpm2-pytss ]))
-   ];
- 
-   outputs = [ "out" "bin" "dev" ];
+I tried just changing the version, and the build failed, saying there's no such file to patch. I tried grepping for the relevant info in the failed build dir but found no more occurrences of `@OUT@`.
+
+I've tried running the binaries and they worked fine. However I haven't tested the rest of the dependents (nixpkgs-review closure was about 60G).
+
+I will try to fix it if the patch is still needed.
