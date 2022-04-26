@@ -1,15 +1,17 @@
-From: "jm-g" <jm-g@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjdk: 11.0.12+7 -> 11.0.15.+10, 17.0.1+12 -> 17.0.3.+7
-Date: Tue, 26 Apr 2022 07:29:39 +0000
-Message-ID: <169581.c1109446288@nixpkgs.nixlore.dev>
-In-Reply-To: <169581@nixpkgs.nixlore.dev>
-References: <169581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python: enable opt-in parallel build_ext builds for setuptools
+Date: Tue, 26 Apr 2022 07:39:57 +0000
+Message-ID: <169761.c1109455757@nixpkgs.nixlore.dev>
+In-Reply-To: <169761@nixpkgs.nixlore.dev>
+References: <169761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169581#issuecomment-1109446288
-X-GitHub-Login: jm-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169761#issuecomment-1109455757
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be really good to have this merged. Is there anything that needs before it can be merged?
+> Could we convert this into a setup hook for cython so that it just works?
+
+Cython can be used without setuptools, and setuptools can have a `--parallel` flag without using Cython.
