@@ -1,34 +1,22 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nscd: Fix lib.literalExample deprecation
-Date: Tue, 26 Apr 2022 12:08:41 +0000
-Message-ID: <170412.patch.6b738bce8091@nixpkgs.nixlore.dev>
-In-Reply-To: <170412@nixpkgs.nixlore.dev>
-References: <170412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [py]qtwebengine: meta.platforms; use in qutebrowser, calibre
+Date: Tue, 26 Apr 2022 12:13:49 +0000
+Message-ID: <170196.rc858639104@nixpkgs.nixlore.dev>
+In-Reply-To: <170196.rc858581449@nixpkgs.nixlore.dev>
+References: <170196@nixpkgs.nixlore.dev> <170196.rc858581449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170412/commits/6b738bce8091d4fa160fe503e4bf3a0a7ff8d60f
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170196#discussion_r858639104
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS evaluation would complain:
+> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+> @@ -132,5 +132,6 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
+>      description = "Keyboard-focused browser with a minimal GUI";
+>      license     = licenses.gpl3Plus;
+>      maintainers = with maintainers; [ jagajaga rnhmjoj ebzzry dotlambda ];
+> +    platforms   = backendPackage.meta.platforms;
 
-trace: warning: literalExample is deprecated, use literalExpression instead, or use literalDocBook for a non-Nix description.
----
- nixos/modules/services/system/nscd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
-index 0caebc8ce90a..002c40927806 100644
---- a/nixos/modules/services/system/nscd.nix
-+++ b/nixos/modules/services/system/nscd.nix
-@@ -38,7 +38,7 @@ in
-         default = if pkgs.stdenv.hostPlatform.libc == "glibc"
-           then pkgs.stdenv.cc.libc.bin
-           else pkgs.glibc.bin;
--        defaultText = literalExample ''
-+        defaultText = lib.literalExpression ''
-           if pkgs.stdenv.hostPlatform.libc == "glibc"
-             then pkgs.stdenv.cc.libc.bin
-             else pkgs.glibc.bin;
+[417f51d](https://github.com/NixOS/nixpkgs/pull/170196/commits/417f51d50edac2152733494bd87bc591728e8c43)
