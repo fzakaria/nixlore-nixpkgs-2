@@ -1,29 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.pylast: 4.5.0 -> 5.0.0
-Date: Tue, 26 Apr 2022 22:51:33 +0000
-Message-ID: <170526.c1110323448@nixpkgs.nixlore.dev>
-In-Reply-To: <170526@nixpkgs.nixlore.dev>
-References: <170526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] feat: add support for the RaspberryPi CM4
+Date: Tue, 26 Apr 2022 22:52:19 +0000
+Message-ID: <170528.rc859207601@nixpkgs.nixlore.dev>
+In-Reply-To: <170528.patch.059427718385@nixpkgs.nixlore.dev>
+References: <170528@nixpkgs.nixlore.dev> <170528.patch.059427718385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170526#issuecomment-1110323448
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170528#discussion_r859207601
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170526` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+> @@ -19,10 +20,10 @@
+>  }:
+>  
+>  let
+> -  defaultVersion = "2021.10";
+> +  defaultVersion = "2022.01";
 
-  11 packages built:
-
-- beets
-- beetsExternalPlugins.alternatives
-- beetsExternalPlugins.copyartifacts
-- beetsExternalPlugins.extrafiles
-- home-assistant-component-tests.lastfm
-- lollypop
-- mopidy-scrobbler
-- pithos
-- python310Packages.pylast
-- python39Packages.pylast
-- tauon
+Why not the newer version?
