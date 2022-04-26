@@ -1,35 +1,36 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.network_cmds: switch openssl to libressl
-Date: Tue, 26 Apr 2022 17:58:46 +0000
-Message-ID: <170454.c1110091943@nixpkgs.nixlore.dev>
-In-Reply-To: <170454@nixpkgs.nixlore.dev>
-References: <170454@nixpkgs.nixlore.dev>
+Subject: openocd-0.11.0 fails to build
+Date: Tue, 26 Apr 2022 17:59:46 +0000
+Message-ID: <170458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170454#issuecomment-1110091943
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170458
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170454` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+`openocd` fails to build. Looking at hydra when it started to fail (https://hydra.nixos.org/build/173962870) it could be due to GCC 11 update.
 
-  17 packages built:
+### Additional context
 
-- acme-sh
-- cvsq
-- gitolite
-- hyprspace
-- iodine
-- nettools
-- openconnect
-- openconnect_openssl
-- openconnect_unstable
-- swtpm
-- testssl
-- unixtools.arp
-- unixtools.ifconfig
-- unixtools.netstat
-- unixtools.ping
-- unixtools.route
-- vpnc-scripts
+Just adding `-Wno-error=misleading-indentation` to the `NIX_CFLAGS_COMPILE` only leads to the next error.
+
+### Notify maintainers
+@bjornfor
+@prusnak
+@eliasnaur
+
+### Metadata
+```yaml
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.3, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170458
