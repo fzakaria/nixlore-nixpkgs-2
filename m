@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.26.0 -> 0.27.0
-Date: Tue, 26 Apr 2022 21:08:15 +0000
-Message-ID: <170410.r954006225@nixpkgs.nixlore.dev>
-In-Reply-To: <170410@nixpkgs.nixlore.dev>
-References: <170410@nixpkgs.nixlore.dev>
+Subject: Re: nix run disabled by default on NixOS 22.05
+Date: Tue, 26 Apr 2022 21:08:47 +0000
+Message-ID: <170465.c1110250864@nixpkgs.nixlore.dev>
+In-Reply-To: <170465@nixpkgs.nixlore.dev>
+References: <170465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170410#pullrequestreview-954006225
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170465#issuecomment-1110250864
+X-GitHub-Login: max-privatevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+I guess the options are either
+- Set `experimental-features = nix-command flakes` by default
+- Continue shipping Nix 2.3 by default until Nix 3.0 with a stabilized new CLI and stabilized flakes is released
