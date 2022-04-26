@@ -1,27 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pilkit: 2.0 -> unstable-2022-02-17
-Date: Tue, 26 Apr 2022 09:45:03 +0000
-Message-ID: <170267.rc858511743@nixpkgs.nixlore.dev>
-In-Reply-To: <170267.rc858103870@nixpkgs.nixlore.dev>
-References: <170267@nixpkgs.nixlore.dev> <170267.rc858103870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services.gitlab-runner: support runner description
+Date: Tue, 26 Apr 2022 09:50:47 +0000
+Message-ID: <170396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170267#discussion_r858511743
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170396
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/sigal/default.nix b/pkgs/applications/misc/sigal/default.nix
-> @@ -29,16 +31,18 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> -  ] ++ (with python3Packages; [
-> +  ] ++ (with python3.pkgs; [
->      pytestCheckHook
->    ]);
->  
-> -  makeWrapperArgs = [ "--prefix PATH : ${ffmpeg}/bin" ];
-> +  makeWrapperArgs = [
-> +    "--prefix PATH : ${ffmpeg}/bin"
+The description for the runner in the UI is by default sthg like
+"npm_nixos_d0544ed48909" i.e., the name of the attribute.
 
-Thanks, updated.
+I wanted to have a more user-friendly description and added a
+description to the service.
+Seems like gitlab-runner doesn't like having both fields set:
+"Cannot use two forms of the same flag: description name"
+so I used one or the other.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170396
+base-commit: cef05334ef64fa0e544d3af8c645b3c8c290ee2a
