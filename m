@@ -1,29 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ansible: prune old versions; restructure
-Date: Tue, 26 Apr 2022 09:09:10 +0000
-Message-ID: <166447.rc858475376@nixpkgs.nixlore.dev>
-In-Reply-To: <166447.rc858097858@nixpkgs.nixlore.dev>
-References: <166447@nixpkgs.nixlore.dev> <166447.rc858097858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] zoom.us: darwin support
+Date: Tue, 26 Apr 2022 10:07:11 +0000
+Message-ID: <166428.rc858531888@nixpkgs.nixlore.dev>
+In-Reply-To: <166428.rc858128565@nixpkgs.nixlore.dev>
+References: <166428@nixpkgs.nixlore.dev> <166428.rc858128565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166447#discussion_r858475376
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166428#discussion_r858531888
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14660,12 +14660,8 @@ with pkgs;
-> [...]
-> -  inherit (callPackage ../tools/admin/ansible { })
-> -    ansible
-> -    ansible_2_8
-> -    ansible_2_9
-> -    ansible_2_10
-> -    ansible_2_11;
-> +  ansible = ansible_2_12;
-> +  ansible_2_12 = python3Packages.toPythonApplication python3Packages.ansible-core;
+> diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+> @@ -71,21 +92,39 @@ stdenv.mkDerivation rec {
+>  
+>    src = srcs.${stdenv.hostPlatform.system};
+>  
+> -  dontUnpack = true;
+> +  dontUnpack = if stdenv.isLinux then true else null;
 
-Tracking multiple ansible versions is not unusual, so I will keep this as is.
-
-With 2.11 I decided to drop it, because we can't support it throughout the 22.05 release.
+I wouldn't remove the `if`, because it helps readability, but changing the `null` to `false` is a matter of taste IMO.
