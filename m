@@ -1,37 +1,28 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.table-others: 1.3.12 -> 1.3.13
-Date: Tue, 26 Apr 2022 04:13:51 +0000
-Message-ID: <170256.rc858251451@nixpkgs.nixlore.dev>
-In-Reply-To: <170256.rc858077828@nixpkgs.nixlore.dev>
-References: <170256@nixpkgs.nixlore.dev> <170256.rc858077828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.glcontext: 2.3.5 -> 2.3.6
+Date: Tue, 26 Apr 2022 04:14:26 +0000
+Message-ID: <170290.r952727376@nixpkgs.nixlore.dev>
+In-Reply-To: <170290@nixpkgs.nixlore.dev>
+References: <170290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170256#discussion_r858251451
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170290#pullrequestreview-952727376
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-table-others/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-table-others/default.nix
-> @@ -2,22 +2,18 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "ibus-table-others";
-> -  version = "1.3.12";
-> +  version = "1.3.13";
->  
->    src = fetchurl {
->      url = "https://github.com/moebiuscurve/ibus-table-others/releases/download/${version}/${pname}-${version}.tar.gz";
+Approved.
 
-In principle, the currently used URL is the official source tarball provided by upstream and should be preferred.  In practice, for this release the author ran automake before creating the official tarball.
+LGTM
 
-    Only in 1.3.13/tables: .gitignore
-    Only in 1.3.13/tables: emoji-table.txt.data
-    Only in 1.3.13: .gitignore
-    Only in ibus-table-others-1.3.13/emoji-src: Makefile.in
-    Only in ibus-table-others-1.3.13/icons: Makefile.in
-    Only in ibus-table-others-1.3.13/m4: Makefile.in
-    Only in ibus-table-others-1.3.13/tables: Makefile.in
-    Only in ibus-table-others-1.3.13: Makefile.in
-    Only in ibus-table-others-1.3.13: aclocal.m4
-    Only in ibus-table-others-1.3.13: configure
+Result of nixpkgs-review pr 170290 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+
+- python310Packages.glcontext
+- python310Packages.moderngl
+- python310Packages.moderngl-window
+- python39Packages.glcontext
+- python39Packages.moderngl
+- python39Packages.moderngl-window
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
