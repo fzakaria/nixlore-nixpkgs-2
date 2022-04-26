@@ -1,42 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yara: 4.2.0 -> 4.2.1
-Date: Tue, 26 Apr 2022 21:01:25 +0000
-Message-ID: <170498.c1110244495@nixpkgs.nixlore.dev>
-In-Reply-To: <170498@nixpkgs.nixlore.dev>
-References: <170498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: always call sudo when not root
+Date: Tue, 26 Apr 2022 21:04:29 +0000
+Message-ID: <170501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170498#issuecomment-1110244495
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170501
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+Perhaps there is some circumstance I am overlooking, but root access is necessary to rebuild the system, so the only scenario where we don't need `sudo` is when calling `nixos-rebuild` as root.
 
-  24 packages built:
+Perhaps as a failsafe for those who use `sudo` alternatives, we should check if sudo exists in PATH first? Open to suggestions on that.
 
-- apkid
-- arch-install-scripts
-- bash-preexec
-- bashup-events32
-- bashup-events44
-- bats
-- dgoss
-- pdf2odt
-- python310Packages.karton-autoit-ripper
-- python310Packages.karton-config-extractor
-- python310Packages.karton-yaramatcher
-- python310Packages.malduck
-- python310Packages.yara-python
-- python39Packages.karton-autoit-ripper
-- python39Packages.karton-config-extractor
-- python39Packages.karton-yaramatcher
-- python39Packages.malduck
-- python39Packages.yara-python
-- shunit2
-- spyre
-- stacs
-- volatility3
-- yadm
-- yara
+Fixes #169193
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170501
+base-commit: 1651000b711dc154316cbe94f613b8f79738a4bb
