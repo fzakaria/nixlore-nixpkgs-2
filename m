@@ -1,17 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buho: Add missing dependencies
-Date: Tue, 26 Apr 2022 00:07:52 +0000
-Message-ID: <170251.c1109156887@nixpkgs.nixlore.dev>
-In-Reply-To: <170251@nixpkgs.nixlore.dev>
-References: <170251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fenics: use normal pytest
+Date: Tue, 26 Apr 2022 00:07:53 +0000
+Message-ID: <170266.c1109156895@nixpkgs.nixlore.dev>
+In-Reply-To: <170266@nixpkgs.nixlore.dev>
+References: <170266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170251#issuecomment-1109156887
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170266#issuecomment-1109156895
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How is ofborg not complaining about this?
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-That's what I was wondering too: https://github.com/NixOS/nixpkgs/pull/153838#issuecomment-1107934589
+Result of `nixpkgs-review pr 170266` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python310Packages.fenics
+- python39Packages.fenics
