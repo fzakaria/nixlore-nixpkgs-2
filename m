@@ -1,43 +1,66 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Pantheon 7 updates 2022-04-25
-Date: Tue, 26 Apr 2022 02:36:21 +0000
-Message-ID: <170360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pantheon.elementary-gtk-theme: 6.1.1 -> 7.0.0
+Date: Tue, 26 Apr 2022 02:36:22 +0000
+Message-ID: <170360.patch.95d3cc901507@nixpkgs.nixlore.dev>
+In-Reply-To: <170360@nixpkgs.nixlore.dev>
+References: <170360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170360/commits/95d3cc901507ee4ff82a8ff8a792e586aa862d4d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#170361
-
-This fixes the weird `pantheon.epiphany` headerbar padding.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170360
-base-commit: d9e593ed5889f3906dc72811c45bf684be8865cf
+ .../artwork/elementary-gtk-theme/default.nix    | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
+index 558c61d986ad..82b44038ab29 100644
+--- a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
++++ b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
+@@ -1,31 +1,38 @@
+ { lib
+-, stdenv
++, stdenvNoCC
+ , fetchFromGitHub
+ , nix-update-script
++, gettext
+ , meson
+ , ninja
+-, gettext
++, python3
+ , sassc
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenvNoCC.mkDerivation rec {
+   pname = "elementary-gtk-theme";
+-  version = "6.1.1";
++  version = "7.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "stylesheet";
+     rev = version;
+-    sha256 = "sha256-gciBn5MQ5Cu+dROL5kCt2GCbNA7W4HOWXyjMBd4OP+8=";
++    sha256 = "sha256-ZnQ54ktH0/ZyFH6c180YzbkK/TyIDziiwAXi/zqHpe4=";
+   };
+ 
+   nativeBuildInputs = [
+     gettext
+     meson
+     ninja
++    python3
+     sassc
+   ];
+ 
++  postPatch = ''
++    chmod +x meson/install-to-dir.py
++    patchShebangs meson/install-to-dir.py
++  '';
++
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = "pantheon.${pname}";
