@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [21.11] Can't Compose Email in Evolution (WebKitGtk issue)
-Date: Tue, 26 Apr 2022 11:14:50 +0000
-Message-ID: <168645.c1109667949@nixpkgs.nixlore.dev>
-In-Reply-To: <168645@nixpkgs.nixlore.dev>
-References: <168645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Prometheus: 2.30.3 -> 2.35.0
+Date: Tue, 26 Apr 2022 12:32:35 +0000
+Message-ID: <168706.c1109739228@nixpkgs.nixlore.dev>
+In-Reply-To: <168706@nixpkgs.nixlore.dev>
+References: <168706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168645#issuecomment-1109667949
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168706#issuecomment-1109739228
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-42.1 disables the HW acceleration https://gitlab.gnome.org/GNOME/evolution/-/commit/eb62ccaa28bbbca7668913ce7d8056a6d75f9b05
+please use `prometheus` (the attribute name) as the commit msg, then ofborg will build the package and tests
