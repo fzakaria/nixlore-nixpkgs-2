@@ -1,41 +1,37 @@
 From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: godot-export-templates: missing templates for targets other than Linux
-Date: Tue, 26 Apr 2022 19:36:48 +0000
-Message-ID: <170469@nixpkgs.nixlore.dev>
+Subject: godot-export-templates: Linux exports are huge
+Date: Tue, 26 Apr 2022 19:37:04 +0000
+Message-ID: <170470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170470
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the issue
+### Describe the bug
 
-`pkgs.godot-export-templates` only has contains a template for Linux/X11
-x86_64, whereas the pre-built binary archive on the official website has
-templates for:
-
-- Android
-- iPhone
-- Linux/X11 (i386, x86_64)
-- OS X
-- WebAssembly
-- Windows UWP (ARM, x86, x64)
-- Windows (32, 64bits)
+The nixpkgs Godot export template for Linux is huge (about 500MB) and causes
+all game exports to be at least as heavy.
 
 ### Expected behavior
 
-We should have those export templates as well?
+The export template and exported games should have the reasonable base size
+below 50MB, like when generated with the pre-compiled binary templates
+downloaded directly from the Godot website.
 
 ### Additional context
 
-Some of the missing templates (WebAssembly) can probably be cross-built with
-little modifications. Other platforms might be more tricky.
+Stripping the export templates may help, as suggested in the upstream
+documentation:
+https://docs.godotengine.org/en/stable/development/compiling/optimizing_for_size.html
+
+Not sure of why it's not done automatically.
 
 ### Notify maintainers
 
 CC: @Twey @jojosch
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/170469
+GitHub: https://github.com/NixOS/nixpkgs/issues/170470
