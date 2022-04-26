@@ -1,39 +1,50 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agedu: 20200705 -> 20211129
-Date: Tue, 26 Apr 2022 20:39:55 +0000
-Message-ID: <170492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agedu: 20200705 -> 20211129
+Date: Tue, 26 Apr 2022 20:39:56 +0000
+Message-ID: <170492.patch.78e6f2b25a76@nixpkgs.nixlore.dev>
+In-Reply-To: <170492@nixpkgs.nixlore.dev>
+References: <170492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170492/commits/78e6f2b25a766abd1639099bb136d75dc45632b8
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170492
-base-commit: 1651000b711dc154316cbe94f613b8f79738a4bb
+ pkgs/tools/misc/agedu/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/agedu/default.nix b/pkgs/tools/misc/agedu/default.nix
+index 9c4b5c00a665..deee88a7303f 100644
+--- a/pkgs/tools/misc/agedu/default.nix
++++ b/pkgs/tools/misc/agedu/default.nix
+@@ -1,7 +1,11 @@
+-{lib, stdenv, fetchgit, autoreconfHook, halibut}:
++{ lib, stdenv
++, fetchgit
++, cmake
++, halibut
++}:
+ let
+-  date = "20200705";
+-  rev = "2a7d4a2";
++  date = "20211129";
++  rev = "8cd63c5";
+ in
+ stdenv.mkDerivation {
+   pname = "agedu";
+@@ -11,10 +15,10 @@ stdenv.mkDerivation {
+   src = fetchgit {
+     url = "https://git.tartarus.org/simon/agedu.git";
+     inherit rev;
+-    sha256 = "gRNscl/vhBoZaHFCs9JjDBHDRoEpILJLtiI4YV+K/b4=";
++    hash = "sha256-5wqpL7wrFwIf6lxVte+GXLsXYY0/36EIAUepVNDCnSE=";
+   };
+ 
+-  nativeBuildInputs = [autoreconfHook halibut];
++  nativeBuildInputs = [ cmake halibut ];
+ 
+   meta = with lib; {
+     description = "A Unix utility for tracking down wasted disk space";
