@@ -1,66 +1,62 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pantheon.elementary-gtk-theme: 6.1.1 -> 7.0.0
-Date: Tue, 26 Apr 2022 02:36:22 +0000
-Message-ID: <170360.patch.95d3cc901507@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pantheon.elementary-icon-theme: 6.1.0 -> 7.0.0
+Date: Tue, 26 Apr 2022 02:36:23 +0000
+Message-ID: <170360.patch.a992999c734f@nixpkgs.nixlore.dev>
 In-Reply-To: <170360@nixpkgs.nixlore.dev>
 References: <170360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170360/commits/95d3cc901507ee4ff82a8ff8a792e586aa862d4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170360/commits/a992999c734ffaa899168134529bf79a4a619788
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../artwork/elementary-gtk-theme/default.nix    | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../artwork/elementary-icon-theme/default.nix        | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-index 558c61d986ad..82b44038ab29 100644
---- a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-+++ b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-@@ -1,31 +1,38 @@
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+index 046f1fbdc979..7be3b6d44c15 100644
+--- a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
++++ b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+@@ -1,5 +1,5 @@
  { lib
 -, stdenv
 +, stdenvNoCC
  , fetchFromGitHub
  , nix-update-script
-+, gettext
  , meson
+@@ -7,19 +7,19 @@
  , ninja
--, gettext
-+, python3
- , sassc
+ , hicolor-icon-theme
+ , gtk3
+-, xorg
++, xcursorgen
+ , librsvg
  }:
  
 -stdenv.mkDerivation rec {
 +stdenvNoCC.mkDerivation rec {
-   pname = "elementary-gtk-theme";
--  version = "6.1.1";
+   pname = "elementary-icon-theme";
+-  version = "6.1.0";
 +  version = "7.0.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "stylesheet";
+     repo = "icons";
      rev = version;
--    sha256 = "sha256-gciBn5MQ5Cu+dROL5kCt2GCbNA7W4HOWXyjMBd4OP+8=";
-+    sha256 = "sha256-ZnQ54ktH0/ZyFH6c180YzbkK/TyIDziiwAXi/zqHpe4=";
+-    sha256 = "sha256-WR4HV0nJKj0WeSFHXLK64O0LhX8myAJE4w0aztyhPn4=";
++    sha256 = "sha256-tyhKhZPoZ8xVy1KVUWd8BK2meTT3Z6qM787spjE+NL8=";
    };
  
    nativeBuildInputs = [
-     gettext
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
      meson
      ninja
-+    python3
-     sassc
+     python3
+-    xorg.xcursorgen
++    xcursorgen
    ];
  
-+  postPatch = ''
-+    chmod +x meson/install-to-dir.py
-+    patchShebangs meson/install-to-dir.py
-+  '';
-+
-   passthru = {
-     updateScript = nix-update-script {
-       attrPath = "pantheon.${pname}";
+   propagatedBuildInputs = [
