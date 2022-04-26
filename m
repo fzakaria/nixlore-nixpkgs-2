@@ -1,19 +1,21 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 3.1.0 -> 3.2.1
-Date: Tue, 26 Apr 2022 18:15:55 +0000
-Message-ID: <170292.r953819513@nixpkgs.nixlore.dev>
-In-Reply-To: <170292@nixpkgs.nixlore.dev>
-References: <170292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtpms: 0.9.3 -> 0.9.4
+Date: Tue, 26 Apr 2022 18:21:35 +0000
+Message-ID: <170451.c1110113116@nixpkgs.nixlore.dev>
+In-Reply-To: <170451@nixpkgs.nixlore.dev>
+References: <170451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170292#pullrequestreview-953819513
-X-GitHub-Login: clkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170451#issuecomment-1110113116
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Copying @baloo as maintainer.
 
-LGTM and builds fine on x86-64.
-
-Reviewed-by: clkamp <clkamp@users.noreply.github.com>
+`nixpkgs-review` works for darwin here when rebasing this branch on top of #170454:
+```
+18 packages built:
+acme-sh cvsq gitolite hyprspace iodine libtpms nettools openconnect openconnect_openssl openconnect_unstable swtpm testssl unixtools.arp unixtools.ifconfig unixtools.netstat unixtools.ping unixtools.route vpnc-scripts
+```
