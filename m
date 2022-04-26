@@ -1,60 +1,21 @@
-From: "ajs124" <git@ajs124.de>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] namecoin: qt4 -> qt5
-Date: Tue, 26 Apr 2022 22:16:14 +0000
-Message-ID: <170522.patch.5f9deb1964b7@nixpkgs.nixlore.dev>
-In-Reply-To: <170522@nixpkgs.nixlore.dev>
-References: <170522@nixpkgs.nixlore.dev>
+Subject: Re: Clean up hardware-configuration.nix
+Date: Tue, 26 Apr 2022 22:16:29 +0000
+Message-ID: <170481.c1110304098@nixpkgs.nixlore.dev>
+In-Reply-To: <170481@nixpkgs.nixlore.dev>
+References: <170481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170522/commits/5f9deb1964b7afd4ab83c13b876ac29a094fcc7b
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170481#issuecomment-1110304098
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/namecoin/default.nix | 9 +++++++--
- pkgs/top-level/all-packages.nix                    | 2 +-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+The main issue I see with the way `hardware-configuration.nix` is that by default, it will include unfree packages in `boot.extraModulePackages`. This means that there could be a case where some user is trying to install NixOS using only free packages and either has to:
+* Enable unfree packages
+* Allow the specific unfree packages in `hardware-configuration.nix`
+* Disregard the warning at the top of `hardware-configuration.nix` and remove the unfree packages
+* Force override `boot.extraModulePackages` in `configuration.nix` without the unfree packages
 
-diff --git a/pkgs/applications/blockchains/namecoin/default.nix b/pkgs/applications/blockchains/namecoin/default.nix
-index d85542db5b6b..8871ccb9f96b 100644
---- a/pkgs/applications/blockchains/namecoin/default.nix
-+++ b/pkgs/applications/blockchains/namecoin/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv, fetchFromGitHub, openssl, boost, libevent, autoreconfHook, db4, miniupnpc, eject, pkg-config, qt4, protobuf, qrencode, hexdump
-+{ lib, stdenv, fetchFromGitHub, openssl, boost, libevent, autoreconfHook, db4, miniupnpc, eject, pkg-config, protobuf, qrencode, hexdump
-+, qtbase, qttools, wrapQtAppsHook
- , withGui }:
- 
- with lib;
-@@ -27,11 +28,15 @@ stdenv.mkDerivation rec {
-     miniupnpc
-     eject
-   ] ++ optionals withGui [
--    qt4
-+    wrapQtAppsHook
-+    qtbase
-+    qttools
-     protobuf
-     qrencode
-   ];
- 
-+  LRELEASE = "${qttools}/bin/lrelease";
-+
-   enableParallelBuilding = true;
- 
-   configureFlags = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db85ec622476..15a89013837a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31055,7 +31055,7 @@ with pkgs;
-     boost = boost172;
-   };
- 
--  namecoin  = callPackage ../applications/blockchains/namecoin { withGui = true; };
-+  namecoin  = libsForQt5.callPackage ../applications/blockchains/namecoin { withGui = true; };
-   namecoind = callPackage ../applications/blockchains/namecoin { withGui = false; };
- 
-   nbxplorer = callPackage ../applications/blockchains/nbxplorer { };
+Since by default, unfree packages are not enabled on NixOS, it doesn't really make sense that unfree packages show up in `hardware-configuration.nix` without any form of user acknowledgment beforehand
