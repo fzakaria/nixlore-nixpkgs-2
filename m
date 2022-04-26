@@ -1,15 +1,15 @@
-From: "icyphox" <icyphox@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.coq_nvim needs aditional handling
-Date: Tue, 26 Apr 2022 09:41:47 +0000
-Message-ID: <168928.c1109581739@nixpkgs.nixlore.dev>
-In-Reply-To: <168928@nixpkgs.nixlore.dev>
-References: <168928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `lib.types.submoduleWith`: Avoid `_key` collisions after `extendModules` (issue #168767)
+Date: Tue, 26 Apr 2022 11:01:28 +0000
+Message-ID: <168778.merged.1650970888@nixpkgs.nixlore.dev>
+In-Reply-To: <168778@nixpkgs.nixlore.dev>
+References: <168778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168928#issuecomment-1109581739
-X-GitHub-Login: icyphox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168778
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, setting the `g.coq_settings.xdg` option to `true` solves this problem (it doesn't try to install deps to the nix store).
+Merged into master as 27a62a9c603d0d832141682cb4f34964d7b48ebb.
