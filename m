@@ -1,15 +1,18 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Noto-fonts: switch to variable fonts
-Date: Tue, 26 Apr 2022 01:51:32 +0000
-Message-ID: <166953.c1109214146@nixpkgs.nixlore.dev>
-In-Reply-To: <166953@nixpkgs.nixlore.dev>
-References: <166953@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 112: stripe-cli-1.7.4: 1 advisory [7.0]
+Date: Tue, 26 Apr 2022 11:38:08 +0000
+Message-ID: <166694.c1109689014@nixpkgs.nixlore.dev>
+In-Reply-To: <166694@nixpkgs.nixlore.dev>
+References: <166694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166953#issuecomment-1109214146
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166694#issuecomment-1109689014
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR is up, #170355
+> A vulnerability in Stripe CLI exists on Windows
+> MacOS and Linux are unaffected.
+
+I think we can close this
