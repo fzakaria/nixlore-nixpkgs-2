@@ -1,52 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.aiohttp-apispec: 3.0.0b1 -> 3.0.0b2
+Subject: [PATCH 0/1] lxd: fix nixos tests on aarch64
 Date: Tue, 26 Apr 2022 21:23:17 +0000
-Message-ID: <170506.patch.8c736783979c@nixpkgs.nixlore.dev>
-In-Reply-To: <170506@nixpkgs.nixlore.dev>
-References: <170506@nixpkgs.nixlore.dev>
+Message-ID: <170507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170506/commits/8c736783979cbbbaa54b1e5b829355940445acd1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170507
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiohttp-apispec/default.nix           | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/aiohttp-apispec/default.nix b/pkgs/development/python-modules/aiohttp-apispec/default.nix
-index ffd8e698c58e..df8c1fffdb91 100644
---- a/pkgs/development/python-modules/aiohttp-apispec/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-apispec/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiohttp-apispec";
--  version = "3.0.0b1";
-+  version = "3.0.0b2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "maximdanilchenko";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-LGdi5ZhJ1G0GxUJVBZnwW3Q+x3Yo9FRV9b6REPlq7As=";
-+    hash = "sha256-C+/M25oCLTNGGEUj2EyXn3UjcvPvDYFmmUW8IOoF1uU=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -40,11 +40,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "jinja2<3.0" "jinja2"
--  '';
--
-   pythonImportsCheck = [
-     "aiohttp_apispec"
-   ];
+On aarch64, use an aarch64 alpine rootfs image, and tweak
+the lxd metadata package.
+
+Tested on a RPi3 B+ with a 2g swapfile. On that system the test
+still sometimes fails, but I suspect this is because it is really
+just not powerful enough for this task.
+
+Fixes #170395
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170507
+base-commit: 2975ad119528863d4bdb28bc160c9072e39b1c02
