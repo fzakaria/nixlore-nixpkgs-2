@@ -1,25 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Simplify negated uses of versionAtLeast, versionOlder
-Date: Tue, 26 Apr 2022 05:46:08 +0000
-Message-ID: <170320.rc858295823@nixpkgs.nixlore.dev>
-In-Reply-To: <170320.rc858024271@nixpkgs.nixlore.dev>
-References: <170320@nixpkgs.nixlore.dev> <170320.rc858024271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Vulkan: 1.2.198.0 -> 1.3.211.0
+Date: Tue, 26 Apr 2022 05:48:02 +0000
+Message-ID: <170366.rc858297671@nixpkgs.nixlore.dev>
+In-Reply-To: <170366.rc858256558@nixpkgs.nixlore.dev>
+References: <170366@nixpkgs.nixlore.dev> <170366.rc858256558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170320#discussion_r858295823
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170366#discussion_r858297671
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-> @@ -56,8 +56,8 @@ let
->      args.version;
->    version = fetched.version;
->    coq-version = args.coq-version or (if version != "dev" then versions.majorMinor version else "dev");
-> -  versionAtLeast = v: (coq-version == "dev") || (lib.versionAtLeast coq-version v);
-> -  ideFlags = optionalString (buildIde && !versionAtLeast "8.10")
-> +  coqAtLeast = v: coq-version == "dev" || versionAtLeast coq-version v;
-> +  ideFlags = optionalString (buildIde && !coqAtLeast "8.10")
+> diff --git a/pkgs/tools/graphics/vulkan-extension-layer/default.nix b/pkgs/tools/graphics/vulkan-extension-layer/default.nix
+> @@ -2,14 +2,14 @@
+> [...]
+>  
+>    src = (assert version == vulkan-headers.version;
+>      fetchFromGitHub {
+>        owner = "KhronosGroup";
+>        repo = "Vulkan-ExtensionLayer";
+>        rev = "sdk-${version}";
+> -      sha256 = "sha256-g674rw8lXyP1WUoJmbRRL7s+1Yxs00sR04+hTQ3l3dE=";
+> +      sha256 = "sha256-g674ra8lXyP1WUoJmbRRL7s+1Yxs00sR04+hTQ3l3dE=";
 
-Makes sense.
+I assume it was 'invalidate the hash by replacing a character with `a`' but without replacing it with the correct hash (`sha256-ixCfHnp6YAOuR4NMTGjhhqkfm0H7ZcO/8xKFJqw16YE=`)
