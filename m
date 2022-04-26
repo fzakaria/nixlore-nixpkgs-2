@@ -1,15 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.network_cmds: switch openssl to libressl
-Date: Tue, 26 Apr 2022 19:20:14 +0000
-Message-ID: <170454.c1110162283@nixpkgs.nixlore.dev>
-In-Reply-To: <170454@nixpkgs.nixlore.dev>
-References: <170454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Noise repellent : 0.1.5 -> 0.2.1
+Date: Tue, 26 Apr 2022 19:29:04 +0000
+Message-ID: <170316.rc859072338@nixpkgs.nixlore.dev>
+In-Reply-To: <170316.rc858111286@nixpkgs.nixlore.dev>
+References: <170316@nixpkgs.nixlore.dev> <170316.rc858111286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170454#issuecomment-1110162283
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170316#discussion_r859072338
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A lot of those look related to SANE. I don’t know if the derivations are individually marked broken, but `sane-backends` doesn’t build currently on Darwin, so they wouldn’t build regardless. I’ve opened PR #169510 to fix that.
+> diff --git a/pkgs/development/libraries/audio/libspecbleach/default.nix b/pkgs/development/libraries/audio/libspecbleach/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "C library for audio noise reduction";
+> +    homepage    = "https://github.com/lucianodato/libspecbleach";
+> +    license     = licenses.lgpl2;
+> +    maintainers = [ maintainers.magnetophon ];
+> +    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "i686-darwin"  ];
+
+Seems it does: https://github.com/lucianodato/noise-repellent/commit/508fc294fb79d51779339452fd579a48059cde9b.
