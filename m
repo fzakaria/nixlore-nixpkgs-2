@@ -1,51 +1,72 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] raspberrypiWirelessFirmware: fix install
-Date: Tue, 26 Apr 2022 22:30:50 +0000
-Message-ID: <170528.patch.aca45f8c678d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] ubootRaspberryCM4_64bit: merge with ubootRaspberryPi4_64bit
+Date: Tue, 26 Apr 2022 22:30:51 +0000
+Message-ID: <170528.patch.b30105b7c28b@nixpkgs.nixlore.dev>
 In-Reply-To: <170528@nixpkgs.nixlore.dev>
 References: <170528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170528/commits/aca45f8c678deaa35dc407586e91d302d36dc74d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170528/commits/b30105b7c28b6510980101e8266b2268b1e2313f
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../firmware/raspberrypi-wireless/default.nix   | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ nixos/modules/installer/sd-card/sd-image-aarch64.nix | 5 +----
+ pkgs/misc/uboot/default.nix                          | 6 ------
+ pkgs/top-level/all-packages.nix                      | 1 -
+ 3 files changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-index 72ae31c4b2dc..c9192744a46a 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-@@ -32,20 +32,19 @@ stdenv.mkDerivation {
-     mkdir -p "$out/lib/firmware/brcm"
+diff --git a/nixos/modules/installer/sd-card/sd-image-aarch64.nix b/nixos/modules/installer/sd-card/sd-image-aarch64.nix
+index 1aca8c7e8ecf..7825a47814c3 100644
+--- a/nixos/modules/installer/sd-card/sd-image-aarch64.nix
++++ b/nixos/modules/installer/sd-card/sd-image-aarch64.nix
+@@ -40,7 +40,7 @@
+         arm_boost=1
  
-     # Wifi firmware
--    shopt -s extglob
--    for filename in firmware-nonfree/brcm/brcmfmac434??{,s}-sdio.*; do
--      cp "$filename" "$out/lib/firmware/brcm"
--    done
-+    cp -rv "$NIX_BUILD_TOP/firmware-nonfree/debian/config/brcm80211/." "$out/lib/firmware/"
- 
-     # Bluetooth firmware
--    cp bluez-firmware/broadcom/*.hcd "$out/lib/firmware/brcm"
-+    cp -rv "$NIX_BUILD_TOP/bluez-firmware/broadcom/." "$out/lib/firmware/brcm"
-+
-+    # CM4 symlink must be added since it's missing from upstream
-+    pushd $out/lib/firmware/brcm &>/dev/null
-+    ln -s "./brcmfmac43455-sdio.txt" "$out/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,4-compute-module.txt"
-+    popd &>/dev/null
-+
-     runHook postInstall
-   '';
- 
--  outputHashMode = "recursive";
--  outputHashAlgo = "sha256";
--  outputHash = "sha256-Fw8EC1jzszWg9rNH01oaOIHnSYDuF6ov6ulmIAPuNz4=";
+         [cm4]
+-        kernel=u-boot-rpi-cm4.bin
++        kernel=u-boot-rpi4.bin
+         enable_gic=1
+         armstub=armstub8-gic.bin
+         disable_overscan=1
+@@ -76,9 +76,6 @@
+         cp ${pkgs.ubootRaspberryPi4_64bit}/u-boot.bin firmware/u-boot-rpi4.bin
+         cp ${pkgs.raspberrypi-armstubs}/armstub8-gic.bin firmware/armstub8-gic.bin
+         cp ${pkgs.raspberrypifw}/share/raspberrypi/boot/bcm2711-rpi-4-b.dtb firmware/
 -
-   meta = with lib; {
-     description = "Firmware for builtin Wifi/Bluetooth devices in the Raspberry Pi 3+ and Zero W";
-     homepage = "https://github.com/RPi-Distro/firmware-nonfree";
+-        # Add cm4 specific files
+-        cp ${pkgs.ubootRaspberryPiCM4_64bit}/u-boot.bin firmware/u-boot-rpi-cm4.bin
+         cp ${pkgs.raspberrypifw}/share/raspberrypi/boot/bcm2711-rpi-cm4.dtb firmware/
+       '';
+     populateRootCommands = ''
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index d231dcef8979..92b03e7d863b 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -412,12 +412,6 @@ in {
+     defconfig = "rpi_4_defconfig";
+     extraMeta.platforms = ["aarch64-linux"];
+     filesToInstall = ["u-boot.bin"];
+-  };
+-
+-  ubootRaspberryPiCM4_64bit = buildUBoot {
+-    defconfig = "rpi_4_defconfig";
+-    extraMeta.platforms = ["aarch64-linux"];
+-    filesToInstall = ["u-boot.bin"];
+     extraConfig = ''
+       CONFIG_CMD_NVME=y
+       CONFIG_NVME=y
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 51539924db14..3706cc3dc3fb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23775,7 +23775,6 @@ with pkgs;
+     ubootRaspberryPi3_64bit
+     ubootRaspberryPi4_32bit
+     ubootRaspberryPi4_64bit
+-    ubootRaspberryPiCM4_64bit
+     ubootRaspberryPiZero
+     ubootRock64
+     ubootRockPi4
