@@ -1,27 +1,19 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/vmware-host: init at 16.2.3
-Date: Tue, 26 Apr 2022 14:36:32 +0000
-Message-ID: <169966.rc858794583@nixpkgs.nixlore.dev>
-In-Reply-To: <169966.rc856979221@nixpkgs.nixlore.dev>
-References: <169966@nixpkgs.nixlore.dev> <169966.rc856979221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assaultcube: 1.2.0.2 -> 1.3.0.2
+Date: Tue, 26 Apr 2022 14:38:53 +0000
+Message-ID: <169975.c1109879953@nixpkgs.nixlore.dev>
+In-Reply-To: <169975@nixpkgs.nixlore.dev>
+References: <169975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169966#discussion_r858794583
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169975#issuecomment-1109879953
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/vmware-host.nix b/nixos/modules/virtualisation/vmware-host.nix
-> @@ -0,0 +1,191 @@
-> [...]
-> +    environment.etc."vmware/config".text = ''
-> +    ${builtins.readFile "${cfg.package}/etc/vmware/config"}
-> +    ${cfg.extraConfig}
-> +    '';
-> +
-> +    environment.etc."vmware/bootstrap".source = "${cfg.package}/etc/vmware/bootstrap";
-> +    environment.etc."vmware/icu".source = "${cfg.package}/etc/vmware/icu";
-> +    environment.etc."vmware-installer".source = "${cfg.package}/etc/vmware-installer";
+Result of `nixpkgs-review pr 169975` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That makes sense. I was just running it from `nixpkgs-review`, so I haven't set the modules to check the thing. I might be able to test it later today.
+  1 package built:
+
+- assaultcube
