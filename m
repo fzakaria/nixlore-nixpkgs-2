@@ -1,77 +1,39 @@
-From: "Matt Votava" <mvnetbiz@gmail.com>
+From: "armeenm" <armeenm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-secrets: 6.1 -> 6.4
-Date: Tue, 26 Apr 2022 20:12:48 +0000
-Message-ID: <170479.patch.770ef9e27fd6@nixpkgs.nixlore.dev>
-In-Reply-To: <170479@nixpkgs.nixlore.dev>
-References: <170479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _389-ds-base: 2.0.7 -> 2.1.1
+Date: Tue, 26 Apr 2022 20:13:57 +0000
+Message-ID: <170480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170479/commits/770ef9e27fd61f96273a352a268f2263e13ef2af
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170480
+X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gnome-secrets/default.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/gnome-secrets/default.nix b/pkgs/applications/misc/gnome-secrets/default.nix
-index 00e55b9e7a8b..f937b1230266 100644
---- a/pkgs/applications/misc/gnome-secrets/default.nix
-+++ b/pkgs/applications/misc/gnome-secrets/default.nix
-@@ -5,7 +5,6 @@
- , gettext
- , fetchFromGitLab
- , python3Packages
--, libpwquality
- , wrapGAppsHook4
- , gtk4
- , glib
-@@ -17,7 +16,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gnome-secrets";
--  version = "6.1";
-+  version = "6.4";
-   format = "other";
-   strictDeps = false; # https://github.com/NixOS/nixpkgs/issues/56943
- 
-@@ -26,7 +25,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "World";
-     repo = "secrets";
-     rev = version;
--    sha256 = "sha256-TBGNiiR0GW8s/Efi4/Qqvwd87Ir0gCLGPfBmmqqSwQ8=";
-+    sha256 = "sha256-qO2DJ/Eb9+G1R3un2+n9Tf6oxpGrEuH3SBrajQ9tCPU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -45,6 +44,7 @@ python3Packages.buildPythonApplication rec {
-     glib
-     gdk-pixbuf
-     libadwaita
-+    python3Packages.libpwquality.dev # Use python-enabled libpwquality
-   ];
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -52,14 +52,9 @@ python3Packages.buildPythonApplication rec {
-     construct
-     pykeepass
-     pyotp
--  ] ++ [
--    libpwquality # using the python bindings
-+    libpwquality
-   ];
- 
--  postPatch = ''
--    substituteInPlace meson_post_install.py --replace "gtk-update-icon-cache" "gtk4-update-icon-cache";
--  '';
--
-   # Prevent double wrapping, let the Python wrapper use the args in preFixup.
-   dontWrapGApps = true;
- 
-@@ -76,4 +71,3 @@ python3Packages.buildPythonApplication rec {
-     maintainers = with maintainers; [ mvnetbiz ];
-   };
- }
--
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170480
+base-commit: 69d1acda00eddcfe51292f69ffea231925c5f66e
