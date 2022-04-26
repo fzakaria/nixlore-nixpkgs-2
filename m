@@ -1,17 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] cc-wrapper, clang-tools: move libcxx before cflags
-Date: Tue, 26 Apr 2022 16:30:09 +0000
-Message-ID: <169962.c1110004765@nixpkgs.nixlore.dev>
-In-Reply-To: <169962@nixpkgs.nixlore.dev>
-References: <169962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk: 11.0.12+7 -> 11.0.15.+10, 17.0.1+12 -> 17.0.3.+7
+Date: Tue, 26 Apr 2022 17:40:30 +0000
+Message-ID: <169581.merged.1650994830@nixpkgs.nixlore.dev>
+In-Reply-To: <169581@nixpkgs.nixlore.dev>
+References: <169581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962#issuecomment-1110004765
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169581
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll need some time to set up an x86_64 Linux box to try to reproduce the build failure in libuv.
-
-I set one up and couldn't reproduce the libuv build (which is actually a test) failure. I triggered a couple new builds, and they went away, so it looks flaky. I think this is ready for review, unless the hanging Darwin tests could somehow be triggered to further verify this.
+Merged into master as 1f11d01f8a3a055b05779e8d5cc03d06821f4797.
