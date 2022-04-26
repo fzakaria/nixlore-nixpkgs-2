@@ -1,15 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "serge-belov" <serge-belov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.3.5.1 -> 0.4.0
-Date: Tue, 26 Apr 2022 01:37:36 +0000
-Message-ID: <170311.merged.1650937056@nixpkgs.nixlore.dev>
-In-Reply-To: <170311@nixpkgs.nixlore.dev>
-References: <170311@nixpkgs.nixlore.dev>
+Subject: Add SIL Abyssinica font
+Date: Tue, 26 Apr 2022 01:38:28 +0000
+Message-ID: <170353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170311
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170353
+X-GitHub-Login: serge-belov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8bea2b48938db0342359d421ebe67b6fc08869d.
+**Project description**
+
+It'a a Unicode font for Ethiopian and Erythrean scripts.
+
+**Metadata**
+
+* homepage URL: http://scripts.sil.org/AbyssinicaSIL
+* source URL: http://archive.ubuntu.com/ubuntu/pool/main/f/fonts-sil-abyssinica/fonts-sil-abyssinica_1.500.orig.tar.xz
+* license: ofl
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170353
