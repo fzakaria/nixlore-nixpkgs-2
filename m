@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Tue, 26 Apr 2022 12:24:55 +0000
-Message-ID: <165484.rc858649623@nixpkgs.nixlore.dev>
+Date: Tue, 26 Apr 2022 13:16:46 +0000
+Message-ID: <165484.rc858701432@nixpkgs.nixlore.dev>
 In-Reply-To: <165484.rc857631574@nixpkgs.nixlore.dev>
 References: <165484@nixpkgs.nixlore.dev> <165484.rc857631574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r858649623
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r858701432
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    return derivation
 
-Yes, the script is very over engineered and as soon as it breaks the next person will most likely just remove it.
+@SuperSandro2000 I adhered to your suggestions, pls do check if is ok now.
