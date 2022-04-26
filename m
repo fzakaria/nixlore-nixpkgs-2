@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.7.1_=E2=86=92_2.8.0?=
-Date: Tue, 26 Apr 2022 00:03:14 +0000
-Message-ID: <168727.merged.1650931394@nixpkgs.nixlore.dev>
-In-Reply-To: <168727@nixpkgs.nixlore.dev>
-References: <168727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages.nix: add stdenvBootstrapTools to top-level.nix
+Date: Tue, 26 Apr 2022 06:05:05 +0000
+Message-ID: <168650.c1109381005@nixpkgs.nixlore.dev>
+In-Reply-To: <168650@nixpkgs.nixlore.dev>
+References: <168650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168727
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168650#issuecomment-1109381005
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ad21f0c7f107bde23aac399a0706361fbdc1d4c.
+Additional commit [3ecf7ee](https://github.com/NixOS/nixpkgs/commit/3ecf7eeefe2ad22d8bed2fa403b01e45db343af2) fixes an embarrassing oversight.
+
+The force-push following this commit will collapse the PR to a single commit (no other changes).
