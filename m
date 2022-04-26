@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pandoc build dependency, Data.Digest.Pure.SHA, is broken on i686-linux
-Date: Mon, 25 Apr 2022 12:29:24 +0000
-Message-ID: <136802.c1108508651@nixpkgs.nixlore.dev>
-In-Reply-To: <136802@nixpkgs.nixlore.dev>
-References: <136802@nixpkgs.nixlore.dev>
+Subject: Re: Add a way to get the main program of a derivation.
+Date: Tue, 26 Apr 2022 18:42:23 +0000
+Message-ID: <137032.closed.1650998543@nixpkgs.nixlore.dev>
+In-Reply-To: <137032@nixpkgs.nixlore.dev>
+References: <137032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136802#issuecomment-1108508651
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137032
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
