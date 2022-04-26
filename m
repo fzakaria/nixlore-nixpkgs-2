@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "brhoades" <brhoades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] go1.16: remove
-Date: Tue, 26 Apr 2022 12:12:11 +0000
-Message-ID: <168480.c1109718480@nixpkgs.nixlore.dev>
-In-Reply-To: <168480@nixpkgs.nixlore.dev>
-References: <168480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngrok: 2.3.40 -> 3.0.4
+Date: Tue, 26 Apr 2022 15:06:35 +0000
+Message-ID: <168505.c1109913556@nixpkgs.nixlore.dev>
+In-Reply-To: <168505@nixpkgs.nixlore.dev>
+References: <168505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480#issuecomment-1109718480
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168505#issuecomment-1109913556
+X-GitHub-Login: brhoades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/ipfs/go-ipfs/pull/8815 for why the currently existing migrations probably won't be updated to support a newer Go version. This means, we either need to keep Go 1.16 or remove the incompatible migrations. In the second case I could write a stub to replace them, which prints some text, explaining the situation.
+@bobvanderlinden let me know if there's anything I can do to make this easier to review. Thanks!
