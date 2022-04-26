@@ -1,19 +1,26 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mavproxy: 1.8.48 -> 1.8.49
-Date: Tue, 26 Apr 2022 23:23:03 +0000
-Message-ID: <169916.r954121433@nixpkgs.nixlore.dev>
-In-Reply-To: <169916@nixpkgs.nixlore.dev>
-References: <169916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-pkcs11: 1.7.0 -> 1.8.0
+Date: Tue, 26 Apr 2022 23:25:01 +0000
+Message-ID: <169615.r954125274@nixpkgs.nixlore.dev>
+In-Reply-To: <169615@nixpkgs.nixlore.dev>
+References: <169615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169916#pullrequestreview-954121433
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169615#pullrequestreview-954125274
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested `MAVExplorer.py`.
+LGTM
 
-Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
+```
+https://github.com/NixOS/nixpkgs/pull/169615
+
+1 package built:
+tpm2-pkcs11
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
