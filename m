@@ -1,15 +1,22 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensmtpd: support cross compile
-Date: Tue, 26 Apr 2022 17:47:52 +0000
-Message-ID: <170379.merged.1650995272@nixpkgs.nixlore.dev>
-In-Reply-To: <170379@nixpkgs.nixlore.dev>
-References: <170379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mwdblib: 4.1.0 -> 4.2.1
+Date: Tue, 26 Apr 2022 17:49:53 +0000
+Message-ID: <170453.c1110083866@nixpkgs.nixlore.dev>
+In-Reply-To: <170453@nixpkgs.nixlore.dev>
+References: <170453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170379
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170453#issuecomment-1110083866
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fbd921649561a3f811c8750b6b19cd6ce5cecc6.
+Result of `nixpkgs-review pr 170453` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.karton-mwdb-reporter
+- python310Packages.mwdblib
+- python39Packages.karton-mwdb-reporter
+- python39Packages.mwdblib
