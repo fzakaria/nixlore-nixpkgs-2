@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] setuptoolsDepsVersionHook: init
-Date: Tue, 26 Apr 2022 22:16:39 +0000
-Message-ID: <170346.rc859189915@nixpkgs.nixlore.dev>
+Date: Tue, 26 Apr 2022 22:17:22 +0000
+Message-ID: <170346.rc859190305@nixpkgs.nixlore.dev>
 In-Reply-To: <170346.rc858116097@nixpkgs.nixlore.dev>
 References: <170346@nixpkgs.nixlore.dev> <170346.rc858116097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170346#discussion_r859189915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170346#discussion_r859190305
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +requirementsTxt="${requirementsTxt:-requirements.txt}"
 
-Done.
+Still thinking if it would be a good idea to also accept a vector for example, so we could have multiple files being passed.
+
+But maybe that is too much.
