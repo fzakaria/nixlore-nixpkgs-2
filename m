@@ -1,19 +1,22 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kalendar: Icon theme "breeze" not found.
-Date: Tue, 26 Apr 2022 10:56:01 +0000
-Message-ID: <170352.c1109651390@nixpkgs.nixlore.dev>
-In-Reply-To: <170352@nixpkgs.nixlore.dev>
-References: <170352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [py]qtwebengine: meta.platforms; use in qutebrowser, calibre
+Date: Tue, 26 Apr 2022 11:05:07 +0000
+Message-ID: <170196.rc858581449@nixpkgs.nixlore.dev>
+In-Reply-To: <170196.patch.d53c8e99ee73@nixpkgs.nixlore.dev>
+References: <170196@nixpkgs.nixlore.dev> <170196.patch.d53c8e99ee73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170352#issuecomment-1109651390
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170196#discussion_r858581449
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Likely, the missing breeze icons is a red herring for the segmentation fault. You may have ran an older version of kalendar and the qmlcache needs to be updated (this should have been fixed according to one of the developers on the matrix channel). As stated here https://github.com/NixOS/nixpkgs/pull/153084 you could try delete ~/.cache/KDE/kalendar. If this works and everything looks normal, great!
+> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+> @@ -132,5 +132,6 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
+>      description = "Keyboard-focused browser with a minimal GUI";
+>      license     = licenses.gpl3Plus;
+>      maintainers = with maintainers; [ jagajaga rnhmjoj ebzzry dotlambda ];
+> +    platforms   = backendPackage.meta.platforms;
 
-If icons are missing or it still doesnt work, could you try adding breeze-icons to your system packages? I am not too sure if icons should be wrapped into the executable...
-
-Also, what are you currently using? A desktop environment eg kde or gnome, or just a wm?
+Just for stylistic considerations, I prefer `inherit (XXXXX.meta) platforms;`.
