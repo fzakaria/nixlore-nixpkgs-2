@@ -1,15 +1,15 @@
-From: "juliosueiras" <juliosueiras@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UE5 (Unreal Engine 5 Game Engine)
-Date: Mon, 25 Apr 2022 02:07:29 +0000
-Message-ID: <124963.c1107989206@nixpkgs.nixlore.dev>
-In-Reply-To: <124963@nixpkgs.nixlore.dev>
-References: <124963@nixpkgs.nixlore.dev>
+Subject: Re: Unityhub: no more splashscreen (regression) and no .desktop file
+Date: Tue, 26 Apr 2022 13:40:45 +0000
+Message-ID: <124967.c1109812684@nixpkgs.nixlore.dev>
+In-Reply-To: <124967@nixpkgs.nixlore.dev>
+References: <124967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124963#issuecomment-1107989206
-X-GitHub-Login: juliosueiras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124967#issuecomment-1109812684
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-k, tested all aspect of the Content showcase, no severe issue(the only crash was trying to play the Niagara advanced portion, but that is most likely due to my GPU not being strong enough to handle all of it at once)
+Thanks! Sorry for the time I spent to answer, but I tried to upgrade today and it works flawlessly now. Thanks!
