@@ -1,27 +1,25 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] segyio: init at 1.9.9
-Date: Tue, 26 Apr 2022 15:25:13 +0000
-Message-ID: <170113.rc858857442@nixpkgs.nixlore.dev>
-In-Reply-To: <170113.rc858806899@nixpkgs.nixlore.dev>
-References: <170113@nixpkgs.nixlore.dev> <170113.rc858806899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] barrier: pick up new commit to fix compilation
+Date: Tue, 26 Apr 2022 15:39:42 +0000
+Message-ID: <170157.rc858873989@nixpkgs.nixlore.dev>
+In-Reply-To: <170157.patch.725c990db09b@nixpkgs.nixlore.dev>
+References: <170157@nixpkgs.nixlore.dev> <170157.patch.725c990db09b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170113#discussion_r858857442
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170157#discussion_r858873989
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/segyio/default.nix b/pkgs/development/python-modules/segyio/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  version = "1.9.9";
-> +
-> +  postPatch = ''
-> +    # Removing unecessary build dependency
-> +    substituteInPlace python/setup.py --replace "'pytest-runner'," ""
-> +
-> +    # Fixing bug: This MINSIGSTKSZ is nowhere to be found inside the code base, so I removed this expression
-> +    substituteInPlace external/catch2/catch/catch.hpp --replace "32768 >= MINSIGSTKSZ ? 32768 : MINSIGSTKSZ" "32768"
+> diff --git a/pkgs/applications/misc/barrier/default.nix b/pkgs/applications/misc/barrier/default.nix
+> @@ -5,13 +5,15 @@
+>  
+>  mkDerivation rec {
+>    pname = "barrier";
+> -  version = "2.4.0";
+> +  version = "2.4.0-4b12265ae5d";
 
-Oh I think I'll just open a PR, the guys behind segyio are from equinor, an oil company, I don't think I'll be able to easily contact them. Thx for looking into it!
+This should be `unstable-YYYY-MM-DD` for unstable versions.
+
+I would, however prefer if we continued using 2.4.0 and just applied the fix as a patch by `fetchpatch`ing <https://github.com/debauchee/barrier/commit/4b12265ae5d324b942698a3177e1d8b1749414d7.patch> (which applies fine).
