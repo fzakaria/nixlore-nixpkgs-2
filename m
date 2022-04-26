@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.rapidfuzz: 2.0.8 -> 2.0.11
-Date: Tue, 26 Apr 2022 03:19:51 +0000
-Message-ID: <170017.c1109261840@nixpkgs.nixlore.dev>
-In-Reply-To: <170017@nixpkgs.nixlore.dev>
-References: <170017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
+Date: Tue, 26 Apr 2022 03:30:06 +0000
+Message-ID: <170025.c1109267109@nixpkgs.nixlore.dev>
+In-Reply-To: <170025@nixpkgs.nixlore.dev>
+References: <170025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170017#issuecomment-1109261840
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025#issuecomment-1109267109
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170017` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I would say let's keep the steps here for now and see how the next update goes. Maybe this was just a random issue.
 
-  9 packages built:
-
-- jarowinkler-cpp
-- puddletag
-- python310Packages.levenshtein
-- python310Packages.rapidfuzz
-- python39Packages.levenshtein
-- python39Packages.rapidfuzz
-- rapidfuzz-cpp
-- spotdl
-- taskflow
+Just wondering, can you reproduce this issue? Maybe something with my setup (using NixOS 21.11) is wrong? I used your steps as you described. I executed them manually and with that update script.
