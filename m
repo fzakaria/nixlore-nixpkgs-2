@@ -1,45 +1,41 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "serge-belov" <serge-belov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Enabling services.hardware.xow breaks
-Date: Tue, 26 Apr 2022 04:21:20 +0000
-Message-ID: <170373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add Unicode Sinhala font by Lanka Linux User Group
+Date: Tue, 26 Apr 2022 04:21:24 +0000
+Message-ID: <170374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170373
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170374
+X-GitHub-Login: serge-belov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-Enabling services.hardware.`xow` (as a systemd service) breaks.
+Add Unicode Sinhala font. It closes #170372.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add `services.hardware.xow.enable = true;`
-2. `sudo nixos-rebuild switch --upgrade`
-3. An error about `git: command not found` and several other errors like "has not been declared", "does not name a type", etc.
+###### Things done
 
-### Expected behavior
-
-To rebuild xow and everything else without any issues.
-
-### Notify maintainers
-
-@jansol
-
-### Metadata
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.3, NixOS, 22.05 (Quokka), 22.05pre372388.87d34a6b898`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0`
- - channels(root): `"nixos"`
- - channels(chris): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/170373
+GitHub: https://github.com/NixOS/nixpkgs/pull/170374
+base-commit: 0a186172c9a60b259fad6738bf4c388a6b5c8218
