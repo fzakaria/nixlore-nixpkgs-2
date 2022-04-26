@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyang: 2.0.112 -> 2.0.164
-Date: Mon, 25 Apr 2022 17:20:12 +0000
-Message-ID: <164351.merged.1650907212@nixpkgs.nixlore.dev>
-In-Reply-To: <164351@nixpkgs.nixlore.dev>
-References: <164351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapGAppsHook: use makeBinaryWrapper
+Date: Tue, 26 Apr 2022 09:23:57 +0000
+Message-ID: <164163.c1109563424@nixpkgs.nixlore.dev>
+In-Reply-To: <164163@nixpkgs.nixlore.dev>
+References: <164163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164351
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#issuecomment-1109563424
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d81d05f2e1e15f37a38b426184f49ced1444589.
+I managed to build my entire laptop's config with this (minus firefox, chromium and libreoffice). Should we merge and see if anything breaks in staging?
