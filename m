@@ -1,42 +1,44 @@
 From: "Pavel Borzenkov" <pavel@borzenkov.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.LexicalSealRequireHints: init at 0.0011
-Date: Tue, 26 Apr 2022 13:05:17 +0000
-Message-ID: <170416.patch.6485d94992ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.SubStrictDecl: init at 0.005
+Date: Tue, 26 Apr 2022 13:05:18 +0000
+Message-ID: <170416.patch.54765710b2e3@nixpkgs.nixlore.dev>
 In-Reply-To: <170416@nixpkgs.nixlore.dev>
 References: <170416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170416/commits/6485d94992ca3edb45923e1f910eb64b0d1ab2cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170416/commits/54765710b2e351446aa269c590aeca3d17f11ca6
 X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fb81f95cac5f..eff7af51985e 100644
+index eff7af51985e..05267431cb56 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11851,6 +11851,19 @@ let
+@@ -20572,6 +20572,21 @@ let
      };
    };
  
-+  LexicalSealRequireHints = buildPerlModule {
-+    pname = "Lexical-SealRequireHints";
-+    version = "0.0011";
++  SubStrictDecl = buildPerlModule {
++    pname = "Sub-StrictDecl";
++    version = "0.005";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/Z/ZE/ZEFRAM/Lexical-SealRequireHints-0.011.tar.gz";
-+      sha256 = "sha256-npGO0RjvaF1uCdqxzW5m7gox13b+JLumPlJDkG9WATo=";
++      url = "mirror://cpan/authors/id/Z/ZE/ZEFRAM/Sub-StrictDecl-0.005.tar.gz";
++      sha256 = "sha256-oSfa52RcGpVwzZopcMbcST1SL/BzGKNKOeQJCY9pESU=";
 +    };
++    propagatedBuildInputs = [ LexicalSealRequireHints ];
++    perlPreHook = lib.optionalString stdenv.isDarwin "export LD=$CC";
 +    meta = {
-+      description = "Prevent leakage of lexical hints";
++      description = "Detect undeclared subroutines in compilation";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   libapreq2 = buildPerlPackage {
-     pname = "libapreq2";
-     version = "2.16";
+   SubUplevel = buildPerlPackage {
+     pname = "Sub-Uplevel";
+     version = "0.2800";
