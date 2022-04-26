@@ -1,15 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evtest: update sha256 hash
-Date: Tue, 26 Apr 2022 08:36:34 +0000
-Message-ID: <170349.c1109514106@nixpkgs.nixlore.dev>
-In-Reply-To: <170349@nixpkgs.nixlore.dev>
-References: <170349@nixpkgs.nixlore.dev>
+Subject: Update rtl-sdr to 0.8.0
+Date: Tue, 26 Apr 2022 08:39:10 +0000
+Message-ID: <170389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170349#issuecomment-1109514106
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170389
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: rtl-sdr
+
+current version: 0.6.0
+desired version: 0.8.0
+###### Notify maintainers
+
+maintainers: @bjornfor
+
+###### Note for maintainers
+
+This package is currenty using git://git.osmocom.org/rtl-sdr.git but it should probably switch to https://github.com/librtlsdr/librtlsdr
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170389
