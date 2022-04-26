@@ -1,36 +1,20 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ps_mem: switch to python3
-Date: Tue, 26 Apr 2022 14:57:56 +0000
-Message-ID: <170434.patch.9f1019528df1@nixpkgs.nixlore.dev>
-In-Reply-To: <170434@nixpkgs.nixlore.dev>
-References: <170434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] broadcom_sta: fix build on linux 5.17
+Date: Tue, 26 Apr 2022 15:02:58 +0000
+Message-ID: <170435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170434/commits/9f1019528df10b2b13d003f571df9a239b57bdea
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170435
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/ps_mem/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #166232.
 
-diff --git a/pkgs/tools/system/ps_mem/default.nix b/pkgs/tools/system/ps_mem/default.nix
-index 073a0921f98e..8408ed5e8d18 100644
---- a/pkgs/tools/system/ps_mem/default.nix
-+++ b/pkgs/tools/system/ps_mem/default.nix
-@@ -1,10 +1,8 @@
--{ lib, python2Packages, fetchFromGitHub }:
-+{ lib, python3Packages, fetchFromGitHub }:
- 
--let
--  version = "3.13";
-+python3Packages.buildPythonApplication rec {
-   pname = "ps_mem";
--in python2Packages.buildPythonApplication {
--  name = "${pname}-${version}";
-+  version = "3.13";
- 
-   src = fetchFromGitHub {
-     owner = "pixelb";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170435
+base-commit: fa15ff601e3fee5c764d7fef829240906fb7f11f
