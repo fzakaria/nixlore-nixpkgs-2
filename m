@@ -1,47 +1,50 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] feat: add support for the RaspberryPi CM4
-Date: Tue, 26 Apr 2022 22:30:42 +0000
-Message-ID: <170528@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] sd-image-aarch64: add support for the RaspberryPi CM4
+Date: Tue, 26 Apr 2022 22:30:43 +0000
+Message-ID: <170528.patch.d1fef1e7c370@nixpkgs.nixlore.dev>
+In-Reply-To: <170528@nixpkgs.nixlore.dev>
+References: <170528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170528/commits/d1fef1e7c370a39b639836726e956574d4092793
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-With this, you can boot NixOS on the CM4 via SD, eMMC, USB, or NVMe using u-boot
-and the mainline kernel. Wi-Fi and Bluetooth are also working.
-
-The main caution is you _must_ use the sd-image with a new kernel, 5.17 or later.
-
-Huge thanks to @cleverca22, @ElvishJerricco, and @samueldr who helped me hack on
-this in the last couple of days.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170528
-base-commit: d9e593ed5889f3906dc72811c45bf684be8865cf
+ .../modules/installer/sd-card/sd-image-aarch64.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/nixos/modules/installer/sd-card/sd-image-aarch64.nix b/nixos/modules/installer/sd-card/sd-image-aarch64.nix
+index 321793882f4c..2289d7af2d3d 100644
+--- a/nixos/modules/installer/sd-card/sd-image-aarch64.nix
++++ b/nixos/modules/installer/sd-card/sd-image-aarch64.nix
+@@ -39,6 +39,17 @@
+         # Supported in newer board revisions
+         arm_boost=1
+ 
++        [cm4]
++        kernel=u-boot-rpi4.bin
++        enable_gic=1
++        armstub=armstub8-gic.bin
++        disable_overscan=1
++
++        # Enable host mode on the 2711 built-in XHCI USB controller.
++        # This line should be removed if the legacy DWC2 controller is required
++        # (e.g. for USB device mode) or if USB support is not required.
++        otg_mode=1
++
+         [all]
+         # Boot in 64-bit mode.
+         arm_64bit=1
+@@ -65,6 +76,9 @@
+         cp ${pkgs.ubootRaspberryPi4_64bit}/u-boot.bin firmware/u-boot-rpi4.bin
+         cp ${pkgs.raspberrypi-armstubs}/armstub8-gic.bin firmware/armstub8-gic.bin
+         cp ${pkgs.raspberrypifw}/share/raspberrypi/boot/bcm2711-rpi-4-b.dtb firmware/
++
++        # Add cm4 specific files
++        cp ${pkgs.raspberrypifw}/share/raspberrypi/boot/bcm2711-rpi-cm4.dtb firmware/
+       '';
+     populateRootCommands = ''
+       mkdir -p ./files/boot
