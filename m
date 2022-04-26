@@ -1,25 +1,32 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Tue, 26 Apr 2022 12:50:55 +0000
-Message-ID: <161788.rc858674073@nixpkgs.nixlore.dev>
-In-Reply-To: <161788.rc858611448@nixpkgs.nixlore.dev>
-References: <161788@nixpkgs.nixlore.dev> <161788.rc858611448@nixpkgs.nixlore.dev>
+Date: Tue, 26 Apr 2022 21:06:28 +0000
+Message-ID: <161788.c1110248901@nixpkgs.nixlore.dev>
+In-Reply-To: <161788@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r858674073
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1110248901
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix
-> @@ -0,0 +1,51 @@
-> +# This module defines a NixOS installation CD that contains X11 and
-> +# Plasma 5.
-> +
-> +{ config, lib, pkgs, ... }:
-> +
-> +with lib;
-> +
+> @davidak can you test the installation on your laptop again?
 
-Nope
+i visited my friend again and we tested it. it works now.
+
+now i notice many other issue that might not even be related to this change. i created them as different issues
+
+when unfree software is disabled and the extra packages are removed, there are 2 whitespaces instead of one:
+
+`boot.extraModulePackages = [  ];`
+
+i have this line in `configuration.nix` without enabling auto-login. it is not needed then
+
+```
+  # Enable automatic login for the user.
+  services.getty.autologinUser = "x";
+```
+
+should we really install vim, wget and firefox by default? in the default config it's commented out
