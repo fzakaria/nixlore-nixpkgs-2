@@ -1,130 +1,30 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tokodon: Init at 22.11.2
-Date: Tue, 26 Apr 2022 19:04:16 +0000
-Message-ID: <170466.patch.8f1881caffd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aliases: Add tokodon alias at the top level
+Date: Tue, 26 Apr 2022 19:04:17 +0000
+Message-ID: <170466.patch.1750c8a3be3e@nixpkgs.nixlore.dev>
 In-Reply-To: <170466@nixpkgs.nixlore.dev>
 References: <170466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170466/commits/8f1881caffd1b13148a7319939c6242d20488465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170466/commits/1750c8a3be3ef34e59887e13d70279bd67a67a94
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit is artificially built over the end-results of the Nixpkgs
-PR https://github.com/NixOS/nixpkgs/pull/170466 with the package now
-being built in the way Plasma Mobile Gear packages are built.
-
-Main differences:
-
- - `mkDerivation` from the Plasma Mobile Gear package set, and related
-    changes (dropping redundant wrapQtAppsHook).
- - inputs re-ordered and split by usage like sibling packages.
-
-The actual work though was by @matthiasbeyer, I only mechanically
-rehashed the changes.
-
-Co-authored-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/applications/plasma-mobile/default.nix |  1 +
- pkgs/applications/plasma-mobile/tokodon.nix | 78 +++++++++++++++++++++
- 2 files changed, 79 insertions(+)
- create mode 100644 pkgs/applications/plasma-mobile/tokodon.nix
+ pkgs/top-level/aliases.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/plasma-mobile/default.nix b/pkgs/applications/plasma-mobile/default.nix
-index 48a3f1281fcb..86a4f1d10071 100644
---- a/pkgs/applications/plasma-mobile/default.nix
-+++ b/pkgs/applications/plasma-mobile/default.nix
-@@ -79,6 +79,7 @@ let
-       plasma-settings = callPackage ./plasma-settings.nix {};
-       plasmatube = callPackage ./plasmatube {};
-       spacebar = callPackage ./spacebar.nix { inherit srcs; };
-+      tokodon = callPackage ./tokodon.nix {};
-     };
- 
- in lib.makeScope libsForQt5.newScope packages
-diff --git a/pkgs/applications/plasma-mobile/tokodon.nix b/pkgs/applications/plasma-mobile/tokodon.nix
-new file mode 100644
-index 000000000000..a412835c8ccd
---- /dev/null
-+++ b/pkgs/applications/plasma-mobile/tokodon.nix
-@@ -0,0 +1,78 @@
-+{ lib
-+, mkDerivation
-+
-+, cmake
-+, extra-cmake-modules
-+, pkg-config
-+
-+, kconfig
-+, kdbusaddons
-+, ki18n
-+, kirigami2
-+, kirigami-addons
-+, knotifications
-+, libwebsockets
-+, qqc2-desktop-style
-+, qtbase
-+, qtkeychain
-+, qtmultimedia
-+, qtquickcontrols2
-+, qttools
-+, qtwebsockets
-+, kitemmodels
-+, pimcommon
-+
-+# Workarounds for the point release being missing.
-+, libsForQt5
-+, fetchFromGitLab
-+}:
-+
-+# NOTE: we cannot use `mkDerivation` injected by the Plasma Mobile package
-+#       set for the point release, as the point release was not uploaded to
-+#       the Plasma Mobile gear repo, and the injected `mkDerivation` only can
-+#       use the src (and version) from the `srcs` set.
-+libsForQt5.mkDerivation rec {
-+  pname = "tokodon";
-+
-+  version = "22.11.2";
-+  # NOTE: the tokodon point release was not uploaded to the Plasma Mobile gear repo.
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "network";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-uE9iHZDfpn1NTCeJPgsp2WBe0curdguTUbMTrkrmJ6M=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    kconfig
-+    kdbusaddons
-+    ki18n
-+    kirigami2
-+    kirigami-addons
-+    knotifications
-+    qqc2-desktop-style
-+    qtbase
-+    qtkeychain
-+    qtmultimedia
-+    qtquickcontrols2
-+    qttools
-+    qtwebsockets
-+    kitemmodels
-+    pimcommon
-+  ];
-+
-+  meta = with lib; {
-+    description = "A Mastodon client for Plasma and Plasma Mobile";
-+    homepage = "https://invent.kde.org/network/tokodon";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ matthiasbeyer ];
-+  };
-+}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index dfef1baf367f..ad2822a69be2 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1513,6 +1513,7 @@ mapAliases ({
+   timetable = throw "timetable has been removed, as the upstream project has been abandoned"; # Added 2021-09-05
+   tkcvs = tkrev; # Added 2022-03-07
+   togglesg-download = throw "togglesg-download was removed 2021-04-30 as it's unmaintained"; # Added 2021-04-30
++  tokodon = plasma5Packages.tokodon;
+   tomboy = throw "tomboy is not actively developed anymore and was removed"; # Added 2022-01-27
+   tomcat7 = throw "tomcat7 has been removed from nixpkgs as it has reached end of life"; # Added 2021-06-16
+   tomcat8 = throw "tomcat8 has been removed from nixpkgs as it has reached end of life"; # Added 2021-06-16
