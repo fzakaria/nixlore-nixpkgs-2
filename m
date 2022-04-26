@@ -1,19 +1,30 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assaultcube: 1.2.0.2 -> 1.3.0.2
-Date: Tue, 26 Apr 2022 14:38:53 +0000
-Message-ID: <169975.c1109879953@nixpkgs.nixlore.dev>
-In-Reply-To: <169975@nixpkgs.nixlore.dev>
-References: <169975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] kde/gear: 21.12.3 -> 22.04.0
+Date: Tue, 26 Apr 2022 14:47:07 +0000
+Message-ID: <169600.rc858808108@nixpkgs.nixlore.dev>
+In-Reply-To: <169600.rc858108074@nixpkgs.nixlore.dev>
+References: <169600@nixpkgs.nixlore.dev> <169600.rc858108074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169975#issuecomment-1109879953
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169600#discussion_r858808108
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169975` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/kde/kaddressbook.nix b/pkgs/applications/kde/kaddressbook.nix
+> @@ -21,4 +21,7 @@ mkDerivation {
+>      kdbusaddons ki18n kontactinterface kparts kpimtextedit
+>      kxmlgui libkdepim libkleo mailcommon pimcommon prison qgpgme qtbase
+>    ];
+> +  postInstall = ''
+> +    mkdir -p "$out/include/KF5"
+> +  '';
 
-  1 package built:
-
-- assaultcube
+```suggestion
+  postInstall = ''
+    # added as an include directory by other packages which fail to compile if the it is missing
+    mkdir -p "$out/include/KF5"
+  '';
+```
+or something like this
