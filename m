@@ -1,15 +1,25 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: unstable-2022-03-11 -> unstable-2022-03-14
-Date: Tue, 26 Apr 2022 10:35:03 +0000
-Message-ID: <164117.merged.1650969303@nixpkgs.nixlore.dev>
-In-Reply-To: <164117@nixpkgs.nixlore.dev>
-References: <164117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapGAppsHook: use makeBinaryWrapper
+Date: Tue, 26 Apr 2022 10:50:55 +0000
+Message-ID: <164163.rc858569853@nixpkgs.nixlore.dev>
+In-Reply-To: <164163.rc858527297@nixpkgs.nixlore.dev>
+References: <164163@nixpkgs.nixlore.dev> <164163.rc858527297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164117
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#discussion_r858569853
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc14ca1a809a38a47df2bbb4730797ed75da8366.
+> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix
+> @@ -19,12 +18,14 @@ rec {
+>    '';
+>  
+>    expectSomeLineContainingYInFileXToMentionZ = file: filter: expected: ''
+> -    if ! cat "${file}" | grep "${filter}"; then
+> -        ${fail "The file “${file}” should include a line containing “${filter}”."}
+> +    file=${lib.escapeShellArg file} filter=${lib.escapeShellArg filter} expected=${lib.escapeShellArg expected}
+
+In fact this should be such a common pattern that I'm considering implementing something like `${lib.mkShellVars { inherit file filter expected; }}`
+EDIT: https://github.com/NixOS/nixpkgs/pull/170583
