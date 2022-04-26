@@ -1,39 +1,46 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs: reduce closure size
-Date: Tue, 26 Apr 2022 18:34:19 +0000
-Message-ID: <170460.patch.bd4128c317ac@nixpkgs.nixlore.dev>
-In-Reply-To: <170460@nixpkgs.nixlore.dev>
-References: <170460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sov: init at 0.63
+Date: Tue, 26 Apr 2022 18:36:05 +0000
+Message-ID: <170459.c1110125935@nixpkgs.nixlore.dev>
+In-Reply-To: <170459@nixpkgs.nixlore.dev>
+References: <170459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460/commits/bd4128c317acdd6f68b94f675ee4d408a3dbd13f
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170459#issuecomment-1110125935
+X-GitHub-Login: twitchyliquid64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/generic.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+`nix-shell -p nixpkgs-review --run "nixpkgs-review pr 170459"`
+```shell
+[xxx@xxx:~/projects/nixpkgs]$ NIX_PATH="nixpkgs=./" nix-shell -p nixpkgs-review --run "nixpkgs-review pr 170459"
+$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/170459/head:refs/nixpkgs-review/1
+From https://github.com/NixOS/nixpkgs
+ + 8d43c4ad900...ab35e3e6139 refs/pull/170459/head -> refs/nixpkgs-review/1  (forced update)
+$ git worktree add /home/xxx/.cache/nixpkgs-review/pr-170459-1/nixpkgs 1c99518c6f804c0d23ff82a20904768f18512909
+Preparing worktree (detached HEAD 1c99518c6f8)
+Updating files: 100% (30304/30304), done.
+HEAD is now at 1c99518c6f8 Merge pull request #170444 from mdlayher/mdl-corerad-120
+$ nix-env --option system x86_64-linux -f /home/xxx/.cache/nixpkgs-review/pr-170459-1/nixpkgs -qaP --xml --out-path --show-trace
+$ git merge --no-commit --no-ff ab35e3e6139426146291319a2c4128b90833faba
+Auto-merging pkgs/top-level/all-packages.nix
+Automatic merge went well; stopped before committing as requested
+$ nix-env --option system x86_64-linux -f /home/xxx/.cache/nixpkgs-review/pr-170459-1/nixpkgs -qaP --xml --out-path --show-trace --meta
+1 package added:
+sov (init at 2022-04-26)
 
-diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-index 31742d4f7cb9..3360b2cc7319 100644
---- a/pkgs/os-specific/linux/zfs/generic.nix
-+++ b/pkgs/os-specific/linux/zfs/generic.nix
-@@ -20,7 +20,6 @@ let
-       openssl,
-       libtirpc,
-       nfs-utils,
--      samba,
-       gawk,
-       gnugrep,
-       gnused,
-@@ -112,7 +111,7 @@ let
-               enablePython = old.enablePython or true && enablePython;
-             })
-           }/bin/exportfs"
--          substituteInPlace ./lib/libshare/smb.h        --replace-fail "/usr/bin/net"            "${samba}/bin/net"
-+          substituteInPlace ./lib/libshare/smb.h        --replace-fail "/usr/bin/net"            "/run/current-system/sw/bin/net"
-           # Disable dynamic loading of libcurl
-           substituteInPlace ./config/user-libfetch.m4   --replace-fail "curl-config --built-shared" "true"
-           substituteInPlace ./config/user-systemd.m4    --replace-fail "/usr/lib/modules-load.d" "$out/etc/modules-load.d"
+warning: ignoring the user-specified setting 'system', because it is a restricted setting and you are not a trusted user
+$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/xxx/.cache/nixpkgs-review/pr-170459-1/build.nix
+warning: ignoring the user-specified setting 'sandbox', because it is a restricted setting and you are not a trusted user
+building '/nix/store/i7md3aqvl6wy49jc17vwjga7akiqwybs-sov-unstable-2022-04-26.drv'...
+building '/nix/store/bdzkcq046ylyaczq7yfcq8vfyz1ysz47-review-shell.drv'...
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/170459
+
+1 package built:
+sov
+
+$ nix-shell /home/xxx/.cache/nixpkgs-review/pr-170459-1/shell.nix
+```
