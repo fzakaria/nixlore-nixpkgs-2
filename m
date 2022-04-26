@@ -1,43 +1,50 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duply: 2.3.1 -> 2.4
-Date: Tue, 26 Apr 2022 15:06:24 +0000
-Message-ID: <170436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duply: 2.3.1 -> 2.4
+Date: Tue, 26 Apr 2022 15:06:25 +0000
+Message-ID: <170436.patch.ab2396ff55d7@nixpkgs.nixlore.dev>
+In-Reply-To: <170436@nixpkgs.nixlore.dev>
+References: <170436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170436/commits/ab2396ff55d7f7149ea27b180e66e7571eea9927
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-As per the release notes:
-> - update python references to python3
-
-I think that's our signal to move to python3 here.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170436
-base-commit: 2408023b4f72e37c2868fa471fb855dc5be216ef
+ pkgs/tools/backup/duply/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/backup/duply/default.nix b/pkgs/tools/backup/duply/default.nix
+index 49ac64529189..1db9ef848fa2 100644
+--- a/pkgs/tools/backup/duply/default.nix
++++ b/pkgs/tools/backup/duply/default.nix
+@@ -1,14 +1,14 @@
+-{ lib, stdenv, fetchurl, coreutils, python2, duplicity, gawk, gnupg, bash
++{ lib, stdenv, fetchurl, coreutils, python3, duplicity, gawk, gnupg, bash
+ , gnugrep, txt2man, makeWrapper, which
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "duply";
+-  version = "2.3.1";
++  version = "2.4";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/project/ftplicity/duply%20%28simple%20duplicity%29/2.3.x/duply_${version}.tgz";
+-    sha256 = "149hb9bk7hm5h3aqf19k37d0i2jf0viaqmpq2997i48qp3agji7h";
++    url = "mirror://sourceforge/project/ftplicity/duply%20%28simple%20duplicity%29/2.4.x/duply_${version}.tgz";
++    hash = "sha256-DCrp3o/ukzkfnVaLbIK84bmYnXvqKsvlkGn3GJY3iNg=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     mkdir -p "$out/share/man/man1"
+     install -vD duply "$out/bin"
+     wrapProgram "$out/bin/duply" --set PATH \
+-        ${lib.makeBinPath [ coreutils python2 duplicity gawk gnupg bash gnugrep txt2man which ]}
++        ${lib.makeBinPath [ coreutils python3 duplicity gawk gnupg bash gnugrep txt2man which ]}
+     "$out/bin/duply" txt2man > "$out/share/man/man1/duply.1"
+   '';
+ 
