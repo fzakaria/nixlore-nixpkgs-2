@@ -1,26 +1,15 @@
-From: "FabianGD" <FabianGD@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ipympl: 0.9.0 -> 0.9.1
-Date: Tue, 26 Apr 2022 09:11:46 +0000
-Message-ID: <170380.r953037517@nixpkgs.nixlore.dev>
-In-Reply-To: <170380@nixpkgs.nixlore.dev>
-References: <170380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.winsspi: 0.0.9 -> 0.0.10
+Date: Tue, 26 Apr 2022 09:13:06 +0000
+Message-ID: <170383.merged.1650964386@nixpkgs.nixlore.dev>
+In-Reply-To: <170383@nixpkgs.nixlore.dev>
+References: <170383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170380#pullrequestreview-953037517
-X-GitHub-Login: FabianGD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170383
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me.
-
-Result of `nixpkgs-review pr 170380` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.ipympl
-- python39Packages.ipympl
-
-Reviewed-by: FabianGD <FabianGD@users.noreply.github.com>
+Merged into master as 95436510ead0fa0aac3747698bdb42edbe117079.
