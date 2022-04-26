@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.caldav: 0.8.2 -> 0.9.0
-Date: Tue, 26 Apr 2022 01:15:43 +0000
-Message-ID: <170247.merged.1650935743@nixpkgs.nixlore.dev>
-In-Reply-To: <170247@nixpkgs.nixlore.dev>
-References: <170247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odpdown: remove
+Date: Tue, 26 Apr 2022 01:17:30 +0000
+Message-ID: <170262.merged.1650935850@nixpkgs.nixlore.dev>
+In-Reply-To: <170262@nixpkgs.nixlore.dev>
+References: <170262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170247
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170262
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d59a5a9f1b4e483b885ddfb62dab7bf6fc542254.
+Merged into master as 30813ed97776053144ce041c6188c78c5fb00630.
