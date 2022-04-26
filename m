@@ -1,13 +1,13 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wrapGAppsHook: use makeBinaryWrapper
-Date: Tue, 26 Apr 2022 10:50:55 +0000
-Message-ID: <164163.rc858569853@nixpkgs.nixlore.dev>
+Date: Tue, 26 Apr 2022 16:13:08 +0000
+Message-ID: <164163.rc858910232@nixpkgs.nixlore.dev>
 In-Reply-To: <164163.rc858527297@nixpkgs.nixlore.dev>
 References: <164163@nixpkgs.nixlore.dev> <164163.rc858527297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#discussion_r858569853
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#discussion_r858910232
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,5 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -        ${fail "The file “${file}” should include a line containing “${filter}”."}
 > +    file=${lib.escapeShellArg file} filter=${lib.escapeShellArg filter} expected=${lib.escapeShellArg expected}
 
-In fact this should be such a common pattern that I'm considering implementing something like `${lib.mkShellVars { inherit file filter expected; }}`
-EDIT: https://github.com/NixOS/nixpkgs/pull/170583
+> I think it's just obvious plumbing code that should take as little space as possible, so I'll wait for a third vote.
+
+It's OK, keep it that way.
