@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution: 3.44.0 -> 3.44.1
-Date: Tue, 26 Apr 2022 11:25:06 +0000
-Message-ID: <170358.merged.1650972306@nixpkgs.nixlore.dev>
-In-Reply-To: <170358@nixpkgs.nixlore.dev>
-References: <170358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump wmii_hg and libixp_hg
+Date: Tue, 26 Apr 2022 11:30:54 +0000
+Message-ID: <170259.c1109682262@nixpkgs.nixlore.dev>
+In-Reply-To: <170259@nixpkgs.nixlore.dev>
+References: <170259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170358
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170259#issuecomment-1109682262
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d15d4620b0e559020f89c768d38096b22b6e58d.
+I think we should rename it and remove -hg. If we create an alias we don't break the configs of people.
