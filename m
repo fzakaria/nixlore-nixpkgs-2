@@ -1,15 +1,24 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.gitlab-runner: support runner description
-Date: Wed, 27 Apr 2022 17:30:26 +0000
-Message-ID: <170396.merged.1651080626@nixpkgs.nixlore.dev>
-In-Reply-To: <170396@nixpkgs.nixlore.dev>
-References: <170396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: reduce closure size
+Date: Wed, 27 Apr 2022 17:36:05 +0000
+Message-ID: <170460.rc860082045@nixpkgs.nixlore.dev>
+In-Reply-To: <170460.rc859712899@nixpkgs.nixlore.dev>
+References: <170460@nixpkgs.nixlore.dev> <170460.rc859712899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170396
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#discussion_r860082045
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee385d836442ce60d20182b4742d65989726718e.
+> diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
+> @@ -16,4 +16,8 @@ with lib;
+>    documentation.nixos.enable = mkDefault false;
+>  
+>    programs.command-not-found.enable = mkDefault false;
+> +
+> +  security.polkit.enable = mkDefault false;
+> +
+
+Thanks, removed.
