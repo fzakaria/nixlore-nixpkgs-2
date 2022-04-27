@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
-Date: Wed, 27 Apr 2022 16:13:48 +0000
-Message-ID: <147786.rc859988957@nixpkgs.nixlore.dev>
-In-Reply-To: <147786.patch.aeb936593cc3@nixpkgs.nixlore.dev>
-References: <147786@nixpkgs.nixlore.dev> <147786.patch.aeb936593cc3@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2022 16:14:36 +0000
+Message-ID: <147786.rc859989736@nixpkgs.nixlore.dev>
+In-Reply-To: <147786.patch.373110e226a1@nixpkgs.nixlore.dev>
+References: <147786@nixpkgs.nixlore.dev> <147786.patch.373110e226a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#discussion_r859988957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#discussion_r859989736
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/asusctl/default.nix b/pkgs/tools/misc/asusctl/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/tools/misc/supergfxctl/default.nix b/pkgs/tools/misc/supergfxctl/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
+> +  buildInputs = [ udev ];
 > +
-> +  cargoHash = "sha256-bFfO6UAje+Wmcfi85IGgzK0GmE16dJxb8xDlcFHrX+M=";
+> +  cargoHash = "sha256-qT6XRcfx9Zu0PnBxeTeqKv+PiX6tXJpJBdhSr7TjtXk=";
 > +
-> +  # Use default phases since the build scripts install systemd services, udev rules, ... too
-> +  makeFlags = [ "prefix=${placeholder "out"}" "configdir=${placeholder "out"}/etc" ];
+> +  makeFlags = [ "prefix=${placeholder "out"}" ];
+> +  # Use default phases since the build scripts install systemd services and udev rules too
 > +  buildPhase = "buildPhase";
 > +  installPhase = "installPhase";
-> +
 
-What is that?
+```suggestion
+```
+Is that not working?
