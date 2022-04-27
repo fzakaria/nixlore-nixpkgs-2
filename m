@@ -1,27 +1,28 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/strings: add toShellVars
-Date: Wed, 27 Apr 2022 13:32:40 +0000
-Message-ID: <170583.rc859806485@nixpkgs.nixlore.dev>
-In-Reply-To: <170583.rc859792271@nixpkgs.nixlore.dev>
-References: <170583@nixpkgs.nixlore.dev> <170583.rc859792271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.prisma: 3.12.0 -> 3.13.0
+Date: Wed, 27 Apr 2022 13:33:49 +0000
+Message-ID: <170587.c1111010002@nixpkgs.nixlore.dev>
+In-Reply-To: <170587@nixpkgs.nixlore.dev>
+References: <170587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170583#discussion_r859806485
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170587#issuecomment-1111010002
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -324,6 +325,65 @@ rec {
-> [...]
-> +
-> +     Example:
-> +       ''
-> +         ${toShellVar foo "some string"}
-> +         [[ "$foo" == "some string" ]]
-> +       ''
-> +  */
-> +  toShellVar = name: value:
+I've been thinking about a test. The simplest thing it could do is to have a data model, such as:
 
-Or `isValidPosixName`, since the reference is https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_235
+```prisma
+datasource db {
+  provider = "sqlite"
+  url = "file:test.db"
+}
+
+model A {
+  id Int @id
+}
+```
+
+Then we'd run `prisma db push` and if `exit 0` then a green test. If we don't want to create database files, we could just run `prisma generate` instead...
