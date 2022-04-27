@@ -1,30 +1,19 @@
-From: "ckie" <git-525ff67@ckie.dev>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add ckie matrix
-Date: Wed, 27 Apr 2022 14:29:56 +0000
-Message-ID: <170635.patch.2b5039f40f67@nixpkgs.nixlore.dev>
-In-Reply-To: <170635@nixpkgs.nixlore.dev>
-References: <170635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 1.7.2 -> 1.8.0
+Date: Wed, 27 Apr 2022 14:31:20 +0000
+Message-ID: <170633.c1111076956@nixpkgs.nixlore.dev>
+In-Reply-To: <170633@nixpkgs.nixlore.dev>
+References: <170633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170635/commits/2b5039f40f6783e310a5764d813c35db6ec21b73
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170633#issuecomment-1111076956
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 170633` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4a66ffa1eafb..23f5a2988df4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2254,6 +2254,7 @@
-       fingerprint = "539F 0655 4D35 38A5 429A  E253 13E7 9449 C052 5215";
-     }];
-     name = "ckie";
-+    matrix = "@ckie:ckie.dev";
-   };
-   clkamp = {
-     email = "c@lkamp.de";
+  1 package built:
+
+- cosign
