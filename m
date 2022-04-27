@@ -1,17 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "khaled" <khaled@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns: 4.6.1 -> 4.6.2
-Date: Wed, 27 Apr 2022 00:39:58 +0000
-Message-ID: <170523.r954178728@nixpkgs.nixlore.dev>
-In-Reply-To: <170523@nixpkgs.nixlore.dev>
-References: <170523@nixpkgs.nixlore.dev>
+Subject: radicle-cli
+Date: Wed, 27 Apr 2022 00:43:56 +0000
+Message-ID: <170543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170523#pullrequestreview-954178728
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170543
+X-GitHub-Login: khaled
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Command-line tooling for Radicle.  Radicle enables developers to securely collaborate on software over a peer-to-peer network built on Git. 
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://radicle.xyz/
+* source URL: https://github.com/radicle-dev/radicle-cli
+* license: gpl
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170543
