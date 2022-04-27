@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gucci: 0.1.0 -> 1.5.4
-Date: Wed, 27 Apr 2022 10:04:54 +0000
-Message-ID: <167544.merged.1651053894@nixpkgs.nixlore.dev>
-In-Reply-To: <167544@nixpkgs.nixlore.dev>
-References: <167544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/networkd: reimplement useDHCP in a sensible way
+Date: Wed, 27 Apr 2022 10:11:46 +0000
+Message-ID: <167327.rc859620508@nixpkgs.nixlore.dev>
+In-Reply-To: <167327.patch.b08a06859c61@nixpkgs.nixlore.dev>
+References: <167327@nixpkgs.nixlore.dev> <167327.patch.b08a06859c61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167544
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167327#discussion_r859620508
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e039e31ecadee8d0ea79228a3761aa0bcf3e8dcb.
+> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+> @@ -139,6 +139,25 @@ let
+> [...]
+> +        start_all()
+> +        client.wait_for_unit("multi-user.target")
+> +        client.wait_until_succeeds("ip addr show dev eth1 | grep '192.168.1'")
+> +        client.shell_interact()
+> +        client.succeed("ping -c 1 192.168.1.1")
+> +        router.succeed("ping -c 1 192.168.1.1")
+> +        router.succeed("ping -c 1 192.168.1.2")
+> +        router.succeed("ping -c 1 192.168.1.2")
+
+Same line twice?
