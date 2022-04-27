@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] colmap: fix for cuda11.6/gcc11
-Date: Wed, 27 Apr 2022 23:18:10 +0000
-Message-ID: <169623.c1111568914@nixpkgs.nixlore.dev>
-In-Reply-To: <169623@nixpkgs.nixlore.dev>
-References: <169623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] httm: init at 0.9.0
+Date: Wed, 27 Apr 2022 23:50:56 +0000
+Message-ID: <169637.merged.1651103456@nixpkgs.nixlore.dev>
+In-Reply-To: <169637@nixpkgs.nixlore.dev>
+References: <169637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169623#issuecomment-1111568914
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169637
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, thanks @lebastr for bringing my attention to the missing rpath to the cuda driver!
+Merged into master as d54f49cbd03090cee680eb82e16499f44df83dc0.
