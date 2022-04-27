@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] config.strictDepsByDefault: init option
-Date: Wed, 27 Apr 2022 14:55:03 +0000
-Message-ID: <170638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] config.strictDepsByDefault: init option
+Date: Wed, 27 Apr 2022 14:55:04 +0000
+Message-ID: <170638.patch.d76021402d59@nixpkgs.nixlore.dev>
+In-Reply-To: <170638@nixpkgs.nixlore.dev>
+References: <170638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170638/commits/d76021402d59e49c88c7281343603cef71cba2f0
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 so i won't have to change make-derivation.nix when i wan't to make this
 true
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170638
-base-commit: 8c237cb24b115eb919f084f0edf20b8b22e738ae
+ pkgs/stdenv/generic/make-derivation.nix | 2 +-
+ pkgs/top-level/config.nix               | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 8749e8b75552..edfb43f7cd07 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -69,7 +69,7 @@ in
+ , doInstallCheck ? config.doCheckByDefault or false
+ 
+ , # TODO(@Ericson2314): Make always true and remove
+-  strictDeps ? stdenv.hostPlatform != stdenv.buildPlatform
++  strictDeps ? if config.strictDepsByDefault then true else stdenv.hostPlatform != stdenv.buildPlatform
+ , meta ? {}
+ , passthru ? {}
+ , pos ? # position used in error messages and for meta.position
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 948eb5ef9b72..98e87d7f5ace 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -32,6 +32,10 @@ let
+       feature = "run <literal>checkPhase</literal> by default";
+     };
+ 
++    strictDepsByDefault = mkMassRebuild {
++      feature = "set <literal>strictDeps</literal> to true by default";
++    };
++
+     allowAliases = mkOption {
+       type = types.bool;
+       default = true;
