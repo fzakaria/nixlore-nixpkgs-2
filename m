@@ -1,31 +1,17 @@
-From: "P. R. d. O" <d.ol.rod@tutanota.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/wolfangaukang: update email
-Date: Wed, 27 Apr 2022 22:29:44 +0000
-Message-ID: <170693.patch.2da4e4f0e2a0@nixpkgs.nixlore.dev>
-In-Reply-To: <170693@nixpkgs.nixlore.dev>
-References: <170693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: update ruby version
+Date: Wed, 27 Apr 2022 22:31:05 +0000
+Message-ID: <170644.c1111543243@nixpkgs.nixlore.dev>
+In-Reply-To: <170644@nixpkgs.nixlore.dev>
+References: <170644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170693/commits/2da4e4f0e2a00119846206c8ccdf5c4c19e7937b
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170644#issuecomment-1111543243
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Might be worth asking the developers.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0aa94408de94..c1b98d4f442d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13510,7 +13510,7 @@
-     name = "Andrei Pampu";
-   };
-   wolfangaukang = {
--    email = "liquid.query960@4wrd.cc";
-+    email = "clone.gleeful135+nixpkgs@anonaddy.me";
-     github = "wolfangaukang";
-     githubId = 8378365;
-     name = "P. R. d. O.";
+Agreed. Currently I'm not convinced it is worth the effort tbh.
