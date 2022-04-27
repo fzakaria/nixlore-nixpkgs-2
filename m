@@ -1,62 +1,59 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "graysonhead" <graysonhead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `pkgs.dwarf-fortress-packages.dwarf-fortress-full` does not build on unstable
-Date: Wed, 27 Apr 2022 05:30:01 +0000
-Message-ID: <170572@nixpkgs.nixlore.dev>
+Subject: NixOS: Bluetooth not working (seems to be a bluez issue)
+Date: Wed, 27 Apr 2022 05:36:02 +0000
+Message-ID: <170573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170572
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170573
+X-GitHub-Login: graysonhead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-See log below.
+I just recently set up my laptop using nixos-unstable. When I set `hardware.bluetooth.enable = true;` and run `nixos-rebuild`, I get the following error.
+
+```
+Apr 27 00:05:37 deckchair systemd[1]: Starting Bluetooth service...
+Apr 27 00:05:37 deckchair systemd[161067]: bluetooth.service: Failed to set up mount namespacing: /run/systemd/unit-root/var/lib/bluetooth: No such file or directory
+Apr 27 00:05:37 deckchair systemd[161067]: bluetooth.service: Failed at step NAMESPACE spawning /nix/store/cpswxwgcbxfbqydiya4xkcdwx3ndawyr-bluez-5.64/libexec/bluetooth/bluetoothd: No such file or directory
+Apr 27 00:05:37 deckchair systemd[1]: bluetooth.service: Main process exited, code=exited, status=226/NAMESPACE
+Apr 27 00:05:37 deckchair systemd[1]: bluetooth.service: Failed with result 'exit-code'.
+Apr 27 00:05:37 deckchair systemd[1]: Failed to start Bluetooth service.
+```
+
+It looks like when my system built the bluez derivation, `bluetoothd` is missing.
+
+I did find a similar [issue](https://github.com/NixOS/nixpkgs/issues/39937), in the bluez project, but it seems unrelated to this specific issue, although strikingly similar.
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. `sudo nixos-rebuild switch --upgrade-all`
+1. Install Nixos
+2. Set `hardware.bluetooth.enable = true;`
+3. Run `nixos-rebuild switch` 
 
 ### Expected behavior
-Should build.
+Bluetooth service starts and bluetooth devices are usable.
 
-### Additional context
-
-Log:
-```console
-make[2]: *** [plugins/CMakeFiles/autogems.dir/build.make:76: plugins/CMakeFiles/autogems.dir/autogems.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1686: plugins/CMakeFiles/autogems.dir/all] Error 2
-In file included from /build/source/plugins/buildingplan-planner.cpp:16:
-/build/source/plugins/uicommon.h: In function 'std::string int_to_string(int)':
-/build/source/plugins/uicommon.h:163:59: error: taking address of rvalue [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-fpermissive-fpermissive8;;]
-  163 |     return static_cast<ostringstream*>( &(ostringstream() << n) )->str();
-      |                                          ~~~~~~~~~~~~~~~~~^~~~~
-[…]
-error: builder for '/nix/store/dick2v6psqpryw4a8qz625q6jzjad4wm-dfhack-base-0.47.05-r1.drv' failed with exit code 2
-error: 1 dependencies of derivation '/nix/store/r3n2a4hidrxh6qn8y4lx15fackxiyqbx-dfhack-0.47.05-r1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/f3cx1qn99azh7lkk9j35md44n5hcn6dv-dwarf-fortress-env-0.47.05.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/c5a58xfzhkcyd8y0xa7yyb274gnz7088-dwarf-fortress-init.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/w36lv1yygs67bc3ylkyyii91hvsdd180-dwarf-fortress-0.47.05.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/z0fdqhsl9yv4wr8y0xqlkjgrlbl1w9wl-dwarf-fortress-full.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/gpmp9wqr008lgvg8i5w1ld5f5c54s7m8-user-environment.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/851dcij9q1mdshq8s1rdv2f7vacwg2jv-etc.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/7af7qy0igyk0fybvmgrbhbfc02a22ws1-nixos-system-big-22.05pre372658.6a323903ad0.drv' failed to build
-```
 ### Notify maintainers
-@Baughn @numinit
+@ryantm (I didn't see any maintainers for Bluez in the metadata and your bot was the last to touch bluez)
 
 ### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
 ```console
-$ nix-shell -p nix-info --run "nix-info -m"
+[grayson@deckchair:~/nixos-configs]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/lqslhy9ywfxkhipy28sm9qprlmb7dlm8-nix-info
+copying path '/nix/store/lqslhy9ywfxkhipy28sm9qprlmb7dlm8-nix-info' from 'https://cache.nixos.org'...
  - system: `"x86_64-linux"`
- - host os: `Linux 5.15.34, NixOS, 22.05 (Quokka), 22.05pre369988.1ffba9f2f68`
+ - host os: `Linux 5.15.34, NixOS, 22.05 (Quokka)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixos-22.05pre372658.6a323903ad0"`
- - channels(victor): `""`
+ - version: `nix-env (Nix) 2.8.0`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
+
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/170572
+GitHub: https://github.com/NixOS/nixpkgs/issues/170573
