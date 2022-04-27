@@ -1,46 +1,40 @@
-From: "Felix Tenley" <dev@felschr.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers: update felschr
-Date: Wed, 27 Apr 2022 21:18:55 +0000
-Message-ID: <170672.patch.3d3929c26018@nixpkgs.nixlore.dev>
-In-Reply-To: <170672@nixpkgs.nixlore.dev>
-References: <170672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.types-requests: 2.27.20 -> 2.27.22
+Date: Wed, 27 Apr 2022 21:22:04 +0000
+Message-ID: <170673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170672/commits/3d3929c26018682049046d616e2bb78a869a353c
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170673
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+###### Description of changes
+Update to latest upstream release 2.27.22
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 36d7ae48119f..9a515d6ddfbf 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4092,11 +4092,18 @@
-     matrix = "@felschr:matrix.org";
-     github = "felschr";
-     githubId = 3314323;
--    name = "Felix Tenley";
--    keys = [{
--      longkeyid = "ed25519/0x910ACB9F6BD26F58";
--      fingerprint = "6AB3 7A28 5420 9A41 82D9  0068 910A CB9F 6BD2 6F58";
--    }];
-+    name = "Felix Schröter";
-+    keys = [
-+      {
-+        # historical
-+        longkeyid = "ed25519/0x910ACB9F6BD26F58";
-+        fingerprint = "6AB3 7A28 5420 9A41 82D9  0068 910A CB9F 6BD2 6F58";
-+      }
-+      {
-+        longkeyid = "ed25519/0x671E39E6744C807D";
-+        fingerprint = "7E08 6842 0934 AA1D 6821  1F2A 671E 39E6 744C 807D";
-+      }
-+    ];
-   };
-   ffinkdevs = {
-     email = "fink@h0st.space";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170673
+base-commit: 713b41d22ae7008cc5596c58f79459a23b3e9471
