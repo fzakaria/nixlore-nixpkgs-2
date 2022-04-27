@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upwork: use requireFile
-Date: Wed, 27 Apr 2022 16:46:00 +0000
-Message-ID: <169385.closed.1651077960@nixpkgs.nixlore.dev>
-In-Reply-To: <169385@nixpkgs.nixlore.dev>
-References: <169385@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coqtail-math:_20201124_=E2=86=92_8.?= =?utf-8?q?14?=
+Date: Wed, 27 Apr 2022 17:15:35 +0000
+Message-ID: <169481.merged.1651079735@nixpkgs.nixlore.dev>
+In-Reply-To: <169481@nixpkgs.nixlore.dev>
+References: <169481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169385
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169481
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a231ab1096537dd4f4852adec84ed7ebfc0e6c39.
