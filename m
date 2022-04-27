@@ -1,24 +1,27 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
-Date: Tue, 26 Apr 2022 21:10:10 +0000
-Message-ID: <147786.rc859148521@nixpkgs.nixlore.dev>
-In-Reply-To: <147786.rc857237044@nixpkgs.nixlore.dev>
-References: <147786@nixpkgs.nixlore.dev> <147786.rc857237044@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2022 16:13:48 +0000
+Message-ID: <147786.rc859988957@nixpkgs.nixlore.dev>
+In-Reply-To: <147786.patch.aeb936593cc3@nixpkgs.nixlore.dev>
+References: <147786@nixpkgs.nixlore.dev> <147786.patch.aeb936593cc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#discussion_r859148521
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#discussion_r859988957
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/supergfxctl/default.nix b/pkgs/tools/misc/supergfxctl/default.nix
-> @@ -0,0 +1,43 @@
-> +{ lib, rustPlatform, fetchFromGitLab, pkg-config, udev, kmod }:
+> diff --git a/pkgs/tools/misc/asusctl/default.nix b/pkgs/tools/misc/asusctl/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
 > +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "supergfxctl";
-> +  version = "2.0.5";
+> +  cargoHash = "sha256-bFfO6UAje+Wmcfi85IGgzK0GmE16dJxb8xDlcFHrX+M=";
+> +
+> +  # Use default phases since the build scripts install systemd services, udev rules, ... too
+> +  makeFlags = [ "prefix=${placeholder "out"}" "configdir=${placeholder "out"}/etc" ];
+> +  buildPhase = "buildPhase";
+> +  installPhase = "installPhase";
+> +
 
-Yeah, let's just get this merged for now, it's gotten a bit ridiculous.
-I won't be able to test this until the weekend, though.
+What is that?
