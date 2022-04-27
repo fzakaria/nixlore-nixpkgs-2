@@ -1,40 +1,51 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_zen: 5.17.2-zen3 -> 5.17.5-zen1
-Date: Wed, 27 Apr 2022 21:12:04 +0000
-Message-ID: <170670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxKernel.kernels.linux_zen: 5.17.2-zen3 -> 5.17.5-zen1
+Date: Wed, 27 Apr 2022 21:12:05 +0000
+Message-ID: <170670.patch.59d5009069d3@nixpkgs.nixlore.dev>
+In-Reply-To: <170670@nixpkgs.nixlore.dev>
+References: <170670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170670/commits/59d5009069d32e7266dd30ab0fa6be768b38bac8
 X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update Zen kernel to [v5.17.5-zen1, released 2022 April 27](https://github.com/zen-kernel/zen-kernel/releases/tag/v5.17.5-zen1).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170670
-base-commit: 1248ea16e1a2009dec2f7a88fba7a77fd77d3a07
+ pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/update-zen.sh | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
+index 0d9d34588a9e..aec27a7620ae 100644
+--- a/pkgs/os-specific/linux/kernel/linux-zen.nix
++++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   # having the full version string here makes it easier to update
+-  modDirVersion = "5.17.2-zen3";
++  modDirVersion = "5.17.5-zen1";
+   parts = lib.splitString "-" modDirVersion;
+   version = lib.elemAt parts 0;
+   suffix = lib.elemAt parts 1;
+@@ -20,7 +20,7 @@ buildLinux (args // {
+     owner = "zen-kernel";
+     repo = "zen-kernel";
+     inherit rev;
+-    sha256 = "sha256-q6Cc3wQHDXzyt2hx3+CS8N74myC6ra/Y+8IHQxTkoLo=";
++    sha256 = "sha256-DWkdnSG+4qMAFdGDmtEItaQZnIiorxLYMqdq5eBqQfs=";
+   };
+ 
+   structuredExtraConfig = with lib.kernel; {
+diff --git a/pkgs/os-specific/linux/kernel/update-zen.sh b/pkgs/os-specific/linux/kernel/update-zen.sh
+index 1532d7be02b3..48b29b6dd43d 100755
+--- a/pkgs/os-specific/linux/kernel/update-zen.sh
++++ b/pkgs/os-specific/linux/kernel/update-zen.sh
+@@ -18,4 +18,4 @@ sed -i -e "s!modDirVersion = \".*\"!modDirVersion = \"${new}\"!" "$path"
+ checksum=$(nix-prefetch "(import ${nixpkgs} {}).linuxPackages_zen.kernel")
+ sed -i -e "s!sha256 = \".*\"!sha256 = \"${checksum}\"!" "$path"
+ 
+-git commit -m "linux_zen: ${old} -> ${new}" $path
++git commit -m "linuxKernel.kernels.linux_zen: ${old} -> ${new}" $path
