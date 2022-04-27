@@ -1,27 +1,27 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Wed, 27 Apr 2022 16:13:09 +0000
-Message-ID: <158486.rc859988359@nixpkgs.nixlore.dev>
-In-Reply-To: <158486.rc854217611@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev> <158486.rc854217611@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2022 16:13:53 +0000
+Message-ID: <158486.rc859989033@nixpkgs.nixlore.dev>
+In-Reply-To: <158486.rc853466919@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev> <158486.rc853466919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r859988359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r859989033
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/template.nix b/pkgs/applications/virtualization/singularity/template.nix
-> @@ -0,0 +1,163 @@
+> diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +, src
-> +, projectName # "apptainer" or "singularity"
-> +  # These cannot be correctly override with `overrideAttrs`
-> +, vendorSha256 ? null
-> +, deleteVendor ? false
-> +, proxyVendor ? false
-> +, doCheck ? true
-> +, withoutSuid ? true # Required to run containers without suid
+> +
+> +    src = fetchurl {
+> +      url = "https://github.com/hpcng/singularity/releases/download/v${version}/singularity-${version}.tar.gz";
+> +      sha256 = "sha256-u1o7dnCsnHpLPOWyyfPWtb5g4hsI0zjJ39q7eyqZ9Sg=";
+> +    };
+> +  }).overrideAttrs (oldAttrs: {
+> +    meta = oldAttrs.meta // (with lib; {
+> +      description = oldAttrs.meta.description + " (leagacy version before renaming)";
 
-🤔 should we then expose `apptainerWithoutSuid` attributes so that these are cached by `hydra`?
+I honestly don't know. Maybe even pass the description as an argument into the template derivation?
