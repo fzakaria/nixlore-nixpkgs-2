@@ -1,12 +1,12 @@
 From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocm-smi: 5.0.2 -> 5.1.0
-Date: Wed, 27 Apr 2022 05:23:38 +0000
-Message-ID: <166564.r954335303@nixpkgs.nixlore.dev>
-In-Reply-To: <166564@nixpkgs.nixlore.dev>
-References: <166564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocm-thunk: 5.0.2 -> 5.1.0
+Date: Wed, 27 Apr 2022 05:23:45 +0000
+Message-ID: <166566.r954335369@nixpkgs.nixlore.dev>
+In-Reply-To: <166566@nixpkgs.nixlore.dev>
+References: <166566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166564#pullrequestreview-954335303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166566#pullrequestreview-954335369
 X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
