@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.35.3 -> 2.36.0
-Date: Wed, 27 Apr 2022 07:30:51 +0000
-Message-ID: <169223.c1110646439@nixpkgs.nixlore.dev>
-In-Reply-To: <169223@nixpkgs.nixlore.dev>
-References: <169223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: make stage3.{gmp,mpfr,mpc,isl} do what the comment says
+Date: Wed, 27 Apr 2022 07:38:31 +0000
+Message-ID: <169378.c1110654179@nixpkgs.nixlore.dev>
+In-Reply-To: <169378@nixpkgs.nixlore.dev>
+References: <169378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169223#issuecomment-1110646439
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169378#issuecomment-1110654179
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And tests... I suppose well have to disable one, at least on aarch64-darwin?  (the other three built OK)
-https://hydra.nixos.org/build/174778232
+The aarch64-darwin builder timeout appears to not be functioning correctly.
