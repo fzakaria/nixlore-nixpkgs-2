@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx-sso: add environmentfile config load
-Date: Sat, 16 Apr 2022 03:23:54 +0000
-Message-ID: <98001.c1100523295@nixpkgs.nixlore.dev>
-In-Reply-To: <98001@nixpkgs.nixlore.dev>
-References: <98001@nixpkgs.nixlore.dev>
+Subject: Re: J addons
+Date: Wed, 27 Apr 2022 20:24:38 +0000
+Message-ID: <97940.c1111446804@nixpkgs.nixlore.dev>
+In-Reply-To: <97940@nixpkgs.nixlore.dev>
+References: <97940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98001#issuecomment-1100523295
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97940#issuecomment-1111446804
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this really just needs a merge...
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
