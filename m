@@ -1,25 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] config.strictDepsByDefault: init option
-Date: Wed, 27 Apr 2022 20:03:49 +0000
-Message-ID: <170638.rc860199748@nixpkgs.nixlore.dev>
-In-Reply-To: <170638.rc859967641@nixpkgs.nixlore.dev>
-References: <170638@nixpkgs.nixlore.dev> <170638.rc859967641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easycrypt: init at 2022.04
+Date: Wed, 27 Apr 2022 20:04:16 +0000
+Message-ID: <170602.rc860200112@nixpkgs.nixlore.dev>
+In-Reply-To: <170602.rc859924227@nixpkgs.nixlore.dev>
+References: <170602@nixpkgs.nixlore.dev> <170602.rc859924227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170638#discussion_r860199748
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170602#discussion_r860200112
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-> @@ -32,6 +32,10 @@ let
->        feature = "run <literal>checkPhase</literal> by default";
->      };
-> 
-> +    strictDepsByDefault = mkMassRebuild {
-> +      feature = "set <literal>strictDeps</literal> to true by default";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3323,6 +3323,10 @@ with pkgs;
+>  
+>    earlyoom = callPackage ../os-specific/linux/earlyoom { };
+>  
+> +  easycrypt = callPackage ../applications/science/logic/easycrypt { };
+> +
+> +  easycrypt-runtest = callPackage ../applications/science/logic/easycrypt/runtest.nix { };
 
-these aren't rendered anywhere.
-
-strictDeps isn't documented properly anywhere and it shouldn't be documented here but in the stdenv chapter in the manual
+What do you mean?
