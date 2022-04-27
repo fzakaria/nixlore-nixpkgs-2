@@ -1,15 +1,29 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PHP-CGI does not have any extensions loaded
-Date: Wed, 27 Apr 2022 03:32:07 +0000
-Message-ID: <169727.closed.1651030327@nixpkgs.nixlore.dev>
-In-Reply-To: <169727@nixpkgs.nixlore.dev>
-References: <169727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] colmap: fix for cuda11.6/gcc11
+Date: Wed, 27 Apr 2022 03:40:37 +0000
+Message-ID: <169623.rc859348968@nixpkgs.nixlore.dev>
+In-Reply-To: <169623.rc859250194@nixpkgs.nixlore.dev>
+References: <169623@nixpkgs.nixlore.dev> <169623.rc859250194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169727
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169623#discussion_r859348968
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
+> @@ -1,10 +1,14 @@
+> [...]
+> +  cudaSupport ? false, cudaPackages }:
+>  
+> -assert !cudaSupport || cudatoolkit != null;
+> +assert cudaSupport -> cudaPackages != { };
+>  
+> -let boost_static = boost17x.override { enableStatic = true; };
+> +let
+> +  boost_static = boost17x.override { enableStatic = true; };
+
+> Although static is by default preferable to dynamic.
+
+Why is this? In Nix, shared libraries seem much more space efficient while still locking down the exact library versions. What's the benefit to static libraries?
