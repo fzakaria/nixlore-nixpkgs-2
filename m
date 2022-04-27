@@ -1,27 +1,30 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.prisma: 3.12.0 -> 3.13.0
-Date: Wed, 27 Apr 2022 13:59:11 +0000
-Message-ID: <170587.rc859836887@nixpkgs.nixlore.dev>
-In-Reply-To: <170587.rc859833818@nixpkgs.nixlore.dev>
-References: <170587@nixpkgs.nixlore.dev> <170587.rc859833818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/strings: add toShellVars
+Date: Wed, 27 Apr 2022 14:00:34 +0000
+Message-ID: <170583.rc859838529@nixpkgs.nixlore.dev>
+In-Reply-To: <170583.rc859792271@nixpkgs.nixlore.dev>
+References: <170583@nixpkgs.nixlore.dev> <170583.rc859792271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170587#discussion_r859836887
-X-GitHub-Login: pimeys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170583#discussion_r859838529
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
-> @@ -62,3 +62,15 @@ rustPlatform.buildRustPackage rec {
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -324,6 +325,65 @@ rec {
 > [...]
-> +### Troubleshooting
-> +# Here's an example application using Prisma with Nix: https://github.com/pimeys/nix-prisma-example
-> +# At example's `flake.nix` shellHook, notice the requirement of defining environment variables for prisma, it's values will show on `prisma --version`.
-> +# Read the example's README: https://github.com/pimeys/nix-prisma-example/blob/main/README.md
-> +# Prisma requires 2 packages, `prisma-engines` and `nodePackages.prisma`, to be at *exact* same versions.
-> +# Certify at `package.json` that dependencies "@prisma/client" and "prisma" are equal, meaning no caret (`^`) in version.
-> +# Configure NPM to use exact version: `npm config set save-exact=true`
-> +# Delete `package-lock.json` and rebuild it by running `npm install`.
+> +
+> +     Example:
+> +       ''
+> +         ${toShellVar foo "some string"}
+> +         [[ "$foo" == "some string" ]]
+> +       ''
+> +  */
+> +  toShellVar = name: value:
 
-fixed, but instead of using the word `folder` we can use `directory`...
+> Or `isValidPosixName`
+
+That's a convenient coincidence.
+Let's go with that. It solves the little collision in our terminology here, without long names. I agree "assignment" is a bit cumbersome.
