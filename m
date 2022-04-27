@@ -1,27 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morph: 1.6.0 -> 1.7.0
-Date: Wed, 27 Apr 2022 11:47:31 +0000
-Message-ID: <169708.rc859696995@nixpkgs.nixlore.dev>
-In-Reply-To: <169708.patch.d704edb7751e@nixpkgs.nixlore.dev>
-References: <169708@nixpkgs.nixlore.dev> <169708.patch.d704edb7751e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entt: 3.9.0 -> 3.10.0
+Date: Wed, 27 Apr 2022 12:10:09 +0000
+Message-ID: <169804.merged.1651061409@nixpkgs.nixlore.dev>
+In-Reply-To: <169804@nixpkgs.nixlore.dev>
+References: <169804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169708#discussion_r859696995
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169804
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/morph/default.nix b/pkgs/tools/package-management/morph/default.nix
-> @@ -1,33 +1,33 @@
-> [...]
->    };
->  
->    vendorSha256 = "08zzp0h4c4i5hk4whz06a3da7qjms6lr36596vxz0d8q0n7rspr9";
->  
-> -  nativeBuildInputs = [ makeWrapper go-bindata ];
-> +  nativeBuildInputs = [ makeWrapper ];
->  
->    ldflags = [
-
-`ldflags` is configure phase. It comes before build phase.
+Merged into master as c9f6d67ef43a635b5a1ddb9b26ba33fbf8eb6ef7.
