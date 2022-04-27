@@ -1,15 +1,25 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alps: 2021-09-29 -> 2022-03-01
-Date: Wed, 27 Apr 2022 12:07:43 +0000
-Message-ID: <170503.c1110921612@nixpkgs.nixlore.dev>
-In-Reply-To: <170503@nixpkgs.nixlore.dev>
-References: <170503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: reduce closure size
+Date: Wed, 27 Apr 2022 12:08:04 +0000
+Message-ID: <170460.rc859713241@nixpkgs.nixlore.dev>
+In-Reply-To: <170460@nixpkgs.nixlore.dev>
+References: <170460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170503#issuecomment-1110921612
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#discussion_r859713241
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My apologies. It's supposed to be 2022-03-01, not 2021-03-01. I will fix that later today, hopefully.
+> diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
+> @@ -16,4 +16,8 @@ with lib;
+>    documentation.nixos.enable = mkDefault false;
+>  
+>    programs.command-not-found.enable = mkDefault false;
+> +
+> +  security.polkit.enable = mkDefault false;
+> +
+> +  services.udisks2.enable = mkDefault false;
+
+Does gparted and similar tools still work then?
