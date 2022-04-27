@@ -1,45 +1,34 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "Felix Tenley" <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix etebase-server pyproject build error
-Date: Wed, 27 Apr 2022 21:18:52 +0000
-Message-ID: <170672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] etebase-server: fix build
+Date: Wed, 27 Apr 2022 21:18:53 +0000
+Message-ID: <170672.patch.ead46754b4b4@nixpkgs.nixlore.dev>
+In-Reply-To: <170672@nixpkgs.nixlore.dev>
+References: <170672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170672/commits/ead46754b4b4b1ef2ca932079be420dbc718f056
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes build issues with `etebase-server`:
-https://hydra.nixos.org/job/nixpkgs/trunk/etebase-server.x86_64-linux
-I've also cleaned up the dependencies.
-
-I'm not sure why the pyproject setup started to fail and I haven't seen any other packages being affected by this issue.
-Switching to `format = "other"` resolves this issue for `etebase-server` at least.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+For some reason the pyproject build setp started to fail. Since the
+pyproject.toml is basically empty I'm switching this project to the
+format "other".
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170672
-base-commit: 713b41d22ae7008cc5596c58f79459a23b3e9471
+ pkgs/servers/etebase/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
+index e340d1ff2a50..8b5679515889 100644
+--- a/pkgs/servers/etebase/default.nix
++++ b/pkgs/servers/etebase/default.nix
+@@ -12,7 +12,7 @@ in
+ buildPythonPackage rec {
+   pname = "etebase-server";
+   version = "0.8.3";
+-  format = "pyproject";
++  format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "etesync";
