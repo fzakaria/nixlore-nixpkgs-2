@@ -1,17 +1,17 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocm-thunk: 5.0.2 -> 5.1.0
-Date: Wed, 27 Apr 2022 05:23:45 +0000
-Message-ID: <166566.r954335369@nixpkgs.nixlore.dev>
-In-Reply-To: <166566@nixpkgs.nixlore.dev>
-References: <166566@nixpkgs.nixlore.dev>
+Subject: Re: 22.05 Feature Freeze
+Date: Wed, 27 Apr 2022 06:55:46 +0000
+Message-ID: <167025.c1110614931@nixpkgs.nixlore.dev>
+In-Reply-To: <167025@nixpkgs.nixlore.dev>
+References: <167025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166566#pullrequestreview-954335369
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1110614931
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Enabling both `libcontainer` based software such as `runc`/`podman` and NixOS containers have been broken for years (https://github.com/NixOS/nixpkgs/issues/77925) and is fixed by moving configuration/state directories.
 
-Reviewed-by: athas <athas@users.noreply.github.com>
+This is addressed by https://github.com/NixOS/nixpkgs/pull/87268 which should go in 22.05.
