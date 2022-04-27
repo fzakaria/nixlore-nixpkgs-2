@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] implement fscrypt for PAM
-Date: Sat, 16 Apr 2022 04:15:52 +0000
-Message-ID: <101604.c1100564238@nixpkgs.nixlore.dev>
-In-Reply-To: <101604@nixpkgs.nixlore.dev>
-References: <101604@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon: disable gnome ssh agent when gpg-agent is used for SSH
+Date: Wed, 27 Apr 2022 20:24:35 +0000
+Message-ID: <101616.c1111446767@nixpkgs.nixlore.dev>
+In-Reply-To: <101616@nixpkgs.nixlore.dev>
+References: <101616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101604#issuecomment-1100564238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101616#issuecomment-1111446767
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
