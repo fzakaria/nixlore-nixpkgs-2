@@ -1,41 +1,27 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ginkgo: 2.1.3 -> 2.1.4
-Date: Wed, 27 Apr 2022 14:13:07 +0000
-Message-ID: <170629.patch.119ce9d9d52f@nixpkgs.nixlore.dev>
-In-Reply-To: <170629@nixpkgs.nixlore.dev>
-References: <170629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.prisma: 3.12.0 -> 3.13.0
+Date: Wed, 27 Apr 2022 14:14:38 +0000
+Message-ID: <170587.rc859853869@nixpkgs.nixlore.dev>
+In-Reply-To: <170587.rc859849019@nixpkgs.nixlore.dev>
+References: <170587@nixpkgs.nixlore.dev> <170587.rc859849019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170629/commits/119ce9d9d52fee0ffe5e54c2c3ebc25e4f9f60a1
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170587#discussion_r859853869
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ginkgo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
+> @@ -62,3 +62,15 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +### Troubleshooting
+> +# Here's an example application using Prisma with Nix: https://github.com/pimeys/nix-prisma-example
+> +# At example's `flake.nix` shellHook, notice the requirement of defining environment variables for prisma, it's values will show on `prisma --version`.
+> +# Read the example's README: https://github.com/pimeys/nix-prisma-example/blob/main/README.md
+> +# Prisma requires 2 packages, `prisma-engines` and `nodePackages.prisma`, to be at *exact* same versions.
+> +# Certify at `package.json` that dependencies "@prisma/client" and "prisma" are equal, meaning no caret (`^`) in version.
+> +# Configure NPM to use exact version: `npm config set save-exact=true`
+> +# Delete `package-lock.json`, delete `node_modules` directory and run `npm install`.
 
-diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
-index 9985d43da2f7..d06a63d12f0b 100644
---- a/pkgs/development/tools/ginkgo/default.nix
-+++ b/pkgs/development/tools/ginkgo/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "ginkgo";
--  version = "2.1.3";
-+  version = "2.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "onsi";
-     repo = "ginkgo";
-     rev = "v${version}";
--    sha256 = "sha256-q+m1NDl9zd6ueyBTzbzlvHIQyoIul5dAfUQ6UK4wlrc=";
-+    sha256 = "sha256-5MVOJingEJojJA79nHJDWwso3eunjox/d+JzX11X46Q=";
-   };
--  vendorSha256 = "sha256-kMQ60HdsorZU27qoOY52DpwFwP+Br2bp8mRx+ZwnQlI=";
-+  vendorSha256 = "sha256-RFI87HCw+/4J8YKLZ7Kt7D2PNmwr1qXEiHCCLlBHtPA=";
- 
-   # integration tests expect more file changes
-   # types tests are missing CodeLocation
+I mean Windows had these icons for directories that are folder shaped, and that's how the term got into our vocabulary. Underneath they are directories...
