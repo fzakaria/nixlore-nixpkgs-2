@@ -1,26 +1,20 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] feat: add support for the RaspberryPi CM4
-Date: Wed, 27 Apr 2022 02:38:42 +0000
-Message-ID: <170528.rc859324688@nixpkgs.nixlore.dev>
-In-Reply-To: <170528.rc859308457@nixpkgs.nixlore.dev>
-References: <170528@nixpkgs.nixlore.dev> <170528.rc859308457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] buildRustCrate: don't try to set CARGO_FEATURE_ variables for `dep:` features
+Date: Wed, 27 Apr 2022 02:40:42 +0000
+Message-ID: <170555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170528#discussion_r859324688
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170555
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/sd-card/sd-image-aarch64.nix b/nixos/modules/installer/sd-card/sd-image-aarch64.nix
-> @@ -39,6 +39,17 @@
->          # Supported in newer board revisions
->          arm_boost=1
->  
-> +        [cm4]
-> +        kernel=u-boot-rpi4.bin
-> +        enable_gic=1
-> +        armstub=armstub8-gic.bin
-> +        disable_overscan=1
+Bot-based backport to `release-21.11`, triggered by a label in #168865.
 
-I'm not confident. Let me test.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170555
+base-commit: a3917caedfead19f853aa5769de4c3ea4e4db584
