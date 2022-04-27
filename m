@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] tpm2-pkcs11: 1.7.0 -> 1.8.0
-Date: Wed, 27 Apr 2022 04:19:03 +0000
-Message-ID: <170541.c1110521224@nixpkgs.nixlore.dev>
-In-Reply-To: <170541@nixpkgs.nixlore.dev>
-References: <170541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: if hostPlatform.isPower64, configure with "--with-long-double-64"
+Date: Wed, 27 Apr 2022 04:22:47 +0000
+Message-ID: <170402.c1110523366@nixpkgs.nixlore.dev>
+In-Reply-To: <170402@nixpkgs.nixlore.dev>
+References: <170402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170541#issuecomment-1110521224
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170402#issuecomment-1110523366
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably the one I should have merged, but it's in staging-21.11 from other backport
+Getting gcc, mpfr, and glibc to play nice together with anything other than the nonstandard IBM doubles is a major struggle.  I'm shelving this for now and will simply mark packages with `doCheck=false` where the tests fail due to nonstandard floating point weirdness.
