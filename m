@@ -1,17 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm17-ce, graalvm11-ce: 22.0.0.2 -> 22.1.0
-Date: Wed, 27 Apr 2022 23:31:05 +0000
-Message-ID: <170687.c1111575629@nixpkgs.nixlore.dev>
-In-Reply-To: <170687@nixpkgs.nixlore.dev>
-References: <170687@nixpkgs.nixlore.dev>
+Subject: Package Requests: httm, a ZFS CLI
+Date: Wed, 27 Apr 2022 23:35:02 +0000
+Message-ID: <170698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170687#issuecomment-1111575629
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170698
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested some packages, they all looks to be working fine.
+**Project description**
 
-Just waiting until Hydra rebuild some packages, but I would say this PR is good to go.
+httm prints the size, date and corresponding locations of available unique versions (deduplicated by modify time and size) of files residing on ZFS snapshots, but can also be used interactively to view and restore such files. httm might change the way you use ZFS snapshots (because ZFS isn't designed for finding for unique file versions) or the Time Machine concept (because httm is very fast!).
+
+**Metadata**
+
+* homepage URL: https://github.com/kimono-koans/httm
+* source URL: https://github.com/kimono-koans/httm
+* license: Mozilla Public License 2.0
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170698
