@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.24.4 -> 0.25.0
-Date: Wed, 27 Apr 2022 03:43:13 +0000
-Message-ID: <170545.c1110503259@nixpkgs.nixlore.dev>
-In-Reply-To: <170545@nixpkgs.nixlore.dev>
-References: <170545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] feat: add support for the RaspberryPi CM4
+Date: Wed, 27 Apr 2022 03:55:17 +0000
+Message-ID: <170528.merged.1651031717@nixpkgs.nixlore.dev>
+In-Reply-To: <170528@nixpkgs.nixlore.dev>
+References: <170528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170545#issuecomment-1110503259
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170528
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build kitty
-
-Having wip in the title might be the reason why ofborg didn't build kitty automatically
+Merged into master as d6b996030dd21c6509803267584b9aca3e133a07.
