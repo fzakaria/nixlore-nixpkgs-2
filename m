@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/lighthouse: initial lighthouse ethereum service
-Date: Wed, 27 Apr 2022 19:24:07 +0000
-Message-ID: <128984.c1111393229@nixpkgs.nixlore.dev>
-In-Reply-To: <128984@nixpkgs.nixlore.dev>
-References: <128984@nixpkgs.nixlore.dev>
+Subject: Re: package request: vignette
+Date: Wed, 27 Apr 2022 20:24:12 +0000
+Message-ID: <128704.c1111446416@nixpkgs.nixlore.dev>
+In-Reply-To: <128704@nixpkgs.nixlore.dev>
+References: <128704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128984#issuecomment-1111393229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128704#issuecomment-1111446416
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
