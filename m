@@ -1,38 +1,15 @@
-From: "lunik1" <ch.gpg@themaw.xyz>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_megacmd:_1.5.0_=E2=86=92_1.5.0c?=
-Date: Wed, 27 Apr 2022 11:33:12 +0000
-Message-ID: <170610.patch.43a925d56672@nixpkgs.nixlore.dev>
-In-Reply-To: <170610@nixpkgs.nixlore.dev>
-References: <170610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] chromium: 100.0.4896.127 -> 101.0.4951.41
+Date: Wed, 27 Apr 2022 11:35:50 +0000
+Message-ID: <170586.merged.1651059350@nixpkgs.nixlore.dev>
+In-Reply-To: <170586@nixpkgs.nixlore.dev>
+References: <170586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170610/commits/43a925d56672b4e43d12848efc85d1a4c6a72a32
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170586
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/megacmd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/megacmd/default.nix b/pkgs/applications/misc/megacmd/default.nix
-index 698925220aaf..afdfc6c905e0 100644
---- a/pkgs/applications/misc/megacmd/default.nix
-+++ b/pkgs/applications/misc/megacmd/default.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "megacmd";
--  version = "1.5.0";
-+  version = "1.5.0c";
- 
-   src = fetchFromGitHub {
-     owner = "meganz";
-     repo = "MEGAcmd";
-     rev = "${version}_Linux";
--    sha256 = "Y/FkbN9mTuBpcKCSQg0M+3/IPzJ58X4iZhX2kMVDv7A=";
-+    sha256 = "sha256-JHuGkf6TBOZMvoP7Izm5/T9AWxyjaqrxR99x4bm7tVE=";
-     fetchSubmodules = true;
-   };
- 
+Merged into release-21.11 as 269d35f70441a61bf1bd25350449a3518bfe7f7e.
