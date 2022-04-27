@@ -1,24 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jc: 1.18.6 -> 1.18.7
-Date: Wed, 27 Apr 2022 10:51:57 +0000
-Message-ID: <170582.r954699655@nixpkgs.nixlore.dev>
-In-Reply-To: <170582@nixpkgs.nixlore.dev>
-References: <170582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2022-04-23 -> 2022-04-27
+Date: Wed, 27 Apr 2022 10:52:15 +0000
+Message-ID: <170593.r954699937@nixpkgs.nixlore.dev>
+In-Reply-To: <170593@nixpkgs.nixlore.dev>
+References: <170593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170582#pullrequestreview-954699655
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170593#pullrequestreview-954699937
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 170582` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Change looks good to me.
 
-  2 packages built:
-
-- jc (python39Packages.jc)
-- python310Packages.jc
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
