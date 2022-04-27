@@ -1,44 +1,56 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake/setup.sh: allow for cmakeBuildDir to be configured
-Date: Wed, 27 Apr 2022 23:28:56 +0000
-Message-ID: <170697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake/setup.sh: allow for cmakeBuildDir to be configured
+Date: Wed, 27 Apr 2022 23:28:57 +0000
+Message-ID: <170697.patch.3d17b4c305ce@nixpkgs.nixlore.dev>
+In-Reply-To: <170697@nixpkgs.nixlore.dev>
+References: <170697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170697/commits/3d17b4c305cefef284109fa9d426b00f3e5072c6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-For some projects like protobuf, there's a top-level `BUILD` file, which conflicts with the convention to use a `build` directory on  case insensitive file systems.
-
-Could do `dontUseCmakeBuildDir = true; cmakeDir = "cmake";`, but it doesn't feel right.
-
-Example repo: https://github.com/protocolbuffers/protobuf
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170697
-base-commit: 0df46e6fd8662e8dda786a430fc7baf17681172b
+ .../tools/build-managers/cmake/setup-hook.sh        | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+index 50f23f1bb7b1..1d25887754ad 100755
+--- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+@@ -15,6 +15,9 @@ fixCmakeFiles() {
+ cmakeConfigurePhase() {
+     runHook preConfigure
+ 
++    # default to CMake defaults if unset
++    : ${cmakeBuildDir:=build}
++
+     export CTEST_OUTPUT_ON_FAILURE=1
+     if [ -n "${enableParallelChecking-1}" ]; then
+         export CTEST_PARALLEL_LEVEL=$NIX_BUILD_CORES
+@@ -25,9 +28,11 @@ cmakeConfigurePhase() {
+     fi
+ 
+     if [ -z "${dontUseCmakeBuildDir-}" ]; then
+-        mkdir -p build
+-        cd build
+-        cmakeDir=${cmakeDir:-..}
++        mkdir -p "$cmakeBuildDir"
++        cd "$cmakeBuildDir"
++        : ${cmakeDir:=..}
++    else
++        : ${cmakeDir:=.}
+     fi
+ 
+     if [ -z "${dontAddPrefix-}" ]; then
+@@ -118,7 +123,7 @@ cmakeConfigurePhase() {
+ 
+     echo "cmake flags: $cmakeFlags ${cmakeFlagsArray[@]}"
+ 
+-    cmake ${cmakeDir:-.} $cmakeFlags "${cmakeFlagsArray[@]}"
++    cmake "$cmakeDir" $cmakeFlags "${cmakeFlagsArray[@]}"
+ 
+     if ! [[ -v enableParallelBuilding ]]; then
+         enableParallelBuilding=1
