@@ -1,13 +1,13 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gucci: 0.1.0 -> 1.5.4
-Date: Wed, 27 Apr 2022 06:29:10 +0000
-Message-ID: <167544.rc859429213@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2022 06:45:48 +0000
+Message-ID: <167544.rc859439972@nixpkgs.nixlore.dev>
 In-Reply-To: <167544.rc859321309@nixpkgs.nixlore.dev>
 References: <167544@nixpkgs.nixlore.dev> <167544.rc859321309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167544#discussion_r859429213
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167544#discussion_r859439972
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "0ksrmzb3iggc7gm51fl0jbb15d0gmpclslpkq2sl2xjzk29pkllq";
 > +    rev = "1c7800b2079702ff99dcc0d9bc2934d797c94812";
 
-There is a `1.5.4` branch also. `1.5.4` is ambiguous.
+I guess we can use `rev = "refs/tags/${version}";` then :thinking:
