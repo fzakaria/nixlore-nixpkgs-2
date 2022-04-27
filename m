@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qscreenshot: 1.0 -> unstable-2021-10-18
-Date: Wed, 27 Apr 2022 06:15:01 +0000
-Message-ID: <170532.r954369008@nixpkgs.nixlore.dev>
-In-Reply-To: <170532@nixpkgs.nixlore.dev>
-References: <170532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.teslajsonpy: 2.0.3 -> 2.1.0
+Date: Wed, 27 Apr 2022 06:35:28 +0000
+Message-ID: <170552.r954385943@nixpkgs.nixlore.dev>
+In-Reply-To: <170552@nixpkgs.nixlore.dev>
+References: <170552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170532#pullrequestreview-954369008
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170552#pullrequestreview-954385943
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
