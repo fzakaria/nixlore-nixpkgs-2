@@ -1,15 +1,15 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-cli: Could not find a version that satisfies the requirement azure-mgmt-servicelinker==1.0.0b1
-Date: Wed, 27 Apr 2022 10:26:21 +0000
-Message-ID: <170043.c1110836050@nixpkgs.nixlore.dev>
-In-Reply-To: <170043@nixpkgs.nixlore.dev>
-References: <170043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.Nikola: 8.2.0 -> 8.2.1
+Date: Wed, 27 Apr 2022 11:17:54 +0000
+Message-ID: <170038.merged.1651058274@nixpkgs.nixlore.dev>
+In-Reply-To: <170038@nixpkgs.nixlore.dev>
+References: <170038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170043#issuecomment-1110836050
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170038
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also run into this. Is there a workaround we can use until it gets fixed?
+Merged into master as df25bab4b4feee394e3014feac747b7089d2c1c6.
