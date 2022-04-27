@@ -1,12 +1,12 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] colmap: fix for cuda11.6/gcc11
-Date: Wed, 27 Apr 2022 00:07:10 +0000
-Message-ID: <169623.rc859250194@nixpkgs.nixlore.dev>
-In-Reply-To: <169623.patch.218f4ff3e0ba@nixpkgs.nixlore.dev>
-References: <169623@nixpkgs.nixlore.dev> <169623.patch.218f4ff3e0ba@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2022 00:10:06 +0000
+Message-ID: <169623.rc859252649@nixpkgs.nixlore.dev>
+In-Reply-To: <169623.rc859250194@nixpkgs.nixlore.dev>
+References: <169623@nixpkgs.nixlore.dev> <169623.rc859250194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169623#discussion_r859250194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169623#discussion_r859252649
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  boost_static = boost17x.override { enableStatic = true; };
 
-Why do we need `enableStatic`? Why wasn't this necessary before?
+oh oops just saw that this was necessary before... wait why is it necessary? does colmap support building against shared boost libs?
