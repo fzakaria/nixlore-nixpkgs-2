@@ -1,27 +1,19 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/strings: add toShellVars
-Date: Wed, 27 Apr 2022 08:55:31 +0000
-Message-ID: <170583.rc859551044@nixpkgs.nixlore.dev>
-In-Reply-To: <170583.rc859547879@nixpkgs.nixlore.dev>
-References: <170583@nixpkgs.nixlore.dev> <170583.rc859547879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.connexion: 2.12.0 -> 2.13.0
+Date: Wed, 27 Apr 2022 08:58:40 +0000
+Message-ID: <170580.r954555196@nixpkgs.nixlore.dev>
+In-Reply-To: <170580@nixpkgs.nixlore.dev>
+References: <170580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170583#discussion_r859551044
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170580#pullrequestreview-954555196
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -324,6 +325,53 @@ rec {
-> [...]
-> +         foo = "value";
-> +         bar = "value";
-> +       in ''
-> +         ${lib.mkShellVars { inherit foo bar; }}
-> +         [[ "$foo" == "$bar" ]]
-> +       ''
-> +  */
-> +  mkShellVars = vars: concatStringsSep "\n" (lib.mapAttrsToList (name: value:
+Approved.
 
-Alternatively, maybe we always should define local variables? This would discourage the use of global variables and the user could always override the behavior by calling `declare -g {varname}` themselves.
+LGTM, checked that the upstream change seems to be correct (the old repo under "zalando" redirects to the new under "spec-first").
+
+Reviewed-by: delroth <delroth@users.noreply.github.com>
