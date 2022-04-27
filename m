@@ -1,15 +1,15 @@
-From: "DAlperin" <DAlperin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prisma 3.12.0 is broken
-Date: Wed, 27 Apr 2022 14:06:34 +0000
-Message-ID: <170550.c1111047440@nixpkgs.nixlore.dev>
-In-Reply-To: <170550@nixpkgs.nixlore.dev>
-References: <170550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpcap: move dev things to extra output
+Date: Wed, 27 Apr 2022 14:30:54 +0000
+Message-ID: <170415.c1111076478@nixpkgs.nixlore.dev>
+In-Reply-To: <170415@nixpkgs.nixlore.dev>
+References: <170415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170550#issuecomment-1111047440
-X-GitHub-Login: DAlperin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170415#issuecomment-1111076478
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj yeah you are definitely right. I am going to try @pimeys demo soon.
+Done
