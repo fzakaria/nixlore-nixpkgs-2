@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumDev: 102.0.5005.12 -> 102.0.5005.22
-Date: Wed, 27 Apr 2022 20:21:37 +0000
-Message-ID: <170611.merged.1651090897@nixpkgs.nixlore.dev>
-In-Reply-To: <170611@nixpkgs.nixlore.dev>
-References: <170611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snazy: init at 0.4.0
+Date: Wed, 27 Apr 2022 20:23:27 +0000
+Message-ID: <170595.c1111445805@nixpkgs.nixlore.dev>
+In-Reply-To: <170595@nixpkgs.nixlore.dev>
+References: <170595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170611
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170595#issuecomment-1111445805
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c237cb24b115eb919f084f0edf20b8b22e738ae.
+Result of `nixpkgs-review pr 170595` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- snazy
