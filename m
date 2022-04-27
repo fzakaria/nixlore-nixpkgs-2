@@ -1,27 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] setuptoolsDepsVersionHook: init
-Date: Wed, 27 Apr 2022 18:41:13 +0000
-Message-ID: <170346.rc860135801@nixpkgs.nixlore.dev>
-In-Reply-To: <170346.rc858115889@nixpkgs.nixlore.dev>
-References: <170346@nixpkgs.nixlore.dev> <170346.rc858115889@nixpkgs.nixlore.dev>
+Subject: Re: Prisma 3.12.0 is broken
+Date: Wed, 27 Apr 2022 18:41:16 +0000
+Message-ID: <170550.c1111355165@nixpkgs.nixlore.dev>
+In-Reply-To: <170550@nixpkgs.nixlore.dev>
+References: <170550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170346#discussion_r860135801
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170550#issuecomment-1111355165
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/archivy/default.nix b/pkgs/applications/misc/archivy/default.nix
-> @@ -49,21 +49,21 @@ buildPythonApplication rec {
-> [...]
-> +    "python_dotenv"
-> +    "python_frontmatter"
-> +    "requests"
-> +    "validators"
-> +    "tinydb"
-> +    "flask-login"
-> +    "Flask_WTF"
-> +    "Flask"
+I am working for Prisma :D
 
-Another option: `relaxPythonDeps = true;` So if it is a boolean, we relax/remove all dependencies, otherwise we follow the list.
+I'll see this thread tomorrow...
