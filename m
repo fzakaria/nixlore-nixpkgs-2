@@ -1,58 +1,36 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uboot: 2022.01 -> 2022.04
-Date: Wed, 27 Apr 2022 04:02:33 +0000
-Message-ID: <170564.patch.a389403fc4a8@nixpkgs.nixlore.dev>
-In-Reply-To: <170564@nixpkgs.nixlore.dev>
-References: <170564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tkinter/matplotlib: mark tkinter broken if missing, omit from matplotlib
+Date: Wed, 27 Apr 2022 04:13:34 +0000
+Message-ID: <170565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170564/commits/a389403fc4a8e91f4bf93ba18891653195b2e914
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170565
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index d6e5e8a7bcb0..dc00f3b546b3 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -7,6 +7,9 @@
- , bison
- , dtc
- , flex
-+, gnutls
-+, libuuid
-+, ncurses
- , openssl
- , swig
- , meson-tools
-@@ -20,10 +23,10 @@
- }:
- 
- let
--  defaultVersion = "2022.01";
-+  defaultVersion = "2022.04";
-   defaultSrc = fetchurl {
-     url = "ftp://ftp.denx.de/pub/u-boot/u-boot-${defaultVersion}.tar.bz2";
--    hash = "sha256-gbRUMifbIowD+KG/XdvIE7C7j2VVzkYGTvchpvxoBBM=";
-+    hash = "sha256-aOBlQTkmd44nbsOr0ouzL6gquqSmiY1XDB9I+9sIvNA=";
-   };
-   buildUBoot = {
-     version ? null
-@@ -71,6 +74,12 @@ let
-     ];
-     depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
-+    buildInputs = [
-+      ncurses # tools/kwboot
-+      libuuid # tools/mkeficapsule
-+      gnutls # tools/mkeficapsule
-+    ];
-+
-     hardeningDisable = [ "all" ];
- 
-     enableParallelBuilding = true;
+The `tkinter` derivation apparently downloads binaries rather than
+building from source.  Let's mark the package broken on platforms for
+which no binaries are available.
+
+Let's also omit `tkinter` support from `matplotlib` on platforms where
+`tkinter` is broken.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] powerpc64le-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170565
+base-commit: d6b996030dd21c6509803267584b9aca3e133a07
