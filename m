@@ -1,36 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tkinter/matplotlib: mark tkinter broken if missing, omit from matplotlib
-Date: Wed, 27 Apr 2022 04:13:34 +0000
-Message-ID: <170565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tkinter: mark broken on platforms with missing binaries
+Date: Wed, 27 Apr 2022 04:13:35 +0000
+Message-ID: <170565.patch.5ea293f5fd7d@nixpkgs.nixlore.dev>
+In-Reply-To: <170565@nixpkgs.nixlore.dev>
+References: <170565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170565/commits/5ea293f5fd7dc9ce4fe09ddc199e89354b5b5c37
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The `tkinter` derivation apparently downloads binaries rather than
-building from source.  Let's mark the package broken on platforms for
-which no binaries are available.
-
-Let's also omit `tkinter` support from `matplotlib` on platforms where
-`tkinter` is broken.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] powerpc64le-linux
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170565
-base-commit: d6b996030dd21c6509803267584b9aca3e133a07
+ pkgs/development/python-modules/tkinter/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/tkinter/default.nix b/pkgs/development/python-modules/tkinter/default.nix
+index 9f82dee45ef0..4b14f9c1c845 100644
+--- a/pkgs/development/python-modules/tkinter/default.nix
++++ b/pkgs/development/python-modules/tkinter/default.nix
+@@ -25,6 +25,10 @@ buildPythonPackage {
+     patchelf --set-rpath $new_rpath $out/${py.sitePackages}/_tkinter*
+   '';
+ 
+-  meta = py.meta;
++  meta = py.meta // {
++    # This derivation does not build from source.  The binaries for
++    # Power64 are missing.
++    broken = stdenv.hostPlatform.isPower64;
++  };
+ 
+ }
