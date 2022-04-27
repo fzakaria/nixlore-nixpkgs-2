@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mavproxy: 1.8.48 -> 1.8.49
-Date: Tue, 26 Apr 2022 23:31:50 +0000
-Message-ID: <169916.merged.1651015910@nixpkgs.nixlore.dev>
-In-Reply-To: <169916@nixpkgs.nixlore.dev>
-References: <169916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] colmap: fix for cuda11.6/gcc11
+Date: Wed, 27 Apr 2022 00:07:10 +0000
+Message-ID: <169623.rc859250194@nixpkgs.nixlore.dev>
+In-Reply-To: <169623.patch.218f4ff3e0ba@nixpkgs.nixlore.dev>
+References: <169623@nixpkgs.nixlore.dev> <169623.patch.218f4ff3e0ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169916
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169623#discussion_r859250194
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fc849704f9cb8baba7b3a30cceac00a448d9a53.
+> diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
+> @@ -1,10 +1,14 @@
+> [...]
+> +  cudaSupport ? false, cudaPackages }:
+>  
+> -assert !cudaSupport || cudatoolkit != null;
+> +assert cudaSupport -> cudaPackages != { };
+>  
+> -let boost_static = boost17x.override { enableStatic = true; };
+> +let
+> +  boost_static = boost17x.override { enableStatic = true; };
+
+Why do we need `enableStatic`? Why wasn't this necessary before?
