@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsystemtap: 4.6 -> 5.0
-Date: Wed, 27 Apr 2022 19:24:08 +0000
-Message-ID: <143389.c1111393252@nixpkgs.nixlore.dev>
-In-Reply-To: <143389@nixpkgs.nixlore.dev>
-References: <143389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.qt-wayland: init
+Date: Wed, 27 Apr 2022 19:24:11 +0000
+Message-ID: <143359.c1111393310@nixpkgs.nixlore.dev>
+In-Reply-To: <143359@nixpkgs.nixlore.dev>
+References: <143359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143389#issuecomment-1111393252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143359#issuecomment-1111393310
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
