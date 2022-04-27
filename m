@@ -1,41 +1,36 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clightning: 0.10.2 -> 0.11.0.1
-Date: Wed, 27 Apr 2022 08:18:26 +0000
-Message-ID: <170584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clightning: 0.10.2 -> 0.11.0.1
+Date: Wed, 27 Apr 2022 08:18:27 +0000
+Message-ID: <170584.patch.f51bc80264f2@nixpkgs.nixlore.dev>
+In-Reply-To: <170584@nixpkgs.nixlore.dev>
+References: <170584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170584/commits/f51bc80264f2ce146cd21d3948e2be1d8a072f53
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- new upstream release: https://github.com/ElementsProject/lightning/releases/tag/v0.11.0.1
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170584
-base-commit: 1a4307af6dfcdc3b097f03a26feec9181920381d
+ pkgs/applications/blockchains/clightning/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/clightning/default.nix b/pkgs/applications/blockchains/clightning/default.nix
+index b58524d1eee3..2ac761edd008 100644
+--- a/pkgs/applications/blockchains/clightning/default.nix
++++ b/pkgs/applications/blockchains/clightning/default.nix
+@@ -21,11 +21,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "clightning";
+-  version = "0.10.2";
++  version = "0.11.0.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/ElementsProject/lightning/releases/download/v${version}/clightning-v${version}.zip";
+-    sha256 = "3c9dcb686217b2efe0e988e90b95777c4591e3335e259e01a94af87e0bf01809";
++    sha256 = "e2ad6eead19a0cd8869e291c27d318cf553bb015339c1f0e8d8b30e7bc0910d8";
+   };
+ 
+   # when building on darwin we need dawin.cctools to provide the correct libtool
