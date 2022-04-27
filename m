@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nodePackages.prisma: 3.12.0 -> 3.13.0
-Date: Wed, 27 Apr 2022 14:10:21 +0000
-Message-ID: <170587.rc859849019@nixpkgs.nixlore.dev>
-In-Reply-To: <170587.patch.3a33b00fd8d8@nixpkgs.nixlore.dev>
-References: <170587@nixpkgs.nixlore.dev> <170587.patch.3a33b00fd8d8@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2022 14:12:28 +0000
+Message-ID: <170587.rc859851457@nixpkgs.nixlore.dev>
+In-Reply-To: <170587.rc859849019@nixpkgs.nixlore.dev>
+References: <170587@nixpkgs.nixlore.dev> <170587.rc859849019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170587#discussion_r859849019
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170587#discussion_r859851457
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,17 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +# Configure NPM to use exact version: `npm config set save-exact=true`
 > +# Delete `package-lock.json`, delete `node_modules` directory and run `npm install`.
 
-```suggestion
-# Delete `package-lock.json`, delete `node_modules` folder and run `npm install`.
-```
-English is not my native language. I did some searching:
+Lol I'm not a native speaker... :D
 
-`If one is referring to a container of documents, the term folder is more appropriate. The term directory refers to the way a structured list of document files and folders is stored on the computer.`
-
-It seems in this case we want to delete a folder?
-
-https://stackoverflow.com/questions/5078676/what-is-the-difference-between-a-directory-and-a-folder
-
-What do you think? (You are the better ~~native~~ English speaker here.) It's your choice. :-)
-
-Sorry about the back and forth, I know it sucks. (I solved it somewhat using clever alias for git.)
+But... folder as a term here comes from the GUI systems, such as Windows or macOS. Directory is the name in a context of the filesystem.
