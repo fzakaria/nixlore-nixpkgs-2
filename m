@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nodePackages.prisma: 3.12.0 -> 3.13.0
-Date: Wed, 27 Apr 2022 13:56:44 +0000
-Message-ID: <170587.rc859833818@nixpkgs.nixlore.dev>
-In-Reply-To: <170587.patch.3a33b00fd8d8@nixpkgs.nixlore.dev>
-References: <170587@nixpkgs.nixlore.dev> <170587.patch.3a33b00fd8d8@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2022 13:59:11 +0000
+Message-ID: <170587.rc859836887@nixpkgs.nixlore.dev>
+In-Reply-To: <170587.rc859833818@nixpkgs.nixlore.dev>
+References: <170587@nixpkgs.nixlore.dev> <170587.rc859833818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170587#discussion_r859833818
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170587#discussion_r859836887
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# Configure NPM to use exact version: `npm config set save-exact=true`
 > +# Delete `package-lock.json` and rebuild it by running `npm install`.
 
-```suggestion
-# Delete `package-lock.json`, delete `node_modules` folder and run `npm install`.
-```
+fixed, but instead of using the word `folder` we can use `directory`...
