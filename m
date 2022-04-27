@@ -1,29 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] whoogle-search: create new package
-Date: Wed, 27 Apr 2022 14:18:56 +0000
-Message-ID: <167249.rc859858529@nixpkgs.nixlore.dev>
-In-Reply-To: <167249.patch.6faf0f3b6598@nixpkgs.nixlore.dev>
-References: <167249@nixpkgs.nixlore.dev> <167249.patch.6faf0f3b6598@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2022 14:19:25 +0000
+Message-ID: <167249.rc859859200@nixpkgs.nixlore.dev>
+In-Reply-To: <167249.patch.1a6070c96849@nixpkgs.nixlore.dev>
+References: <167249@nixpkgs.nixlore.dev> <167249.patch.1a6070c96849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#discussion_r859858529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#discussion_r859859200
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/whoogle-search.nix b/nixos/modules/services/networking/whoogle-search.nix
-> @@ -0,0 +1,127 @@
+> diff --git a/pkgs/applications/networking/whoogle-search/default.nix b/pkgs/applications/networking/whoogle-search/default.nix
+> @@ -0,0 +1,78 @@
 > [...]
-> +    systemd.services.whoogle-search = {
-> +      description = "Whoogle Search";
-> +      wantedBy = [ "multi-user.target" ];
-> +      path = [ whoogle-search ];
+> +    hash = "sha256-jn5Plm0yps3yww9Uj3Z77HejuAEMhw1/MqJpCcn7Vv8=";
+> +  };
 > +
-> +      preStart = ''
-> +        mkdir -m 0750 -p ${cfg.dataDir}
-> +        cp -r ${whoogle-search}/lib/python3.9/site-packages/app/static ${cfg.dataDir}/
+> +  postPatch = ''
+> +    # Remove the version pinning
+> +    sed -i 's/[><=]=[0-9.]*//' requirements.txt
+> +
+> +    # Remove dev packages and packages installed by dependencies
 
 ```suggestion
-        cp -r ${whoogle-search}/${python3.sitePackages}/app/static ${cfg.dataDir}/
+    # Remove dev packages
 ```
+
+We shouldn't rely on that and they cause no harm. Only dev things should be removed.
