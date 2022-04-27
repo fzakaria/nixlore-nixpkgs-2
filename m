@@ -1,18 +1,19 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "lambdadog" <lambdadog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openalSoft: 1.21.1 -> 1.22.0
-Date: Wed, 27 Apr 2022 22:51:10 +0000
-Message-ID: <170535.c1111554490@nixpkgs.nixlore.dev>
-In-Reply-To: <170535@nixpkgs.nixlore.dev>
-References: <170535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Nuclear: Remove Package
+Date: Wed, 27 Apr 2022 22:55:50 +0000
+Message-ID: <170283.c1111556849@nixpkgs.nixlore.dev>
+In-Reply-To: <170283@nixpkgs.nixlore.dev>
+References: <170283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170535#issuecomment-1111554490
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170283#issuecomment-1111556849
+X-GitHub-Login: lambdadog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Btw @ilya-fedin should I include [kcat/openal-soft@2ea5bb9](https://github.com/kcat/openal-soft/commit/2ea5bb91686ee1a7350672bf15b7b63649dbf111) as a patch?
+Apologies, as I'm aware this has the potential to cause off-topic discussion about the "validity" of my statements, but:
 
-No, it's for CentOS 7 :D
-I try to upstream the NixOS patch though: https://github.com/kcat/openal-soft/pull/693
+I truly question what exactly anyone laugh-reacting to taking a stance against hate speech and specifically transphobic hate speech is trying to say when as we speak lawmakers are making literal torture legal (but only for trans people!) with so-called antiscientific "conversion therapy" and actively working to kill trans people, specifically *children*, by making life-saving medical treatment illegal.
+
+👎 as much as you want to show disagreement, but laugh reacting to taking a stance against transphobia is frankly *incredibly* inappropriate given current events.
