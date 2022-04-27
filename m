@@ -1,39 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aiolifx: 0.8.0 -> 0.8.1
-Date: Wed, 27 Apr 2022 21:38:15 +0000
-Message-ID: <170679.patch.616daebfd196@nixpkgs.nixlore.dev>
-In-Reply-To: <170679@nixpkgs.nixlore.dev>
-References: <170679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-tabulate: 0.8.7 -> 0.8.8
+Date: Wed, 27 Apr 2022 21:38:21 +0000
+Message-ID: <170675.c1111508854@nixpkgs.nixlore.dev>
+In-Reply-To: <170675@nixpkgs.nixlore.dev>
+References: <170675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170679/commits/616daebfd1961a8cdecfbad5bfbe815fa4a54525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170675#issuecomment-1111508854
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiolifx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 170675` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aiolifx/default.nix b/pkgs/development/python-modules/aiolifx/default.nix
-index 1ce640179a13..68a630a96ee7 100644
---- a/pkgs/development/python-modules/aiolifx/default.nix
-+++ b/pkgs/development/python-modules/aiolifx/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiolifx";
--  version = "0.8.0";
-+  version = "0.8.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-7XwtTALfEFAI2Rl3JcVcncIZBTFNuXyyclpJj5jHyEU=";
-+    hash = "sha256-w6d2qpU8jPrE2Dtuq4825qOCU1SoIpkEjOEX+BYxhuU=";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built:
+
+- python310Packages.types-tabulate
+- python39Packages.types-tabulate
