@@ -1,31 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python39Packages.fontmake: init at 3.3.0
-Date: Wed, 27 Apr 2022 15:02:53 +0000
-Message-ID: <170618.rc859913192@nixpkgs.nixlore.dev>
-In-Reply-To: <170618.r955060576@nixpkgs.nixlore.dev>
-References: <170618@nixpkgs.nixlore.dev> <170618.r955060576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 1.7.2 -> 1.8.0
+Date: Wed, 27 Apr 2022 15:03:22 +0000
+Message-ID: <170633.r955067143@nixpkgs.nixlore.dev>
+In-Reply-To: <170633@nixpkgs.nixlore.dev>
+References: <170633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170618#discussion_r859913192
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170633#pullrequestreview-955067143
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/glyphsLib/default.nix b/pkgs/development/python-modules/glyphsLib/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    fonttools
-> +    ufoLib2
-> +    openstep-plist
-> +    unicodedata2
-> +  ];
-> +
+Approved.
 
-```suggestion
+PR opened within the hour of the upstream release, not bad :smile:
 
-  checkInputs = [ pytestCheckHook ];
+Looks good on my side!
 
-```
+Result of `nixpkgs-review pr 170633` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cosign
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
