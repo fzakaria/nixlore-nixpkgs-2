@@ -1,15 +1,33 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/strings: add toShellVars
-Date: Wed, 27 Apr 2022 13:13:55 +0000
-Message-ID: <170583.c1110985563@nixpkgs.nixlore.dev>
-In-Reply-To: <170583@nixpkgs.nixlore.dev>
-References: <170583@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2022 13:20:18 +0000
+Message-ID: <170583.rc859792271@nixpkgs.nixlore.dev>
+In-Reply-To: <170583.patch.535997fa52e1@nixpkgs.nixlore.dev>
+References: <170583@nixpkgs.nixlore.dev> <170583.patch.535997fa52e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170583#issuecomment-1110985563
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170583#discussion_r859792271
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. Have I addressed everything?
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -324,6 +325,65 @@ rec {
+> [...]
+> +
+> +     Example:
+> +       ''
+> +         ${toShellVar foo "some string"}
+> +         [[ "$foo" == "some string" ]]
+> +       ''
+> +  */
+> +  toShellVar = name: value:
+
+Spotted an inconsistency in the usage of "var" only now.
+
+```suggestion
+  toShellAssignment = name: value:
+```
+
+and similarly elsewhere.
