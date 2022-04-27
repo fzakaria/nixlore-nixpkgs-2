@@ -1,24 +1,46 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [py]qtwebengine: meta.platforms; use in qutebrowser, calibre
-Date: Wed, 27 Apr 2022 00:58:11 +0000
-Message-ID: <170196.rc859287602@nixpkgs.nixlore.dev>
-In-Reply-To: <170196.patch.cf3d9c3cf1c4@nixpkgs.nixlore.dev>
-References: <170196@nixpkgs.nixlore.dev> <170196.patch.cf3d9c3cf1c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] feat: add support for the RaspberryPi CM4
+Date: Wed, 27 Apr 2022 01:22:15 +0000
+Message-ID: <170528.c1110430485@nixpkgs.nixlore.dev>
+In-Reply-To: <170528@nixpkgs.nixlore.dev>
+References: <170528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170196#discussion_r859287602
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170528#issuecomment-1110430485
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-> @@ -240,7 +240,21 @@ qtModule {
->    meta = with lib; {
->      description = "A web engine based on the Chromium web browser";
->      maintainers = with maintainers; [ matthewbauer ];
-> -    platforms = platforms.unix;
-> +
-> +    # qtwebengine-5.15.8: "QtWebEngine can only be built for x86, x86-64, ARM, Aarch64, and MIPSel architectures."
+Result of `nixpkgs-review pr 170528` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Split the comment in the classic 80-char limit.
+  1 package marked as broken and skipped:
+
+- odroid-xu3-bootloader
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  20 packages built:
+
+- raspberrypiWirelessFirmware
+- ubootBananaPim64
+- ubootNanoPCT4
+- ubootOdroidC2
+- ubootOlimexA64Olinuxino
+- ubootOrangePiZero2
+- ubootOrangePiZeroPlus2H5
+- ubootPine64
+- ubootPine64LTS
+- ubootPinebook
+- ubootPinebookPro
+- ubootQemuAarch64
+- ubootROCPCRK3399
+- ubootRaspberryPi3_64bit
+- ubootRaspberryPi4_64bit
+- ubootRock64
+- ubootRockPi4
+- ubootRockPro64
+- ubootSopine
+- ubootTools
