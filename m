@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Noise repellent : 0.1.5 -> 0.2.1
-Date: Wed, 27 Apr 2022 12:45:14 +0000
-Message-ID: <170316.rc859752913@nixpkgs.nixlore.dev>
-In-Reply-To: <170316.rc858111286@nixpkgs.nixlore.dev>
-References: <170316@nixpkgs.nixlore.dev> <170316.rc858111286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] setuptoolsDepsVersionHook: init
+Date: Wed, 27 Apr 2022 12:53:38 +0000
+Message-ID: <170346.rc859761026@nixpkgs.nixlore.dev>
+In-Reply-To: <170346.rc859731838@nixpkgs.nixlore.dev>
+References: <170346@nixpkgs.nixlore.dev> <170346.rc859731838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170316#discussion_r859752913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170346#discussion_r859761026
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audio/libspecbleach/default.nix b/pkgs/development/libraries/audio/libspecbleach/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/development/interpreters/python/hooks/fix-python-deps-hook.py b/pkgs/development/interpreters/python/hooks/fix-python-deps-hook.py
+> @@ -0,0 +1,59 @@
 > [...]
-> +  ];
+> +from glob import iglob
+> +from shutil import copyfile
+> +from tempfile import NamedTemporaryFile
 > +
-> +  meta = with lib; {
-> +    description = "C library for audio noise reduction";
-> +    homepage    = "https://github.com/lucianodato/libspecbleach";
-> +    license     = licenses.lgpl2;
-> +    maintainers = [ maintainers.magnetophon ];
-> +    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "i686-darwin"  ];
+> +import requirements
+> +
+> +
+> +requirements_txts = iglob(os.environ.get("requirementsTxt", "requirements*.txt"))
 
-So can we also change that to unix?
+Being typo proof is always a good idea
