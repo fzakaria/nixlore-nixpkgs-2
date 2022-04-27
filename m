@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postrunner: init at 1.0.5
-Date: Wed, 27 Apr 2022 09:41:13 +0000
-Message-ID: <113317.rc859593809@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2022 09:46:25 +0000
+Message-ID: <113317.rc859598448@nixpkgs.nixlore.dev>
 In-Reply-To: <113317.rc859565128@nixpkgs.nixlore.dev>
 References: <113317@nixpkgs.nixlore.dev> <113317.rc859565128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113317#discussion_r859593809
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113317#discussion_r859598448
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    homepage    = "https://github.com/scrapper/postrunner.git";
 > +    license     = licenses.gpl2Plus;
 
-> My understanding was, that with the GPL v2 you are entitled to use it also with a later version of the GPL. But I am not a license specialist.
+> Do you now how can get a definitive answer?
 
-If https://github.com/scrapper/postrunner/blob/master/lib/postrunner.rb#L8-L10 would mention or later. So gpl2Only is correct.
+I think the license text is pretty clear: https://github.com/scrapper/postrunner/blob/master/COPYING#L242
 
-> I do not find any mentioning of GPL-2.0-only in the postrunner code
+> If the Program specifies a version number of this License which applies to it and "any later version", you have the option of following the terms and conditions either of that version or of any later version published by the Free Software Foundation.  If the Program does not specify a version number of this License, you may choose any version ever published by the Free Software Foundation.
 
-Only is defined by the absence of ``or at your option any later version``.
+So AFAICS that confirms that, since they do specify 'version 2' but don't specify 'or any later version', we should interpret that as `gpl2Only`.
