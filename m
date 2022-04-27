@@ -1,69 +1,79 @@
 From: "Dzmitry Malyshau" <kvark@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] pythonPackages.uri-template: init at 1.2.0
-Date: Wed, 27 Apr 2022 14:04:32 +0000
-Message-ID: <170627.patch.59befdbbc3d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] pythonPackages.json-home-client: init at 1.1.1
+Date: Wed, 27 Apr 2022 14:04:33 +0000
+Message-ID: <170627.patch.cd85b33fe0c2@nixpkgs.nixlore.dev>
 In-Reply-To: <170627@nixpkgs.nixlore.dev>
 References: <170627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170627/commits/59befdbbc3d6985e922723f6a370162d88a6e957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170627/commits/cd85b33fe0c20e1f7d5eeba8c8c2d7c0f9d9b533
 X-GitHub-Login: grindhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/uri-template/default.nix   | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/uri-template/default.nix
+ .../json-home-client/default.nix              | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/json-home-client/default.nix
 
-diff --git a/pkgs/development/python-modules/uri-template/default.nix b/pkgs/development/python-modules/uri-template/default.nix
+diff --git a/pkgs/development/python-modules/json-home-client/default.nix b/pkgs/development/python-modules/json-home-client/default.nix
 new file mode 100644
-index 000000000000..19f61989e5c2
+index 000000000000..be3d99904dcd
 --- /dev/null
-+++ b/pkgs/development/python-modules/uri-template/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, python }:
++++ b/pkgs/development/python-modules/json-home-client/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++# build inputs
++, typing-extensions
++, uri-template
++}:
 +
 +buildPythonPackage rec {
-+  pname = "uri-template";
-+  version = "1.2.0";
++  pname = "json-home-client";
++  version = "1.1.1";
++
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "plinss";
-+    repo = "uri_template";
++    repo = "json_home_client";
 +    rev = "v${version}";
-+    sha256 = "sha256-IAq6GpEwimq45FU0QugLZLSOhwAmC1KbpZKD0zyxsUs=";
++    sha256 = "sha256-DhnvvY1nMe1sdRE+OgjBt4TsLmiqnD8If4rl700zW9E=";
 +  };
 +
 +  postPatch = ''
 +    sed -i -e 's/0.0.0/${version}/' setup.py
 +  '';
 +
-+  checkPhase = ''
-+    ${python.interpreter} test.py
-+  '';
++  propagatedBuildInputs = [
++    typing-extensions
++    uri-template
++  ];
 +
-+  pythonImportsCheck = [ "uri_template" ];
++  pythonImportsCheck = [ "json_home_client" ];
 +
 +  meta = with lib; {
-+    description = "An implementation of RFC 6570 URI Templates";
-+    homepage = "https://github.com/plinss/uri_template/";
++    description = "Client class for calling http+json APIs in Python";
++    homepage = "https://github.com/plinss/json_home_client";
 +    license = licenses.mit;
 +    maintainers = [ maintainers.kvark ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9730bfe34544..1e9dea248cc3 100644
+index 1e9dea248cc3..4196987efad2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10459,6 +10459,8 @@ in {
+@@ -4335,6 +4335,8 @@ in {
  
-   uritemplate = callPackage ../development/python-modules/uritemplate { };
+   jsonmerge = callPackage ../development/python-modules/jsonmerge { };
  
-+  uri-template = callPackage ../development/python-modules/uri-template { };
++  json-home-client = callPackage ../development/python-modules/json-home-client { };
 +
-   uritools = callPackage ../development/python-modules/uritools { };
+   json-merge-patch = callPackage ../development/python-modules/json-merge-patch { };
  
-   url-normalize = callPackage ../development/python-modules/url-normalize { };
+   json-schema-for-humans = callPackage ../development/python-modules/json-schema-for-humans { };
