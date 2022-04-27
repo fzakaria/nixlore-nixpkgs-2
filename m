@@ -1,43 +1,90 @@
-From: "bhootd" <bhootd@users.noreply.github.com>
+From: "Jayesh Bhoot" <jayesh@bhoot.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kmousetool: init at 21.12.3
-Date: Wed, 27 Apr 2022 10:18:27 +0000
-Message-ID: <170594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kmousetool: init at 21.12.3
+Date: Wed, 27 Apr 2022 10:18:28 +0000
+Message-ID: <170594.patch.650633fc0861@nixpkgs.nixlore.dev>
+In-Reply-To: <170594@nixpkgs.nixlore.dev>
+References: <170594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170594/commits/650633fc0861777a0939506c6ab46a3a197061c6
 X-GitHub-Login: bhootd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Program that clicks the mouse for you. It is designed to help relieve the pain that clicking mouse buttons can cause.
-
-https://github.com/KDE/kmousetool
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170594
-base-commit: 6fad31014d3eec052c4a4de686a4669ad68d9ae1
+ maintainers/maintainer-list.nix      |  5 ++++
+ pkgs/applications/kde/default.nix    |  1 +
+ pkgs/applications/kde/kmousetool.nix | 35 ++++++++++++++++++++++++++++
+ 3 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/kde/kmousetool.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 36d7ae48119f..f5061cbc382d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5604,6 +5604,11 @@
+     githubId = 488556;
+     name = "Javier Aguirre";
+   };
++  jayesh-bhoot = {
++    name = "Jayesh Bhoot";
++    email = "jayesh@bhoot.sh";
++    github = "jayesh-bhoot";
++  };
+   jb55 = {
+     email = "jb55@jb55.com";
+     github = "jb55";
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index d8838587d766..c15c386aed9a 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -153,6 +153,7 @@ let
+       kmime = callPackage ./kmime.nix {};
+       kmines = callPackage ./kmines.nix {};
+       kmix = callPackage ./kmix.nix {};
++      kmousetool = callPackage ./kmousetool.nix {};
+       kmplot = callPackage ./kmplot.nix {};
+       knavalbattle = callPackage ./knavalbattle.nix {};
+       knetwalk = callPackage ./knetwalk.nix {};
+diff --git a/pkgs/applications/kde/kmousetool.nix b/pkgs/applications/kde/kmousetool.nix
+new file mode 100644
+index 000000000000..9854bc9bf187
+--- /dev/null
++++ b/pkgs/applications/kde/kmousetool.nix
+@@ -0,0 +1,35 @@
++{ mkDerivation
++, lib
++, extra-cmake-modules
++, kdoctools
++, ki18n
++, kiconthemes
++, knotifications
++, kxmlgui
++, kwindowsystem
++, phonon
++, libXtst
++, libXt
++}:
++
++mkDerivation {
++  pname = "kmousetool";
++  meta = {
++    homepage = "https://github.com/KDE/kmousetool";
++    description = "Program that clicks the mouse for you";
++    license = with lib.licenses; [ gpl2 fdl12 ];
++    maintainers = [ lib.maintainers.jayesh-bhoot ];
++  };
++  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  buildInputs = [
++    ki18n
++    kiconthemes
++    knotifications
++    kxmlgui
++    kwindowsystem
++    phonon
++    libXtst
++    libXt
++  ];
++}
++
