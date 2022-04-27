@@ -1,39 +1,82 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/test-driver: add wait_before_entry
-Date: Wed, 27 Apr 2022 14:35:31 +0000
-Message-ID: <170636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/test-driver: allow multiple entry of polling condition
+Date: Wed, 27 Apr 2022 14:35:32 +0000
+Message-ID: <170636.patch.57beeedbdff8@nixpkgs.nixlore.dev>
+In-Reply-To: <170636@nixpkgs.nixlore.dev>
+References: <170636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170636/commits/57beeedbdff89e3d1fbe80d6445e4925c36205e4
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170636
-base-commit: b505462dca1c6d5dcedc3c7be67993ffa5367aac
+ .../test_driver/polling_condition.py          | 29 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/lib/test-driver/test_driver/polling_condition.py b/nixos/lib/test-driver/test_driver/polling_condition.py
+index 459845452fa1..02ca0a03ab3d 100644
+--- a/nixos/lib/test-driver/test_driver/polling_condition.py
++++ b/nixos/lib/test-driver/test_driver/polling_condition.py
+@@ -1,4 +1,5 @@
+ from typing import Callable, Optional
++from math import isfinite
+ import time
+ 
+ from .logger import rootlog
+@@ -14,7 +15,7 @@ class PollingCondition:
+     description: Optional[str]
+ 
+     last_called: float
+-    entered: bool
++    entry_count: int
+ 
+     def __init__(
+         self,
+@@ -34,14 +35,21 @@ class PollingCondition:
+             self.description = str(description)
+ 
+         self.last_called = float("-inf")
+-        self.entered = False
++        self.entry_count = 0
+ 
+-    def check(self) -> bool:
+-        if self.entered or not self.overdue:
++    def check(self, force: bool = False) -> bool:
++        if (self.entered or not self.overdue) and not force:
+             return True
+ 
+         with self, rootlog.nested(self.nested_message):
+-            rootlog.info(f"Time since last: {time.monotonic() - self.last_called:.2f}s")
++            time_since_last = time.monotonic() - self.last_called
++            last_message = (
++                f"Time since last: {time_since_last:.2f}s"
++                if isfinite(time_since_last)
++                else "(not called yet)"
++            )
++
++            rootlog.info(last_message)
+             try:
+                 res = self.condition()  # type: ignore
+             except Exception:
+@@ -69,9 +77,16 @@ class PollingCondition:
+     def overdue(self) -> bool:
+         return self.last_called + self.seconds_interval < time.monotonic()
+ 
++    @property
++    def entered(self) -> bool:
++        # entry_count should never dip *below* zero
++        assert self.entry_count >= 0
++        return self.entry_count > 0
++
+     def __enter__(self) -> None:
+-        self.entered = True
++        self.entry_count += 1
+ 
+     def __exit__(self, exc_type, exc_value, traceback) -> None:  # type: ignore
+-        self.entered = False
++        assert self.entered
++        self.entry_count -= 1
+         self.last_called = time.monotonic()
