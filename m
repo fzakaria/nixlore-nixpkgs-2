@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "kuwii" <kuwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.metalib: clean & init at 8.15
-Date: Wed, 27 Apr 2022 09:36:20 +0000
-Message-ID: <169394.merged.1651052180@nixpkgs.nixlore.dev>
-In-Reply-To: <169394@nixpkgs.nixlore.dev>
-References: <169394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 98.0.1108.56 -> 100.0.1185.44
+Date: Wed, 27 Apr 2022 10:28:02 +0000
+Message-ID: <169515.c1110837651@nixpkgs.nixlore.dev>
+In-Reply-To: <169515@nixpkgs.nixlore.dev>
+References: <169515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169394
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169515#issuecomment-1110837651
+X-GitHub-Login: kuwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e718d7071ddf747a09b96e257946345023301fd.
+Hi @mkg20001, since I don't have write access, could you please help to merge this PR? Thanks.
