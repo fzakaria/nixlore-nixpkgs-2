@@ -1,27 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Noise repellent : 0.1.5 -> 0.2.1
-Date: Wed, 27 Apr 2022 17:08:22 +0000
-Message-ID: <170316.rc860046525@nixpkgs.nixlore.dev>
-In-Reply-To: <170316.rc858111286@nixpkgs.nixlore.dev>
-References: <170316@nixpkgs.nixlore.dev> <170316.rc858111286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python39Packages.nest-asyncio: 1.5.4 -> 1.5.5
+Date: Wed, 27 Apr 2022 17:10:05 +0000
+Message-ID: <170517.rc860047895@nixpkgs.nixlore.dev>
+In-Reply-To: <170517.patch.45986a45c091@nixpkgs.nixlore.dev>
+References: <170517@nixpkgs.nixlore.dev> <170517.patch.45986a45c091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170316#discussion_r860046525
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170517#discussion_r860047895
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audio/libspecbleach/default.nix b/pkgs/development/libraries/audio/libspecbleach/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/development/python-modules/augmax/default.nix b/pkgs/development/python-modules/augmax/default.nix
+> @@ -1,16 +1,19 @@
 > [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "C library for audio noise reduction";
-> +    homepage    = "https://github.com/lucianodato/libspecbleach";
-> +    license     = licenses.lgpl2;
-> +    maintainers = [ maintainers.magnetophon ];
-> +    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "i686-darwin"  ];
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "augmax";
+>    version = "unstable-2022-02-19";
+>    format = "setuptools";
+>  
+> +  disabled = pythonOlder "3.7";
 
-Done.
+why is this necessary? I don't think we have anything older than python3.7 packaged in nixpkgs?
