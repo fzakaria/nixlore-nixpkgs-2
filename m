@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curl: 7.82.0 -> 7.83.0
-Date: Wed, 27 Apr 2022 18:06:13 +0000
-Message-ID: <170654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: 7.82.0 -> 7.83.0
+Date: Wed, 27 Apr 2022 18:06:14 +0000
+Message-ID: <170654.patch.85f5539c4bed@nixpkgs.nixlore.dev>
+In-Reply-To: <170654@nixpkgs.nixlore.dev>
+References: <170654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170654/commits/85f5539c4bed08e58c1ea4d00fdc903e9abb2951
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,31 +19,71 @@ https://curl.se/docs/CVE-2022-27775.html
 https://curl.se/docs/CVE-2022-27776.html
 
 Fixes: CVE-2022-22576, CVE-2022-27774, CVE-2022-27775, CVE-2022-27776
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170654
-base-commit: 2d8612d4c3977214bc017c64fc73591e3593b334
+ .../curl/7.82.0-openssl-fix-CN-check.patch    | 30 -------------------
+ pkgs/tools/networking/curl/default.nix        |  5 ++--
+ 2 files changed, 2 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/tools/networking/curl/7.82.0-openssl-fix-CN-check.patch
+
+diff --git a/pkgs/tools/networking/curl/7.82.0-openssl-fix-CN-check.patch b/pkgs/tools/networking/curl/7.82.0-openssl-fix-CN-check.patch
+deleted file mode 100644
+index 5d84f5124995..000000000000
+--- a/pkgs/tools/networking/curl/7.82.0-openssl-fix-CN-check.patch
++++ /dev/null
+@@ -1,30 +0,0 @@
+-From 911714d617c106ed5d553bf003e34ec94ab6a136 Mon Sep 17 00:00:00 2001
+-From: Daniel Stenberg <daniel@haxx.se>
+-Date: Tue, 8 Mar 2022 13:38:13 +0100
+-Subject: [PATCH] openssl: fix CN check error code
+-
+-Due to a missing 'else' this returns error too easily.
+-
+-Regressed in: d15692ebb
+-
+-Reported-by: Kristoffer Gleditsch
+-Fixes #8559
+-Closes #8560
+----
+- lib/vtls/openssl.c | 3 ++-
+- 1 file changed, 2 insertions(+), 1 deletion(-)
+-
+-diff --git a/lib/vtls/openssl.c b/lib/vtls/openssl.c
+-index 0b79fc50a9c5..4618beeb3867 100644
+---- a/lib/vtls/openssl.c
+-+++ b/lib/vtls/openssl.c
+-@@ -1817,7 +1817,8 @@ CURLcode Curl_ossl_verifyhost(struct Curl_easy *data, struct connectdata *conn,
+-               memcpy(peer_CN, ASN1_STRING_get0_data(tmp), peerlen);
+-               peer_CN[peerlen] = '\0';
+-             }
+--            result = CURLE_OUT_OF_MEMORY;
+-+            else
+-+              result = CURLE_OUT_OF_MEMORY;
+-           }
+-         }
+-         else /* not a UTF8 name */
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index a4056fd28a92..d3258e0a946b 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -54,19 +54,18 @@ assert zstdSupport -> zstd != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "curl";
+-  version = "7.82.0";
++  version = "7.83.0";
+ 
+   src = fetchurl {
+     urls = [
+       "https://curl.haxx.se/download/${pname}-${version}.tar.bz2"
+       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] pname}-${version}/${pname}-${version}.tar.bz2"
+     ];
+-    sha256 = "sha256-RtmgQAozQI/ZkncLBKRKdDSzA28ugImsKLV1c9WdNx8=";
++    sha256 = "sha256-JHx+x1IcQljmVjTlKScNIU/jKWmXHMy3KEXnqkaDH5Y=";
+   };
+ 
+   patches = [
+     ./7.79.1-darwin-no-systemconfiguration.patch
+-    ./7.82.0-openssl-fix-CN-check.patch
+   ];
+ 
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
