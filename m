@@ -1,27 +1,27 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dsq: replace package test with upstream test script
-Date: Wed, 27 Apr 2022 15:45:28 +0000
-Message-ID: <170591.rc859959484@nixpkgs.nixlore.dev>
-In-Reply-To: <170591.rc859928418@nixpkgs.nixlore.dev>
-References: <170591@nixpkgs.nixlore.dev> <170591.rc859928418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tridactyl-native: init new Nim rewrite at 0.3.6
+Date: Wed, 27 Apr 2022 15:45:30 +0000
+Message-ID: <170619.rc859959519@nixpkgs.nixlore.dev>
+In-Reply-To: <170619.patch.25f1170a449d@nixpkgs.nixlore.dev>
+References: <170619@nixpkgs.nixlore.dev> <170619.patch.25f1170a449d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170591#discussion_r859959484
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170619#discussion_r859959519
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/dsq/default.nix b/pkgs/tools/misc/dsq/default.nix
-> @@ -22,35 +25,38 @@ buildGoModule rec {
+> diff --git a/pkgs/tools/networking/tridactyl-native/default.nix b/pkgs/tools/networking/tridactyl-native/default.nix
+> @@ -1,44 +1,29 @@
 > [...]
-> +      taxiCsv = fetchurl {
-> +        url = taxiCsvUrl;
-> +        hash = "sha256-CXJPraOYAy5tViDcBi9gxI/rJ3ZXqOa/nJ/d+aREV+M=";
-> +      };
-> +    in
-> +    ''
-> +      substituteInPlace scripts/test.py \
-> +        --replace '${taxiCsvUrl}' file://${taxiCsv} \
+> -    description = "Tridactyl native messaging host application";
+> -    homepage = "https://github.com/tridactyl/tridactyl";
+> -    license = licenses.asl20;
+> +    description =
+> +      "Native messenger for Tridactyl, a vim-like Firefox webextension";
+> +    homepage = "https://github.com/tridactyl/native_messenger";
+> +    license = licenses.bsd2;
+>      platforms = platforms.all;
 
-Oh, of course. Thanks!
+Could set this to inherit platforms from Firefox or Nim.
