@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apc-temp-fetch: init at 0.0.1
-Date: Wed, 27 Apr 2022 04:39:41 +0000
-Message-ID: <166409.r954306653@nixpkgs.nixlore.dev>
-In-Reply-To: <166409@nixpkgs.nixlore.dev>
-References: <166409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocclr: 5.0.2 -> 5.1.0
+Date: Wed, 27 Apr 2022 05:23:03 +0000
+Message-ID: <166555.r954334997@nixpkgs.nixlore.dev>
+In-Reply-To: <166555@nixpkgs.nixlore.dev>
+References: <166555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166409#pullrequestreview-954306653
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166555#pullrequestreview-954334997
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please PEP 503 the file path as well. Sorry for the other round trip
+Approved.
+
+Reviewed-by: athas <athas@users.noreply.github.com>
