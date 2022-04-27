@@ -1,17 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tun2socks: init at 2.4.1
-Date: Wed, 27 Apr 2022 12:29:54 +0000
-Message-ID: <170613.c1110942681@nixpkgs.nixlore.dev>
-In-Reply-To: <170613@nixpkgs.nixlore.dev>
-References: <170613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/strings: add toShellVars
+Date: Wed, 27 Apr 2022 12:34:10 +0000
+Message-ID: <170583.rc859742810@nixpkgs.nixlore.dev>
+In-Reply-To: <170583.rc859547879@nixpkgs.nixlore.dev>
+References: <170583@nixpkgs.nixlore.dev> <170583.rc859547879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170613#issuecomment-1110942681
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170583#discussion_r859742810
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe some `ldflags` needs to be set? https://github.com/xjasonlyu/tun2socks/blob/v2.4.1/Makefile#L13-L15
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -324,6 +325,53 @@ rec {
+> [...]
+> +         foo = "value";
+> +         bar = "value";
+> +       in ''
+> +         ${lib.mkShellVars { inherit foo bar; }}
+> +         [[ "$foo" == "$bar" ]]
+> +       ''
+> +  */
+> +  mkShellVars = vars: concatStringsSep "\n" (lib.mapAttrsToList (name: value:
 
-Not really in favor of these ad-hoc version embedding things, but sure.
+Ah, but there's a problem: the `declare` built-in is not specified by POSIX (and e.g. Dash or busybox `sh` don't understand `declare a=b`).
+
+Since this should absolutely be POSIX compatible for string variables, and I still don't want to complicate the implementation, users will have to mark variables local explicitly. I think this is acceptable given that it should be a rare use case.
