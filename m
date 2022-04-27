@@ -1,24 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easycrypt: init at 2022.04
-Date: Wed, 27 Apr 2022 20:04:16 +0000
-Message-ID: <170602.rc860200112@nixpkgs.nixlore.dev>
-In-Reply-To: <170602.rc859924227@nixpkgs.nixlore.dev>
-References: <170602@nixpkgs.nixlore.dev> <170602.rc859924227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.durus: init at 4.2
+Date: Wed, 27 Apr 2022 20:10:20 +0000
+Message-ID: <170642.rc860204548@nixpkgs.nixlore.dev>
+In-Reply-To: <170642.patch.49eeda13c607@nixpkgs.nixlore.dev>
+References: <170642@nixpkgs.nixlore.dev> <170642.patch.49eeda13c607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170602#discussion_r860200112
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170642#discussion_r860204548
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3323,6 +3323,10 @@ with pkgs;
->  
->    earlyoom = callPackage ../os-specific/linux/earlyoom { };
->  
-> +  easycrypt = callPackage ../applications/science/logic/easycrypt { };
+> diff --git a/pkgs/development/python-modules/durus/default.nix b/pkgs/development/python-modules/durus/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
 > +
-> +  easycrypt-runtest = callPackage ../applications/science/logic/easycrypt/runtest.nix { };
+> +  nativeBuildInputs = [ ];
+> +  buildInputs = [  ];
+> +
+> +  # Checks disabled due to the fact that this needs a
+> +  # python unittest framework called 'sancho' which is not
+> +  # covered in nixpkgs yet.
+> +  doCheck = false;
 
-What do you mean?
+`pythonImportsCheck` allows us to verify that at least it's possible to import the built module:
+
+```suggestion
+  doCheck = false;
+  
+  pythonImportsCheck = [ "durus.connection" /* other modules */ ];
+```
