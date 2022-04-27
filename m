@@ -1,33 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.durus: init at 4.2
-Date: Wed, 27 Apr 2022 20:10:20 +0000
-Message-ID: <170642.rc860204548@nixpkgs.nixlore.dev>
-In-Reply-To: <170642.patch.49eeda13c607@nixpkgs.nixlore.dev>
-References: <170642@nixpkgs.nixlore.dev> <170642.patch.49eeda13c607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.casbin: 1.15.5 -> 1.16.0
+Date: Wed, 27 Apr 2022 20:15:59 +0000
+Message-ID: <170616.r955487715@nixpkgs.nixlore.dev>
+In-Reply-To: <170616@nixpkgs.nixlore.dev>
+References: <170616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170642#discussion_r860204548
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170616#pullrequestreview-955487715
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/durus/default.nix b/pkgs/development/python-modules/durus/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ ];
-> +  buildInputs = [  ];
-> +
-> +  # Checks disabled due to the fact that this needs a
-> +  # python unittest framework called 'sancho' which is not
-> +  # covered in nixpkgs yet.
-> +  doCheck = false;
+Approved.
 
-`pythonImportsCheck` allows us to verify that at least it's possible to import the built module:
+Change looks good to me.
 
-```suggestion
-  doCheck = false;
-  
-  pythonImportsCheck = [ "durus.connection" /* other modules */ ];
-```
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
