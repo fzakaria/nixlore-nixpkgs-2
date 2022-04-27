@@ -1,25 +1,15 @@
-From: "grindhold" <grindhold@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Durus
-Date: Wed, 27 Apr 2022 14:40:51 +0000
-Message-ID: <170627.rc859886629@nixpkgs.nixlore.dev>
-In-Reply-To: <170627.rc859866094@nixpkgs.nixlore.dev>
-References: <170627@nixpkgs.nixlore.dev> <170627.rc859866094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: 2022.03.23-4-android -> 2022.04.27-2
+Date: Wed, 27 Apr 2022 14:41:31 +0000
+Message-ID: <170625.merged.1651070491@nixpkgs.nixlore.dev>
+In-Reply-To: <170625@nixpkgs.nixlore.dev>
+References: <170625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170627#discussion_r859886629
-X-GitHub-Login: grindhold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170625
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/durus/default.nix b/pkgs/development/python-modules/durus/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, lib, buildPythonPackage, fetchFromGitHub }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "durus";
-> +  version = "4.2";
-> +
-> +  src = fetchFromGitHub {
-
-done
+Merged into master as 9fe3f8ab9b10151cb7bcea83babd97a5929162f6.
