@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add python pandoc-xnos
-Date: Wed, 27 Apr 2022 15:32:06 +0000
-Message-ID: <164328.r955110469@nixpkgs.nixlore.dev>
-In-Reply-To: <164328@nixpkgs.nixlore.dev>
-References: <164328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapGAppsHook: use makeBinaryWrapper
+Date: Wed, 27 Apr 2022 20:30:38 +0000
+Message-ID: <164163.merged.1651091438@nixpkgs.nixlore.dev>
+In-Reply-To: <164163@nixpkgs.nixlore.dev>
+References: <164163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164328#pullrequestreview-955110469
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the commits together to one per package and one for the maintainer addition.
+Merged into staging as 40d287cfd7b929ee51725b7511813fc1cc950b43.
