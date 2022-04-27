@@ -1,20 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: topgrade fails to build on darwin x86_64
-Date: Wed, 27 Apr 2022 20:43:38 +0000
-Message-ID: <170640.c1111465139@nixpkgs.nixlore.dev>
-In-Reply-To: <170640@nixpkgs.nixlore.dev>
-References: <170640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: update ruby version
+Date: Wed, 27 Apr 2022 20:47:44 +0000
+Message-ID: <170644.c1111468850@nixpkgs.nixlore.dev>
+In-Reply-To: <170644@nixpkgs.nixlore.dev>
+References: <170644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170640#issuecomment-1111465139
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170644#issuecomment-1111468850
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That overlay overrides buildInputs
+Mastodon and ruby don't get updated that often. Even if ruby is updated, mastodon will still continue to work on the server. Сan fix the warning output the next time you update mastodon.
+https://github.com/mastodon/mastodon/pull/18028 - I have adapted this patch. It doesn't work with use fetchpatch.
 
-Do
-```nix
-buildInputs = oldAttrs.buildinputs or [] ++ lib.optionals ...
-```
+> I always ignored the error and figured, that there won't come too much bad stuff from it?
+
+Might be worth asking the developers.
