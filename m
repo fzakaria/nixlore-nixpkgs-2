@@ -1,50 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prisma 3.12.0 is broken
-Date: Wed, 27 Apr 2022 13:47:38 +0000
-Message-ID: <170550.c1111025834@nixpkgs.nixlore.dev>
-In-Reply-To: <170550@nixpkgs.nixlore.dev>
-References: <170550@nixpkgs.nixlore.dev>
+Subject: Re: nix run disabled by default on NixOS 22.05
+Date: Wed, 27 Apr 2022 13:52:55 +0000
+Message-ID: <170465.c1111031514@nixpkgs.nixlore.dev>
+In-Reply-To: <170465@nixpkgs.nixlore.dev>
+References: <170465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170550#issuecomment-1111025834
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170465#issuecomment-1111031514
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have historically used the system prisma but tried the node_modules one as per @superherointj suggestion.
-> ## Relevant info
-> 
-> `which prisma`: `/nix/store/jil7aq79s5s3k3hxijjd2mygigv8yzdn-prisma-3.12.0/bin/prisma`
-> 
-> `prisma generate`:
-> 
-> ```
-> Environment variables loaded from .env
-> Prisma schema loaded from prisma/schema.prisma
-> Warning Precompiled binaries are not available for nixos.
-> Warning Precompiled binaries are not available for nixos.
-> 
-> ✔ Generated Prisma Client (3.12.0 | library) to ./node_modules/@prisma/client in 144ms
-> You can now start using Prisma Client in your code. Reference: https://pris.ly/d/client
-> 
-> import { PrismaClient } from '@prisma/client'
-> const prisma = new PrismaClient()
-> ```
-> 
-> Running my application:
-> 
-> ```
-> throw new PrismaClientInitializationError(`Unable to load Node-API Library from ${import_chalk4.default.dim(this.libQueryEnginePath)}, Library may be corrupt`, this.config.clientVersion);
-> Error: Unable to load Node-API Library from /nix/store/gvv3vbqx7sxb3va391bh8ps2p20axkc6-prisma-engines-3.12.0/lib/libquery_engine.node, Library may be corrupt
-> ```
+I think a very clear mention in the changelog would be enough.
+Enabling experimental features by default would defeat the purpose of the experimental features as people would be using them without knowing they are subject to change.
 
-As you had a version mismatch problem first.
-Please confirm that *after* you fixed the version problem:
+We could also add a warning about this upcoming change to the 21.11 branch when 22.05 is in beta. I think it's okay to see this warning for the ~2 weeks.
 
-1) deleted package-lock.json
-2) *deleted node_modules folder*
-3) npm config set save-exact=true
-4) npm install
-
-(Feel free to do it again.)
+**Edit:** I see shipping nix > 2.3 as a given at this point
+**Edit 2:** I 'd also like to highlight my dissatisfaction here (again) that a previously stable feature became experimental again. It leads to unnecessary work as this issue demonstrates.
