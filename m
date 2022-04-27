@@ -1,66 +1,85 @@
 From: "Pontus Stenetorp" <pontus@stenetorp.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] harec: init at 2022042501
-Date: Wed, 27 Apr 2022 04:58:19 +0000
-Message-ID: <170569.patch.f15aa06466eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hare: init at 2022042601
+Date: Wed, 27 Apr 2022 04:58:20 +0000
+Message-ID: <170569.patch.8fa94a95d013@nixpkgs.nixlore.dev>
 In-Reply-To: <170569@nixpkgs.nixlore.dev>
 References: <170569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170569/commits/f15aa06466eb2060d28a277f944c915d94e97b0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170569/commits/8fa94a95d01384f796a72d49a40fed7d04d1e067
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hare programming language bootstrap compiler, commit for language itself
-will follow.
 ---
- pkgs/development/compilers/hare/harec.nix | 25 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/compilers/hare/harec.nix
+ pkgs/development/compilers/hare/hare.nix | 47 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  1 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/compilers/hare/hare.nix
 
-diff --git a/pkgs/development/compilers/hare/harec.nix b/pkgs/development/compilers/hare/harec.nix
+diff --git a/pkgs/development/compilers/hare/hare.nix b/pkgs/development/compilers/hare/hare.nix
 new file mode 100644
-index 000000000000..a30778bb6fff
+index 000000000000..08942397c40c
 --- /dev/null
-+++ b/pkgs/development/compilers/hare/harec.nix
-@@ -0,0 +1,25 @@
-+{ fetchFromSourcehut, lib, qbe, stdenv }:
++++ b/pkgs/development/compilers/hare/hare.nix
+@@ -0,0 +1,47 @@
++{ binutils-unwrapped, fetchFromSourcehut, git, harec, lib, makeWrapper, openssh
++, qbe, scdoc, stdenv, }:
++
 +stdenv.mkDerivation rec {
-+  pname = "harec";
++  pname = "hare";
 +  version = "unstable-2022-04-28";
 +
 +  src = fetchFromSourcehut {
 +    owner = "~sircmpwn";
 +    repo = pname;
-+    rev = "5c9990c863e8eaf8eb47d23b4fb9a73c9ce8056c";
-+    sha256 = "0fxqb6kqwzxjjr384913naa0rg5wf42b84696q634jdmmhxkcl28";
++    rev = "340e7867667a533abb173582f40016e544369e71";
++    sha256 = "19aaj6z69qz8mlfdar7gjnbrgf2ja9ckmhjnhp5nl17c73ddfpfd";
 +  };
 +
++  preConfigure = ''
++    cp config.example.mk config.mk
++  '';
++  makeFlags = [ "PREFIX=$(out)" "LOCALSRCDIR=$(out)/local/src/hare" ];
++
++  # Default cache location is user home, not writeable at Nix build time.
++  preBuild = ''
++    export HARECACHE="$NIX_BUILD_TOP"
++  '';
 +  strictDeps = true;
-+  nativeBuildInputs = [ qbe ];
++  buildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ harec scdoc qbe ];
 +
 +  doCheck = true;
 +
++  # Git and OpenSSH could be made optional, only needed for `hare release`.
++  postInstall = ''
++    wrapProgram $out/bin/hare --prefix PATH : ${
++      lib.makeBinPath [ binutils-unwrapped git harec openssh qbe ]
++    }
++  '';
++
 +  meta = with lib; {
 +    homepage = "https://harelang.org";
-+    description = "Hare programming language bootstrap compiler";
++    description =
++      "Systems programming language designed to be simple, stable, and robust";
 +    maintainers = with maintainers; [ ninjin ];
-+    license = licenses.gpl3Only;
++    # Compiler is gpl3Only and standard library mpl20
++    license = with licenses; [ gpl3Only mpl20 ];
++    # Linux aarch64 and riscv64 supported too, but maintainer unable to support.
 +    platforms = [ "x86_64-linux" ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 511f3d20bcef..5f3ff195cf60 100644
+index 5f3ff195cf60..7410c1aab021 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13487,6 +13487,8 @@ with pkgs;
+@@ -13487,6 +13487,7 @@ with pkgs;
  
    qbe = callPackage ../development/compilers/qbe { };
  
-+  harec = callPackage ../development/compilers/hare/harec.nix { };
-+
-   rasm = callPackage ../development/compilers/rasm { };
++  hare = callPackage ../development/compilers/hare/hare.nix { };
+   harec = callPackage ../development/compilers/hare/harec.nix { };
  
-   rgbds = callPackage ../development/compilers/rgbds { };
+   rasm = callPackage ../development/compilers/rasm { };
