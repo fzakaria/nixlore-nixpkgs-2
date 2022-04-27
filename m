@@ -1,33 +1,19 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yt-dlp-light: disable atomicparsley and rtmp
-Date: Wed, 27 Apr 2022 21:58:39 +0000
-Message-ID: <170685.patch.17781f77f524@nixpkgs.nixlore.dev>
-In-Reply-To: <170685@nixpkgs.nixlore.dev>
-References: <170685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualisation.oci-containers: Use podman as the default backend
+Date: Wed, 27 Apr 2022 22:02:44 +0000
+Message-ID: <170650.r955585245@nixpkgs.nixlore.dev>
+In-Reply-To: <170650@nixpkgs.nixlore.dev>
+References: <170650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170685/commits/17781f77f5248aa2a05d4f2449700728a2d44716
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170650#pullrequestreview-955585245
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2f185abf3d19..6be7690bb4ba 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11103,8 +11103,10 @@ in {
-   yt-dlp = callPackage ../tools/misc/yt-dlp { };
- 
-   yt-dlp-light = callPackage ../tools/misc/yt-dlp {
-+    atomicparsleySupport = false;
-     ffmpegSupport = false;
-     phantomjsSupport = false;
-+    rtmpSupport = false;
-   };
- 
-   youtube-search = callPackage ../development/python-modules/youtube-search { };
+I always prefer podman over docker, so naturally I support this change.
+
+Reviewed-by: Kranzes <Kranzes@users.noreply.github.com>
