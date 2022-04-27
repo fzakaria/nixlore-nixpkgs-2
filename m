@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.prisma: 3.12.0 -> 3.13.0
-Date: Wed, 27 Apr 2022 14:42:47 +0000
-Message-ID: <170587.merged.1651070567@nixpkgs.nixlore.dev>
-In-Reply-To: <170587@nixpkgs.nixlore.dev>
-References: <170587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastobooper: init at 1.0.0
+Date: Wed, 27 Apr 2022 14:45:00 +0000
+Message-ID: <170634.c1111092636@nixpkgs.nixlore.dev>
+In-Reply-To: <170634@nixpkgs.nixlore.dev>
+References: <170634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170587
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170634#issuecomment-1111092636
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d56ce839c1a2ffd0aaf5b6dcf852776897063ac9.
+> I think this is a bit niche for nixpkgs :upside_down_face: :sweat_smile:
+
+But.. fun! Try it a bit; `nix run github:ckiee/mastobooper`.
