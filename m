@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam-book: init at 0.0.14.fix
-Date: Mon, 25 Apr 2022 10:06:25 +0000
-Message-ID: <129176.rc857464265@nixpkgs.nixlore.dev>
-In-Reply-To: <129176.rc854393988@nixpkgs.nixlore.dev>
-References: <129176@nixpkgs.nixlore.dev> <129176.rc854393988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] protonvpn-gui, protonvpn-cli: init at 1.0.1, 3.7.2
+Date: Wed, 27 Apr 2022 19:24:12 +0000
+Message-ID: <129333.c1111393324@nixpkgs.nixlore.dev>
+In-Reply-To: <129333@nixpkgs.nixlore.dev>
+References: <129333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129176#discussion_r857464265
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129333#issuecomment-1111393324
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/beam-book/add-HEAD-to-git-shortlog.patch b/pkgs/tools/misc/beam-book/add-HEAD-to-git-shortlog.patch
-> @@ -0,0 +1,7 @@
-> +--- a/bin/gitlog.sh	1969-12-31 18:00:01.000000000 -0600
-> ++++ b/bin/gitlog.sh.fix	2021-07-03 12:07:09.851636280 -0500
-> +@@ -1,3 +1,3 @@
-> + #!/nix/store/ca5hi4m78vhqarchh9p71pl98lbpbh2f-bash-interactive-4.4-p23/bin/bash
-
-I think either is probably fine.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
