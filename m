@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: okteta, yakuake and pygtk leak dev packages in runtime
-Date: Wed, 27 Apr 2022 14:52:30 +0000
-Message-ID: <170486.c1111101219@nixpkgs.nixlore.dev>
-In-Reply-To: <170486@nixpkgs.nixlore.dev>
-References: <170486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.network_cmds: switch openssl to libressl
+Date: Wed, 27 Apr 2022 14:54:52 +0000
+Message-ID: <170454.merged.1651071292@nixpkgs.nixlore.dev>
+In-Reply-To: <170454@nixpkgs.nixlore.dev>
+References: <170454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170486#issuecomment-1111101219
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170454
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix in https://github.com/NixOS/nixpkgs/pull/170637.
+Merged into master as 941c24d3496d1b4bec95c93d240103d237767bf4.
