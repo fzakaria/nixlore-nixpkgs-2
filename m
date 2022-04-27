@@ -1,57 +1,51 @@
-From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: glibc conflict between libzip and zlib
-Date: Wed, 27 Apr 2022 11:19:51 +0000
-Message-ID: <170609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lima: 0.9.2 -> 0.10.0
+Date: Wed, 27 Apr 2022 11:19:52 +0000
+Message-ID: <170608.patch.a5f876f6d184@nixpkgs.nixlore.dev>
+In-Reply-To: <170608@nixpkgs.nixlore.dev>
+References: <170608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170609
-X-GitHub-Login: dev-null-undefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170608/commits/a5f876f6d184a11597d6ac908036868ba8b4ea0e
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-There seems to be a conflict between libzip and zlib which results into glibc "not working"
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```bash
-#!/bin/sh
-FHS=$(cat << EOF | bash
-nix-build --no-out-link -E 'with import <nixpkgs> {};
-  buildFHSUserEnv {
-    name = "fhs";
-    targetPkgs = p: with p; [ libzip zlib bash ];
-    runScript = "bash";
-  }
-'
-EOF
-)
-"$FHS/bin/fhs"
-```
-I have tested a few packages and all had the same error message for example running `curl` will result into
-```
-curl: /usr/lib/libc.so.6: version `GLIBC_2.34' not found (required by curl)
-curl: /usr/lib/libc.so.6: version `GLIBC_2.34' not found (required by /nix/store/a66ajxprir5fby8qk1q4ghk6kcssj2pi-curl-7.82.0/lib/libcurl.so.4)
-curl: /usr/lib/libc.so.6: version `GLIBC_2.34' not found (required by /nix/store/v8vpzh3slc5hm4d9id5bim4dsb4d2ndh-openssl-1.1.1n/lib/libcrypto.so.1.1)
-curl: /usr/lib/libc.so.6: version `GLIBC_2.34' not found (required by /nix/store/vi108c0aja73igb6ls7sn1dhlakyq0rp-zstd-1.5.2/lib/libzstd.so.1)
-curl: /usr/lib/libc.so.6: version `GLIBC_2.34' not found (required by /nix/store/08knm638413jpx9bmvdb4f510wpwhayf-libkrb5-1.19.2/lib/libkrb5.so.3)
-curl: /usr/lib/libc.so.6: version `GLIBC_2.34' not found (required by /nix/store/08knm638413jpx9bmvdb4f510wpwhayf-libkrb5-1.19.2/lib/libkrb5support.so.0)
-```
-### Expected behavior
-fhs environment with all packages working
-
-### Screenshots
-![image](https://user-images.githubusercontent.com/50732964/165506823-fe4d25a6-3528-4158-b220-dda3e61e3148.png)
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.34, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5`
- - channels(root): `"nixos, nixos-hardware, nixos-stable-21.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
+https://github.com/lima-vm/lima/releases/tag/v0.10.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/170609
+ pkgs/applications/virtualization/lima/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
+index db3ed3500e34..c937cce79b14 100644
+--- a/pkgs/applications/virtualization/lima/default.nix
++++ b/pkgs/applications/virtualization/lima/default.nix
+@@ -8,19 +8,24 @@
+ 
+ buildGoModule rec {
+   pname = "lima";
+-  version = "0.9.2";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lima-vm";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-GS/mzBoVL78U7vMxkbnQfb89U640w8YdA8YhPH4Iwrc=";
++    sha256 = "sha256-xlpNJjSBw1iL8CjbWE6v4u7Vq5PjkGv0tQKU5eRN13w=";
+   };
+ 
+-  vendorSha256 = "sha256-funVyM0RhDzGQPyzsABzXu3ETPYJwRosqkQreGBADZc=";
++  vendorSha256 = "sha256-uTkCi969RQ4K0ZJ2vOgqv3OJgzVVRX7b2sXNfmR6qoA=";
+ 
+   nativeBuildInputs = [ makeWrapper installShellFiles ];
+ 
++  # clean fails with read only vendor dir
++  postPatch = ''
++    substituteInPlace Makefile --replace 'binaries: clean' 'binaries:'
++  '';
++
+   buildPhase = ''
+     runHook preBuild
+     make "VERSION=v${version}" binaries
