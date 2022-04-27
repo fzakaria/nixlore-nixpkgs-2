@@ -1,116 +1,62 @@
-From: "Dzmitry Malyshau" <kvark@fastmail.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] bikeshed: init at 3.4.3
-Date: Wed, 27 Apr 2022 14:04:36 +0000
-Message-ID: <170627.patch.ae909d5675c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] sage: import networkx 2.7 update patch
+Date: Wed, 27 Apr 2022 14:04:37 +0000
+Message-ID: <170627.patch.42c4ec5d04e2@nixpkgs.nixlore.dev>
 In-Reply-To: <170627@nixpkgs.nixlore.dev>
 References: <170627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170627/commits/ae909d5675c29322cda73e15411edda003461e22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170627/commits/42c4ec5d04e2e5365ecf82b1cd424c62af77e164
 X-GitHub-Login: grindhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/bikeshed/default.nix | 77 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 79 insertions(+)
- create mode 100644 pkgs/applications/misc/bikeshed/default.nix
+ pkgs/applications/science/math/sage/sage-src.nix |  8 ++++++++
+ pkgs/applications/science/math/sage/sagelib.nix  | 11 ++++++++---
+ 2 files changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/bikeshed/default.nix b/pkgs/applications/misc/bikeshed/default.nix
-new file mode 100644
-index 000000000000..330235b80d73
---- /dev/null
-+++ b/pkgs/applications/misc/bikeshed/default.nix
-@@ -0,0 +1,77 @@
-+{ lib
-+, buildPythonApplication
-+, fetchPypi
-+# build inputs
-+, aiofiles
-+, aiohttp
-+, attrs
-+, certifi
-+, cssselect
-+, html5lib
-+, isodate
-+, json-home-client
-+, lxml
-+, pillow
-+, pygments
-+, requests
-+, result
-+, setuptools
-+, tenacity
-+, widlparser
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "bikeshed";
-+  version = "3.4.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-vJW4yNbKCZraJ5vx8FheNsBl+zObGoLFgAVqoU0p9QQ=";
-+  };
-+
-+  # Relax requirements from "==" to ">="
-+  # https://github.com/tabatkins/bikeshed/issues/2178
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "==" ">="
-+  '';
-+
-+  propagatedBuildInputs = [
-+    aiofiles
-+    aiohttp
-+    attrs
-+    certifi
-+    cssselect
-+    html5lib
-+    isodate
-+    json-home-client
-+    lxml
-+    pillow
-+    pygments
-+    requests
-+    result
-+    setuptools
-+    tenacity
-+    widlparser
-+  ];
-+
-+  checkPhase = ''
-+    $out/bin/bikeshed test
-+  '';
-+
-+  pythonImportsCheck = [ "bikeshed" ];
-+
-+  meta = with lib; {
-+    description = "Preprocessor for anyone writing specifications that converts source files into actual specs";
-+    longDescription = ''
-+      Bikeshed is a pre-processor for spec documents, turning a source document
-+      (containing only the actual spec content, plus several shorthands for linking
-+      to terms and other things) into a final spec document, with appropriate boilerplate,
-+      bibliography, indexes, etc all filled in. It's used on specs for CSS
-+      and many other W3C working groups, WHATWG, the C++ standards committee, and elsewhere!
-+    '';
-+    homepage = "https://tabatkins.github.io/bikeshed/";
-+    license = licenses.cc0;
-+    maintainers = [ maintainers.kvark ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 92ecf9691692..df45a0b496be 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1071,6 +1071,8 @@ with pkgs;
+diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
+index 22e3a288b7d7..d6909e6a4c51 100644
+--- a/pkgs/applications/science/math/sage/sage-src.nix
++++ b/pkgs/applications/science/math/sage/sage-src.nix
+@@ -156,6 +156,14 @@ stdenv.mkDerivation rec {
  
-   cf-vault = callPackage ../tools/admin/cf-vault { };
- 
-+  bikeshed = python3Packages.callPackage ../applications/misc/bikeshed { };
+     # adapted from https://trac.sagemath.org/ticket/23712#comment:22
+     ./patches/tachyon-renamed-focallength.patch
 +
-   cope = callPackage ../tools/misc/cope { };
++    # https://trac.sagemath.org/ticket/33495
++    (fetchSageDiff {
++      base = "9.6.beta5";
++      name = "networkx-2.7-update.patch";
++      rev = "8452003846a7303100847d8d0ed642fc642c11d6";
++      sha256 = "sha256-A/XMouPlc2sjFp30L+56fBGJXydS2EtzfPOV98FCDqI=";
++    })
+   ];
  
-   ejson2env = callPackage ../tools/admin/ejson2env { };
+   patches = nixPatches ++ bugfixPatches ++ packageUpgradePatches;
+diff --git a/pkgs/applications/science/math/sage/sagelib.nix b/pkgs/applications/science/math/sage/sagelib.nix
+index 8d685c8da60f..92eae35688f7 100644
+--- a/pkgs/applications/science/math/sage/sagelib.nix
++++ b/pkgs/applications/science/math/sage/sagelib.nix
+@@ -181,11 +181,16 @@ buildPythonPackage rec {
+     # some files, like Pipfile, pyproject.toml, requirements.txt and setup.cfg
+     # are generated by the bootstrap script using m4. these can fetch data from
+     # build/pkgs, either directly or via sage-get-system-packages.
+-    sed -i 's/==2.1.0rc1/>=2.1.1/' ../gmpy2/install-requires.txt
+-    sed -i 's/, <3.4//' ../rpy2/install-requires.txt
+-    sed -i 's/, <4.3//' ../sphinx/install-requires.txt
+     sed -i '/sage_conf/d' src/setup.cfg.m4
+     sed -i '/sage_conf/d' src/requirements.txt.m4
++
++    # version lower bounds are useful, but upper bounds are a hassle because
++    # Sage tests already catch any relevant API breakage.
++    # according to the discussion at https://trac.sagemath.org/ticket/33520,
++    # upper bounds will be less noisy starting from Sage 9.6.
++    sed -i 's/==2.1.0rc1/>=2.1.1/' ../gmpy2/install-requires.txt
++    sed -i 's/, <[^, ]*//' ../*/install-requires.txt
++
+     for infile in src/*.m4; do
+         if [ -f "$infile" ]; then
+             outfile="src/$(basename $infile .m4)"
