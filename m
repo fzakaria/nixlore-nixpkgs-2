@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `postHook` is undocumented
-Date: Wed, 27 Apr 2022 20:24:14 +0000
-Message-ID: <143473.c1111446455@nixpkgs.nixlore.dev>
-In-Reply-To: <143473@nixpkgs.nixlore.dev>
-References: <143473@nixpkgs.nixlore.dev>
+Subject: Re: Zynaddsubfx: no loaded instrument on upgrade.
+Date: Wed, 27 Apr 2022 20:24:17 +0000
+Message-ID: <143324.c1111446486@nixpkgs.nixlore.dev>
+In-Reply-To: <143324@nixpkgs.nixlore.dev>
+References: <143324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143473#issuecomment-1111446455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143324#issuecomment-1111446486
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
