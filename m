@@ -1,27 +1,19 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/strings: call toString within hasInfix
-Date: Wed, 27 Apr 2022 06:59:32 +0000
-Message-ID: <170090.rc859449685@nixpkgs.nixlore.dev>
-In-Reply-To: <170090.rc859111796@nixpkgs.nixlore.dev>
-References: <170090@nixpkgs.nixlore.dev> <170090.rc859111796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] qemu: add patches for CVE-2022-26353 & CVE-2022-26354
+Date: Wed, 27 Apr 2022 07:43:34 +0000
+Message-ID: <170118.r954457589@nixpkgs.nixlore.dev>
+In-Reply-To: <170118@nixpkgs.nixlore.dev>
+References: <170118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170090#discussion_r859449685
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170118#pullrequestreview-954457589
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -251,6 +251,31 @@ runTests {
-> [...]
-> +    expected = true;
-> +  };
-> +
-> +  testHasInfixPath = {
-> +    expr = hasInfix "tests" ./.;
-> +    expected = true;
-> +  };
-> +
+Approved.
 
-This test is failing. How do we fix it?
+Thank you for taking care of this.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
