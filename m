@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic: make pkgsMusl a no-op
-Date: Mon, 25 Apr 2022 20:11:15 +0000
-Message-ID: <136549.c1108993376@nixpkgs.nixlore.dev>
-In-Reply-To: <136549@nixpkgs.nixlore.dev>
-References: <136549@nixpkgs.nixlore.dev>
+Subject: Re: factor is not runnable
+Date: Wed, 27 Apr 2022 08:54:48 +0000
+Message-ID: <136400.c1110741559@nixpkgs.nixlore.dev>
+In-Reply-To: <136400@nixpkgs.nixlore.dev>
+References: <136400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136549#issuecomment-1108993376
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136400#issuecomment-1110741559
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant. Previous command gives same result on current master.
+cc @timor
