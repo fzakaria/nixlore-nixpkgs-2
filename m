@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Wed, 27 Apr 2022 16:02:06 +0000
-Message-ID: <158486.rc859977425@nixpkgs.nixlore.dev>
-In-Reply-To: <158486.r955159067@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev> <158486.r955159067@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2022 16:04:28 +0000
+Message-ID: <158486.rc859979737@nixpkgs.nixlore.dev>
+In-Reply-To: <158486.rc859977425@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev> <158486.rc859977425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r859977425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r859979737
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      sed -i 's|^# nvidia-container-cli path =.*$|nvidia-container-cli path = ${lib.makeBinPath [nvidia-docker]}/nvidia-container-cli|' $out/etc/${projectName}/${projectName}.conf
 > +      sed -i 's|^# ldconfig path =.*$|ldconfig path = ${lib.makeBinPath [glibc.bin]}/ldconfig|' $out/etc/${projectName}/${projectName}.conf
 
-We should drop this (and the `glibc` argument): when Nix is used on top of a FHS distribution, it is explicitly expected that the underlying system's `ldconfig` would be used, cf. https://github.com/apptainer/singularity/pull/5671
+I'm also wondering if there could be an easier way to fix these paths than with `sed`.
+I think `mconfig` automatically picks up things from `PATH` (and the current expression probably requires `build == host` anyway)
