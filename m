@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.05: gitlab-runner is out of date with gitlab version
-Date: Wed, 27 Apr 2022 20:24:12 +0000
-Message-ID: <143170.c1111446422@nixpkgs.nixlore.dev>
-In-Reply-To: <143170@nixpkgs.nixlore.dev>
-References: <143170@nixpkgs.nixlore.dev>
+Subject: Re: `postHook` is undocumented
+Date: Wed, 27 Apr 2022 20:24:14 +0000
+Message-ID: <143473.c1111446455@nixpkgs.nixlore.dev>
+In-Reply-To: <143473@nixpkgs.nixlore.dev>
+References: <143473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143170#issuecomment-1111446422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143473#issuecomment-1111446455
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
