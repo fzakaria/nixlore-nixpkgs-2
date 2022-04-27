@@ -1,34 +1,41 @@
-From: "Benedikt Tissot" <benedikt.tissot@googlemail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wallabag: fix comment with usage instructions
-Date: Wed, 27 Apr 2022 13:42:25 +0000
-Message-ID: <170624.patch.b531bf477a4a@nixpkgs.nixlore.dev>
-In-Reply-To: <170624@nixpkgs.nixlore.dev>
-References: <170624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] organicmaps: 2022.03.23-4-android -> 2022.04.27-2
+Date: Wed, 27 Apr 2022 13:44:36 +0000
+Message-ID: <170625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170624/commits/b531bf477a4aec9c58cf5b4fd1a7297db4533ce1
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170625
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wallabag/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/web-apps/wallabag/default.nix b/pkgs/servers/web-apps/wallabag/default.nix
-index 6730608f7074..c288df7a11b7 100644
---- a/pkgs/servers/web-apps/wallabag/default.nix
-+++ b/pkgs/servers/web-apps/wallabag/default.nix
-@@ -4,8 +4,10 @@
- }:
- 
- # Point the environment variable $WALLABAG_DATA to a data directory
--# that contains the folder `app/config` which must be a clone of
-+# that contains the folder `app` which must be a clone of
- # wallabag's configuration files with your customized `parameters.yml`.
-+# In practice you need to copy `${pkgs.wallabag}/app` and the
-+# customizzed `parameters.yml` to $WALLABAG_DATA.
- # These need to be updated every package upgrade.
- #
- # After a package upgrade, empty the `var/cache` folder or unexpected
+https://github.com/organicmaps/organicmaps/releases/tag/2022.04.27-2-android
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170625
+base-commit: 53491f56b602013d217d878669282c0439e208bf
