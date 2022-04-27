@@ -1,25 +1,29 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbc: 2.10.4 -> 2.10.5
-Date: Thu, 14 Apr 2022 16:44:08 +0000
-Message-ID: <115901.c1099391221@nixpkgs.nixlore.dev>
-In-Reply-To: <115901@nixpkgs.nixlore.dev>
-References: <115901@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3B is missing wlan0 interface
+Date: Wed, 27 Apr 2022 08:13:28 +0000
+Message-ID: <115652.c1110691075@nixpkgs.nixlore.dev>
+In-Reply-To: <115652@nixpkgs.nixlore.dev>
+References: <115652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115901#issuecomment-1099391221
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115652#issuecomment-1110691075
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 115901` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Also relevant for Raspberry Pi Zero W Got wlan0 to show up with
+> 
+> ```
+>   hardware.enableRedistributableFirmware = pkgs.lib.mkForce false;
+>   hardware.firmware = with pkgs; [
+>     raspberrypiWirelessFirmware
+>   ];
+> ```
 
-  3 packages failed to build:
+This used to work for me on a RPi 3B with linux-rpi 5.10. Since the merge of linux-rpi 5.15 it doesn't anymore.. Anyone got a fix for this?
 
-- or-tools
-- python38Packages.ortools
-- python39Packages.ortools
-
-  1 package built:
-
-- cbc
+```
+[   21.149317] brcmfmac mmc1:0001:1: Direct firmware load for brcm/brcmfmac43430-sdio.raspberrypi,3-model-b.bin failed with error -2
+[   21.149554] brcmfmac mmc1:0001:1: Direct firmware load for brcm/brcmfmac43430-sdio.bin failed with error -2
+```
