@@ -1,46 +1,41 @@
-From: "DAlperin" <DAlperin@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Prisma 3.12.0 is broken
-Date: Wed, 27 Apr 2022 02:14:17 +0000
-Message-ID: <170550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chez-scheme: 9.5.6 -> 9.5.8
+Date: Wed, 27 Apr 2022 02:18:29 +0000
+Message-ID: <170551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170550
-X-GitHub-Login: DAlperin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170551
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using prisma v3.12.0 sourced from nixpkgs/master, the @prisma/client library errors out with:
-```
-throw new PrismaClientInitializationError(`Unable to load Node-API Library from ${import_chalk4.default.dim(this.libQueryEnginePath)}, Library may be corrupt`, this.config.clientVersion);
+###### Description of changes
 
-PrismaClientInitializationError: Unable to load Node-API Library from /nix/store/gvv3vbqx7sxb3va391bh8ps2p20axkc6-prisma-engines-3.12.0/lib/libquery_engine.node, Library may be corrupt
-```
-Using an earlier version that packages 3.11.0 works fine.
+https://github.com/cisco/ChezScheme/releases/tag/v9.5.8
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a node project with this configuration https://gist.github.com/DAlperin/d57f9412f98a1ae965fce9443b81b2cd
-2. Run `prisma generate` from inside the devshell
-3. Attempt to use the generated @prisma/client
+###### Things done
 
-### Expected behavior
-@prisma/client should initialize and function correctly
-
-### Notify maintainers
-
-@pamplemousse @pimeys @superherointj
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.34, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/170550
+GitHub: https://github.com/NixOS/nixpkgs/pull/170551
+base-commit: d9e593ed5889f3906dc72811c45bf684be8865cf
