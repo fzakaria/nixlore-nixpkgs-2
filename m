@@ -1,18 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lebastr" <lebastr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Enable oomd
-Date: Wed, 27 Apr 2022 09:21:39 +0000
-Message-ID: <169613.c1110771495@nixpkgs.nixlore.dev>
-In-Reply-To: <169613@nixpkgs.nixlore.dev>
-References: <169613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] colmap: fix for cuda11.6/gcc11
+Date: Wed, 27 Apr 2022 10:12:56 +0000
+Message-ID: <169623.rc859621392@nixpkgs.nixlore.dev>
+In-Reply-To: <169623.rc859250194@nixpkgs.nixlore.dev>
+References: <169623@nixpkgs.nixlore.dev> <169623.rc859250194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169613#issuecomment-1110771495
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169623#discussion_r859621392
+X-GitHub-Login: lebastr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The schedule table says
-> Restrict breaking changes to Release Critical Packages
+> diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
+> @@ -1,10 +1,14 @@
+> [...]
+> +  cudaSupport ? false, cudaPackages }:
+>  
+> -assert !cudaSupport || cudatoolkit != null;
+> +assert cudaSupport -> cudaPackages != { };
+>  
+> -let boost_static = boost17x.override { enableStatic = true; };
+> +let
+> +  boost_static = boost17x.override { enableStatic = true; };
 
-so by my understanding this PR could still pass.  But if there's no reason to hurry...
+I have already forgotten the reason for this decision. It seems the colmap build system required static boost
