@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Pgadmin update 6.8, fix build breakage on master
-Date: Wed, 27 Apr 2022 15:09:12 +0000
-Message-ID: <169370.r955074297@nixpkgs.nixlore.dev>
-In-Reply-To: <169370@nixpkgs.nixlore.dev>
-References: <169370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upwork: use requireFile
+Date: Wed, 27 Apr 2022 16:46:00 +0000
+Message-ID: <169385.c1111225165@nixpkgs.nixlore.dev>
+In-Reply-To: <169385@nixpkgs.nixlore.dev>
+References: <169385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169370#pullrequestreview-955074297
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169385#issuecomment-1111225165
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closing because the limitation was removed
