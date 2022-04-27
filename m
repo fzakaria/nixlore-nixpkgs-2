@@ -1,27 +1,27 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python39Packages.nest-asyncio: 1.5.4 -> 1.5.5
-Date: Wed, 27 Apr 2022 17:11:00 +0000
-Message-ID: <170517.rc860049275@nixpkgs.nixlore.dev>
+Date: Wed, 27 Apr 2022 17:11:12 +0000
+Message-ID: <170517.rc860049476@nixpkgs.nixlore.dev>
 In-Reply-To: <170517.patch.45986a45c091@nixpkgs.nixlore.dev>
 References: <170517@nixpkgs.nixlore.dev> <170517.patch.45986a45c091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170517#discussion_r860049275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170517#discussion_r860049476
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/augmax/default.nix b/pkgs/development/python-modules/augmax/default.nix
-> @@ -19,13 +22,22 @@ buildPythonPackage rec {
+> @@ -1,16 +1,19 @@
 > [...]
-> +  ];
-> +
-> +  doCheck = false;
->  
-> -  pythonImportsCheck = [ "augmax" ];
-> +  pythonImportsCheck = [
-> +    "augmax"
-> +  ];
+> +{ lib
+> +, buildPythonPackage
+>  , einops
+>  , fetchFromGitHub
+>  , jax
+>  , jaxlib
+> -, lib
+> +, pythonOlder
 
-no change here please leave as is
+please just leave order as is
