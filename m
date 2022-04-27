@@ -1,41 +1,45 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yt-dlp: make atomicparsley optional, yt-dlp-light: disable atomicparsley and rtmp
-Date: Wed, 27 Apr 2022 21:58:37 +0000
-Message-ID: <170685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yt-dlp: make atomicparsley optional
+Date: Wed, 27 Apr 2022 21:58:38 +0000
+Message-ID: <170685.patch.14dd7b52b152@nixpkgs.nixlore.dev>
+In-Reply-To: <170685@nixpkgs.nixlore.dev>
+References: <170685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170685/commits/14dd7b52b152ae1afaeada2c7b53c686e5d11f43
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-"lighter"  `yt-dlp-light`, python only and not wrapping other deps.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170685
-base-commit: 5f8cb210112fd2f4414fd4fbba045bdbc18cddf0
+ pkgs/tools/misc/yt-dlp/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
+index efabd8bc453b..1a87a31e3385 100644
+--- a/pkgs/tools/misc/yt-dlp/default.nix
++++ b/pkgs/tools/misc/yt-dlp/default.nix
+@@ -10,6 +10,7 @@
+ , pycryptodomex
+ , websockets
+ , mutagen
++, atomicparsleySupport ? true
+ , ffmpegSupport ? true
+ , rtmpSupport ? true
+ , phantomjsSupport ? false
+@@ -37,11 +38,12 @@ buildPythonPackage rec {
+   # - atomicparsley: embedding thumbnails
+   makeWrapperArgs =
+     let
+-      packagesToBinPath = [ atomicparsley ]
++      packagesToBinPath = []
++        ++ lib.optional atomicparsleySupport atomicparsley
+         ++ lib.optional ffmpegSupport ffmpeg
+         ++ lib.optional rtmpSupport rtmpdump
+         ++ lib.optional phantomjsSupport phantomjs2;
+-    in
++    in lib.optionalString (packagesToBinPath != [])
+     [ ''--prefix PATH : "${lib.makeBinPath packagesToBinPath}"'' ];
+ 
+   setupPyBuildFlags = [
