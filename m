@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/strings: add toShellVars
-Date: Wed, 27 Apr 2022 12:01:01 +0000
-Message-ID: <170583.rc859707736@nixpkgs.nixlore.dev>
-In-Reply-To: <170583.patch.535997fa52e1@nixpkgs.nixlore.dev>
-References: <170583@nixpkgs.nixlore.dev> <170583.patch.535997fa52e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.27.0 -> 0.27.1
+Date: Wed, 27 Apr 2022 12:03:53 +0000
+Message-ID: <170585.merged.1651061033@nixpkgs.nixlore.dev>
+In-Reply-To: <170585@nixpkgs.nixlore.dev>
+References: <170585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170583#discussion_r859707736
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170585
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -324,6 +325,53 @@ rec {
-> [...]
-> +         foo = "value";
-> +         bar = "value";
-> +       in ''
-> +         ${lib.mkShellVars { inherit foo bar; }}
-> +         [[ "$foo" == "$bar" ]]
-> +       ''
-> +  */
-> +  mkShellVars = vars: concatStringsSep "\n" (lib.mapAttrsToList (name: value:
-
-Please extract a `toShellVar` function, singular, `string -> (string | listOf string | attrsOf string) -> string`.
+Merged into master as 77477ad874c1308588ac571014f1747f39e62e83.
