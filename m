@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.srvlookup: 2.0.0 -> 3.0.0
-Date: Wed, 27 Apr 2022 12:00:10 +0000
-Message-ID: <170607.c1110915191@nixpkgs.nixlore.dev>
-In-Reply-To: <170607@nixpkgs.nixlore.dev>
-References: <170607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/strings: add toShellVars
+Date: Wed, 27 Apr 2022 12:01:01 +0000
+Message-ID: <170583.rc859707736@nixpkgs.nixlore.dev>
+In-Reply-To: <170583.patch.535997fa52e1@nixpkgs.nixlore.dev>
+References: <170583@nixpkgs.nixlore.dev> <170583.patch.535997fa52e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170607#issuecomment-1110915191
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170583#discussion_r859707736
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -324,6 +325,53 @@ rec {
+> [...]
+> +         foo = "value";
+> +         bar = "value";
+> +       in ''
+> +         ${lib.mkShellVars { inherit foo bar; }}
+> +         [[ "$foo" == "$bar" ]]
+> +       ''
+> +  */
+> +  mkShellVars = vars: concatStringsSep "\n" (lib.mapAttrsToList (name: value:
 
-  2 packages built:
-
-- python310Packages.srvlookup
-- python39Packages.srvlookup
+Please extract a `toShellVar` function, singular, `string -> (string | listOf string | attrsOf string) -> string`.
