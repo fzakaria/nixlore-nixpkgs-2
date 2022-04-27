@@ -1,27 +1,20 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/strings: add toShellVars
-Date: Wed, 27 Apr 2022 09:08:54 +0000
-Message-ID: <170583.rc859563782@nixpkgs.nixlore.dev>
-In-Reply-To: <170583.rc859547879@nixpkgs.nixlore.dev>
-References: <170583@nixpkgs.nixlore.dev> <170583.rc859547879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioslimproto: init at 1.0.1
+Date: Wed, 27 Apr 2022 09:15:48 +0000
+Message-ID: <170588.c1110765252@nixpkgs.nixlore.dev>
+In-Reply-To: <170588@nixpkgs.nixlore.dev>
+References: <170588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170583#discussion_r859563782
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170588#issuecomment-1110765252
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -324,6 +325,53 @@ rec {
-> [...]
-> +         foo = "value";
-> +         bar = "value";
-> +       in ''
-> +         ${lib.mkShellVars { inherit foo bar; }}
-> +         [[ "$foo" == "$bar" ]]
-> +       ''
-> +  */
-> +  mkShellVars = vars: concatStringsSep "\n" (lib.mapAttrsToList (name: value:
+Result of `nixpkgs-review pr 170588` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Indeed, I didn't think of that. I'd prefer keeping the implementation simple and going for the second option (always local). Same for `export`ed variables, let's let the user choose which variables to export explicitly (or use `set -a`).
+  2 packages built:
+
+- python310Packages.aioslimproto
+- python39Packages.aioslimproto
