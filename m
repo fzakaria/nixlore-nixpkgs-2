@@ -1,41 +1,89 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "Julius de Bruijn" <julius+github@nauk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodePackages.prisma: 3.12.0 -> 3.13.0
-Date: Wed, 27 Apr 2022 09:02:07 +0000
-Message-ID: <170587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodePackages.prisma: 3.12.0 -> 3.13.0
+Date: Wed, 27 Apr 2022 09:02:08 +0000
+Message-ID: <170587.patch.4bd5ee55abfb@nixpkgs.nixlore.dev>
+In-Reply-To: <170587@nixpkgs.nixlore.dev>
+References: <170587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170587/commits/4bd5ee55abfb9c205c923a24cd4c7cf11f6a9edb
 X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelog: https://github.com/prisma/prisma/releases/tag/3.13.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170587
-base-commit: c3dabb43e3e45a0ca7dab0836d52282f7e251555
+ pkgs/development/node-packages/default.nix    |  2 +-
+ .../node-packages/node-packages.nix           | 26 +++++++++++++------
+ 2 files changed, 19 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index 9845f291f542..40f7256cf2ba 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -366,7 +366,7 @@ let
+ 
+       src = fetchurl {
+         url = "https://registry.npmjs.org/prisma/-/prisma-${version}.tgz";
+-        sha512 = "sha512-ltCMZAx1i0i9xuPM692Srj8McC665h6E5RqJom999sjtVSccHSD8Z+HSdBN2183h9PJKvC5dapkn78dd0NWMBg==";
++        sha512 = "sha512-oO1auBnBtieGdiN+57IgsA9Vr7Sy4HkILi1KSaUG4mpKfEbnkTGnLOxAqjLed+K2nsG/GtE1tJBtB7JxN1a78Q==";
+       };
+       postInstall = with pkgs; ''
+         wrapProgram "$out/bin/prisma" \
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index 1e7cd1f5466e..b9b1f5f51b0b 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -7672,13 +7672,13 @@ let
+         sha512 = "DiIjtous4XPuR2deTctD3/RVZy/vRzVYBgYYvHV313MmTfkbVP60qLH5txrT3/bYNvnb0poNDelLS6U0kqlvHA==";
+       };
+     };
+-    "@prisma/engines-3.12.0-37.22b822189f46ef0dc5c5b503368d1bee01213980" = {
++    "@prisma/engines-3.13.0-17.efdf9b1183dddfd4258cd181a72125755215ab7b" = {
+       name = "_at_prisma_slash_engines";
+       packageName = "@prisma/engines";
+-      version = "3.12.0-37.22b822189f46ef0dc5c5b503368d1bee01213980";
++      version = "3.13.0-17.efdf9b1183dddfd4258cd181a72125755215ab7b";
+       src = fetchurl {
+-        url = "https://registry.npmjs.org/@prisma/engines/-/engines-3.12.0-37.22b822189f46ef0dc5c5b503368d1bee01213980.tgz";
+-        sha512 = "zULjkN8yhzS7B3yeEz4aIym4E2w1ChrV12i14pht3ePFufvsAvBSoZ+tuXMvfSoNTgBS5E4bolRzLbMmbwkkMQ==";
++        url = "https://registry.npmjs.org/@prisma/engines/-/engines-3.13.0-17.efdf9b1183dddfd4258cd181a72125755215ab7b.tgz";
++        sha512 = "Ip9CcCeUocH61eXu4BUGpvl5KleQyhcUVLpWCv+0ZmDv44bFaDpREqjGHHdRupvPN/ugB6gTlD9b9ewdj02yVA==";
+       };
+     };
+     "@prisma/prisma-fmt-wasm-3.12.0-37.22b822189f46ef0dc5c5b503368d1bee01213980" = {
+@@ -67291,6 +67291,15 @@ let
+         sha512 = "hPlt7ZACERQGf03M253ytLY3dHbGNGrAq9qIHWUY9XHYl1z7wYngSr3OQ5xmui8o2AaxsONxIzjafLUiWBo1Fg==";
+       };
+     };
++    "ts-pattern-4.0.2" = {
++      name = "ts-pattern";
++      packageName = "ts-pattern";
++      version = "4.0.2";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/ts-pattern/-/ts-pattern-4.0.2.tgz";
++        sha512 = "eHqR/7A6fcw05vCOfnL6RwgGJbVi9G/YHTdYdjYmElhDdJ1SMn7pWs+6+YuxygaFwQS/g+cIDlu+UD8IVpur1A==";
++      };
++    };
+     "ts-pnp-1.2.0" = {
+       name = "ts-pnp";
+       packageName = "ts-pnp";
+@@ -119159,13 +119168,14 @@ in
+   prisma = nodeEnv.buildNodePackage {
+     name = "prisma";
+     packageName = "prisma";
+-    version = "3.12.0";
++    version = "3.13.0";
+     src = fetchurl {
+-      url = "https://registry.npmjs.org/prisma/-/prisma-3.12.0.tgz";
+-      sha512 = "ltCMZAx1i0i9xuPM692Srj8McC665h6E5RqJom999sjtVSccHSD8Z+HSdBN2183h9PJKvC5dapkn78dd0NWMBg==";
++      url = "https://registry.npmjs.org/prisma/-/prisma-3.13.0.tgz";
++      sha512 = "oO1auBnBtieGdiN+57IgsA9Vr7Sy4HkILi1KSaUG4mpKfEbnkTGnLOxAqjLed+K2nsG/GtE1tJBtB7JxN1a78Q==";
+     };
+     dependencies = [
+-      sources."@prisma/engines-3.12.0-37.22b822189f46ef0dc5c5b503368d1bee01213980"
++      sources."@prisma/engines-3.13.0-17.efdf9b1183dddfd4258cd181a72125755215ab7b"
++      sources."ts-pattern-4.0.2"
+     ];
+     buildInputs = globalBuildInputs;
+     meta = {
