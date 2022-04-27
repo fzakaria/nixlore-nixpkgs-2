@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: reduce closure size
-Date: Wed, 27 Apr 2022 12:08:38 +0000
-Message-ID: <170460.rc859713666@nixpkgs.nixlore.dev>
-In-Reply-To: <170460@nixpkgs.nixlore.dev>
-References: <170460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] setuptoolsDepsVersionHook: init
+Date: Wed, 27 Apr 2022 12:16:30 +0000
+Message-ID: <170346.rc859724559@nixpkgs.nixlore.dev>
+In-Reply-To: <170346.rc859201055@nixpkgs.nixlore.dev>
+References: <170346@nixpkgs.nixlore.dev> <170346.rc859201055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#discussion_r859713666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170346#discussion_r859724559
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -68,7 +68,7 @@ let
->            # And if it's enabled by default, only change that if we explicitly disable python to remove python from the closure
->            nfs-utils.override (old: { enablePython = old.enablePython or true && enablePython; })
->          }/bin/exportfs"
-> -        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "${samba}/bin/net"
-> +        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "/run/current-system/sw/bin/net"
+> diff --git a/pkgs/development/interpreters/python/hooks/fix-python-deps-hook.py b/pkgs/development/interpreters/python/hooks/fix-python-deps-hook.py
+> @@ -0,0 +1,59 @@
+> [...]
+> +    if debug:
+> +        print(f"fixPythonDepsHook:", *args, file=sys.stderr)
+> +
+> +
+> +def fix_deps(requirements_txt):
+> +    with NamedTemporaryFile(mode="w") as tmp:
+> +        with open(requirements_txt, mode="r") as f:
+> +            for line in f.readlines():
 
-This is not what I meant. I meant to say to make it optional, not impure.
+I don't think I have seen that in the wild, yet. Its fine if we just throw an error in this case.
