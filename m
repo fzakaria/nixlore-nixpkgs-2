@@ -1,87 +1,40 @@
 From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@apb.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prusa-slicer: use patched wxWidgets
-Date: Wed, 27 Apr 2022 16:03:14 +0000
-Message-ID: <170643.patch.5e2ea0fe6eec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prusa-slicer: 2.4.1 -> 2.4.2
+Date: Wed, 27 Apr 2022 16:03:15 +0000
+Message-ID: <170643.patch.86f28f8333ef@nixpkgs.nixlore.dev>
 In-Reply-To: <170643@nixpkgs.nixlore.dev>
 References: <170643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170643/commits/5e2ea0fe6eec3d365d0cb1406cc82c2a565b3b0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170643/commits/86f28f8333efef92dbc759feabaa98e94aba29f1
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the upstream wxWidgets version prusa-slicer crashes under certain
-circumstances (https://github.com/NixOS/nixpkgs/issues/168358)
-
-Prusa3D provides a patched version of wxWidgets, fixing this and other issues.
-
-The 'wxGTK31-gtk3-override' option provides a way to specify the
-wxWidgets package, e.g. so that `super-slicer` can use its own version.
 ---
- .../misc/prusa-slicer/default.nix             | 26 ++++++++++++++-----
- .../misc/prusa-slicer/super-slicer.nix        |  6 ++---
- 2 files changed, 23 insertions(+), 9 deletions(-)
+ pkgs/applications/misc/prusa-slicer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-index dd6184f4ff6f..1d49f280dbfc 100644
+index 1d49f280dbfc..555a531a8074 100644
 --- a/pkgs/applications/misc/prusa-slicer/default.nix
 +++ b/pkgs/applications/misc/prusa-slicer/default.nix
-@@ -1,8 +1,22 @@
--{ stdenv, lib, fetchFromGitHub, cmake, copyDesktopItems, makeDesktopItem, pkg-config, wrapGAppsHook
--, boost, cereal, cgal_5, curl, dbus, eigen, expat, glew, glib, gmp, gtest, gtk3, hicolor-icon-theme
--, ilmbase, libpng, mpfr, nlopt, openvdb, pcre, qhull, systemd, tbb, wxGTK31-gtk3, xorg, fetchpatch
--}:
--stdenv.mkDerivation rec {
-+{ stdenv, lib, fetchFromGitHub, cmake, copyDesktopItems, makeDesktopItem
-+, pkg-config, wrapGAppsHook, boost, cereal, cgal_5, curl, dbus, eigen, expat
-+, glew, glib, gmp, gtest, gtk3, hicolor-icon-theme, ilmbase, libpng, mpfr, nlopt
-+, openvdb, pcre, qhull, systemd, tbb, wxGTK31-gtk3, xorg, fetchpatch
-+, wxGTK31-gtk3-override ? null }:
-+let
-+  wxGTK31-gtk3-prusa = wxGTK31-gtk3.overrideAttrs (old: rec {
-+    pname = "wxwidgets-prusa3d-patched";
-+    version = "3.1.4";
-+    src = fetchFromGitHub {
-+      owner = "prusa3d";
-+      repo = "wxWidgets";
-+      rev = "489f6118256853cf5b299d595868641938566cdb";
-+      hash = "sha256-xGL5I2+bPjmZGSTYe1L7VAmvLHbwd934o/cxg9baEvQ=";
-+      fetchSubmodules = true;
-+    };
-+  });
-+  wxGTK31-gtk3-override' = if wxGTK31-gtk3-override == null then wxGTK31-gtk3-prusa else wxGTK31-gtk3-override;
-+in stdenv.mkDerivation rec {
+@@ -18,7 +18,7 @@ let
+   wxGTK31-gtk3-override' = if wxGTK31-gtk3-override == null then wxGTK31-gtk3-prusa else wxGTK31-gtk3-override;
+ in stdenv.mkDerivation rec {
    pname = "prusa-slicer";
-   version = "2.4.1";
+-  version = "2.4.1";
++  version = "2.4.2";
  
-@@ -34,7 +48,7 @@ stdenv.mkDerivation rec {
-     pcre
-     systemd
-     tbb
--    wxGTK31-gtk3
-+    wxGTK31-gtk3-override'
-     xorg.libX11
-   ] ++ checkInputs;
- 
-diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-index 41ba78622708..742fa6f8e20e 100644
---- a/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-+++ b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, makeDesktopItem, prusa-slicer }:
-+{ lib, fetchFromGitHub, makeDesktopItem, prusa-slicer, wxGTK31-gtk3 }:
- let
-   appname = "SuperSlicer";
-   pname = "super-slicer";
-@@ -54,7 +54,7 @@ let
-     passthru = allVersions;
- 
+   nativeBuildInputs = [
+     cmake
+@@ -88,7 +88,7 @@ in stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "prusa3d";
+     repo = "PrusaSlicer";
+-    sha256 = "sha256-4L/x8cMQee3n20iyWEiXd62NtA6BYM1SHkCn8ZlDNWA=";
++    sha256 = "sha256-ThGJ9SxfvaDR98k9g8SPtntDg40CqEYm8j7H+oEz5Z4=";
+     rev = "version_${version}";
    };
--
--  allVersions = builtins.mapAttrs (_name: version: (prusa-slicer.overrideAttrs (override version))) versions;
-+  prusa-slicer' = prusa-slicer.override { wxGTK31-gtk3-override = wxGTK31-gtk3; };
-+  allVersions = builtins.mapAttrs (_name: version: (prusa-slicer'.overrideAttrs (override version))) versions;
- in
- allVersions.stable
+ 
