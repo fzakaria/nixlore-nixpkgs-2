@@ -1,67 +1,31 @@
-From: "Klemens Nanni" <klemens@posteo.de>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/types: Drop misleading plural from type descriptions #170561
-Date: Wed, 27 Apr 2022 03:49:36 +0000
-Message-ID: <170561.patch.7bec3e60efb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/tests/modules.sh: Fix for singular type descriptions
+Date: Wed, 27 Apr 2022 03:49:37 +0000
+Message-ID: <170561.patch.9252a7daa80b@nixpkgs.nixlore.dev>
 In-Reply-To: <170561@nixpkgs.nixlore.dev>
 References: <170561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170561/commits/7bec3e60efb9203c444bfaf8f35cfb1252ece170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170561/commits/9252a7daa80bf81e76bf826caef8cb6dd08b1325
 X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably being the most prominent document demonstrating the problem,
-configuration.nix(5) describes various types in plural, e.g.
-- `           Type: list of strings`
-- `           Type: list of systemd options`
-
-However, there are other cases where appending "s" to the inner type
-effectively changes the type, e.g.
-- ```
-           Type: list of string matching the pattern
-           [a-zA-Z0-9@%:_.\-]+[.](service|socket|device|mount|automount|swap|target|path|timer|scope|slice)s
-```
-
-This should've read "list of string[s]..." but instead changes the
-regular expression.
-
-Simply drop the best-effort plural in favour of correctness and
-simplicity rather than adding more grammar related logic/trying to fix
-this.
 ---
- lib/types.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ lib/tests/modules.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 91b040d24553..e4b3f358d1c9 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -397,7 +397,7 @@ rec {
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index cc13a8d38e37..82d3dd96e88b 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -313,7 +313,7 @@ checkConfigOutput "bar" config.priorities ./raw.nix
  
-     listOf = elemType: mkOptionType rec {
-       name = "listOf";
--      description = "list of ${elemType.description}s";
-+      description = "list of ${elemType.description}";
-       check = isList;
-       merge = loc: defs:
-         map (x: x.value) (filter (x: x ? value) (concatLists (imap1 (n: def:
-@@ -426,7 +426,7 @@ rec {
+ ## Option collision
+ checkConfigError \
+-  'The option .set. in module .*/declare-set.nix. would be a parent of the following options, but its type .attribute set of signed integers. does not support nested options.\n\s*- option[(]s[)] with prefix .set.enable. in module .*/declare-enable-nested.nix.' \
++  'The option .set. in module .*/declare-set.nix. would be a parent of the following options, but its type .attribute set of signed integer. does not support nested options.\n\s*- option[(]s[)] with prefix .set.enable. in module .*/declare-enable-nested.nix.' \
+   config.set \
+   ./declare-set.nix ./declare-enable-nested.nix
  
-     attrsOf = elemType: mkOptionType rec {
-       name = "attrsOf";
--      description = "attribute set of ${elemType.description}s";
-+      description = "attribute set of ${elemType.description}";
-       check = isAttrs;
-       merge = loc: defs:
-         mapAttrs (n: v: v.value) (filterAttrs (n: v: v ? value) (zipAttrsWith (name: defs:
-@@ -449,7 +449,7 @@ rec {
-     # error that it's not defined. Use only if conditional definitions don't make sense.
-     lazyAttrsOf = elemType: mkOptionType rec {
-       name = "lazyAttrsOf";
--      description = "lazy attribute set of ${elemType.description}s";
-+      description = "lazy attribute set of ${elemType.description}";
-       check = isAttrs;
-       merge = loc: defs:
-         zipAttrsWith (name: defs:
