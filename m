@@ -1,82 +1,41 @@
-From: "barinov274" <barinov274@gmail.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python39Packages.skia-pathops: init at 0.7.9
-Date: Wed, 27 Apr 2022 12:56:50 +0000
-Message-ID: <170618.patch.1eaa0f5a7bb4@nixpkgs.nixlore.dev>
-In-Reply-To: <170618@nixpkgs.nixlore.dev>
-References: <170618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tridactyl-native: init new Nim rewrite at 0.3.6
+Date: Wed, 27 Apr 2022 12:58:25 +0000
+Message-ID: <170619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170618/commits/1eaa0f5a7bb4d18262810315f871115854f7e4e2
-X-GitHub-Login: barinov274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170619
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/skia-pathops/default.nix   | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/skia-pathops/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/skia-pathops/default.nix b/pkgs/development/python-modules/skia-pathops/default.nix
-new file mode 100644
-index 000000000000..53d1fb1227d7
---- /dev/null
-+++ b/pkgs/development/python-modules/skia-pathops/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, cython
-+, ninja
-+, setuptools-scm
-+, setuptools
-+, fetchPypi
-+, gn
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "skia-pathops";
-+  version = "0.7.2";
-+
-+  src = fetchPypi {
-+    pname = "skia-pathops";
-+    inherit version;
-+    extension = "zip";
-+    sha256 = "sha256-Gdhcmv77oVr5KxPIiJlk935jgvWPQsYEC0AZ6yjLppA=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "build_cmd = [sys.executable, build_skia_py, build_dir]" \
-+        'build_cmd = [sys.executable, build_skia_py, "--no-fetch-gn", "--no-virtualenv", "--gn-path", "${gn}/bin/gn", build_dir]'
-+  '';
-+
-+  nativeBuildInputs = [ cython ninja setuptools-scm ];
-+
-+  propagatedBuildInputs = [ setuptools ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "pathops" ];
-+
-+  meta = {
-+    description = "Python access to operations on paths using the Skia library";
-+    homepage = "https://skia.org/dev/present/pathops";
-+    license = lib.licenses.bsd3;
-+    maintainers = [ lib.maintainers.BarinovMaxim ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 857967da6131..a9c840204b8d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3109,6 +3109,8 @@ in {
- 
-   fontmake = callPackage ../development/python-modules/fontmake { };
- 
-+  skia-pathops = callPackage ../development/python-modules/skia-pathops { };
-+
-   openstep-plist = callPackage ../development/python-modules/openstep-plist { };
- 
-   glyphslib = callPackage ../development/python-modules/glyphslib { };
+The current tridactyl-native packaged in Nixpkgs is [deprecated](https://github.com/tridactyl/tridactyl/blob/ab5e069fae1c05b0d71c280007c8bb9b86f24d06/native/README.md) and have been supplanted by a new rewrite (written in Nim instead of Python).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170619
+base-commit: bf0457694b6fd240b451b41076bd116d7aa1e71d
