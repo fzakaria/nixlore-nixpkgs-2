@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] lxqt: 1.0.0 -> 1.1.0
-Date: Wed, 27 Apr 2022 12:54:54 +0000
-Message-ID: <169144.merged.1651064094@nixpkgs.nixlore.dev>
-In-Reply-To: <169144@nixpkgs.nixlore.dev>
-References: <169144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vit: 2.1.0 -> 2.2.0
+Date: Wed, 27 Apr 2022 13:31:26 +0000
+Message-ID: <169204.c1111007222@nixpkgs.nixlore.dev>
+In-Reply-To: <169204@nixpkgs.nixlore.dev>
+References: <169204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169144
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169204#issuecomment-1111007222
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf0457694b6fd240b451b41076bd116d7aa1e71d.
+This build of vit worked fine with my existing taskwarrior config.
