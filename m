@@ -1,45 +1,66 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Pontus Stenetorp" <pontus@stenetorp.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Init harec and hare
-Date: Wed, 27 Apr 2022 04:58:18 +0000
-Message-ID: <170569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] harec: init at 2022042501
+Date: Wed, 27 Apr 2022 04:58:19 +0000
+Message-ID: <170569.patch.f15aa06466eb@nixpkgs.nixlore.dev>
+In-Reply-To: <170569@nixpkgs.nixlore.dev>
+References: <170569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170569/commits/f15aa06466eb2060d28a277f944c915d94e97b0f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Hare](harelang.org) is a systems programming language designed to be simple, stable, and robust. It has been in development for over a year and was publicly announced about two days ago. This commit packages `hare` and its bootstrap compiler `harec` for nixpkgs in accordance with Hare’s [instructions for distribution](https://harelang.org/distributions).
-
-Two comments from me (as a maintainer). Firstly, I would greatly appreciate if one or more nixpkg maintainers with more experience packaging compilers felt excited enough to join in as maintainers as I am a little bit out of my comfort zone having only touched Julia in this domain in the past. Secondly, there is support for Linux aarch64 and riscv64, but I lack both experience and hardware to test that supporting these would work as intended. Thus, if anyone has the technical chops for this, please feel free to join and send a patch (or two!).
-
-Comments are as always welcome, I am still learning Nix.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Hare programming language bootstrap compiler, commit for language itself
+will follow.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170569
-base-commit: 3d73b5999c02667dcc7421e19cb8ffd60944f896
+ pkgs/development/compilers/hare/harec.nix | 25 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/compilers/hare/harec.nix
+
+diff --git a/pkgs/development/compilers/hare/harec.nix b/pkgs/development/compilers/hare/harec.nix
+new file mode 100644
+index 000000000000..a30778bb6fff
+--- /dev/null
++++ b/pkgs/development/compilers/hare/harec.nix
+@@ -0,0 +1,25 @@
++{ fetchFromSourcehut, lib, qbe, stdenv }:
++stdenv.mkDerivation rec {
++  pname = "harec";
++  version = "unstable-2022-04-28";
++
++  src = fetchFromSourcehut {
++    owner = "~sircmpwn";
++    repo = pname;
++    rev = "5c9990c863e8eaf8eb47d23b4fb9a73c9ce8056c";
++    sha256 = "0fxqb6kqwzxjjr384913naa0rg5wf42b84696q634jdmmhxkcl28";
++  };
++
++  strictDeps = true;
++  nativeBuildInputs = [ qbe ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    homepage = "https://harelang.org";
++    description = "Hare programming language bootstrap compiler";
++    maintainers = with maintainers; [ ninjin ];
++    license = licenses.gpl3Only;
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 511f3d20bcef..5f3ff195cf60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13487,6 +13487,8 @@ with pkgs;
+ 
+   qbe = callPackage ../development/compilers/qbe { };
+ 
++  harec = callPackage ../development/compilers/hare/harec.nix { };
++
+   rasm = callPackage ../development/compilers/rasm { };
+ 
+   rgbds = callPackage ../development/compilers/rgbds { };
