@@ -1,91 +1,97 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.poetry-dynamic-versioning: init at 0.14.1
-Date: Thu, 28 Apr 2022 09:46:21 +0000
-Message-ID: <170756.patch.d7248afb11a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.ipython-sql: init at 0.4.0
+Date: Thu, 28 Apr 2022 09:46:22 +0000
+Message-ID: <170756.patch.7b4363195be8@nixpkgs.nixlore.dev>
 In-Reply-To: <170756@nixpkgs.nixlore.dev>
 References: <170756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170756/commits/d7248afb11a42f1009e34cefcbe5d1cefd205f20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170756/commits/7b4363195be86e250a90fb5471e01f790872118c
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../poetry-dynamic-versioning/default.nix     | 52 +++++++++++++++++++
+ .../python-modules/ipython-sql/default.nix    | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/poetry-dynamic-versioning/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ipython-sql/default.nix
 
-diff --git a/pkgs/development/python-modules/poetry-dynamic-versioning/default.nix b/pkgs/development/python-modules/poetry-dynamic-versioning/default.nix
+diff --git a/pkgs/development/python-modules/ipython-sql/default.nix b/pkgs/development/python-modules/ipython-sql/default.nix
 new file mode 100644
-index 000000000000..35265b94e17d
+index 000000000000..1a86ae238be3
 --- /dev/null
-+++ b/pkgs/development/python-modules/poetry-dynamic-versioning/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/ipython-sql/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pytestCheckHook
 +, pythonOlder
-+, dunamai
-+, jinja2
-+, markupsafe
-+, poetry-core
++, ipython
++, ipython_genutils
++, pandas
++, prettytable
 +, pytest
-+, tomlkit
++, sqlalchemy
++, sqlparse
 +}:
 +buildPythonPackage rec {
-+  pname = "poetry-dynamic-versioning";
-+  version = "0.14.1";
-+  format = "pyproject";
++  pname = "ipython-sql";
++  version = "0.4.0";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "mtkennerly";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-J/93BFyp+XBy9TRAzAM64ZcMurHxcXDTukOGJE5yvBk=";
++    owner = "catherinedevlin";
++    repo = "ipython-sql";
++    rev = "117764caf099d80100ed4b09fc004b55eed6f121";
++    hash = "sha256-ScQihsvRSnC7VIgy8Tzi1z4x6KIZo0SAeLPvHAVdrfA=";
 +  };
 +
-+  nativeBuildInputs = [ poetry-core ];
++  postPatch = ''
++    substituteInPlace setup.py --replace 'prettytable<1' prettytable
++  '';
 +
 +  propagatedBuildInputs = [
-+    dunamai
-+    tomlkit
-+    jinja2
-+    markupsafe
++    ipython
++    ipython_genutils
++    prettytable
++    sqlalchemy
++    sqlparse
 +  ];
 +
-+  checkInputs = [ pytestCheckHook ];
++  checkInputs = [ ipython pandas pytest ];
 +
-+  disabledTests = [
-+    # these require .git, but leaveDotGit = true doesn't help
-+    "test__get_version__defaults"
-+    "test__get_version__format_jinja"
-+  ];
++  checkPhase = ''
++    runHook preCheck
 +
-+  pythonImportsCheck = [ "poetry_dynamic_versioning" ];
++    # running with ipython is required because the tests use objects available
++    # only inside of ipython, for example the global `get_ipython()` function
++    ipython -c 'import pytest; pytest.main()'
++
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "sql" ];
 +
 +  meta = with lib; {
-+    description = "Plugin for Poetry to enable dynamic versioning based on VCS tags";
-+    homepage = "https://github.com/mtkennerly/poetry-dynamic-versioning";
++    description = "Introduces a %sql (or %%sql) magic.";
++    homepage = "https://github.com/catherinedevlin/ipython-sql";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ cpcloud ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 51100fb611a7..dc3c140b5ea0 100644
+index dc3c140b5ea0..28b7d9978a1e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6509,6 +6509,8 @@ in {
+@@ -4193,6 +4193,8 @@ in {
  
-   poetry-core = callPackage ../development/python-modules/poetry-core { };
+   ipython = callPackage ../development/python-modules/ipython { };
  
-+  poetry-dynamic-versioning = callPackage ../development/python-modules/poetry-dynamic-versioning { };
++  ipython-sql = callPackage ../development/python-modules/ipython-sql { };
 +
-   poetry-semver = callPackage ../development/python-modules/poetry-semver { };
+   ipyvue = callPackage ../development/python-modules/ipyvue { };
  
-   poetry2conda = callPackage ../development/python-modules/poetry2conda { };
+   ipyvuetify = callPackage ../development/python-modules/ipyvuetify { };
