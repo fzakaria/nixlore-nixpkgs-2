@@ -1,29 +1,42 @@
-From: "bhootd" <bhootd@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kmousetool: init at 21.12.3
-Date: Thu, 28 Apr 2022 04:59:24 +0000
-Message-ID: <170594.rc860482400@nixpkgs.nixlore.dev>
-In-Reply-To: <170594.rc859925733@nixpkgs.nixlore.dev>
-References: <170594@nixpkgs.nixlore.dev> <170594.rc859925733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] istioctl: 1.13.2 -> 1.13.3
+Date: Thu, 28 Apr 2022 05:00:55 +0000
+Message-ID: <170728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170594#discussion_r860482400
-X-GitHub-Login: bhootd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170728
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/kmousetool.nix b/pkgs/applications/kde/kmousetool.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +mkDerivation {
-> +  pname = "kmousetool";
-> +  meta = {
-> +    homepage = "https://github.com/KDE/kmousetool";
-> +    description = "Program that clicks the mouse for you";
-> +    license = with lib.licenses; [ gpl2 fdl12 ];
-> +    maintainers = [ lib.maintainers.jayesh-bhoot ];
-> +  };
+###### Description of changes
 
-Ok. I simply copied from https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/applications/kde/gwenview.nix. It seems convention must have changed since then.
+- version bump
+- enable install check
 
-The latest commit moves `meta` to the bottom.
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170728
+base-commit: f4f969a484da6b1e3731a1dac93e05a7e750eb05
