@@ -1,43 +1,50 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg-full: add missing vulkan-headers dependency
-Date: Thu, 28 Apr 2022 15:37:39 +0000
-Message-ID: <170789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg-full: add missing vulkan-headers dependency
+Date: Thu, 28 Apr 2022 15:37:40 +0000
+Message-ID: <170789.patch.168559322bcb@nixpkgs.nixlore.dev>
+In-Reply-To: <170789@nixpkgs.nixlore.dev>
+References: <170789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170789/commits/168559322bcb231f339260281138e6f140f74904
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Currently `ffmpeg-full` fails to build with vulkan support due to a missing dependency on `vulkan-headers`.
-```
-ERROR: vulkan >= 1.1.97 not found using pkg-config
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170789
-base-commit: 35125d1278068e394921838f34fedf55e378746d
+ pkgs/development/libraries/ffmpeg-full/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index 9d9a1a126cb2..1e6b28ec6e89 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -134,6 +134,7 @@
+ , zeromq4 ? null # Message passing
+ , zimg ? null
+ , zlib ? null
++, vulkan-headers ? null
+ , vulkan-loader ? null
+ , glslang ? null
+ #, zvbi ? null # Teletext support
+@@ -405,8 +406,8 @@ stdenv.mkDerivation rec {
+     (enableFeature (zeromq4 != null) "libzmq")
+     (enableFeature (zimg != null) "libzimg")
+     (enableFeature (zlib != null) "zlib")
+-    (enableFeature (isLinux && vulkan-loader != null) "vulkan")
+-    (enableFeature (isLinux && vulkan-loader != null && glslang != null) "libglslang")
++    (enableFeature (isLinux && vulkan-headers != null && vulkan-loader != null) "vulkan")
++    (enableFeature (isLinux && vulkan-headers != null && vulkan-loader != null && glslang != null) "libglslang")
+     (enableFeature (samba != null && gplLicensing && version3Licensing) "libsmbclient")
+     #(enableFeature (zvbi != null && gplLicensing) "libzvbi")
+     /*
+@@ -439,7 +440,7 @@ stdenv.mkDerivation rec {
+     ++ optional ((isLinux || isFreeBSD) && libva != null) libva
+     ++ optional ((isLinux || isFreeBSD) && libdrm != null) libdrm
+     ++ optional (!isAarch64 && libvmaf != null && version3Licensing) libvmaf
+-    ++ optionals isLinux [ alsa-lib libraw1394 libv4l vulkan-loader glslang ]
++    ++ optionals isLinux [ alsa-lib libraw1394 libv4l vulkan-headers vulkan-loader glslang ]
+     ++ optional (isLinux && !isAarch64 && libmfx != null) libmfx
+     ++ optional nvenc nv-codec-headers
+     ++ optionals stdenv.isDarwin [ Cocoa CoreServices CoreAudio AVFoundation
