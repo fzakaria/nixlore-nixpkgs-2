@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stockfish with extra cpu features
-Date: Thu, 28 Apr 2022 19:24:28 +0000
-Message-ID: <135222.c1112575189@nixpkgs.nixlore.dev>
-In-Reply-To: <135222@nixpkgs.nixlore.dev>
-References: <135222@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Spectacle (a Haskell DSL for formal specifications)
+Date: Thu, 28 Apr 2022 19:24:38 +0000
+Message-ID: <135145.c1112575350@nixpkgs.nixlore.dev>
+In-Reply-To: <135145@nixpkgs.nixlore.dev>
+References: <135145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135222#issuecomment-1112575189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135145#issuecomment-1112575350
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
