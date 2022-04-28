@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] segger-jlink: init at 7.20
-Date: Mon, 25 Apr 2022 02:56:54 +0000
-Message-ID: <121601.c1108013241@nixpkgs.nixlore.dev>
-In-Reply-To: <121601@nixpkgs.nixlore.dev>
-References: <121601@nixpkgs.nixlore.dev>
+Subject: Re: qemu: vmnet networking needs elevated permissions on darwin
+Date: Thu, 28 Apr 2022 06:24:20 +0000
+Message-ID: <121903.c1111794578@nixpkgs.nixlore.dev>
+In-Reply-To: <121903@nixpkgs.nixlore.dev>
+References: <121903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121601#issuecomment-1108013241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121903#issuecomment-1111794578
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
