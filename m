@@ -1,22 +1,19 @@
-From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update and fix Linphone
-Date: Thu, 28 Apr 2022 08:26:48 +0000
-Message-ID: <157178.c1111895474@nixpkgs.nixlore.dev>
+Date: Thu, 28 Apr 2022 09:17:03 +0000
+Message-ID: <157178.c1111959803@nixpkgs.nixlore.dev>
 In-Reply-To: <157178@nixpkgs.nixlore.dev>
 References: <157178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157178#issuecomment-1111895474
-X-GitHub-Login: ThibaultLemaire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157178#issuecomment-1111959803
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lorenz It builds and works fine! (functionality tested: basic&encrypted chat, encrypted audio&video call)
+Thanks for testing! The reason I disabled `ENABLE_STRICT` is because it enables `-Werror` which IMO should never be used as part of a normal build, only as part of a CI/lint pass on the upstream project. Having it enabled essentially guarantees that a project only builds using a specific version of a specific compiler as any future versions or different compilers will probably have better/more warnings, failing the build. Since this is a downstream build the maintainers here aren't in a position to fix the warnings anyways.
 
-I don't know what you mean by "cleanup [...] related to naming", but I see you decided to use `-DENABLE_STRICT=NO` to disable warnings turning to errors instead of disabling warnings individually. I'm curious, what's the reasoning behind this, ease of maintenance? What are the pros and cons? (This a non-blocker, I don't have an opinion on the topic.)
+I saw the dependency cleanup commit, but I somehow missed integrating it. I'll fix it.
 
-Also, have you seen my dependency cleanup commit? https://github.com/ThibaultLemaire/nixpkgs/commit/3dccfe356c86834ea02d4fbc50df8d4b52f2a476
-As mentioned in the message I could have missed some things, but to the extent I have tested, everything works the same.
-
-Additionally, I saw release notes mentioned somewhere in the contribution guidelines, should we update those as part of this PR?
+Not sure if we should bother with release notes as this is essentially just a big update. But I'll let the reviewers be the judge of that.
