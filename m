@@ -1,17 +1,22 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 1.6.0 -> 1.7.1
-Date: Thu, 28 Apr 2022 14:02:58 +0000
-Message-ID: <170781.c1112245268@nixpkgs.nixlore.dev>
-In-Reply-To: <170781@nixpkgs.nixlore.dev>
-References: <170781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.durus: init at 4.2
+Date: Thu, 28 Apr 2022 14:05:40 +0000
+Message-ID: <170642.c1112248293@nixpkgs.nixlore.dev>
+In-Reply-To: <170642@nixpkgs.nixlore.dev>
+References: <170642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170781#issuecomment-1112245268
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170642#issuecomment-1112248293
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/paperless-ngx/paperless-ngx/commit/78258eb9cb243282a72200fdf9c2fc5cdad15d55
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Now that I look at this they've modified timezone-related code, so maybe test number 1 is linked to that.
+Result of `nixpkgs-review pr 170642` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python310Packages.durus
+- python39Packages.durus
