@@ -1,16 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/systems/platforms.nix: fix broken mips32 detection
-Date: Thu, 28 Apr 2022 06:48:17 +0000
-Message-ID: <170737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/systems/platforms.nix: fix broken mips32 detection
+Date: Thu, 28 Apr 2022 06:48:18 +0000
+Message-ID: <170737.patch.eabc6d2902f7@nixpkgs.nixlore.dev>
+In-Reply-To: <170737@nixpkgs.nixlore.dev>
+References: <170737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170737/commits/eabc6d2902f792064890a8fd48c6078e68248da4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 Prior to this commit, nixpkgs would assume that every little-endian
 mips32 system was a "fuloong2f_n32".
@@ -28,23 +28,23 @@ you try to build musl-libc, which is careful to check for these things.
 
 Prior to this commit,
 
-```
   nix-build . -A pkgsCross.mipsel-linux-gnu.pkgsStatic.hello
-```
 
 would fail.  With this commit and #170736, it succeeds.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] mips64el-linux
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170737
-base-commit: ba9d8e4fe0a0e5b626fbc44ad9f0cf46008e3429
+ lib/systems/platforms.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+index d65ff6487b7a..5290b67cde8a 100644
+--- a/lib/systems/platforms.nix
++++ b/lib/systems/platforms.nix
+@@ -564,7 +564,7 @@ rec {
+ 
+     else if platform.isRiscV then riscv-multiplatform
+ 
+-    else if platform.parsed.cpu == lib.systems.parse.cpuTypes.mipsel then fuloong2f_n32
++    else if platform.parsed.cpu == lib.systems.parse.cpuTypes.mipsel then (import ./examples.nix { lib = lib; }).mipsel-linux-gnu
+ 
+     else if platform.parsed.cpu == lib.systems.parse.cpuTypes.powerpc64le then powernv
+ 
