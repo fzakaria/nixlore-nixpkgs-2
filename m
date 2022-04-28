@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caprine-bin: init at 2.55.2
-Date: Tue, 26 Apr 2022 00:33:26 +0000
-Message-ID: <108400.c1109171126@nixpkgs.nixlore.dev>
-In-Reply-To: <108400@nixpkgs.nixlore.dev>
-References: <108400@nixpkgs.nixlore.dev>
+Subject: Re: TabFS: Mount your Browser Tabs as a Filesystem
+Date: Thu, 28 Apr 2022 07:24:20 +0000
+Message-ID: <108154.c1111840881@nixpkgs.nixlore.dev>
+In-Reply-To: <108154@nixpkgs.nixlore.dev>
+References: <108154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108400#issuecomment-1109171126
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108154#issuecomment-1111840881
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🥳 nice!
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
