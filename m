@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] config.strictDepsByDefault: init option
-Date: Thu, 28 Apr 2022 08:48:16 +0000
-Message-ID: <170638.merged.1651135696@nixpkgs.nixlore.dev>
-In-Reply-To: <170638@nixpkgs.nixlore.dev>
-References: <170638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-loader: fix include path in pkgconfig description
+Date: Thu, 28 Apr 2022 08:51:03 +0000
+Message-ID: <170748.merged.1651135863@nixpkgs.nixlore.dev>
+In-Reply-To: <170748@nixpkgs.nixlore.dev>
+References: <170748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170638
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170748
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f221dd7b3dc90a19b73af3a6d855e8e7789ccfa.
+Merged into master as c55ce6c9bb872edfcae372f85f05bb3018ee4fce.
