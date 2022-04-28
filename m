@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dsq: replace package test with upstream test script
-Date: Thu, 28 Apr 2022 12:55:26 +0000
-Message-ID: <170591.rc860854869@nixpkgs.nixlore.dev>
-In-Reply-To: <170591.patch.e659d57c6607@nixpkgs.nixlore.dev>
-References: <170591@nixpkgs.nixlore.dev> <170591.patch.e659d57c6607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kalibrate-rtl: unstable-2013-12-14 -> unstable-2022-02-02
+Date: Thu, 28 Apr 2022 13:01:41 +0000
+Message-ID: <170703.merged.1651150901@nixpkgs.nixlore.dev>
+In-Reply-To: <170703@nixpkgs.nixlore.dev>
+References: <170703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170591#discussion_r860854869
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170703
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/dsq/default.nix b/pkgs/tools/misc/dsq/default.nix
-> @@ -22,39 +25,41 @@ buildGoModule rec {
-> [...]
-> -    };
-> +    tests.version = testers.testVersion { package = dsq; };
->    };
-> 
->    meta = with lib; {
-> -    description = "Commandline tool for running SQL queries against JSON, CSV, Excel, Parquet, and more";
-> +    description =
-> +      "Commandline tool for running SQL queries against JSON, CSV, Excel, Parquet, and more";
-
-```suggestion
-    description = "Commandline tool for running SQL queries against JSON, CSV, Excel, Parquet, and more";
-```
+Merged into master as dfc8b32edb2698bc6303d87b967b969ca16da021.
