@@ -1,19 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnuradio3_8.pkgs.osmosdr: reduce closure size in total by ~300MB
-Date: Thu, 28 Apr 2022 19:48:00 +0000
-Message-ID: <170811.r956965350@nixpkgs.nixlore.dev>
-In-Reply-To: <170811@nixpkgs.nixlore.dev>
-References: <170811@nixpkgs.nixlore.dev>
+Subject: Re: pleroma: `pleroma_ctl instance gen` fails due to missing COOKIE file
+Date: Thu, 28 Apr 2022 19:51:02 +0000
+Message-ID: <170805.c1112596146@nixpkgs.nixlore.dev>
+In-Reply-To: <170805@nixpkgs.nixlore.dev>
+References: <170805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170811#pullrequestreview-956965350
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170805#issuecomment-1112596146
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Didn't test, but looks sensible.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Related: https://github.com/NixOS/nixpkgs/issues/166229
