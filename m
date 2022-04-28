@@ -1,24 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ethindp" <ethindp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: reduce closure size
-Date: Thu, 28 Apr 2022 13:26:35 +0000
-Message-ID: <170460.rc860887066@nixpkgs.nixlore.dev>
-In-Reply-To: <170460.rc859713666@nixpkgs.nixlore.dev>
-References: <170460@nixpkgs.nixlore.dev> <170460.rc859713666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Nuclear: Remove Package
+Date: Thu, 28 Apr 2022 13:27:00 +0000
+Message-ID: <170283.c1112203086@nixpkgs.nixlore.dev>
+In-Reply-To: <170283@nixpkgs.nixlore.dev>
+References: <170283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#discussion_r860887066
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170283#issuecomment-1112203086
+X-GitHub-Login: ethindp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -68,7 +68,7 @@ let
->            # And if it's enabled by default, only change that if we explicitly disable python to remove python from the closure
->            nfs-utils.override (old: { enablePython = old.enablePython or true && enablePython; })
->          }/bin/exportfs"
-> -        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "${samba}/bin/net"
-> +        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "/run/current-system/sw/bin/net"
-
-Some packages also use the current variant.
-Have I tried using the `enableSamba option? true, samba`, but couldn't disable it when building the ISO image.
+I agree with @f0x52. Its good to have discussions like this before we make decisions that could potentially impact the community.
