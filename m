@@ -1,15 +1,17 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-fhs run from nix develop cannot launch terminal or extensions with binaries
-Date: Thu, 28 Apr 2022 19:50:04 +0000
-Message-ID: <169464.c1112595467@nixpkgs.nixlore.dev>
-In-Reply-To: <169464@nixpkgs.nixlore.dev>
-References: <169464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mautrix-*: update
+Date: Thu, 28 Apr 2022 20:01:12 +0000
+Message-ID: <169536.r956978437@nixpkgs.nixlore.dev>
+In-Reply-To: <169536@nixpkgs.nixlore.dev>
+References: <169536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169464#issuecomment-1112595467
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169536#pullrequestreview-956978437
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm wondering if we need to be explicit about glibc versions somewhere. I'm not sure how to solve this and it makes vscode unusable.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
