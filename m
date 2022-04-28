@@ -1,27 +1,27 @@
 From: "binsky08" <binsky08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.sjcl: init at 0.2.1
-Date: Thu, 28 Apr 2022 19:23:32 +0000
-Message-ID: <167951.rc861241092@nixpkgs.nixlore.dev>
-In-Reply-To: <167951.rc856488146@nixpkgs.nixlore.dev>
-References: <167951@nixpkgs.nixlore.dev> <167951.rc856488146@nixpkgs.nixlore.dev>
+Date: Thu, 28 Apr 2022 19:24:33 +0000
+Message-ID: <167951.rc861241782@nixpkgs.nixlore.dev>
+In-Reply-To: <167951.rc856491129@nixpkgs.nixlore.dev>
+References: <167951@nixpkgs.nixlore.dev> <167951.rc856491129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167951#discussion_r861241092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167951#discussion_r861241782
 X-GitHub-Login: binsky08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1534,6 +1534,12 @@
+> diff --git a/pkgs/development/python-modules/sjcl/default.nix b/pkgs/development/python-modules/sjcl/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
->      name = "Alexey Lebedeff";
->    };
-> +  binsky = {
-> +    email = "timo@binsky.org";
-> +    github = "binsky08";
-> +    githubId = 30630233;
-> +    name = "Timo Triebensky";
+> +    inherit pname version;
+> +    sha256 = "3761ba01f9f049eaa2f67516054b7bfb2e27fe8bc7c9c630da7168fba58f0c57";
 > +  };
+> +
+> +  propagatedBuildInputs = [ pycrypto ];
+> +
+> +  doCheck = false;
+> +
 
-moved to commit [eca83bc](https://github.com/NixOS/nixpkgs/pull/167951/commits/eca83bc35d26795204a6b10593fbedadc7d256bc)
+added with [e119b23](https://github.com/NixOS/nixpkgs/pull/167951/commits/e119b230877703a025cd50aa9b317f686ab46dd6)
