@@ -1,45 +1,39 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update http3 libraries
-Date: Thu, 28 Apr 2022 21:59:21 +0000
-Message-ID: <170819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ngtcp2: unstable-2022-04-11 -> 0.4.0
+Date: Thu, 28 Apr 2022 21:59:22 +0000
+Message-ID: <170819.patch.8002bb6992c6@nixpkgs.nixlore.dev>
+In-Reply-To: <170819@nixpkgs.nixlore.dev>
+References: <170819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170819/commits/8002bb6992c63888ee97b7d9b5a5c7deb342aeea
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update packages:
-- ngtcp2: unstable-2022-04-11 -> 0.4.0
-- nghttp3: unstable-2022-04-10 -> 0.4.0
-
-cc @ajs124 @SuperSandro2000
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170819
-base-commit: bf5f25a163489d9d7345521e7afb8b012006da68
+ pkgs/development/libraries/ngtcp2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/ngtcp2/default.nix b/pkgs/development/libraries/ngtcp2/default.nix
+index cb11df7f032c..4b08a9186472 100644
+--- a/pkgs/development/libraries/ngtcp2/default.nix
++++ b/pkgs/development/libraries/ngtcp2/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ngtcp2";
+-  version = "unstable-2022-04-11";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ngtcp2";
+     repo = pname;
+-    rev = "825899c051ea2a1f06a0c4617f41782f37009a18";
+-    sha256 = "sha256-VoSy0tyIXWNTmcVdsaiM9ijXLq41AOaPBajvsEIrfjo=";
++    rev = "v${version}";
++    sha256 = "sha256-nmVVK2lpz01hgSxPAMmBfF+nNVZu9PWRGzCWh/5yhj8=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config file ];
