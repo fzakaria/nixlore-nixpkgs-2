@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnumake:_move_$out/include/gnumake.h_to_dev_out?= =?utf-8?q?put,_remove_default_in=E2=80=A6?=
-Date: Thu, 28 Apr 2022 14:22:33 +0000
-Message-ID: <170712.c1112269692@nixpkgs.nixlore.dev>
-In-Reply-To: <170712@nixpkgs.nixlore.dev>
-References: <170712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orjail: Fix running apps with firejail support enabled
+Date: Thu, 28 Apr 2022 14:23:50 +0000
+Message-ID: <170763.c1112271251@nixpkgs.nixlore.dev>
+In-Reply-To: <170763@nixpkgs.nixlore.dev>
+References: <170763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170712#issuecomment-1112269692
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170763#issuecomment-1112271251
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > why does make care about include directories in the first place
-> 
-> I don't know.
-
-Then we need to find out first. It would be pretty bad if it turns out it is actually needed for something and by removing it we break such a corner-stone package.
+I'm closing this since this is a NixOS specific issue and I guess it is better to fix it in the `firejail` package
