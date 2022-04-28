@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `overrideAttrs` in an overlay duplicates build flags
-Date: Wed, 27 Apr 2022 20:24:34 +0000
-Message-ID: <136903.c1111446750@nixpkgs.nixlore.dev>
-In-Reply-To: <136903@nixpkgs.nixlore.dev>
-References: <136903@nixpkgs.nixlore.dev>
+Subject: Re: package-request: nodePackages.tap (node-tap)
+Date: Thu, 28 Apr 2022 06:24:11 +0000
+Message-ID: <136573.c1111794465@nixpkgs.nixlore.dev>
+In-Reply-To: <136573@nixpkgs.nixlore.dev>
+References: <136573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136903#issuecomment-1111446750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136573#issuecomment-1111794465
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
