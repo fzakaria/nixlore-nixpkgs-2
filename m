@@ -1,15 +1,15 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] kde/gear: 21.12.3 -> 22.04.0
-Date: Thu, 28 Apr 2022 12:41:30 +0000
-Message-ID: <169600.c1112155606@nixpkgs.nixlore.dev>
-In-Reply-To: <169600@nixpkgs.nixlore.dev>
-References: <169600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packagekit: fix build with Nix 2.8
+Date: Thu, 28 Apr 2022 12:46:22 +0000
+Message-ID: <169888.merged.1651149982@nixpkgs.nixlore.dev>
+In-Reply-To: <169888@nixpkgs.nixlore.dev>
+References: <169888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169600#issuecomment-1112155606
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169888
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 this kde/gear PR had similar commits, to fix build issues caused by the gcc11 breakage. While it was open, the issues on `master` got fixed by the mentioned PR, and then I could rebase and drop my commits from this one.
+Merged into master as c2548605dc73fea0abc7d0f881d320c0e9880a4c.
