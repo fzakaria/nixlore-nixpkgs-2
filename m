@@ -1,23 +1,27 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "akshaymankar" <akshaymankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: reduce closure size
-Date: Thu, 28 Apr 2022 19:19:27 +0000
-Message-ID: <170460.rc861238165@nixpkgs.nixlore.dev>
-In-Reply-To: <170460.rc859713666@nixpkgs.nixlore.dev>
-References: <170460@nixpkgs.nixlore.dev> <170460.rc859713666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] abra: init at 0.4.1-alpha
+Date: Thu, 28 Apr 2022 19:39:09 +0000
+Message-ID: <170381.rc861251817@nixpkgs.nixlore.dev>
+In-Reply-To: <170381.rc858486213@nixpkgs.nixlore.dev>
+References: <170381@nixpkgs.nixlore.dev> <170381.rc858486213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#discussion_r861238165
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170381#discussion_r861251817
+X-GitHub-Login: akshaymankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -68,7 +68,7 @@ let
->            # And if it's enabled by default, only change that if we explicitly disable python to remove python from the closure
->            nfs-utils.override (old: { enablePython = old.enablePython or true && enablePython; })
->          }/bin/exportfs"
-> -        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "${samba}/bin/net"
-> +        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "/run/current-system/sw/bin/net"
+> diff --git a/pkgs/applications/networking/cluster/coop-cloud/abra.nix b/pkgs/applications/networking/cluster/coop-cloud/abra.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "abra";
+> +  version = "0.4.1-alpha";
+> +  src = fetchFromGitea {
+> +    domain = "git.coopcloud.tech";
+> +    owner = "coop-cloud";
+> +    repo = "abra";
+> +    rev = "4ba15df9b702fdeec4cc2089a826da7ef69fd711";
 
-I would prefer `/usr/bin/env net` but that's unfortunately not possible because arguments to `execv` cannot have spaces.
+Alright, I removed it. For some reason this particular gitea instance returns internal server error for `"refs/tags/${version}"`, but works for just `"${version}"`. I will raise this with the maintainers, but in the meanwhile maybe this is ok?
