@@ -1,39 +1,204 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libseccomp: re-enable checkPhase
-Date: Thu, 28 Apr 2022 12:00:41 +0000
-Message-ID: <170770.patch.910f84bf9ec3@nixpkgs.nixlore.dev>
-In-Reply-To: <170770@nixpkgs.nixlore.dev>
-References: <170770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: fix build on darwin
+Date: Thu, 28 Apr 2022 12:05:48 +0000
+Message-ID: <170702.c1112122122@nixpkgs.nixlore.dev>
+In-Reply-To: <170702@nixpkgs.nixlore.dev>
+References: <170702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170770/commits/910f84bf9ec3ef574699c85d6b132bacca71dd84
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170702#issuecomment-1112122122
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libseccomp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 170702` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libseccomp/default.nix b/pkgs/development/libraries/libseccomp/default.nix
-index d0e8bd163ddd..fbc8a026af59 100644
---- a/pkgs/development/libraries/libseccomp/default.nix
-+++ b/pkgs/development/libraries/libseccomp/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, getopt, util-linux, gperf, nix-update-script }:
-+{ lib, stdenv, fetchurl, getopt, util-linuxMinimal, which, gperf, nix-update-script }:
- 
- stdenv.mkDerivation rec {
-   pname = "libseccomp";
-@@ -18,8 +18,8 @@ stdenv.mkDerivation rec {
-     patchShebangs .
-   '';
- 
--  checkInputs = [ util-linux ];
--  doCheck = false; # dependency cycle
-+  checkInputs = [ util-linuxMinimal which ];
-+  doCheck = true;
- 
-   # Hack to ensure that patchelf --shrink-rpath get rids of a $TMPDIR reference.
-   preFixup = "rm -rfv src";
+  125 packages marked as broken and skipped:
+
+- abuse
+- almanah
+- aravis
+- arcan.arcan
+- arcan.xarcan
+- augustus
+- bada-bib
+- balsa
+- banking
+- blockattack
+- brutalmaze
+- cambalache
+- cdogs-sdl
+- chromium-bsu
+- contrast
+- cozy
+- dosbox-staging
+- enigma
+- font-manager
+- freedroid
+- frescobaldi
+- gnome-obfuscate
+- gnome-podcasts
+- gnome-recipes
+- gnome-text-editor
+- gnome.eog
+- gnome.ghex
+- gnome.nautilus-python
+- gnucash
+- gnvim
+- gnvim-unwrapped
+- gssdp-tools
+- gst_all_1.gst-editing-services
+- gst_all_1.gst-plugins-bad
+- gst_all_1.gst-rtsp-server
+- gtk4
+- gtkd
+- gtkmm4
+- gtksourceview5
+- ibus-engines.libthai
+- icon-library
+- jpsxdec
+- julius
+- kaffeine
+- libgnome-games-support_2_0
+- luakit
+- mate.atril
+- mate.mate-user-guide
+- metadata-cleaner
+- mopidy-iris
+- mopidy-jellyfin
+- mopidy-local
+- mopidy-mopify
+- mopidy-mpd
+- mopidy-mpris
+- mopidy-muse
+- mopidy-musicbox-webclient
+- mopidy-podcast
+- mopidy-scrobbler
+- mopidy-somafm
+- mopidy-soundcloud
+- mopidy-spotify-tunigo
+- mopidy-subidy
+- mopidy-tunein
+- mopidy-youtube
+- mopidy-ytmusic
+- mousai
+- netease-cloud-music-gtk
+- newsflash
+- nheko
+- nyxt
+- onboard
+- pdfpc
+- picard
+- pithos
+- pokerth
+- pokerth-server
+- pragha
+- pulseaudioFull
+- python310Packages.kivy
+- python310Packages.pyautogui
+- python310Packages.python-vlc
+- python310Packages.pytmx
+- python310Packages.rl-coach
+- python39Packages.kivy
+- python39Packages.pyautogui
+- python39Packages.python-vlc
+- python39Packages.pytmx
+- python39Packages.rl-coach
+- quodlibet
+- quodlibet-full
+- quodlibet-without-gst-plugins
+- quodlibet-xine
+- quodlibet-xine-full
+- qutebrowser
+- radiotray-ng
+- recapp
+- rednotebook
+- retroarchFull
+- rpiplay
+- run-scaled
+- sayonara
+- setzer
+- skytemple
+- surf
+- symbolic-preview
+- termplay
+- the-legend-of-edgar
+- toppler
+- torus-trooper
+- tumiki-fighters
+- uxplay
+- vengi-tools
+- vimix-gtk-themes
+- webkitgtk
+- webkitgtk_4_1
+- whitesur-gtk-theme
+- wike
+- wine64
+- wine64Packages.full
+- wine64Packages.stableFull
+- wine64Packages.stagingFull
+- wine64Packages.unstableFull
+- xmoto
+- yaxg
+
+  58 packages failed to build:
+
+- SDL2_mixer
+- SDL_mixer
+- _20kly
+- barrage
+- beneath-a-steel-sky
+- blobwars
+- broken-sword-25
+- cataclysm-dda
+- cataclysm-dda-git
+- crawlTiles
+- crispyDoom
+- drascula-the-vampire-strikes-back
+- dreamweb
+- ecwolf
+- eduke32
+- endgame-singularity
+- flare
+- flight-of-the-amazon-queen
+- fluidsynth
+- frozen-bubble
+- gargoyle
+- guile-sdl2
+- haskellPackages.SDL-mixer
+- hyperrogue
+- jumpnbump
+- lbreakouthd
+- liberal-crime-squad
+- libretro.scummvm
+- lpairs2
+- ltris
+- lure-of-the-temptress
+- mar1d
+- mpd
+- np2kai
+- onscripter-en
+- perl532Packages.SDL
+- perl534Packages.SDL
+- powermanga
+- pysolfc
+- python310Packages.pygame
+- python310Packages.pygame-gui
+- python310Packages.pygame_sdl2
+- python310Packages.pygetwindow
+- python310Packages.pyrect
+- python310Packages.pysdl2
+- python39Packages.pygame
+- python39Packages.pygame-gui
+- python39Packages.pygame_sdl2
+- python39Packages.pygetwindow
+- python39Packages.pyrect
+- python39Packages.pysdl2
+- rott
+- rott-shareware
+- scummvm
+- space-cadet-pinball
+- taisei
+- tecnoballz
+- wesnoth (wesnoth-dev)
