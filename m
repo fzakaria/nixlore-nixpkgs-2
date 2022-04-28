@@ -1,26 +1,47 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ofborg: aarch64-darwin builders are not timing out
-Date: Thu, 28 Apr 2022 21:00:17 +0000
-Message-ID: <170816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.ibis-framework: 2.1.1 -> 3.0.2
+Date: Thu, 28 Apr 2022 21:02:18 +0000
+Message-ID: <170756.r957027837@nixpkgs.nixlore.dev>
+In-Reply-To: <170756@nixpkgs.nixlore.dev>
+References: <170756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170816
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170756#pullrequestreview-957027837
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many of my PRs have their CI stuck, passing all the checks except aarch64-darwin, which haven't run for ~2 days now.  It used to be that these builders would time out after three hours and the timeout would be categorized as "neutral".
+Changes requested.
 
-Could we please fix this?
+This is a semi-automatic executed nixpkgs-review with nixpkgs-review-checks extension. It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-A bunch of my PRs have the "orange dot" on them because of this.
+Result of nixpkgs-review pr 170756 run on x86_64-linux 1
 
-Here's one that's been stuck for two days: [ghc, ghc.passthru.tests, haskell.compiler.ghc865Binary, haskell.compiler.ghc865Binary.passthru](https://github.com/NixOS/nixpkgs/pull/168213)
+8 packages built:
 
-I had some that were stuck for even longer, but on Tuesday I went around saying "ofborg eval" on them in the hopes that they would get unstuck.
+- python310Packages.duckdb-engine
+- python310Packages.ibis-framework
+- python310Packages.ipython-sql
+- python310Packages.poetry-dynamic-versioning
+- python39Packages.duckdb-engine
+- python39Packages.ibis-framework
+- python39Packages.ipython-sql
+- python39Packages.poetry-dynamic-versioning
 
-Most reviewers don't look at PRs until they pass CI (unless specifically asked to), so this is preventing PRs from getting reviewed.
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/170816
+python310Packages.duckdb-engine:
+
+got build log for '/nix/store/1n92xqmf4r3bky80xxm3wq0fa3cp8mns-python3.10-duckdb-engine-0.1.8' from 'daemon'
+When evaluating attribute ‘python310Packages.duckdb-engine’:
+warning: unused-argument
+Unused argument: pytest.
+Near pkgs/development/python-modules/duckdb-engine/default.nix:10:3:
+
+────────────────────
+   |
+10 | , pytest
+   |   ^
+────────────────────
