@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tor-insecure: new service, based on tor
-Date: Thu, 28 Apr 2022 19:24:04 +0000
-Message-ID: <143875.c1112574824@nixpkgs.nixlore.dev>
-In-Reply-To: <143875@nixpkgs.nixlore.dev>
-References: <143875@nixpkgs.nixlore.dev>
+Subject: Re: Package request: dark-mode
+Date: Thu, 28 Apr 2022 19:24:11 +0000
+Message-ID: <143841.c1112574917@nixpkgs.nixlore.dev>
+In-Reply-To: <143841@nixpkgs.nixlore.dev>
+References: <143841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143875#issuecomment-1112574824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143841#issuecomment-1112574917
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
