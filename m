@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `dropbear`: add option to build `scp` utility
+Subject: Re: Run passthru.tests on hydra
 Date: Thu, 28 Apr 2022 19:24:30 +0000
-Message-ID: <135849.c1112575229@nixpkgs.nixlore.dev>
-In-Reply-To: <135849@nixpkgs.nixlore.dev>
-References: <135849@nixpkgs.nixlore.dev>
+Message-ID: <136026.c1112575215@nixpkgs.nixlore.dev>
+In-Reply-To: <136026@nixpkgs.nixlore.dev>
+References: <136026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135849#issuecomment-1112575229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136026#issuecomment-1112575215
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
