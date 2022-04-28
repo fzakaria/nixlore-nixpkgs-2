@@ -1,23 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "johanjanssens" <johanjanssens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems/inspect.nix: replace isPowerPC with isPower32BigEndian
-Date: Thu, 28 Apr 2022 11:58:53 +0000
-Message-ID: <168113.r956303955@nixpkgs.nixlore.dev>
-In-Reply-To: <168113@nixpkgs.nixlore.dev>
-References: <168113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.openswoole: init at 4.11.1
+Date: Thu, 28 Apr 2022 15:28:18 +0000
+Message-ID: <168149.c1112348311@nixpkgs.nixlore.dev>
+In-Reply-To: <168149@nixpkgs.nixlore.dev>
+References: <168149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168113#pullrequestreview-956303955
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168149#issuecomment-1112348311
+X-GitHub-Login: johanjanssens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Sorry, I hope I'll manage to clear up the misunderstanding this time!
-
-My request was not to change how any predicate is *named*, but *which predicate is used* in certain places.
-
-For GHC I can say it with some confidence: Where the predicate is used we decide whether the GHC `-fasm` backend is available or we have to use LLVM. From looking at the code, GHC's Power(PC) backend supports both 32 and 64 bits as well as both endianess settings. Therefore we should check for the CPU family instead of a specific subarchitecture in that place (see the suggestions).
-
-(My suspicion is that it is similar for other uses you touched in this PR, but I guess we shouldn't change anything without checking probably which I haven't so far.)
+@etu @talyz @drupol Openswoole 4.11.1 has been released. The tests have been fixed and should now run. Please let me know how I can assist further. Thanks for your patience.
