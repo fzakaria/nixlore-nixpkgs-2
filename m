@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pybullet: 3.2.2 -> 3.2.4
-Date: Thu, 28 Apr 2022 10:12:28 +0000
-Message-ID: <170408.merged.1651140748@nixpkgs.nixlore.dev>
-In-Reply-To: <170408@nixpkgs.nixlore.dev>
-References: <170408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.SubStrictDecl: init at 0.005
+Date: Thu, 28 Apr 2022 10:44:25 +0000
+Message-ID: <170416.c1112055738@nixpkgs.nixlore.dev>
+In-Reply-To: <170416@nixpkgs.nixlore.dev>
+References: <170416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170408
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170416#issuecomment-1112055738
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9bb99b8152e8a3d58da1c378ac2c697b5eee096.
+@GrahamcOfBorg build perlPackages.SubStrictDecl perlPackages.LexicalSealRequireHints
