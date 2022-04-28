@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python37.pkgs.pyroma: test fails with segmentation fault
-Date: Thu, 28 Apr 2022 06:24:12 +0000
-Message-ID: <136901.c1111794477@nixpkgs.nixlore.dev>
-In-Reply-To: <136901@nixpkgs.nixlore.dev>
-References: <136901@nixpkgs.nixlore.dev>
+Subject: Re: option boot.loader.grub.memtest86.enable not taking effect for iso image builds
+Date: Thu, 28 Apr 2022 06:24:21 +0000
+Message-ID: <136891.c1111794589@nixpkgs.nixlore.dev>
+In-Reply-To: <136891@nixpkgs.nixlore.dev>
+References: <136891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136901#issuecomment-1111794477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136891#issuecomment-1111794589
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
