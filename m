@@ -1,55 +1,19 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.18.1 -> 9.18.2
-Date: Thu, 28 Apr 2022 20:55:47 +0000
-Message-ID: <169770.c1112646612@nixpkgs.nixlore.dev>
-In-Reply-To: <169770@nixpkgs.nixlore.dev>
-References: <169770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-awesome: 5.15.3 -> 6.1.1
+Date: Thu, 28 Apr 2022 21:01:01 +0000
+Message-ID: <170037.c1112650436@nixpkgs.nixlore.dev>
+In-Reply-To: <170037@nixpkgs.nixlore.dev>
+References: <170037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169770#issuecomment-1112646612
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170037#issuecomment-1112650436
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169770` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 170037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages blacklisted:
+  1 package built:
 
-- tests.nixos-functions.nixos-test
-- tests.nixos-functions.nixosTest-test
-
-  32 packages built:
-
-- acme-sh
-- autofs5
-- bashSnippets
-- bind
-- blueberry
-- check-wmiplus
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- cinnamon.cinnamon-session
-- cinnamon.cjs
-- cinnamon.nemo
-- cinnamon.pix
-- cinnamon.warpinator
-- cinnamon.xapps
-- cinnamon.xreader
-- cinnamon.xviewer
-- dig (dnsutils)
-- dwm-status
-- gnome.gnome-nettool
-- host
-- inxi
-- monitoring-plugins
-- nmapsi4
-- python310Packages.xapp
-- python39Packages.xapp
-- sssd
-- tests.trivial-builders.references
-- testssl
-- twa
-- xed-editor
-- xplayer
+- font-awesome (font-awesome_6)
