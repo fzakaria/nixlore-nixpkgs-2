@@ -1,20 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Remove openjdk 12, 13, 14, 15, 16
-Date: Thu, 28 Apr 2022 22:39:19 +0000
-Message-ID: <170825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: add missing vulkan-headers dependency
+Date: Thu, 28 Apr 2022 22:42:05 +0000
+Message-ID: <170789.c1112720285@nixpkgs.nixlore.dev>
+In-Reply-To: <170789@nixpkgs.nixlore.dev>
+References: <170789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170825
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170789#issuecomment-1112720285
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All of these are EOL and releases >=15 haven't received fixes for psychic signatures vulnerability.
-
-https://endoflife.date/java
-
-@edwtjo @asbachb
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/170825
+It was failing for me on `nixos-unstable-small` (6766fb6503a) and this fixed it. It does build fine on master though.
