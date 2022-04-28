@@ -1,41 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prosody: 0.11.13 -> 0.12.0
-Date: Thu, 28 Apr 2022 10:40:16 +0000
-Message-ID: <169802.c1112052274@nixpkgs.nixlore.dev>
-In-Reply-To: <169802@nixpkgs.nixlore.dev>
-References: <169802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashblog: init at unstable-2022-03-26
+Date: Thu, 28 Apr 2022 11:42:40 +0000
+Message-ID: <169636.rc860788477@nixpkgs.nixlore.dev>
+In-Reply-To: <169636.rc855661762@nixpkgs.nixlore.dev>
+References: <169636@nixpkgs.nixlore.dev> <169636.rc855661762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169802#issuecomment-1112052274
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169636#discussion_r860788477
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NinjaTrappeur modules bookmarks and smack are already included in the main package:
-```
-l ./result/lib/prosody/modules | egrep 'mod_bookmarks|smacks'
-dr-xr-xr-x  2 root root 4.0K Jan  1  1970 mod_bookmarks
--r--r--r--  1 root root  17K Jan  1  1970 mod_bookmarks.lua
-dr-xr-xr-x  2 root root 4.0K Jan  1  1970 mod_smacks
--r--r--r--  1 root root  29K Jan  1  1970 mod_smacks.lua
-```
+> diff --git a/pkgs/tools/text/bashblog/default.nix b/pkgs/tools/text/bashblog/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "bashblog";
+> +  version = "unstable-2022-03-26";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cfenollosa";
+> +    repo = "bashblog";
 
-```diff
-diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
-index 194c89879f9..0d00e48f48a 100644
---- a/pkgs/servers/xmpp/prosody/default.nix
-+++ b/pkgs/servers/xmpp/prosody/default.nix
-@@ -28,10 +28,8 @@ stdenv.mkDerivation rec {
-   # prosody module to comply with XEP-0423 and provide a working
-   # default setup.
-   nixosModuleDeps = [
--    "bookmarks"
-     "cloud_notify"
-     "vcard_muc"
--    "smacks"
-     "http_upload"
-   ];
-   src = fetchurl {
-
-```
+Alright, I guess you can leave it then. LGTM!
