@@ -1,27 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems: remove supported, replace with flakeExposed
-Date: Thu, 28 Apr 2022 17:38:15 +0000
-Message-ID: <168316.rc861159650@nixpkgs.nixlore.dev>
-In-Reply-To: <168316.rc856169067@nixpkgs.nixlore.dev>
-References: <168316@nixpkgs.nixlore.dev> <168316.rc856169067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.openswoole: init at 4.11.1
+Date: Thu, 28 Apr 2022 19:02:01 +0000
+Message-ID: <168149.rc861225597@nixpkgs.nixlore.dev>
+In-Reply-To: <168149.patch.81b77fd3847a@nixpkgs.nixlore.dev>
+References: <168149@nixpkgs.nixlore.dev> <168149.patch.81b77fd3847a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168316#discussion_r861159650
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168149#discussion_r861225597
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/supported.nix b/lib/systems/supported.nix
-> @@ -3,9 +3,14 @@
-> [...]
->  rec {
-> -  # List of systems that are built by Hydra.
-> -  hydra = tier1 ++ tier2 ++ tier3 ++ [
-> +  # List of systems that have a pure stdenv for native compilation available (in
-> +  # contrast to “native” stdenvs that use impure libraries like x86_64-freebsd).
-> +  # Musl based stdenvs are currently missing from this list.
-> +  pureStdenvAvailable = tier1 ++ tier2 ++ tier3 ++ [
->      "aarch64-darwin"
+> diff --git a/pkgs/development/php-packages/openswoole/default.nix b/pkgs/development/php-packages/openswoole/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, stdenv, buildPecl, php, valgrind, pcre2 }:
+> +
+> +buildPecl {
+> +  pname = "openswoole";
+> +
+> +  version = "4.11.1";
+> +   sha256 = "sha256-Rhoa4ny86dwB3e86/1W30AlDGRUDYjK8RusquKF5Izg=";
 
-I guess  we could call it `bootstrapToolsAvailable` if we want to be accurate?
+Why is this indented with 3 spaces when other things in the same scope/block is indented with two spaces?
