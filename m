@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elfutils: 0.186 -> 0.187
-Date: Thu, 28 Apr 2022 19:40:06 +0000
-Message-ID: <170810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elfutils: 0.186 -> 0.187
+Date: Thu, 28 Apr 2022 19:40:07 +0000
+Message-ID: <170810.patch.5e2a1ebdc4e0@nixpkgs.nixlore.dev>
+In-Reply-To: <170810@nixpkgs.nixlore.dev>
+References: <170810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170810/commits/5e2a1ebdc4e000bc6e1316ab81c38a87a8ed417a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,55 @@ Added trivial updater.
 Dropped unneeded -Werror workaround (`pkgsMusl.elfutils` builds successfully now).
 
 changelog: https://sourceware.org/git/?p=elfutils.git;a=blob_plain;f=NEWS;hb=HEAD
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170810
-base-commit: 58538c1840fed54f06ccefd6aa09c254e5abb362
+ pkgs/development/tools/misc/elfutils/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
+index adee94dafa91..cd673ec06b41 100644
+--- a/pkgs/development/tools/misc/elfutils/default.nix
++++ b/pkgs/development/tools/misc/elfutils/default.nix
+@@ -2,16 +2,17 @@
+ , musl-obstack, m4, zlib, zstd, bzip2, bison, flex, gettext, xz, setupDebugInfoDirs
+ , argp-standalone
+ , enableDebuginfod ? false, sqlite, curl, libmicrohttpd_0_9_70, libarchive
++, gitUpdater
+ }:
+ 
+ # TODO: Look at the hardcoded paths to kernel, modules etc.
+ stdenv.mkDerivation rec {
+   pname = "elfutils";
+-  version = "0.186";
++  version = "0.187";
+ 
+   src = fetchurl {
+     url = "https://sourceware.org/elfutils/ftp/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-f2+5FJsWc9ONkXig0+D7ih7E9TqfTC/4lGlgmHlkEXc=";
++    sha256 = "sha256-5wsN++YQ+QxNH+DXGvFCpOJcPE7566uNLXK2UVnUVMg=";
+   };
+ 
+   patches = [
+@@ -62,10 +63,6 @@ stdenv.mkDerivation rec {
+ 
+   propagatedNativeBuildInputs = [ setupDebugInfoDirs ];
+ 
+-  NIX_CFLAGS_COMPILE = lib.optionals stdenv.hostPlatform.isMusl [
+-    "-Wno-null-dereference"
+-  ];
+-
+   configureFlags = [
+     "--program-prefix=eu-" # prevent collisions with binutils
+     "--enable-deterministic-archives"
+@@ -81,6 +78,12 @@ stdenv.mkDerivation rec {
+   doCheck = !stdenv.hostPlatform.isMusl;
+   doInstallCheck = !stdenv.hostPlatform.isMusl;
+ 
++  passthru.updateScript = gitUpdater {
++    inherit pname version;
++    url = "https://sourceware.org/git/elfutils.git";
++    rev-prefix = "elfutils-";
++  };
++
+   meta = with lib; {
+     homepage = "https://sourceware.org/elfutils/";
+     description = "A set of utilities to handle ELF objects";
