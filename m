@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.limnoria: 2022.4.22 -> 2022.4.27
-Date: Thu, 28 Apr 2022 11:04:40 +0000
-Message-ID: <170766.patch.696f52817978@nixpkgs.nixlore.dev>
-In-Reply-To: <170766@nixpkgs.nixlore.dev>
-References: <170766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: init at 1.7.6
+Date: Thu, 28 Apr 2022 11:09:20 +0000
+Message-ID: <170711.rc860762312@nixpkgs.nixlore.dev>
+In-Reply-To: <170711.patch.d6881554a47b@nixpkgs.nixlore.dev>
+References: <170711@nixpkgs.nixlore.dev> <170711.patch.d6881554a47b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170766/commits/696f5281797892f6123d8b5070a405aedb62e5c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170711#discussion_r860762312
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/limnoria/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
+> @@ -0,0 +1,17 @@
+> [...]
+> +    url = "https://download.remnote.io/RemNote-${version}.AppImage";
+> +    sha256 = "sha256-yRUpLev/Fr3mOamkFgevArv2UoXgV4e6zlyv7FaQ4RM=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "A note-taking application focused on learning and productivity";
+> +    homepage = "https://remnote.com/";
+> +    license = licenses.unfree;
 
-diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
-index b0672c012a97..f2e08818db10 100644
---- a/pkgs/development/python-modules/limnoria/default.nix
-+++ b/pkgs/development/python-modules/limnoria/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "limnoria";
--  version = "2022.4.22";
-+  version = "2022.4.27";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NKRxt25uvMBvSpY8vk4Vr56NmnW2VTpOLBHUzM2j/yc=";
-+    hash = "sha256-M3LH7mDBIwD+cF9cz0yyI89eIeX53ys1VWTvlSF2c/4=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+    license = licenses.unfree;
+    platforms = platforms.linux;
+```
+Appimage only runs on linux. Also missing maintainer
