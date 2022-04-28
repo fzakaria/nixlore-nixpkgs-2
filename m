@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress/dfhack: fix build with gcc 11
-Date: Thu, 28 Apr 2022 20:40:45 +0000
-Message-ID: <170815.c1112634879@nixpkgs.nixlore.dev>
-In-Reply-To: <170815@nixpkgs.nixlore.dev>
-References: <170815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.advocate: init at 1.0.0
+Date: Thu, 28 Apr 2022 20:42:13 +0000
+Message-ID: <170802.rc861294943@nixpkgs.nixlore.dev>
+In-Reply-To: <170802.patch.49764a9432a2@nixpkgs.nixlore.dev>
+References: <170802@nixpkgs.nixlore.dev> <170802.patch.49764a9432a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170815#issuecomment-1112634879
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170802#discussion_r861294943
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build dwarf-fortress-packages.dwarf-fortress-full
+> diff --git a/pkgs/development/python-modules/advocate/default.nix b/pkgs/development/python-modules/advocate/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +buildPythonPackage rec {
+> +  version = "1.0.0";
+> +  pname = "advocate";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-G/EXDkEzQnmZZYAynFlOAXVAqw6vehUjI+dD8KhaNT0=";
+> +  };
+
+please use github
