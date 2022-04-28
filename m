@@ -1,40 +1,38 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sumneko-lua-language-server: 3.2.1 -> 3.2.2
-Date: Thu, 28 Apr 2022 16:58:52 +0000
-Message-ID: <170795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sumneko-lua-language-server: 3.2.1 -> 3.2.2
+Date: Thu, 28 Apr 2022 16:58:53 +0000
+Message-ID: <170795.patch.3aed281b4fea@nixpkgs.nixlore.dev>
+In-Reply-To: <170795@nixpkgs.nixlore.dev>
+References: <170795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170795/commits/3aed281b4fea01ca24e2d28c5a5f03a09fa77723
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update `sumneko-lua-language-server` to 3.2.2, changelog from 3.2.1(last version in nixpkgs) is [here.](https://github.com/sumneko/lua-language-server/compare/3.2.1...3.2.2)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170795
-base-commit: 84a384509d21f470938a121669a580b20c62adf0
+ .../development/tools/sumneko-lua-language-server/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
+index 27606f998d5a..81bf4dc8127c 100644
+--- a/pkgs/development/tools/sumneko-lua-language-server/default.nix
++++ b/pkgs/development/tools/sumneko-lua-language-server/default.nix
+@@ -4,13 +4,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "sumneko-lua-language-server";
+-  version = "3.2.1";
++  version = "3.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "sumneko";
+     repo = "lua-language-server";
+     rev = version;
+-    sha256 = "sha256-rxferVxTWmclviDshHhBmbCezOI+FvcfUW3gAkBQNHQ=";
++    sha256 = "sha256-wjn0yYHKNdm8kaNCrx5vif2U1N9+P9+rmwDGuNpBpLY=";
+     fetchSubmodules = true;
+   };
+ 
