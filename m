@@ -1,17 +1,22 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmerfem: make elmerfem-9.0 run properly
-Date: Thu, 28 Apr 2022 17:27:22 +0000
-Message-ID: <170792.r956802597@nixpkgs.nixlore.dev>
-In-Reply-To: <170792@nixpkgs.nixlore.dev>
-References: <170792@nixpkgs.nixlore.dev>
+Subject: pycapnp broken on master (and hydra)
+Date: Thu, 28 Apr 2022 17:40:02 +0000
+Message-ID: <170796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170792#pullrequestreview-956802597
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170796
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+### Describe the bug
 
-Looks good other than formatting!
+pycapnp on latest master is now broken.
+
+Apologies I'm short on time.  Hydra shows the failure:
+
+https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python310Packages.pycapnp.x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170796
