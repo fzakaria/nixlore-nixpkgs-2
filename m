@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud Theming Favicon Resets when nextcloud-update-plugins
-Date: Wed, 27 Apr 2022 20:24:33 +0000
-Message-ID: <135899.c1111446733@nixpkgs.nixlore.dev>
-In-Reply-To: <135899@nixpkgs.nixlore.dev>
-References: <135899@nixpkgs.nixlore.dev>
+Subject: Re: Pleroma, plausible: make epmd dependency more explicit
+Date: Thu, 28 Apr 2022 19:24:20 +0000
+Message-ID: <135878.c1112575067@nixpkgs.nixlore.dev>
+In-Reply-To: <135878@nixpkgs.nixlore.dev>
+References: <135878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135899#issuecomment-1111446733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135878#issuecomment-1112575067
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
