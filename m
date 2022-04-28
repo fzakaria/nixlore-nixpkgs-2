@@ -1,13 +1,13 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Pgadmin update 6.8, fix build breakage on master
-Date: Thu, 28 Apr 2022 12:00:42 +0000
-Message-ID: <169370.rc860805255@nixpkgs.nixlore.dev>
+Date: Thu, 28 Apr 2022 12:17:29 +0000
+Message-ID: <169370.rc860819881@nixpkgs.nixlore.dev>
 In-Reply-To: <169370.rc854497346@nixpkgs.nixlore.dev>
 References: <169370@nixpkgs.nixlore.dev> <169370.rc854497346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169370#discussion_r860805255
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169370#discussion_r860819881
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # needed because pgadmin 6.8 will fail, if those dependencies get updated
 > +      nixpkgs.overlays = [
 
-What else would you suggest?
-pgadmin will not start with the newer packaged versions and needs the older versions. Even if the overrides bit-rots and I forget about the overrides here: pgadmin is a leaflet packag and the tests will catch any build- and runtime errors due to the then-stale overrides.
+They need to be moved to ``pkgs/tools/admin/pgadmin/default.nix`` and only be in that file. Instead of using a generic python we can passthru things to not duplicate overwrites.
