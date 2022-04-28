@@ -1,37 +1,41 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "sloane-shark" <sloane-shark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spago: 0.20.7 -> 0.20.8
-Date: Thu, 28 Apr 2022 02:16:56 +0000
-Message-ID: <170714.patch.441ff9c02b2f@nixpkgs.nixlore.dev>
-In-Reply-To: <170714@nixpkgs.nixlore.dev>
-References: <170714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscodium: Add aarch64-darwin support
+Date: Thu, 28 Apr 2022 02:17:10 +0000
+Message-ID: <170715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170714/commits/441ff9c02b2f5ee9d2ee1a9d264dc1155f9288c4
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170715
+X-GitHub-Login: sloane-shark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/purescript/spago/spago.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/purescript/spago/spago.nix b/pkgs/development/tools/purescript/spago/spago.nix
-index 1747aaa55fda..b5cc43a67247 100644
---- a/pkgs/development/tools/purescript/spago/spago.nix
-+++ b/pkgs/development/tools/purescript/spago/spago.nix
-@@ -14,11 +14,11 @@
- }:
- mkDerivation {
-   pname = "spago";
--  version = "0.20.7";
-+  version = "0.20.8";
-   src = fetchgit {
-     url = "https://github.com/purescript/spago.git";
--    sha256 = "0k9ablqhx4m1hk0sc0rx824qq5gr7fp7dpg9rj5v793v6hd3q4jv";
--    rev = "41d9c967dc1db0de03985e31083eb76b3e2fcce4";
-+    sha256 = "0lakss2pg5kwbxqsmvzgkcc70l6j40cj9rarhkpcf0kxw98bb5x0";
-+    rev = "744bdbbefc538750d4c36888ee53dc5d336314c4";
-     fetchSubmodules = true;
-   };
-   isLibrary = true;
+Add support for aarch64-darwin packages for vscodium, now that they have addressed https://github.com/VSCodium/vscodium/issues/597
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170715
+base-commit: 2627bb20f913f1b3a982758383f7dd3192c7f47f
