@@ -1,13 +1,13 @@
-From: "Cogitri" <Cogitri@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
-Date: Wed, 27 Apr 2022 18:01:30 +0000
-Message-ID: <147786.rc860104159@nixpkgs.nixlore.dev>
+Date: Thu, 28 Apr 2022 11:59:24 +0000
+Message-ID: <147786.rc860804210@nixpkgs.nixlore.dev>
 In-Reply-To: <147786.rc859989736@nixpkgs.nixlore.dev>
 References: <147786@nixpkgs.nixlore.dev> <147786.rc859989736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#discussion_r860104159
-X-GitHub-Login: Cogitri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#discussion_r860804210
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  buildPhase = "buildPhase";
 > +  installPhase = "installPhase";
 
-No, because then cargo build is run instead of make.
+We definitely want to run our cargo build phase because it is very different from standard cargo build process. We can run anything else in post phases.
+Also we already handle stripping and vendoring outself.
