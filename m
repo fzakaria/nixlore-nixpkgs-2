@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python39Packages.fontmake: init at 3.3.0
-Date: Thu, 28 Apr 2022 14:11:50 +0000
-Message-ID: <170618.rc860941515@nixpkgs.nixlore.dev>
-In-Reply-To: <170618.patch.76fbad7ba64d@nixpkgs.nixlore.dev>
-References: <170618@nixpkgs.nixlore.dev> <170618.patch.76fbad7ba64d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Init harec and hare
+Date: Thu, 28 Apr 2022 14:12:07 +0000
+Message-ID: <170569.rc860941869@nixpkgs.nixlore.dev>
+In-Reply-To: <170569.rc859823663@nixpkgs.nixlore.dev>
+References: <170569@nixpkgs.nixlore.dev> <170569.rc859823663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170618#discussion_r860941515
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170569#discussion_r860941869
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fontmake/default.nix b/pkgs/development/python-modules/fontmake/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/development/compilers/hare/hare.nix b/pkgs/development/compilers/hare/hare.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +    ufo2ft
-> +    fonttools
-> +    fontmath
-> +    lxml
-> +    setuptools
-> +  ];
+> +  '';
 > +
-> +  nativeBuildInputs = [ setuptools-scm ];
+> +  meta = with lib; {
+> +    homepage = "https://harelang.org";
+> +    description =
+> +      "Systems programming language designed to be simple, stable, and robust";
+> +    maintainers = with maintainers; [ ninjin ];
+> +    license = licenses.gpl3Only; # Standard library is mpl20.
 
-and finally here: If we move that one up it is also super obvious that everything is packaged correct.
+Was unaware of it being able to be a list. Added and also added a comment elaborating which part is covered by which license.
