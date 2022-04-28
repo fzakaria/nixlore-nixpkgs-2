@@ -1,36 +1,43 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: 0.4.6.10 -> 0.4.7.7
-Date: Thu, 28 Apr 2022 09:59:29 +0000
-Message-ID: <170682.c1111999609@nixpkgs.nixlore.dev>
-In-Reply-To: <170682@nixpkgs.nixlore.dev>
-References: <170682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flex-ndax: 0.2-20211111.0 -> 0.2-20220427
+Date: Thu, 28 Apr 2022 10:01:21 +0000
+Message-ID: <170758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170682#issuecomment-1111999609
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170758
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can repro the aarch64 test failures seen on ofborg:
+###### Description of changes
 
-```
-sandbox/open_filename: [forking]
-  FAIL src/test/test_sandbox.c:158: open: Operation not permitted [1]
-  [open_filename FAILED]
-sandbox/opendir_dirname: [forking]
-  FAIL src/test/test_sandbox.c:264: opendir: Operation not permitted [1]
-  [opendir_dirname FAILED]
-sandbox/openat_filename: [forking]
-  FAIL src/test/test_sandbox.c:242: openat: Operation not permitted [1]
-  [openat_filename FAILED]
-sandbox/chmod_filename: [forking]
-  FAIL src/test/test_sandbox.c:184: chmod: Operation not permitted [1]
-  [chmod_filename FAILED]
-sandbox/chown_filename: [forking]
-  FAIL src/test/test_sandbox.c:202: chown: Operation not permitted [1]
-  [chown_filename FAILED]
-sandbox/rename_filename: [forking]
-  FAIL src/test/test_sandbox.c:222: rename: Operation not permitted [1]
-  [rename_filename FAILED]
-```
+Upstream release: https://github.com/kc2g-flex-tools/nDAX/releases/tag/v0.2-20220427
+
+This update also reduces the PulseAudio dependency to the libraries.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] ~Tested, as applicable:~
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170758
+base-commit: a7f58e8ecc5b3c560b05d627dbf8d5e516a5e1c0
