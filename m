@@ -1,45 +1,49 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xow: 0.5 -> unstable-2022-04-24
-Date: Thu, 28 Apr 2022 00:33:52 +0000
-Message-ID: <170705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xow: 0.5 -> unstable-2022-04-24
+Date: Thu, 28 Apr 2022 00:33:53 +0000
+Message-ID: <170705.patch.e8f4f984dfc8@nixpkgs.nixlore.dev>
+In-Reply-To: <170705@nixpkgs.nixlore.dev>
+References: <170705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170705/commits/e8f4f984dfc88792a8348212c603a9816536823f
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #170373
-
-###### Description of changes
-
-Update to latest upstream git revision to fix builds with more recent compilers.
-
-###### Things done
-
-Built & tried launching the xow binary. Can't test beyond that as I don't have any working xbox controllers at hand.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes build with newer compilers.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170705
-base-commit: df13cab16c5ead65d69e00ae6187b5f3c8a840cb
+ pkgs/misc/drivers/xow/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/drivers/xow/default.nix b/pkgs/misc/drivers/xow/default.nix
+index b095d61d9876..c084b45d151c 100644
+--- a/pkgs/misc/drivers/xow/default.nix
++++ b/pkgs/misc/drivers/xow/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xow";
+-  version = "0.5";
++  version = "unstable-2022-04-24";
+ 
+   src = fetchFromGitHub {
+     owner = "medusalix";
+     repo = "xow";
+-    rev = "v${version}";
+-    sha256 = "071r2kx44k1sc49cad3i607xg618mf34ki1ykr5lnfx9y6qyz075";
++    rev = "d335d6024f8380f52767a7de67727d9b2f867871";
++    sha256 = "0q5nr21p4dlx2a99hiivwz6qj9anrqqsdhiz6xi375yqkxis4251";
+   };
+ 
+   firmware = fetchurl {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "BUILD=RELEASE"
+-    "VERSION=${version}"
++    "VERSION=${version}-${src.rev}"
+     "BINDIR=${placeholder "out"}/bin"
+     "UDEVDIR=${placeholder "out"}/lib/udev/rules.d"
+     "MODLDIR=${placeholder "out"}/lib/modules-load.d"
