@@ -1,42 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cifs-utils: fix two security issues
-Date: Thu, 28 Apr 2022 13:39:36 +0000
-Message-ID: <170778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cifs-utils: patch buffer-overflow in ip param handling
+Date: Thu, 28 Apr 2022 13:39:37 +0000
+Message-ID: <170778.patch.cb3fa089ea0c@nixpkgs.nixlore.dev>
+In-Reply-To: <170778@nixpkgs.nixlore.dev>
+References: <170778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170778/commits/cb3fa089ea0cc9bca856453839f11fa5d773ee80
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.openwall.com/lists/oss-security/2022/04/27/5
+https://bugzilla.suse.com/show_bug.cgi?id=1197216
 https://github.com/piastry/cifs-utils/pull/7
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: CVE-2022-27239
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170778
-base-commit: d6315ad42f681b695298c5010ddc900c774bcf3b
+ pkgs/os-specific/linux/cifs-utils/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/cifs-utils/default.nix b/pkgs/os-specific/linux/cifs-utils/default.nix
+index d6dcf702110d..e7a4a7f1de51 100644
+--- a/pkgs/os-specific/linux/cifs-utils/default.nix
++++ b/pkgs/os-specific/linux/cifs-utils/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, autoreconfHook, docutils, pkg-config
++{ stdenv, lib, fetchurl, fetchpatch, autoreconfHook, docutils, pkg-config
+ , libkrb5, keyutils, pam, talloc, python3 }:
+ 
+ stdenv.mkDerivation rec {
+@@ -10,6 +10,16 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-ZgnoB0tUISlf8BKjHwLM2aBYQVxhnIE2Lrt4jb8HVrg=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Fix buffer-overflow in handling of ip= parameter in mount.cifs
++      # https://www.openwall.com/lists/oss-security/2022/04/27/5
++      name = "CVE-2022-27239.patch";
++      url = "https://github.com/piastry/cifs-utils/commit/007c07fd91b6d42f8bd45187cf78ebb06801139d.patch";
++      sha256 = "sha256-3uoHso2q17r2bcEW+ZjYUWsW4OIGYA7kxYZxQQy0JOg=";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook docutils pkg-config ];
+ 
+   buildInputs = [ libkrb5 keyutils pam talloc python3 ];
