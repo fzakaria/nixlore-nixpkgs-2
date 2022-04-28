@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] setuptoolsDepsVersionHook: init
-Date: Thu, 28 Apr 2022 10:03:41 +0000
-Message-ID: <170346.c1112003725@nixpkgs.nixlore.dev>
-In-Reply-To: <170346@nixpkgs.nixlore.dev>
-References: <170346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pybullet: 3.2.2 -> 3.2.4
+Date: Thu, 28 Apr 2022 10:12:13 +0000
+Message-ID: <170408.r956187851@nixpkgs.nixlore.dev>
+In-Reply-To: <170408@nixpkgs.nixlore.dev>
+References: <170408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170346#issuecomment-1112003725
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170408#pullrequestreview-956187851
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 BTW, would the name `fixSetuptoolsDepsHook` be a better name? I don't think we ever want to support PEP517/518 cases in this hook.
+Approved.
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
