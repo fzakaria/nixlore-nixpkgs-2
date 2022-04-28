@@ -1,17 +1,17 @@
-From: "byrongibson" <byrongibson@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Requests: httm, a ZFS CLI
-Date: Thu, 28 Apr 2022 01:16:33 +0000
-Message-ID: <170698.c1111633200@nixpkgs.nixlore.dev>
-In-Reply-To: <170698@nixpkgs.nixlore.dev>
-References: <170698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dante: remove hardwired PATH= from redefgen.sh script
+Date: Thu, 28 Apr 2022 01:17:56 +0000
+Message-ID: <170707.r955705240@nixpkgs.nixlore.dev>
+In-Reply-To: <170707@nixpkgs.nixlore.dev>
+References: <170707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170698#issuecomment-1111633200
-X-GitHub-Login: byrongibson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170707#pullrequestreview-955705240
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [#169637](https://github.com/NixOS/nixpkgs/pull/169637)
+Approved.
 
-Oh great thanks!  Searched first but missed this.
+Reviewed-by: Shados <Shados@users.noreply.github.com>
