@@ -1,37 +1,36 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.setuptools-rust: 1.2.0 -> 1.3.0
-Date: Thu, 28 Apr 2022 09:54:14 +0000
-Message-ID: <170757.patch.dd42cec7d6a2@nixpkgs.nixlore.dev>
-In-Reply-To: <170757@nixpkgs.nixlore.dev>
-References: <170757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: 0.4.6.10 -> 0.4.7.7
+Date: Thu, 28 Apr 2022 09:59:29 +0000
+Message-ID: <170682.c1111999609@nixpkgs.nixlore.dev>
+In-Reply-To: <170682@nixpkgs.nixlore.dev>
+References: <170682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170757/commits/dd42cec7d6a2cfca37c427e29177c2ba0d3a34d5
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170682#issuecomment-1111999609
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/setuptools-rust/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Can repro the aarch64 test failures seen on ofborg:
 
-diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
-index 24c60839fe0b..10f46fecf6f4 100644
---- a/pkgs/development/python-modules/setuptools-rust/default.nix
-+++ b/pkgs/development/python-modules/setuptools-rust/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "setuptools-rust";
--  version = "1.2.0";
-+  version = "1.3.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-CkraR56Mfj2L18tW4aKazCsruYwjJQUbDNy1fX8Fbeg=";
-+    sha256 = "sha256-lYxb9Ktkg9Wdq4iFOBIYccxQBjVKQvsPvVCs8Dyq0d4=";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+```
+sandbox/open_filename: [forking]
+  FAIL src/test/test_sandbox.c:158: open: Operation not permitted [1]
+  [open_filename FAILED]
+sandbox/opendir_dirname: [forking]
+  FAIL src/test/test_sandbox.c:264: opendir: Operation not permitted [1]
+  [opendir_dirname FAILED]
+sandbox/openat_filename: [forking]
+  FAIL src/test/test_sandbox.c:242: openat: Operation not permitted [1]
+  [openat_filename FAILED]
+sandbox/chmod_filename: [forking]
+  FAIL src/test/test_sandbox.c:184: chmod: Operation not permitted [1]
+  [chmod_filename FAILED]
+sandbox/chown_filename: [forking]
+  FAIL src/test/test_sandbox.c:202: chown: Operation not permitted [1]
+  [chown_filename FAILED]
+sandbox/rename_filename: [forking]
+  FAIL src/test/test_sandbox.c:222: rename: Operation not permitted [1]
+  [rename_filename FAILED]
+```
