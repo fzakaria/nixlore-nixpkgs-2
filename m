@@ -1,27 +1,28 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Thu, 28 Apr 2022 13:48:27 +0000
-Message-ID: <165484.rc860914928@nixpkgs.nixlore.dev>
-In-Reply-To: <165484.rc836360848@nixpkgs.nixlore.dev>
-References: <165484@nixpkgs.nixlore.dev> <165484.rc836360848@nixpkgs.nixlore.dev>
+Date: Thu, 28 Apr 2022 14:00:00 +0000
+Message-ID: <165484.c1112241886@nixpkgs.nixlore.dev>
+In-Reply-To: <165484@nixpkgs.nixlore.dev>
+References: <165484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r860914928
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#issuecomment-1112241886
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [ pytest-runner ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://www.devitoproject.org/";
-> +    description = "Code generation framework for automated finite difference computation";
-> +    license = licenses.mit;
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Omg what a blunder, fixed now.
+Result of `nixpkgs-review pr 165484` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+8 packages built:
+
+- python310Packages.codepy
+- python310Packages.contexttimer
+- python310Packages.devito
+- python310Packages.pyrevolve
+- python39Packages.codepy
+- python39Packages.contexttimer
+- python39Packages.devito
+- python39Packages.pyrevolve
