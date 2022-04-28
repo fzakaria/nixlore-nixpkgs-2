@@ -1,19 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-loader: fix include path in pkgconfig description
-Date: Thu, 28 Apr 2022 08:40:29 +0000
-Message-ID: <170748.r956069756@nixpkgs.nixlore.dev>
-In-Reply-To: <170748@nixpkgs.nixlore.dev>
-References: <170748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.24.0 -> 1.24.1
+Date: Thu, 28 Apr 2022 08:45:12 +0000
+Message-ID: <170727.c1111912867@nixpkgs.nixlore.dev>
+In-Reply-To: <170727@nixpkgs.nixlore.dev>
+References: <170727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170748#pullrequestreview-956069756
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170727#issuecomment-1111912867
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 170727` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Built wlroots
+  1 package built:
 
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+- tailscale
