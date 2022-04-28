@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bada-bib: 0.6.2 -> 0.7.0
-Date: Thu, 28 Apr 2022 00:54:50 +0000
-Message-ID: <170708.patch.5ecd93cfac60@nixpkgs.nixlore.dev>
-In-Reply-To: <170708@nixpkgs.nixlore.dev>
-References: <170708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] colmena: 0.2.2 -> 0.3.0
+Date: Thu, 28 Apr 2022 00:58:26 +0000
+Message-ID: <170709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170708/commits/5ecd93cfac60baeeb550198c441e229364d1dcf4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170709
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/bada-bib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/science/misc/bada-bib/default.nix b/pkgs/applications/science/misc/bada-bib/default.nix
-index 8f840b2998db..92ae9594d2bc 100644
---- a/pkgs/applications/science/misc/bada-bib/default.nix
-+++ b/pkgs/applications/science/misc/bada-bib/default.nix
-@@ -17,7 +17,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "bada-bib";
--  version = "0.6.2";
-+  version = "0.7.0";
-   format = "other";
-   strictDeps = false; # https://github.com/NixOS/nixpkgs/issues/56943
- 
-@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "RogerCrocker";
-     repo = "BadaBib";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-3dXtBwqEqiXLjntmqLYeuwLv0RDb774+yOXc7vdf8+Y=";
-+    sha256 = "sha256-8KOYEq1Kkpoyj+34ADu863Hpkkzv4B6DJNF91IjcdA4=";
-   };
- 
-   nativeBuildInputs = [
+See upstream [changelogs](https://github.com/zhaofengli/colmena/releases/tag/v0.3.0).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170709
+base-commit: 4bfae9a71c6748a4a9ceb03e277526e379b0fc4b
