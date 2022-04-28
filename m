@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add muc_max_occupants and muc_access_whitelist to prosody or jitsi
-Date: Mon, 25 Apr 2022 03:06:37 +0000
-Message-ID: <123653.c1108019236@nixpkgs.nixlore.dev>
-In-Reply-To: <123653@nixpkgs.nixlore.dev>
-References: <123653@nixpkgs.nixlore.dev>
+Subject: Re: Kubenetes containerd does not build
+Date: Thu, 28 Apr 2022 19:24:34 +0000
+Message-ID: <123739.c1112575287@nixpkgs.nixlore.dev>
+In-Reply-To: <123739@nixpkgs.nixlore.dev>
+References: <123739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123653#issuecomment-1108019236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123739#issuecomment-1112575287
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
