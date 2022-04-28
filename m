@@ -1,27 +1,27 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "max-niederman" <max-niederman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runitor: init at 0.9.2
-Date: Thu, 28 Apr 2022 23:48:36 +0000
-Message-ID: <170566.rc861385952@nixpkgs.nixlore.dev>
-In-Reply-To: <170566.rc861363986@nixpkgs.nixlore.dev>
-References: <170566@nixpkgs.nixlore.dev> <170566.rc861363986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: init at 1.7.6
+Date: Thu, 28 Apr 2022 23:51:18 +0000
+Message-ID: <170711.rc861386815@nixpkgs.nixlore.dev>
+In-Reply-To: <170711.rc860762312@nixpkgs.nixlore.dev>
+References: <170711@nixpkgs.nixlore.dev> <170711.rc860762312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170566#discussion_r861385952
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170711#discussion_r861386815
+X-GitHub-Login: max-niederman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/runitor/default.nix b/pkgs/tools/system/runitor/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
+> @@ -0,0 +1,17 @@
 > [...]
+> +    url = "https://download.remnote.io/RemNote-${version}.AppImage";
+> +    sha256 = "sha256-yRUpLev/Fr3mOamkFgevArv2UoXgV4e6zlyv7FaQ4RM=";
 > +  };
 > +
-> +  ldflags = [
-> +    "-s" "-w" "-X main.Version=v${version}"
-> +  ];
-> +
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
+> +  meta = with lib; {
+> +    description = "A note-taking application focused on learning and productivity";
+> +    homepage = "https://remnote.com/";
+> +    license = licenses.unfree;
 
-https://github.com/NixOS/nixpkgs/pull/170566/commits/73eb3b9f2d8e4961a2f35b1cf257051370a86667
+Interesting; I had assumed `appimageTools` set the platforms. Anyway, both issues are fixed now.
