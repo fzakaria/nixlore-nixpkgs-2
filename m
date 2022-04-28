@@ -1,31 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] topgrade: prune inactive maintainers
-Date: Thu, 28 Apr 2022 09:15:49 +0000
-Message-ID: <170752.patch.bd29de6e0c3d@nixpkgs.nixlore.dev>
-In-Reply-To: <170752@nixpkgs.nixlore.dev>
-References: <170752@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnumake:_move_$out/include/gnumake.h_to_dev_out?= =?utf-8?q?put,_remove_default_in=E2=80=A6?=
+Date: Thu, 28 Apr 2022 09:16:22 +0000
+Message-ID: <170712.c1111959089@nixpkgs.nixlore.dev>
+In-Reply-To: <170712@nixpkgs.nixlore.dev>
+References: <170712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170752/commits/bd29de6e0c3d238b3904b751b09604f93f9c09d9
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170712#issuecomment-1111959089
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/topgrade/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Would be nice to have some more context – what triggered this change, why does make care about include directories in the first place, …
 
-diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
-index 3279150961c9..78e2dc219b73 100644
---- a/pkgs/tools/misc/topgrade/default.nix
-+++ b/pkgs/tools/misc/topgrade/default.nix
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Upgrade all the things";
-     homepage = "https://github.com/r-darwish/topgrade";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ Br1ght0ne hugoreeves SuperSandro2000 ];
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-     broken = stdenv.isDarwin;
-   };
- }
+1. https://github.com/mirror/make/blob/5690084634b507ad7427589a9525eca05d15eb4f/src/read.c#L111
+2. https://github.com/mirror/make/blob/5690084634b507ad7427589a9525eca05d15eb4f/src/read.c#L2934
+3. https://github.com/mirror/make/blob/5690084634b507ad7427589a9525eca05d15eb4f/src/main.c#L3250
+4. ???
