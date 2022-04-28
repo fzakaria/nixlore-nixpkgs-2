@@ -1,15 +1,15 @@
-From: "takeda" <takeda@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kalibrate-rtl: unstable-2013-12-14 -> unstable-2022-02-02
-Date: Thu, 28 Apr 2022 04:24:27 +0000
-Message-ID: <170703.c1111730025@nixpkgs.nixlore.dev>
-In-Reply-To: <170703@nixpkgs.nixlore.dev>
-References: <170703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: update ruby version
+Date: Thu, 28 Apr 2022 04:39:07 +0000
+Message-ID: <170644.c1111738592@nixpkgs.nixlore.dev>
+In-Reply-To: <170644@nixpkgs.nixlore.dev>
+References: <170644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170703#issuecomment-1111730025
-X-GitHub-Login: takeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170644#issuecomment-1111738592
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package actually builds `x86_64-linux` with sandboxing enabled and I can run the command successfully with `--help` option, but for some reason it `nixpkgs-review` fails. It looks though that the failure is on my computer as it tries to download source code, it complains it can't write it. So the above comment can be ignored.
+@ClearlyClaire @Gargron - does this warning affect how the instance works? Or you to strictly keep version of the syntax?
