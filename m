@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems/inspect.nix: replace isPowerPC with isPower32BigEndian
-Date: Thu, 28 Apr 2022 20:54:36 +0000
-Message-ID: <168113.c1112645754@nixpkgs.nixlore.dev>
-In-Reply-To: <168113@nixpkgs.nixlore.dev>
-References: <168113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudflare-warp: init
+Date: Thu, 28 Apr 2022 23:14:06 +0000
+Message-ID: <168092.c1112737256@nixpkgs.nixlore.dev>
+In-Reply-To: <168092@nixpkgs.nixlore.dev>
+References: <168092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168113#issuecomment-1112645754
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168092#issuecomment-1112737256
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest push applies all of @sternenseemann's suggestions and squashes to a single commit.
-
-Thank you so much for the clarification!  Makes perfect sense now.
+Sorry for the late response, I was able to check the iptables and there were no changes. For the other one I wasn't able to check out.
