@@ -1,58 +1,41 @@
-From: "Max Niederman" <max@maxniederman.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remnote: init at 1.7.6
-Date: Thu, 28 Apr 2022 01:37:31 +0000
-Message-ID: <170711.patch.d6881554a47b@nixpkgs.nixlore.dev>
-In-Reply-To: <170711@nixpkgs.nixlore.dev>
-References: <170711@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gnumake:_move_$out/include/gnumake.h_to_dev_output,?= =?utf-8?q?_remove_default_in=E2=80=A6?=
+Date: Thu, 28 Apr 2022 01:45:36 +0000
+Message-ID: <170712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170711/commits/d6881554a47bfad42e35a0cd0c405da4e774c5f9
-X-GitHub-Login: max-niederman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170712
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/remnote/default.nix | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/applications/misc/remnote/default.nix
+…clude dir which pointed to $out/include
 
-diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
-new file mode 100644
-index 000000000000..d19d27153fa0
---- /dev/null
-+++ b/pkgs/applications/misc/remnote/default.nix
-@@ -0,0 +1,19 @@
-+{ lib, fetchurl, appimageTools }:
-+
-+appimageTools.wrapType2 rec {
-+  pname = "remnote";
-+  version = "1.7.6";
-+
-+  src = fetchurl {
-+    url = "https://download.remnote.io/RemNote-${version}.AppImage";
-+    sha256 = "sha256-yRUpLev/Fr3mOamkFgevArv2UoXgV4e6zlyv7FaQ4RM=";
-+  };
-+
-+  meta = with lib; {
-+    description = "A note-taking application focused on learning and productivity";
-+    homepage = "https://remnote.com/";
-+    maintainers = with maintainers; [ max-niederman ];
-+    license = licenses.unfree;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0e8a3c276c88..bdce9965f68e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28381,6 +28381,8 @@ with pkgs;
- 
-   rednotebook = python3Packages.callPackage ../applications/editors/rednotebook { };
- 
-+  remnote = callPackage ../applications/misc/remnote { };
-+
-   remotebox = callPackage ../applications/virtualization/remotebox { };
- 
-   restique = libsForQt5.callPackage ../applications/backup/restique { };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170712
+base-commit: 3868d8faa7e7a3f54240320aa98b7756f9723bdf
