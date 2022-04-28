@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsMusl.pkgsStatic.stdenv is broken
-Date: Thu, 28 Apr 2022 07:24:23 +0000
-Message-ID: <114510.c1111840920@nixpkgs.nixlore.dev>
-In-Reply-To: <114510@nixpkgs.nixlore.dev>
-References: <114510@nixpkgs.nixlore.dev>
+Subject: Re: pulseaudio: Cannot connect to system-wide pulseaudio after activating new NixOS system configuration
+Date: Thu, 28 Apr 2022 19:24:26 +0000
+Message-ID: <114399.c1112575167@nixpkgs.nixlore.dev>
+In-Reply-To: <114399@nixpkgs.nixlore.dev>
+References: <114399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114510#issuecomment-1111840920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114399#issuecomment-1112575167
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
