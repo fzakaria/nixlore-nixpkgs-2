@@ -1,69 +1,43 @@
-From: "Jacek Galowicz" <jacek@galowicz.de>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mkdocs-redirects: init at 1.0.4
-Date: Thu, 28 Apr 2022 10:26:45 +0000
-Message-ID: <170762.patch.9cfa883c76c0@nixpkgs.nixlore.dev>
-In-Reply-To: <170762@nixpkgs.nixlore.dev>
-References: <170762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orjail: Fix running apps with firejail support enabled
+Date: Thu, 28 Apr 2022 10:29:12 +0000
+Message-ID: <170763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170762/commits/9cfa883c76c0e5aaf076b2bc0807e78c7426db5c
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170763
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mkdocs-redirects/default.nix              | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/mkdocs-redirects/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/mkdocs-redirects/default.nix b/pkgs/development/python-modules/mkdocs-redirects/default.nix
-new file mode 100644
-index 000000000000..44d3ac83a67c
---- /dev/null
-+++ b/pkgs/development/python-modules/mkdocs-redirects/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, callPackage
-+, buildPythonApplication
-+, fetchFromGitHub
-+, mkdocs
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "mkdocs-redirects";
-+  version = "1.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "mkdocs";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-hdMfl8j+kZzePkSd/bBHKuVXAVA1sAt7DvPZj9x5i0c=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    mkdocs
-+  ];
-+
-+  pythonImportsCheck = [ "mkdocs" ];
-+
-+  meta = with lib; {
-+    description = "Open source plugin for Mkdocs page redirects";
-+    homepage = "https://github.com/mkdocs/mkdocs-redirects";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ tfc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e34ec05b6c6..400bc43a6104 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5218,6 +5218,7 @@ in {
-   mkdocs-material = callPackage ../development/python-modules/mkdocs-material { };
-   mkdocs-material-extensions = callPackage ../development/python-modules/mkdocs-material/mkdocs-material-extensions.nix { };
-   mkdocs-minify = callPackage ../development/python-modules/mkdocs-minify { };
-+  mkdocs-redirects = callPackage ../development/python-modules/mkdocs-redirects { };
- 
-   mkl-service = callPackage ../development/python-modules/mkl-service { };
- 
+This PR includes a patch which fixes running appps on Orjail with Firejail sandboxing support enabled.
+
+The issue is that the bash script doesn't resolve full binary paths on NixOS and struggles to use symlinks.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170763
+base-commit: 19f9d47e9bd8f4358238c07fe1d5f41e9b882ccb
