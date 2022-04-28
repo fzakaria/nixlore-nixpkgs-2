@@ -1,27 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geph: init at 4.5.0-beta.1
-Date: Thu, 28 Apr 2022 11:38:06 +0000
-Message-ID: <169326.rc860784766@nixpkgs.nixlore.dev>
-In-Reply-To: <169326.rc860503706@nixpkgs.nixlore.dev>
-References: <169326@nixpkgs.nixlore.dev> <169326.rc860503706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Pgadmin update 6.8, fix build breakage on master
+Date: Thu, 28 Apr 2022 11:56:32 +0000
+Message-ID: <169370.rc860801859@nixpkgs.nixlore.dev>
+In-Reply-To: <169370.rc854497346@nixpkgs.nixlore.dev>
+References: <169370@nixpkgs.nixlore.dev> <169370.rc854497346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169326#discussion_r860784766
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169370#discussion_r860801859
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/geph/cargo.patch b/pkgs/applications/networking/geph/cargo.patch
-> @@ -0,0 +1,26 @@
+> diff --git a/nixos/tests/pgadmin4.nix b/nixos/tests/pgadmin4.nix
+> @@ -5,62 +5,93 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
 > [...]
-> ++++ b/Cargo.toml
-> +@@ -108,3 +108,6 @@ opt-level=3
-> + debug=0
-> + lto=true
-> + 
-> ++[patch.crates-io.conv]
-> ++git = 'https://github.com/DanielKeep/rust-conv.git'
-> ++rev = '9b7e41a5e1c0508ed58cf41066744d706bba10ed'
+>    {
+>      name = "pgadmin4";
+>      meta.maintainers = with lib.maintainers; [ gador ];
+>  
+>      nodes.machine = { pkgs, ... }: {
+>        imports = [ ./common/x11.nix ];
+> +      # needed because pgadmin 6.8 will fail, if those dependencies get updated
+> +      nixpkgs.overlays = [
 
-Maybe cargo build recreates the lockfile with correct dependency versions? In that case I would suspect this as a upstream issue worth reporting.
+If the overrideScope is required pgadmin should be not in pythonPackages and do them there. This will definitely bit rot over time and be forgotten when updating packages.
+It also makes the test flawed and not well written because if it gets out of sync (which will definitely happen eventually) we are not testing what we are shipping.
