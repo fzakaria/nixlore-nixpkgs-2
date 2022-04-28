@@ -1,26 +1,16 @@
-From: "lostnet" <lostnet@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/pam: Add u2f 'prompt' option
-Date: Thu, 28 Apr 2022 08:05:43 +0000
-Message-ID: <170260.rc860601849@nixpkgs.nixlore.dev>
-In-Reply-To: <170260.patch.6fce6f28f022@nixpkgs.nixlore.dev>
-References: <170260@nixpkgs.nixlore.dev> <170260.patch.6fce6f28f022@nixpkgs.nixlore.dev>
+Subject: Re: github-desktop: Cannot connect github account
+Date: Thu, 28 Apr 2022 08:07:56 +0000
+Message-ID: <170419.c1111877790@nixpkgs.nixlore.dev>
+In-Reply-To: <170419@nixpkgs.nixlore.dev>
+References: <170419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170260#discussion_r860601849
-X-GitHub-Login: lostnet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170419#issuecomment-1111877790
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -929,6 +929,22 @@ in
->          '';
->        };
-> 
-> +      prompt = mkOption {
-> +        default = null;
-> +        type = with types; nullOr str;
-> +        description = ''
-> +            Set individual prompt message for interactive mode. By setting this option, you can set a message to be shown shown by the <literal>interactive</literal> option. Note: Requires <literal>interactive</literal> to be set to <literal>true</literal>.
-
-I think there's an accidental repeat in the description: "shown shown" (also copied to cue-prompt's description.)
+It does have `x-scheme-handler` of `x-github-desktop-dev-auth` in `github-desktop.desktop` in version `2.9.12`.
+Also, upstream has many same issues. So maybe this is a upstream issues : (
