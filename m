@@ -1,15 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pleroma: `pleroma_ctl instance gen` fails due to missing COOKIE file
-Date: Thu, 28 Apr 2022 19:51:02 +0000
-Message-ID: <170805.c1112596146@nixpkgs.nixlore.dev>
-In-Reply-To: <170805@nixpkgs.nixlore.dev>
-References: <170805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.82.0 -> 7.83.0
+Date: Thu, 28 Apr 2022 19:53:26 +0000
+Message-ID: <170654.r956970509@nixpkgs.nixlore.dev>
+In-Reply-To: <170654@nixpkgs.nixlore.dev>
+References: <170654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170805#issuecomment-1112596146
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170654#pullrequestreview-956970509
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/issues/166229
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
