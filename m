@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive.combine results in non-reproducible derivation
-Date: Tue, 26 Apr 2022 13:40:50 +0000
-Message-ID: <102917.closed.1650980450@nixpkgs.nixlore.dev>
-In-Reply-To: <102917@nixpkgs.nixlore.dev>
-References: <102917@nixpkgs.nixlore.dev>
+Subject: Re: hardware.video.hidpi.enable = true breaks nixos-rebuild
+Date: Thu, 28 Apr 2022 06:24:25 +0000
+Message-ID: <102773.c1111794630@nixpkgs.nixlore.dev>
+In-Reply-To: <102773@nixpkgs.nixlore.dev>
+References: <102773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102917
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102773#issuecomment-1111794630
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
