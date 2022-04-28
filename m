@@ -1,33 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] s6-rc: 0.5.3.0 -> 0.5.3.1
-Date: Thu, 28 Apr 2022 08:25:00 +0000
-Message-ID: <170749.patch.614186ffa093@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] s6-linux-init: 1.0.7.0 -> 1.0.7.3
+Date: Thu, 28 Apr 2022 08:25:01 +0000
+Message-ID: <170749.patch.96e8b52a9da8@nixpkgs.nixlore.dev>
 In-Reply-To: <170749@nixpkgs.nixlore.dev>
 References: <170749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170749/commits/614186ffa09384115215d39a304e172c40c45f03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170749/commits/96e8b52a9da825bbbc27abefe44febc9e5f8fb4a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/s6-rc/default.nix | 4 ++--
+ pkgs/os-specific/linux/s6-linux-init/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/s6-rc/default.nix b/pkgs/tools/system/s6-rc/default.nix
-index 0144a605e408..5a1a4b0929cd 100644
---- a/pkgs/tools/system/s6-rc/default.nix
-+++ b/pkgs/tools/system/s6-rc/default.nix
+diff --git a/pkgs/os-specific/linux/s6-linux-init/default.nix b/pkgs/os-specific/linux/s6-linux-init/default.nix
+index ab9843d07f1f..199442b65daa 100644
+--- a/pkgs/os-specific/linux/s6-linux-init/default.nix
++++ b/pkgs/os-specific/linux/s6-linux-init/default.nix
 @@ -4,8 +4,8 @@ with skawarePackages;
  
  buildPackage {
-   pname = "s6-rc";
--  version = "0.5.3.0";
--  sha256 = "09rznjlz988fk9pff6mxc3dknwh2mibbawr9g62gcscmscmiv8wk";
-+  version = "0.5.3.1";
-+  sha256 = "sha256-BYxu25KLvihOyUtc1xObrPNEcszF/5YDo65qGNU7PBI=";
+   pname = "s6-linux-init";
+-  version = "1.0.7.0";
+-  sha256 = "16bzijmzxi91ycayhpn398yjgag3c5pnlghs6sqdmzlf2fiirif5";
++  version = "1.0.7.3";
++  sha256 = "sha256-yQblfr/jANwXz7+5wlSvWZaHYt/RYr/gZLTOK9aVp3Y=";
  
-   description = "A service manager for s6-based systems";
-   platforms = lib.platforms.unix;
+   description = "A set of minimalistic tools used to create a s6-based init system, including a /sbin/init binary, on a Linux kernel";
+   platforms = lib.platforms.linux;
