@@ -1,15 +1,208 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] philter: remove
-Date: Thu, 28 Apr 2022 06:19:13 +0000
-Message-ID: <170424.merged.1651126753@nixpkgs.nixlore.dev>
-In-Reply-To: <170424@nixpkgs.nixlore.dev>
-References: <170424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python39Packages.nest-asyncio: 1.5.4 -> 1.5.5
+Date: Thu, 28 Apr 2022 06:20:20 +0000
+Message-ID: <170517.c1111791922@nixpkgs.nixlore.dev>
+In-Reply-To: <170517@nixpkgs.nixlore.dev>
+References: <170517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170424
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170517#issuecomment-1111791922
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 308ceb85bbd0e50d43a0a5ee56299033097afb5a.
+Result of `nixpkgs-review pr 170517` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages marked as broken and skipped:
+
+- python310Packages.napari
+- python310Packages.optuna
+- python310Packages.skein
+- python39Packages.optuna
+- python39Packages.skein
+
+  21 packages failed to build:
+
+- napari (python39Packages.napari)
+- python310Packages.atomman
+- python310Packages.augmax
+- python310Packages.einops
+- python310Packages.pydeck
+- python310Packages.spyder-kernels
+- python39Packages.atomman
+- python39Packages.augmax
+- python39Packages.einops
+- python39Packages.elegy
+- python39Packages.napari-console
+- python39Packages.phik
+- python39Packages.pydeck
+- python39Packages.robotframework-tools
+- python39Packages.spyder-kernels
+- python39Packages.stytra
+- python39Packages.treex
+- sage
+- sageWithDoc
+- streamlit
+- wolfram-notebook
+
+  158 packages built:
+
+- coconut (python39Packages.coconut)
+- ihaskell
+- inkcut
+- inkscape-extensions.inkcut
+- jupyter
+- opsdroid
+- python310Packages.Nikola
+- python310Packages.Pweave
+- python310Packages.ansible-kernel
+- python310Packages.bash_kernel
+- python310Packages.batchspawner
+- python310Packages.cassandra-driver
+- python310Packages.chainer
+- python310Packages.coconut
+- python310Packages.cufflinks
+- python310Packages.dockerspawner
+- python310Packages.folium
+- python310Packages.gremlinpython
+- python310Packages.ilua
+- python310Packages.ipydatawidgets
+- python310Packages.ipykernel
+- python310Packages.ipympl
+- python310Packages.ipyparallel
+- python310Packages.ipyvue
+- python310Packages.ipyvuetify
+- python310Packages.ipywidgets
+- python310Packages.jupyter
+- python310Packages.jupyter-c-kernel
+- python310Packages.jupyter-client
+- python310Packages.jupyter-lsp
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyter-sphinx
+- python310Packages.jupyter_console
+- python310Packages.jupyter_server
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab_launcher
+- python310Packages.jupyterlab_server
+- python310Packages.jupytext
+- python310Packages.kmapper
+- python310Packages.lightparam
+- python310Packages.livelossplot
+- python310Packages.metakernel
+- python310Packages.napari-console
+- python310Packages.nbclassic
+- python310Packages.nbclient
+- python310Packages.nbconflux
+- python310Packages.nbconvert
+- python310Packages.nbdime
+- python310Packages.nbsmoke
+- python310Packages.nbsphinx
+- python310Packages.nbval
+- python310Packages.nest-asyncio
+- python310Packages.nix-kernel
+- python310Packages.notebook
+- python310Packages.notedown
+- python310Packages.oauthenticator
+- python310Packages.onnx
+- python310Packages.osmnx
+- python310Packages.papermill
+- python310Packages.potentials
+- python310Packages.pytorch-pfn-extras
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-terra
+- python310Packages.qtconsole
+- python310Packages.skytemple-ssb-debugger
+- python310Packages.vega
+- python310Packages.widgetsnbextension
+- python39Packages.Nikola
+- python39Packages.Pweave
+- python39Packages.ansible-kernel
+- python39Packages.bash_kernel
+- python39Packages.batchspawner
+- python39Packages.cassandra-driver
+- python39Packages.chainer
+- python39Packages.cufflinks
+- python39Packages.datashader
+- python39Packages.dockerspawner
+- python39Packages.ffcv
+- python39Packages.folium
+- python39Packages.gremlinpython
+- python39Packages.ilua
+- python39Packages.ipydatawidgets
+- python39Packages.ipykernel
+- python39Packages.ipympl
+- python39Packages.ipyparallel
+- python39Packages.ipyvue
+- python39Packages.ipyvuetify
+- python39Packages.ipywidgets
+- python39Packages.jupyter
+- python39Packages.jupyter-c-kernel
+- python39Packages.jupyter-client
+- python39Packages.jupyter-lsp
+- python39Packages.jupyter-server-mathjax
+- python39Packages.jupyter-sphinx
+- python39Packages.jupyter_console
+- python39Packages.jupyter_server
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab-git
+- python39Packages.jupyterlab-lsp
+- python39Packages.jupyterlab_launcher
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.kmapper
+- python39Packages.lightparam
+- python39Packages.livelossplot
+- python39Packages.metakernel
+- python39Packages.modeled
+- python39Packages.moretools
+- python39Packages.nbclassic
+- python39Packages.nbclient
+- python39Packages.nbconflux
+- python39Packages.nbconvert
+- python39Packages.nbdime
+- python39Packages.nbsmoke
+- python39Packages.nbsphinx
+- python39Packages.nbval
+- python39Packages.nest-asyncio
+- python39Packages.nix-kernel
+- python39Packages.notebook
+- python39Packages.notedown
+- python39Packages.oauthenticator
+- python39Packages.onnx
+- python39Packages.osmnx
+- python39Packages.papermill
+- python39Packages.potentials
+- python39Packages.pygmo
+- python39Packages.pytorch-pfn-extras
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-finance
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-machine-learning
+- python39Packages.qiskit-nature
+- python39Packages.qiskit-optimization
+- python39Packages.qiskit-terra
+- python39Packages.qtconsole
+- python39Packages.scikit-tda
+- python39Packages.skytemple-ssb-debugger
+- python39Packages.vega
+- python39Packages.widgetsnbextension
+- python39Packages.zetup
+- skytemple
