@@ -1,31 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lostnet" <lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whoogle-search: create new package
-Date: Wed, 27 Apr 2022 14:19:25 +0000
-Message-ID: <167249.rc859859200@nixpkgs.nixlore.dev>
-In-Reply-To: <167249.patch.1a6070c96849@nixpkgs.nixlore.dev>
-References: <167249@nixpkgs.nixlore.dev> <167249.patch.1a6070c96849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security/pam: added `origin` option to pamu2f
+Date: Thu, 28 Apr 2022 08:40:47 +0000
+Message-ID: <167514.rc860634592@nixpkgs.nixlore.dev>
+In-Reply-To: <167514.patch.327d99c0cace@nixpkgs.nixlore.dev>
+References: <167514@nixpkgs.nixlore.dev> <167514.patch.327d99c0cace@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#discussion_r859859200
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167514#discussion_r860634592
+X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/whoogle-search/default.nix b/pkgs/applications/networking/whoogle-search/default.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -878,6 +878,24 @@ in
 > [...]
-> +    hash = "sha256-jn5Plm0yps3yww9Uj3Z77HejuAEMhw1/MqJpCcn7Vv8=";
-> +  };
-> +
-> +  postPatch = ''
-> +    # Remove the version pinning
-> +    sed -i 's/[><=]=[0-9.]*//' requirements.txt
-> +
-> +    # Remove dev packages and packages installed by dependencies
+> 
+> +      origin = mkOption {
+> +        default = null;
+> +        type = with types; nullOr str;
+> +        description = ''
+> +            By default <literal>pam-u2f</literal> module sets the origin
+> +            to <literal>pam://$HOSTNAME</literal>.
+> +            Setting origin to an host independet value will allow you to
 
-```suggestion
-    # Remove dev packages
-```
-
-We shouldn't rely on that and they cause no harm. Only dev things should be removed.
+typo s/independet/independent
