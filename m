@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libraw: switch the default back to 0.20
-Date: Thu, 28 Apr 2022 09:50:24 +0000
-Message-ID: <170108.rc860699160@nixpkgs.nixlore.dev>
+Date: Thu, 28 Apr 2022 10:00:59 +0000
+Message-ID: <170108.rc860708604@nixpkgs.nixlore.dev>
 In-Reply-To: <170108.rc859744340@nixpkgs.nixlore.dev>
 References: <170108@nixpkgs.nixlore.dev> <170108.rc859744340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170108#discussion_r860699160
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170108#discussion_r860708604
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "unstable-2021-12-03";
 > +  version = "0.20.2.p2";
 
-Normally this is not done because we don't need to rely on package managers parsing version ranges. Also it is very unlikely that this gets updated when the patch count changes and it introduces new versions to repology which don't really exist.
+I don't really care in this case.  What we package is not 0.20.2 anymore, but it's still pretty close.  Version parsing might be useful for vulnerability scanners, but most likely not in this case.
