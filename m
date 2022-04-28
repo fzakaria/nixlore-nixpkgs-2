@@ -1,21 +1,21 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nuclear: Remove Package
-Date: Thu, 28 Apr 2022 16:55:21 +0000
-Message-ID: <170283.c1112441428@nixpkgs.nixlore.dev>
-In-Reply-To: <170283@nixpkgs.nixlore.dev>
-References: <170283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] squashfsTools: enable strictDeps
+Date: Thu, 28 Apr 2022 17:34:14 +0000
+Message-ID: <170433.r956822128@nixpkgs.nixlore.dev>
+In-Reply-To: <170433@nixpkgs.nixlore.dev>
+References: <170433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170283#issuecomment-1112441428
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170433#pullrequestreview-956822128
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe the ease of contributing packages to Nixpkgs is one of its greatest strengths. However, it creates fertile ground to bring issues like this to the forefront by making the situation possible.
+Approved.
 
-Sorry if I'm stepping outside of my lane by commenting here, but doesn't this sort of offer a tidy solution to this problem?
+udocker is already broken on hydra: https://hydra.nixos.org/build/174134721
 
-Namely: if it's so easy for users to package things for inclusion within nixpkgs **and** layer their own packages on top of nixpkgs snapshots, then is it really so unreasonable to err on the side of removing software which is contentious within the community (according to the agreed-upon Code of Conduct that contributors would be held to, themselves)?
+Dependencies look quite safe for cross, don't know of any regressions if strictDeps are set for these.
 
-Anyone who is inconvenienced by this would be able to trivially include such a package by writing a derivation of their own.
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
