@@ -1,41 +1,84 @@
-From: "pborzenkov" <pborzenkov@users.noreply.github.com>
+From: "Pavel Borzenkov" <pavel@borzenkov.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.advocate: init at 1.0.0
-Date: Thu, 28 Apr 2022 18:34:13 +0000
-Message-ID: <170802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.advocate: init at 1.0.0
+Date: Thu, 28 Apr 2022 18:34:14 +0000
+Message-ID: <170802.patch.49764a9432a2@nixpkgs.nixlore.dev>
+In-Reply-To: <170802@nixpkgs.nixlore.dev>
+References: <170802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170802/commits/49764a9432a2728ca6c2cc44fba06f271cb4bfb0
 X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Init `python3Packages.advocate` at 1.0.0. This is a requirement to update `calibre-web` to 0.6.18
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170802
-base-commit: 7a10d6f2011a206d70ff15bb23608845dc1efd7d
+ .../python-modules/advocate/default.nix       | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/advocate/default.nix
+
+diff --git a/pkgs/development/python-modules/advocate/default.nix b/pkgs/development/python-modules/advocate/default.nix
+new file mode 100644
+index 000000000000..7462dfb86837
+--- /dev/null
++++ b/pkgs/development/python-modules/advocate/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, ndg-httpsclient
++, netifaces
++, pyasn1
++, pyopenssl
++, requests
++, six
++, urllib3
++}:
++
++buildPythonPackage rec {
++  pname = "advocate";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "JordanMilne";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-opObkjkad+yrLE2b7DULHjGuNeVhu4fEmSavgA39YPw=";
++  };
++
++  propagatedBuildInputs = [
++    ndg-httpsclient
++    netifaces
++    pyasn1
++    pyopenssl
++    requests
++    six
++    urllib3
++  ];
++
++  # The tests do network requests, so disabled
++  doCheck = false;
++
++  pythonImportsCheck = [ "advocate" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/JordanMilne/Advocate";
++    description = "An SSRF-preventing wrapper around Python's requests library";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ pborzenkov ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d3afead09532..78bda819e332 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -203,6 +203,8 @@ in {
+ 
+   advantage-air = callPackage ../development/python-modules/advantage-air { };
+ 
++  advocate = callPackage ../development/python-modules/advocate { };
++
+   aemet-opendata = callPackage ../development/python-modules/aemet-opendata { };
+ 
+   aenum = callPackage ../development/python-modules/aenum { };
