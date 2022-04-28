@@ -1,27 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] setuptoolsDepsVersionHook: init
-Date: Thu, 28 Apr 2022 14:05:15 +0000
-Message-ID: <170346.rc860934046@nixpkgs.nixlore.dev>
-In-Reply-To: <170346.rc860214661@nixpkgs.nixlore.dev>
-References: <170346@nixpkgs.nixlore.dev> <170346.rc860214661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openalSoft: 1.21.1 -> 1.22.0
+Date: Thu, 28 Apr 2022 14:06:07 +0000
+Message-ID: <170535.rc860934961@nixpkgs.nixlore.dev>
+In-Reply-To: <170535.patch.8410b41acb4b@nixpkgs.nixlore.dev>
+References: <170535@nixpkgs.nixlore.dev> <170535.patch.8410b41acb4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170346#discussion_r860934046
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170535#discussion_r860934961
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/archivy/default.nix b/pkgs/applications/misc/archivy/default.nix
-> @@ -49,21 +49,9 @@ buildPythonApplication rec {
+> diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
+> @@ -1,40 +1,45 @@
 > [...]
-> -      --replace 'requests ==' 'requests >=' \
-> -      --replace 'validators ==' 'validators >=' \
-> -      --replace 'flask-login == ' 'flask-login >= ' \
-> -      --replace 'tinydb ==' 'tinydb >=' \
-> -      --replace 'Flask_WTF == 0.14.3' 'Flask_WTF' \
-> -      --replace 'Flask ==' 'Flask >='
-> -  '';
-> +  nativeBuildInputs = [ fixPythonDepsHook ];
+>      ++ lib.optional pulseSupport libpulseaudio
+>      ++ lib.optionals stdenv.isDarwin [ CoreServices AudioUnit AudioToolbox ];
+>  
+> -  NIX_LDFLAGS = toString (
+> -    lib.optional alsaSupport "-lasound"
+> -    ++ lib.optional pulseSupport "-lpulse");
+> +  cmakeFlags = [
+> +    # Enables building with DBus & PipeWire alongside ALSA & PulseAudio.
 
-This is generating some infinity recursion issues. It probably can be fixed, but I think it is fine for now for it to be imported only when people want.
+What it actually does is links the libraries instead of using dlopen (so you don't need to manually link every library wit NIX_LDFLAGS)
