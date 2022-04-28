@@ -1,15 +1,15 @@
-From: "redbaron" <redbaron@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boost: cross compile from x86_64-darwin to aarch64-darwin is broken
-Date: Wed, 27 Apr 2022 12:19:30 +0000
-Message-ID: <127345.c1110932044@nixpkgs.nixlore.dev>
-In-Reply-To: <127345@nixpkgs.nixlore.dev>
-References: <127345@nixpkgs.nixlore.dev>
+Subject: Re: sway: regular segfaults
+Date: Thu, 28 Apr 2022 07:24:15 +0000
+Message-ID: <127413.c1111840798@nixpkgs.nixlore.dev>
+In-Reply-To: <127413@nixpkgs.nixlore.dev>
+References: <127413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127345#issuecomment-1110932044
-X-GitHub-Login: redbaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127413#issuecomment-1111840798
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like b2 doesn't pass arch flag: https://github.com/bfgroup/b2/issues/136
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
