@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some cross-compiled armv7l programs can't get stdout and stderr, causing segfaults
+Subject: Re: unityhub: blank login screen makes it impossible to access editor
 Date: Thu, 28 Apr 2022 19:24:15 +0000
-Message-ID: <143791.c1112574973@nixpkgs.nixlore.dev>
-In-Reply-To: <143791@nixpkgs.nixlore.dev>
-References: <143791@nixpkgs.nixlore.dev>
+Message-ID: <143823.c1112574982@nixpkgs.nixlore.dev>
+In-Reply-To: <143823@nixpkgs.nixlore.dev>
+References: <143823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143791#issuecomment-1112574973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143823#issuecomment-1112574982
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
