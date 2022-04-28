@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] invidious: unstable-2022-03-16 -> unstable-2022-05-04
-Date: Wed, 27 Apr 2022 17:36:16 +0000
-Message-ID: <167195.c1111295921@nixpkgs.nixlore.dev>
-In-Reply-To: <167195@nixpkgs.nixlore.dev>
-References: <167195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pfstools: fix build of pfsglview with newer cmake
+Date: Thu, 28 Apr 2022 03:45:43 +0000
+Message-ID: <167238.c1111711840@nixpkgs.nixlore.dev>
+In-Reply-To: <167238@nixpkgs.nixlore.dev>
+References: <167238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167195#issuecomment-1111295921
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167238#issuecomment-1111711840
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, so it's that lsquic wants a specific version, but some patches from boringssl master are required to fix it for GCC 11. I think the comments for these patches could be improved a bit to explain this.
+Turns out somebody else filed [an upstream bug][1] for this in January. (I missed this initially.) The patch there is a bit different, and I don’t understand CMake nearly well enough to tell what the functional difference is.
+
+[1]: https://sourceforge.net/p/pfstools/bugs/53/
