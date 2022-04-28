@@ -1,32 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Pgadmin update 6.8, fix build breakage on master
-Date: Thu, 28 Apr 2022 15:02:47 +0000
-Message-ID: <169370.rc861001873@nixpkgs.nixlore.dev>
-In-Reply-To: <169370.rc854497346@nixpkgs.nixlore.dev>
-References: <169370@nixpkgs.nixlore.dev> <169370.rc854497346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: init at 9.9.0
+Date: Thu, 28 Apr 2022 15:05:32 +0000
+Message-ID: <169447.rc861004802@nixpkgs.nixlore.dev>
+In-Reply-To: <169447.rc860109116@nixpkgs.nixlore.dev>
+References: <169447@nixpkgs.nixlore.dev> <169447.rc860109116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169370#discussion_r861001873
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#discussion_r861004802
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/pgadmin4.nix b/nixos/tests/pgadmin4.nix
-> @@ -5,62 +5,93 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+> diff --git a/pkgs/tools/archivers/peazip/default.nix b/pkgs/tools/archivers/peazip/default.nix
+> @@ -0,0 +1,95 @@
 > [...]
->    {
->      name = "pgadmin4";
->      meta.maintainers = with lib.maintainers; [ gador ];
->  
->      nodes.machine = { pkgs, ... }: {
->        imports = [ ./common/x11.nix ];
-> +      # needed because pgadmin 6.8 will fail, if those dependencies get updated
-> +      nixpkgs.overlays = [
+> +
+> +    # Binaries
+> +    install -Dm755 peazip $out/bin/peazip
+> +    install -Dm755 pea $out/bin/pea
+> +
+> +    ## Symlink the available compression algorithm programs.
+> +    mkdir -p $out/bin/res/bin/7z
+> +    ln -s ${_7zz}/bin/7zz $out/bin/res/bin/7z/7z
 
-Ok, I think I did that. 
-
-The testcall to standalone is left as it is. The imported pgadmin package there is the one with the built-in python overrides.
-The testcall to package is changed to pass the python environment. 
-
-This way we only have to change it in one place.
+The problem is that peazip is looking for the executables in exactly those directory relative to it. I haven't found any paths in the source code pointing to the files either and I'm not familiar enough with pascal to know how to change it. Can we put that folder somewhere else and then symlink it to `$out/bin/res`?
