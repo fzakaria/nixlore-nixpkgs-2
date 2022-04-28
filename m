@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfs: reduce closure size
-Date: Thu, 28 Apr 2022 19:12:57 +0000
-Message-ID: <170460.rc861233324@nixpkgs.nixlore.dev>
+Date: Thu, 28 Apr 2022 19:19:27 +0000
+Message-ID: <170460.rc861238165@nixpkgs.nixlore.dev>
 In-Reply-To: <170460.rc859713666@nixpkgs.nixlore.dev>
 References: <170460@nixpkgs.nixlore.dev> <170460.rc859713666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#discussion_r861233324
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#discussion_r861238165
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "${samba}/bin/net"
 > +        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "/run/current-system/sw/bin/net"
 
-I'm for the current variant :)
+I would prefer `/usr/bin/env net` but that's unfortunately not possible because arguments to `execv` cannot have spaces.
