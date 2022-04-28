@@ -1,54 +1,15 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-{web,desktop}: 1.10.10 -> 1.10.11
-Date: Thu, 28 Apr 2022 00:03:20 +0000
-Message-ID: <170701.patch.b57cd37794da@nixpkgs.nixlore.dev>
-In-Reply-To: <170701@nixpkgs.nixlore.dev>
-References: <170701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastobooper: init at 1.0.0
+Date: Thu, 28 Apr 2022 00:06:59 +0000
+Message-ID: <170634.c1111593670@nixpkgs.nixlore.dev>
+In-Reply-To: <170634@nixpkgs.nixlore.dev>
+References: <170634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170701/commits/b57cd37794da4e2256ad381ed417f58ce122d9f2
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170634#issuecomment-1111593670
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/element/element-desktop-package.json | 3 ++-
- .../networking/instant-messengers/element/pin.json          | 6 +++---
- 2 files changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-index 960336d50a53..a244a2ab2a70 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "element-desktop",
-   "productName": "Element",
-   "main": "lib/electron-main.js",
--  "version": "1.10.10",
-+  "version": "1.10.11",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "Element",
-   "repository": {
-@@ -89,6 +89,7 @@
-   },
-   "build": {
-     "appId": "im.riot.app",
-+    "asarUnpack": "**/*.node",
-     "files": [
-       "package.json",
-       {
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
-index 1b42ed12f341..70b5f7f65efa 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.json
-@@ -1,6 +1,6 @@
- {
--  "version": "1.10.10",
--  "desktopSrcHash": "Atgcu+K28pScYokS/lTu+/mMeEC+1yTcn3Akq+KZJNY=",
-+  "version": "1.10.11",
-+  "desktopSrcHash": "n74KFmHI6ZQWBEJCR55VZHS//myh2RePcJRVOmZ6XHo=",
-   "desktopYarnHash": "0jm0i1yyfkg1ll11pb3qif1vdxx6rp0yl9kd8jg9nhsg2jzw66pr",
--  "webHash": "1xp0rhw3k2znwvqqikhd771l2n6xyx8npcz87m9d4cisl82lpnr0"
-+  "webHash": "02m64bhg1ls4a5igmizkkxnqfmbfhs0xy24ycr75vxmn0zmwa3yd"
- }
+Womp womp wommmmp..
