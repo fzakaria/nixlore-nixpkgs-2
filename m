@@ -1,19 +1,21 @@
-From: "Raagh" <Raagh@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Thu, 28 Apr 2022 16:18:47 +0000
-Message-ID: <161788.c1112403685@nixpkgs.nixlore.dev>
+Date: Thu, 28 Apr 2022 16:32:09 +0000
+Message-ID: <161788.c1112416964@nixpkgs.nixlore.dev>
 In-Reply-To: <161788@nixpkgs.nixlore.dev>
 References: <161788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1112403685
-X-GitHub-Login: Raagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1112416964
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Definitely the right place! All of the selections by default will have some way of editing the configuration files. Even if I removed vim in general I'd make sure to add it to the No Desktop selection. But I think for now the best choice is to leave vim in all of the options. Do you think we should leave in wget, even if just for the No Desktop option?
+>If you remove vim, will it be another way of editing this file?
 
-That is good to hear, thanks.  Personally, I don't need wget on the first boot and as long as I have a way to edit the configuration files then I can add it myself (it is the first thing I would add to my package list though so it wouldn't hurt me to have it already)
+There is `nano` and i think it's a better choice for people who don't know which editor to choose. Everyone else will install their favorite editor which might be `vim`, but i don't think we have to install it by default. I'm fine with `vim` being there commented out as it's a popular choice.
 
-Thanks for all the work you have been doing, I was eager to try nix for quite a long time but got scared of the process a few times. Since I found your images I had a lot of fun installing them and setting up my environment.
+>but leave firefox so that users can browse the web
+
+we have to leave it until all desktop options have a browser installed by default. i think we can do that later/when time permits. not critical for release
