@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Thu, 28 Apr 2022 12:56:10 +0000
-Message-ID: <165484.rc860855619@nixpkgs.nixlore.dev>
+Date: Thu, 28 Apr 2022 13:48:27 +0000
+Message-ID: <165484.rc860914928@nixpkgs.nixlore.dev>
 In-Reply-To: <165484.rc836360848@nixpkgs.nixlore.dev>
 References: <165484@nixpkgs.nixlore.dev> <165484.rc836360848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r860855619
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r860914928
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Code generation framework for automated finite difference computation";
 > +    license = licenses.mit;
 
-You forgot to push the change
+Omg what a blunder, fixed now.
