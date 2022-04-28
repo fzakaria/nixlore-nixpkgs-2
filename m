@@ -1,204 +1,77 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ilpianista" <ilpianista@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: fix build on darwin
-Date: Thu, 28 Apr 2022 12:05:48 +0000
-Message-ID: <170702.c1112122122@nixpkgs.nixlore.dev>
-In-Reply-To: <170702@nixpkgs.nixlore.dev>
-References: <170702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 3llo: 0.3.0 -> 1.3.1
+Date: Thu, 28 Apr 2022 12:09:32 +0000
+Message-ID: <170771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170702#issuecomment-1112122122
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170771
+X-GitHub-Login: ilpianista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170702` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  125 packages marked as broken and skipped:
+```
+v1.3.1
 
-- abuse
-- almanah
-- aravis
-- arcan.arcan
-- arcan.xarcan
-- augustus
-- bada-bib
-- balsa
-- banking
-- blockattack
-- brutalmaze
-- cambalache
-- cdogs-sdl
-- chromium-bsu
-- contrast
-- cozy
-- dosbox-staging
-- enigma
-- font-manager
-- freedroid
-- frescobaldi
-- gnome-obfuscate
-- gnome-podcasts
-- gnome-recipes
-- gnome-text-editor
-- gnome.eog
-- gnome.ghex
-- gnome.nautilus-python
-- gnucash
-- gnvim
-- gnvim-unwrapped
-- gssdp-tools
-- gst_all_1.gst-editing-services
-- gst_all_1.gst-plugins-bad
-- gst_all_1.gst-rtsp-server
-- gtk4
-- gtkd
-- gtkmm4
-- gtksourceview5
-- ibus-engines.libthai
-- icon-library
-- jpsxdec
-- julius
-- kaffeine
-- libgnome-games-support_2_0
-- luakit
-- mate.atril
-- mate.mate-user-guide
-- metadata-cleaner
-- mopidy-iris
-- mopidy-jellyfin
-- mopidy-local
-- mopidy-mopify
-- mopidy-mpd
-- mopidy-mpris
-- mopidy-muse
-- mopidy-musicbox-webclient
-- mopidy-podcast
-- mopidy-scrobbler
-- mopidy-somafm
-- mopidy-soundcloud
-- mopidy-spotify-tunigo
-- mopidy-subidy
-- mopidy-tunein
-- mopidy-youtube
-- mopidy-ytmusic
-- mousai
-- netease-cloud-music-gtk
-- newsflash
-- nheko
-- nyxt
-- onboard
-- pdfpc
-- picard
-- pithos
-- pokerth
-- pokerth-server
-- pragha
-- pulseaudioFull
-- python310Packages.kivy
-- python310Packages.pyautogui
-- python310Packages.python-vlc
-- python310Packages.pytmx
-- python310Packages.rl-coach
-- python39Packages.kivy
-- python39Packages.pyautogui
-- python39Packages.python-vlc
-- python39Packages.pytmx
-- python39Packages.rl-coach
-- quodlibet
-- quodlibet-full
-- quodlibet-without-gst-plugins
-- quodlibet-xine
-- quodlibet-xine-full
-- qutebrowser
-- radiotray-ng
-- recapp
-- rednotebook
-- retroarchFull
-- rpiplay
-- run-scaled
-- sayonara
-- setzer
-- skytemple
-- surf
-- symbolic-preview
-- termplay
-- the-legend-of-edgar
-- toppler
-- torus-trooper
-- tumiki-fighters
-- uxplay
-- vengi-tools
-- vimix-gtk-themes
-- webkitgtk
-- webkitgtk_4_1
-- whitesur-gtk-theme
-- wike
-- wine64
-- wine64Packages.full
-- wine64Packages.stableFull
-- wine64Packages.stagingFull
-- wine64Packages.unstableFull
-- xmoto
-- yaxg
+    Require Ruby version 3
 
-  58 packages failed to build:
+v1.3.0
 
-- SDL2_mixer
-- SDL_mixer
-- _20kly
-- barrage
-- beneath-a-steel-sky
-- blobwars
-- broken-sword-25
-- cataclysm-dda
-- cataclysm-dda-git
-- crawlTiles
-- crispyDoom
-- drascula-the-vampire-strikes-back
-- dreamweb
-- ecwolf
-- eduke32
-- endgame-singularity
-- flare
-- flight-of-the-amazon-queen
-- fluidsynth
-- frozen-bubble
-- gargoyle
-- guile-sdl2
-- haskellPackages.SDL-mixer
-- hyperrogue
-- jumpnbump
-- lbreakouthd
-- liberal-crime-squad
-- libretro.scummvm
-- lpairs2
-- ltris
-- lure-of-the-temptress
-- mar1d
-- mpd
-- np2kai
-- onscripter-en
-- perl532Packages.SDL
-- perl534Packages.SDL
-- powermanga
-- pysolfc
-- python310Packages.pygame
-- python310Packages.pygame-gui
-- python310Packages.pygame_sdl2
-- python310Packages.pygetwindow
-- python310Packages.pyrect
-- python310Packages.pysdl2
-- python39Packages.pygame
-- python39Packages.pygame-gui
-- python39Packages.pygame_sdl2
-- python39Packages.pygetwindow
-- python39Packages.pyrect
-- python39Packages.pysdl2
-- rott
-- rott-shareware
-- scummvm
-- space-cadet-pinball
-- taisei
-- tecnoballz
-- wesnoth (wesnoth-dev)
+    Support Ruby version 3
+    Fix comment listing (#86)
+
+v1.2.0
+
+    Support running multiple commands with --init switch (#83)
+    Include current board name to status line (#77)
+    Introduce card add-label command (#74)
+    Support multiline card description (#72)
+
+v1.1.0
+
+    Introduce "list add" command.
+    Introduce "board add" command.
+    Introduce label related command.
+    Support exiting with Ctrl+D.
+
+v1.0.0
+
+    Support using shortcuts to access entities.
+    Introduce --config switch.
+    Introduce --init switch.
+    Introduce --configure switch.
+    Deprecate using environment variables for configuration.
+    Improve performance of several commands.
+    Support checklist related commands.
+    Support Ruby 2.5+.
+    Introduce card edit command.
+    Improve command auto completion.
+```
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170771
+base-commit: 6ff202cb7be0c92c81b4db0f4b7b8c8e969e8001
