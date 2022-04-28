@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config does not generate LUKS entry for btrfs on LVM on LUKS setting
-Date: Thu, 28 Apr 2022 06:24:35 +0000
-Message-ID: <136755.c1111794748@nixpkgs.nixlore.dev>
-In-Reply-To: <136755@nixpkgs.nixlore.dev>
-References: <136755@nixpkgs.nixlore.dev>
+Subject: Re: Megasync: autostart doesn't work
+Date: Thu, 28 Apr 2022 06:24:36 +0000
+Message-ID: <136778.c1111794758@nixpkgs.nixlore.dev>
+In-Reply-To: <136778@nixpkgs.nixlore.dev>
+References: <136778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136755#issuecomment-1111794748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136778#issuecomment-1111794758
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
