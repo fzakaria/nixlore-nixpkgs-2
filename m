@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "danth" <danth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.17.2-zen3 -> 5.17.5-zen1
-Date: Thu, 28 Apr 2022 15:52:01 +0000
-Message-ID: <170670.merged.1651161121@nixpkgs.nixlore.dev>
-In-Reply-To: <170670@nixpkgs.nixlore.dev>
-References: <170670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: remove grammar source
+Date: Thu, 28 Apr 2022 16:00:42 +0000
+Message-ID: <170683.c1112384103@nixpkgs.nixlore.dev>
+In-Reply-To: <170683@nixpkgs.nixlore.dev>
+References: <170683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170670
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170683#issuecomment-1112384103
+X-GitHub-Login: danth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cd6f99f9506e31044a320a8223b59a81323d940.
+Result of `nixpkgs-review pr 170683` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- helix
