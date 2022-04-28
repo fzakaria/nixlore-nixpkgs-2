@@ -1,15 +1,34 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "alarsyo" <alarsyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: init at 1.7.6
-Date: Thu, 28 Apr 2022 11:09:46 +0000
-Message-ID: <170711.r956250635@nixpkgs.nixlore.dev>
-In-Reply-To: <170711@nixpkgs.nixlore.dev>
-References: <170711@nixpkgs.nixlore.dev>
+Subject: paperless-ngx 1.7.0
+Date: Thu, 28 Apr 2022 11:21:57 +0000
+Message-ID: <170767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170711#pullrequestreview-956250635
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170767
+X-GitHub-Login: alarsyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: `paperless-ngx`
+
+current version: 1.6.0
+desired version: 1.7.0
+
+###### Notify maintainers
+
+maintainers: @lukegb @erikarvstedt
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170767
