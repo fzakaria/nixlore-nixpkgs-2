@@ -1,48 +1,22 @@
-From: "shirenn" <shirenn@crans.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postscreen typo correction - commit to be squash at merge
-Date: Fri, 29 Apr 2022 11:55:32 +0000
-Message-ID: <170899.patch.d9a1b45aa151@nixpkgs.nixlore.dev>
-In-Reply-To: <170899@nixpkgs.nixlore.dev>
-References: <170899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnuradio3_8.pkgs.osmosdr: reduce closure size in total by ~300MB
+Date: Fri, 29 Apr 2022 11:56:04 +0000
+Message-ID: <170811.rc861733765@nixpkgs.nixlore.dev>
+In-Reply-To: <170811.rc861573871@nixpkgs.nixlore.dev>
+References: <170811@nixpkgs.nixlore.dev> <170811.rc861573871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170899/commits/d9a1b45aa151f4fa852861c176b0165b73990e83
-X-GitHub-Login: shirenn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170811#discussion_r861733765
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/postfix.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/qwt/default.nix b/pkgs/development/libraries/qwt/default.nix
+> @@ -4,6 +4,8 @@ stdenv.mkDerivation rec {
+>    pname = "qwt";
+>    version = "6.2.0";
+>  
+> +  outputs = [ "out" "dev" ];
 
-diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index 05f4759b9a55..f49719b24119 100644
---- a/nixos/modules/services/mail/postfix.nix
-+++ b/nixos/modules/services/mail/postfix.nix
-@@ -937,14 +937,14 @@ in
-             mkKeyVal = opt: val: [ "-o" (opt + "=" + val) ];
-           in concatLists (mapAttrsToList mkKeyVal cfg.submissionOptions);
-         };
--      } // optionalAttrs useSmtp && !(cfg.enablePostscreen) {
-+      } // optionalAttrs (useSmtp && !cfg.enablePostscreen) {
-         smtp_inet = {
-           name = "smtp";
-           type = "inet";
-           private = false;
-           command = "smtpd";
-         };
--      } // optionalAttrs useSmtp && cfg.enablePostscreen {
-+      } // optionalAttrs (useSmtp && cfg.enablePostscreen) {
-         smtpd = {
-           type = "pass";
-         };
-@@ -952,7 +952,7 @@ in
-           name = "smtp";
-           type = "inet";
-           private = false;
--          command = "smtpd";
-+          command = "postscreen";
-           maxproc = 1;
-         };
-         tlsproxy = {
+Yes. Similar for uhd which before also drew in boost.dev which is about 140MB added runtime size.
