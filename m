@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.1088 -> 2.0.1098
-Date: Fri, 29 Apr 2022 06:14:15 +0000
-Message-ID: <170818.merged.1651212855@nixpkgs.nixlore.dev>
-In-Reply-To: <170818@nixpkgs.nixlore.dev>
-References: <170818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.lightwave2: 0.8.14 -> 0.8.15
+Date: Fri, 29 Apr 2022 06:14:59 +0000
+Message-ID: <170845.r957283237@nixpkgs.nixlore.dev>
+In-Reply-To: <170845@nixpkgs.nixlore.dev>
+References: <170845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170845#pullrequestreview-957283237
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e31775152295069c91a05cc11b999b6be1e0c80.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
