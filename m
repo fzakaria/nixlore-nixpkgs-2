@@ -1,15 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtpms: 0.9.3 -> 0.9.4
-Date: Fri, 29 Apr 2022 17:27:21 +0000
-Message-ID: <170451.c1113552949@nixpkgs.nixlore.dev>
-In-Reply-To: <170451@nixpkgs.nixlore.dev>
-References: <170451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatext: 1.162.5 -> 1.163.0
+Date: Fri, 29 Apr 2022 17:55:18 +0000
+Message-ID: <170546.merged.1651254918@nixpkgs.nixlore.dev>
+In-Reply-To: <170546@nixpkgs.nixlore.dev>
+References: <170546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170451#issuecomment-1113552949
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170546
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into master as 407fcc04092728191a11bd83e0c1ba1c9c2f9614.
