@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: 9.5.3 -> 9.5.5
-Date: Fri, 29 Apr 2022 19:44:34 +0000
-Message-ID: <170914.merged.1651261474@nixpkgs.nixlore.dev>
-In-Reply-To: <170914@nixpkgs.nixlore.dev>
-References: <170914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python39Packages.fontmake: init at 3.3.0
+Date: Fri, 29 Apr 2022 19:52:55 +0000
+Message-ID: <170618.rc862102478@nixpkgs.nixlore.dev>
+In-Reply-To: <170618.patch.1eaa0f5a7bb4@nixpkgs.nixlore.dev>
+References: <170618@nixpkgs.nixlore.dev> <170618.patch.1eaa0f5a7bb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170618#discussion_r862102478
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7caefa4c0d0672108db1514fa693802930ef6b4.
+> diff --git a/pkgs/development/python-modules/skia-pathops/default.nix b/pkgs/development/python-modules/skia-pathops/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  src = fetchPypi{
+> +    pname = "skia_pathops";
+> +    inherit version format;
+> +    dist = "cp39";
+> +    python = "cp39";
+> +    abi = "cp39";
+> +    platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
+
+This is not very cross platform friendly but since we want to replace it anyway, we don't need to fix that.
