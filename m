@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [denydeps] Add `nativeBuildInputs` to `disallowedRequisites` or `disallowedReferences` by default
-Date: Fri, 29 Apr 2022 07:24:37 +0000
-Message-ID: <132637.c1112949941@nixpkgs.nixlore.dev>
-In-Reply-To: <132637@nixpkgs.nixlore.dev>
-References: <132637@nixpkgs.nixlore.dev>
+Subject: Re: gcj is broken
+Date: Fri, 29 Apr 2022 07:24:38 +0000
+Message-ID: <132607.c1112949948@nixpkgs.nixlore.dev>
+In-Reply-To: <132607@nixpkgs.nixlore.dev>
+References: <132607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132637#issuecomment-1112949941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132607#issuecomment-1112949948
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
