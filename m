@@ -1,17 +1,27 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] *: riscv fixes/changes
-Date: Fri, 29 Apr 2022 23:53:28 +0000
-Message-ID: <168826.c1113866154@nixpkgs.nixlore.dev>
+Date: Fri, 29 Apr 2022 23:58:15 +0000
+Message-ID: <168826.rc862261884@nixpkgs.nixlore.dev>
 In-Reply-To: <168826@nixpkgs.nixlore.dev>
 References: <168826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#issuecomment-1113866154
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#discussion_r862261884
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> u-boot and opensbi is broken by binutils 2.38, you can find the additional patches requires at https://github.com/NickCao/nixos-riscv. Additionally, there is prebuilt binary at https://hydra.nichi.co/build/1321930 that can be directly flashed.
+> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+> @@ -496,6 +496,23 @@ in {
+> [...]
+> +      repo = "u-boot-starfive";
+> +      rev = "ac75aa54020412a83b61dad46c5ea15e7f9f525c";
+> +      sha256 = "1idh5k1479znp24rrfa0ikgk6iv5h80zscqhi6yv5ah4czia3ip3";
+> +    };
+> +
+> +    # Not sure how to work around this... Seems to be a binutils-related issue?
+> +    NIX_CFLAGS_COMPILE = "-march=rv64gc_zicsr_zifencei";
+> +    defconfig = "starfive_jh7100_starlight_smode_defconfig";
 
-Oh so it was binutils after all. There's a temporary workaround using ``NIX_CFLAGS_COMPILE = "-march=rv64gc_zicsr_zifencei";`` in u-boot's default.nix in the meantime.
+This should be starfive_jh7100_visionfive_smode_defconfig
