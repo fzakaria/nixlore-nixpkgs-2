@@ -1,15 +1,17 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus-broker: use config files in /etc/dbus-1/
-Date: Fri, 29 Apr 2022 10:23:49 +0000
-Message-ID: <170888.c1113149079@nixpkgs.nixlore.dev>
-In-Reply-To: <170888@nixpkgs.nixlore.dev>
-References: <170888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: mark major version 12 through 16 as EOL
+Date: Fri, 29 Apr 2022 10:24:32 +0000
+Message-ID: <170827.c1113149598@nixpkgs.nixlore.dev>
+In-Reply-To: <170827@nixpkgs.nixlore.dev>
+References: <170827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170888#issuecomment-1113149079
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170827#issuecomment-1113149598
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do I need to add an explicit dependency on the `dbus` package (it's currently in buildInputs), since that where the /etc/dbus-1/ files come from?
+> Versions below 1.17 use Java 8 - why aren't they removed?
+
+see https://endoflife.date/java, 8 still has security support, because it's an LTS release
