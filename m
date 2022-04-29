@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.garminconnect: 0.1.44 -> 0.1.45
-Date: Fri, 29 Apr 2022 16:48:10 +0000
-Message-ID: <170921.merged.1651250890@nixpkgs.nixlore.dev>
-In-Reply-To: <170921@nixpkgs.nixlore.dev>
-References: <170921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cyrus: init at 3.4.3
+Date: Fri, 29 Apr 2022 16:50:54 +0000
+Message-ID: <170919.r958000864@nixpkgs.nixlore.dev>
+In-Reply-To: <170919@nixpkgs.nixlore.dev>
+References: <170919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170921
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170919#pullrequestreview-958000864
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 794cf4b03060e763347f9cd8822f1b8fbefab3f9.
+Approved.
+
+I've never used cyrus so I can't really tell if it works but I am glad it's available in nixpkgs. I am interested in the jmap support mostly
+
+Reviewed-by: teto <teto@users.noreply.github.com>
