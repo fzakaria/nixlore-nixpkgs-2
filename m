@@ -1,39 +1,40 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gusb: 0.3.7 -> 0.3.10
-Date: Fri, 29 Apr 2022 17:56:49 +0000
-Message-ID: <170928.patch.370aa8488b69@nixpkgs.nixlore.dev>
-In-Reply-To: <170928@nixpkgs.nixlore.dev>
-References: <170928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.azure-cosmos: 3.2.0 -> 4.2.0
+Date: Fri, 29 Apr 2022 17:58:58 +0000
+Message-ID: <170929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170928/commits/370aa8488b6942cdbb342ed76ad154d8e9469d31
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170929
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/hughsie/libgusb/blob/0.3.10/NEWS#L1-L26
----
- pkgs/development/libraries/gusb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+Update to latest upstream release 4.2.0
 
-diff --git a/pkgs/development/libraries/gusb/default.nix b/pkgs/development/libraries/gusb/default.nix
-index 449a7a17623b..e3dac6c4ec70 100644
---- a/pkgs/development/libraries/gusb/default.nix
-+++ b/pkgs/development/libraries/gusb/default.nix
-@@ -10,13 +10,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "gusb";
--  version = "0.3.7";
-+  version = "0.3.10";
- 
-   outputs = [ "bin" "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "https://people.freedesktop.org/~hughsient/releases/libgusb-${version}.tar.xz";
--    sha256 = "sha256-2l8l1oc2ImibM1FIbL4CjvwlRAP2Rt2BIl3+hULYxn0=";
-+    sha256 = "sha256-DrC5qw+LugxZYxyAnDe2Fu806zyOAAsLm3HPEeSTG9w=";
-   };
- 
-   patches = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170929
+base-commit: 7dc988a1fec162b36a6bd81d0fc239694def602b
