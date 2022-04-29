@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Alternative lisp modules
-Date: Fri, 29 Apr 2022 12:10:54 +0000
-Message-ID: <170149.merged.1651234254@nixpkgs.nixlore.dev>
-In-Reply-To: <170149@nixpkgs.nixlore.dev>
-References: <170149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pykickstart: init at 3.34
+Date: Fri, 29 Apr 2022 12:53:57 +0000
+Message-ID: <170064.c1113278162@nixpkgs.nixlore.dev>
+In-Reply-To: <170064@nixpkgs.nixlore.dev>
+References: <170064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170149
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170064#issuecomment-1113278162
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac4ce98d98063391d84605385bb7bdb07f5e94c7.
+Previous issues (mostly) resolved by packaging 2 more red-hat only softwares; tests are still failing with translation-canary, will have to check that up later
