@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: matplotlib stopped compiling because of package conflicts
-Date: Fri, 29 Apr 2022 06:24:21 +0000
-Message-ID: <133470.c1112914808@nixpkgs.nixlore.dev>
-In-Reply-To: <133470@nixpkgs.nixlore.dev>
-References: <133470@nixpkgs.nixlore.dev>
+Subject: Re: Opening an editor window for replying to a message in Evolution mail reboots my machine
+Date: Fri, 29 Apr 2022 06:24:22 +0000
+Message-ID: <133414.c1112914819@nixpkgs.nixlore.dev>
+In-Reply-To: <133414@nixpkgs.nixlore.dev>
+References: <133414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133470#issuecomment-1112914808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133414#issuecomment-1112914819
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
