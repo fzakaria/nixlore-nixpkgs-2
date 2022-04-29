@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Refactor julia 1.6
-Date: Sun, 17 Apr 2022 07:16:04 +0000
-Message-ID: <118483.c1100820578@nixpkgs.nixlore.dev>
-In-Reply-To: <118483@nixpkgs.nixlore.dev>
-References: <118483@nixpkgs.nixlore.dev>
+Subject: Re: clang compiling assembly assumes that it is x64
+Date: Fri, 29 Apr 2022 04:24:13 +0000
+Message-ID: <118506.c1112863744@nixpkgs.nixlore.dev>
+In-Reply-To: <118506@nixpkgs.nixlore.dev>
+References: <118506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118483#issuecomment-1100820578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118506#issuecomment-1112863744
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
