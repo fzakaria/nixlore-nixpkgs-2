@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi device tree overlays do not apply on 21.05
-Date: Wed, 27 Apr 2022 17:09:06 +0000
-Message-ID: <125354.c1111254785@nixpkgs.nixlore.dev>
-In-Reply-To: <125354@nixpkgs.nixlore.dev>
-References: <125354@nixpkgs.nixlore.dev>
+Subject: Re: 21.05 haskellPackages.range-set-list is broken and breaks proto3-suite and grpc-haskell
+Date: Fri, 29 Apr 2022 04:24:16 +0000
+Message-ID: <125484.c1112863766@nixpkgs.nixlore.dev>
+In-Reply-To: <125484@nixpkgs.nixlore.dev>
+References: <125484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125354#issuecomment-1111254785
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125484#issuecomment-1112863766
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @samueldr @Mic92 @walkah any advice here? Is there some other changes that need to be made to the upstream dts to make it work?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
