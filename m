@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peazip: init at 9.9.0
-Date: Fri, 29 Apr 2022 23:26:33 +0000
-Message-ID: <169447.rc862255676@nixpkgs.nixlore.dev>
-In-Reply-To: <169447.rc860109116@nixpkgs.nixlore.dev>
-References: <169447@nixpkgs.nixlore.dev> <169447.rc860109116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6: init at 6.3.0
+Date: Fri, 29 Apr 2022 23:46:04 +0000
+Message-ID: <169296.c1113864347@nixpkgs.nixlore.dev>
+In-Reply-To: <169296@nixpkgs.nixlore.dev>
+References: <169296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#discussion_r862255676
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#issuecomment-1113864347
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/peazip/default.nix b/pkgs/tools/archivers/peazip/default.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +
-> +    # Binaries
-> +    install -Dm755 peazip $out/bin/peazip
-> +    install -Dm755 pea $out/bin/pea
-> +
-> +    ## Symlink the available compression algorithm programs.
-> +    mkdir -p $out/bin/res/bin/7z
-> +    ln -s ${_7zz}/bin/7zz $out/bin/res/bin/7z/7z
+> The people developing PyQt, apparently. This library (and PyQt-builder) is used by ~100 packages, including qutebrowser, matplotlib and poppler. This alone should justify qmake support.
 
-I don't think we should package it if we can't find the source of this error message.
+This is surprising to hear for me. But I would not consider this as a blocker for this pr as both it and those downstream projects do not list qt6 as a hard requirement for now, or do they?
