@@ -1,27 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php74Extensions.blackfire: 1.75.0 -> 1.77.0
-Date: Fri, 29 Apr 2022 07:57:21 +0000
-Message-ID: <170812.rc861551811@nixpkgs.nixlore.dev>
-In-Reply-To: <170812.rc861327257@nixpkgs.nixlore.dev>
-References: <170812@nixpkgs.nixlore.dev> <170812.rc861327257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump peter-evans/create-pull-request from 3 to 4
+Date: Fri, 29 Apr 2022 07:58:49 +0000
+Message-ID: <170738.merged.1651219129@nixpkgs.nixlore.dev>
+In-Reply-To: <170738@nixpkgs.nixlore.dev>
+References: <170738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170812#discussion_r861551811
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170738
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/blackfire/php-probe.nix b/pkgs/development/tools/misc/blackfire/php-probe.nix
-> @@ -11,29 +11,81 @@
-> [...]
->    pname = "php-blackfire";
-> -  version = "1.75.0";
-> +  inherit version;
->  
->    src = fetchurl {
-> -    url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire-php/blackfire-php_${version}_amd64.deb";
-> -    sha256 = "MsmQJSEr1GOqzw2jq77ZJn13AYqMIGY+yez6dMxyOMo=";
-> +      url = sources.${stdenv.hostPlatform.system}.url;
-
-ups reverted. isn't there a tool to format? 🙈
+Merged into master as 646ed065e59006d7f68344e1f4356dad5b16dc93.
