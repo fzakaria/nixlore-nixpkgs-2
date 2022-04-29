@@ -1,41 +1,29 @@
-From: "Panke" <Panke@users.noreply.github.com>
+From: "Tobias Pankrath" <tobias@pankrath.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Ldc 1.29.0
-Date: Fri, 29 Apr 2022 13:18:11 +0000
-Message-ID: <170910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ldc: 1.27.1 -> 1.29.0
+Date: Fri, 29 Apr 2022 13:18:12 +0000
+Message-ID: <170910.patch.3605193b0fcb@nixpkgs.nixlore.dev>
+In-Reply-To: <170910@nixpkgs.nixlore.dev>
+References: <170910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170910/commits/3605193b0fcb574924b068625989cd72a89eac54
 X-GitHub-Login: Panke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/ldc-developers/ldc/releases/tag/v1.29.0
-
-###### Things done
-
-- Built on platform(s)
-  - [✔] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [✔] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170910
-base-commit: 25eb166cf5d89572731f5840ffbdba3e2328c410
+ pkgs/development/compilers/ldc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/ldc/default.nix b/pkgs/development/compilers/ldc/default.nix
+index 317fbdba8bb3..32b279ec7550 100644
+--- a/pkgs/development/compilers/ldc/default.nix
++++ b/pkgs/development/compilers/ldc/default.nix
+@@ -1,4 +1,4 @@
+ import ./generic.nix {
+-  version = "1.27.1";
+-  ldcSha256 = "1775001ba6n8w46ln530kb5r66vs935ingnppgddq8wqnc0gbj4k";
++  version = "1.29.0";
++  ldcSha256 = "0MBm65ZUZ2JdnF51wAxYNFG5/6NjYB+eNydcqKiuoUA=";
+ }
