@@ -1,41 +1,73 @@
-From: "TilCreator" <TilCreator@users.noreply.github.com>
+From: "tilcreator" <tilcreator@tc-j.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Physlock switch branch
-Date: Fri, 29 Apr 2022 22:31:54 +0000
-Message-ID: <170948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] physlock: muennich v13 -> menglishca 2020-07-28
+Date: Fri, 29 Apr 2022 22:31:55 +0000
+Message-ID: <170948.patch.8aa4974f37a3@nixpkgs.nixlore.dev>
+In-Reply-To: <170948@nixpkgs.nixlore.dev>
+References: <170948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170948/commits/8aa4974f37a3740c4dee26eb8fc5bce6471a690d
 X-GitHub-Login: TilCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-Change source to a fork that seams more maintained and add the new feature to the config.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170948
-base-commit: 3be91db1b1c323a952b3b0cac343c633efa3f278
+ pkgs/misc/screensavers/physlock/default.nix     | 12 ++++++++----
+ .../physlock/fix_options_struct.patch           | 17 +++++++++++++++++
+ 2 files changed, 25 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/misc/screensavers/physlock/fix_options_struct.patch
+
+diff --git a/pkgs/misc/screensavers/physlock/default.nix b/pkgs/misc/screensavers/physlock/default.nix
+index b5e9ba8d2b6a..f1b935fe1bb8 100644
+--- a/pkgs/misc/screensavers/physlock/default.nix
++++ b/pkgs/misc/screensavers/physlock/default.nix
+@@ -1,17 +1,21 @@
+ { lib, stdenv, fetchFromGitHub, pam, systemd }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "13";
++  version = "2020-07-28";
+   pname = "physlock";
+   src = fetchFromGitHub {
+-    owner = "muennich";
++    owner = "menglishca";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1mz4xxjip5ldiw9jgfq9zvqb6w10bcjfx6939w1appqg8f521a7s";
++    rev = "9618016bee86c7af6121f96b4a54e85d8a49d3d1";
++    sha256 = "sha256-VzwT2aAflmjTWJMxJYQAH/jas/WOljgvrBDXP/bZ7ZU=";
+   };
+ 
+   buildInputs = [ pam systemd ];
+ 
++  patches = [
++    ./fix_options_struct.patch
++  ];
++
+   preConfigure = ''
+     substituteInPlace Makefile \
+       --replace "-m 4755 -o root -g root" ""
+diff --git a/pkgs/misc/screensavers/physlock/fix_options_struct.patch b/pkgs/misc/screensavers/physlock/fix_options_struct.patch
+new file mode 100644
+index 000000000000..77ff413507eb
+--- /dev/null
++++ b/pkgs/misc/screensavers/physlock/fix_options_struct.patch
+@@ -0,0 +1,17 @@
++diff --git a/physlock.h b/physlock.h
++index 5d17111..9a3a7ea 100644
++--- a/physlock.h
+++++ b/physlock.h
++@@ -58,11 +58,10 @@ typedef struct options_s {
++ 	int staggered;
++ 	int username;
++ 	const char *prompt;
++-	char issue_file[];
++ 	int no_auth;
++-	const char *prompt;
++ 	const char *command_before;
++ 	const char *command_after;
+++	char issue_file[];
++ } options_t;
++ 
++ extern const options_t *options;
