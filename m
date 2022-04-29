@@ -1,15 +1,17 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: extraApps url file caching error
-Date: Fri, 29 Apr 2022 00:16:16 +0000
-Message-ID: <170719.c1112768387@nixpkgs.nixlore.dev>
-In-Reply-To: <170719@nixpkgs.nixlore.dev>
-References: <170719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runitor: init at 0.9.2
+Date: Fri, 29 Apr 2022 00:18:56 +0000
+Message-ID: <170566.c1112769600@nixpkgs.nixlore.dev>
+In-Reply-To: <170566@nixpkgs.nixlore.dev>
+References: <170566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170719#issuecomment-1112768387
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170566#issuecomment-1112769600
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I was not clear, I changed the version and url, but not the hash, and `nixos-rebuild switch` worked. I changed the hash to something invalid, `sha256-AAA...AAA=`, that broke, and the old hash no longer worked, only the new one.
+> Also it looks like the passthru tests are currently failing.
+
+`go test ./...` invocation runs unit tests that require loopback networking to bring up stub listeners to test the client behavior. IIUC, networking is entirely disabled in OfBorg runners, hence those unit tests fail.
