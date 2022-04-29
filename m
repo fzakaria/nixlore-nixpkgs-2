@@ -1,33 +1,37 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Tobias Pankrath" <tobias@pankrath.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dmd: Fix sed incompatibility on Darwin
-Date: Fri, 29 Apr 2022 12:35:39 +0000
-Message-ID: <170903.patch.68c8ae77e08a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dmd: 2.97.2 -> 2.99.1
+Date: Fri, 29 Apr 2022 12:35:40 +0000
+Message-ID: <170903.patch.81a9117de0a9@nixpkgs.nixlore.dev>
 In-Reply-To: <170903@nixpkgs.nixlore.dev>
 References: <170903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170903/commits/68c8ae77e08afb10260f10b25e5d336037365de5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170903/commits/81a9117de0a9944ab6a550124c799ab0dfbdcc42
 X-GitHub-Login: Panke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The script expects BSD sed on Darwin, but our stdenv supplies GNU sed.
 ---
- pkgs/development/compilers/dmd/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/compilers/dmd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
-index 04dbfc0faa9e..446c1df57b16 100644
+index 446c1df57b16..0635022f9e95 100644
 --- a/pkgs/development/compilers/dmd/default.nix
 +++ b/pkgs/development/compilers/dmd/default.nix
-@@ -88,6 +88,9 @@ stdenv.mkDerivation rec {
-     rm dmd/test/runnable/gdb4149.d
-     rm dmd/test/runnable/gdb4181.d
+@@ -3,10 +3,10 @@
+ , curl, tzdata, gdb, Foundation, git, callPackage
+ , targetPackages, fetchpatch, bash
+ , HOST_DMD? "${callPackage ./bootstrap.nix { }}/bin/dmd"
+-, version? "2.097.2"
+-, dmdSha256? "16ldkk32y7ln82n7g2ym5d1xf3vly3i31hf8600cpvimf6yhr6kb"
+-, druntimeSha256? "1sayg6ia85jln8g28vb4m124c27lgbkd6xzg9gblss8ardb8dsp1"
+-, phobosSha256? "0czg13h65b6qwhk9ibya21z3iv3fpk3rsjr3zbcrpc2spqjknfw5"
++, version? "2.099.1"
++, dmdSha256? "0OJaWzq768fpH0lMiQmcKvZJk/vxKi2xub9TmFzx9NQ="
++, druntimeSha256? "JtHWKrn7BwISX7XmnNt9knpVId4aWL8OkhdNWc9R1LU="
++, phobosSha256? "TKMv9mobJCyjD75gTmW5iPeWVQ9SfHJsGiJ/SBKGcS8="
+ }:
  
-+    # We're using gnused on all platforms, this tries to use BSD sed flag formatting
-+    substituteInPlace druntime/test/coverage/Makefile \
-+      --replace 'freebsd osx' 'none'
-   '' + lib.optionalString stdenv.isLinux ''
-     substituteInPlace phobos/std/socket.d --replace "assert(ih.addrList[0] == 0x7F_00_00_01);" ""
-   '' + lib.optionalString stdenv.isDarwin ''
+ let
