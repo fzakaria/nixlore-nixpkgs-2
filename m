@@ -1,17 +1,26 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "schlichtanders" <schlichtanders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: 0.4.6.10 -> 0.4.7.7
-Date: Fri, 29 Apr 2022 13:29:21 +0000
-Message-ID: <170682.r957734914@nixpkgs.nixlore.dev>
-In-Reply-To: <170682@nixpkgs.nixlore.dev>
-References: <170682@nixpkgs.nixlore.dev>
+Subject: Scala 3
+Date: Fri, 29 Apr 2022 13:29:27 +0000
+Message-ID: <170911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170682#pullrequestreview-957734914
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170911
+X-GitHub-Login: schlichtanders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Scala 3 is more than a year old. It would be nice to have it packaged in nixpkgs as well.
 
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+Maybe it is, but I couldn't find it under "scala-3" or respective versions.
+
+**Metadata**
+
+* homepage URL: https://scala-lang.org/
+* source URL: https://github.com/lampepfl/dotty
+* license:  Apache-2.0 License
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170911
