@@ -1,15 +1,27 @@
-From: "pingiun" <pingiun@users.noreply.github.com>
+From: "jaen" <jaen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyrus: init at 3.4.3
-Date: Fri, 29 Apr 2022 15:58:04 +0000
-Message-ID: <170919.c1113476667@nixpkgs.nixlore.dev>
-In-Reply-To: <170919@nixpkgs.nixlore.dev>
-References: <170919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.37.116 -> 1.38.109 and fix VAAPI/Vulkan
+Date: Fri, 29 Apr 2022 15:58:42 +0000
+Message-ID: <170655.rc861940049@nixpkgs.nixlore.dev>
+In-Reply-To: <170655.rc861894586@nixpkgs.nixlore.dev>
+References: <170655@nixpkgs.nixlore.dev> <170655.rc861894586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170919#issuecomment-1113476667
-X-GitHub-Login: pingiun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170655#discussion_r861940049
+X-GitHub-Login: jaen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe cyrus should be able to work on macOS but libmd is labelled to not support darwin. I'm not sure why though
+> diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+> @@ -41,63 +40,61 @@
+> [...]
+> +
+> +# For Vulkan support (--enable-features=Vulkan)
+> +, vulkanSupport ? false, addOpenGLRunpath
+> +, enableVulkan ? vulkanSupport
+>  }:
+>  
+> -let
+> +with lib;
+
+Kind of followed `google-chrome`'s lead here, but sure, can revert it.
