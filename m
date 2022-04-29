@@ -1,19 +1,34 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.96.0 -> 0.98.0
-Date: Fri, 29 Apr 2022 04:35:22 +0000
-Message-ID: <170846.c1112868240@nixpkgs.nixlore.dev>
-In-Reply-To: <170846@nixpkgs.nixlore.dev>
-References: <170846@nixpkgs.nixlore.dev>
+Subject: lazarus package out of date
+Date: Fri, 29 Apr 2022 04:38:44 +0000
+Message-ID: <170847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170846#issuecomment-1112868240
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170847
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170846` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Checklist
 
-  1 package built:
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-- hugo
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: legacyPackages.x86_64-linux.lazarus
+
+current version: 2.0.12
+desired version: 2.2.0
+
+###### Notify maintainers
+
+maintainers: @raskin
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/170847
