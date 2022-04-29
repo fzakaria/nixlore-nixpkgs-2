@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] *: riscv fixes/changes
-Date: Fri, 29 Apr 2022 11:19:20 +0000
-Message-ID: <168826.c1113189064@nixpkgs.nixlore.dev>
-In-Reply-To: <168826@nixpkgs.nixlore.dev>
-References: <168826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.49 -> 0.3.51
+Date: Fri, 29 Apr 2022 12:09:24 +0000
+Message-ID: <168804.c1113238704@nixpkgs.nixlore.dev>
+In-Reply-To: <168804@nixpkgs.nixlore.dev>
+References: <168804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#issuecomment-1113189064
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168804#issuecomment-1113238704
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to get u-boot fixed https://github.com/NickCao/u-boot-starfive/commit/d5f53001d7324c9680ab39c8a4c87ac03a4162b8, thanks @zhaofengli for pointing the direction.
+I cherry-picked the commits on top of last night's staging, I guess there are some changes in there that have been having build problems.
