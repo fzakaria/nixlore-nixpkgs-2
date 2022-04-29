@@ -1,41 +1,68 @@
 From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dockerTools: add caCertificates helper
-Date: Fri, 29 Apr 2022 12:59:57 +0000
-Message-ID: <170906.patch.f238aa983364@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dockerTools: document environment helpers
+Date: Fri, 29 Apr 2022 12:59:58 +0000
+Message-ID: <170906.patch.c9d8e34fc44c@nixpkgs.nixlore.dev>
 In-Reply-To: <170906@nixpkgs.nixlore.dev>
 References: <170906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170906/commits/f238aa983364b2ac8e5cfd7862b5edc19348a105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170906/commits/c9d8e34fc44c103f402275e13d010ed3febd2424
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Various tools (e.g. wget) expect the ca bundle to be available at
-/etc/ssl/certs/ca-certificates.crt
 ---
- pkgs/build-support/docker/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ doc/builders/images/dockertools.section.md | 39 +++++++++++++++++++++-
+ 1 file changed, 38 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 5a4e30ede8a3..4eb88a33adec 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -773,6 +773,16 @@ rec {
-     ln -s ${bashInteractive}/bin/bash $out/bin/sh
-   '';
+diff --git a/doc/builders/images/dockertools.section.md b/doc/builders/images/dockertools.section.md
+index 7ff4b2aeb369..8baf9a97fdab 100644
+--- a/doc/builders/images/dockertools.section.md
++++ b/doc/builders/images/dockertools.section.md
+@@ -292,7 +292,44 @@ The parameters relative to the base image have the same synopsis as described in
  
-+  # This provides the ca bundle in common locations
-+  caCertificates = runCommand "ca-certificates" { } ''
-+    # Old NixOS compatibility.
-+    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/ssl/certs/ca-bundle.crt
-+    # NixOS canonical location + Debian/Ubuntu/Arch/Gentoo compatibility.
-+    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/ssl/certs/ca-certificates.crt
-+    # CentOS/Fedora compatibility.
-+    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/pki/tls/certs/ca-bundle.crt
-+  '';
+ The `name` argument is the name of the derivation output, which defaults to `fromImage.name`.
+ 
+-## shadowSetup {#ssec-pkgs-dockerTools-shadowSetup}
++## Environment Helpers {#ssec-pkgs-dockerTools-helpers}
 +
-   # Build an image and populate its nix database with the provided
-   # contents. The main purpose is to be able to use nix commands in
-   # the container.
++Some packages expect certain files to be available globally.
++When building an image from scratch (i.e. without `fromImage`), these files are missing.
++`pkgs.dockerTools` provides some helpers to set up an environment with the necessary files.
++You can include them in `copyToRoot` like this:
++
++```nix
++buildImage {
++  name = "environment-example";
++  copyToRoot = with pkgs.dockerTools; [
++    usrBinEnv
++    binSh
++    caCertificates
++    fakeNss
++  ];
++}
++```
++
++### usrBinEnv {#sssec-pkgs-dockerTools-helpers-usrBinEnv}
++
++This provides the `env` utility at `/usr/bin/env`.
++
++### binSh {#sssec-pkgs-dockerTools-helpers-binSh}
++
++This provides `bashInteractive` at `/bin/sh`.
++
++### caCertificates {#sssec-pkgs-dockerTools-helpers-caCertificates}
++
++This sets up `/etc/ssl/certs/ca-certificates.crt`.
++
++### fakeNss {#sssec-pkgs-dockerTools-helpers-fakeNss}
++
++Provides `/etc/passwd` and `/etc/group` that contain root and nobody.
++Useful when packaging binaries that insist on using nss to look up
++username/groups (like nginx).
++
++### shadowSetup {#ssec-pkgs-dockerTools-shadowSetup}
+ 
+ This constant string is a helper for setting up the base files for managing users and groups, only if such files don't exist already. It is suitable for being used in a [`buildImage` `runAsRoot`](#ex-dockerTools-buildImage-runAsRoot) script for cases like in the example below:
+ 
