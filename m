@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wal2json
-Date: Fri, 29 Apr 2022 04:24:10 +0000
-Message-ID: <134452.c1112863715@nixpkgs.nixlore.dev>
-In-Reply-To: <134452@nixpkgs.nixlore.dev>
-References: <134452@nixpkgs.nixlore.dev>
+Subject: Re: Missing dependencies for qmk
+Date: Fri, 29 Apr 2022 04:24:28 +0000
+Message-ID: <134530.c1112863849@nixpkgs.nixlore.dev>
+In-Reply-To: <134530@nixpkgs.nixlore.dev>
+References: <134530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134452#issuecomment-1112863715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134530#issuecomment-1112863849
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
