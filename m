@@ -1,32 +1,59 @@
-From: "Adam Joseph" <54836058+a-m-joseph@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] Update pkgs/stdenv/linux/default.nix
-Date: Fri, 29 Apr 2022 06:21:01 +0000
-Message-ID: <170857.patch.502d9022e0c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] stdenv: add -stageX markers to gmp, mpfr, libmpc, and isl
+Date: Fri, 29 Apr 2022 06:21:02 +0000
+Message-ID: <170857.patch.5d2aa78bb6d8@nixpkgs.nixlore.dev>
 In-Reply-To: <170857@nixpkgs.nixlore.dev>
 References: <170857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170857/commits/502d9022e0c7f00a29496e7a0da48621b9f27510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170857/commits/5d2aa78bb6d8b9e705433afa13a3d78c3594d432
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 ---
- pkgs/stdenv/linux/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/stdenv/linux/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index 9c1114c22cc9..972fff783a51 100644
+index 972fff783a51..2d47e35b4ba2 100644
 --- a/pkgs/stdenv/linux/default.nix
 +++ b/pkgs/stdenv/linux/default.nix
-@@ -348,7 +348,7 @@ in
-       gmp = super.gmp.override { stdenv = self.stdenv; };
+@@ -300,14 +300,18 @@ in
+         binutils coreutils gnugrep
+         perl patchelf linuxHeaders gnum4 bison libidn2 libunistring;
+       ${localSystem.libc} = getLibc prevStage;
+-      gcc-unwrapped = super.gcc-unwrapped.override {
++      gcc-unwrapped =
++        let makeStaticLibrariesAndMark = pkg:
++              lib.makeOverridable (pkg.override { stdenv = self.makeStaticLibraries self.stdenv; })
++                .overrideAttrs (a: { pname = "${a.pname}-stage3"; });
++        in super.gcc-unwrapped.override {
+         # Link GCC statically against GMP etc.  This makes sense because
+         # these builds of the libraries are only used by GCC, so it
+         # reduces the size of the stdenv closure.
+-        gmp = super.gmp.override { stdenv = self.makeStaticLibraries self.stdenv; };
+-        mpfr = super.mpfr.override { stdenv = self.makeStaticLibraries self.stdenv; };
+-        libmpc = super.libmpc.override { stdenv = self.makeStaticLibraries self.stdenv; };
+-        isl = super.isl_0_20.override { stdenv = self.makeStaticLibraries self.stdenv; };
++        gmp = makeStaticLibrariesAndMark super.gmp;
++        mpfr = makeStaticLibrariesAndMark super.mpfr;
++        libmpc = makeStaticLibrariesAndMark super.libmpc;
++        isl = makeStaticLibrariesAndMark super.isl_0_20;
+         # Use a deterministically built compiler
+         # see https://github.com/NixOS/nixpkgs/issues/108475 for context
+         reproducibleBuild = true;
+@@ -345,10 +349,10 @@ in
+       # force gmp to rebuild so we have the option of dynamically linking
+       # libgmp without creating a reference path from:
+       #   stage5.gcc -> stage4.coreutils -> stage3.glibc -> bootstrap
+-      gmp = super.gmp.override { stdenv = self.stdenv; };
++      gmp = lib.makeOverridable (super.gmp.override { stdenv = self.stdenv; }).overrideAttrs (a: { pname = "${a.pname}-stage4"; });
  
        # coreutils gets rebuilt both here and also in the final stage; we rename this one to avoid confusion
--      coreutils = super.coreutils.overrideAttrs (a: a // { name = "coreutils-stage4"; });
-+      coreutils = super.coreutils.overrideAttrs (_: { pname = "coreutils-stage4"; });
+-      coreutils = super.coreutils.overrideAttrs (_: { pname = "coreutils-stage4"; });
++      coreutils = super.coreutils.overrideAttrs (a: { pname = "${a.pname}-stage4"; });
  
        gcc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
          nativeTools = false;
