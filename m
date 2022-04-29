@@ -1,17 +1,15 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scipy doesn't build on Darwin
-Date: Fri, 29 Apr 2022 13:21:47 +0000
-Message-ID: <170143.c1113304402@nixpkgs.nixlore.dev>
-In-Reply-To: <170143@nixpkgs.nixlore.dev>
-References: <170143@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"webkitgtk:_2.34.6_=E2=86=92_2.36.0"?=
+Date: Fri, 29 Apr 2022 13:49:23 +0000
+Message-ID: <170070.c1113333765@nixpkgs.nixlore.dev>
+In-Reply-To: <170070@nixpkgs.nixlore.dev>
+References: <170070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170143#issuecomment-1113304402
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170070#issuecomment-1113333765
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be due to the file descriptor leak bug in nix ?
-https://github.com/NixOS/nix/issues/4046
-This would explain why it fails to build for some users but not for others. I believe the bug was fixed in nix 2.8.
+The point release mentions some rendering fixes https://github.com/NixOS/nixpkgs/pull/170905. Could you try that?
