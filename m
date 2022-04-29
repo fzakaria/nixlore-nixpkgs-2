@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opening an editor window for replying to a message in Evolution mail reboots my machine
-Date: Fri, 29 Apr 2022 06:24:22 +0000
-Message-ID: <133414.c1112914819@nixpkgs.nixlore.dev>
-In-Reply-To: <133414@nixpkgs.nixlore.dev>
-References: <133414@nixpkgs.nixlore.dev>
+Subject: Re: nixos.lib2geom build failure on i686
+Date: Fri, 29 Apr 2022 06:24:27 +0000
+Message-ID: <133444.c1112914857@nixpkgs.nixlore.dev>
+In-Reply-To: <133444@nixpkgs.nixlore.dev>
+References: <133444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133414#issuecomment-1112914819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133444#issuecomment-1112914857
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
