@@ -1,54 +1,56 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] gcc: if isPower64, add --with-long-double-64 --without-long-double-128
-Date: Fri, 29 Apr 2022 06:20:57 +0000
-Message-ID: <170857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] stdenv: force gmp to rebuild in stage4 of the bootstrap
+Date: Fri, 29 Apr 2022 06:20:58 +0000
+Message-ID: <170857.patch.c527af15278e@nixpkgs.nixlore.dev>
+In-Reply-To: <170857@nixpkgs.nixlore.dev>
+References: <170857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170857/commits/c527af15278e857ffee819892e95076cd0976093
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-**Only the final commit is unique to this PR.**
-
-Reviewers: pleases click "Commits" then click the last commit in order to see the diff.  All the other commits are part of PRs which will (I would hope) merge before this one: #169378 (first five commits) and #170400 (second-to-last commit).
-
-###### Description of changes
-
-This commit causes `powerpc*-*-gnu` to be configured with 64-bit `long double` (the same as ordinary `double`) rather than the nonstandard, non-IEEE "IBM double" format from AIX.
-
-This hopefully resolves a large number of package test failures caused by weird nonstandard floating-point semantics.
-
-There is a rather long comment included in gcc/common/platform-flags.nix explaining the situation and the reasoning.  I will move that into the commit message as this PR gets closer to mergeability.
-
-###### Background
-
-This is a continuation of the work in #170402, which I don't seem to be able to reopen even though I closed it (I guess you can only reopen self-closed bugs, not PRs?).
-
-I think we have a working combination here, and `pkgsStatic` now interacts correctly with the rest of nixpkgs, the way it does on arm64 and x86, with no weird link failures.  Still marked as draft while I finish rebuilding the world and use this for a while on my workstation.
-
-###### Notes to be integrated into final commit message
-
-* The "fat binary" scheme is called a [GNU IFUNC](https://www.sourceware.org/glibc/wiki/GNU_IFUNC).
-
-* [Here](https://sourceware.org/git/?p=glibc.git;a=blob;f=INSTALL;h=237a2f9482269ae2401100a1da974c1cb2a8221a;hb=HEAD#l519) is where glibc says that it won't let you build it without AIX 128-bit long-doubles unless you also give up IEEE 128-bit long-doubles.  To have only one long-double and have it be IEEE, glibc insists you use 64-bit long-doubles.  I'm starting to understand why the musl people are so insistent about not wanting anything to do with this...
-
-###### Things done
-
-- Built on platform(s)
-  - [X] powerpc64le-linux
-  - [ ] x86_64-linux (in progress)
-  - [ ] aarch64-linux (in progress)
-  - [ ] mips64le-linux (in progress)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As explained in the comment, this ensures that stage4-coreutils does
+not leak a reference to the bootstrap-files by way of libgmp.  This
+will allow the next patch in this series to build stage4-coreutils
+using a dynamically-linked (rather than statically-linked) libgmp.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170857
-base-commit: cfcccfa57228d057d06f4f7ecd4e1b71d821c0b5
+ pkgs/stdenv/linux/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index e9104dd88cfa..6126f742a514 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -332,7 +332,7 @@ in
+       # because gcc (since JAR support) already depends on zlib, and
+       # then if we already have a zlib we want to use that for the
+       # other purposes (binutils and top-level pkgs) too.
+-      inherit (prevStage) gettext gnum4 bison gmp perl texinfo zlib linuxHeaders libidn2 libunistring;
++      inherit (prevStage) gettext gnum4 bison perl texinfo zlib linuxHeaders libidn2 libunistring;
+       ${localSystem.libc} = getLibc prevStage;
+       binutils = super.binutils.override {
+         # Don't use stdenv's shell but our own
+@@ -343,6 +343,11 @@ in
+         };
+       };
+ 
++      # force gmp to rebuild so we have the option of dynamically linking
++      # libgmp without creating a reference path from:
++      #   stage5.gcc -> stage4.coreutils -> stage3.glibc -> bootstrap
++      gmp = super.gmp.override { stdenv = self.stdenv; };
++
+       gcc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
+         nativeTools = false;
+         nativeLibc = false;
+@@ -410,7 +415,7 @@ in
+         # Simple executable tools
+         concatMap (p: [ (getBin p) (getLib p) ]) [
+             gzip bzip2 xz bash binutils.bintools coreutils diffutils findutils
+-            gawk gnumake gnused gnutar gnugrep gnupatch patchelf ed
++            gawk gmp gnumake gnused gnutar gnugrep gnupatch patchelf ed
+           ]
+         # Library dependencies
+         ++ map getLib (
