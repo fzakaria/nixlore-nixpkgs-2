@@ -1,17 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knot-resolver: minor improvements
-Date: Fri, 29 Apr 2022 14:31:59 +0000
-Message-ID: <170909.c1113394315@nixpkgs.nixlore.dev>
-In-Reply-To: <170909@nixpkgs.nixlore.dev>
-References: <170909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] geekbench: init at 4.4.4
+Date: Fri, 29 Apr 2022 14:37:11 +0000
+Message-ID: <170917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170909#issuecomment-1113394315
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170917
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> lib/knot-resolver/kres.lua:14: dlopen(libknot.12.dylib, 5): image not found
+Bot-based backport to `release-21.11`, triggered by a label in #167362.
 
-OK, I guess I give up on config tests for darwin.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170917
+base-commit: c5a5847f1426cd80c1486f744df2bc498c3b9909
