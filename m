@@ -1,28 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildVimPlugin: add vimCommandCheckHook
-Date: Fri, 29 Apr 2022 09:25:30 +0000
-Message-ID: <170879.rc861638552@nixpkgs.nixlore.dev>
-In-Reply-To: <170879@nixpkgs.nixlore.dev>
-References: <170879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: init at 1.7.6
+Date: Fri, 29 Apr 2022 09:25:45 +0000
+Message-ID: <170711.c1113104341@nixpkgs.nixlore.dev>
+In-Reply-To: <170711@nixpkgs.nixlore.dev>
+References: <170711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170879#discussion_r861638552
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170711#issuecomment-1113104341
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.editorconfig b/.editorconfig
-> @@ -80,3 +80,6 @@ trim_trailing_whitespace = unset
->  
->  [pkgs/tools/misc/timidity/timidity.cfg]
->  trim_trailing_whitespace = unset
-> +
-> +[pkgs/applications/editors/vim/plugins/vim-command-check-hook.sh]
-> +indent_style = unset
+Result of `nixpkgs-review pr 170711` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can't this be done in the file? e.g.
+  1 package built:
 
-https://github.com/NixOS/nixpkgs/blob/69e2ca68be5716e0873a99ce208d1e2635cad98e/nixos/tests/systemd-networkd-vrf.nix#L162-L164
-
-https://github.com/editorconfig-checker/editorconfig-checker#excluding
+- remnote
