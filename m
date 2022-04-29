@@ -1,43 +1,41 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dockerTools ca-certificates.crt helper
-Date: Fri, 29 Apr 2022 12:59:56 +0000
-Message-ID: <170906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dockerTools: add caCertificates helper
+Date: Fri, 29 Apr 2022 12:59:57 +0000
+Message-ID: <170906.patch.f238aa983364@nixpkgs.nixlore.dev>
+In-Reply-To: <170906@nixpkgs.nixlore.dev>
+References: <170906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170906/commits/f238aa983364b2ac8e5cfd7862b5edc19348a105
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add a helper to install `ca-bundle.crt` in containers built with `dockerTools` at `/etc/ssl/certs/ca-certificates.crt`, where different programs such as `wget` look for them.
-
-Add documentation.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Various tools (e.g. wget) expect the ca bundle to be available at
+/etc/ssl/certs/ca-certificates.crt
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170906
-base-commit: de9a1f4e8193e9ccd72787cb1a01e8d09f05092f
+ pkgs/build-support/docker/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 5a4e30ede8a3..4eb88a33adec 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -773,6 +773,16 @@ rec {
+     ln -s ${bashInteractive}/bin/bash $out/bin/sh
+   '';
+ 
++  # This provides the ca bundle in common locations
++  caCertificates = runCommand "ca-certificates" { } ''
++    # Old NixOS compatibility.
++    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/ssl/certs/ca-bundle.crt
++    # NixOS canonical location + Debian/Ubuntu/Arch/Gentoo compatibility.
++    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/ssl/certs/ca-certificates.crt
++    # CentOS/Fedora compatibility.
++    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/pki/tls/certs/ca-bundle.crt
++  '';
++
+   # Build an image and populate its nix database with the provided
+   # contents. The main purpose is to be able to use nix commands in
+   # the container.
