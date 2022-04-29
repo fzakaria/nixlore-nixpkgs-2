@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpulseaudio: preserve vapi files
-Date: Wed, 27 Apr 2022 12:56:06 +0000
-Message-ID: <124913.merged.1651064166@nixpkgs.nixlore.dev>
-In-Reply-To: <124913@nixpkgs.nixlore.dev>
-References: <124913@nixpkgs.nixlore.dev>
+Subject: Re: Installation of `pinentry` with "curses" flavour fails with due to missing `cairo-xlib` package
+Date: Fri, 29 Apr 2022 06:24:17 +0000
+Message-ID: <124753.c1112914763@nixpkgs.nixlore.dev>
+In-Reply-To: <124753@nixpkgs.nixlore.dev>
+References: <124753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124913
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124753#issuecomment-1112914763
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 37eeaeb8bf70cf61071a0a5846e9c0e8f096b54e.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
