@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.elementpath: 2.5.0 -> 2.5.1
-Date: Fri, 29 Apr 2022 09:09:03 +0000
-Message-ID: <170867.r957467846@nixpkgs.nixlore.dev>
-In-Reply-To: <170867@nixpkgs.nixlore.dev>
-References: <170867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swtpm: 0.7.2 -> 0.7.3
+Date: Fri, 29 Apr 2022 09:09:13 +0000
+Message-ID: <170868.c1113085637@nixpkgs.nixlore.dev>
+In-Reply-To: <170868@nixpkgs.nixlore.dev>
+References: <170868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170867#pullrequestreview-957467846
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170868#issuecomment-1113085637
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 170868` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  2 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- quickemu
+- swtpm
