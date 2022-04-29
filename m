@@ -1,41 +1,42 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <kpg@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abcl: fix `(require :jss)` in ABCL with Java 17
-Date: Fri, 29 Apr 2022 21:41:39 +0000
-Message-ID: <170945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abcl: fix `(require :jss)` in ABCL with Java 17
+Date: Fri, 29 Apr 2022 21:41:40 +0000
+Message-ID: <170945.patch.7cf2cebcb2af@nixpkgs.nixlore.dev>
+In-Reply-To: <170945@nixpkgs.nixlore.dev>
+References: <170945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170945/commits/7cf2cebcb2afa5d4c14637f6aa4a5b5985747e6f
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See https://github.com/armedbear/abcl/issues/484
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170945
-base-commit: 22fbd632e6aaa0436bcb20045799d41853527116
+ pkgs/development/compilers/abcl/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/abcl/default.nix b/pkgs/development/compilers/abcl/default.nix
+index f3a3541e7cf8..756e6c917c37 100644
+--- a/pkgs/development/compilers/abcl/default.nix
++++ b/pkgs/development/compilers/abcl/default.nix
+@@ -18,13 +18,18 @@ stdenv.mkDerivation rec {
+   buildPhase = ''
+     ant
+   '';
++  # Fix for https://github.com/armedbear/abcl/issues/484
++  javaOpts =
++    lib.optionalString
++      (lib.versionAtLeast jre.version "17")
++      "--add-opens=java.base/java.util.jar=ALL-UNNAMED";
+   installPhase = ''
+     mkdir -p "$out"/{bin,share/doc/abcl,lib/abcl}
+     cp -r README COPYING CHANGES examples/  "$out/share/doc/abcl/"
+     cp -r dist/*.jar contrib/ "$out/lib/abcl/"
+ 
+     echo "#! ${stdenv.shell}" >> "$out/bin/abcl"
+-    echo "${jre}/bin/java -cp \"$out/lib/abcl/abcl.jar:$out/lib/abcl/abcl-contrib.jar:\$CLASSPATH\" org.armedbear.lisp.Main \"\$@\"" >> "$out/bin/abcl"
++    echo "${jre}/bin/java $javaOpts -cp \"$out/lib/abcl/abcl.jar:$out/lib/abcl/abcl-contrib.jar:\$CLASSPATH\" org.armedbear.lisp.Main \"\$@\"" >> "$out/bin/abcl"
+     chmod a+x "$out"/bin/*
+   '';
+   buildInputs = [jre ant jdk jre];
