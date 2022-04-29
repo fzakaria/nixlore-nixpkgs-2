@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cifs-utils: fix two security issues
-Date: Fri, 29 Apr 2022 22:36:35 +0000
-Message-ID: <170778.merged.1651271795@nixpkgs.nixlore.dev>
-In-Reply-To: <170778@nixpkgs.nixlore.dev>
-References: <170778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] cifs-utils: fix two security issues
+Date: Fri, 29 Apr 2022 22:41:19 +0000
+Message-ID: <170949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170778
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170949
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 834b2caf0a31c414e0ff8b9b5a9e571e321b02df.
+Bot-based backport to `release-21.11`, triggered by a label in #170778.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170949
+base-commit: 107e032e08a50c1bebff3c5e97fc2fc322b6e57c
