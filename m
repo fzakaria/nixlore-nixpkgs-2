@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a basic network connectivity test for systemd-resolved to prevent bugs like #107537 from being merged into the unstable channel
-Date: Mon, 25 Apr 2022 03:07:13 +0000
-Message-ID: <107608.c1108019630@nixpkgs.nixlore.dev>
-In-Reply-To: <107608@nixpkgs.nixlore.dev>
-References: <107608@nixpkgs.nixlore.dev>
+Subject: Re: Plasma: Install Discover by default
+Date: Fri, 29 Apr 2022 07:24:15 +0000
+Message-ID: <107988.c1112949663@nixpkgs.nixlore.dev>
+In-Reply-To: <107988@nixpkgs.nixlore.dev>
+References: <107988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107608#issuecomment-1108019630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107988#issuecomment-1112949663
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
