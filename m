@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-control-center graphical output stops (GNOME 42)
-Date: Fri, 29 Apr 2022 12:35:25 +0000
-Message-ID: <166980.closed.1651235725@nixpkgs.nixlore.dev>
-In-Reply-To: <166980@nixpkgs.nixlore.dev>
-References: <166980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] config.allowAliases: Define as option
+Date: Fri, 29 Apr 2022 16:18:25 +0000
+Message-ID: <166792.c1113495548@nixpkgs.nixlore.dev>
+In-Reply-To: <166792@nixpkgs.nixlore.dev>
+References: <166792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166980
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166792#issuecomment-1113495548
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/where-are-options-like-config-cudasupport-documented/17805/4
