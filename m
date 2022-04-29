@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manual: Update commit message format
-Date: Mon, 25 Apr 2022 18:06:16 +0000
-Message-ID: <89536.closed.1650909976@nixpkgs.nixlore.dev>
-In-Reply-To: <89536@nixpkgs.nixlore.dev>
-References: <89536@nixpkgs.nixlore.dev>
+Subject: Re: Add Plover plugins
+Date: Fri, 29 Apr 2022 06:24:16 +0000
+Message-ID: <89341.c1112914756@nixpkgs.nixlore.dev>
+In-Reply-To: <89341@nixpkgs.nixlore.dev>
+References: <89341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89536
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89341#issuecomment-1112914756
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
