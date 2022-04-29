@@ -1,17 +1,15 @@
-From: "gbtb" <gbtb@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: init at 1.7.6
-Date: Fri, 29 Apr 2022 09:27:41 +0000
-Message-ID: <170711.r957487438@nixpkgs.nixlore.dev>
-In-Reply-To: <170711@nixpkgs.nixlore.dev>
-References: <170711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/custom-ca: split
+Date: Fri, 29 Apr 2022 09:30:41 +0000
+Message-ID: <170746.merged.1651224641@nixpkgs.nixlore.dev>
+In-Reply-To: <170746@nixpkgs.nixlore.dev>
+References: <170746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170711#pullrequestreview-957487438
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170746
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gbtb <gbtb@users.noreply.github.com>
+Merged into master as 1ad6cada3799040ebff6fb8e6292b01e3032d9d3.
