@@ -1,25 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pubnub: 6.3.0 -> 6.3.1
-Date: Fri, 29 Apr 2022 16:43:58 +0000
-Message-ID: <170925.c1113516332@nixpkgs.nixlore.dev>
-In-Reply-To: <170925@nixpkgs.nixlore.dev>
-References: <170925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 210 -> 211
+Date: Fri, 29 Apr 2022 16:44:24 +0000
+Message-ID: <170837.c1113516665@nixpkgs.nixlore.dev>
+In-Reply-To: <170837@nixpkgs.nixlore.dev>
+References: <170837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170925#issuecomment-1113516332
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170837#issuecomment-1113516665
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://diffoscope.org/news/diffoscope-211-released/
 
-  7 packages built:
-
-- home-assistant-component-tests.august
-- python310Packages.pubnub
-- python310Packages.pubnubsub-handler
-- python310Packages.yalexs
-- python39Packages.pubnub
-- python39Packages.pubnubsub-handler
-- python39Packages.yalexs
+Very minor changes, don't see a big risk of regressions.
