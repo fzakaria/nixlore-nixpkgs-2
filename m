@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: help packaging cisco packet-tracer computer networking tool:
-Date: Thu, 28 Apr 2022 10:06:49 +0000
-Message-ID: <97635.closed.1651140409@nixpkgs.nixlore.dev>
-In-Reply-To: <97635@nixpkgs.nixlore.dev>
-References: <97635@nixpkgs.nixlore.dev>
+Subject: Re: unityhub: network not working
+Date: Fri, 29 Apr 2022 07:24:30 +0000
+Message-ID: <97610.c1112949857@nixpkgs.nixlore.dev>
+In-Reply-To: <97610@nixpkgs.nixlore.dev>
+References: <97610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97635
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97610#issuecomment-1112949857
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
