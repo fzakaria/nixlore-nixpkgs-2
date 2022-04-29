@@ -1,17 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.1.39 -> 6.1.40
-Date: Fri, 29 Apr 2022 09:26:08 +0000
-Message-ID: <170880.r957485762@nixpkgs.nixlore.dev>
-In-Reply-To: <170880@nixpkgs.nixlore.dev>
-References: <170880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: init at 1.7.6
+Date: Fri, 29 Apr 2022 09:27:41 +0000
+Message-ID: <170711.r957487438@nixpkgs.nixlore.dev>
+In-Reply-To: <170711@nixpkgs.nixlore.dev>
+References: <170711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170880#pullrequestreview-957485762
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170711#pullrequestreview-957487438
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Reviewed-by: gbtb <gbtb@users.noreply.github.com>
