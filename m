@@ -1,40 +1,61 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "Icy-Thought" <icy-thought@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tectonic: 0.8.2 -> 0.9.0
-Date: Fri, 29 Apr 2022 05:02:44 +0000
-Message-ID: <170849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tectonic: 0.8.2 -> 0.9.0
+Date: Fri, 29 Apr 2022 05:02:45 +0000
+Message-ID: <170849.patch.35d7606061dd@nixpkgs.nixlore.dev>
+In-Reply-To: <170849@nixpkgs.nixlore.dev>
+References: <170849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170849/commits/35d7606061ddb946746737bf79bc3682cedb6bb0
 X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Updated to the latest released version of tectonic. (0.9.0)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170849
-base-commit: f933356dc7506a3347a692c1ff9e69622edaf23f
+ pkgs/tools/typesetting/tectonic/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tectonic/default.nix b/pkgs/tools/typesetting/tectonic/default.nix
+index 4b4ec194a977..ecab3c4a8fa6 100644
+--- a/pkgs/tools/typesetting/tectonic/default.nix
++++ b/pkgs/tools/typesetting/tectonic/default.nix
+@@ -9,25 +9,26 @@
+ , pkg-config
+ , makeWrapper
+ , biber
++, icu
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tectonic";
+-  version = "0.8.2";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tectonic-typesetting";
+     repo = "tectonic";
+     rev = "tectonic@${version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-Xw/Rs30mH81b8qqdpmbXjSSYIG08wwRvykzhPpF94uk=";
++    sha256 = "mfIEfue64kG4NmIEdTPRAqt6y22XfcgH6GtvJxuH6TU=";
+   };
+ 
+-  cargoSha256 = "sha256-JzYCxsaBuQ5I+FgHVRQPNM32bJlE4H9Fd+48/jXDcr0=";
++  cargoSha256 = "CH1FdZ7cPrE0V0yjauOjDKrRNioC3MjtcnZaOTkMptc=";
+ 
+   nativeBuildInputs = [ pkg-config makeWrapper ];
+ 
+-  buildInputs = [ fontconfig harfbuzz openssl ]
++  buildInputs = [ icu fontconfig harfbuzz openssl ]
+     ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ ApplicationServices Cocoa Foundation ]);
+ 
+   # Tectonic runs biber when it detects it needs to run it, see:
+@@ -51,6 +52,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://tectonic-typesetting.github.io/";
+     changelog = "https://github.com/tectonic-typesetting/tectonic/blob/tectonic@${version}/CHANGELOG.md";
+     license = with licenses; [ mit ];
+-    maintainers = [ maintainers.lluchs maintainers.doronbehar ];
++    maintainers = with maintainers; [ lluchs doronbehar ];
+   };
+ }
