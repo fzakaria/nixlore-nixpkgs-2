@@ -1,17 +1,15 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python39Packages.nest-asyncio: 1.5.4 -> 1.5.5
-Date: Fri, 29 Apr 2022 14:33:50 +0000
-Message-ID: <170517.r957829558@nixpkgs.nixlore.dev>
-In-Reply-To: <170517@nixpkgs.nixlore.dev>
-References: <170517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion_1_10: remove
+Date: Fri, 29 Apr 2022 16:36:46 +0000
+Message-ID: <170447.merged.1651250206@nixpkgs.nixlore.dev>
+In-Reply-To: <170447@nixpkgs.nixlore.dev>
+References: <170447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170517#pullrequestreview-957829558
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170447
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@fabaff Could you please split this PR? E.g. the changes to `einops` aren't relevant to `nest-asyncio` and are mostly cosmetic (the issue with einops PyTorch tests occurs irregardless to `format = "setuptools"` and `disabled = pythonOlder "3.7"`).
+Merged into master as 74c26569a2ec64d5a58cf9cd093baca0d5861a93.
