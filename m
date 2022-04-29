@@ -1,26 +1,20 @@
-From: "schlichtanders" <schlichtanders@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Scala 3
-Date: Fri, 29 Apr 2022 13:29:27 +0000
-Message-ID: <170911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cupy: 10.3.1 -> 10.4.0
+Date: Fri, 29 Apr 2022 13:35:04 +0000
+Message-ID: <170631.c1113318734@nixpkgs.nixlore.dev>
+In-Reply-To: <170631@nixpkgs.nixlore.dev>
+References: <170631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170911
-X-GitHub-Login: schlichtanders
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170631#issuecomment-1113318734
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Scala 3 is more than a year old. It would be nice to have it packaged in nixpkgs as well.
+Result of `nixpkgs-review pr 170631` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Maybe it is, but I couldn't find it under "scala-3" or respective versions.
+  2 packages built:
 
-**Metadata**
-
-* homepage URL: https://scala-lang.org/
-* source URL: https://github.com/lampepfl/dotty
-* license:  Apache-2.0 License
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/170911
+- python310Packages.cupy
+- python39Packages.cupy
