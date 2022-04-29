@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sabnzbd: stay with sabyenc3 4.0.0
-Date: Fri, 29 Apr 2022 08:37:19 +0000
-Message-ID: <170875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sabnzbd: stay with sabyenc3 4.0.0
+Date: Fri, 29 Apr 2022 08:37:20 +0000
+Message-ID: <170875.patch.1ee76a56d97e@nixpkgs.nixlore.dev>
+In-Reply-To: <170875@nixpkgs.nixlore.dev>
+References: <170875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170875/commits/1ee76a56d97e13229fc010815b08c7ef16c4c081
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +16,39 @@ SABnzbd requires `sabyenc3` at version `4.0.0`, but it was updated to
 `5.0.1`.
 
 This fixes the error:
+
 ```
 SABYenc disabled: no correct version found! (Found v5.0.1, expecting
 v4.0.0)
 ```
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170875
-base-commit: 4f355040c40197f28cbdb7558fda395d1d7ea271
+ pkgs/servers/sabnzbd/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/sabnzbd/default.nix b/pkgs/servers/sabnzbd/default.nix
+index 5f12ae0ee95b..503a2b46adf2 100644
+--- a/pkgs/servers/sabnzbd/default.nix
++++ b/pkgs/servers/sabnzbd/default.nix
+@@ -10,7 +10,21 @@
+ }:
+ 
+ let
+-  pythonEnv = python3.withPackages(ps: with ps; [
++
++  python = python3.override {
++    packageOverrides = final: prev: {
++      sabyenc3 = prev.sabyenc3.overridePythonAttrs (oldAttrs: rec {
++        version = "4.0.0";
++        src = oldAttrs.src.override {
++          inherit version;
++          hash = "sha256-PwwQ2jChKIqh7jJ6E2hkqPquTDSN4MklghfJ+MkM0n0=";
++        };
++      });
++    };
++    self = python;
++  };
++
++  pythonEnv = python.withPackages(ps: with ps; [
+     chardet
+     cheetah3
+     cherrypy
