@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.apprise: 0.9.8.2 -> 0.9.8.3
-Date: Fri, 29 Apr 2022 11:02:22 +0000
-Message-ID: <170893.patch.a416133fdb6c@nixpkgs.nixlore.dev>
-In-Reply-To: <170893@nixpkgs.nixlore.dev>
-References: <170893@nixpkgs.nixlore.dev>
+Subject: Re: python applications propagate python and messes up PATH
+Date: Fri, 29 Apr 2022 11:10:36 +0000
+Message-ID: <170887.c1113182513@nixpkgs.nixlore.dev>
+In-Reply-To: <170887@nixpkgs.nixlore.dev>
+References: <170887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170893/commits/a416133fdb6cd97f96c7b70ac8c131abd2b6128c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170887#issuecomment-1113182513
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apprise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
-index 8be62dfd0da1..5bccffea2921 100644
---- a/pkgs/development/python-modules/apprise/default.nix
-+++ b/pkgs/development/python-modules/apprise/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "apprise";
--  version = "0.9.8.2";
-+  version = "0.9.8.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-EDKa77sU09HOBp4NVsHNwp6S4UbHyqX8T8rFGOnV8kA=";
-+    hash = "sha256-24OYAjbnzer0KyTRx7Kty8HVsHdon+l4UazcWMIm428=";
-   };
- 
-   nativeBuildInputs = [
+`nix-shell` is a utility for creating a *development environment*. As such it will run hooks. All Python packages propagate the interpreter to the build environment and thereby the hooks. The solution? Use buildEnv or symlinkJoin.
