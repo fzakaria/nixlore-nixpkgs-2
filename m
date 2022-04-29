@@ -1,15 +1,15 @@
-From: "PanAeon" <PanAeon@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulkan disabled in chromium: Couldn't open libvulkan.so.1
-Date: Thu, 28 Apr 2022 22:45:44 +0000
-Message-ID: <150398.c1112722278@nixpkgs.nixlore.dev>
-In-Reply-To: <150398@nixpkgs.nixlore.dev>
-References: <150398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bigloo: 4.4b -> 4.4c
+Date: Fri, 29 Apr 2022 21:45:25 +0000
+Message-ID: <150337.c1113775412@nixpkgs.nixlore.dev>
+In-Reply-To: <150337@nixpkgs.nixlore.dev>
+References: <150337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150398#issuecomment-1112722278
-X-GitHub-Login: PanAeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150337#issuecomment-1113775412
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, same problem with the `flycast`.  Vulkan backend only worked with the `LD_LIBRARY_PATH` trick above
+Upstream is now at 4.4c_4
