@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Alternative lisp modules
-Date: Fri, 29 Apr 2022 13:18:19 +0000
-Message-ID: <170149.c1113300821@nixpkgs.nixlore.dev>
-In-Reply-To: <170149@nixpkgs.nixlore.dev>
-References: <170149@nixpkgs.nixlore.dev>
+Subject: Re: scipy doesn't build on Darwin
+Date: Fri, 29 Apr 2022 13:21:47 +0000
+Message-ID: <170143.c1113304402@nixpkgs.nixlore.dev>
+In-Reply-To: <170143@nixpkgs.nixlore.dev>
+References: <170143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170149#issuecomment-1113300821
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170143#issuecomment-1113304402
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a pure addition, and I agree it is cleaner than the existing code, so let's merge it and see how much adapting the existing workflows need and based on that make a breaking-replacement warning/schedule later
+Could this be due to the file descriptor leak bug in nix ?
+https://github.com/NixOS/nix/issues/4046
+This would explain why it fails to build for some users but not for others. I believe the bug was fixed in nix 2.8.
