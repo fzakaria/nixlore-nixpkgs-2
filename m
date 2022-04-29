@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: separate command and conditional
-Date: Tue, 19 Apr 2022 18:31:47 +0000
-Message-ID: <131162.closed.1650393107@nixpkgs.nixlore.dev>
-In-Reply-To: <131162@nixpkgs.nixlore.dev>
-References: <131162@nixpkgs.nixlore.dev>
+Subject: Re: darwin bootstrap tools compilation issue with custom prefix
+Date: Fri, 29 Apr 2022 05:24:10 +0000
+Message-ID: <131254.c1112887590@nixpkgs.nixlore.dev>
+In-Reply-To: <131254@nixpkgs.nixlore.dev>
+References: <131254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131162
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131254#issuecomment-1112887590
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
