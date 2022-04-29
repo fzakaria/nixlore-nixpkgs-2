@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdepend: init at 2.10.3
-Date: Fri, 29 Apr 2022 16:47:21 +0000
-Message-ID: <170614.rc861977626@nixpkgs.nixlore.dev>
-In-Reply-To: <170614@nixpkgs.nixlore.dev>
-References: <170614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.garminconnect: 0.1.44 -> 0.1.45
+Date: Fri, 29 Apr 2022 16:48:00 +0000
+Message-ID: <170921.r957997765@nixpkgs.nixlore.dev>
+In-Reply-To: <170921@nixpkgs.nixlore.dev>
+References: <170921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170614#discussion_r861977626
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170921#pullrequestreview-957997765
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/pdepend/default.nix b/pkgs/development/tools/analysis/pdepend/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +      PHP Depend is an adaptation of the established Java
-> +      development tool JDepend. This tool shows you the quality
-> +      of your design in terms of extensibility, reusability and
-> +      maintainability.
-> +    ";
-> +    homepage = "https://github.com/pdepend/pdepend";
-> +    license = licenses.bsd3;
-> +    maintainers = teams.php.members;
+Approved.
 
-Missing `meta.platforms`
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
