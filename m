@@ -1,44 +1,39 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl-sdr: 0.6.0 -> 0.8.0
-Date: Fri, 29 Apr 2022 10:36:59 +0000
-Message-ID: <170876.c1113158538@nixpkgs.nixlore.dev>
-In-Reply-To: <170876@nixpkgs.nixlore.dev>
-References: <170876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yq-go: 4.24.5 -> 4.25.1
+Date: Fri, 29 Apr 2022 10:37:30 +0000
+Message-ID: <170890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170876#issuecomment-1113158538
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170890
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170876` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  26 packages built:
+###### Things done
 
-- cubicsdr
-- dabtools
-- dump1090
-- gnuradio3_8Packages.ais
-- gnuradio3_8Packages.osmosdr
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- kalibrate-rtl
-- nrsc5
-- openwebrx
-- pothos
-- python310Packages.pyrtlsdr
-- python310Packages.soapysdr-with-plugins
-- python39Packages.pyrtlsdr
-- python39Packages.soapysdr-with-plugins
-- qradiolink
-- rtl-ais
-- rtl-sdr
-- rtl_433
-- sdrangel
-- soapyrtlsdr
-- soapysdr-with-plugins
-- svxlink
-- urh
-- welle-io
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170890
+base-commit: b896b1879bd57a4a932ccc1594e9b575f0a28d4d
