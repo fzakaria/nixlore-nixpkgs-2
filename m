@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.aarch64-multiplatform.containerd: fails with Exec format error
-Date: Tue, 19 Apr 2022 18:23:24 +0000
-Message-ID: <131964.c1102953184@nixpkgs.nixlore.dev>
-In-Reply-To: <131964@nixpkgs.nixlore.dev>
-References: <131964@nixpkgs.nixlore.dev>
+Subject: Re: Calibre doesn't run
+Date: Fri, 29 Apr 2022 05:24:16 +0000
+Message-ID: <132045.c1112887638@nixpkgs.nixlore.dev>
+In-Reply-To: <132045@nixpkgs.nixlore.dev>
+References: <132045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131964#issuecomment-1102953184
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132045#issuecomment-1112887638
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did try to build containerd and the build is now working, but it has /lib/ld-linux-aarch64.so.1 set as interpreter. So that's still not right.
-
-Naively adding GOARM (copying from buildGoPackage) to the buildGoModule script doesn't work.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
