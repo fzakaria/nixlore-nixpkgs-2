@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] facetimehd: support sensor calibration files
-Date: Fri, 29 Apr 2022 19:53:30 +0000
-Message-ID: <164185.merged.1651262010@nixpkgs.nixlore.dev>
-In-Reply-To: <164185@nixpkgs.nixlore.dev>
-References: <164185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.click-log: 0.3.2 -> 0.4.0
+Date: Fri, 29 Apr 2022 22:37:57 +0000
+Message-ID: <164106.c1113840961@nixpkgs.nixlore.dev>
+In-Reply-To: <164106@nixpkgs.nixlore.dev>
+References: <164106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164185
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164106#issuecomment-1113840961
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f00109472a78ec3e59819d870c22be5c0069db61.
+[Already updated on Nixpkgs](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/click-log/default.nix#L16)
