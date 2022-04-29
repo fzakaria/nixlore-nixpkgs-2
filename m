@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Refering Python derivation results in non deterministic build failure
-Date: Fri, 29 Apr 2022 07:24:19 +0000
-Message-ID: <132927.c1112949717@nixpkgs.nixlore.dev>
-In-Reply-To: <132927@nixpkgs.nixlore.dev>
-References: <132927@nixpkgs.nixlore.dev>
+Subject: Re: package 'self' from https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/interpreters/self crashes on run.
+Date: Fri, 29 Apr 2022 07:24:21 +0000
+Message-ID: <132896.c1112949739@nixpkgs.nixlore.dev>
+In-Reply-To: <132896@nixpkgs.nixlore.dev>
+References: <132896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132927#issuecomment-1112949717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132896#issuecomment-1112949739
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
