@@ -1,27 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdepend: init at 2.10.3
-Date: Fri, 29 Apr 2022 17:50:08 +0000
-Message-ID: <170614.rc862021122@nixpkgs.nixlore.dev>
-In-Reply-To: <170614.rc861977626@nixpkgs.nixlore.dev>
-References: <170614@nixpkgs.nixlore.dev> <170614.rc861977626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] curl: backport security patches from 7.83.0
+Date: Fri, 29 Apr 2022 17:56:36 +0000
+Message-ID: <170659.c1113578684@nixpkgs.nixlore.dev>
+In-Reply-To: <170659@nixpkgs.nixlore.dev>
+References: <170659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170614#discussion_r862021122
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170659#issuecomment-1113578684
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/pdepend/default.nix b/pkgs/development/tools/analysis/pdepend/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +      PHP Depend is an adaptation of the established Java
-> +      development tool JDepend. This tool shows you the quality
-> +      of your design in terms of extensibility, reusability and
-> +      maintainability.
-> +    ";
-> +    homepage = "https://github.com/pdepend/pdepend";
-> +    license = licenses.bsd3;
-> +    maintainers = teams.php.members;
+> 1. Is this documented anywhere? (I'm trying to learn how things work and am happy to read anything)
 
-Done!
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes
+
+In general, we want to avoid causing potential regressions.
+
+> 2\. What is the difference between a `staging-21.11` branch and the `staging` branch? The PR I linked was pointing to the `staging` branch.
+
+`staging` is for the unstable channels, `staging-YY.MM` is for a release channel.
+
+https://nixos.org/manual/nixpkgs/stable/#idm140737315152640
