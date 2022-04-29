@@ -1,17 +1,15 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [21.11] docker: 2.10.9 -> 20.10.14 (for glibc 2.34 compatiblity!)
-Date: Fri, 29 Apr 2022 14:42:09 +0000
-Message-ID: <170900.r957841472@nixpkgs.nixlore.dev>
-In-Reply-To: <170900@nixpkgs.nixlore.dev>
-References: <170900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hatchling: 0.22.0 -> 0.24.0
+Date: Fri, 29 Apr 2022 14:47:01 +0000
+Message-ID: <170855.merged.1651243621@nixpkgs.nixlore.dev>
+In-Reply-To: <170855@nixpkgs.nixlore.dev>
+References: <170855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170900#pullrequestreview-957841472
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170855
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mikroskeem <mikroskeem@users.noreply.github.com>
+Merged into master as 63afb276b8475ab282e4ca787676e3c366ea6e49.
