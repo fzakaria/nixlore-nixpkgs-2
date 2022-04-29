@@ -1,21 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc: 2.34-115 -> 2.35-30
-Date: Fri, 29 Apr 2022 23:19:27 +0000
-Message-ID: <165979.c1113856912@nixpkgs.nixlore.dev>
-In-Reply-To: <165979@nixpkgs.nixlore.dev>
-References: <165979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasabibackend: 1.1.13.0 -> 1.1.13.1
+Date: Fri, 29 Apr 2022 23:48:56 +0000
+Message-ID: <165562.c1113865077@nixpkgs.nixlore.dev>
+In-Reply-To: <165562@nixpkgs.nixlore.dev>
+References: <165562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165979#issuecomment-1113856912
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165562#issuecomment-1113865077
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> At this point rules don't allow inclusion in 22.05 anymore.
+Result of `nixpkgs-review pr 165562` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Well aware of that ;-)
+  1 package built:
 
-> Right now Hydra is down, but this week it had some spare x86_64-linux capacity
-
-if that's possible currently, I'd say let's go for it :)
+- wasabibackend
