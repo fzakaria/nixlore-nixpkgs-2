@@ -1,15 +1,15 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 22.0 -> 23.0
-Date: Fri, 29 Apr 2022 12:26:07 +0000
-Message-ID: <170273.c1113253705@nixpkgs.nixlore.dev>
-In-Reply-To: <170273@nixpkgs.nixlore.dev>
-References: <170273@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.36.0_=E2=86=92_2.36.1?=
+Date: Fri, 29 Apr 2022 12:36:31 +0000
+Message-ID: <170538.merged.1651235791@nixpkgs.nixlore.dev>
+In-Reply-To: <170538@nixpkgs.nixlore.dev>
+References: <170538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170273#issuecomment-1113253705
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170538
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have verified that the hash `26748bf49d6d6b4014d0fedccac46bf2bcca42e9d34b3acfd9e3467c415acc05` is signed by achow101's key and I am somewhat confident that the key actually belongs to him.
+Merged into master as 7487afc36f5be8528e157471f276b8e3c04a5285.
