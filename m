@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildImage deletes base image's /bin directory
-Date: Thu, 28 Apr 2022 19:24:19 +0000
-Message-ID: <110696.c1112575051@nixpkgs.nixlore.dev>
-In-Reply-To: <110696@nixpkgs.nixlore.dev>
-References: <110696@nixpkgs.nixlore.dev>
+Subject: Re: Python develop mode broken
+Date: Fri, 29 Apr 2022 04:24:20 +0000
+Message-ID: <110862.c1112863791@nixpkgs.nixlore.dev>
+In-Reply-To: <110862@nixpkgs.nixlore.dev>
+References: <110862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110696#issuecomment-1112575051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110862#issuecomment-1112863791
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
