@@ -1,39 +1,77 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] firewalld: init at 1.1.1
-Date: Fri, 29 Apr 2022 23:53:59 +0000
-Message-ID: <170952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.nftables: init from pkgs.nftables, reduce with lib; usage over enitre file
+Date: Fri, 29 Apr 2022 23:54:00 +0000
+Message-ID: <170952.patch.d9da7087c03e@nixpkgs.nixlore.dev>
+In-Reply-To: <170952@nixpkgs.nixlore.dev>
+References: <170952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170952/commits/d9da7087c03e906ed5cc720a57f18de5329f4007
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-@astro
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170952
-base-commit: 1df86fce588d2229a8bc19ea340e09253c0ad09f
+ pkgs/os-specific/linux/nftables/default.nix | 16 +++++++---------
+ pkgs/top-level/python-packages.nix          |  5 +++++
+ 2 files changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
+index 8485a868d8a5..051ca1963051 100644
+--- a/pkgs/os-specific/linux/nftables/default.nix
++++ b/pkgs/os-specific/linux/nftables/default.nix
+@@ -8,8 +8,6 @@
+ , withXtables ? true , iptables
+ }:
+ 
+-with lib;
+-
+ stdenv.mkDerivation rec {
+   version = "1.0.2";
+   pname = "nftables";
+@@ -28,8 +26,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libmnl libnftnl libpcap
+     gmp jansson libedit
+-  ] ++ optional withXtables iptables
+-    ++ optional withPython python3;
++  ] ++ lib.optional withXtables iptables
++    ++ lib.optional withPython python3;
+ 
+   preConfigure = ''
+     substituteInPlace ./configure --replace /usr/bin/file ${file}/bin/file
+@@ -46,12 +44,12 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--with-json"
+     "--with-cli=editline"
+-  ] ++ optional (!withDebugSymbols) "--disable-debug"
+-    ++ optional (!withPython) "--disable-python"
+-    ++ optional withPython "--enable-python"
+-    ++ optional withXtables "--with-xtables";
++  ] ++ lib.optional (!withDebugSymbols) "--disable-debug"
++    ++ lib.optional (!withPython) "--disable-python"
++    ++ lib.optional withPython "--enable-python"
++    ++ lib.optional withXtables "--with-xtables";
+ 
+-  meta = {
++  meta = with lib; {
+     description = "The project that aims to replace the existing {ip,ip6,arp,eb}tables framework";
+     homepage = "https://netfilter.org/projects/nftables/";
+     license = licenses.gpl2Only;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3616171dfdfd..e4236c1d2d2e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5595,6 +5595,11 @@ in {
+ 
+   nextcord = callPackage ../development/python-modules/nextcord { };
+ 
++  nftables = toPythonModule (pkgs.nftables.override {
++    python3 = python;
++    withPython = true;
++  });
++
+   nghttp2 = (toPythonModule (pkgs.nghttp2.override {
+     inherit (self) python cython setuptools;
+     inherit (pkgs) ncurses;
