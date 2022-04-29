@@ -1,52 +1,48 @@
-From: =?utf-8?q?Tomek_Ma=C5=84ko?= <tomek.manko@railgun-solutions.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] docker: add a patch to fix Docker buildkit when using ZFS graph driver.
-Date: Fri, 29 Apr 2022 11:56:50 +0000
-Message-ID: <170900.patch.0d184240b1d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] docker: 20.10.13 -> 20.10.14
+Date: Fri, 29 Apr 2022 11:56:51 +0000
+Message-ID: <170900.patch.4f66697ff437@nixpkgs.nixlore.dev>
 In-Reply-To: <170900@nixpkgs.nixlore.dev>
 References: <170900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170900/commits/0d184240b1d34b62c1d1dc740335987d6afd3f7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170900/commits/4f66697ff43753b55f68311c0839b6d27c133e62
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch incorporates changes merged into the upstream in this PR:
-https://github.com/moby/moby/pull/43136
-
-(cherry picked from commit 3d25f046b39158959e64444da2483ea2b30aad3b)
+https://docs.docker.com/engine/release-notes/#201014
+(cherry picked from commit ae79018c44e9023602a619a4179a8ce30c72b48b)
 ---
- pkgs/applications/virtualization/docker/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/applications/virtualization/docker/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index dadebbd5fc40..1e1b37828f85 100644
+index 1e1b37828f85..02e8b9b6b86c 100644
 --- a/pkgs/applications/virtualization/docker/default.nix
 +++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -10,7 +10,7 @@ rec {
-       , containerdRev, containerdSha256
-       , tiniRev, tiniSha256, buildxSupport ? true, composeSupport ? true
-       # package dependencies
--      , stdenv, fetchFromGitHub, buildGoPackage
-+      , stdenv, fetchFromGitHub, fetchpatch, buildGoPackage
-       , makeWrapper, installShellFiles, pkg-config, glibc
-       , go-md2man, go, containerd, runc, docker-proxy, tini, libtool
-       , sqlite, iproute2, lvm2, systemd, docker-buildx, docker-compose_2
-@@ -77,6 +77,16 @@ rec {
- 
-       extraPath = optionals (stdenv.isLinux) (makeBinPath [ iproute2 iptables e2fsprogs xz xfsprogs procps util-linux git ]);
- 
-+      patches = [
-+        # This patch incorporates code from a PR fixing using buildkit with the ZFS graph driver.
-+        # It could be removed when a version incorporating this patch is released.
-+        (fetchpatch {
-+          name = "buildkit-zfs.patch";
-+          url = "https://github.com/moby/moby/pull/43136.patch";
-+          sha256 = "1WZfpVnnqFwLMYqaHLploOodls0gHF8OCp7MrM26iX8=";
-+        })
-+      ];
-+
-       postPatch = ''
-         patchShebangs hack/make.sh hack/make/
-       '';
+@@ -235,19 +235,19 @@ rec {
+   # Get revisions from
+   # https://github.com/moby/moby/tree/${version}/hack/dockerfile/install/*
+   docker_20_10 = callPackage dockerGen rec {
+-    version = "20.10.13";
++    version = "20.10.14";
+     rev = "v${version}";
+     sha256 = "sha256-eDwgqFx4io++SMOjhxMxVzqzcOgOnv6Xe/qmmPCvZts=";
+     moby-src = fetchFromGitHub {
+       owner = "moby";
+       repo = "moby";
+       rev = "v${version}";
+-      sha256 = "sha256-ajceIdMM8yAa+bvTjRwZ/zF7yTLF2LhGmbrweWni7hM=";
++      sha256 = "sha256-I5oxpFLH789I2Sb29OXDaM4fCbQT/KvPq0DYcAVp0aI=";
+     };
+     runcRev = "v1.0.3";
+     runcSha256 = "sha256-Tl/JKbIpao+FCjngPzaVkxse50zo3XQ9Mg/AdkblMcI=";
+-    containerdRev = "v1.5.10";
+-    containerdSha256 = "sha256-ee0dwWSGedo08omKOmZtW5qQ1J5M9Mm+kZHq7a+zyT4=";
++    containerdRev = "v1.5.11";
++    containerdSha256 = "sha256-YzFtv6DIjImSK0SywxhZrEeEmCnHTceAi3pfwnPubKg=";
+     tiniRev = "v0.19.0";
+     tiniSha256 = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
+   };
