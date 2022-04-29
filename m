@@ -1,15 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grass: 7.8.6 -> 8.0.1
-Date: Fri, 29 Apr 2022 23:17:27 +0000
-Message-ID: <165324.c1113856276@nixpkgs.nixlore.dev>
-In-Reply-To: <165324@nixpkgs.nixlore.dev>
-References: <165324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.oci: 2.60.0 -> 2.61.0
+Date: Fri, 29 Apr 2022 23:18:41 +0000
+Message-ID: <165462.c1113856693@nixpkgs.nixlore.dev>
+In-Reply-To: <165462@nixpkgs.nixlore.dev>
+References: <165462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165324#issuecomment-1113856276
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165462#issuecomment-1113856693
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+[Already on a newer version](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/oci/default.nix#L53)
