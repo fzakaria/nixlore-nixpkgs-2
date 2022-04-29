@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 0.3.49 -> 0.3.51
-Date: Fri, 29 Apr 2022 10:34:39 +0000
-Message-ID: <168804.c1113156826@nixpkgs.nixlore.dev>
-In-Reply-To: <168804@nixpkgs.nixlore.dev>
-References: <168804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] *: riscv fixes/changes
+Date: Fri, 29 Apr 2022 11:19:20 +0000
+Message-ID: <168826.c1113189064@nixpkgs.nixlore.dev>
+In-Reply-To: <168826@nixpkgs.nixlore.dev>
+References: <168826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168804#issuecomment-1113156826
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#issuecomment-1113189064
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...why is ofborg-eval-lib-tests trying to bootstrap a rustc?
+I managed to get u-boot fixed https://github.com/NickCao/u-boot-starfive/commit/d5f53001d7324c9680ab39c8a4c87ac03a4162b8, thanks @zhaofengli for pointing the direction.
