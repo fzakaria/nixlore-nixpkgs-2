@@ -1,15 +1,17 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-mimir: add initial module
-Date: Fri, 29 Apr 2022 13:20:36 +0000
-Message-ID: <170829.c1113303154@nixpkgs.nixlore.dev>
-In-Reply-To: <170829@nixpkgs.nixlore.dev>
-References: <170829@nixpkgs.nixlore.dev>
+Subject: Re: Document how to work around dynamic linking problems caused by glibc updates
+Date: Fri, 29 Apr 2022 13:21:35 +0000
+Message-ID: <170897.c1113304193@nixpkgs.nixlore.dev>
+In-Reply-To: <170897@nixpkgs.nixlore.dev>
+References: <170897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170829#issuecomment-1113303154
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170897#issuecomment-1113304193
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada Oh, no harm done at all! Just did a brain dump here :). If you're interested in discussing the idea further, you could message me on matrix `@bjth:matrix.org`.
+I didn't realize there was actually a way to work around this? When I encounter it I just try to use less from my non-NixOS distro so everything I need is glibc 2.34.
+
+Are you referring to messing with `LD_PRELOAD` as described in the related discussion you provided? I'd love to work on addressing this but I would appreciate a few more clues on how if you have them.
