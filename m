@@ -1,12 +1,12 @@
 From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.gtts: 2.2.3 -> 2.2.4
-Date: Fri, 29 Apr 2022 22:52:53 +0000
-Message-ID: <164288.c1113848340@nixpkgs.nixlore.dev>
+Date: Fri, 29 Apr 2022 22:53:00 +0000
+Message-ID: <164288.c1113848401@nixpkgs.nixlore.dev>
 In-Reply-To: <164288@nixpkgs.nixlore.dev>
 References: <164288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164288#issuecomment-1113848340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164288#issuecomment-1113848401
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
