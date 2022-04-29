@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 1.1.53 -> 1.1.57
-Date: Fri, 29 Apr 2022 16:20:49 +0000
-Message-ID: <170833.c1113497550@nixpkgs.nixlore.dev>
-In-Reply-To: <170833@nixpkgs.nixlore.dev>
-References: <170833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix etebase-server pyproject build error
+Date: Fri, 29 Apr 2022 16:22:48 +0000
+Message-ID: <170672.c1113499632@nixpkgs.nixlore.dev>
+In-Reply-To: <170672@nixpkgs.nixlore.dev>
+References: <170672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170833#issuecomment-1113497550
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170672#issuecomment-1113499632
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @SuperSandro2000 who also plays factorio
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/834
