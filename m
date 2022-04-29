@@ -1,33 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] wine: Disable parallel building until dlltool is fixed
-Date: Fri, 29 Apr 2022 21:26:47 +0000
-Message-ID: <170943.patch.74e705c3df97@nixpkgs.nixlore.dev>
-In-Reply-To: <170943@nixpkgs.nixlore.dev>
-References: <170943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gusb: 0.3.7 -> 0.3.10
+Date: Fri, 29 Apr 2022 21:32:20 +0000
+Message-ID: <170928.merged.1651267940@nixpkgs.nixlore.dev>
+In-Reply-To: <170928@nixpkgs.nixlore.dev>
+References: <170928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170943/commits/74e705c3df979bd405af767607a4d716188c9627
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170928
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/wine/base.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-index 7788b13b4ecb..47852d69e3ba 100644
---- a/pkgs/applications/emulators/wine/base.nix
-+++ b/pkgs/applications/emulators/wine/base.nix
-@@ -175,7 +175,9 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
-     done
-   '';
- 
--  enableParallelBuilding = true;
-+  # Until https://github.com/NixOS/nixpkgs/pull/172617 is applied,
-+  # parallel builds do not always work because of a bug in dlltool.
-+  enableParallelBuilding = false;
- 
-   # https://bugs.winehq.org/show_bug.cgi?id=43530
-   # https://github.com/NixOS/nixpkgs/issues/31989
+Merged into master as 79c5420d1e02f7cca08f9b801919b41eaaf76e98.
