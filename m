@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab-pages.service fails in test
-Date: Thu, 28 Apr 2022 19:24:37 +0000
-Message-ID: <132295.c1112575334@nixpkgs.nixlore.dev>
-In-Reply-To: <132295@nixpkgs.nixlore.dev>
-References: <132295@nixpkgs.nixlore.dev>
+Subject: Re: missing libc in RPATH breaks executables in initramfs
+Date: Fri, 29 Apr 2022 05:24:13 +0000
+Message-ID: <132212.c1112887612@nixpkgs.nixlore.dev>
+In-Reply-To: <132212@nixpkgs.nixlore.dev>
+References: <132212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132295#issuecomment-1112575334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132212#issuecomment-1112887612
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
