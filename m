@@ -1,17 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: enable tests
-Date: Fri, 29 Apr 2022 17:46:04 +0000
-Message-ID: <170828.c1113568253@nixpkgs.nixlore.dev>
-In-Reply-To: <170828@nixpkgs.nixlore.dev>
-References: <170828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdepend: init at 2.10.3
+Date: Fri, 29 Apr 2022 17:50:03 +0000
+Message-ID: <170614.rc862021051@nixpkgs.nixlore.dev>
+In-Reply-To: <170614.rc861976512@nixpkgs.nixlore.dev>
+References: <170614@nixpkgs.nixlore.dev> <170614.rc861976512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170828#issuecomment-1113568253
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170614#discussion_r862021051
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do agree with you @Mindavi about concerns over these tests causing problems, and in some cases (see qemu) I've initially only enabled tests in a variant included in the `passthru.tests`. The biggest problem I see with this though, is that fails to properly deal with a package's numerous variants because of the self-referential problems `passthru.tests` has - and how we usually address them - i.e. allow `callPackage` to feed in the package from the top-level nixpkgs fixed-point. In this case only the vanilla package ever gets tested (let's not go into the semantics of `myCurlVariant.tests` therefore being misleading).
+> diff --git a/pkgs/development/tools/analysis/pdepend/default.nix b/pkgs/development/tools/analysis/pdepend/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    makeWrapper ${php}/bin/php $out/bin/pdepend \
+> +      --add-flags "$out/libexec/pdepend/pdepend.phar"
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "
+> +      PHP Depend is an adaptation of the established Java
 
-As for the time spent, I tend to think more about the potential time saved in catching problems early.
+Added a `longDescription` and updated `description`.
