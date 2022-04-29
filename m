@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] couchdb3: 3.2.1 -> 3.2.2
-Date: Fri, 29 Apr 2022 19:45:25 +0000
-Message-ID: <170393.c1113663353@nixpkgs.nixlore.dev>
-In-Reply-To: <170393@nixpkgs.nixlore.dev>
-References: <170393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: 9.55.0 -> 9.56.1
+Date: Fri, 29 Apr 2022 20:39:20 +0000
+Message-ID: <170336.rc862136254@nixpkgs.nixlore.dev>
+In-Reply-To: <170336.patch.2047e6eb7de7@nixpkgs.nixlore.dev>
+References: <170336@nixpkgs.nixlore.dev> <170336.patch.2047e6eb7de7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170393#issuecomment-1113663353
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170336#discussion_r862136254
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+> @@ -30,19 +30,14 @@ let
+> [...]
+>    src = fetchurl {
+>      url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs9${lib.versions.minor version}${lib.versions.patch version}/ghostscript-${version}.tar.xz";
+> -    sha512 = "27g72152mlwlalg232jxdhaf3ykgmqwi2pccbkwfygql1h9iz40plfbwbs1n0fkvm4zwzg5r9cr8g7w2dxih4jldiidv7rflxdy1is2";
+> +    sha512 = "22ysgdprh960rxmxyk2fy2my47cdrhfhbrwar1955hvad54iw79l916drp92wh3qzbxw6z40i70wk00vz8bn2ryig7qgpc1q01m2npy";
+>    };
+>  
+>    patches = [
+> -    (fetchpatch {
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-170393-to-release-21.11 origin/release-21.11
-cd .worktree/backport-170393-to-release-21.11
-git checkout -b backport-170393-to-release-21.11
-ancref=$(git merge-base cef05334ef64fa0e544d3af8c645b3c8c290ee2a 14fca0ca6ff878cb3c071fe5c233b5fd5ad8d13b)
-git cherry-pick -x $ancref..14fca0ca6ff878cb3c071fe5c233b5fd5ad8d13b
-```
+Please remove the unused fetchpatch from inputs.
