@@ -1,17 +1,27 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.aws-lambda-builders: 1.14.0 -> 1.15.0
-Date: Fri, 29 Apr 2022 12:52:19 +0000
-Message-ID: <170578.r957687824@nixpkgs.nixlore.dev>
-In-Reply-To: <170578@nixpkgs.nixlore.dev>
-References: <170578@nixpkgs.nixlore.dev>
+Date: Fri, 29 Apr 2022 12:53:22 +0000
+Message-ID: <170578.rc861773083@nixpkgs.nixlore.dev>
+In-Reply-To: <170578.patch.835cbb4e6aa1@nixpkgs.nixlore.dev>
+References: <170578@nixpkgs.nixlore.dev> <170578.patch.835cbb4e6aa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170578#pullrequestreview-957687824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170578#discussion_r861773083
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
+> @@ -10,16 +10,16 @@
+> [...]
+>    disabled = pythonOlder "3.7";
+>  
+>    src = fetchFromGitHub {
+>      owner = "awslabs";
+>      repo = "aws-lambda-builders";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-ypzo0cYvP8LV74cQMzHIFDk3LH0bbEB4UxPxRuqe2fc=";
+> +    rev = "refs/tags/v${version}";
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+out of curiosity, why this update is needed?
