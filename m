@@ -1,77 +1,43 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tup: patch tup to find setuid fusermount
-Date: Fri, 29 Apr 2022 18:43:42 +0000
-Message-ID: <170931.patch.ac41d316f050@nixpkgs.nixlore.dev>
-In-Reply-To: <170931@nixpkgs.nixlore.dev>
-References: <170931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbcl: 2.1.11 -> 2.2.4
+Date: Fri, 29 Apr 2022 18:44:45 +0000
+Message-ID: <170932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170931/commits/ac41d316f050b120abf94901a079d7791f8f7c7b
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170932
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patching C sources to find programs out of PATH is discouraged
-but Tup otherwise tracks changes to PATH and should not be slowed
-down by a wrapper script.
+###### Description of changes
 
-Original fix from Sheena Artrip.
 
-Fix #107516
+
+###### Things done
+
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tools/build-managers/tup/default.nix      |  2 ++
- .../tup/fusermount-setuid.patch               | 31 +++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/tools/build-managers/tup/fusermount-setuid.patch
-
-diff --git a/pkgs/development/tools/build-managers/tup/default.nix b/pkgs/development/tools/build-managers/tup/default.nix
-index 403adaff89ed..0763f2e9359c 100644
---- a/pkgs/development/tools/build-managers/tup/default.nix
-+++ b/pkgs/development/tools/build-managers/tup/default.nix
-@@ -17,6 +17,8 @@ in stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ fuse pcre ];
- 
-+  patches = [ ./fusermount-setuid.patch ];
-+
-   configurePhase = ''
-     substituteInPlace  src/tup/link.sh --replace '`git describe' '`echo ${version}'
-     substituteInPlace Tuprules.tup --replace 'pcre-config' 'pkg-config libpcre'
-diff --git a/pkgs/development/tools/build-managers/tup/fusermount-setuid.patch b/pkgs/development/tools/build-managers/tup/fusermount-setuid.patch
-new file mode 100644
-index 000000000000..34b77ab8659a
---- /dev/null
-+++ b/pkgs/development/tools/build-managers/tup/fusermount-setuid.patch
-@@ -0,0 +1,31 @@
-+# Tup needs a setuid fusermount which may be outside $PATH.
-+
-+diff --git a/src/tup/server/fuse_server.c b/src/tup/server/fuse_server.c
-+index d4ab648d..2dc9294b 100644
-+--- a/src/tup/server/fuse_server.c
-++++ b/src/tup/server/fuse_server.c
-+@@ -105,16 +105,21 @@ static void *fuse_thread(void *arg)
-+ #if defined(__linux__)
-+ static int os_unmount(void)
-+ {
-+-	int rc;
-+ #ifdef FUSE3
-+-	rc = system("fusermount3 -u -z " TUP_MNT);
-++#define FUSERMOUNT "fusermount3"
-+ #else
-+-	rc = system("fusermount -u -z " TUP_MNT);
-++#define FUSERMOUNT "fusermount"
-+ #endif
-++	int rc;
-++	const char *cmd = (access("/run/wrappers/bin/" FUSERMOUNT, X_OK) == 0)
-++		? "/run/wrappers/bin/" FUSERMOUNT " -u -z " TUP_MNT
-++		: FUSERMOUNT " -u -z " TUP_MNT;
-++	rc = system(cmd);
-+ 	if(rc == -1) {
-+ 		perror("system");
-+ 	}
-+ 	return rc;
-++#undef FUSERMOUNT
-+ }
-+ #elif defined(__APPLE__)
-+ static int os_unmount(void)
+GitHub: https://github.com/NixOS/nixpkgs/pull/170932
+base-commit: 03e1b227400133d34ea850926b488d96c0094d1c
