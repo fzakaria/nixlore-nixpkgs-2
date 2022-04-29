@@ -1,17 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] nixos/orjail: Add module for orjail
-Date: Fri, 29 Apr 2022 10:45:00 +0000
-Message-ID: <160341.c1113164337@nixpkgs.nixlore.dev>
-In-Reply-To: <160341@nixpkgs.nixlore.dev>
-References: <160341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.holidays: 0.12 -> 0.13
+Date: Fri, 29 Apr 2022 21:47:23 +0000
+Message-ID: <160293.c1113776670@nixpkgs.nixlore.dev>
+In-Reply-To: <160293@nixpkgs.nixlore.dev>
+References: <160293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160341#issuecomment-1113164337
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160293#issuecomment-1113776670
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two things don't work yet:
-- The `orjail` script checks for EUID which has to be 0 and fails. Don't know on how to get it to work with security.wrappers
-- <strike>Resolving domain names often fails in `firejail` sandbox https://github.com/orjail/orjail/issues/91</strike>
+[Nixpkgs is already with this version](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/holidays/default.nix#L40)
