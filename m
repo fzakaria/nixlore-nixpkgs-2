@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clucene_core*: Make multi output
-Date: Tue, 26 Apr 2022 20:22:41 +0000
-Message-ID: <105875.closed.1651004561@nixpkgs.nixlore.dev>
-In-Reply-To: <105875@nixpkgs.nixlore.dev>
-References: <105875@nixpkgs.nixlore.dev>
+Subject: Re: Short-timed periodic freezes in Firefox
+Date: Fri, 29 Apr 2022 04:24:24 +0000
+Message-ID: <106018.c1112863829@nixpkgs.nixlore.dev>
+In-Reply-To: <106018@nixpkgs.nixlore.dev>
+References: <106018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105875
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106018#issuecomment-1112863829
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
