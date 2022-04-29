@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jaen" <jaen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.tests.boot.biosUsb.x86_64-linux fails on hydra: "cpage out of range (5)"
-Date: Fri, 29 Apr 2022 20:49:23 +0000
-Message-ID: <170803.c1113714964@nixpkgs.nixlore.dev>
-In-Reply-To: <170803@nixpkgs.nixlore.dev>
-References: <170803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.37.116 -> 1.38.109 and fix VAAPI/Vulkan
+Date: Fri, 29 Apr 2022 20:51:27 +0000
+Message-ID: <170655.rc862143027@nixpkgs.nixlore.dev>
+In-Reply-To: <170655.rc861894586@nixpkgs.nixlore.dev>
+References: <170655@nixpkgs.nixlore.dev> <170655.rc861894586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170803#issuecomment-1113714964
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170655#discussion_r862143027
+X-GitHub-Login: jaen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even in the past weeks the job has been failing occasionally.  I usually don't even look into the log anymore unless it failed twice.  Locally I don't get an error on the same commit.  Once Hydra's queue runner gets fixed, we'll see if it succeeds.
+> diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+> @@ -41,63 +40,61 @@
+> [...]
+> +
+> +# For Vulkan support (--enable-features=Vulkan)
+> +, vulkanSupport ? false, addOpenGLRunpath
+> +, enableVulkan ? vulkanSupport
+>  }:
+>  
+> -let
+> +with lib;
+
+I've changed it to the `inherit` option, hopefully it's acceptable.
