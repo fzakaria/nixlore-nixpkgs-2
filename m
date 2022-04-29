@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CHICKEN docs and updates
-Date: Fri, 22 Apr 2022 12:02:23 +0000
-Message-ID: <134514.merged.1650628943@nixpkgs.nixlore.dev>
-In-Reply-To: <134514@nixpkgs.nixlore.dev>
-References: <134514@nixpkgs.nixlore.dev>
+Subject: Re: wal2json
+Date: Fri, 29 Apr 2022 04:24:10 +0000
+Message-ID: <134452.c1112863715@nixpkgs.nixlore.dev>
+In-Reply-To: <134452@nixpkgs.nixlore.dev>
+References: <134452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134514
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134452#issuecomment-1112863715
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9d8ace0ae0466f59419bca4dffa4dd433e899c3.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
