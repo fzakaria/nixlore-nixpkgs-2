@@ -1,61 +1,41 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-llvm-cov: init at 0.3.0
-Date: Fri, 29 Apr 2022 20:05:39 +0000
-Message-ID: <170938.patch.5d47c1b7da02@nixpkgs.nixlore.dev>
-In-Reply-To: <170938@nixpkgs.nixlore.dev>
-References: <170938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] odp-dpdk: 1.30.1.0_DPDK_19.11 -> 1.35.0.0_DPDK_19.11
+Date: Fri, 29 Apr 2022 20:09:37 +0000
+Message-ID: <170939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170938/commits/5d47c1b7da02fd0f4210c9dd6f5859544c72aa9b
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170939
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/cargo-llvm-cov/default.nix     | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+Fixing failing build (https://hydra.nixos.org/build/174736553)
 
-diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-new file mode 100644
-index 000000000000..524f522dc2dd
---- /dev/null
-+++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, rustPlatform, libllvm }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "cargo-llvm-cov";
-+  version = "0.3.0";
-+
-+  doCheck = false;
-+
-+  buildInputs = [ libllvm ];
-+
-+  src = builtins.fetchTarball {
-+    url = "https://crates.io/api/v1/crates/${pname}/${version}/download";
-+    sha256 = "sha256:0iswa2cdaf2123vfc42yj9l8jx53k5jm2y51d4xqc1672hi4620l";
-+  };
-+
-+  cargoSha256 = "sha256-RzIkW/eytU8ZdZ18x0sGriJ2xvjVW+8hB85In12dXMg=";
-+  meta = with lib; {
-+    description = "Cargo llvm cov generates code coverage via llvm.";
-+    homepage = "https://github.com/taiki-e/cargo-llvm-cov";
-+    license = with licenses; [ mit asl20 ];
-+    maintainers = with maintainers; [ DieracDelta ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0b091de97eaf..6dddb3ebd23a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13603,6 +13603,7 @@ with pkgs;
-   cargo-graph = callPackage ../tools/package-management/cargo-graph { };
-   cargo-license = callPackage ../tools/package-management/cargo-license { };
-   cargo-llvm-lines = callPackage ../development/tools/rust/cargo-llvm-lines { };
-+  cargo-llvm-cov = callPackage ../development/tools/rust/cargo-llvm-cov { };
-   cargo-outdated = callPackage ../tools/package-management/cargo-outdated {
-     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
-   };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170939
+base-commit: 970990288545d967358c0bebf56a1748c39f00ee
