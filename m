@@ -1,15 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv/check-meta: add a warning for maintainerless derivations
-Date: Sat, 30 Apr 2022 07:34:50 +0000
-Message-ID: <170992.c1113941651@nixpkgs.nixlore.dev>
-In-Reply-To: <170992@nixpkgs.nixlore.dev>
-References: <170992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ldc 1.29.0
+Date: Sat, 30 Apr 2022 07:39:45 +0000
+Message-ID: <170910.c1113942247@nixpkgs.nixlore.dev>
+In-Reply-To: <170910@nixpkgs.nixlore.dev>
+References: <170910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170992#issuecomment-1113941651
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170910#issuecomment-1113942247
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe in some far-away future when the `maintainers` field is used very differently than nowadays.  Another common issue is that one or more maintainers are listed but none has done anything around the package for years.
+Result of `nixpkgs-review pr 170910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- Literate
+- btdu
+- cheesecutter
+- dmd
+- dtools
+- dub
+- gtkd
+- ldc
+- onedrive
+- rund
+- sambamba
+- tilix
