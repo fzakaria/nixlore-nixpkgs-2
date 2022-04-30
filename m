@@ -1,32 +1,31 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: systemd initrd improvements
-Date: Sat, 30 Apr 2022 12:26:20 +0000
-Message-ID: <171021.c1113980448@nixpkgs.nixlore.dev>
-In-Reply-To: <171021@nixpkgs.nixlore.dev>
-References: <171021@nixpkgs.nixlore.dev>
+Subject: Re: wineWowPackages.staging fails to build
+Date: Sat, 30 Apr 2022 12:31:40 +0000
+Message-ID: <170946.c1113981132@nixpkgs.nixlore.dev>
+In-Reply-To: <170946@nixpkgs.nixlore.dev>
+References: <170946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171021#issuecomment-1113980448
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170946#issuecomment-1113981132
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct .link units are part of udev. Not networkd. This is also pointed
-out in the manpage systemd.link
+At e2d150f6b17175c16b8bfeb452790efb1170bf44 mingw fails to build...
 
-On Sat, 30 Apr 2022, 14:20 Janne Heß, ***@***.***> wrote:
-
-> @dasJ <https://github.com/dasJ> requested your review on: #171021
-> <https://github.com/NixOS/nixpkgs/pull/171021> nixos/udev: systemd initrd
-> improvements.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/171021#event-6527996912>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAEZNI422ANJCAQ3ERV2KSDVHUQQPANCNFSM5UYJD4LQ>
-> .
-> You are receiving this because your review was requested.Message ID:
-> ***@***.***>
->
+```
+error: builder for '/nix/store/nl2vwg5k1m1wldgnh5wch0qcbzirlxk3-mingw-w64-i686-w64-mingw32-9.0.0.drv' failed with exit code 2;
+       last 10 log lines:
+       > i686-w64-mingw32-dlltool: failed to open temporary head file: D3DCompiler_dll_h.o: No such file or directory
+       > make[3]: *** [Makefile:83807: lib32/libd3dcompiler_36.a] Error 1
+       > mv -f crt/.deps/lib32_libucrt_extra_a-ucrtbase_compat.Tpo crt/.deps/lib32_libucrt_extra_a-ucrtbase_compat.Po
+       > rm lib32/libapi-ms-win-core-winrt-registration-l1-1-0.a lib32/libapi-ms-win-core-winrt-error-l1-1-1.a lib32/libapi-ms-win-ro-typeresolution-l1-1-0.a lib32/libapi-ms-win-core-winrt-error-l1-1-0.a lib32/libapi-ms-win-core-winrt-l1-1-0.a lib32/libapi-ms-win-core-winrt-roparameterizediid-l1-1-0.a lib32/libapi-ms-win-core-synch-l1-2-0.a lib32/libapi-ms-win-core-winrt-robuffer-l1-1-0.a lib32/libapi-ms-win-core-winrt-string-l1-1-0.a
+       > make[3]: Leaving directory '/build/mingw-w64-v9.0.0/mingw-w64-crt'
+       > make[2]: *** [Makefile:13841: all] Error 2
+       > make[2]: Leaving directory '/build/mingw-w64-v9.0.0/mingw-w64-crt'
+       > make[1]: *** [Makefile:364: all-recursive] Error 1
+       > make[1]: Leaving directory '/build/mingw-w64-v9.0.0'
+       > make: *** [Makefile:305: all] Error 2
+       For full logs, run 'nix log /nix/store/nl2vwg5k1m1wldgnh5wch0qcbzirlxk3-mingw-w64-i686-w64-mingw32-9.0.0.drv'.
+```
