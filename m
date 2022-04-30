@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `pkgs._type = "pkgs"`
-Date: Sat, 30 Apr 2022 10:24:04 +0000
-Message-ID: <167665.c1113964143@nixpkgs.nixlore.dev>
-In-Reply-To: <167665@nixpkgs.nixlore.dev>
-References: <167665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.modules: Allow making _module.args internal
+Date: Sat, 30 Apr 2022 11:43:08 +0000
+Message-ID: <167776.merged.1651318988@nixpkgs.nixlore.dev>
+In-Reply-To: <167776@nixpkgs.nixlore.dev>
+References: <167776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167665#issuecomment-1113964143
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167776
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #171012 for `release-21.11`.
+Merged into master as c2451ed1a2ebdd25d5f6b343f2182f3457bb4cfb.
