@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Even more minimal JRE
-Date: Sat, 30 Apr 2022 10:31:58 +0000
-Message-ID: <169775.c1113964964@nixpkgs.nixlore.dev>
-In-Reply-To: <169775@nixpkgs.nixlore.dev>
-References: <169775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: 4.2.4 -> 4.2.5
+Date: Sat, 30 Apr 2022 10:58:54 +0000
+Message-ID: <170025.c1113967978@nixpkgs.nixlore.dev>
+In-Reply-To: <170025@nixpkgs.nixlore.dev>
+References: <170025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169775#issuecomment-1113964964
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170025#issuecomment-1113967978
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sgtm. For repro,  you can use `nix-store -r --check` to rebuild on the same machine even. (Although that doesn't check instruction set impurities, fwiw. This stuff is best-effort anyway.) See  https://wiki.debian.org/ReproducibleBuilds/Howto for binary reproducibility hints.
+> Just wondering, can you reproduce this issue?
+
+I wanted to confirm this before merging but unfortunately I won't have the time in the next few weeks. Let's merge this and see what happens next time, as you suggest.
+
+Thanks!
