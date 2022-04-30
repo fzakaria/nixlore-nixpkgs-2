@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python applications propagate python and messes up PATH
-Date: Sat, 30 Apr 2022 21:29:36 +0000
-Message-ID: <170887.c1114056978@nixpkgs.nixlore.dev>
-In-Reply-To: <170887@nixpkgs.nixlore.dev>
-References: <170887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phwmon: dont break patches
+Date: Sat, 30 Apr 2022 21:34:18 +0000
+Message-ID: <170960.merged.1651354458@nixpkgs.nixlore.dev>
+In-Reply-To: <170960@nixpkgs.nixlore.dev>
+References: <170960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170887#issuecomment-1114056978
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170960
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->That's on purpose not done to avoid a rebuild.
-
-ha I seebut that may be worth a comment then, do you mind if I add one ?
+Merged into master as 0ad99dd32eee7d811a03b7a02462caef26fb139e.
