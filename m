@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydeps: init at 1.10.17
-Date: Sat, 30 Apr 2022 15:19:45 +0000
-Message-ID: <171038.c1114005401@nixpkgs.nixlore.dev>
-In-Reply-To: <171038@nixpkgs.nixlore.dev>
-References: <171038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyradio: 0.8.9.16 -> 0.8.9.17
+Date: Sat, 30 Apr 2022 15:20:44 +0000
+Message-ID: <170885.merged.1651332044@nixpkgs.nixlore.dev>
+In-Reply-To: <170885@nixpkgs.nixlore.dev>
+References: <170885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171038#issuecomment-1114005401
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170885
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- pydeps (python39Packages.pydeps)
-- python310Packages.pydeps
+Merged into master as ebd442ebd63f4ba65a397bdbe4ec312e5dc8107d.
