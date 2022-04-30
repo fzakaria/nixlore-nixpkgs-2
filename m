@@ -1,19 +1,17 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] zsh: 5.8 -> 5.8.1
-Date: Sat, 30 Apr 2022 22:41:50 +0000
-Message-ID: <171052.r958524953@nixpkgs.nixlore.dev>
-In-Reply-To: <171052@nixpkgs.nixlore.dev>
-References: <171052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.ibis-framework: 2.1.1 -> 3.0.2
+Date: Sat, 30 Apr 2022 22:43:12 +0000
+Message-ID: <170756.r958525011@nixpkgs.nixlore.dev>
+In-Reply-To: <170756@nixpkgs.nixlore.dev>
+References: <170756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171052#pullrequestreview-958524953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170756#pullrequestreview-958525011
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
-
-`nixpkgs-review` reveals no new failures, macos 10.15, nixos x86_64 & aarch64. Tested `nixosTests.oh-my-zsh` and `nixosTests.zsh-history` x86_64
 
 Reviewed-by: risicle <risicle@users.noreply.github.com>
