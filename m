@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: 0.6.17 -> 0.6.18
-Date: Sat, 30 Apr 2022 22:07:22 +0000
-Message-ID: <171004.r958523404@nixpkgs.nixlore.dev>
-In-Reply-To: <171004@nixpkgs.nixlore.dev>
-References: <171004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions: auto-update
+Date: Sat, 30 Apr 2022 22:31:26 +0000
+Message-ID: <171037.merged.1651357886@nixpkgs.nixlore.dev>
+In-Reply-To: <171037@nixpkgs.nixlore.dev>
+References: <171037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171004#pullrequestreview-958523404
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171037
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64. passthru tests happy, nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as 28216de86bc6063692be892d2c883fd264ed57a6.
