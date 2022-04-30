@@ -1,19 +1,27 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bleak: 0.14.2 -> 0.14.3
-Date: Sat, 30 Apr 2022 13:28:50 +0000
-Message-ID: <171011.r958489471@nixpkgs.nixlore.dev>
-In-Reply-To: <171011@nixpkgs.nixlore.dev>
-References: <171011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.ibis-framework: 2.1.1 -> 3.0.2
+Date: Sat, 30 Apr 2022 13:31:15 +0000
+Message-ID: <170756.rc862356099@nixpkgs.nixlore.dev>
+In-Reply-To: <170756.rc862354833@nixpkgs.nixlore.dev>
+References: <170756@nixpkgs.nixlore.dev> <170756.rc862354833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171011#pullrequestreview-958489471
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170756#discussion_r862356099
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
+> @@ -8,57 +8,61 @@
+> [...]
+>  , numpy
+>  , pandas
+>  , parsy
+>  , poetry-core
+> +, poetry-dynamic-versioning
+>  , pyarrow
+> +, pydantic
+>  , pytest
 
-Successfully tested bleak from this PR's `HEAD` with their [example code](https://github.com/hbldh/bleak#usage).
-
-Reviewed-by: oxzi <oxzi@users.noreply.github.com>
+pytest automatically gets imported when using `pytestCheckHook`
