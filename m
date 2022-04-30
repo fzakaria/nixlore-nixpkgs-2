@@ -1,41 +1,54 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] umlet: 14.3.0 -> 15.0.0
-Date: Sat, 30 Apr 2022 15:34:14 +0000
-Message-ID: <171039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] umlet: 14.3.0 -> 15.0.0
+Date: Sat, 30 Apr 2022 15:34:15 +0000
+Message-ID: <171039.patch.073ee0e4ab0b@nixpkgs.nixlore.dev>
+In-Reply-To: <171039@nixpkgs.nixlore.dev>
+References: <171039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171039/commits/073ee0e4ab0b7d326a58d05fbe7dce8644ce4e6d
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-New release, <https://www.umlet.com/changes.htm>.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171039
-base-commit: ebd442ebd63f4ba65a397bdbe4ec312e5dc8107d
+ pkgs/tools/misc/umlet/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/misc/umlet/default.nix b/pkgs/tools/misc/umlet/default.nix
+index d88e0bdea15e..aca04546fd2a 100644
+--- a/pkgs/tools/misc/umlet/default.nix
++++ b/pkgs/tools/misc/umlet/default.nix
+@@ -1,14 +1,16 @@
+ { lib, stdenv, fetchurl, jre, unzip, runtimeShell }:
+ 
+-stdenv.mkDerivation rec {
+-  major = "14";
+-  minor = "3";
+-  version = "${major}.${minor}.0";
++let
++  major = "15";
++  minor = "0";
++  patch = "0";
++in stdenv.mkDerivation rec {
+   pname = "umlet";
++  version = "${major}.${minor}.${patch}";
+ 
+   src = fetchurl {
+-    url = "http://www.umlet.com/umlet_${major}_${minor}/umlet-standalone-${version}.zip";
+-    sha256 = "0jfyxjxsjx29xhs3fl0f574nyncmk9j5jp8zlgd401mcaznn9c7l";
++    url = "https://www.umlet.com/umlet_${major}_${minor}/umlet-standalone-${version}.zip";
++    sha256 = "sha256-gdvhqYGyrFuQhhrkF26wXb3TQLRCLm59/uSxTPmHdAE=";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
+@@ -43,7 +45,7 @@ stdenv.mkDerivation rec {
+       UMLet runs stand-alone or as Eclipse plug-in on Windows, macOS and
+       Linux.
+     '';
+-    homepage = "http://www.umlet.com";
++    homepage = "https://www.umlet.com";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ oxzi ];
+     platforms = platforms.all;
