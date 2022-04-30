@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.82.0 -> 7.83.0
-Date: Sat, 30 Apr 2022 00:55:11 +0000
-Message-ID: <170654.c1113879620@nixpkgs.nixlore.dev>
-In-Reply-To: <170654@nixpkgs.nixlore.dev>
-References: <170654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix homepage
+Date: Sat, 30 Apr 2022 00:57:49 +0000
+Message-ID: <170954.merged.1651280269@nixpkgs.nixlore.dev>
+In-Reply-To: <170954@nixpkgs.nixlore.dev>
+References: <170954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170654#issuecomment-1113879620
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170954
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't we find out in `staging-next`? I'll test curl on 811647cecd03abf058c85b9e4f6450bfc81aca52, if it's broken I'll test it on cbdf1f436c9ed50fa12e6473892fc7f07f80fafd to double check the break is not preexisting.
+Merged into master as 1e5a283288e236bce82eb5e9e8dcec704cb033c1.
