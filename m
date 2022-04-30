@@ -1,42 +1,43 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sasutils: add man pages
-Date: Sat, 30 Apr 2022 13:56:20 +0000
-Message-ID: <171033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sasutils: add man pages
+Date: Sat, 30 Apr 2022 13:56:21 +0000
+Message-ID: <171033.patch.d1e739139b66@nixpkgs.nixlore.dev>
+In-Reply-To: <171033@nixpkgs.nixlore.dev>
+References: <171033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171033/commits/d1e739139b663e13ddcae195b11f73e2fbd719c8
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Install the provided man pages.
-
-cc @aij
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171033
-base-commit: d7de07547a9eaf8ccac222f30fea47f7c805ca9e
+ pkgs/os-specific/linux/sasutils/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/sasutils/default.nix b/pkgs/os-specific/linux/sasutils/default.nix
+index 4298e003a00f..fd1a6f0b049b 100644
+--- a/pkgs/os-specific/linux/sasutils/default.nix
++++ b/pkgs/os-specific/linux/sasutils/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, python3Packages, fetchFromGitHub, sg3_utils }:
++{ lib, python3Packages, fetchFromGitHub, installShellFiles, sg3_utils }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "sasutils";
+@@ -11,8 +11,14 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "0kh5pcc2shdmrvqqi2y1zamzsfvk56pqgwqgqhjfz4r6yfpm04wl";
+   };
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
+   propagatedBuildInputs = [ sg3_utils ];
+ 
++  postInstall = ''
++    installManPage doc/man/man1/*.1
++  '';
++
+   meta = with lib; {
+     homepage = "https://github.com/stanford-rc/sasutils";
+     description = "A set of command-line tools to ease the administration of Serial Attached SCSI (SAS) fabrics";
