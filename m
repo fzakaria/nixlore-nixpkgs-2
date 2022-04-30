@@ -1,15 +1,15 @@
-From: "emacsomancer" <emacsomancer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some Nix packages installed on Guix System fail to launch with an error referencing `GLIBC_PRIVATE`
-Date: Sat, 30 Apr 2022 21:51:44 +0000
-Message-ID: <171050.c1114059672@nixpkgs.nixlore.dev>
-In-Reply-To: <171050@nixpkgs.nixlore.dev>
-References: <171050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildVimPlugin: add vimCommandCheckHook
+Date: Sat, 30 Apr 2022 21:54:25 +0000
+Message-ID: <170879.merged.1651355665@nixpkgs.nixlore.dev>
+In-Reply-To: <170879@nixpkgs.nixlore.dev>
+References: <170879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171050#issuecomment-1114059672
-X-GitHub-Login: emacsomancer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170879
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a fix? Or a decent workaround?
+Merged into master as 9663a29afa9ae4ad8a5bd69b8fd307d9c4563180.
