@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildVimPlugin: add vimCommandCheckHook
-Date: Sat, 30 Apr 2022 21:54:25 +0000
-Message-ID: <170879.merged.1651355665@nixpkgs.nixlore.dev>
-In-Reply-To: <170879@nixpkgs.nixlore.dev>
-References: <170879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-web: 0.6.17 -> 0.6.18
+Date: Sat, 30 Apr 2022 22:07:22 +0000
+Message-ID: <171004.r958523404@nixpkgs.nixlore.dev>
+In-Reply-To: <171004@nixpkgs.nixlore.dev>
+References: <171004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170879
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171004#pullrequestreview-958523404
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9663a29afa9ae4ad8a5bd69b8fd307d9c4563180.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. passthru tests happy, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
