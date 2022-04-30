@@ -1,19 +1,18 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] qemu: add patches for CVE-2021-4206 & CVE-2021-4207
-Date: Sat, 30 Apr 2022 19:27:19 +0000
-Message-ID: <171049.r958514427@nixpkgs.nixlore.dev>
-In-Reply-To: <171049@nixpkgs.nixlore.dev>
-References: <171049@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.spacy won't build on Darwin x86
+Date: Sat, 30 Apr 2022 19:51:46 +0000
+Message-ID: <171055.c1114044632@nixpkgs.nixlore.dev>
+In-Reply-To: <171055@nixpkgs.nixlore.dev>
+References: <171055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171049#pullrequestreview-958514427
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171055#issuecomment-1114044632
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The dependency on parameterizedtestcase is via our currently packaged version of smart-open. Bumping smart-open to 6.0.0 will drop the dependency on parameterizedtestcase, but spacy also depends on pathy which does not yet support smart-open 6.0.0 and will require upstream changes.
 
-Thanks again
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+https://github.com/RaRe-Technologies/smart_open/releases/tag/v6.0.0
+https://github.com/justindujardin/pathy
