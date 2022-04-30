@@ -1,47 +1,52 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scalafix,scalafmt: use setJavaClassPath, drop jdk dep
-Date: Sat, 30 Apr 2022 22:32:46 +0000
-Message-ID: <171067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scalafix: use setJavaClassPath, drop jdk dep
+Date: Sat, 30 Apr 2022 22:32:47 +0000
+Message-ID: <171067.patch.c099a082e5e9@nixpkgs.nixlore.dev>
+In-Reply-To: <171067@nixpkgs.nixlore.dev>
+References: <171067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171067/commits/c099a082e5e9cf7b05f85ddf104298f420f374b3
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-These packages were pulling in the entire JDK just to use the classpath
-setup-hook, replace the jdk dep with the hook directly.
-
-We could instead set this ourselves with a classpath wildcard or
-something*, but for now just clean up the current approach.
-
-* (`"-cp ${deps}/share/java/\*"` or so)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171067
-base-commit: 28216de86bc6063692be892d2c883fd264ed57a6
+ pkgs/development/tools/scalafix/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix             | 1 -
+ 2 files changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/scalafix/default.nix b/pkgs/development/tools/scalafix/default.nix
+index a38b6cee8524..3c936d78492b 100644
+--- a/pkgs/development/tools/scalafix/default.nix
++++ b/pkgs/development/tools/scalafix/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, jdk, jre, coursier, makeWrapper }:
++{ lib, stdenv, jre, coursier, makeWrapper, setJavaClassPath }:
+ 
+ let
+   baseName = "scalafix";
+@@ -20,8 +20,8 @@ stdenv.mkDerivation {
+   pname = baseName;
+   inherit version;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ jdk deps ];
++  nativeBuildInputs = [ makeWrapper setJavaClassPath ];
++  buildInputs = [ deps ];
+ 
+   dontUnpack = true;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e665d0bdc23d..c10d157dfe24 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13792,7 +13792,6 @@ with pkgs;
+   metals = callPackage ../development/tools/metals { };
+   scalafix = callPackage ../development/tools/scalafix {
+     jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+-    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
+   scalafmt = callPackage ../development/tools/scalafmt { };
+ 
