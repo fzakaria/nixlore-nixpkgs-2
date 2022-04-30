@@ -1,59 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namecoin: fix version parsing for nix-env, reduce with lib usage
-Date: Sat, 30 Apr 2022 00:31:40 +0000
-Message-ID: <170957.patch.2dfffd1700e6@nixpkgs.nixlore.dev>
-In-Reply-To: <170957@nixpkgs.nixlore.dev>
-References: <170957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] platformsh: fix version parsing with nix-env
+Date: Sat, 30 Apr 2022 00:32:47 +0000
+Message-ID: <170958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170957/commits/2dfffd1700e6c482ca1a4e23e85afdc4e12f9ea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170958
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/namecoin/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/blockchains/namecoin/default.nix b/pkgs/applications/blockchains/namecoin/default.nix
-index d5c739e00f4a..e9b9d1044107 100644
---- a/pkgs/applications/blockchains/namecoin/default.nix
-+++ b/pkgs/applications/blockchains/namecoin/default.nix
-@@ -1,15 +1,14 @@
- { lib, stdenv, fetchFromGitHub, openssl, boost, libevent, autoreconfHook, db4, miniupnpc, eject, pkg-config, qt4, protobuf, qrencode, hexdump
- , withGui }:
- 
--with lib;
- stdenv.mkDerivation rec {
--  pname = "namecoin" + optionalString (!withGui) "d";
--  version = "nc22.0";
-+  pname = "namecoin" + lib.optionalString (!withGui) "d";
-+  version = "22.0";
- 
-   src = fetchFromGitHub {
-     owner = "namecoin";
-     repo = "namecoin-core";
--    rev = version;
-+    rev = "nc${version}";
-     sha256 = "sha256-Z3CLDe0c4IpFPPTie8yoh0kcuvGmiegSgl4ITNSDkgY=";
-   };
- 
-@@ -26,7 +25,7 @@ stdenv.mkDerivation rec {
-     db4
-     miniupnpc
-     eject
--  ] ++ optionals withGui [
-+  ] ++ lib.optionals withGui [
-     qt4
-     protobuf
-     qrencode
-@@ -38,7 +37,7 @@ stdenv.mkDerivation rec {
-     "--with-boost-libdir=${boost.out}/lib"
-   ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "Decentralized open source information registration and transfer system based on the Bitcoin cryptocurrency";
-     homepage = "https://namecoin.org";
-     license = licenses.mit;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170958
+base-commit: d731df50f2ead61a08b8da3403f8eb3d115b85c2
