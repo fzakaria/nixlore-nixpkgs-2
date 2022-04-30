@@ -1,19 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocp-index: 1.3.1 -> 1.3.3
-Date: Fri, 29 Apr 2022 22:20:03 +0000
-Message-ID: <163427.c1113812960@nixpkgs.nixlore.dev>
-In-Reply-To: <163427@nixpkgs.nixlore.dev>
-References: <163427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scons: 4.1.0 -> 4.3.0
+Date: Sat, 30 Apr 2022 11:12:52 +0000
+Message-ID: <163183.c1113969813@nixpkgs.nixlore.dev>
+In-Reply-To: <163183@nixpkgs.nixlore.dev>
+References: <163183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163427#issuecomment-1113812960
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163183#issuecomment-1113969813
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163427` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ocaml-top
+Can you elaborate on your patch? How does it "give a better out-of-box experience for us NixOS users"? What happens without this patch?
