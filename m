@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.ibis-framework: 2.1.1 -> 3.0.2
-Date: Sat, 30 Apr 2022 18:40:49 +0000
-Message-ID: <170756.rc862385428@nixpkgs.nixlore.dev>
-In-Reply-To: <170756.patch.95092c39941f@nixpkgs.nixlore.dev>
-References: <170756@nixpkgs.nixlore.dev> <170756.patch.95092c39941f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runitor: init at 0.9.2
+Date: Sat, 30 Apr 2022 18:41:58 +0000
+Message-ID: <170566.c1114034891@nixpkgs.nixlore.dev>
+In-Reply-To: <170566@nixpkgs.nixlore.dev>
+References: <170566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170756#discussion_r862385428
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170566#issuecomment-1114034891
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
-> @@ -138,13 +124,15 @@ buildPythonPackage rec {
-> [...]
-> +    for backend in ${lib.concatStringsSep " " backends}; do
-> +      python ci/datamgr.py load "$backend"
->      done
->  
-> -    wait
-> -  '' + lib.optionalString (lib.versionOlder version "3.0.0") ''
-> -    export PYTEST_BACKENDS="${backendsString}"
-> +    python -c 'import ibis; assert ibis.__version__ == "${version}"'
-
-Why do we assert the version here? We are downloading from a tag above so I don't think we need this.
+I don't know why, yet, but the tests experience a network failure on the ofborg builders... I don't have much time to look into why that is this weekend, so... For the moment, would you mind disabling the tests (or even just those specific tests, if possible...)? Feel free to add a `TODO(cole-h): figure out why tests fail loopback networking in ofborg` comment above it, if you so desire. (FWIW: It builds just fine on my local machine, no networking issues whatsoever.)
