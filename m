@@ -1,31 +1,27 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv/check-meta: add a warning for maintainerless derivations
-Date: Sat, 30 Apr 2022 08:16:25 +0000
-Message-ID: <170992.c1113946872@nixpkgs.nixlore.dev>
-In-Reply-To: <170992@nixpkgs.nixlore.dev>
-References: <170992@nixpkgs.nixlore.dev>
+Subject: Re: nixos.tests.boot.biosUsb.x86_64-linux fails on hydra: "cpage out of range (5)"
+Date: Sat, 30 Apr 2022 08:22:18 +0000
+Message-ID: <170803.c1113947798@nixpkgs.nixlore.dev>
+In-Reply-To: <170803@nixpkgs.nixlore.dev>
+References: <170803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170992#issuecomment-1113946872
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170803#issuecomment-1113947798
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe instead we could add some easy way that allows you to enable this if you want. So you can easily check your own derivations. Dont know how to do this exactly though (~@mohe2015)
+> Even in the past weeks the job has been failing occasionally. I usually don't even look into the log anymore unless it failed twice. Locally I don't get an error on the same commit. Once Hydra's queue runner gets fixed, we'll see if it succeeds.
 
-I've now gated this behind a new `showDerivationWarnings` config option:
-```
-ckie@cookiemonster ~/git/nixpkgs -> nix-build --expr '(import ./. { config = {showDerivationWarnings = true;};}).hello'
-trace: Package python3-minimal-3.9.10 in /home/ckie/git/nixpkgs/pkgs/development/interpreters/python/cpython/default.nix:491 has no maintainers, continuing anyway.
-[..snip..]
-/nix/store/g124820p9hlv4lj8qplzxw1c44dxaw1k-hello-2.12
-```
+Yes, I completely agree. Let's keep this ticket to track the instability, though.
 
-> I don't know... this approach feels too annoying. Just look at the `hello` example. It's very trivial package, but there already you get warnings for many packages that intuitively don't much relate to the package. Also, it will bother on every evaluation, i.e. any time it's used; that's just not useful IMHO.
+> Possibly, the `Error 0c00 reading sector` certainly overlaps, and it seems `cpage out of range (5)` is also USB-related. I guess the question now is which is the cause and which is the effect?
 
-Well, if we want to get closer to addressing the considerable amount of orphans we need something like this.
+Ok, I now think the `cpage out of range (5)` is the cause and the `Error 0c00 reading sector` is the effect: AFAICT what happens is:
+* ISOLINUX asks the BIOS to read bzImage (presumably with `int 0x13` or somesuch)
+* the BIOS (SeaBIOS) uses USB to get this file from qemu
+* qemu [produces the `cpage out of range (5)` error](https://github.com/qemu/qemu/blob/master/hw/usb/hcd-ehci.c#L1197) and aborts the USB transfer
+* the BIOS presumably picks up the error and [reports it as 0c00](http://www.ctyme.com/intr/rb-0606.htm#Table234)
 
-> Maybe in some far-away future when the `maintainers` field is used very differently than nowadays. Another common issue is that one or more maintainers are listed but none has done anything around the package for years.
-
-Strawman? Addressing everything in one PR [is not feasible](https://github.com/NixOS/nixpkgs/pull/157455#issuecomment-1031842885).
+So it seems like there is something wonky in the USB communication between SeaBIOS and qemu. I had a bit of a look but the implementations look reasonable on both sides at first glance. I wonder if we could run this test with SeaBIOS debugging enabled, but using a different SeaBIOS was not as simple as adding `bios = "${pkgs.seabios}/Csm16.bin";` to the `biosUsb` test ;). Anyone more well-versed in qemu?
