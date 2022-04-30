@@ -1,76 +1,49 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] purescript: 0.14.7 -> 0.15.0
-Date: Sat, 30 Apr 2022 08:56:27 +0000
-Message-ID: <171001.patch.2804a5019321@nixpkgs.nixlore.dev>
-In-Reply-To: <171001@nixpkgs.nixlore.dev>
-References: <171001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: fix desktop icon location
+Date: Sat, 30 Apr 2022 08:58:29 +0000
+Message-ID: <171002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171001/commits/2804a50193218970757c25de26d21357fc6954de
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171002
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/compilers/purescript/purescript/default.nix | 6 +++---
- .../purescript/purescript/test-minimal-module/Main.js       | 2 +-
- .../purescript/purescript/test-minimal-module/default.nix   | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+Some applications will not find the discord icon where it's currently stored.
 
-diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
-index cbf36516465b..897348daf3dd 100644
---- a/pkgs/development/compilers/purescript/purescript/default.nix
-+++ b/pkgs/development/compilers/purescript/purescript/default.nix
-@@ -18,7 +18,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "purescript";
--  version = "0.14.7";
-+  version = "0.15.0";
- 
-   # These hashes can be updated automatically by running the ./update.sh script.
-   src =
-@@ -26,12 +26,12 @@ in stdenv.mkDerivation rec {
-     then
-     fetchurl {
-       url = "https://github.com/${pname}/${pname}/releases/download/v${version}/macos.tar.gz";
--      sha256 = "0pc07xv5h7jgiy04rcrnsjb97nk5zs7jrvcsqggn0izlnrcyi8rc";
-+      sha256 = "09d9pwba6fzc08m3nkc7xni29yr12gw5fj00aa77n9kxmsba0fkb";
-     }
-     else
-     fetchurl {
-       url = "https://github.com/${pname}/${pname}/releases/download/v${version}/linux64.tar.gz";
--      sha256 = "0vcjxb1v76wg4hmisnw0pp6wl0pwp4fa19cw08zdhgy62w06mqfa";
-+      sha256 = "1ygp6wvbgl3y15wq1q41j9kg2ndaxr32rpgbzfzyd9zb8n9z8lpx";
-     };
- 
- 
-diff --git a/pkgs/development/compilers/purescript/purescript/test-minimal-module/Main.js b/pkgs/development/compilers/purescript/purescript/test-minimal-module/Main.js
-index a3547e206b7c..3f53065d2571 100644
---- a/pkgs/development/compilers/purescript/purescript/test-minimal-module/Main.js
-+++ b/pkgs/development/compilers/purescript/purescript/test-minimal-module/Main.js
-@@ -1,6 +1,6 @@
- "use strict"
- 
--exports.log = function (s) {
-+export const log = function (s) {
-     return function () {
-         console.log(s);
-         return {};
-diff --git a/pkgs/development/compilers/purescript/purescript/test-minimal-module/default.nix b/pkgs/development/compilers/purescript/purescript/test-minimal-module/default.nix
-index 5f01298960cd..9bc694cd73f3 100644
---- a/pkgs/development/compilers/purescript/purescript/test-minimal-module/default.nix
-+++ b/pkgs/development/compilers/purescript/purescript/test-minimal-module/default.nix
-@@ -3,9 +3,9 @@
- runCommand "purescript-test-minimal-module" {} ''
-   ${purescript}/bin/purs compile -o ./output ${./.}/Main.purs
- 
--  echo 'require("./output/Main/index.js").main()' > node.js
-+  echo 'import {main} from "./output/Main/index.js"; main()' > node.mjs
- 
--  ${nodejs}/bin/node node.js | grep "hello world" || echo "did not output hello world"
-+  ${nodejs}/bin/node node.mjs | grep "hello world" || (echo "did not output hello world"; exit 1)
- 
-   touch $out
- ''
+${out}/share/pixmaps and $XDG_DATA_DIRS/share/pixmaps are not part of the freedesktop icon theme spec. /usr/share/pixmaps is. There are some packages that have been patched to recognize this non standard path. Those packages may be depending that non-stndard path so here we only add the equivalent hicolor theme fallback path.
+
+###### Description of changes
+
+Added valid path for freedesktop icon specification lookup. See https://specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html#directory_layout
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+`nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
+3 packages built:
+discord discord-canary discord-ptb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171002
+base-commit: f678ad7c7a306f5a073fbb68e93a074ca2d1f054
