@@ -1,27 +1,23 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygo: 0.16.0 -> 0.23.0
-Date: Sat, 30 Apr 2022 12:12:43 +0000
-Message-ID: <167556.rc862349260@nixpkgs.nixlore.dev>
-In-Reply-To: <167556.rc844172270@nixpkgs.nixlore.dev>
-References: <167556@nixpkgs.nixlore.dev> <167556.rc844172270@nixpkgs.nixlore.dev>
+Subject: Re: systemd-cryptsetup is broken when used with tpm2
+Date: Sat, 30 Apr 2022 13:04:04 +0000
+Message-ID: <167994.c1113985658@nixpkgs.nixlore.dev>
+In-Reply-To: <167994@nixpkgs.nixlore.dev>
+References: <167994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167556#discussion_r862349260
-X-GitHub-Login: eliasnaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167994#issuecomment-1113985658
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/tinygo/clang-env.patch b/pkgs/development/compilers/tinygo/clang-env.patch
-> @@ -0,0 +1,47 @@
-> [...]
-> +--- compileopts/config.go
-> ++++ compileopts/config.go
-> +@@ -231,6 +231,8 @@ func (c *Config) CFlags() []string {
-> + 		path, _ := c.LibcPath("picolibc")
-> + 		cflags = append(cflags,
-> + 			"--sysroot="+path,
-> ++			"-isystem", "@libclang_inc@",
-> ++			"-isystem", filepath.Join(path, "include"),
+@flokli I really don't see the issue since overriding LD_LIBRARY_PATH only works when not using setuid
+@ymatsiuk no, we don't have to patchelf cryptsetup, we have to patchelf systemd.
 
-Added upstream.
+From the `dlopen` man page:
+> (ELF only) If the executable file for the calling program contains a DT_RPATH tag, and does not contain a DT_RUNPATH tag, then the directories listed in the DT_RPATH tag are searched.
+>
+> If, at the time that the program was started, the environment variable LD_LIBRARY_PATH was defined to contain a colon-separated list of directories, then these are searched. (As a security measure this variable is ignored for set-user-ID and set-group-ID programs.)
+>
+> (ELF only) If the executable file for the calling program contains a DT_RUNPATH tag, then the directories listed in that tag are searched.
