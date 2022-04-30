@@ -1,28 +1,25 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] vim: update spacevim to fix deoplete bug
-Date: Sat, 30 Apr 2022 19:20:35 +0000
-Message-ID: <171056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.xknx: 0.20.4 -> 0.21.0
+Date: Sat, 30 Apr 2022 20:02:19 +0000
+Message-ID: <171057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171056
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171057
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Description of changes
-
-This is the commit needed:
-
-https://github.com/SpaceVim/SpaceVim/commit/b730079c880a69b8ff773bb6b3134613e91b919f
+https://github.com/XKNX/xknx/releases/tag/0.21.0
 
 ###### Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
 - [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
@@ -36,8 +33,8 @@ https://github.com/SpaceVim/SpaceVim/commit/b730079c880a69b8ff773bb6b3134613e91b
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
   - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171056
-base-commit: d770c33587d1ad73b0959c88479439c4aaa1dd90
+GitHub: https://github.com/NixOS/nixpkgs/pull/171057
+base-commit: 870249df2cc640e2278cd0bc599ebbb246b00802
