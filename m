@@ -1,15 +1,27 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ldc 1.29.0
-Date: Sat, 30 Apr 2022 15:22:26 +0000
-Message-ID: <170910.c1114005793@nixpkgs.nixlore.dev>
-In-Reply-To: <170910@nixpkgs.nixlore.dev>
-References: <170910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coccinelle: 1.1.0 -> 1.1.1
+Date: Sat, 30 Apr 2022 15:31:00 +0000
+Message-ID: <171019.rc862367506@nixpkgs.nixlore.dev>
+In-Reply-To: <171019.rc862356981@nixpkgs.nixlore.dev>
+References: <171019@nixpkgs.nixlore.dev> <171019.rc862356981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170910#issuecomment-1114005793
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171019#discussion_r862367506
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah this PR updates dmd and ldc that's why. Could we do this PR without dmd update or this PR is taking over the other PR #170903 ? From the error log, ldc itself should be fine.
+> diff --git a/pkgs/development/tools/misc/coccinelle/default.nix b/pkgs/development/tools/misc/coccinelle/default.nix
+> @@ -1,21 +1,36 @@
+> [...]
+>    pname = "coccinelle";
+> -  version = "1.1.0";
+> +  version = "1.1.1";
+>  
+> -  src = fetchurl {
+> -    url = "https://coccinelle.gitlabpages.inria.fr/website/distrib/${pname}-${version}.tar.gz";
+> -    sha256 = "0k0x4qnxzj8fymkp6y9irggcah070hj7hxq8l6ddj8ccpmjbhnsb";
+> +  src = fetchFromGitHub {
+
+Can you add a comment about this in the source? we should definitely switch back in case it becomes available again.
