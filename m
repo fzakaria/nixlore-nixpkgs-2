@@ -1,17 +1,15 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TigerVNC: .vncserver-wrapped: couldn't find "xinit" on your PATH.
-Date: Sat, 12 Mar 2022 21:25:14 +0000
-Message-ID: <109500.c1065965234@nixpkgs.nixlore.dev>
-In-Reply-To: <109500@nixpkgs.nixlore.dev>
-References: <109500@nixpkgs.nixlore.dev>
+Subject: Re: GCC Cross Compiler Strip
+Date: Sat, 30 Apr 2022 23:24:23 +0000
+Message-ID: <109295.c1114071334@nixpkgs.nixlore.dev>
+In-Reply-To: <109295@nixpkgs.nixlore.dev>
+References: <109295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109500#issuecomment-1065965234
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109295#issuecomment-1114071334
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You probably could make it work.
-
-I never bothered. I start the vncserver when I need it, from the command line. An always running vncserver makes me uncomfortable.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
