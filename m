@@ -1,45 +1,96 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coccinelle: 1.1.0 -> 1.1.1
-Date: Sat, 30 Apr 2022 11:58:14 +0000
-Message-ID: <171019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coccinelle: 1.1.0 -> 1.1.1
+Date: Sat, 30 Apr 2022 11:58:15 +0000
+Message-ID: <171019.patch.d3515dd4a78f@nixpkgs.nixlore.dev>
+In-Reply-To: <171019@nixpkgs.nixlore.dev>
+References: <171019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171019/commits/d3515dd4a78f041a84c275e7caf9bbb13e9f8922
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update to 1.1.1
-
-use github mirror instead.
-update license. (use proper one)
-enable test (I could not find any reason why disabled)
-ran nixpkgs-fmt
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171019
-base-commit: 46cf1b978133b993eacf30a3c564df29044df0e5
+ .../tools/misc/coccinelle/default.nix         | 54 +++++++++++++++----
+ 1 file changed, 43 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/coccinelle/default.nix b/pkgs/development/tools/misc/coccinelle/default.nix
+index 2d9aa55ed050..66424e439684 100644
+--- a/pkgs/development/tools/misc/coccinelle/default.nix
++++ b/pkgs/development/tools/misc/coccinelle/default.nix
+@@ -1,21 +1,53 @@
+-{ fetchurl, lib, stdenv, python3, ncurses, ocamlPackages, pkg-config }:
++{ stdenv
++, lib
++, fetchFromGitHub
++, fetchpatch
++, ocamlPackages
++, pkg-config
++, autoreconfHook
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "coccinelle";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+-  src = fetchurl {
+-    url = "https://coccinelle.gitlabpages.inria.fr/website/distrib/${pname}-${version}.tar.gz";
+-    sha256 = "0k0x4qnxzj8fymkp6y9irggcah070hj7hxq8l6ddj8ccpmjbhnsb";
++  src = fetchFromGitHub {
++    repo = pname;
++    rev = version;
++    owner = "coccinelle";
++    hash = "sha256-rS9Ktp/YcXF0xUtT4XZtH5F9huvde0vRztY7vGtyuqY=";
+   };
+ 
++  patches = [
++    # Fix data path lookup.
++    # https://github.com/coccinelle/coccinelle/pull/270
++    (fetchpatch {
++      url = "https://github.com/coccinelle/coccinelle/commit/540888ff426e0b1f7907b63ce26e712d1fc172cc.patch";
++      sha256 = "sha256-W8RNIWDAC3lQ5bG+gD50r7x919JIcZRpt3QSOSMWpW4=";
++    })
++  ];
++
++  nativeBuildInputs = with ocamlPackages; [
++    autoreconfHook
++    pkg-config
++    ocaml
++    findlib
++    menhir
++  ];
++
+   buildInputs = with ocamlPackages; [
+-    ocaml findlib menhir
+-    ocaml_pcre parmap stdcompat
+-    python3 ncurses pkg-config
++    ocaml_pcre
++    parmap
++    pyml
++    stdcompat
+   ];
+ 
+-  doCheck = false;
++  strictDeps = true;
++
++  postPatch = ''
++    # Ensure dependencies from Nixpkgs are picked up.
++    rm -rf bundles/
++  '';
+ 
+   meta = {
+     description = "Program to apply semantic patches to C code";
+@@ -33,8 +65,8 @@ stdenv.mkDerivation rec {
+       and others) for finding and fixing bugs in systems code.
+     '';
+ 
+-    homepage = "http://coccinelle.lip6.fr/";
+-    license = lib.licenses.gpl2;
++    homepage = "https://coccinelle.gitlabpages.inria.fr/website/";
++    license = lib.licenses.gpl2Only;
+     platforms = lib.platforms.unix;
+     maintainers = [ lib.maintainers.thoughtpolice ];
+   };
