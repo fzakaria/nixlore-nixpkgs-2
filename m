@@ -1,46 +1,39 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update some low-key fdo packages
-Date: Sat, 30 Apr 2022 22:43:25 +0000
-Message-ID: <171071@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/4]_umockdev:_0.17.8_=E2=86=92_0.17.9?=
+Date: Sat, 30 Apr 2022 22:43:26 +0000
+Message-ID: <171071.patch.35b85a126d8a@nixpkgs.nixlore.dev>
+In-Reply-To: <171071@nixpkgs.nixlore.dev>
+References: <171071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171071/commits/35b85a126d8a23a6b563bb21308a2c067006153e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- umockdev: 0.17.8 → 0.17.9
-- umockdev: Make library path references absolute
-- power-profile-daemon: 0.10.1 → 0.11
-	- Replace installed tests with checkPhase since installed tests are pointless here [as pointed out by upstream](https://gitlab.freedesktop.org/hadess/power-profiles-daemon/-/merge_requests/92#note_1150784).
-- bolt: 0.9.1 → 0.9.2
-	- Tried to remove the `LD_LIBRARY_PATH` hack but the project actually does not use `umockdev-wrapper` – that needs to be fixed first.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/martinpitt/umockdev/releases/tag/0.17.9
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171071
-base-commit: 73268cc1b4297b5c09d8bb74ba97dcddd04b5122
+ pkgs/development/libraries/umockdev/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
+index fbf5a71bb4b1..fd35a94922e6 100644
+--- a/pkgs/development/libraries/umockdev/default.nix
++++ b/pkgs/development/libraries/umockdev/default.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "umockdev";
+-  version = "0.17.8";
++  version = "0.17.9";
+ 
+   outputs = [ "bin" "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "https://github.com/martinpitt/umockdev/releases/download/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-s3zeWJxw5ohUtsv4NZGKcdP8khEYzIXycbBrAzdnVoU=";
++    sha256 = "sha256-FEmWjJVmKKckC30zULGI/mZ3VNtirnweZq2gKh/Y5VE=";
+   };
+ 
+   nativeBuildInputs = [
