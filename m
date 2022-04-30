@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btcpayserver: 1.4.7 -> 1.5.1
-Date: Sat, 30 Apr 2022 16:32:22 +0000
-Message-ID: <171030.merged.1651336342@nixpkgs.nixlore.dev>
-In-Reply-To: <171030@nixpkgs.nixlore.dev>
-References: <171030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.ibis-framework: 2.1.1 -> 3.0.2
+Date: Sat, 30 Apr 2022 16:32:25 +0000
+Message-ID: <170756.c1114015971@nixpkgs.nixlore.dev>
+In-Reply-To: <170756@nixpkgs.nixlore.dev>
+References: <170756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171030
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170756#issuecomment-1114015971
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b29229e63e51c3a9b0da60d1e2fb8d93c5259c2a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/495
