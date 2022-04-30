@@ -1,10 +1,12 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-stage-1: Remove unnecessary binaries
-Date: Sat, 30 Apr 2022 12:50:41 +0000
-Message-ID: <171024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-stage-1: Remove unnecessary binaries
+Date: Sat, 30 Apr 2022 12:50:42 +0000
+Message-ID: <171024.patch.0411b51a0056@nixpkgs.nixlore.dev>
+In-Reply-To: <171024@nixpkgs.nixlore.dev>
+References: <171024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171024/commits/0411b51a00565552bf376d723f364508efdff4ce
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,31 +22,72 @@ because we don't use that logic in NixOS and
 systemd-veritysetup-generator because stage 1 has no veritysetup support
 (yet) and if it had, we still wouldn't want to include the generator
 unconditionally.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171024
-base-commit: 153690d104f2d82264f8e10f37fcd8b812da0640
+ nixos/modules/system/boot/luksroot.nix       |  1 +
+ nixos/modules/system/boot/systemd/initrd.nix | 19 +++++++++++++------
+ 2 files changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index 57fc02a2e322..4103a7af57cd 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -992,6 +992,7 @@ in
+       ];
+       storePaths = [
+         "${config.boot.initrd.systemd.package}/lib/systemd/systemd-cryptsetup"
++        "${config.boot.initrd.systemd.package}/lib/systemd/system-generators/systemd-cryptsetup-generator"
+       ];
+ 
+     };
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index a93fda11bec2..2ec521a98449 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -105,6 +105,9 @@ let
+         opts = options ++ optional autoFormat "x-systemd.makefs" ++ optional autoResize "x-systemd.growfs";
+       in "${device} /sysroot${mountPoint} ${fsType} ${lib.concatStringsSep "," opts}") fileSystems);
+ 
++  needMakefs = lib.any (fs: fs.autoFormat) fileSystems;
++  needGrowfs = lib.any (fs: fs.autoResize) fileSystems;
++
+   kernel-name = config.boot.kernelPackages.kernel.name or "kernel";
+   modulesTree = config.system.modulesTree.override { name = kernel-name + "-modules"; };
+   firmware = config.hardware.firmware;
+@@ -360,18 +363,22 @@ in {
+       storePaths = [
+         # systemd tooling
+         "${cfg.package}/lib/systemd/systemd-fsck"
+-        "${cfg.package}/lib/systemd/systemd-growfs"
++        (lib.mkIf needGrowfs "${cfg.package}/lib/systemd/systemd-growfs")
+         "${cfg.package}/lib/systemd/systemd-hibernate-resume"
+         "${cfg.package}/lib/systemd/systemd-journald"
+-        "${cfg.package}/lib/systemd/systemd-makefs"
++        (lib.mkIf needMakefs "${cfg.package}/lib/systemd/systemd-makefs")
+         "${cfg.package}/lib/systemd/systemd-modules-load"
+         "${cfg.package}/lib/systemd/systemd-remount-fs"
+         "${cfg.package}/lib/systemd/systemd-shutdown"
+         "${cfg.package}/lib/systemd/systemd-sulogin-shell"
+         "${cfg.package}/lib/systemd/systemd-sysctl"
+ 
+-        # additional systemd directories
+-        "${cfg.package}/lib/systemd/system-generators"
++        # generators
++        "${cfg.package}/lib/systemd/system-generators/systemd-debug-generator"
++        "${cfg.package}/lib/systemd/system-generators/systemd-fstab-generator"
++        "${cfg.package}/lib/systemd/system-generators/systemd-gpt-auto-generator"
++        "${cfg.package}/lib/systemd/system-generators/systemd-hibernate-resume-generator"
++        "${cfg.package}/lib/systemd/system-generators/systemd-run-generator"
+ 
+         # utilities needed by systemd
+         "${cfg.package.util-linux}/bin/mount"
+@@ -409,8 +416,8 @@ in {
+         mkdir -p $out/etc/systemd/system
+         touch $out/etc/systemd/system/systemd-{makefs,growfs}@.service
+       '')];
+-      services."systemd-makefs@".unitConfig.IgnoreOnIsolate = true;
+-      services."systemd-growfs@".unitConfig.IgnoreOnIsolate = true;
++      services."systemd-makefs@" = lib.mkIf needMakefs { unitConfig.IgnoreOnIsolate = true; };
++      services."systemd-growfs@" = lib.mkIf needGrowfs { unitConfig.IgnoreOnIsolate = true; };
+ 
+       services.initrd-nixos-activation = {
+         after = [ "initrd-fs.target" ];
