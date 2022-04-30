@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmd: remove references to dmd-bootstrap
-Date: Tue, 19 Apr 2022 08:16:10 +0000
-Message-ID: <111525.c1102265799@nixpkgs.nixlore.dev>
-In-Reply-To: <111525@nixpkgs.nixlore.dev>
-References: <111525@nixpkgs.nixlore.dev>
+Subject: Re: dmd keeps references to boostrap compiler
+Date: Sat, 30 Apr 2022 09:24:29 +0000
+Message-ID: <111475.c1113956533@nixpkgs.nixlore.dev>
+In-Reply-To: <111475@nixpkgs.nixlore.dev>
+References: <111475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111525#issuecomment-1102265799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111475#issuecomment-1113956533
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
