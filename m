@@ -1,195 +1,78 @@
-From: "Matthieu Coudron" <mcoudron@hotmail.com>
+From: "anpandey" <anpandey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim/update.py: fix handling of redirects
-Date: Sat, 30 Apr 2022 23:37:23 +0000
-Message-ID: <171078.patch.ca6cf8f22c60@nixpkgs.nixlore.dev>
-In-Reply-To: <171078@nixpkgs.nixlore.dev>
-References: <171078@nixpkgs.nixlore.dev>
+Subject: wireguard: Peer name resolution fails with dnscrypt-proxy2 enabled
+Date: Sat, 30 Apr 2022 23:50:57 +0000
+Message-ID: <171079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171078/commits/ca6cf8f22c6094b0333f773e491f4cbcb39849b4
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171079
+X-GitHub-Login: anpandey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/pluginupdate.py | 74 ++++++++++++++---------------
- 1 file changed, 37 insertions(+), 37 deletions(-)
+### Describe the bug
+I'm using dnsscrypt-proxy2 listening locally on localhost port 53 as my system DNS server. I also have `services.wireguard` enabled in a network namespace with a domain name as a peer endpoint. However, `wg` fails to properly resolve the endpoint address when the generated systemd service is run.
+```
+Apr 30 14:55:22 thinkpad-x1 wireguard-wg1-peer-<snip>-refresh-start[3270]: Name or service not known: `example.tld:50000'
+```
+This is what the relevant part of my `configuration.nix` looks like:
+```nix
+  networking = {
+    nameservers = [ "127.0.0.1" "::1" ];
+    networkmanager = {
+      enable = true;
+      dns = "none";
+    };
+    wireguard.interfaces = {
+      wg1 = {
+        preSetup = "${pkgs.iproute}/bin/ip netns add sn";
+        postShutdown = "${pkgs.iproute}/bin/ip netns del sn";
+        ips = [ "10.100.0.2/32" ];
+        interfaceNamespace = "sn";
+        listenPort = 50000;
+        peers = [
+          {
+            allowedIPs = [ "0.0.0.0/0" ];
+            endpoint = "example.tld:50000";
+            dynamicEndpointRefreshSeconds = 14400;
+          }
+        ];
+      };
+```
+### Additional context
 
-diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
-index 3cfdb1387053..b24d75a6b4d0 100644
---- a/maintainers/scripts/pluginupdate.py
-+++ b/maintainers/scripts/pluginupdate.py
-@@ -87,7 +87,8 @@ def make_request(url: str, token=None) -> urllib.request.Request:
-     return urllib.request.Request(url, headers=headers)
- 
- 
--Redirects = Dict['Repo', 'Repo']
-+# a dictionary of plugins and their new repositories
-+Redirects = Dict['PluginDesc', 'Repo']
- 
- class Repo:
-     def __init__(
-@@ -96,8 +97,8 @@ class Repo:
-         self.uri = uri
-         '''Url to the repo'''
-         self._branch = branch
--        # {old_uri: new_uri}
--        self.redirect: Redirects = {}
-+        # Redirect is the new Repo to use
-+        self.redirect: Optional['Repo'] = None
-         self.token = "dummy_token"
- 
-     @property
-@@ -207,7 +208,7 @@ class RepoGitHub(Repo):
-             )
- 
-             new_repo = RepoGitHub(owner=new_owner, repo=new_name, branch=self.branch)
--            self.redirect[self] = new_repo
-+            self.redirect = new_repo
- 
- 
-     def prefetch(self, commit: str) -> str:
-@@ -237,7 +238,7 @@ class RepoGitHub(Repo):
-     }}'''
- 
- 
--@dataclass
-+@dataclass(frozen=True)
- class PluginDesc:
-     repo: Repo
-     branch: str
-@@ -332,9 +333,19 @@ class Editor:
-         self.deprecated = deprecated or root.joinpath("deprecated.json")
-         self.cache_file = cache_file or f"{name}-plugin-cache.json"
- 
--    def get_current_plugins(self):
-+    def get_current_plugins(editor) -> List[Plugin]:
-         """To fill the cache"""
--        return get_current_plugins(self)
-+        with CleanEnvironment():
-+            cmd = ["nix", "eval", "--extra-experimental-features", "nix-command", "--impure", "--json", "--expr", editor.get_plugins]
-+            log.debug("Running command %s", cmd)
-+            out = subprocess.check_output(cmd)
-+        data = json.loads(out)
-+        plugins = []
-+        for name, attr in data.items():
-+            print("get_current_plugins: name %s" % name)
-+            p = Plugin(name, attr["rev"], attr["submodules"], attr["sha256"])
-+            plugins.append(p)
-+        return plugins
- 
-     def load_plugin_spec(self, config: FetchConfig, plugin_file) -> List[PluginDesc]:
-         '''CSV spec'''
-@@ -448,24 +459,10 @@ class CleanEnvironment(object):
-         self.empty_config.close()
- 
- 
--def get_current_plugins(editor: Editor) -> List[Plugin]:
--    with CleanEnvironment():
--        cmd = ["nix", "eval", "--extra-experimental-features", "nix-command", "--impure", "--json", "--expr", editor.get_plugins]
--        log.debug("Running command %s", cmd)
--        out = subprocess.check_output(cmd)
--    data = json.loads(out)
--    plugins = []
--    for name, attr in data.items():
--        print("get_current_plugins: name %s" % name)
--        p = Plugin(name, attr["rev"], attr["submodules"], attr["sha256"])
--        plugins.append(p)
--    return plugins
--
--
- def prefetch_plugin(
-     p: PluginDesc,
-     cache: "Optional[Cache]" = None,
--) -> Tuple[Plugin, Redirects]:
-+) -> Tuple[Plugin, Optional[Repo]]:
-     repo, branch, alias = p.repo, p.branch, p.alias
-     name = alias or p.repo.name
-     commit = None
-@@ -479,7 +476,7 @@ def prefetch_plugin(
-         return cached_plugin, repo.redirect
- 
-     has_submodules = repo.has_submodules()
--    print(f"prefetch {name}")
-+    log.debug(f"prefetch {name}")
-     sha256 = repo.prefetch(commit)
- 
-     return (
-@@ -488,7 +485,7 @@ def prefetch_plugin(
-     )
- 
- 
--def print_download_error(plugin: str, ex: Exception):
-+def print_download_error(plugin: PluginDesc, ex: Exception):
-     print(f"{plugin}: {ex}", file=sys.stderr)
-     ex_traceback = ex.__traceback__
-     tb_lines = [
-@@ -498,19 +495,21 @@ def print_download_error(plugin: str, ex: Exception):
-     print("\n".join(tb_lines))
- 
- def check_results(
--    results: List[Tuple[PluginDesc, Union[Exception, Plugin], Redirects]]
-+    results: List[Tuple[PluginDesc, Union[Exception, Plugin], Optional[Repo]]]
- ) -> Tuple[List[Tuple[PluginDesc, Plugin]], Redirects]:
-     ''' '''
--    failures: List[Tuple[str, Exception]] = []
-+    failures: List[Tuple[PluginDesc, Exception]] = []
-     plugins = []
--    # {old: new} plugindesc
--    redirects: Dict[Repo, Repo] = {}
-+    redirects: Redirects = {}
-     for (pdesc, result, redirect) in results:
-         if isinstance(result, Exception):
--            failures.append((pdesc.name, result))
-+            failures.append((pdesc, result))
-         else:
--            plugins.append((pdesc, result))
--            redirects.update(redirect)
-+            new_pdesc = pdesc
-+            if redirect is not None:
-+                redirects.update({pdesc: redirect})
-+                new_pdesc = PluginDesc(redirect, pdesc.branch, pdesc.alias)
-+            plugins.append((new_pdesc, result))
- 
-     print(f"{len(results) - len(failures)} plugins were checked", end="")
-     if len(failures) == 0:
-@@ -591,13 +590,13 @@ class Cache:
- 
- def prefetch(
-     pluginDesc: PluginDesc, cache: Cache
--) -> Tuple[PluginDesc, Union[Exception, Plugin], dict]:
-+) -> Tuple[PluginDesc, Union[Exception, Plugin], Optional[Repo]]:
-     try:
-         plugin, redirect = prefetch_plugin(pluginDesc, cache)
-         cache[plugin.commit] = plugin
-         return (pluginDesc, plugin, redirect)
-     except Exception as e:
--        return (pluginDesc, e, {})
-+        return (pluginDesc, e, None)
- 
- 
- 
-@@ -606,7 +605,7 @@ def rewrite_input(
-     input_file: Path,
-     deprecated: Path,
-     # old pluginDesc and the new
--    redirects: Dict[PluginDesc, PluginDesc] = {},
-+    redirects: Redirects = {},
-     append: List[PluginDesc] = [],
- ):
-     plugins = load_plugins_from_csv(config, input_file,)
-@@ -618,9 +617,10 @@ def rewrite_input(
-         cur_date_iso = datetime.now().strftime("%Y-%m-%d")
-         with open(deprecated, "r") as f:
-             deprecations = json.load(f)
--        for old, new in redirects.items():
--            old_plugin, _ = prefetch_plugin(old)
--            new_plugin, _ = prefetch_plugin(new)
-+        for pdesc, new_repo in redirects.items():
-+            new_pdesc = PluginDesc(new_repo, pdesc.branch, pdesc.alias)
-+            old_plugin, _ = prefetch_plugin(pdesc)
-+            new_plugin, _ = prefetch_plugin(new_pdesc)
-             if old_plugin.normalized_name != new_plugin.normalized_name:
-                 deprecations[old_plugin.normalized_name] = {
-                     "new": new_plugin.normalized_name,
+I can confirm with dnscrypt-proxy2 disabled and NetworkManager DNS enabled, name resolution for the endpoint works. My guess is that the `wg` invocations are run in the specified network namespace (where dnscrypt-proxy2 is not reachable), so DNS resolution fails.
+
+Also interesting is that by directly using the IP address of the endpoint (so that the connection is usable), `curl` is able to use the locally running `dnscrypt-proxy2` instance.
+```
+$ sudo -E ip netns exec sn curl http://areallylongdomain.com/
+curl: (6) Could not resolve host: areallylongdomain.com
+```
+and running tcpdump:
+```
+$ sudo tcpdump -i lo 'port 53'
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on lo, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+16:32:30.720305 IP localhost.40461 > localhost.domain: 24251+ [1au] A? areallylongdomain.com. (50)
+16:32:30.737990 IP localhost.domain > localhost.40461: 24251 NXDomain 0/1/1 (123)
+```
+My guess is that `wg` is doing something different for name resolution (but it looks like [it uses getaddrinfo()](https://github.com/WireGuard/wireguard-tools/blob/88bc64366e939f916a02e8ac5c341c8df766bac4/src/config.c#L242)), or that the endpoint needs to be fully set up for name resolution to work.
+
+A fix for this might be similar to what's needed in #169128, where we can resolve the domain name for the endpoint before all other configuration (e.g. moving the `wg1` interface to its own namespace)
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.3, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.337193.5fb3a179605, nixos-unstable, nixpkgs"`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171079
