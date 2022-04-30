@@ -1,36 +1,28 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql: 5.7.37 -> 5.7.38
-Date: Sat, 30 Apr 2022 14:17:10 +0000
-Message-ID: <171036.patch.e7b245657f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <171036@nixpkgs.nixlore.dev>
-References: <171036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.ibis-framework: 2.1.1 -> 3.0.2
+Date: Sat, 30 Apr 2022 14:24:54 +0000
+Message-ID: <170756.c1113997409@nixpkgs.nixlore.dev>
+In-Reply-To: <170756@nixpkgs.nixlore.dev>
+References: <170756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171036/commits/e7b245657f2c107cbf8c18d02f4553d87573a2be
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170756#issuecomment-1113997409
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mysql/5.7.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/servers/sql/mysql/5.7.x.nix b/pkgs/servers/sql/mysql/5.7.x.nix
-index 1c8b21f399eb..2c01bfde9717 100644
---- a/pkgs/servers/sql/mysql/5.7.x.nix
-+++ b/pkgs/servers/sql/mysql/5.7.x.nix
-@@ -9,11 +9,11 @@
- let
- self = stdenv.mkDerivation rec {
-   pname = "mysql";
--  version = "5.7.37";
-+  version = "5.7.38";
- 
-   src = fetchurl {
-     url = "mirror://mysql/MySQL-5.7/${pname}-${version}.tar.gz";
--    sha256 = "sha256-qZqaqGNdJWbat2Sy3la+0XMDZdNg4guyf1Y5LOVOGL0=";
-+    sha256 = "sha256-Ir+H7vqXW5K1TXxy+183csZXyw6wVbxq6mXTp19po1Y=";
-   };
- 
-   preConfigure = lib.optionalString stdenv.isDarwin ''
+Result of `nixpkgs-review pr 170756` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+8 packages built:
+
+- python310Packages.duckdb-engine
+- python310Packages.ibis-framework
+- python310Packages.ipython-sql
+- python310Packages.poetry-dynamic-versioning
+- python39Packages.duckdb-engine
+- python39Packages.ibis-framework
+- python39Packages.ipython-sql
+- python39Packages.poetry-dynamic-versioning
