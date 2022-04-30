@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Calibre doesn't run
-Date: Fri, 29 Apr 2022 05:24:16 +0000
-Message-ID: <132045.c1112887638@nixpkgs.nixlore.dev>
-In-Reply-To: <132045@nixpkgs.nixlore.dev>
-References: <132045@nixpkgs.nixlore.dev>
+Subject: Re: Firefox nixExtensions unverified and disabled by firefox
+Date: Sat, 30 Apr 2022 09:24:31 +0000
+Message-ID: <132042.c1113956538@nixpkgs.nixlore.dev>
+In-Reply-To: <132042@nixpkgs.nixlore.dev>
+References: <132042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132045#issuecomment-1112887638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132042#issuecomment-1113956538
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
