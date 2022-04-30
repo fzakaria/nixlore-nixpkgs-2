@@ -1,79 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ratelimiter: fix check part
-Date: Sat, 30 Apr 2022 23:00:12 +0000
-Message-ID: <171073.patch.5edb6ec94981@nixpkgs.nixlore.dev>
-In-Reply-To: <171073@nixpkgs.nixlore.dev>
-References: <171073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] scalafix: 0.9.0 -> 0.10.0, completions, setup-hook instead of jdk
+Date: Sat, 30 Apr 2022 23:02:49 +0000
+Message-ID: <171074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171073/commits/5edb6ec949818302ff1847bb53e4496f5d8a5f9b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171074
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ratelimiter/default.nix    | 34 ++++++++++++-------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/ratelimiter/default.nix b/pkgs/development/python-modules/ratelimiter/default.nix
-index fc51e1488d6a..cccca46296b6 100644
---- a/pkgs/development/python-modules/ratelimiter/default.nix
-+++ b/pkgs/development/python-modules/ratelimiter/default.nix
-@@ -1,35 +1,43 @@
--{
--  lib
-+{ lib
- , buildPythonPackage
- , fetchPypi
--, pytest
--, glibcLocales
-+, pytest-asyncio
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "ratelimiter";
-   version = "1.2.0.post0";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5c395dcabdbbde2e5178ef3f89b568a3066454a6ddc223b76473dac22f89b4f7";
-+    hash = "sha256-XDldyr273i5ReO8/ibVoowZkVKbdwiO3ZHPawi+JtPc=";
-   };
- 
--  LC_ALL = "en_US.utf-8";
-+  checkInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
- 
--  nativeBuildInputs = [ glibcLocales ];
-+  pythonImportsCheck = [
-+    "ratelimiter"
-+  ];
- 
--  checkInputs = [ pytest ];
--
--  checkPhase = ''
--    py.test tests
-+  preCheck = ''
-+    # Uses out-dated options
-+    rm tests/conftest.py
-   '';
- 
-+  disabledTests = [
-+    # TypeError: object Lock can't be used in 'await' expression
-+    "test_alock"
-+  ];
-+
-   meta = with lib; {
-+    description = "Simple python rate limiting object";
-     homepage = "https://github.com/RazerM/ratelimiter";
-     license = licenses.asl20;
--    description = "Simple python rate limiting object";
-     maintainers = with maintainers; [ helkafen ];
-   };
- }
--
+* https://github.com/scalacenter/scalafix/releases/tag/v0.10.0
+
+* Shell completions
+
+NOTE: I'm honestly unsure the significance of pinning to a scala version
+tag (which I bump from 2.12.7 -> 2.13.8), so someone familiar with this
+please take a look :).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171074
+base-commit: 28216de86bc6063692be892d2c883fd264ed57a6
