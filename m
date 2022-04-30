@@ -1,31 +1,42 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: use gcc11 for riscv
-Date: Sat, 30 Apr 2022 07:03:33 +0000
-Message-ID: <170991.patch.5b13c1e65713@nixpkgs.nixlore.dev>
-In-Reply-To: <170991@nixpkgs.nixlore.dev>
-References: <170991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] stdenv/check-meta: add a warning for maintainerless derivations
+Date: Sat, 30 Apr 2022 07:05:31 +0000
+Message-ID: <170992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170991/commits/5b13c1e65713d1ebd19e8972adfb7ab9a4c2606d
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170992
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd01fc2dd2d2..be637dafe862 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12419,7 +12419,7 @@ with pkgs;
-       num =
-         if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then 6
-         else if (stdenv.targetPlatform.isAarch64 && stdenv.isDarwin) then 11
--        else if (stdenv.targetPlatform.isx86_64) then 11
-+        else if (stdenv.targetPlatform.isx86_64 || stdenv.targetPlatform.isRiscV) then 11
-         else if stdenv.targetPlatform.isAarch64 then 9
-         else 10;
-       numS = toString num;
+This makes stdenv.mkDerivation emit warnings when a package does not
+have any maintainers in order to encourage these core packages to be adopted.
+
+Evaluating `pkgs.hello` currently results in 12 warnings, demonstrating
+the need for this.
+
+This behavior is gated behind a `showDerivationWarnings` nixpkgs config option
+to reduce unnecessary output for end users.
+
+
+Example output:
+```
+ckie@cookiemonster ~/git/nixpkgs -> nix-build --expr '(import ./. { config = {showDerivationWarnings = true;};}).hello'
+trace: Package ed-1.18 in /home/ckie/git/nixpkgs/pkgs/applications/editors/ed/default.nix:23 has no maintainers, continuing anyway.
+trace: Package patch-2.7.6 in /home/ckie/git/nixpkgs/pkgs/tools/text/gnupatch/default.nix:44 has no maintainers, continuing anyway.
+[...]
+/nix/store/g124820p9hlv4lj8qplzxw1c44dxaw1k-hello-2.12
+```
+cc @lheckemann, thanks for the idea.
+
+###### TODO
+
+- [ ] ~~Figure out why a warning for `python3-minimal-3.9.12` is emitted even though it does have a maintainer~~ *Not block-worthy*
+- [x] Add a way to suppress warnings?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170992
+base-commit: 27103e676a9b585ee1c406401073495d4f7b546a
