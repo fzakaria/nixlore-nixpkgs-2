@@ -1,15 +1,19 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nouveau segfault when launching X11 Display Manager
-Date: Sat, 30 Apr 2022 05:05:03 +0000
-Message-ID: <170856.c1113917293@nixpkgs.nixlore.dev>
-In-Reply-To: <170856@nixpkgs.nixlore.dev>
-References: <170856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.82.0 -> 7.83.0
+Date: Sat, 30 Apr 2022 05:07:18 +0000
+Message-ID: <170654.c1113918945@nixpkgs.nixlore.dev>
+In-Reply-To: <170654@nixpkgs.nixlore.dev>
+References: <170654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170856#issuecomment-1113917293
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170654#issuecomment-1113918945
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I had to guess I'd think the culprit is `3312352596a xorg.xorgserver: 1.20.13 -> 21.1.3`. I'm installing a fresh build on my machine so will test with that commit reverted
+@SuperSandro2000 @mweinelt 
+
+> Did anyone test the two Darwin platforms? Or are we going to be in for a surprise when this hits staging-next?
+
+I have tested both x86_64-darwin and aarch64-darwin – the build failed for me on aarch64-darwin.
