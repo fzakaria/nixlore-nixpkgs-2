@@ -1,81 +1,39 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] php.extensions.readline: Actually use readline
-Date: Sat, 30 Apr 2022 00:35:31 +0000
-Message-ID: <170962.patch.9cdbd72004ed@nixpkgs.nixlore.dev>
-In-Reply-To: <170962@nixpkgs.nixlore.dev>
-References: <170962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fuse-7z-ng: fix repology version parsing
+Date: Sat, 30 Apr 2022 00:36:43 +0000
+Message-ID: <170963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170962/commits/9cdbd72004edee9f6b7ed0181996c2104cafb48a
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170963
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building readline extension would say:
+###### Description of changes
 
-    checking for libedit readline replacement... yes, shared
+###### Things done
 
-even when configuring `--without-libedit`. This is because `PHP_ARG_WITH(libedit, …)`, internally calls `PHP_ALWAYS_SHARED`, which in `phpize`-generated `configure.ac` is defined as always forcing the value to shared. This will prevent `PHP_ARG_WITH(readline, …)` from being invoked so `READLINE_DIR` variable will never be defined.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This was not an issue before we split the extension out of php.unwrapped in https://github.com/NixOS/nixpkgs/commit/282337799b08844c145c295110f20025541f829a, as `PHP_ALWAYS_SHARED` is empty there.
-
------
-
-Additionally, because the build script passed `-L$READLINE_DIR/lib` as a flag to the compiler on PHP < 7.4 (built by the nix-phps repository), this ended up with a FHS-like path being passed to the linker. And once we bumped GCC to 11 in https://github.com/NixOS/nixpkgs/commit/52f8cf58a4504e5e219faebffa51033e400e3aec, the linker would fail:
-
-	  gcc -shared  .libs/readline.o .libs/readline_cli.o  -Wl,--rpath -Wl,/lib -L/lib -ledit -lncurses  -Wl,-soname -Wl,readline.so -o .libs/readline.so
-	  impure path `/lib' used in link
-	  collect2: error: ld returned 1 exit status
-
-This no longer happens with PHP ≥ 7.4, since they switched to getting the linker flags from pkg-config in https://github.com/php/php-src/commit/b537203d20d7c1c425aee44d00f1d53758ac8747.
-
-----
-
-As a compromise, let’s make the `PHP_ALWAYS_SHARED` function force `shared` status but only for flags that are not disabled. That will allow us to remove the libedit dependency and also the nasty patch for configure script due to `--with-libedit` not being passed (which would be required for PHP < 7.4 to be able to find readline.h from libedit).
-
-Thanks to Pol Dellaiera for both bisections.
 ---
- pkgs/top-level/php-packages.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 11189f2522d3..f95af7c2071b 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -19,7 +19,6 @@
- , html-tidy
- , icu64
- , libXpm
--, libedit
- , libffi
- , libiconv
- , libjpeg
-@@ -542,10 +541,23 @@ lib.makeScope pkgs.newScope (self: with self; {
-         { name = "pspell"; configureFlags = [ "--with-pspell=${aspell}" ]; }
-         {
-           name = "readline";
--          buildInputs = [ libedit readline ];
--          configureFlags = [ "--with-readline=${readline.dev}" ];
--          postPhpize = lib.optionalString (lib.versionOlder php.version "7.4") ''
--            substituteInPlace configure --replace 'as_fn_error $? "Please reinstall libedit - I cannot find readline.h" "$LINENO" 5' ':'
-+          buildInputs = [
-+            readline
-+          ];
-+          configureFlags = [
-+            "--with-readline=${readline.dev}"
-+          ];
-+          postPatch = ''
-+            # Fix `--with-readline` option not being available.
-+            # `PHP_ALWAYS_SHARED` generated by phpize enables all options
-+            # without the possibility to override them. But when `--with-libedit`
-+            # is enabled, `--with-readline` is not registered.
-+            echo '
-+            AC_DEFUN([PHP_ALWAYS_SHARED],[
-+              test "[$]$1" != "no" && ext_shared=yes
-+            ])dnl
-+            ' | cat - ext/readline/config.m4 > ext/readline/config.m4.tmp
-+            mv ext/readline/config.m4{.tmp,}
-           '';
-           doCheck = false;
-         }
+GitHub: https://github.com/NixOS/nixpkgs/pull/170963
+base-commit: d731df50f2ead61a08b8da3403f8eb3d115b85c2
