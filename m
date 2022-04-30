@@ -1,80 +1,39 @@
-From: "Gabriel Fontes" <eu@misterio.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] apply more suggestions manually
-Date: Sat, 30 Apr 2022 00:12:03 +0000
-Message-ID: <170953.patch.7757aef5b01c@nixpkgs.nixlore.dev>
-In-Reply-To: <170953@nixpkgs.nixlore.dev>
-References: <170953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix homepage
+Date: Sat, 30 Apr 2022 00:28:43 +0000
+Message-ID: <170954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953/commits/7757aef5b01cf01c3e6abbaaf3af134f18c02e18
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170954
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Schütz <github@dotlambda.de>
----
- pkgs/servers/photoprism/default.nix       |  8 ++++----
- pkgs/servers/photoprism/frontend.nix      |  3 +--
- pkgs/servers/photoprism/libtensorflow.nix | 14 ++++++--------
- 3 files changed, 11 insertions(+), 14 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/photoprism/default.nix b/pkgs/servers/photoprism/default.nix
-index 093ab3699728..392073d0e649 100644
---- a/pkgs/servers/photoprism/default.nix
-+++ b/pkgs/servers/photoprism/default.nix
-@@ -58,11 +58,11 @@ stdenv.mkDerivation {
-     # install backend
-     ln -s ${backend}/bin/photoprism $out/bin/photoprism
-     # install frontend
--    cp -r ${frontend}/assets $out/
-+    ln -r ${frontend}/assets $out/
-     # install tensorflow models
--    cp -r ${nasnet}/nasnet $out/assets
--    cp -r ${nsfw}/nsfw $out/assets
--    cp -r ${facenet}/facenet $out/assets
-+    ln -r ${nasnet}/nasnet $out/assets
-+    ln -r ${nsfw}/nsfw $out/assets
-+    ln -r ${facenet}/facenet $out/assets
- 
-     runHook postInstall
-   '';
-diff --git a/pkgs/servers/photoprism/frontend.nix b/pkgs/servers/photoprism/frontend.nix
-index e9413254d168..44ef7308549e 100644
---- a/pkgs/servers/photoprism/frontend.nix
-+++ b/pkgs/servers/photoprism/frontend.nix
-@@ -32,8 +32,7 @@ stdenv.mkDerivation {
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir $out
--    cp -r assets $out/
-+    install -Dt $out/assets
- 
-     runHook postInstall
-   '';
-diff --git a/pkgs/servers/photoprism/libtensorflow.nix b/pkgs/servers/photoprism/libtensorflow.nix
-index 13fc750d4285..fbae1665e8c9 100644
---- a/pkgs/servers/photoprism/libtensorflow.nix
-+++ b/pkgs/servers/photoprism/libtensorflow.nix
-@@ -15,14 +15,12 @@ stdenv.mkDerivation rec {
-         aarch64-linux = "sha256-qnj4vhSWgrk8SIjzIH1/4waMxMsxMUvqdYZPaSaUJRk=";
-       }.${system};
- 
--      url =
--        let
--          systemName = {
--            x86_64-linux = "amd64";
--            aarch64-linux = "arm64";
--          }.${system};
--        in
--        "https://dl.photoprism.app/tensorflow/${systemName}/libtensorflow-${systemName}-${version}.tar.gz";
-+      url = let
-+        systemName = {
-+          x86_64-linux = "amd64";
-+          aarch64-linux = "arm64";
-+        }.${system};
-+      in "https://dl.photoprism.app/tensorflow/${systemName}/libtensorflow-${systemName}-${version}.tar.gz";
-     })
-     # Upstream tensorflow tarball (with .h's photoprism's tarball is missing)
-     (fetchurl {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170954
+base-commit: d731df50f2ead61a08b8da3403f8eb3d115b85c2
