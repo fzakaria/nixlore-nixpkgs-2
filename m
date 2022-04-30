@@ -1,23 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint: fix tomli build issue with black
-Date: Fri, 29 Apr 2022 18:54:03 +0000
-Message-ID: <167718.rc862068878@nixpkgs.nixlore.dev>
-In-Reply-To: <167718.rc849737051@nixpkgs.nixlore.dev>
-References: <167718@nixpkgs.nixlore.dev> <167718.rc849737051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `pkgs._type = "pkgs"`
+Date: Sat, 30 Apr 2022 10:19:19 +0000
+Message-ID: <167665.merged.1651313959@nixpkgs.nixlore.dev>
+In-Reply-To: <167665@nixpkgs.nixlore.dev>
+References: <167665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167718#discussion_r862068878
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167665
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-> @@ -249,6 +255,8 @@ let
->                  "test_cookies.py"
->                  # requires network
->                  "test_worker.py"
-> +                # fails on aarch64
-> +                "test_server_events.py"
-
-Done, sorry for the delay.
+Merged into master as fb94afad504cae198ef496df796e74680cb303e6.
