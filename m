@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firewalld: init at 1.1.1
-Date: Sat, 30 Apr 2022 17:28:03 +0000
-Message-ID: <170952.rc862378869@nixpkgs.nixlore.dev>
-In-Reply-To: <170952.rc862346853@nixpkgs.nixlore.dev>
-References: <170952@nixpkgs.nixlore.dev> <170952.rc862346853@nixpkgs.nixlore.dev>
+Subject: Re: LLVM needs additional maintainers (mainly for updates)
+Date: Sat, 30 Apr 2022 17:30:25 +0000
+Message-ID: <171047.c1114024520@nixpkgs.nixlore.dev>
+In-Reply-To: <171047@nixpkgs.nixlore.dev>
+References: <171047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170952#discussion_r862378869
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171047#issuecomment-1114024520
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/firewalld/default.nix b/pkgs/applications/networking/firewalld/default.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +  ] ++ lib.optionals withGui [
-> +    gobject-introspection
-> +    gtk3
-> +    libnotify
-> +    pythonPath
-> +  ];
-> +
-> +  pythonPath = python3.withPackages (ps: with ps; [
+Maybe we should try making the experience of bumping `llvmPackages_git` better as a first step and try to keep it up to date. Ideally, then, adding the latest version is just copying a bunch of files and selecting a tag instead of a commit. An idea I have would be to have some kind of script which bumps `llvmPackages_git`, tries to build chromium and then creates a PR for it. Having a machine that does this weekly or so would be awesome (I'm unsure if we could get @ryantm's `nixpkgs-update` to do it, but I think even if we could, the machine would surely die or timeout the `nixpkgs-review` of the change).
 
-Changing that later. Without that the dbus directory is not merged and it can't import the pyqt5 dbus shared object.
+It would be lovely if we could delete older LLVM version or alternatively consolidate the expressions for different versions, but I'm afraid that that's not attainable without a *lot* of work. We are partially responsible for this as well, since we force divergence in the expressions by upstreaming stuff that makes packaging in nixpkgs easier :)
+
+I'm happy to be a more official LLVM maintainer, but unsure how much actual time I can contribute, as a lot of it already goes into Haskell.
+
+Edit: Also: Maybe we want to make a “formal” llvm team.
