@@ -1,44 +1,81 @@
-From: "lostnet" <lostnet@users.noreply.github.com>
+From: "Will" <w.young@schaetz-cro.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] couchdb3: 3.2.1 -> 3.2.2
-Date: Sat, 30 Apr 2022 08:50:50 +0000
-Message-ID: <170999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] couchdb3: 3.2.1 -> 3.2.2
+Date: Sat, 30 Apr 2022 08:50:51 +0000
+Message-ID: <170999.patch.c800d222e87a@nixpkgs.nixlore.dev>
+In-Reply-To: <170999@nixpkgs.nixlore.dev>
+References: <170999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170999/commits/c800d222e87a38d92de102f196ea1107d27b7622
 X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 14fca0ca6ff878cb3c071fe5c233b5fd5ad8d13b)
-
-###### Description of changes
-
-Backport of Couchdb 3.2.2 to 21.11 to address a security issue, main PR:
-https://github.com/NixOS/nixpkgs/pull/170393
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170999
-base-commit: 14269ee3f81ca20f72d26dc0fb7ffb5c4e598e10
+ nixos/modules/services/databases/couchdb.nix |  6 ++++++
+ pkgs/servers/http/couchdb/3.nix              | 12 ++++++------
+ 2 files changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/databases/couchdb.nix b/nixos/modules/services/databases/couchdb.nix
+index 16dd64f2373e..391dceb5bdb3 100644
+--- a/nixos/modules/services/databases/couchdb.nix
++++ b/nixos/modules/services/databases/couchdb.nix
+@@ -183,6 +183,11 @@ in {
+ 
+       preStart = ''
+         touch ${cfg.configFile}
++        if ! test -e ${cfg.databaseDir}/.erlang.cookie; then
++          touch ${cfg.databaseDir}/.erlang.cookie
++          chmod 600 ${cfg.databaseDir}/.erlang.cookie
++          dd if=/dev/random bs=16 count=1 | base64 > ${cfg.databaseDir}/.erlang.cookie
++        fi
+       '';
+ 
+       environment = {
+@@ -192,6 +197,7 @@ in {
+         # 3. the extraConfig from the module options
+         # 4. the locally writable config file, which couchdb itself writes to
+         ERL_FLAGS= ''-couch_ini ${cfg.package}/etc/default.ini ${configFile} ${pkgs.writeText "couchdb-extra.ini" cfg.extraConfig} ${cfg.configFile}'';
++        HOME =''${cfg.databaseDir}'';
+       };
+ 
+       serviceConfig = {
+diff --git a/pkgs/servers/http/couchdb/3.nix b/pkgs/servers/http/couchdb/3.nix
+index 076edfb8453a..7f02d5fb858c 100644
+--- a/pkgs/servers/http/couchdb/3.nix
++++ b/pkgs/servers/http/couchdb/3.nix
+@@ -1,26 +1,26 @@
+-{ lib, stdenv, fetchurl, erlang, icu, openssl, spidermonkey_78
++{ lib, stdenv, fetchurl, erlang, icu, openssl, spidermonkey_91
+ , coreutils, bash, makeWrapper, python3, nixosTests }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "couchdb";
+-  version = "3.2.1";
++  version = "3.2.2";
+ 
+ 
+   # when updating this, please consider bumping the erlang/OTP version
+   # in all-packages.nix
+   src = fetchurl {
+     url = "mirror://apache/couchdb/source/${version}/apache-${pname}-${version}.tar.gz";
+-    sha256 = "1y5cfic88drlr9qiwyj2p8xc9m9hcbvw77j5lwbp0cav78f2vphi";
++    sha256 = "sha256-acn9b4ATNVf2igLpLdpypP1kbWRvQp9Fu4Mpow+C8g4=";
+   };
+ 
+-  buildInputs = [ erlang icu openssl spidermonkey_78 (python3.withPackages(ps: with ps; [ requests ]))];
++  buildInputs = [ erlang icu openssl spidermonkey_91 (python3.withPackages(ps: with ps; [ requests ]))];
+   postPatch = ''
+-    substituteInPlace src/couch/rebar.config.script --replace '/usr/include/mozjs-78' "${spidermonkey_78.dev}/include/mozjs-78"
++    substituteInPlace src/couch/rebar.config.script --replace '/usr/include/mozjs-91' "${spidermonkey_91.dev}/include/mozjs-91"
+     patchShebangs bin/rebar
+   '';
+ 
+   dontAddPrefix= "True";
+-  configureFlags = ["--spidermonkey-version=78"];
++  configureFlags = ["--spidermonkey-version=91"];
+   buildFlags = ["release"];
+ 
+   installPhase = ''
