@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firewalld: init at 1.1.1
-Date: Sat, 30 Apr 2022 11:40:34 +0000
-Message-ID: <170952.rc862346497@nixpkgs.nixlore.dev>
-In-Reply-To: <170952.patch.aeeb5ebd00ad@nixpkgs.nixlore.dev>
-References: <170952@nixpkgs.nixlore.dev> <170952.patch.aeeb5ebd00ad@nixpkgs.nixlore.dev>
+Subject: Re: Nouveau segfault when launching X11 Display Manager
+Date: Sat, 30 Apr 2022 11:40:50 +0000
+Message-ID: <170856.c1113973199@nixpkgs.nixlore.dev>
+In-Reply-To: <170856@nixpkgs.nixlore.dev>
+References: <170856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170952#discussion_r862346497
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170856#issuecomment-1113973199
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/firewalld/default.nix b/pkgs/applications/networking/firewalld/default.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-w8TbovIhOhJAUZWbKdBd/+db8Hro/ttlxWZDcrCXX4Q=";
-> +  };
-> +
-> +  postPatch = ''
-> +    for file in doc/xml/transform-{html,man}.xsl.in; do
-> +      substituteInPlace $file \
-> +        --replace "http://docbook.sourceforge.net/release/xsl/current" "${docbook_xsl}/xml/xsl/docbook"
+> If I had to guess I'd think the culprit is `3312352596a xorg.xorgserver: 1.20.13 -> 21.1.3`. I'm installing a fresh build on my machine so will test with that commit reverted
 
-This should be picked up automatically from the XML catalog. Maybe `strictDeps` break the `findXMLCatalogs` setup hook?
+I have tested this on my machine and yes, X starts just fine after reverting only 3312352596a.
