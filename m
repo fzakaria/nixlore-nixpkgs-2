@@ -1,17 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: propagate more runtime depends
-Date: Sat, 30 Apr 2022 20:47:59 +0000
-Message-ID: <171027.r958519287@nixpkgs.nixlore.dev>
-In-Reply-To: <171027@nixpkgs.nixlore.dev>
-References: <171027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ldc 1.29.0
+Date: Sat, 30 Apr 2022 21:00:01 +0000
+Message-ID: <170910.c1114053307@nixpkgs.nixlore.dev>
+In-Reply-To: <170910@nixpkgs.nixlore.dev>
+References: <170910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171027#pullrequestreview-958519287
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170910#issuecomment-1114053307
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Seems like failing on x86-64-darwin but other than that it looks fine to me.
+> 
+> dmd has the same problem, but I do not have a darwin box.
 
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+@Panke Indeed, LDC from this branch builds fine on my aarch64-darwin.
