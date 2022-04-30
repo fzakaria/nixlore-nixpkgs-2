@@ -1,39 +1,49 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpdris2: 0.8 -> 0.9.1
-Date: Sat, 30 Apr 2022 17:54:59 +0000
-Message-ID: <171051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpdris2: 0.8 -> 0.9.1
+Date: Sat, 30 Apr 2022 17:55:00 +0000
+Message-ID: <171051.patch.b562fda57b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <171051@nixpkgs.nixlore.dev>
+References: <171051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171051/commits/b562fda57b7b6b97b98d39eaf0c9a776d9fd6a05
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171051
-base-commit: d510b23805c37a5b11b86dc3ba8723fcaa6f4539
+ pkgs/tools/audio/mpdris2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/audio/mpdris2/default.nix b/pkgs/tools/audio/mpdris2/default.nix
+index 4cd3921fb550..a367da9828ed 100644
+--- a/pkgs/tools/audio/mpdris2/default.nix
++++ b/pkgs/tools/audio/mpdris2/default.nix
+@@ -11,7 +11,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "mpDris2";
+-  version = "0.8";
++  version = "0.9.1";
+   format = "other";
+   strictDeps = false; # https://github.com/NixOS/nixpkgs/issues/56943
+ 
+@@ -19,7 +19,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "eonpatapon";
+     repo = pname;
+     rev = version;
+-    sha256 = "048b8acsd1b8kcxzd9fsh5p9g2an9c4rznicfcpyrsjz5syv894h";
++    sha256 = "sha256-1Y6K3z8afUXeKhZzeiaEF3yqU0Ef7qdAj9vAkRlD2p8=";
+   };
+ 
+   preConfigure = ''
+@@ -49,7 +49,7 @@ python3.pkgs.buildPythonApplication rec {
+     description = "MPRIS 2 support for mpd";
+     homepage = "https://github.com/eonpatapon/mpDris2/";
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.unix;
+   };
+ }
