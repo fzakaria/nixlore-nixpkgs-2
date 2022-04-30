@@ -1,71 +1,16 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.apispec: update disable
-Date: Sat, 30 Apr 2022 12:08:47 +0000
-Message-ID: <171020.patch.a558473f278f@nixpkgs.nixlore.dev>
-In-Reply-To: <171020@nixpkgs.nixlore.dev>
-References: <171020@nixpkgs.nixlore.dev>
+Subject: Re: wineWowPackages.staging fails to build
+Date: Sat, 30 Apr 2022 12:17:37 +0000
+Message-ID: <170946.c1113979177@nixpkgs.nixlore.dev>
+In-Reply-To: <170946@nixpkgs.nixlore.dev>
+References: <170946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171020/commits/a558473f278f0ed905fad0fdfddff3f606b3111e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170946#issuecomment-1113979177
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/apispec/default.nix        | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/apispec/default.nix b/pkgs/development/python-modules/apispec/default.nix
-index 7da924ea6989..e859f3127dcc 100644
---- a/pkgs/development/python-modules/apispec/default.nix
-+++ b/pkgs/development/python-modules/apispec/default.nix
-@@ -1,23 +1,25 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, pythonOlder
--, pyyaml
--, prance
- , marshmallow
--, pytestCheckHook
- , mock
- , openapi-spec-validator
-+, prance
-+, pytestCheckHook
-+, pythonOlder
-+, pyyaml
- }:
- 
- buildPythonPackage rec {
-   pname = "apispec";
-   version = "5.2.0";
--  disabled = pythonOlder "3.6";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-XqNGC0MRULYWMj3WHsu3VXwurnF9r8HW50SUuF2PksE=";
-+    hash = "sha256-XqNGC0MRULYWMj3WHsu3VXwurnF9r8HW50SUuF2PksE=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -32,12 +34,14 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "apispec" ];
-+  pythonImportsCheck = [
-+    "apispec"
-+  ];
- 
-   meta = with lib; {
-     description = "A pluggable API specification generator with support for the OpenAPI Specification";
-     homepage = "https://github.com/marshmallow-code/apispec";
-     license = licenses.mit;
--    maintainers = [ maintainers.costrouc ];
-+    maintainers = with maintainers; [ costrouc ];
-   };
- }
+Continued my bisection - 52f8cf58a4504e5e219faebffa51033e400e3aec builds (and 57ba746ca7b67f9559e4553d61256bb54e307845 fails).
+Trying e2d150f6b17175c16b8bfeb452790efb1170bf44 next.
