@@ -1,18 +1,41 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.82.0 -> 7.83.0
-Date: Sat, 30 Apr 2022 08:52:39 +0000
-Message-ID: <170654.c1113951499@nixpkgs.nixlore.dev>
-In-Reply-To: <170654@nixpkgs.nixlore.dev>
-References: <170654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] purescript: 0.14.7 -> 0.15.0
+Date: Sat, 30 Apr 2022 08:56:26 +0000
+Message-ID: <171001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170654#issuecomment-1113951499
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171001
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also it would be nice if not literally everything would be rebuild when changing curl but I am not sure how realistic that is.
+###### Description of changes
 
-After you mentioned it I had a look and I was quite confused to find out darwin stdenv has curl in it, and in stage 1 even. I found a related issue https://github.com/NixOS/nixpkgs/issues/9655, which look at the resulting stdenv, but the closure for building the various stages is even bigger, it even includes python3. I had a look at the PRs in the repo and there's 1281 PRs with the `rebuild-darwin-stdenv` label, but only 788 of them have the `rebuild-linux-stdenv`. Most of them are darwin specific changes, or changes that should rebuild stdenv because they affect llvm, but there's also changes to curl, openssl and python:
-https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A10.rebuild-darwin-stdenv+-label%3A10.rebuild-linux-stdenv+
+Bump PureScript to 0.15.0: https://github.com/purescript/purescript/releases/tag/v0.15.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171001
+base-commit: f678ad7c7a306f5a073fbb68e93a074ca2d1f054
