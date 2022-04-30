@@ -1,37 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.jsonrpc-base: add pythonImportsCheck
-Date: Sat, 30 Apr 2022 11:21:20 +0000
-Message-ID: <171017.patch.305b86e1fb15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.jsonrpc-async: 2.0.0 -> 2.1.0
+Date: Sat, 30 Apr 2022 11:21:21 +0000
+Message-ID: <171017.patch.31b631cbb52e@nixpkgs.nixlore.dev>
 In-Reply-To: <171017@nixpkgs.nixlore.dev>
 References: <171017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171017/commits/305b86e1fb154a9c1aa4f7a288a5ad5e5633ddf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171017/commits/31b631cbb52e787bb4611a45c07ad33131ee177e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add format
-- disable on older Python releases
 ---
- .../python-modules/jsonrpc-base/default.nix            | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../python-modules/jsonrpc-async/default.nix  | 29 ++++++++++++++++---
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonrpc-base/default.nix b/pkgs/development/python-modules/jsonrpc-base/default.nix
-index 62fbf0130cba..bdcdda0f41eb 100644
---- a/pkgs/development/python-modules/jsonrpc-base/default.nix
-+++ b/pkgs/development/python-modules/jsonrpc-base/default.nix
-@@ -3,17 +3,21 @@
+diff --git a/pkgs/development/python-modules/jsonrpc-async/default.nix b/pkgs/development/python-modules/jsonrpc-async/default.nix
+index 9a53e852f1a1..622c84988a4a 100644
+--- a/pkgs/development/python-modules/jsonrpc-async/default.nix
++++ b/pkgs/development/python-modules/jsonrpc-async/default.nix
+@@ -1,34 +1,55 @@
+ { lib
++, aiohttp
+ , buildPythonPackage
  , fetchFromGitHub
- , pytest-asyncio
+-, aiohttp
++, fetchpatch
+ , jsonrpc-base
+ , pytest-aiohttp
  , pytestCheckHook
 +, pythonOlder
  }:
  
  buildPythonPackage rec {
-   pname = "jsonrpc-base";
-   version = "2.1.0";
+   pname = "jsonrpc-async";
+-  version = "2.0.0";
++  version = "2.1.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
@@ -40,19 +45,38 @@ index 62fbf0130cba..bdcdda0f41eb 100644
      owner = "emlove";
      repo = pname;
      rev = version;
--    sha256 = "1cd83m831ngck2v8m08pb2g29z4vr9iggi73l7h506v6clkb4n3y";
-+    hash = "sha256-fliyJmVmG1DgoePE92LKm/wknlgXgYq2mOzZMFAdqLE=";
+-    sha256 = "1ff3523rwgira5llmf5iriwqag7b6ln9vmj0s70yyc6k98yg06rp";
++    hash = "sha256-Lr8gvQR0Q46b/e1K/XyvqtJo18nBpHjlDdNq4vjCMyU=";
    };
  
+-  propagatedBuildInputs = [ aiohttp jsonrpc-base ];
++  propagatedBuildInputs = [
++    aiohttp
++    jsonrpc-base
++  ];
+ 
    checkInputs = [
-@@ -25,6 +29,10 @@ buildPythonPackage rec {
+     pytest-aiohttp
+     pytestCheckHook
+   ];
+ 
++  patches = [
++    # Fix tests with later pytest-aiohttp, https://github.com/emlove/jsonrpc-async/pull/9
++    (fetchpatch {
++      name = "support-later-pytest-aiohttp.patch";
++      url = "https://github.com/emlove/jsonrpc-async/commit/8b790f23af0d898df90460029d5ba3bcfb0423ed.patch";
++      sha256 = "sha256-rthHRF90hywMIbvIHo3Do/uzXKe+STPOoZIa80H4b/g=";
++    })
++  ];
++
+   pytestFlagsArray = [
      "tests.py"
    ];
  
 +  pythonImportsCheck = [
-+    "jsonrpc_base"
++    "jsonrpc_async"
 +  ];
 +
    meta = with lib; {
-     description = "A JSON-RPC client library base interface";
-     homepage = "https://github.com/emlove/jsonrpc-base";
+     description = "A JSON-RPC client library for asyncio";
+     homepage = "https://github.com/emlove/jsonrpc-async";
