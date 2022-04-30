@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: $language.withoutPackages
-Date: Sat, 30 Apr 2022 23:24:33 +0000
-Message-ID: <131334.c1114071358@nixpkgs.nixlore.dev>
-In-Reply-To: <131334@nixpkgs.nixlore.dev>
-References: <131334@nixpkgs.nixlore.dev>
+Subject: Re: dbus fails fails to build during the installation process on nixos-unstable channel
+Date: Sat, 30 Apr 2022 23:24:34 +0000
+Message-ID: <131331.c1114071360@nixpkgs.nixlore.dev>
+In-Reply-To: <131331@nixpkgs.nixlore.dev>
+References: <131331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131334#issuecomment-1114071358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131331#issuecomment-1114071360
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
