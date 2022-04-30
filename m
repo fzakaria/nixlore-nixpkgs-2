@@ -1,42 +1,58 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxd: 5.0.0 -> 5.1
-Date: Sat, 30 Apr 2022 08:22:19 +0000
-Message-ID: <170996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxd: 5.0.0 -> 5.1
+Date: Sat, 30 Apr 2022 08:22:20 +0000
+Message-ID: <170996.patch.4365e6363d8b@nixpkgs.nixlore.dev>
+In-Reply-To: <170996@nixpkgs.nixlore.dev>
+References: <170996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170996/commits/4365e6363d8b6f24278b8300a3f2f895e0630a59
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/lxc/lxd/releases/tag/lxd-5.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170996
-base-commit: fc2b144cf30611c172256efea4c1749d5004a874
+ pkgs/tools/admin/lxd/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
+index 3fcb68a5b66f..48cb73be8310 100644
+--- a/pkgs/tools/admin/lxd/default.nix
++++ b/pkgs/tools/admin/lxd/default.nix
+@@ -11,13 +11,13 @@
+ 
+ buildGo118Package rec {
+   pname = "lxd";
+-  version = "5.0.0";
++  version = "5.1";
+ 
+   goPackagePath = "github.com/lxc/lxd";
+ 
+   src = fetchurl {
+     url = "https://linuxcontainers.org/downloads/lxd/lxd-${version}.tar.gz";
+-    sha256 = "sha256-qZt+37UsgZWy3kmIhE0y1zvmQm9s/yhAglBReyOP3vk=";
++    sha256 = "sha256-MZ9Ok1BuIUTtqigLAYX7N8Q3TPfXRopeXIwbZ4GJJQo=";
+   };
+ 
+   postPatch = ''
+@@ -25,6 +25,8 @@ buildGo118Package rec {
+       --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
+   '';
+ 
++  excludedPackages = [ "test" "lxd/db/generate" ];
++
+   preBuild = ''
+     # required for go-dqlite. See: https://github.com/lxc/lxd/pull/8939
+     export CGO_LDFLAGS_ALLOW="(-Wl,-wrap,pthread_create)|(-Wl,-z,now)"
+@@ -33,9 +35,6 @@ buildGo118Package rec {
+   '';
+ 
+   postInstall = ''
+-    # test binaries, code generation
+-    rm $out/bin/{deps,macaroon-identity,generate}
+-
+     wrapProgram $out/bin/lxd --prefix PATH : ${lib.makeBinPath (
+       [ iptables ]
+       ++ [ acl rsync gnutar xz btrfs-progs gzip dnsmasq squashfsTools iproute2 bash criu attr ]
