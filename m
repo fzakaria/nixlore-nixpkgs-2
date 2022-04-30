@@ -1,42 +1,20 @@
-From: "Dmitry Pogodin" <lunaticare@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joplin-desktop: 2.7.13 -> 2.7.15
-Date: Sat, 30 Apr 2022 08:29:08 +0000
-Message-ID: <170997.patch.8278250ab7bf@nixpkgs.nixlore.dev>
-In-Reply-To: <170997@nixpkgs.nixlore.dev>
-References: <170997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] element-{web,desktop}: 1.10.10 -> 1.10.11
+Date: Sat, 30 Apr 2022 08:31:00 +0000
+Message-ID: <170998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170997/commits/8278250ab7bf0f3a6f569935e7d8b69487c49aed
-X-GitHub-Login: lunaticare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170998
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/joplin-desktop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #170701.
 
-diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
-index 42d87b41fc99..c842b7c4b36e 100644
---- a/pkgs/applications/misc/joplin-desktop/default.nix
-+++ b/pkgs/applications/misc/joplin-desktop/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "joplin-desktop";
--  version = "2.7.13";
-+  version = "2.7.15";
-   name = "${pname}-${version}";
- 
-   inherit (stdenv.hostPlatform) system;
-@@ -16,8 +16,8 @@ let
-   src = fetchurl {
-     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.${suffix}";
-     sha256 = {
--      x86_64-linux = "sha256-ObuBcFV5fq2sryC+ETTAH+S19EW+nVlxdVOtOpiBeDs=";
--      x86_64-darwin = "sha256-f0+/kUukP+zIzTSSGO1ctUBd/uCSrAKz+uBnrzpPy5k=";
-+      x86_64-linux = "sha256-PtfDH2W8wolqa10BoI9hazcj+1bszlnpt+D+sbzSRts=";
-+      x86_64-darwin = "sha256-CPD/2x5FxHL9CsYz9EZJX5SYiFGz7/fjntOlDMKHYEA=";
-     }.${system} or throwSystem;
-   };
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/170998
+base-commit: 14269ee3f81ca20f72d26dc0fb7ffb5c4e598e10
