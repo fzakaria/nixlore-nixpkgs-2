@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.82.0 -> 7.83.0
-Date: Sat, 30 Apr 2022 06:46:27 +0000
-Message-ID: <170654.c1113934001@nixpkgs.nixlore.dev>
-In-Reply-To: <170654@nixpkgs.nixlore.dev>
-References: <170654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 1.2.0 -> 1.2.1
+Date: Sat, 30 Apr 2022 06:47:19 +0000
+Message-ID: <170869.merged.1651301239@nixpkgs.nixlore.dev>
+In-Reply-To: <170869@nixpkgs.nixlore.dev>
+References: <170869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170654#issuecomment-1113934001
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170869
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got that same failure on `x86_64-darwin`. Haven't built it on `aarch64-darwin` yet.
+Merged into master as 0f181cf736388dba213d2513d3445298ad5c0431.
