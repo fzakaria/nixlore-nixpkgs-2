@@ -1,67 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.xknx: 0.20.4 -> 0.21.0
-Date: Sat, 30 Apr 2022 20:02:20 +0000
-Message-ID: <171057.patch.539120c50b3c@nixpkgs.nixlore.dev>
-In-Reply-To: <171057@nixpkgs.nixlore.dev>
-References: <171057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsStatic.slang: fix build
+Date: Sat, 30 Apr 2022 20:04:47 +0000
+Message-ID: <171058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171057/commits/539120c50b3c6b5ac3d417d74e4d1995cc086647
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171058
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xknx/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+@NixOS/static
 
-diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
-index 88bf7541428b..3706e87bbeb0 100644
---- a/pkgs/development/python-modules/xknx/default.nix
-+++ b/pkgs/development/python-modules/xknx/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , cryptography
--, netifaces
-+, ifaddr
- , voluptuous
- , pyyaml
- , pytest-asyncio
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "xknx";
--  version = "0.20.4";
-+  version = "0.21.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -21,12 +21,12 @@ buildPythonPackage rec {
-     owner = "XKNX";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-uqFS/kveWLEmu+8L9dOprcQcO+Odq9lzfTI9lqIhaSw=";
-+    sha256 = "sha256-9fpWl9mYhYwc8Ig4uCF1RJvWS3LqrZQx88IrdaSPo7c=";
-   };
- 
-   propagatedBuildInputs = [
-     cryptography
--    netifaces
-+    ifaddr
-   ];
- 
-   checkInputs = [
-@@ -38,6 +38,11 @@ buildPythonPackage rec {
-     "xknx"
-   ];
- 
-+  disabledTests = [
-+    # Test requires network access
-+    "test_scan_timeout"
-+  ];
-+
-   meta = with lib; {
-     description = "KNX Library Written in Python";
-     longDescription = ''
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171058
+base-commit: 870249df2cc640e2278cd0bc599ebbb246b00802
