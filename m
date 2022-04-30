@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/vmware-host: init at 16.2.3
-Date: Sat, 30 Apr 2022 17:16:58 +0000
-Message-ID: <169966.rc862377853@nixpkgs.nixlore.dev>
+Date: Sat, 30 Apr 2022 17:17:57 +0000
+Message-ID: <169966.rc862377935@nixpkgs.nixlore.dev>
 In-Reply-To: <169966.patch.e1da7f4d4483@nixpkgs.nixlore.dev>
 References: <169966@nixpkgs.nixlore.dev> <169966.patch.e1da7f4d4483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169966#discussion_r862377853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169966#discussion_r862377935
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/virtualization/vmware-workstation/default.nix b/pkgs/applications/virtualization/vmware-workstation/default.nix
 > @@ -0,0 +1,419 @@
 > [...]
-> +    sed -i -e "s,@@BINARY@@,$out/bin/vmware," $out/share/applications/vmware-workstation.desktop
+> +    done
 > +
 > +
+> +    # SUID hack
 > +
-> +    ## Apply executable permissions
-> +    chmod +x $out/bin/*
-> +    chmod +x $out/lib/vmware/bin/*
-> +    chmod +x $out/lib/vmware/setup/*
+> +    wrapProgram $out/lib/vmware/bin/vmware-vmx
+> +    rm $out/lib/vmware/bin/vmware-vmx
+> +    ln -s /run/vmware/bin/vmware-vmx $out/lib/vmware/bin/vmware-vmx
 
-```suggestion
-    chmod +x $out/bin/* $out/lib/vmware/bin/* $out/lib/vmware/setup/*
-```
-That comment is super obvious and is just repeats the code.
+Can't we use vmware-vmx from path which points to the SUID wrapper?
