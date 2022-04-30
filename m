@@ -1,19 +1,15 @@
 From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] joplin-desktop: 2.7.13 -> 2.7.15
-Date: Sat, 30 Apr 2022 10:40:09 +0000
-Message-ID: <170997.c1113965920@nixpkgs.nixlore.dev>
+Date: Sat, 30 Apr 2022 10:41:00 +0000
+Message-ID: <170997.c1113966008@nixpkgs.nixlore.dev>
 In-Reply-To: <170997@nixpkgs.nixlore.dev>
 References: <170997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170997#issuecomment-1113965920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170997#issuecomment-1113966008
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170997` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- joplin-desktop
+I also ran `joplin-desktop` and it seemed to work fine.
