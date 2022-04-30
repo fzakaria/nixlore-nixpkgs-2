@@ -1,39 +1,55 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unityhub: fix nix-env version parsing
-Date: Sat, 30 Apr 2022 00:45:12 +0000
-Message-ID: <170972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unityhub: fix nix-env version parsing
+Date: Sat, 30 Apr 2022 00:45:13 +0000
+Message-ID: <170972.patch.7bcf151685b9@nixpkgs.nixlore.dev>
+In-Reply-To: <170972@nixpkgs.nixlore.dev>
+References: <170972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170972/commits/7bcf151685b950a2a5a040f379ca23bfee279865
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/170972
-base-commit: d731df50f2ead61a08b8da3403f8eb3d115b85c2
+ pkgs/development/tools/unityhub/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
+index ad0e2c998e6b..e52c38822160 100644
+--- a/pkgs/development/tools/unityhub/default.nix
++++ b/pkgs/development/tools/unityhub/default.nix
+@@ -1,15 +1,14 @@
+ { lib, fetchurl, appimageTools, gsettings-desktop-schemas, gtk3 }:
+ 
+-let
++appimageTools.wrapType2 rec {
++  pname = "unityhub";
+   version = "2.3.2";
++
+   src = fetchurl {
+     # mirror of https://public-cdn.cloud.unity3d.com/hub/prod/UnityHub.AppImage
+     url = "https://archive.org/download/unity-hub-${version}/UnityHub.AppImage";
+     sha256 = "07nfyfp9apshqarc6pgshsczila6x4943hiyyizc55kp85aw0imn";
+   };
+-  name = "unityhub";
+-in appimageTools.wrapType2 rec {
+-  inherit name src;
+ 
+   extraPkgs = (pkgs: with pkgs; with xorg; [ gtk2 gdk-pixbuf glib libGL libGLU nss nspr
+     alsa-lib cups libcap fontconfig freetype pango
+@@ -23,11 +22,11 @@ in appimageTools.wrapType2 rec {
+   ]);
+ 
+   extraInstallCommands =
+-    let appimageContents = appimageTools.extractType2 { inherit name src; }; in
++    let appimageContents = appimageTools.extractType2 { inherit pname version src; }; in
+     ''
+       install -Dm444 ${appimageContents}/unityhub.desktop -t $out/share/applications
+       substituteInPlace $out/share/applications/unityhub.desktop \
+-        --replace 'Exec=AppRun' 'Exec=${name}'
++        --replace 'Exec=AppRun' 'Exec=${pname}'
+       install -m 444 -D ${appimageContents}/unityhub.png \
+         $out/share/icons/hicolor/64x64/apps/unityhub.png
+     '';
