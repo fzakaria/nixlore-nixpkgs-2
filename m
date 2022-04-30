@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromiumBeta: Fix a compilation error
-Date: Sat, 30 Apr 2022 17:27:24 +0000
-Message-ID: <171048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromiumBeta: Fix a compilation error
+Date: Sat, 30 Apr 2022 17:27:25 +0000
+Message-ID: <171048.patch.7f684c2ba0a3@nixpkgs.nixlore.dev>
+In-Reply-To: <171048@nixpkgs.nixlore.dev>
+References: <171048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171048/commits/7f684c2ba0a35ecdee3c1dcc5fb15e0fcb4be581
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,31 +18,22 @@ error: unknown argument: '-no-opaque-pointers'
 
 Those build flags were added in the following commit:
 https://source.chromium.org/chromium/chromium/src/+/003067c130958bb2f867324cd675b4e5d1efbf00
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171048
-base-commit: 686ab12ca5d75d53a9993d46b6912db10e5c76dc
+ pkgs/applications/networking/browsers/chromium/common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index e6d24556a0e6..6f0c16f74b8e 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -166,6 +166,10 @@ let
+       # Workaround/fix for https://bugs.chromium.org/p/chromium/issues/detail?id=1313361:
+       substituteInPlace BUILD.gn \
+         --replace '"//infra/orchestrator:orchestrator_all",' ""
++      # Disable build flags that require LLVM 15:
++      substituteInPlace build/config/compiler/BUILD.gn \
++        --replace '"-Xclang",' "" \
++        --replace '"-no-opaque-pointers",' ""
+     '' + ''
+       # remove unused third-party
+       for lib in ${toString gnSystemLibraries}; do
