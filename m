@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtkd: 3.9.0 -> 3.10.0 and add possibility to use different D compilers
-Date: Sat, 30 Apr 2022 08:24:06 +0000
-Message-ID: <143912.c1113948105@nixpkgs.nixlore.dev>
-In-Reply-To: <143912@nixpkgs.nixlore.dev>
-References: <143912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cpprestsdk: init at 2.10.18
+Date: Sat, 30 Apr 2022 08:24:07 +0000
+Message-ID: <143876.c1113948108@nixpkgs.nixlore.dev>
+In-Reply-To: <143876@nixpkgs.nixlore.dev>
+References: <143876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143912#issuecomment-1113948105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143876#issuecomment-1113948108
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
