@@ -1,19 +1,17 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.82.0 -> 7.83.0
-Date: Sat, 30 Apr 2022 05:07:18 +0000
-Message-ID: <170654.c1113918945@nixpkgs.nixlore.dev>
-In-Reply-To: <170654@nixpkgs.nixlore.dev>
-References: <170654@nixpkgs.nixlore.dev>
+Subject: Re: Nouveau segfault when launching X11 Display Manager
+Date: Sat, 30 Apr 2022 05:08:25 +0000
+Message-ID: <170856.c1113919058@nixpkgs.nixlore.dev>
+In-Reply-To: <170856@nixpkgs.nixlore.dev>
+References: <170856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170654#issuecomment-1113918945
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170856#issuecomment-1113919058
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @mweinelt 
+It is certainly some change within #153994. Only once this PR is merged does X fail to start.
 
-> Did anyone test the two Darwin platforms? Or are we going to be in for a surprise when this hits staging-next?
-
-I have tested both x86_64-darwin and aarch64-darwin – the build failed for me on aarch64-darwin.
+Alright, let me know how you go.
