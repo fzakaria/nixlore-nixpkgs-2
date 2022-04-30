@@ -1,27 +1,24 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: 0.8 -> 0.8.1
-Date: Sat, 30 Apr 2022 21:37:16 +0000
-Message-ID: <170530.rc862398366@nixpkgs.nixlore.dev>
-In-Reply-To: <170530.rc859986995@nixpkgs.nixlore.dev>
-References: <170530@nixpkgs.nixlore.dev> <170530.rc859986995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [py]qtwebengine: meta.platforms; use in qutebrowser, calibre
+Date: Sat, 30 Apr 2022 22:25:26 +0000
+Message-ID: <170196.rc862401476@nixpkgs.nixlore.dev>
+In-Reply-To: <170196.rc859287602@nixpkgs.nixlore.dev>
+References: <170196@nixpkgs.nixlore.dev> <170196.rc859287602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170530#discussion_r862398366
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170196#discussion_r862401476
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/tracy/default.nix b/pkgs/development/tools/tracy/default.nix
-> @@ -1,21 +1,22 @@
-> [...]
-> -    sha256 = "sha256-wsb2pOF8Y+cFHHSkDSJngTyWeLKCtFNK/mm+usyo+0k=";
-> +    sha256 = "sha256-4z3tos/sQUCL5UAcvqHzIzwoxo1fCGldNpmKsCXKJDs=";
->    };
->  
->    nativeBuildInputs = [ pkg-config ];
->  
-> -  buildInputs = [ glfw capstone ]
-> +  buildInputs = [ glfw capstone dbus ]
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+> @@ -240,7 +240,21 @@ qtModule {
+>    meta = with lib; {
+>      description = "A web engine based on the Chromium web browser";
+>      maintainers = with maintainers; [ matthewbauer ];
+> -    platforms = platforms.unix;
+> +
+> +    # qtwebengine-5.15.8: "QtWebEngine can only be built for x86, x86-64, ARM, Aarch64, and MIPSel architectures."
 
-Good catch!
+There is/was a slide bar in the web version of github.
