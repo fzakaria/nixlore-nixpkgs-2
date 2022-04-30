@@ -1,23 +1,27 @@
 From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tintin: remove due to lack of maintainers
-Date: Sat, 30 Apr 2022 23:34:44 +0000
-Message-ID: <170990.rc862405457@nixpkgs.nixlore.dev>
-In-Reply-To: <170990.rc862327691@nixpkgs.nixlore.dev>
-References: <170990@nixpkgs.nixlore.dev> <170990.rc862327691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: enable tests
+Date: Sat, 30 Apr 2022 23:36:55 +0000
+Message-ID: <170828.c1114072538@nixpkgs.nixlore.dev>
+In-Reply-To: <170828@nixpkgs.nixlore.dev>
+References: <170828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170990#discussion_r862405457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170828#issuecomment-1114072538
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -32191,7 +32191,7 @@ with pkgs;
->  
->    tibia = pkgsi686Linux.callPackage ../games/tibia { };
->  
-> -  tintin = callPackage ../games/tintin { };
-> +  tintin = throw "tintin has been removed due to lack of maintainers";
+> p.s. do you have the sandbox enabled & what os version are you running? I'm running 12.3.1.
 
-Apologies – I didn't see this for some reason before I merged. Should I put in another PR to fix this?
+@risicle I'm using `nix-darwin`, so I have sandbox enabled in this way:
+
+```
+nix = {
+  useSandbox = true;
+}
+```
+
+in my `~/.nixpkgs/darwin-configuration.nix` file.
+
+I'm running `12.4 Beta (21F5058e)`, so that may cause some different outcomes as well.
