@@ -1,38 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-js: 2.5.277 -> 2.5.279
-Date: Sat, 30 Apr 2022 08:06:31 +0000
-Message-ID: <170994.patch.e6acae676838@nixpkgs.nixlore.dev>
-In-Reply-To: <170994@nixpkgs.nixlore.dev>
-References: <170994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openocd: fix build with gcc 11
+Date: Sat, 30 Apr 2022 08:06:40 +0000
+Message-ID: <170973.merged.1651306000@nixpkgs.nixlore.dev>
+In-Reply-To: <170973@nixpkgs.nixlore.dev>
+References: <170973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170994/commits/e6acae6768384615b898d297ceb67cc9c659c8d7
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170973
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/requarks/wiki/releases/tag/v2.5.278
-ChangeLog: https://github.com/requarks/wiki/releases/tag/v2.5.279
----
- pkgs/servers/web-apps/wiki-js/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-index c0f94b1bca77..496bf02bb03a 100644
---- a/pkgs/servers/web-apps/wiki-js/default.nix
-+++ b/pkgs/servers/web-apps/wiki-js/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wiki-js";
--  version = "2.5.277";
-+  version = "2.5.279";
- 
-   src = fetchurl {
-     url = "https://github.com/Requarks/wiki/releases/download/v${version}/${pname}.tar.gz";
--    sha256 = "sha256-YLw0DR4dbPfNY56lNybEQFXFEVPZ99sQkwDl6gtz40E=";
-+    sha256 = "sha256-4QYNKvAEeRSJS9lO30bI/SnM9rLmuvRMR/LsGT77wvY=";
-   };
- 
-   sourceRoot = ".";
+Merged into master as fc2b144cf30611c172256efea4c1749d5004a874.
