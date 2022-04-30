@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-rime: support custom data dir from environment variable for nixos and nix specially
-Date: Sat, 30 Apr 2022 11:02:34 +0000
-Message-ID: <167032.r958480023@nixpkgs.nixlore.dev>
-In-Reply-To: <167032@nixpkgs.nixlore.dev>
-References: <167032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imath: 3.1.4 -> 3.1.5
+Date: Sat, 30 Apr 2022 15:03:32 +0000
+Message-ID: <166883.c1114003030@nixpkgs.nixlore.dev>
+In-Reply-To: <166883@nixpkgs.nixlore.dev>
+References: <166883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167032#pullrequestreview-958480023
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166883#issuecomment-1114003030
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Module LGTM 👍
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+@ofborg eval
