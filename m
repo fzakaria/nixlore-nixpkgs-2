@@ -1,17 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenAL gives wrong include and libs path with pkg-config
-Date: Sat, 30 Apr 2022 12:38:42 +0000
-Message-ID: <167528.c1113982124@nixpkgs.nixlore.dev>
-In-Reply-To: <167528@nixpkgs.nixlore.dev>
-References: <167528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.chart-studio: 5.6.0 -> 5.7.0
+Date: Sat, 30 Apr 2022 18:09:06 +0000
+Message-ID: <167392.c1114030081@nixpkgs.nixlore.dev>
+In-Reply-To: <167392@nixpkgs.nixlore.dev>
+References: <167392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167528#issuecomment-1113982124
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167392#issuecomment-1114030081
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally, it would be fixed upstream. These are the offending lines (variables are absolute paths):
+Result of `nixpkgs-review pr 167392` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/kcat/openal-soft/blob/22e6c0df6017aa86e2cd83d8073e4d490c55dd11/CMakeLists.txt#L1256-L1258
+  4 packages built:
+
+- python310Packages.chart-studio
+- python310Packages.cufflinks
+- python39Packages.chart-studio
+- python39Packages.cufflinks
