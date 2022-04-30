@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `i686`: with and without SSE2
-Date: Sat, 30 Apr 2022 09:24:20 +0000
-Message-ID: <132217.c1113956513@nixpkgs.nixlore.dev>
-In-Reply-To: <132217@nixpkgs.nixlore.dev>
-References: <132217@nixpkgs.nixlore.dev>
+Subject: Re: New GCC packaging -- separating compilers from runtime libraries
+Date: Sat, 30 Apr 2022 09:24:21 +0000
+Message-ID: <132340.c1113956515@nixpkgs.nixlore.dev>
+In-Reply-To: <132340@nixpkgs.nixlore.dev>
+References: <132340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132217#issuecomment-1113956513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132340#issuecomment-1113956515
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
