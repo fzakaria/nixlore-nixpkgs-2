@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.ibis-framework: 2.1.1 -> 3.0.2
-Date: Sat, 30 Apr 2022 20:33:25 +0000
-Message-ID: <170756.c1114049877@nixpkgs.nixlore.dev>
-In-Reply-To: <170756@nixpkgs.nixlore.dev>
-References: <170756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (attempt to debug libarchive tests on ofborg)
+Date: Sat, 30 Apr 2022 20:37:55 +0000
+Message-ID: <171016.c1114050467@nixpkgs.nixlore.dev>
+In-Reply-To: <171016@nixpkgs.nixlore.dev>
+References: <171016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170756#issuecomment-1114049877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171016#issuecomment-1114050467
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64.
+@ofborg build libarchive
