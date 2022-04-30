@@ -1,16 +1,29 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wineWowPackages.staging fails to build
-Date: Sat, 30 Apr 2022 12:17:37 +0000
-Message-ID: <170946.c1113979177@nixpkgs.nixlore.dev>
-In-Reply-To: <170946@nixpkgs.nixlore.dev>
-References: <170946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonRelaxDepsHook: init
+Date: Sat, 30 Apr 2022 12:18:22 +0000
+Message-ID: <170813.rc862349709@nixpkgs.nixlore.dev>
+In-Reply-To: <170813.rc861489905@nixpkgs.nixlore.dev>
+References: <170813@nixpkgs.nixlore.dev> <170813.rc861489905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170946#issuecomment-1113979177
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170813#discussion_r862349709
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continued my bisection - 52f8cf58a4504e5e219faebffa51033e400e3aec builds (and 57ba746ca7b67f9559e4553d61256bb54e307845 fails).
-Trying e2d150f6b17175c16b8bfeb452790efb1170bf44 next.
+> diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+> @@ -161,8 +161,17 @@ in rec {
+> [...]
+>        substitutions = {
+>          inherit pythonInterpreter;
+> -    };
+> -  } ./venv-shell-hook.sh) {});
+> +      };
+> +    } ./venv-shell-hook.sh) {});
+> +
+> +  wheelDepsVersionsHook = callPackage ({ wheel }:
+
+Went with `pythonRelaxDeps` at the end. The reason is that `remove` is still a relaxation of the dependencies, and it made sense to be like this. However I also dropped the version from the name.
+
+Hope this is a good name.
