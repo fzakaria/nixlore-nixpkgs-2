@@ -1,15 +1,29 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nvidia: fix /dev/nvidia* devices minors
-Date: Sat, 30 Apr 2022 13:34:16 +0000
-Message-ID: <170695.merged.1651325656@nixpkgs.nixlore.dev>
-In-Reply-To: <170695@nixpkgs.nixlore.dev>
-References: <170695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coccinelle: 1.1.0 -> 1.1.1
+Date: Sat, 30 Apr 2022 13:37:08 +0000
+Message-ID: <171019.rc862356600@nixpkgs.nixlore.dev>
+In-Reply-To: <171019.patch.d3515dd4a78f@nixpkgs.nixlore.dev>
+References: <171019@nixpkgs.nixlore.dev> <171019.patch.d3515dd4a78f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170695
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171019#discussion_r862356600
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 536528ede8932f6b6ac697dc0be9a2b1b7be93f4.
+> diff --git a/pkgs/development/tools/misc/coccinelle/default.nix b/pkgs/development/tools/misc/coccinelle/default.nix
+> @@ -1,21 +1,36 @@
+> [...]
+> +    stdcompat
+> +    python3
+> +    ncurses
+> +    pkg-config
+>    ];
+>  
+> -  doCheck = false;
+> +  preConfigure = ''
+
+~~Use `autoreconfHook` instead if possible.~~
+
+See <https://github.com/NixOS/nixpkgs/pull/171019#discussion_r862356981>
