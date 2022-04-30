@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [21.05] nixos-install-scripts: nixos-install ignores -I nixos-config=
-Date: Sat, 30 Apr 2022 09:24:32 +0000
-Message-ID: <131975.c1113956543@nixpkgs.nixlore.dev>
-In-Reply-To: <131975@nixpkgs.nixlore.dev>
-References: <131975@nixpkgs.nixlore.dev>
+Subject: Re: python: generate reproducible .pyc files
+Date: Sat, 30 Apr 2022 09:24:33 +0000
+Message-ID: <132037.c1113956545@nixpkgs.nixlore.dev>
+In-Reply-To: <132037@nixpkgs.nixlore.dev>
+References: <132037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131975#issuecomment-1113956543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132037#issuecomment-1113956545
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
