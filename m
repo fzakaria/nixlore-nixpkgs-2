@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.brotlicffi: fix for python < 3.6 the same way the upstream does
-Date: Sat, 30 Apr 2022 08:24:08 +0000
-Message-ID: <143758.c1113948113@nixpkgs.nixlore.dev>
-In-Reply-To: <143758@nixpkgs.nixlore.dev>
-References: <143758@nixpkgs.nixlore.dev>
+Subject: Re: `systemd.user.<unit-type>.<name>.wantedBy` suggests to use `multi-user.target`
+Date: Sat, 30 Apr 2022 09:24:08 +0000
+Message-ID: <143811.c1113956470@nixpkgs.nixlore.dev>
+In-Reply-To: <143811@nixpkgs.nixlore.dev>
+References: <143811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143758#issuecomment-1113948113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143811#issuecomment-1113956470
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
