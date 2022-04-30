@@ -1,17 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.ibis-framework: 2.1.1 -> 3.0.2
-Date: Sat, 30 Apr 2022 22:43:12 +0000
-Message-ID: <170756.r958525011@nixpkgs.nixlore.dev>
-In-Reply-To: <170756@nixpkgs.nixlore.dev>
-References: <170756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firewalld: init at 1.1.1
+Date: Sat, 30 Apr 2022 22:59:49 +0000
+Message-ID: <170952.rc862403633@nixpkgs.nixlore.dev>
+In-Reply-To: <170952.rc862346952@nixpkgs.nixlore.dev>
+References: <170952@nixpkgs.nixlore.dev> <170952.rc862346952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170756#pullrequestreview-958525011
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170952#discussion_r862403633
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/firewalld/default.nix b/pkgs/applications/networking/firewalld/default.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +  ];
+> +
+> +  pythonPath = python3.withPackages (ps: with ps; [
+> +    dbus-python
+> +    nftables
+> +    pygobject3
+> +  ] ++ lib.optionals withGui [
+> +    pyqt5
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+I meant the `gtk3` dependency. And for just typelibs, `wrapGAppsNoGuiHook` should be enough.
