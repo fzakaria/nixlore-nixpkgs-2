@@ -1,27 +1,17 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firewalld: init at 1.1.1
-Date: Sat, 30 Apr 2022 22:59:49 +0000
-Message-ID: <170952.rc862403633@nixpkgs.nixlore.dev>
-In-Reply-To: <170952.rc862346952@nixpkgs.nixlore.dev>
-References: <170952@nixpkgs.nixlore.dev> <170952.rc862346952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake/setup.sh: allow for cmakeBuildDir to be configured
+Date: Sat, 30 Apr 2022 23:05:31 +0000
+Message-ID: <170697.c1114068741@nixpkgs.nixlore.dev>
+In-Reply-To: <170697@nixpkgs.nixlore.dev>
+References: <170697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170952#discussion_r862403633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170697#issuecomment-1114068741
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/firewalld/default.nix b/pkgs/applications/networking/firewalld/default.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +  ];
-> +
-> +  pythonPath = python3.withPackages (ps: with ps; [
-> +    dbus-python
-> +    nftables
-> +    pygobject3
-> +  ] ++ lib.optionals withGui [
-> +    pyqt5
+Sounds reasonable. Alternately/orthogonally, we might want to change the dir name to something less common like `_build` or `_build_worktree`.
 
-I meant the `gtk3` dependency. And for just typelibs, `wrapGAppsNoGuiHook` should be enough.
+Also, we will probably want to do the same for Meson: https://github.com/NixOS/nixpkgs/blob/28216de86bc6063692be892d2c883fd264ed57a6/pkgs/development/tools/build-managers/meson/setup-hook.sh#L23
