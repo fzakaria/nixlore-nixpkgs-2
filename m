@@ -1,13 +1,13 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfs: reduce closure size
-Date: Sat, 30 Apr 2022 20:51:03 +0000
-Message-ID: <170460.rc862395101@nixpkgs.nixlore.dev>
+Date: Sat, 30 Apr 2022 20:54:26 +0000
+Message-ID: <170460.rc862395306@nixpkgs.nixlore.dev>
 In-Reply-To: <170460.rc859713666@nixpkgs.nixlore.dev>
 References: <170460@nixpkgs.nixlore.dev> <170460.rc859713666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#discussion_r862395101
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#discussion_r862395306
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "${samba}/bin/net"
 > +        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "/run/current-system/sw/bin/net"
 
-And if `getenv` returns `NULL` everything will blow up. Please don't do this, this is by far the worst of all options.
+with `getenv("LOCATE_SAMBA_NET") NULL` doesn't work either - error build.
