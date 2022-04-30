@@ -1,15 +1,19 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: mark major version 12 through 16 as EOL
-Date: Sat, 30 Apr 2022 18:55:03 +0000
-Message-ID: <170827.c1114036747@nixpkgs.nixlore.dev>
-In-Reply-To: <170827@nixpkgs.nixlore.dev>
-References: <170827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.casbin: 1.16.0 -> 1.16.3
+Date: Sat, 30 Apr 2022 18:58:09 +0000
+Message-ID: <171032.r958512553@nixpkgs.nixlore.dev>
+In-Reply-To: <171032@nixpkgs.nixlore.dev>
+References: <171032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170827#issuecomment-1114036747
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171032#pullrequestreview-958512553
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170827` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
