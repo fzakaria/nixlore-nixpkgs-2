@@ -1,19 +1,21 @@
 From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clifm: 1.4 -> 1.5.1
-Date: Sat, 30 Apr 2022 04:27:13 +0000
-Message-ID: <166233.c1113912901@nixpkgs.nixlore.dev>
-In-Reply-To: <166233@nixpkgs.nixlore.dev>
-References: <166233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-filters: 1.28.12 -> 1.28.13
+Date: Sat, 30 Apr 2022 04:34:31 +0000
+Message-ID: <166240.c1113913712@nixpkgs.nixlore.dev>
+In-Reply-To: <166240@nixpkgs.nixlore.dev>
+References: <166240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166233#issuecomment-1113912901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166240#issuecomment-1113913712
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 166240` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  3 packages built:
 
-- clifm
+- cups-filters
+- splix
+- system-config-printer
