@@ -1,15 +1,19 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: systemd initrd improvements
-Date: Sat, 30 Apr 2022 12:54:59 +0000
-Message-ID: <171021.c1113984309@nixpkgs.nixlore.dev>
-In-Reply-To: <171021@nixpkgs.nixlore.dev>
-References: <171021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purescript: 0.14.7 -> 0.15.0
+Date: Sat, 30 Apr 2022 13:00:00 +0000
+Message-ID: <171001.r958487415@nixpkgs.nixlore.dev>
+In-Reply-To: <171001@nixpkgs.nixlore.dev>
+References: <171001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171021#issuecomment-1113984309
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171001#pullrequestreview-958487415
+X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'd probably have to move these to the network module if it exists because `boot.initrd.systemd.contents` doesn't merge directories so the derivation with the .link files would conflict with the one carrying the .network files :/
+Approved.
+
+🥇 I am here for v0.15.x! Change looks good, thanks.
+
+Reviewed-by: mbbx6spp <mbbx6spp@users.noreply.github.com>
