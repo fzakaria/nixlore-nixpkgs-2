@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sasutils: add man pages
-Date: Sat, 30 Apr 2022 18:01:23 +0000
-Message-ID: <171033.merged.1651341683@nixpkgs.nixlore.dev>
-In-Reply-To: <171033@nixpkgs.nixlore.dev>
-References: <171033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake/setup.sh: allow for cmakeBuildDir to be configured
+Date: Sat, 30 Apr 2022 18:02:06 +0000
+Message-ID: <170697.c1114028973@nixpkgs.nixlore.dev>
+In-Reply-To: <170697@nixpkgs.nixlore.dev>
+References: <170697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171033
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170697#issuecomment-1114028973
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 624320b1a5f3951cbbc6084cd7b7294cb8899136.
+@GrahamcOfBorg eval
+
+timed out
