@@ -1,15 +1,15 @@
-From: "InLaw" <InLaw@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3x vs Python3xFull # overlay without effect - e.g. pytorch
-Date: Fri, 29 Apr 2022 05:31:55 +0000
-Message-ID: <108852.c1112890788@nixpkgs.nixlore.dev>
-In-Reply-To: <108852@nixpkgs.nixlore.dev>
-References: <108852@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 5.20.4: bluetooth audio not realiable
+Date: Sat, 30 Apr 2022 23:24:20 +0000
+Message-ID: <108941.c1114071325@nixpkgs.nixlore.dev>
+In-Reply-To: <108941@nixpkgs.nixlore.dev>
+References: <108941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108852#issuecomment-1112890788
-X-GitHub-Login: InLaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108941#issuecomment-1114071325
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still in question
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
