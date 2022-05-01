@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 0.11.2 -> 0.11.4
-Date: Sun, 01 May 2022 16:36:59 +0000
-Message-ID: <171127.c1114280072@nixpkgs.nixlore.dev>
-In-Reply-To: <171127@nixpkgs.nixlore.dev>
-References: <171127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [21.11] calibre-web: 0.6.17 -> 0.6.18
+Date: Sun, 01 May 2022 16:40:56 +0000
+Message-ID: <171150.c1114280637@nixpkgs.nixlore.dev>
+In-Reply-To: <171150@nixpkgs.nixlore.dev>
+References: <171150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171127#issuecomment-1114280072
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171150#issuecomment-1114280637
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly LGTM.  The PATH bits makes me think there was some utility or need for jdk vs jre, but I don't know.  If we aren't sure I'm okay either way.  I have only minimally used metals so I don't know it's functionality well enough to say-- it does look fairly comprehensive so seems plausible.
+As in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md, when cherry-picking, could you cherry-pick the final master commits with the `-xe` flags, so we get a reference to the original commits?
