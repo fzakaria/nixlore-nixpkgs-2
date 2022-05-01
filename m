@@ -1,21 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pysensibo: 1.0.12 -> 1.0.13
-Date: Sun, 01 May 2022 09:31:55 +0000
-Message-ID: <171110.c1114183986@nixpkgs.nixlore.dev>
-In-Reply-To: <171110@nixpkgs.nixlore.dev>
-References: <171110@nixpkgs.nixlore.dev>
+Subject: Package `deemix-gui`
+Date: Sun, 01 May 2022 09:32:26 +0000
+Message-ID: <171111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171110#issuecomment-1114183986
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171111
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171110` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+`deemix-gui` is (as the name suggests) a GUI to use `deemix` as an application, not as a library. Note that `deemix` as a (Python) library is already packaged.
 
-  3 packages built:
+**Metadata**
 
-- home-assistant-component-tests.sensibo
-- python310Packages.pysensibo
-- python39Packages.pysensibo
+* homepage URL: [deemix homepage](https://deemix.app/), [deemix GUI homepage](https://deemix.app/gui) (not very useful as it only contains links to binaries)
+* source URL: [gitlab repo](https://gitlab.com/RemixDev/deemix-gui)
+* license: gpl3
+* platforms: cross-platform (is an electron-based portage of a web app)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171111
