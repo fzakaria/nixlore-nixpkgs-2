@@ -1,19 +1,21 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Why is GRUB enabled by default?
-Date: Sun, 01 May 2022 12:52:40 +0000
-Message-ID: <171133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.fastjsonschema: 2.15.2 -> 2.15.3
+Date: Sun, 01 May 2022 12:55:43 +0000
+Message-ID: <171128.c1114228709@nixpkgs.nixlore.dev>
+In-Reply-To: <171128@nixpkgs.nixlore.dev>
+References: <171128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171133
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171128#issuecomment-1114228709
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just an odd thing I noticed, I'm not sure this should be ideally the case.
-I feel it may be a good thing to generate by default by ``nixos-generate-config`` per-platform (x86, standard desktop/laptop) but having it on by default seems somewhat unnecessary.
-We support several different platforms, some of which don't need or use GRUB, or the user may want to use another bootloader instead.
-Having GRUB enabled by default also means the user has to explicitly disable GRUB if the user doesn't want to use it.
+Result of `nixpkgs-review pr 171128` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/171133
+  3 packages built:
+
+- python310Packages.fastjsonschema
+- python310Packages.typical
+- python39Packages.fastjsonschema
