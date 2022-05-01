@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "serge-belov" <serge-belov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd/nspawn: Add missing nspawn unit options
-Date: Sun, 01 May 2022 20:00:57 +0000
-Message-ID: <167208.c1114321853@nixpkgs.nixlore.dev>
-In-Reply-To: <167208@nixpkgs.nixlore.dev>
-References: <167208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add TrueType font for Lao language
+Date: Sun, 01 May 2022 23:52:42 +0000
+Message-ID: <167132.c1114370504@nixpkgs.nixlore.dev>
+In-Reply-To: <167132@nixpkgs.nixlore.dev>
+References: <167132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167208#issuecomment-1114321853
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167132#issuecomment-1114370504
+X-GitHub-Login: serge-belov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/839
+Hey @wegank, would it be OK to ask you for a review again? I've got 9 PR for the fonts I need, all are very similar and in line with the feedback from you and @SuperSandro2000
