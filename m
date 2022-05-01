@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wineWowPackages.staging fails to build
-Date: Sun, 01 May 2022 12:11:01 +0000
-Message-ID: <170946.c1114219404@nixpkgs.nixlore.dev>
-In-Reply-To: <170946@nixpkgs.nixlore.dev>
-References: <170946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.apispec: 5.1.1 -> 5.2.0
+Date: Sun, 01 May 2022 12:12:11 +0000
+Message-ID: <171020.merged.1651407131@nixpkgs.nixlore.dev>
+In-Reply-To: <171020@nixpkgs.nixlore.dev>
+References: <171020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170946#issuecomment-1114219404
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171020
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So e9cfdc6b77fefd77ed04a7eb3e3e0796dfca270c is fine, but e2d150f6b17175c16b8bfeb452790efb1170bf44 has issues (see above). @lovesegfault any idea what might be going on? Testing this one commit took another 12+ hours so brute-forcing bisecting to when the mingw error changes to a wine error  it is not a good option for me.
+Merged into master as 41ea86069c9fb33dea18ea03839e0644f6cd78a4.
