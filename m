@@ -1,34 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
-Date: Sun, 01 May 2022 19:53:57 +0000
-Message-ID: <170953.r958624013@nixpkgs.nixlore.dev>
-In-Reply-To: <170953@nixpkgs.nixlore.dev>
-References: <170953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools ca-certificates.crt helper
+Date: Sun, 01 May 2022 20:01:41 +0000
+Message-ID: <170906.rc862515678@nixpkgs.nixlore.dev>
+In-Reply-To: <170906.rc862340062@nixpkgs.nixlore.dev>
+References: <170906@nixpkgs.nixlore.dev> <170906.rc862340062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#pullrequestreview-958624013
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170906#discussion_r862515678
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we put `libtensorflow`, `backend`, and `frontend` in separate files?
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -773,6 +773,11 @@ rec {
+>      ln -s ${bashInteractive}/bin/bash $out/bin/sh
+>    '';
+>  
+> +  # This provides /etc/ssl/certs/ca-certificates.crt
+> +  caCertificates = runCommand "ca-certificates" { } ''
+> +    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/ssl/certs/ca-certificates.crt
 
-Also, did you consider using `nodePackages`? That's what I did for `deltachat-desktop` and it works the following way:
-* `package.json` is downloaded and added to Nixpkgs
-* that file is referenced in `pkgs/development/node-packages/node-packages.json`
-* whenever `pkgs/development/node-packages/generate.sh` is run the dependencies for PhotoPrism are included in `pkgs/development/node-packages/node-packages.nix`
-* in `pkgs/development/node-packages/default.nix` you have
-```
-photoprism = super."photoprism-../../servers/photoprism".override {
-  meta.broken = true; # use the top-level package instead
-};
-```
-* in `pkgs/servers/photoprism/frontend.nix` you use
-```
-nodejs-12_x.pkgs.photoprism.override {
-  ...
-}
-```
-
-The advantage is that it doesn't add as many lines of code to Nixpkgs, the disadvantage is that it doesn't respect `package-lock.json`.
+The whole premise of this is that non-store paths are created at the container root from the paths below store paths, but you're right. What I was suggesting would run the risk of duplicating store paths. There's too many ways to add stuff and we should probably use the module system to take care of this stuff anyway. (poc: https://github.com/NixOS/nixpkgs/pull/148456). Your derivation will be helpful in the meanwhile.
