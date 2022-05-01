@@ -1,15 +1,17 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: "abuibrahim" <abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-tui: add collection variant patch
-Date: Sun, 01 May 2022 18:43:33 +0000
-Message-ID: <170915.c1114306937@nixpkgs.nixlore.dev>
-In-Reply-To: <170915@nixpkgs.nixlore.dev>
-References: <170915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odp-dpdk: 1.30.1.0_DPDK_19.11 -> 1.35.0.0_DPDK_19.11
+Date: Sun, 01 May 2022 19:08:34 +0000
+Message-ID: <170939.r958621179@nixpkgs.nixlore.dev>
+In-Reply-To: <170939@nixpkgs.nixlore.dev>
+References: <170939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170915#issuecomment-1114306937
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170939#pullrequestreview-958621179
+X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe you have a better idea how to patch rspotify and use it in the `Cargo.lock`. I haven't really done much with rust yet so I have limited experience.
+Approved.
+
+Reviewed-by: abuibrahim <abuibrahim@users.noreply.github.com>
