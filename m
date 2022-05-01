@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anbox local-/bin/sh: git: not found
-Date: Fri, 29 Apr 2022 05:24:25 +0000
-Message-ID: <129118.c1112887700@nixpkgs.nixlore.dev>
-In-Reply-To: <129118@nixpkgs.nixlore.dev>
-References: <129118@nixpkgs.nixlore.dev>
+Subject: Re: Consider building GHC with Haskell libraries linked in statically
+Date: Sun, 01 May 2022 13:24:31 +0000
+Message-ID: <129245.c1114238350@nixpkgs.nixlore.dev>
+In-Reply-To: <129245@nixpkgs.nixlore.dev>
+References: <129245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129118#issuecomment-1112887700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129245#issuecomment-1114238350
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
