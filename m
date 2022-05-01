@@ -1,64 +1,34 @@
-From: "jwijenbergh" <jwijenbergh@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-tui: add collection variant patch
-Date: Sun, 01 May 2022 17:15:45 +0000
-Message-ID: <170915.c1114289730@nixpkgs.nixlore.dev>
-In-Reply-To: <170915@nixpkgs.nixlore.dev>
-References: <170915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nifi: 1.16.0 -> 1.16.1
+Date: Sun, 01 May 2022 17:16:29 +0000
+Message-ID: <171015.c1114289920@nixpkgs.nixlore.dev>
+In-Reply-To: <171015@nixpkgs.nixlore.dev>
+References: <171015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170915#issuecomment-1114289730
-X-GitHub-Login: jwijenbergh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171015#issuecomment-1114289920
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fails to build for me:
-
-In this branch:
-```bash
-nix-build -A spotify-tui .
+Working:
 ```
-gives:
-```bash
-error: failed to sync
-
-Caused by:
-  failed to load pkg lockfile
-
-Caused by:
-  failed to resolve patches for `https://github.com/rust-lang/crates.io-index`
-
-Caused by:
-  failed to load source for dependency `rspotify`
-
-Caused by:
-  Unable to update /build/source/rspotify-0.10.0
-
-Caused by:
-  failed to read `/build/source/rspotify-0.10.0/Cargo.toml`
-
-Caused by:
-  No such file or directory (os error 2)
-
-Traceback (most recent call last):
-  File "/nix/store/r3nwnppm7n0fbnynfrx2q0dzjz5dgfar-cargo-vendor-normalise/bin/.cargo-vendor-normalise-wrapped", line 42, in <module>
-    main()
-  File "/nix/store/r3nwnppm7n0fbnynfrx2q0dzjz5dgfar-cargo-vendor-normalise/bin/.cargo-vendor-normalise-wrapped", line 17, in main
-    assert list(data.keys()) == ["source"]
-AssertionError
-error: builder for '/nix/store/a721mj4bc6jzdiw319api0y74fm069mk-spotify-tui-0.25.0-vendor.tar.gz.drv' failed with exit code 1;
-       last 10 log lines:
-       >   failed to read `/build/source/rspotify-0.10.0/Cargo.toml`
-       >
-       > Caused by:
-       >   No such file or directory (os error 2)
-       > Traceback (most recent call last):
-       >   File "/nix/store/r3nwnppm7n0fbnynfrx2q0dzjz5dgfar-cargo-vendor-normalise/bin/.cargo-vendor-normalise-wrapped", line 42, in <module>
-       >     main()
-       >   File "/nix/store/r3nwnppm7n0fbnynfrx2q0dzjz5dgfar-cargo-vendor-normalise/bin/.cargo-vendor-normalise-wrapped", line 17, in main
-       >     assert list(data.keys()) == ["source"]
-       > AssertionError
-       For full logs, run 'nix log /nix/store/a721mj4bc6jzdiw319api0y74fm069mk-spotify-tui-0.25.0-vendor.tar.gz.drv'.
-error: 1 dependencies of derivation '/nix/store/3750ndflrd18gxkfrvwa024sxphza6a2-spotify-tui-0.25.0.drv' failed to build
+...
+nifi # [   12.713953] nifi.sh[939]: Java home: /nix/store/x1sp662y4jjsiz50856slc2gbxnm7mhh-openjdk-8u322-ga-jre
+nifi # [   12.715577] nifi.sh[939]: NiFi home: /var/lib/nifi
+nifi # [   12.717138] nifi.sh[939]: Bootstrap Config File: /var/lib/nifi/conf/bootstrap.conf
+nifi # [   15.735832] systemd[1]: nifi.service: Can't open PID file /run/nifi/nifi.pid (yet?) after start: Operation not permitted
+nifi # [   17.402618] systemd[1]: nifi.service: Supervising process 988 which is not our child. We'll most likely not notice when it exits.
+nifi # [   17.407578] systemd[1]: Started Apache NiFi.
+nifi # [   17.408470] systemd[1]: Reached target Multi-User System.
+nifi # [   17.409801] systemd[1]: Startup finished in 4.987s (kernel) + 12.421s (userspace) = 17.409s.
+(finished: waiting for unit nifi.service, in 18.42 seconds)
+nifi: waiting for TCP port 8080
+nifi # Connection to localhost (127.0.0.1) 8080 port [tcp/http-alt] succeeded!
+(finished: waiting for TCP port 8080, in 126.46 seconds)
+nifi: must succeed: curl --fail http://127.0.0.1:8080/nifi/login 2> /dev/null | grep 'NiFi Login'
+(finished: must succeed: curl --fail http://127.0.0.1:8080/nifi/login 2> /dev/null | grep 'NiFi Login', in 1.60 seconds)
+nifi: waiting for the VM to power off
+...
 ```
-Any idea why?
