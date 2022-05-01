@@ -1,15 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "lostnet" <lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdal_2: fix build
-Date: Sun, 01 May 2022 11:06:15 +0000
-Message-ID: <169738.c1114204021@nixpkgs.nixlore.dev>
-In-Reply-To: <169738@nixpkgs.nixlore.dev>
-References: <169738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] couchdb3: 3.2.1 -> 3.2.2
+Date: Sun, 01 May 2022 14:04:01 +0000
+Message-ID: <169810.c1114246895@nixpkgs.nixlore.dev>
+In-Reply-To: <169810@nixpkgs.nixlore.dev>
+References: <169810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169738#issuecomment-1114204021
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169810#issuecomment-1114246895
+X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Any chance I could get you to review this?
+Needed additional changes, done as: https://github.com/NixOS/nixpkgs/pull/170393
