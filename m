@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] meson: 0.61.2 -> 0.63.0
-Date: Sun, 01 May 2022 11:56:35 +0000
-Message-ID: <171069.c1114214721@nixpkgs.nixlore.dev>
-In-Reply-To: <171069@nixpkgs.nixlore.dev>
-References: <171069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scalafix: 0.9.0 -> 0.10.0, completions, setup-hook instead of jdk
+Date: Sun, 01 May 2022 11:56:54 +0000
+Message-ID: <171074.c1114214766@nixpkgs.nixlore.dev>
+In-Reply-To: <171074@nixpkgs.nixlore.dev>
+References: <171074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171069#issuecomment-1114214721
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171074#issuecomment-1114214766
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What a luck, will need to apply https://gitlab.gnome.org/GNOME/babl/-/commit/b05b2826365a7dbc6ca1bf0977b848055cd0cbb6.
+Tested on nixos, seems to work fine however I've not used scalafix for a while now.
 
-Also systemd is usually a good smoke screen.
+LGTM.
