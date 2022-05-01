@@ -1,19 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fq: 0.0.6 -> 0.0.7
-Date: Sun, 01 May 2022 17:27:59 +0000
-Message-ID: <171157.c1114292294@nixpkgs.nixlore.dev>
-In-Reply-To: <171157@nixpkgs.nixlore.dev>
-References: <171157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fclones: 0.21.0 -> 0.22.0
+Date: Sun, 01 May 2022 17:32:19 +0000
+Message-ID: <171130.r958614083@nixpkgs.nixlore.dev>
+In-Reply-To: <171130@nixpkgs.nixlore.dev>
+References: <171130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171157#issuecomment-1114292294
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171130#pullrequestreview-958614083
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171157` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- fq
+Reviewed-by: cyounkins <cyounkins@users.noreply.github.com>
