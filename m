@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Connect uses ipv6 only
-Date: Sun, 01 May 2022 14:24:34 +0000
-Message-ID: <130176.c1114252305@nixpkgs.nixlore.dev>
-In-Reply-To: <130176@nixpkgs.nixlore.dev>
-References: <130176@nixpkgs.nixlore.dev>
+Subject: Re: qt5base: apple silicon: fails to build
+Date: Sun, 01 May 2022 14:24:37 +0000
+Message-ID: <130240.c1114252320@nixpkgs.nixlore.dev>
+In-Reply-To: <130240@nixpkgs.nixlore.dev>
+References: <130240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130176#issuecomment-1114252305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130240#issuecomment-1114252320
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
