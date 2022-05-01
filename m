@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] couchdb3: 3.2.1 -> 3.2.2
-Date: Sun, 01 May 2022 19:31:23 +0000
-Message-ID: <170999.merged.1651433483@nixpkgs.nixlore.dev>
-In-Reply-To: <170999@nixpkgs.nixlore.dev>
-References: <170999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
+Date: Sun, 01 May 2022 19:43:40 +0000
+Message-ID: <170953.c1114319147@nixpkgs.nixlore.dev>
+In-Reply-To: <170953@nixpkgs.nixlore.dev>
+References: <170953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170999
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#issuecomment-1114319147
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as ff1867232d6852344e0a26cdf17aa76d67eb1c1c.
+> Should I somehow make the script get the version from the .nix file, or is a `version` bash variable on the script itself enough?
+
+It should either get the newest version from GitHub or use `$1`.
