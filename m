@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfilezilla: 0.36.0 -> 0.37.0
-Date: Sat, 30 Apr 2022 18:21:26 +0000
-Message-ID: <167253.closed.1651342886@nixpkgs.nixlore.dev>
-In-Reply-To: <167253@nixpkgs.nixlore.dev>
-References: <167253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: use pkgs.zlib instead of bundled zlib
+Date: Sun, 01 May 2022 09:21:27 +0000
+Message-ID: <167084.c1114182279@nixpkgs.nixlore.dev>
+In-Reply-To: <167084@nixpkgs.nixlore.dev>
+References: <167084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167253
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167084#issuecomment-1114182279
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This appears to have broken pkgsStatic.perl.  That's on me for not testing this at the time.  I haven't looked into why it broke yet.
