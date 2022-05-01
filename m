@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] Merge staging-next-21.11 into staging-21.11
-Date: Sun, 01 May 2022 08:37:28 +0000
-Message-ID: <171106.patch.65a4db7b6cd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] Merge #170537: ghostscript: CVE patches (into staging-21.11)
+Date: Sun, 01 May 2022 08:37:29 +0000
+Message-ID: <171106.patch.052d0493a5af@nixpkgs.nixlore.dev>
 In-Reply-To: <171106@nixpkgs.nixlore.dev>
 References: <171106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171106/commits/65a4db7b6cd4fa6e8d50235374c2d2afe5486e8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171106/commits/052d0493a5afae038fba8ee6cc1b0429b095a31c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 65a4db7b6cd4fa6e8d50235374c2d2afe5486e8a is a merge and has no patch of its own.]
+[nixlore: commit 052d0493a5afae038fba8ee6cc1b0429b095a31c is a merge and has no patch of its own.]
