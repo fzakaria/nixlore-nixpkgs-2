@@ -1,15 +1,27 @@
 From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add Tesseract 5 & update Tessdata to 4.1.0
-Date: Sun, 01 May 2022 15:10:04 +0000
-Message-ID: <170653.c1114261997@nixpkgs.nixlore.dev>
-In-Reply-To: <170653@nixpkgs.nixlore.dev>
-References: <170653@nixpkgs.nixlore.dev>
+Date: Sun, 01 May 2022 15:12:09 +0000
+Message-ID: <170653.rc862487614@nixpkgs.nixlore.dev>
+In-Reply-To: <170653.rc862476522@nixpkgs.nixlore.dev>
+References: <170653@nixpkgs.nixlore.dev> <170653.rc862476522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170653#issuecomment-1114261997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170653#discussion_r862487614
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I restructured it all. Set myself as the maintainer.
+> diff --git a/pkgs/applications/graphics/tesseract/tesseract5.nix b/pkgs/applications/graphics/tesseract/tesseract5.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "tesseract";
+> +    rev = version;
+> +    sha256 = "sha256-B1x3wxr9Sn2rsG8AHncPTEErhDo7YtpDRxfW9ZOPWoU=";
+> +  };
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  nativeBuildInputs = [ pkg-config autoreconfHook autoconf-archive ];
+
+That’s done.
