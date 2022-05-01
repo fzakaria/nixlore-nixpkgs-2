@@ -1,24 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools ca-certificates.crt helper
-Date: Sun, 01 May 2022 20:01:41 +0000
-Message-ID: <170906.rc862515678@nixpkgs.nixlore.dev>
-In-Reply-To: <170906.rc862340062@nixpkgs.nixlore.dev>
-References: <170906@nixpkgs.nixlore.dev> <170906.rc862340062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
+Date: Sun, 01 May 2022 20:07:17 +0000
+Message-ID: <170953.rc862516213@nixpkgs.nixlore.dev>
+In-Reply-To: <170953.rc862514043@nixpkgs.nixlore.dev>
+References: <170953@nixpkgs.nixlore.dev> <170953.rc862514043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170906#discussion_r862515678
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r862516213
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -773,6 +773,11 @@ rec {
->      ln -s ${bashInteractive}/bin/bash $out/bin/sh
->    '';
->  
-> +  # This provides /etc/ssl/certs/ca-certificates.crt
-> +  caCertificates = runCommand "ca-certificates" { } ''
-> +    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/etc/ssl/certs/ca-certificates.crt
+> diff --git a/pkgs/servers/photoprism/generate-dependencies.sh b/pkgs/servers/photoprism/generate-dependencies.sh
+> @@ -0,0 +1,14 @@
+> +#!/usr/bin/env nix-shell
+> +#! nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/tarball/21.11 -i bash -p nodePackages.node2nix curl
+> +
+> +version="220302-0059f429"
+> +base_url="https://raw.githubusercontent.com/photoprism/photoprism/${version}/frontend"
+> +
+> +curl "${base_url}/package.json" > package.json
 
-The whole premise of this is that non-store paths are created at the container root from the paths below store paths, but you're right. What I was suggesting would run the risk of duplicating store paths. There's too many ways to add stuff and we should probably use the module system to take care of this stuff anyway. (poc: https://github.com/NixOS/nixpkgs/pull/148456). Your derivation will be helpful in the meanwhile.
+When bumping, won't we need to fetch the `package.json` in case it's updated?
