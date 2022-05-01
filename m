@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin.adv_cmds: darwin.adv_cmds
-Date: Mon, 25 Apr 2022 11:19:54 +0000
-Message-ID: <103172.closed.1650885594@nixpkgs.nixlore.dev>
-In-Reply-To: <103172@nixpkgs.nixlore.dev>
-References: <103172@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.wayland does not compile
+Date: Sun, 01 May 2022 13:24:33 +0000
+Message-ID: <103193.c1114238360@nixpkgs.nixlore.dev>
+In-Reply-To: <103193@nixpkgs.nixlore.dev>
+References: <103193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103172
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103193#issuecomment-1114238360
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
