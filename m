@@ -1,12 +1,12 @@
 From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] peazip: init at 9.9.0
-Date: Sun, 01 May 2022 15:05:27 +0000
-Message-ID: <169447.rc862486817@nixpkgs.nixlore.dev>
+Date: Sun, 01 May 2022 15:11:06 +0000
+Message-ID: <169447.rc862487508@nixpkgs.nixlore.dev>
 In-Reply-To: <169447.rc862296097@nixpkgs.nixlore.dev>
 References: <169447@nixpkgs.nixlore.dev> <169447.rc862296097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#discussion_r862486817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#discussion_r862487508
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/bin/res/bin/zstd
 > +    ln -s ${zstd}/bin/zstd $out/bin/res/bin/zstd/
 
-That's not really solving the problem, it's just moving it to `$out/lib/peazip`. The dev wrote me back on this. The in the source code under the `peazip-sources` folder there is a variable named `binpath` in `unit_pea.pas`. There is not an easy way to set that path for each compression program though.
+Either we
+1. heavily patch the source code
+2. put the executables in `$out/lib/peazip/res/bin`
+3. drop this
