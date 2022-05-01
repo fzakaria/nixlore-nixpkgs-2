@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypi-eeprom: 2021.04.29-138a1 -> 2022.01.25-138a1
-Date: Fri, 29 Apr 2022 21:52:05 +0000
-Message-ID: <159726.closed.1651269125@nixpkgs.nixlore.dev>
-In-Reply-To: <159726@nixpkgs.nixlore.dev>
-References: <159726@nixpkgs.nixlore.dev>
+Subject: Re: GNSS_SDR: add -DENABLE_OSMOSDR=ON to build flags
+Date: Sun, 01 May 2022 19:39:58 +0000
+Message-ID: <159996.c1114318556@nixpkgs.nixlore.dev>
+In-Reply-To: <159996@nixpkgs.nixlore.dev>
+References: <159996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159726
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159996#issuecomment-1114318556
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@bjornfor could you have a look at this? I'm not really sure where to begin.
