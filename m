@@ -1,27 +1,15 @@
-From: "jaen" <jaen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.37.116 -> 1.38.109 and fix VAAPI/Vulkan
-Date: Sun, 01 May 2022 07:30:25 +0000
-Message-ID: <170655.rc862435574@nixpkgs.nixlore.dev>
-In-Reply-To: <170655.rc861893648@nixpkgs.nixlore.dev>
-References: <170655@nixpkgs.nixlore.dev> <170655.rc861893648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydeps: init at 1.10.17
+Date: Sun, 01 May 2022 07:43:28 +0000
+Message-ID: <171038.c1114160092@nixpkgs.nixlore.dev>
+In-Reply-To: <171038@nixpkgs.nixlore.dev>
+References: <171038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170655#discussion_r862435574
-X-GitHub-Login: jaen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171038#issuecomment-1114160092
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-> @@ -41,63 +40,61 @@
-> [...]
-> -  xdg-utils
-> -  xorg.libxcb
-> -  zlib
-> -];
-> +let
-> +  opusWithCustomModes = libopus.override {
-> +    withCustomModes = true;
-> +  };
-
-I've just removed `libopus`.
+@ofborg eval
