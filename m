@@ -1,23 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: reduce closure size
-Date: Sun, 01 May 2022 20:02:57 +0000
-Message-ID: <170460.rc862515782@nixpkgs.nixlore.dev>
-In-Reply-To: <170460.rc859713666@nixpkgs.nixlore.dev>
-References: <170460@nixpkgs.nixlore.dev> <170460.rc859713666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Vulkan: 1.2.198.0 -> 1.3.211.0
+Date: Sun, 01 May 2022 20:12:28 +0000
+Message-ID: <170366.c1114326066@nixpkgs.nixlore.dev>
+In-Reply-To: <170366@nixpkgs.nixlore.dev>
+References: <170366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#discussion_r862515782
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170366#issuecomment-1114326066
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -68,7 +68,7 @@ let
->            # And if it's enabled by default, only change that if we explicitly disable python to remove python from the closure
->            nfs-utils.override (old: { enablePython = old.enablePython or true && enablePython; })
->          }/bin/exportfs"
-> -        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "${samba}/bin/net"
-> +        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "/run/current-system/sw/bin/net"
+error: Function called without required argument "pkgconfig" at /home/rick/.cache/nixpkgs-review/pr-171147/nixpkgs/pkgs/tools/graphics/vulkan-tools/default.nix:5, did you mean "pkg-config" or "pkgconf"?
 
-@hmenke created issue.
+also related?
