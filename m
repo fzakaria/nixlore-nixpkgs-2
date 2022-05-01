@@ -1,22 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: add templates to dolphin "create new" menu
-Date: Sun, 01 May 2022 08:00:47 +0000
-Message-ID: <170809.rc862438676@nixpkgs.nixlore.dev>
-In-Reply-To: <170809@nixpkgs.nixlore.dev>
-References: <170809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse-7z-ng: fix repology version parsing
+Date: Sun, 01 May 2022 08:19:28 +0000
+Message-ID: <170963.r958558478@nixpkgs.nixlore.dev>
+In-Reply-To: <170963@nixpkgs.nixlore.dev>
+References: <170963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170809#discussion_r862438676
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170963#pullrequestreview-958558478
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27629,6 +27629,7 @@ with pkgs;
->          kdeIntegration = true;
->          variant = "fresh";
->        });
-> +    dolphinTemplates = true;
+Approved.
 
-I think this should now be passed to the wrapper?
+Reviewed-by: trofi <trofi@users.noreply.github.com>
