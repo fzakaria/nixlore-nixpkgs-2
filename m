@@ -1,22 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.gd4o: init at 1.0a5
-Date: Sun, 01 May 2022 13:10:36 +0000
-Message-ID: <169226.rc862473508@nixpkgs.nixlore.dev>
-In-Reply-To: <169226.rc852389988@nixpkgs.nixlore.dev>
-References: <169226@nixpkgs.nixlore.dev> <169226.rc852389988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gof5: init at 0.1.4
+Date: Sun, 01 May 2022 14:26:33 +0000
+Message-ID: <169422.c1114252717@nixpkgs.nixlore.dev>
+In-Reply-To: <169422@nixpkgs.nixlore.dev>
+References: <169422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169226#discussion_r862473508
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169422#issuecomment-1114252717
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/gd4o/default.nix b/pkgs/development/ocaml-modules/gd4o/default.nix
-> @@ -0,0 +1,33 @@
-> +{ lib, stdenv, fetchurl, ocaml, gd, freetype, findlib, zlib, libpng, libjpeg }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "gd4o";
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Can you please at least include the version of OCaml in the `pname`?
+Result of `nixpkgs-review pr 169422` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- gof5
