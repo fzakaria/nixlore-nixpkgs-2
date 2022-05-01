@@ -1,33 +1,31 @@
 From: "f0x52" <f0x@cthu.lu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fortune: refactor remove other offensive quotes
-Date: Sun, 01 May 2022 16:20:12 +0000
-Message-ID: <171153.patch.35d0e90d96cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fortune: refactor remove trailing whitespace
+Date: Sun, 01 May 2022 16:20:13 +0000
+Message-ID: <171153.patch.15dc34c715c9@nixpkgs.nixlore.dev>
 In-Reply-To: <171153@nixpkgs.nixlore.dev>
 References: <171153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171153/commits/35d0e90d96cca3c236195dedf274c76329b5708a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171153/commits/15dc34c715c93cc4f08f4dcff0e4088641c451b6
 X-GitHub-Login: f0x52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fortune/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/misc/fortune/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/fortune/default.nix b/pkgs/tools/misc/fortune/default.nix
-index 8b85b7e15e43..659a38017f3d 100644
+index 659a38017f3d..3e6ebb2f0d67 100644
 --- a/pkgs/tools/misc/fortune/default.nix
 +++ b/pkgs/tools/misc/fortune/default.nix
-@@ -36,6 +36,10 @@ stdenv.mkDerivation rec {
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
       my_exe(
      --
    '') ];
-+  
-+  postFixup = ''
-+    rm -f $out/share/fortunes/men-women*
-+  '';
- 
-   meta = with lib; {
-     mainProgram = "fortune";
+-  
++
+   postFixup = ''
+     rm -f $out/share/fortunes/men-women*
+   '';
