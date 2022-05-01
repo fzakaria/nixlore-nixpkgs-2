@@ -1,106 +1,131 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cloudflare-dyndns: init at 4.1
-Date: Sun, 01 May 2022 22:24:19 +0000
-Message-ID: <171171.patch.0d9517f98b8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/cloudflare-dyndns: init
+Date: Sun, 01 May 2022 22:24:20 +0000
+Message-ID: <171171.patch.ecfb5500f7ed@nixpkgs.nixlore.dev>
 In-Reply-To: <171171@nixpkgs.nixlore.dev>
 References: <171171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171171/commits/0d9517f98b8bc78ba034ca7b8916ee0e2a670416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171171/commits/ecfb5500f7ed72e407b9ce5e8a6cab8483d5f47a
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cloudflare-dyndns/default.nix  | 53 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 57 insertions(+)
- create mode 100644 pkgs/applications/networking/cloudflare-dyndns/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/networking/cloudflare-dyndns.nix | 93 +++++++++++++++++++
+ 2 files changed, 94 insertions(+)
+ create mode 100644 nixos/modules/services/networking/cloudflare-dyndns.nix
 
-diff --git a/pkgs/applications/networking/cloudflare-dyndns/default.nix b/pkgs/applications/networking/cloudflare-dyndns/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index b132808ad06d..d1cda0d84e96 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -737,6 +737,7 @@
+   ./services/networking/blocky.nix
+   ./services/networking/charybdis.nix
+   ./services/networking/cjdns.nix
++  ./services/networking/cloudflare-dyndns.nix
+   ./services/networking/cntlm.nix
+   ./services/networking/connman.nix
+   ./services/networking/consul.nix
+diff --git a/nixos/modules/services/networking/cloudflare-dyndns.nix b/nixos/modules/services/networking/cloudflare-dyndns.nix
 new file mode 100644
-index 000000000000..ee7573cf713d
+index 000000000000..ab5b1a08539a
 --- /dev/null
-+++ b/pkgs/applications/networking/cloudflare-dyndns/default.nix
-@@ -0,0 +1,53 @@
-+{ buildPythonApplication
-+, attrs
-+, click
-+, cloudflare
-+, fetchFromGitHub
-+, lib
-+, poetry
-+, pydantic
-+, pytestCheckHook
-+, requests
-+}:
++++ b/nixos/modules/services/networking/cloudflare-dyndns.nix
+@@ -0,0 +1,93 @@
++{ config, pkgs, lib, ... }:
 +
-+buildPythonApplication rec {
-+  pname = "cloudflare-dyndns";
-+  version = "4.1";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "kissgyorgy";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-6Q5fpJ+HuQ+hc3xTtB5tR43pn9WZ0nZZR723iLAkpis=";
++let
++  cfg = config.services.cloudflare-dyndns;
++in
++{
++  options = {
++    services.cloudflare-dyndns = {
++      enable = mkEnableOption "Cloudflare Dynamic DNS Client";
++
++      apiTokenFile = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          The path to a file containing the CloudFlare API token.
++
++          The file must have the form `CLOUDFLARE_API_TOKEN=...`
++        '';
++      };
++
++      domains = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
++        description = ''
++          List of domain names to update records for.
++        '';
++      };
++
++      proxied = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether this is a DNS-only record, or also being proxied through CloudFlare.
++        '';
++      };
++
++      ipv4 = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to enable setting IPv4 A records.
++        '';
++      };
++
++      ipv6 = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to enable setting IPv6 AAAA records.
++        '';
++      };
++
++      deleteMissing = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to delete the record when no IP address is found.
++        '';
++      };
++    };
 +  };
 +
-+  format = "pyproject";
++  config = mkIf cfg.enable {
++    systemd.services.cloudflare-dyndns = {
++      description = "CloudFlare Dynamic DNS Client";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      startAt = "*:0/5";
 +
-+  nativeBuildInputs = [ poetry ];
++      environment = {
++        CLOUDFLARE_DOMAINS = toString cfg.domains;
++      };
 +
-+  propagatedBuildInputs = [
-+    attrs
-+    click
-+    cloudflare
-+    pydantic
-+    requests
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'click = "^7.0"' 'click = "*"'
-+  '';
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  disabledTests = [
-+    "test_get_ipv4"
-+  ];
-+
-+  meta = with lib; {
-+    description = " CloudFlare Dynamic DNS client ";
-+    homepage = "https://github.com/kissgyorgy/cloudflare-dyndns";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ lovesegfault ];
++      serviceConfig = {
++        Type = "simple";
++        DynamicUser = true;
++        StateDirectory = "cloudflare-dyndns";
++        EnvironmentFile = cfg.apiTokenFile;
++        ExecStart =
++          let
++            args = [ "--cache-file /var/lib/cloudflare-dyndns/ip.cache" ]
++              ++ (if cfg.ipv4 then [ "-4" ] else [ "-no-4" ])
++              ++ (if cfg.ipv6 then [ "-6" ] else [ "-no-6" ])
++              ++ optional cfg.deleteMissing "--delete-missing"
++              ++ optional cfg.proxied "--proxied";
++          in
++          "${pkgs.cloudflare-dyndns}/bin/cloudflare-dyndns ${toString args}";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bfca44e2701d..c03ef0271088 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2961,6 +2961,8 @@ with pkgs;
- 
-   cloudflared = callPackage ../applications/networking/cloudflared { };
- 
-+  cloudflare-dyndns = python3Packages.cloudflare-dyndns;
-+
-   cloudmonkey = callPackage ../tools/virtualization/cloudmonkey { };
- 
-   clib = callPackage ../tools/package-management/clib { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 12b1515dbcd4..7a703876eb66 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1735,6 +1735,8 @@ in {
- 
-   cloudflare = callPackage ../development/python-modules/cloudflare { };
- 
-+  cloudflare-dyndns = callPackage ../applications/networking/cloudflare-dyndns { };
-+
-   cloudpickle = callPackage ../development/python-modules/cloudpickle { };
- 
-   cloudscraper = callPackage ../development/python-modules/cloudscraper { };
