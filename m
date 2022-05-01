@@ -1,65 +1,69 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python39Packages.fastbencode: init at 0.0.7
-Date: Sun, 01 May 2022 23:14:00 +0000
-Message-ID: <171174.patch.3219ff29a200@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] breezy: 3.2.1 -> 3.2.2
+Date: Sun, 01 May 2022 23:14:01 +0000
+Message-ID: <171174.patch.205e19ce38b4@nixpkgs.nixlore.dev>
 In-Reply-To: <171174@nixpkgs.nixlore.dev>
 References: <171174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171174/commits/3219ff29a2006af52035d2a0dd4f8d6238963255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171174/commits/205e19ce38b4ab66216a92780532173df12248f7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fastbencode/default.nix    | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastbencode/default.nix
+ .../python-modules/breezy/default.nix         | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastbencode/default.nix b/pkgs/development/python-modules/fastbencode/default.nix
-new file mode 100644
-index 000000000000..87072491cef4
---- /dev/null
-+++ b/pkgs/development/python-modules/fastbencode/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, fetchPypi, python, cython }:
+diff --git a/pkgs/development/python-modules/breezy/default.nix b/pkgs/development/python-modules/breezy/default.nix
+index 3c24d5f31924..f92172a170ba 100644
+--- a/pkgs/development/python-modules/breezy/default.nix
++++ b/pkgs/development/python-modules/breezy/default.nix
+@@ -3,23 +3,33 @@
+ , fetchPypi
+ , configobj
+ , patiencediff
+-, six
++, fastbencode
+ , fastimport
+ , dulwich
+ , launchpadlib
+ , testtools
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "breezy";
+-  version = "3.2.1";
++  version = "3.2.2";
 +
-+buildPythonPackage rec {
-+  pname = "fastbencode";
-+  version = "0.0.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-tryavlQtBmN5NSlXb0m6iJFQhVT4XQm11tXtevfgxuQ=";
-+  };
-+
-+  nativeBuildInputs = [ cython ];
-+
-+  pythonImportsCheck = [ "fastbencode" ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest fastbencode.tests.test_suite
-+  '';
-+
-+  meta = with lib; {
-+    description = "Fast implementation of bencode";
-+    homepage = "https://github.com/breezy-team/fastbencode";
++  disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-4LJo6xoooq8EUoDDfQIa4y1/8XX0ybmfM6rX2wsp2Fw=";
++    sha256 = "sha256-GHpuRSCN0F2BdQc2cgyDcQz0gJT1R+xAgcVxJZVZpNU=";
+   };
+ 
+-  propagatedBuildInputs = [ configobj patiencediff six fastimport dulwich launchpadlib ];
++  propagatedBuildInputs = [
++    configobj
++    fastbencode
++    patiencediff
++    fastimport
++    dulwich
++    launchpadlib
++  ];
+ 
+   checkInputs = [ testtools ];
+ 
+@@ -36,7 +46,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Friendly distributed version control system";
+     homepage = "https://www.breezy-vcs.org/";
+-    license = licenses.gpl2;
 +    license = licenses.gpl2Only;
-+    maintainers = [ maintainers.marsam ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dbdaba232b4b..047ac247ddb8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2840,6 +2840,8 @@ in {
- 
-   fastavro = callPackage ../development/python-modules/fastavro { };
- 
-+  fastbencode = callPackage ../development/python-modules/fastbencode { };
-+
-   fastcache = callPackage ../development/python-modules/fastcache { };
- 
-   fastcore = callPackage ../development/python-modules/fastcore { };
+     maintainers = [ maintainers.marsam ];
+   };
+ }
