@@ -1,39 +1,54 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Congee" <congeec@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] ghostscript: add patches for CVE-2021-45944 & CVE-2021-45949
-Date: Sun, 01 May 2022 08:37:16 +0000
-Message-ID: <171106.patch.aade233647aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] tpm2-pkcs11: 1.7.0 -> 1.8.0
+Date: Sun, 01 May 2022 08:37:17 +0000
+Message-ID: <171106.patch.61c46396dd94@nixpkgs.nixlore.dev>
 In-Reply-To: <171106@nixpkgs.nixlore.dev>
 References: <171106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171106/commits/aade233647aa7ecc2aa0bc6c670837683c1e2376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171106/commits/61c46396dd945b1807f7d96cb48bbe417319008f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit d7e4753f87ceb329b86ee8da82a75ffa5b95a094)
 ---
- pkgs/misc/ghostscript/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/misc/tpm2-pkcs11/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 5e27e5573c58..55775a860f5a 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -47,6 +47,16 @@ stdenv.mkDerivation rec {
-       name = "CVE-2021-3781.patch";
-       sha256 = "FvbH7cb3ZDCbNRz9DF0kDmLdF7OWNYk90wv44pimU58=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2021-45944.patch";
-+      url = "https://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=7861fcad13c497728189feafb41cd57b5b50ea25";
-+      sha256 = "146v70c0bdjvwffdymnjkq7c5bkwwffbzggamf59xh9lzs3p6nv4";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2021-45949.patch";
-+      url = "https://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=2a3129365d3bc0d4a41f107ef175920d1505d1f7";
-+      sha256 = "032wbzm43n5gj1fcbqcl3v5qsdr7iqcb1dfzd7b0zp6vrcyjh8r7";
-+    })
-     ./urw-font-files.patch
-     ./doc-no-ref.diff
+diff --git a/pkgs/misc/tpm2-pkcs11/default.nix b/pkgs/misc/tpm2-pkcs11/default.nix
+index f332688de4bb..87a9a0f979e5 100644
+--- a/pkgs/misc/tpm2-pkcs11/default.nix
++++ b/pkgs/misc/tpm2-pkcs11/default.nix
+@@ -1,18 +1,18 @@
+ { stdenv, lib, fetchFromGitHub, substituteAll
+ , pkg-config, autoreconfHook, autoconf-archive, makeWrapper, patchelf
+-, tpm2-tss, tpm2-tools, opensc, openssl, sqlite, python37, glibc, libyaml
++, tpm2-tss, tpm2-tools, opensc, openssl, sqlite, python3, glibc, libyaml
+ , abrmdSupport ? true, tpm2-abrmd ? null
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tpm2-pkcs11";
+-  version = "1.7.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tpm2-software";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Z9w6mIFen8Lf1l59XrMtR/Je2BZZycsOLxKS0VS4r4c=";
++    sha256 = "sha256-f5wi0nIM071yaQCwPkY1agKc7OEQa/IxHJc4V2i0Q9I=";
+   };
+ 
+   patches = lib.singleton (
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
    ];
+   buildInputs = [
+     tpm2-tss tpm2-tools opensc openssl sqlite libyaml
+-    (python37.withPackages (ps: [ ps.pyyaml ps.cryptography ps.pyasn1-modules ]))
++    (python3.withPackages (ps: [ ps.pyyaml ps.cryptography ps.pyasn1-modules ps.tpm2-pytss ]))
+   ];
+ 
+   outputs = [ "out" "bin" "dev" ];
