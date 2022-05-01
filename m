@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager: Missing toolbar icons
-Date: Sun, 01 May 2022 14:24:32 +0000
-Message-ID: <130034.c1114252301@nixpkgs.nixlore.dev>
-In-Reply-To: <130034@nixpkgs.nixlore.dev>
-References: <130034@nixpkgs.nixlore.dev>
+Subject: Re: LanguageClient-neovim languageclient binary not built
+Date: Sun, 01 May 2022 14:24:35 +0000
+Message-ID: <129629.c1114252310@nixpkgs.nixlore.dev>
+In-Reply-To: <129629@nixpkgs.nixlore.dev>
+References: <129629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130034#issuecomment-1114252301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129629#issuecomment-1114252310
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
