@@ -1,42 +1,106 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cloudflare-dyndns: init at 4.1
-Date: Sun, 01 May 2022 22:24:18 +0000
-Message-ID: <171171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cloudflare-dyndns: init at 4.1
+Date: Sun, 01 May 2022 22:24:19 +0000
+Message-ID: <171171.patch.0d9517f98b8b@nixpkgs.nixlore.dev>
+In-Reply-To: <171171@nixpkgs.nixlore.dev>
+References: <171171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171171/commits/0d9517f98b8bc78ba034ca7b8916ee0e2a670416
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- cloudflare-dyndns: init at 4.1
-- nixos/cloudflare-dyndns: init
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171171
-base-commit: 8832a980c12e941245d7e0875c86767e0253428c
+ .../networking/cloudflare-dyndns/default.nix  | 53 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 57 insertions(+)
+ create mode 100644 pkgs/applications/networking/cloudflare-dyndns/default.nix
+
+diff --git a/pkgs/applications/networking/cloudflare-dyndns/default.nix b/pkgs/applications/networking/cloudflare-dyndns/default.nix
+new file mode 100644
+index 000000000000..ee7573cf713d
+--- /dev/null
++++ b/pkgs/applications/networking/cloudflare-dyndns/default.nix
+@@ -0,0 +1,53 @@
++{ buildPythonApplication
++, attrs
++, click
++, cloudflare
++, fetchFromGitHub
++, lib
++, poetry
++, pydantic
++, pytestCheckHook
++, requests
++}:
++
++buildPythonApplication rec {
++  pname = "cloudflare-dyndns";
++  version = "4.1";
++
++  src = fetchFromGitHub {
++    owner = "kissgyorgy";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-6Q5fpJ+HuQ+hc3xTtB5tR43pn9WZ0nZZR723iLAkpis=";
++  };
++
++  format = "pyproject";
++
++  nativeBuildInputs = [ poetry ];
++
++  propagatedBuildInputs = [
++    attrs
++    click
++    cloudflare
++    pydantic
++    requests
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'click = "^7.0"' 'click = "*"'
++  '';
++
++  checkInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    "test_get_ipv4"
++  ];
++
++  meta = with lib; {
++    description = " CloudFlare Dynamic DNS client ";
++    homepage = "https://github.com/kissgyorgy/cloudflare-dyndns";
++    license = licenses.mit;
++    maintainers = with maintainers; [ lovesegfault ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bfca44e2701d..c03ef0271088 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2961,6 +2961,8 @@ with pkgs;
+ 
+   cloudflared = callPackage ../applications/networking/cloudflared { };
+ 
++  cloudflare-dyndns = python3Packages.cloudflare-dyndns;
++
+   cloudmonkey = callPackage ../tools/virtualization/cloudmonkey { };
+ 
+   clib = callPackage ../tools/package-management/clib { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 12b1515dbcd4..7a703876eb66 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1735,6 +1735,8 @@ in {
+ 
+   cloudflare = callPackage ../development/python-modules/cloudflare { };
+ 
++  cloudflare-dyndns = callPackage ../applications/networking/cloudflare-dyndns { };
++
+   cloudpickle = callPackage ../development/python-modules/cloudpickle { };
+ 
+   cloudscraper = callPackage ../development/python-modules/cloudscraper { };
