@@ -1,24 +1,43 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update some low-key fdo packages
-Date: Sun, 01 May 2022 18:06:32 +0000
-Message-ID: <171071.r958616638@nixpkgs.nixlore.dev>
-In-Reply-To: <171071@nixpkgs.nixlore.dev>
-References: <171071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rofi-rbw : init at 0.5.0
+Date: Sun, 01 May 2022 18:54:18 +0000
+Message-ID: <171160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171071#pullrequestreview-958616638
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171160
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs for everything look ok, as does the diff here. Minor nit on the commit message for `power-profiles-daemon`, wrong package name spelling (profile vs profiles).
+###### Description of changes
 
-`bolt` is once again failing for me on the atime tests despite the bail out that's in there tho. I'll try to look at that next week, not really in the mood/space to do so today.
+Adds the package rofi-rbw - a bitwarden frontend via rofi and rbw.
 
-```
-Bail out! ERROR:../tests/test-common.c:1674:test_fs_touch_atime: assertion failed (ts == tp): (0 == 626648700)
-stderr:
-**
-ERROR:../tests/test-common.c:1674:test_fs_touch_atime: assertion failed (ts == tp): (0 == 626648700)
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Resolves #153841.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171160
+base-commit: 94c97dfa94876f455c3eacd48ae1a9d0b24d5daa
