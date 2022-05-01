@@ -1,29 +1,41 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] duckdb: run unit tests
-Date: Sun, 01 May 2022 21:50:52 +0000
-Message-ID: <171142.c1114344215@nixpkgs.nixlore.dev>
-In-Reply-To: <171142@nixpkgs.nixlore.dev>
-References: <171142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zigbee2mqtt: 1.25.0 -> 1.25.1
+Date: Sun, 01 May 2022 21:51:10 +0000
+Message-ID: <171169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171142#issuecomment-1114344215
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171169
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macos 10.15:
+https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.25.1
 
-```
-builder for '/nix/store/aszdg3bx3pn5kpsvky4s03xzvhacx04n-duckdb-0.3.4.drv' failed with exit code 134; last 10 log lines:
-  -- Installing: /nix/store/jc88vdpkq2370mqikiv9cq55b2gfal61-duckdb-0.3.4/lib/libduckdb_fastpforlib.a
-  post-installation fixup
-  strip is /nix/store/fjd0p8rk93db76l7wnk2jxh32x9yadfw-cctools-binutils-darwin-949.0.1/bin/strip
-  stripping (with command strip and flags -S) in /nix/store/jc88vdpkq2370mqikiv9cq55b2gfal61-duckdb-0.3.4/lib  /nix/store/jc88vdpkq2370mqikiv9cq55b2gfal61-duckdb-0.3.4/bin 
-  patching script interpreter paths in /nix/store/jc88vdpkq2370mqikiv9cq55b2gfal61-duckdb-0.3.4
-  running install tests
-  dyld: Library not loaded: libduckdb.dylib
-    Referenced from: /private/tmp/nix-build-duckdb-0.3.4.drv-0/source/build/test/unittest
-    Reason: image not found
-  /nix/store/3kqqqy9gkl25r3g631yikv08l6wgsblx-stdenv-darwin/setup: line 1383: 62109 Abort trap: 6           $PWD/test/unittest exclude:'*test_slow' exclude:'Test file buffers for reading/writing to file' exclude:'[test_slow]' exclude:'test/common/test_cast_hugeint.test' exclude:'test/sql/copy/csv/test_csv_remote.test' exclude:'test/sql/copy/parquet/test_parquet_remote.test'
-```
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171169
+base-commit: ab2dbe2999330e6e03779227ccdaec288f92b46c
