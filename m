@@ -1,17 +1,17 @@
-From: "jrgiacone" <jrgiacone@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Heroic Games Launcher Cannot see other installed protons, nor use proton
-Date: Sun, 01 May 2022 03:52:02 +0000
-Message-ID: <171077.c1114120852@nixpkgs.nixlore.dev>
-In-Reply-To: <171077@nixpkgs.nixlore.dev>
-References: <171077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-bin: 1.10.1 -> 1.10.2
+Date: Sun, 01 May 2022 04:14:11 +0000
+Message-ID: <171081.r958541121@nixpkgs.nixlore.dev>
+In-Reply-To: <171081@nixpkgs.nixlore.dev>
+References: <171081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171077#issuecomment-1114120852
-X-GitHub-Login: jrgiacone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171081#pullrequestreview-958541121
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not a maintainer.
+Approved.
 
-I apologize, I saw you on the contributors section for the default.nix
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
