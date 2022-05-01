@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jabref: 5.1 -> 5.3
-Date: Fri, 29 Apr 2022 06:24:32 +0000
-Message-ID: <130717.c1112914899@nixpkgs.nixlore.dev>
-In-Reply-To: <130717@nixpkgs.nixlore.dev>
-References: <130717@nixpkgs.nixlore.dev>
+Subject: Re: clang 12 fails to link C++ programs on Darwin
+Date: Sun, 01 May 2022 13:24:23 +0000
+Message-ID: <130963.c1114238292@nixpkgs.nixlore.dev>
+In-Reply-To: <130963@nixpkgs.nixlore.dev>
+References: <130963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130717#issuecomment-1112914899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130963#issuecomment-1114238292
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
