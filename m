@@ -1,15 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jaen" <jaen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: 0.14.7 -> 0.15.0
-Date: Sun, 01 May 2022 07:28:02 +0000
-Message-ID: <171001.merged.1651390082@nixpkgs.nixlore.dev>
-In-Reply-To: <171001@nixpkgs.nixlore.dev>
-References: <171001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.37.116 -> 1.38.109 and fix VAAPI/Vulkan
+Date: Sun, 01 May 2022 07:30:25 +0000
+Message-ID: <170655.rc862435574@nixpkgs.nixlore.dev>
+In-Reply-To: <170655.rc861893648@nixpkgs.nixlore.dev>
+References: <170655@nixpkgs.nixlore.dev> <170655.rc861893648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171001
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170655#discussion_r862435574
+X-GitHub-Login: jaen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf350cf8044bd1f9c4ece12bdf746dd5a4331354.
+> diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+> @@ -41,63 +40,61 @@
+> [...]
+> -  xdg-utils
+> -  xorg.libxcb
+> -  zlib
+> -];
+> +let
+> +  opusWithCustomModes = libopus.override {
+> +    withCustomModes = true;
+> +  };
+
+I've just removed `libopus`.
