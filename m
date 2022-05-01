@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia driver causing boot to hang with networking error
-Date: Fri, 29 Apr 2022 04:24:15 +0000
-Message-ID: <128591.c1112863759@nixpkgs.nixlore.dev>
-In-Reply-To: <128591@nixpkgs.nixlore.dev>
-References: <128591@nixpkgs.nixlore.dev>
+Subject: Re: pulse/alsa: No output devices detected since last update
+Date: Sun, 01 May 2022 13:24:28 +0000
+Message-ID: <128925.c1114238330@nixpkgs.nixlore.dev>
+In-Reply-To: <128925@nixpkgs.nixlore.dev>
+References: <128925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128591#issuecomment-1112863759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128925#issuecomment-1114238330
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
