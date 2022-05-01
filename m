@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.slang: fix build
-Date: Sun, 01 May 2022 07:49:45 +0000
-Message-ID: <171058.c1114160919@nixpkgs.nixlore.dev>
-In-Reply-To: <171058@nixpkgs.nixlore.dev>
-References: <171058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 91.8.0 -> 91.8.1
+Date: Sun, 01 May 2022 07:49:55 +0000
+Message-ID: <171094.merged.1651391395@nixpkgs.nixlore.dev>
+In-Reply-To: <171094@nixpkgs.nixlore.dev>
+References: <171094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171058#issuecomment-1114160919
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171094
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh ok, I never know what to consider the cutoff but if hydra can handle it then this LGTM
+Merged into master as 887cf48b06ae81492475dc2e54eb5258270379a4.
