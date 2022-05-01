@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysensibo: 1.0.12 -> 1.0.14
-Date: Sun, 01 May 2022 16:22:54 +0000
-Message-ID: <171135.r958608227@nixpkgs.nixlore.dev>
-In-Reply-To: <171135@nixpkgs.nixlore.dev>
-References: <171135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-31 -> 7.1.0-32
+Date: Sun, 01 May 2022 16:25:38 +0000
+Message-ID: <171154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171135#pullrequestreview-958608227
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171154
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #171110
+Bot-based backport to `release-21.11`, triggered by a label in #171117.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171154
+base-commit: e41bd3eeadc4cab64f5de69f0c099058fa7d4127
