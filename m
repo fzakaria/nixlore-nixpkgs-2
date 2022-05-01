@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sauerbraten not saving settings
-Date: Sun, 01 May 2022 14:24:11 +0000
-Message-ID: <129364.c1114252211@nixpkgs.nixlore.dev>
-In-Reply-To: <129364@nixpkgs.nixlore.dev>
-References: <129364@nixpkgs.nixlore.dev>
+Subject: Re: My NixOS system reports incorrect hashes
+Date: Sun, 01 May 2022 14:24:19 +0000
+Message-ID: <129471.c1114252246@nixpkgs.nixlore.dev>
+In-Reply-To: <129471@nixpkgs.nixlore.dev>
+References: <129471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129364#issuecomment-1114252211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129471#issuecomment-1114252246
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
