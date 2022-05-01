@@ -1,27 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendrite: 0.8.1 -> 0.8.4
-Date: Sun, 01 May 2022 07:50:07 +0000
-Message-ID: <171101.rc862437576@nixpkgs.nixlore.dev>
-In-Reply-To: <171101.patch.82f0b5358896@nixpkgs.nixlore.dev>
-References: <171101@nixpkgs.nixlore.dev> <171101.patch.82f0b5358896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapCCWith: structured argument for wrapper flags
+Date: Sun, 01 May 2022 07:54:11 +0000
+Message-ID: <171083.r958556039@nixpkgs.nixlore.dev>
+In-Reply-To: <171083@nixpkgs.nixlore.dev>
+References: <171083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171101#discussion_r862437576
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171083#pullrequestreview-958556039
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
-> @@ -1,17 +1,28 @@
-> [...]
-> +    postgresqlTestHook
-> +    postgresql
-> +  ];
-> +
-> +  postgresqlTestUserOptions = "LOGIN SUPERUSER";
-> +  preCheck = ''
-> +    export PGUSER=$(whoami)
-> +    rm roomserver/internal/input/input_test.go
+Approved.
 
-I have no clue on debugging this particular test failure as it is passing in upstream CI.
+Looks good
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
