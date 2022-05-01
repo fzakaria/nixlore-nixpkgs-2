@@ -1,128 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python39Packages.spacy: 3.2.4 -> 3.3.0
-Date: Sun, 01 May 2022 11:09:11 +0000
-Message-ID: <171121.patch.0e42a3ad3570@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python310Packages.yte: init at 1.2.2
+Date: Sun, 01 May 2022 11:09:12 +0000
+Message-ID: <171121.patch.2b27987edc9c@nixpkgs.nixlore.dev>
 In-Reply-To: <171121@nixpkgs.nixlore.dev>
 References: <171121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171121/commits/0e42a3ad3570ed57288eb863f7d825b08e3d2ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171121/commits/2b27987edc9cc312be62525111797778527043ca
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spacy/default.nix          | 47 ++++++++++---------
- 1 file changed, 26 insertions(+), 21 deletions(-)
+ .../python-modules/yte/default.nix            | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/yte/default.nix
 
-diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index 41e6a8cc37c9..40bd609520f6 100644
---- a/pkgs/development/python-modules/spacy/default.nix
-+++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -1,43 +1,44 @@
- { lib
-+, blis
- , buildPythonPackage
- , callPackage
--, fetchPypi
--, pythonOlder
--, pytest
--, blis
- , catalogue
- , cymem
-+, fetchPypi
- , jinja2
- , jsonschema
-+, langcodes
- , murmurhash
- , numpy
-+, packaging
-+, pathy
- , preshed
-+, pydantic
-+, pytest
-+, python
+diff --git a/pkgs/development/python-modules/yte/default.nix b/pkgs/development/python-modules/yte/default.nix
+new file mode 100644
+index 000000000000..7a7132a83266
+--- /dev/null
++++ b/pkgs/development/python-modules/yte/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, plac
++, poetry-core
++, pytestCheckHook
 +, pythonOlder
- , requests
- , setuptools
--, srsly
- , spacy-legacy
-+, spacy-loggers
-+, srsly
- , thinc
--, typer
--, wasabi
--, packaging
--, pathy
--, pydantic
--, python
- , tqdm
-+, typer
- , typing-extensions
--, spacy-loggers
--, langcodes
-+, wasabi
- }:
- 
- buildPythonPackage rec {
-   pname = "spacy";
--  version = "3.2.4";
-+  version = "3.3.0";
-+  format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-PkxvKY1UBEWC2soRQrCC7jiDG7PXu5MdLuYB6Ljc5k8=";
-+    hash = "sha256-xJ1Q++NxWtxXQUGTZ7OaRo0lVmSEIvELb8Tt846uLLM=";
++, pyyaml
++}:
++
++buildPythonPackage rec {
++  pname = "yte";
++  version = "1.2.2";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "koesterlab";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-x0CmPiV/6zTnawPW9lgrZ9NsUhmK8fhafwqOP9o3Mdc=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    plac
++    pyyaml
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "yte"
++  ];
++
++  pytestFlagsArray = [
++    "tests.py"
++  ];
++
++  preCheck = ''
++    # The CLI test need yte on the PATH
++    export PATH=$out/bin:$PATH
++  '';
++
++  meta = with lib; {
++    description = "YAML template engine with Python expressions";
++    homepage = "https://github.com/koesterlab/yte";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 51100fb611a7..70ef4ecd050a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11145,6 +11145,8 @@ in {
+     inherit (pkgs) jq;
    };
  
-   propagatedBuildInputs = [
-@@ -46,6 +47,7 @@ buildPythonPackage rec {
-     cymem
-     jinja2
-     jsonschema
-+    langcodes
-     murmurhash
-     numpy
-     packaging
-@@ -54,15 +56,16 @@ buildPythonPackage rec {
-     pydantic
-     requests
-     setuptools
--    srsly
-     spacy-legacy
-+    spacy-loggers
-+    srsly
-     thinc
-     tqdm
-     typer
-     wasabi
--    spacy-loggers
--    langcodes
--  ] ++ lib.optional (pythonOlder "3.8") typing-extensions;
-+  ] ++ lib.optional (pythonOlder "3.8") [
-+    typing-extensions
-+  ];
++  yte = callPackage ../development/python-modules/yte { };
++
+   ytmusicapi = callPackage ../development/python-modules/ytmusicapi { };
  
-   postPatch = ''
-     substituteInPlace setup.cfg \
-@@ -78,12 +81,14 @@ buildPythonPackage rec {
-     ${python.interpreter} -m pytest spacy/tests --vectors --models --slow
-   '';
- 
--  pythonImportsCheck = [ "spacy" ];
-+  pythonImportsCheck = [
-+    "spacy"
-+  ];
- 
-   passthru.tests.annotation = callPackage ./annotation-test { };
- 
-   meta = with lib; {
--    description = "Industrial-strength Natural Language Processing (NLP) with Python and Cython";
-+    description = "Industrial-strength Natural Language Processing (NLP)";
-     homepage = "https://github.com/explosion/spaCy";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
+   yubico-client = callPackage ../development/python-modules/yubico-client { };
