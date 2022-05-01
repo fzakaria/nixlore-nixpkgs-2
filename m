@@ -1,16 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] *: riscv fixes/changes
-Date: Sun, 01 May 2022 12:53:29 +0000
-Message-ID: <168826.c1114228332@nixpkgs.nixlore.dev>
-In-Reply-To: <168826@nixpkgs.nixlore.dev>
-References: <168826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tern: 2.9.1 -> 2.10.0
+Date: Sun, 01 May 2022 19:17:34 +0000
+Message-ID: <168750.merged.1651432654@nixpkgs.nixlore.dev>
+In-Reply-To: <168750@nixpkgs.nixlore.dev>
+References: <168750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#issuecomment-1114228332
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168750
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, this is off-topic.
-Let's move this to #171133
+Merged into master as 5b7eede1e73aad06658461af9f50ec1b2182c3cb.
