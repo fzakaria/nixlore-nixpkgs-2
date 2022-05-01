@@ -1,43 +1,80 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] metals: 0.11.2 -> 0.11.4
-Date: Sun, 01 May 2022 12:36:32 +0000
-Message-ID: <171127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metals: 0.11.2 -> 0.11.4
+Date: Sun, 01 May 2022 12:36:33 +0000
+Message-ID: <171127.patch.af93e1544e24@nixpkgs.nixlore.dev>
+In-Reply-To: <171127@nixpkgs.nixlore.dev>
+References: <171127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171127/commits/af93e1544e248ec03f1cb516b789d250176e2d55
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade metals to 0.11.4. Note that metals is now using scala 2.13 so this was updated too.
-
-Drop jdk as a metals dependency (Same idea as #171074 and #171067, cc @dtzWill)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171127
-base-commit: df738d5143b711c87d0c0b9a1ed15475f404d59c
+ pkgs/development/tools/metals/default.nix | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
+index a4fd0ee23380..b7e8eca1b831 100644
+--- a/pkgs/development/tools/metals/default.nix
++++ b/pkgs/development/tools/metals/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, lib, coursier, jdk, jre, makeWrapper }:
++{ stdenv, lib, coursier, jre, makeWrapper, setJavaClassPath }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "metals";
+-  version = "0.11.2";
++  version = "0.11.4";
+ 
+   deps = stdenv.mkDerivation {
+     name = "${pname}-deps-${version}";
+     buildCommand = ''
+       export COURSIER_CACHE=$(pwd)
+-      ${coursier}/bin/cs fetch org.scalameta:metals_2.12:${version} \
++      ${coursier}/bin/cs fetch org.scalameta:metals_2.13:${version} \
+         -r bintray:scalacenter/releases \
+         -r sonatype:snapshots > deps
+       mkdir -p $out/share/java
+@@ -16,11 +16,11 @@ stdenv.mkDerivation rec {
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash     = "sha256-sriiHgKs2hC8inBGWuLM9qFfGgtcYqKHh0VZWNmg51U=";
++    outputHash     = "sha256-ZHl+uqYTSMEMR1CSo0btxEn/NQz7MNwh4JISm2L5B3Y=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ jdk deps ];
++  nativeBuildInputs = [ makeWrapper setJavaClassPath ];
++  buildInputs = [ deps ];
+ 
+   dontUnpack = true;
+ 
+@@ -32,24 +32,19 @@ stdenv.mkDerivation rec {
+     # This variant is not targeted at any particular client, clients are
+     # expected to declare their supported features in initialization options.
+     makeWrapper ${jre}/bin/java $out/bin/metals \
+-      --prefix PATH : ${lib.makeBinPath [ jdk ]} \
+       --add-flags "${extraJavaOpts} -cp $CLASSPATH scala.meta.metals.Main"
+ 
+     # Further variants targeted at clients with featuresets pre-set.
+     makeWrapper ${jre}/bin/java $out/bin/metals-emacs \
+-      --prefix PATH : ${lib.makeBinPath [ jdk ]} \
+       --add-flags "${extraJavaOpts} -Dmetals.client=emacs -cp $CLASSPATH scala.meta.metals.Main"
+ 
+     makeWrapper ${jre}/bin/java $out/bin/metals-vim \
+-      --prefix PATH : ${lib.makeBinPath [ jdk ]} \
+       --add-flags "${extraJavaOpts} -Dmetals.client=coc.nvim -cp $CLASSPATH scala.meta.metals.Main"
+ 
+     makeWrapper ${jre}/bin/java $out/bin/metals-vim-lsc \
+-      --prefix PATH : ${lib.makeBinPath [ jdk ]} \
+       --add-flags "${extraJavaOpts} -Dmetals.client=vim-lsc -cp $CLASSPATH scala.meta.metals.Main"
+ 
+     makeWrapper ${jre}/bin/java $out/bin/metals-sublime \
+-      --prefix PATH : ${lib.makeBinPath [ jdk ]} \
+       --add-flags "${extraJavaOpts} -Dmetals.client=sublime -cp $CLASSPATH scala.meta.metals.Main"
+   '';
+ 
