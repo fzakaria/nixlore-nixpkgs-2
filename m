@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ability to change permissions of user home directory
-Date: Sun, 01 May 2022 13:24:20 +0000
-Message-ID: <129885.c1114238278@nixpkgs.nixlore.dev>
-In-Reply-To: <129885@nixpkgs.nixlore.dev>
-References: <129885@nixpkgs.nixlore.dev>
+Subject: Re: ISW drivers for fan and power control in MSI laptops
+Date: Sun, 01 May 2022 13:24:27 +0000
+Message-ID: <129954.c1114238325@nixpkgs.nixlore.dev>
+In-Reply-To: <129954@nixpkgs.nixlore.dev>
+References: <129954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129885#issuecomment-1114238278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129954#issuecomment-1114238325
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
