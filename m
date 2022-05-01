@@ -1,39 +1,43 @@
-From: "be7a" <git@be7a.de>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pferd: 3.3.1 -> 3.4.0
-Date: Sun, 01 May 2022 20:39:56 +0000
-Message-ID: <171164.patch.bc97215ff3ce@nixpkgs.nixlore.dev>
-In-Reply-To: <171164@nixpkgs.nixlore.dev>
-References: <171164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] teleport: 8.1.3 -> 9.1.2, add rdpclient
+Date: Sun, 01 May 2022 20:43:56 +0000
+Message-ID: <171165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171164/commits/bc97215ff3ce215971e79e341ec9db3d65f8a43c
-X-GitHub-Login: 0xbe7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171165
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pferd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/pferd/default.nix b/pkgs/tools/misc/pferd/default.nix
-index 76df2a688273..518547e18378 100644
---- a/pkgs/tools/misc/pferd/default.nix
-+++ b/pkgs/tools/misc/pferd/default.nix
-@@ -5,14 +5,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pferd";
--  version = "3.3.1";
-+  version = "3.4.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "Garmelon";
-     repo = "PFERD";
-     rev = "v${version}";
--    sha256 = "162s966kmpngmp0h55x185qxsy96q2kxz2dd8w0zyh0n2hbap3lh";
-+    sha256 = "1nwrkc0z2zghy2nk9hfdrffg1k8anh3mn3hx31ql8xqwhv5ksh9g";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+Two separate commits to make review easier. I can squash if necessary to comply with contribution guidelines.
+
+Module tests pass. I do not currently have real-world Teleport clusters to test on. `aarch64-darwin` build seems to have hung for some reason. AFAIK `aarch64-darwin` is not supported by the upstream just yet, though the Intel version should work fine through Rosetta.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171165
+base-commit: 888c0bd1f1eb09200b9d4b900de5ff11ad9faef9
