@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.35.3 -> 2.36.0
-Date: Sun, 01 May 2022 10:30:03 +0000
-Message-ID: <169223.c1114196754@nixpkgs.nixlore.dev>
-In-Reply-To: <169223@nixpkgs.nixlore.dev>
-References: <169223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gof5: init at 0.1.4
+Date: Sun, 01 May 2022 10:42:09 +0000
+Message-ID: <169422.c1114198663@nixpkgs.nixlore.dev>
+In-Reply-To: <169422@nixpkgs.nixlore.dev>
+References: <169422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169223#issuecomment-1114196754
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169422#issuecomment-1114198663
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, done in 9b6415840
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/836
