@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdparanoiaIII: Cleanup
-Date: Sun, 01 May 2022 14:45:56 +0000
-Message-ID: <171046.merged.1651416356@nixpkgs.nixlore.dev>
-In-Reply-To: <171046@nixpkgs.nixlore.dev>
-References: <171046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ldc 1.29.0
+Date: Sun, 01 May 2022 14:56:19 +0000
+Message-ID: <170910.r958599750@nixpkgs.nixlore.dev>
+In-Reply-To: <170910@nixpkgs.nixlore.dev>
+References: <170910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171046
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170910#pullrequestreview-958599750
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 388df8df17deee2200d67a769a342ce262a83190.
+Approved.
+
+Reviewed-by: lionello <lionello@users.noreply.github.com>
