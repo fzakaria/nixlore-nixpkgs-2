@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 113: gogs-0.12.6: 1 advisory [8.8]
-Date: Sat, 30 Apr 2022 17:47:44 +0000
-Message-ID: <168664.closed.1651340864@nixpkgs.nixlore.dev>
-In-Reply-To: <168664@nixpkgs.nixlore.dev>
-References: <168664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages.nix: add stdenvBootstrapTools to top-level.nix
+Date: Sun, 01 May 2022 08:54:50 +0000
+Message-ID: <168650.merged.1651395290@nixpkgs.nixlore.dev>
+In-Reply-To: <168650@nixpkgs.nixlore.dev>
+References: <168650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168664
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168650
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as bb7ce960810b5d0a49b4e000a2b86856b346c431.
