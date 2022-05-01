@@ -1,46 +1,144 @@
-From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
+From: "MidAutumnMoon" <me@418.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plasma5: add environment.plasma5.excludePackages option
-Date: Sun, 01 May 2022 16:53:36 +0000
-Message-ID: <171156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plasma5: add environment.plasma5.excludePackages option
+Date: Sun, 01 May 2022 16:53:37 +0000
+Message-ID: <171156.patch.2d85cdb7697d@nixpkgs.nixlore.dev>
+In-Reply-To: <171156@nixpkgs.nixlore.dev>
+References: <171156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171156/commits/2d85cdb7697d696a450352425be748f13064833a
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### nixos/plasma5: add environment.plasma5.excludePackages option
-
-The default Plasma installation comes with few accessory applications that may or may not
-be needed in some cases, and I always find it's a bit annoying to have these dangling apps installed.
-
-This PR introduced an `environment.plasma5.excludePackages` option, which is similar to
-what GNOME already has, to exclude certain packages from the default Plasma installation.
-And also added a subtest for this option.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171156
-base-commit: 04073e06ee980992d7755770965133b58d1073eb
+ .../services/x11/desktop-managers/plasma5.nix | 26 ++++++++++++++-----
+ nixos/tests/plasma5.nix                       |  9 ++++---
+ 2 files changed, 26 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index 3ca044ad5bc8..9488d124007a 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, utils, ... }:
+ 
+ let
+   xcfg = config.services.xserver;
+@@ -32,7 +32,8 @@ let
+   inherit (lib)
+     getBin optionalString
+     mkRemovedOptionModule mkRenamedOptionModule
+-    mkDefault mkIf mkMerge mkOption types;
++    mkDefault mkIf mkMerge mkOption types literalExpression
++    ;
+ 
+   ini = pkgs.formats.ini { };
+ 
+@@ -222,13 +223,24 @@ in
+         is not strictly required for Plasma Mobile to run.
+       '';
+     };
++
++  };
++  options.environment.plasma5.excludePackages = mkOption {
++    default = [ ];
++    example =
++      literalExpression "[ pkgs.plasma5Packages.elisa ]";
++    type = types.listOf types.package;
++    description =
++      "Packages that should be excluded from the default Plasma installation.";
+   };
+ 
++
+   imports = [
+     (mkRemovedOptionModule [ "services" "xserver" "desktopManager" "plasma5" "enableQt4Support" ] "Phonon no longer supports Qt 4.")
+     (mkRenamedOptionModule [ "services" "xserver" "desktopManager" "kde5" ] [ "services" "xserver" "desktopManager" "plasma5" ])
+   ];
+ 
++
+   config = mkMerge [
+     # Common Plasma dependencies
+     (mkIf (cfg.enable || cfg.mobile.enable) {
+@@ -457,7 +469,7 @@ in
+       environment.systemPackages =
+         with libsForQt5;
+         with plasma5; with kdeGear; with kdeFrameworks;
+-        [
++        utils.removePackagesByName [
+           ksystemstats
+           kinfocenter
+           kmenuedit
+@@ -476,7 +488,7 @@ in
+           elisa
+           gwenview
+           okular
+-        ]
++        ] config.environment.plasma5.excludePackages
+       ;
+ 
+       systemd.user.services = {
+@@ -515,8 +527,9 @@ in
+       ];
+ 
+       environment.systemPackages =
+-        with libsForQt5;
++        with libsForQt5; with libsForQt5.plasmaMobileGear;
+         with plasma5; with kdeApplications; with kdeFrameworks;
++        utils.removePackagesByName (
+         [
+           # Basic packages without which Plasma Mobile fails to work properly.
+           plasma-mobile
+@@ -524,7 +537,7 @@ in
+           pkgs.maliit-framework
+           pkgs.maliit-keyboard
+         ]
+-        ++ lib.optionals (cfg.mobile.installRecommendedSoftware) (with libsForQt5.plasmaMobileGear;[
++        ++ lib.optionals (cfg.mobile.installRecommendedSoftware) [
+           # Additional software made for Plasma Mobile.
+           alligator
+           angelfish
+@@ -543,6 +556,7 @@ in
+           plasma-settings
+           spacebar
+         ])
++          config.environment.plasma5.excludePackages
+       ;
+ 
+       # The following services are needed or the UI is broken.
+diff --git a/nixos/tests/plasma5.nix b/nixos/tests/plasma5.nix
+index 3358a72570e8..ed5eb515ca71 100644
+--- a/nixos/tests/plasma5.nix
++++ b/nixos/tests/plasma5.nix
+@@ -6,9 +6,7 @@ import ./make-test-python.nix ({ pkgs, ...} :
+     maintainers = [ ttuegel ];
+   };
+ 
+-  nodes.machine = { ... }:
+-
+-  {
++  nodes.machine = { ... }: {
+     imports = [ ./common/user-account.nix ];
+     services.xserver.enable = true;
+     services.xserver.displayManager.sddm.enable = true;
+@@ -19,6 +17,8 @@ import ./make-test-python.nix ({ pkgs, ...} :
+       user = "alice";
+     };
+     hardware.pulseaudio.enable = true; # needed for the factl test, /dev/snd/* exists without them but udev doesn't care then
++    environment.plasma5.excludePackages =
++      [ pkgs.libsForQt5.kdeGear.elisa ];
+   };
+ 
+   testScript = { nodes, ... }: let
+@@ -52,6 +52,9 @@ import ./make-test-python.nix ({ pkgs, ...} :
+         machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 systemsettings5 >&2 &'")
+         machine.wait_for_window("Settings")
+ 
++    with subtest("Should not have excluded packages"):
++        machine.fail("su - ${user.name} -c 'DISPLAY=:0.0 elisa >&2'")
++
+     with subtest("Wait to get a screenshot"):
+         machine.execute(
+             "${xdo} key Alt+F1 sleep 10"
