@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.slang: fix build
-Date: Sun, 01 May 2022 12:09:35 +0000
-Message-ID: <171058.merged.1651406975@nixpkgs.nixlore.dev>
-In-Reply-To: <171058@nixpkgs.nixlore.dev>
-References: <171058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] pkgsStatic.slang: fix build
+Date: Sun, 01 May 2022 12:15:11 +0000
+Message-ID: <171124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171058
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171124
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdb22bce904bd19b073799da7325d3722b183ca6.
+Bot-based backport to `release-21.11`, triggered by a label in #171058.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171124
+base-commit: e41bd3eeadc4cab64f5de69f0c099058fa7d4127
