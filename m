@@ -1,39 +1,27 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libmediainfo{-gui}: 21.09 -> 22.03
-Date: Sun, 01 May 2022 13:36:58 +0000
-Message-ID: <170886.c1114241024@nixpkgs.nixlore.dev>
-In-Reply-To: <170886@nixpkgs.nixlore.dev>
-References: <170886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add Tesseract 5 & update Tessdata to 4.1.0
+Date: Sun, 01 May 2022 13:37:02 +0000
+Message-ID: <170653.rc862476444@nixpkgs.nixlore.dev>
+In-Reply-To: <170653.patch.1b38ecfc74e4@nixpkgs.nixlore.dev>
+References: <170653@nixpkgs.nixlore.dev> <170653.patch.1b38ecfc74e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170886#issuecomment-1114241024
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170653#discussion_r862476444
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 170886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/graphics/tesseract/languages.nix b/pkgs/applications/graphics/tesseract/languages.nix
+> @@ -148,142 +148,141 @@ rec {
+> [...]
+> +      frk = "sha256-18fZ/9zd1naVD+SYLIcz7UrbY73NxO8lLLRh2XuvmBU=";
+> +      frm = "sha256-wm9GwlmBr2Ia87ipNm09NgP2r/JVfrv/opuCBo33Bik=";
+> +      fry = "sha256-8BRoZ3OCITSfjKxNPPVlC2ZmDaaEXg+pTXlSmB7KBEU=";
+> +      gla = "sha256-WU0FUhx4ajDD4V6EtXcH/nDlSJm6oWVb+ooXUBb0LZ4=";
+> +      gle = "sha256-s3ZdQ5gYnlkswhUH6WnztMGEDYWjETPeJUVt9n+BB+E=";
+> +      glg = "sha256-5AENqozozcDbPmJsbn7WgvFg1LKDRFI1UMNfmMPXugc=";
+> +      grc = "sha256-1L/cwkD6HoeFM114D9zwYUohAVVpCS8CLI+TXvXQoAM=";
+> +      guj = "sha256-pIT0pwAv9Ooi3KJoIeQEMTE6Mc1CmrkJASJ+YJ8jGwk=";
 
-  1 package marked as broken and skipped:
-
-- ultrastar-manager
-
-  17 packages built:
-
-- CuboCore.coreinfo
-- filebot
-- libmediainfo
-- lidarr
-- mediaelch
-- mediainfo
-- mediainfo-gui
-- megacmd
-- megasync
-- mirage-im
-- prowlarr
-- python310Packages.pymediainfo
-- python39Packages.pymediainfo
-- radarr
-- rapid-photo-downloader
-- sonarr
-- ums
+These `sha256-` SRI prefixes are redundant, currently.
