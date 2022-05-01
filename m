@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luaexpat: 1.3.0-1 -> 1.4.1-1
-Date: Sun, 01 May 2022 19:45:55 +0000
-Message-ID: <171068.merged.1651434355@nixpkgs.nixlore.dev>
-In-Reply-To: <171068@nixpkgs.nixlore.dev>
-References: <171068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pouf: 0.4.1 -> 0.4.3
+Date: Sun, 01 May 2022 19:46:09 +0000
+Message-ID: <171161.c1114319508@nixpkgs.nixlore.dev>
+In-Reply-To: <171161@nixpkgs.nixlore.dev>
+References: <171161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171068
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171161#issuecomment-1114319508
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67f45a43621047fead6bdd5c87509c51a88b9871.
+Please observe the contributing guidelines (especially for the commit message): https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md.
+
+Thanks!
