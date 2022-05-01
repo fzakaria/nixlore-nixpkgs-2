@@ -1,15 +1,19 @@
-From: "Panke" <Panke@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ldc 1.29.0
-Date: Sun, 01 May 2022 12:52:00 +0000
-Message-ID: <170910.c1114228086@nixpkgs.nixlore.dev>
-In-Reply-To: <170910@nixpkgs.nixlore.dev>
-References: <170910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-web: 0.6.17 -> 0.6.18
+Date: Sun, 01 May 2022 13:09:20 +0000
+Message-ID: <171004.c1114232639@nixpkgs.nixlore.dev>
+In-Reply-To: <171004@nixpkgs.nixlore.dev>
+References: <171004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170910#issuecomment-1114228086
-X-GitHub-Login: Panke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171004#issuecomment-1114232639
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll rebase this to not include dmd
+Result of `nixpkgs-review pr 171004` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- calibre-web
