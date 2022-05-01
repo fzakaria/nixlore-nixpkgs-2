@@ -1,96 +1,128 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python310Packages.pathy: support later smart-open releases
-Date: Sun, 01 May 2022 11:09:10 +0000
-Message-ID: <171121.patch.e3f55d56f5d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python39Packages.spacy: 3.2.4 -> 3.3.0
+Date: Sun, 01 May 2022 11:09:11 +0000
+Message-ID: <171121.patch.0e42a3ad3570@nixpkgs.nixlore.dev>
 In-Reply-To: <171121@nixpkgs.nixlore.dev>
 References: <171121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171121/commits/e3f55d56f5d21c21baa34460400d26b4b77d06e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171121/commits/0e42a3ad3570ed57288eb863f7d825b08e3d2ecf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pathy/default.nix          | 51 ++++++++++++++-----
- 1 file changed, 37 insertions(+), 14 deletions(-)
+ .../python-modules/spacy/default.nix          | 47 ++++++++++---------
+ 1 file changed, 26 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pathy/default.nix b/pkgs/development/python-modules/pathy/default.nix
-index aba6fdccb327..30cdd782df2e 100644
---- a/pkgs/development/python-modules/pathy/default.nix
-+++ b/pkgs/development/python-modules/pathy/default.nix
-@@ -1,36 +1,59 @@
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index 41e6a8cc37c9..40bd609520f6 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -1,43 +1,44 @@
  { lib
++, blis
  , buildPythonPackage
-+, dataclasses
- , fetchPypi
-+, fetchpatch
-+, google-cloud-storage
-+, mock
- , pytestCheckHook
--, typer
+ , callPackage
+-, fetchPypi
+-, pythonOlder
+-, pytest
+-, blis
+ , catalogue
+ , cymem
++, fetchPypi
+ , jinja2
+ , jsonschema
++, langcodes
+ , murmurhash
+ , numpy
++, packaging
++, pathy
+ , preshed
++, pydantic
++, pytest
++, python
 +, pythonOlder
- , smart-open
--, mock
--, google-cloud-storage
+ , requests
+ , setuptools
+-, srsly
+ , spacy-legacy
++, spacy-loggers
++, srsly
+ , thinc
+-, typer
+-, wasabi
+-, packaging
+-, pathy
+-, pydantic
+-, python
+ , tqdm
 +, typer
+ , typing-extensions
+-, spacy-loggers
+-, langcodes
++, wasabi
  }:
  
  buildPythonPackage rec {
-   pname = "pathy";
-   version = "0.6.1";
+   pname = "spacy";
+-  version = "3.2.4";
++  version = "3.3.0";
 +  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
-     sha256 = "838624441f799a06b446a657e4ecc9ebc3fdd05234397e044a7c87e8f6e76b1c";
+-    sha256 = "sha256-PkxvKY1UBEWC2soRQrCC7jiDG7PXu5MdLuYB6Ljc5k8=";
++    hash = "sha256-xJ1Q++NxWtxXQUGTZ7OaRo0lVmSEIvELb8Tt846uLLM=";
    };
  
--  propagatedBuildInputs = [ smart-open typer google-cloud-storage ];
-+  propagatedBuildInputs = [
-+    smart-open
-+    typer
-+    google-cloud-storage
-+  ] ++ lib.optionals (pythonOlder "3.7") [
-+    dataclasses
-+  ];
-+
-+  checkInputs = [
-+    mock
-+    pytestCheckHook
-+  ];
- 
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "smart-open>=2.2.0,<4.0.0" "smart-open>=2.2.0"
--  '';
-+  patches = [
-+    # Support for smart-open >= 6.0.0, https://github.com/justindujardin/pathy/pull/71
-+    (fetchpatch {
-+      name = "support-later-smart-open.patch";
-+      url = "https://github.com/justindujardin/pathy/commit/ba1c23df6ee5d1e57bdfe845ff6a9315cba3df6a.patch";
-+      sha256 = "sha256-V1i4tx73Xkdqb/wZhQIv4p6FVpF9SEfDhlBkwaaRE3w=";
-+    })
-+  ];
- 
--  checkInputs = [ pytestCheckHook mock ];
-+  disabledTestPaths = [
-+    # Exclude tests that require provider credentials
-+    "pathy/_tests/test_clients.py"
-+    "pathy/_tests/test_gcs.py"
-+    "pathy/_tests/test_s3.py"
+   propagatedBuildInputs = [
+@@ -46,6 +47,7 @@ buildPythonPackage rec {
+     cymem
+     jinja2
+     jsonschema
++    langcodes
+     murmurhash
+     numpy
+     packaging
+@@ -54,15 +56,16 @@ buildPythonPackage rec {
+     pydantic
+     requests
+     setuptools
+-    srsly
+     spacy-legacy
++    spacy-loggers
++    srsly
+     thinc
+     tqdm
+     typer
+     wasabi
+-    spacy-loggers
+-    langcodes
+-  ] ++ lib.optional (pythonOlder "3.8") typing-extensions;
++  ] ++ lib.optional (pythonOlder "3.8") [
++    typing-extensions
 +  ];
  
--  # Exclude tests that require provider credentials
--  pytestFlagsArray = [
--    "--ignore=pathy/_tests/test_clients.py"
--    "--ignore=pathy/_tests/test_gcs.py"
--    "--ignore=pathy/_tests/test_s3.py"
+   postPatch = ''
+     substituteInPlace setup.cfg \
+@@ -78,12 +81,14 @@ buildPythonPackage rec {
+     ${python.interpreter} -m pytest spacy/tests --vectors --models --slow
+   '';
+ 
+-  pythonImportsCheck = [ "spacy" ];
 +  pythonImportsCheck = [
-+    "pathy"
-   ];
++    "spacy"
++  ];
+ 
+   passthru.tests.annotation = callPackage ./annotation-test { };
  
    meta = with lib; {
+-    description = "Industrial-strength Natural Language Processing (NLP) with Python and Cython";
++    description = "Industrial-strength Natural Language Processing (NLP)";
+     homepage = "https://github.com/explosion/spaCy";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
