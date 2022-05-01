@@ -1,130 +1,162 @@
 From: "Justinas Stankevicius" <justinas@justinas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] teleport: 8.1.3 -> 9.1.2
-Date: Sun, 01 May 2022 20:43:57 +0000
-Message-ID: <171165.patch.25cf5ebcd09b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] teleport: add rdpclient
+Date: Sun, 01 May 2022 20:43:58 +0000
+Message-ID: <171165.patch.e3a4076faadb@nixpkgs.nixlore.dev>
 In-Reply-To: <171165@nixpkgs.nixlore.dev>
 References: <171165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171165/commits/25cf5ebcd09b155219b11fccff44bd34a61dfb77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171165/commits/e3a4076faadb2476710f7712e7ad3579f4056441
 X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../from_md/release-notes/rl-2205.section.xml | 10 +++++++
- .../manual/release-notes/rl-2205.section.md   |  2 ++
- pkgs/servers/teleport/default.nix             | 30 +++++++++----------
- 3 files changed, 26 insertions(+), 16 deletions(-)
+ pkgs/servers/teleport/default.nix     | 60 ++++++++++++++++++++++-----
+ pkgs/servers/teleport/rdpclient.patch | 17 ++++++++
+ pkgs/top-level/all-packages.nix       |  4 +-
+ 3 files changed, 69 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/servers/teleport/rdpclient.patch
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index ab0edcebc679..737cd8677296 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -1165,6 +1165,16 @@
-           migration guide</link> for more details.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <literal>teleport</literal> has been upgraded to major version
-+          9. Please see upstream
-+          <link xlink:href="https://goteleport.com/docs/setup/operations/upgrading/">upgrade
-+          instructions</link> and
-+          <link xlink:href="https://goteleport.com/docs/changelog/#900">release
-+          notes</link>.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           For <literal>pkgs.python3.pkgs.ipython</literal>, its direct
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index af65ae461312..90d3393647c0 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -488,6 +488,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - The `autorestic` package has been upgraded from 1.3.0 to 1.5.0 which introduces breaking changes in config file, check [their migration guide](https://autorestic.vercel.app/migration/1.4_1.5) for more details.
- 
-+- `teleport` has been upgraded to major version 9. Please see upstream [upgrade instructions](https://goteleport.com/docs/setup/operations/upgrading/) and [release notes](https://goteleport.com/docs/changelog/#900).
-+
- - For `pkgs.python3.pkgs.ipython`, its direct dependency `pkgs.python3.pkgs.matplotlib-inline`
-   (which is really an adapter to integrate matplotlib in ipython if it is installed) does
-   not depend on `pkgs.python3.pkgs.matplotlib` anymore.
 diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-index 9f1348fff19f..d343da7c32ea 100644
+index d343da7c32ea..8273e810a221 100644
 --- a/pkgs/servers/teleport/default.nix
 +++ b/pkgs/servers/teleport/default.nix
-@@ -16,17 +16,16 @@ let
-     owner = "gravitational";
-     repo = "teleport";
-     rev = "v${version}";
--    sha256 = "sha256-ir2NMNIjSpv7l6dVNHczARg6b+doFofinsJy1smEC7o=";
-+    sha256 = "sha256-KQfdeMuZ9LJHhEJLMl58Yb0+gxgDT7VcVnK1JxjVZaI=";
-   };
--  version = "8.1.3";
-+  version = "9.1.2";
+@@ -3,11 +3,17 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , makeWrapper
++, symlinkJoin
++, CoreFoundation
++, openssl
++, pkg-config
+ , protobuf
++, Security
+ , stdenv
+ , xdg-utils
+ , nixosTests
  
++, withRdpClient ? true
+ , withRoleTester ? true
+ }:
+ let
+@@ -20,6 +26,28 @@ let
+   };
+   version = "9.1.2";
+ 
++  rdpClient = rustPlatform.buildRustPackage rec {
++    name = "teleport-rdpclient";
++    cargoSha256 = "sha256-Jz7bB/f4HRxBhSevmfELSrIm+IXUVlADIgp2qWQd5PY=";
++    inherit version src;
++
++    buildAndTestSubdir = "lib/srv/desktop/rdp/rdpclient";
++
++    buildInputs = [ openssl ]
++      ++ lib.optionals stdenv.isDarwin [ CoreFoundation Security ];
++    nativeBuildInputs = [ pkg-config ];
++
++    # https://github.com/NixOS/nixpkgs/issues/161570 ,
++    # buildRustPackage sets strictDeps = true;
++    checkInputs = buildInputs;
++
++    OPENSSL_NO_VENDOR = "1";
++
++    postInstall = ''
++      cp -r target $out
++    '';
++  };
++
    roleTester = rustPlatform.buildRustPackage {
      name = "teleport-roletester";
--    inherit version;
-+    inherit version src;
+     inherit version src;
+@@ -49,9 +77,12 @@ buildGoModule rec {
+   vendorSha256 = "sha256-UMgWM7KHag99JR4i4mwVHa6yd9aHQ6Dy+pmUijNL4Ew=";
  
--    src = "${src}/lib/datalog";
--    cargoSha256 = "sha256-cpW7kel02t/fB2CvDvVqWlzgS3Vg2qLnemF/bW2Ii1A=";
--    sourceRoot = "datalog/roletester";
-+    cargoSha256 = "sha256-gCm4ETbXy6tGJQVSzUkoAWUmKD3poYgkw133LtziASI=";
-+    buildAndTestSubdir = "lib/datalog/roletester";
+   subPackages = [ "tool/tbot" "tool/tctl" "tool/teleport" "tool/tsh" ];
+-  tags = [ "webassets_embed" ] ++
+-    lib.optional withRoleTester "roletester";
++  tags = [ "webassets_embed" ]
++    ++ lib.optional withRdpClient "desktop_access_rdp"
++    ++ lib.optional withRoleTester "roletester";
  
-     PROTOC = "${protobuf}/bin/protoc";
-     PROTOC_INCLUDE = "${protobuf}/include";
-@@ -39,17 +38,17 @@ let
-   webassets = fetchFromGitHub {
-     owner = "gravitational";
-     repo = "webassets";
--    rev = "ea3c67c941c56cfb6c228612e88100df09fb6f9c";
--    sha256 = "sha256-oKvDXkxA73IJOi+ciBFVLkYcmeRUsTC+3rcYf64vDoY=";
-+    rev = "67e608db77300d8a6cb17709be67f12c1d3271c3";
-+    sha256 = "sha256-o4qjXGaNi5XDSUQrUuU+G77EdRnvJ1WUPWrryZU1CUE=";
-   };
- in
- buildGoModule rec {
-   pname = "teleport";
++  buildInputs = [ openssl ]
++    ++ lib.optionals (stdenv.isDarwin && withRdpClient) [ CoreFoundation Security ];
+   nativeBuildInputs = [ makeWrapper ];
  
-   inherit src version;
--  vendorSha256 = null;
-+  vendorSha256 = "sha256-UMgWM7KHag99JR4i4mwVHa6yd9aHQ6Dy+pmUijNL4Ew=";
+   patches = [
+@@ -60,20 +91,27 @@ buildGoModule rec {
+     # https://github.com/NixOS/nixpkgs/issues/132652
+     ./test.patch
+     ./0001-fix-add-nix-path-to-exec-env.patch
++    ./rdpclient.patch
+   ];
  
--  subPackages = [ "tool/tctl" "tool/teleport" "tool/tsh" ];
-+  subPackages = [ "tool/tbot" "tool/tctl" "tool/teleport" "tool/tsh" ];
-   tags = [ "webassets_embed" ] ++
-     lib.optional withRoleTester "roletester";
+   # Reduce closure size for client machines
+   outputs = [ "out" "client" ];
  
-@@ -73,14 +72,12 @@ buildGoModule rec {
-     make lib/web/build/webassets
- 
-     ${lib.optionalString withRoleTester
--      "cp -r ${roleTester}/target lib/datalog/roletester/."}
-+      "cp -r ${roleTester}/target ."}
-   '';
- 
--  doCheck = !stdenv.isDarwin;
+-  preBuild = ''
+-    mkdir -p build
+-    echo "making webassets"
+-    cp -r ${webassets}/* webassets/
+-    make lib/web/build/webassets
 -
--  preCheck = ''
--    export HOME=$(mktemp -d)
+-    ${lib.optionalString withRoleTester
+-      "cp -r ${roleTester}/target ."}
 -  '';
-+  # Multiple tests fail in the build sandbox
-+  # due to trying to spawn nixbld's shell (/noshell), etc.
-+  doCheck = false;
++  preBuild =
++    let rustDeps = symlinkJoin {
++      name = "teleport-rust-deps";
++      paths = lib.optional withRdpClient rdpClient
++        ++ lib.optional withRoleTester roleTester;
++    };
++    in
++    ''
++      mkdir -p build
++      echo "making webassets"
++      cp -r ${webassets}/* webassets/
++      make lib/web/build/webassets
++
++      cp -r ${rustDeps}/. .
++    '';
  
-   postInstall = ''
-     install -Dm755 -t $client/bin $out/bin/tsh
-@@ -93,6 +90,7 @@ buildGoModule rec {
-   installCheckPhase = ''
-     $out/bin/tsh version | grep ${version} > /dev/null
-     $client/bin/tsh version | grep ${version} > /dev/null
-+    $out/bin/tbot version | grep ${version} > /dev/null
-     $out/bin/tctl version | grep ${version} > /dev/null
-     $out/bin/teleport version | grep ${version} > /dev/null
-   '';
+   # Multiple tests fail in the build sandbox
+   # due to trying to spawn nixbld's shell (/noshell), etc.
+diff --git a/pkgs/servers/teleport/rdpclient.patch b/pkgs/servers/teleport/rdpclient.patch
+new file mode 100644
+index 000000000000..141d85ce42c6
+--- /dev/null
++++ b/pkgs/servers/teleport/rdpclient.patch
+@@ -0,0 +1,17 @@
++diff --git a/lib/srv/desktop/rdp/rdpclient/client.go b/lib/srv/desktop/rdp/rdpclient/client.go
++index d191c768f..71117a30d 100644
++--- a/lib/srv/desktop/rdp/rdpclient/client.go
+++++ b/lib/srv/desktop/rdp/rdpclient/client.go
++@@ -56,10 +56,10 @@ package rdpclient
++ #cgo linux,amd64 LDFLAGS: -L${SRCDIR}/../../../../../target/x86_64-unknown-linux-gnu/release
++ #cgo linux,arm LDFLAGS: -L${SRCDIR}/../../../../../target/arm-unknown-linux-gnueabihf/release
++ #cgo linux,arm64 LDFLAGS: -L${SRCDIR}/../../../../../target/aarch64-unknown-linux-gnu/release
++-#cgo linux LDFLAGS: -l:librdp_client.a -lpthread -ldl -lm
+++#cgo linux LDFLAGS: -l:librdp_client.a -lpthread -ldl -lm -lssl -lcrypto
++ #cgo darwin,amd64 LDFLAGS: -L${SRCDIR}/../../../../../target/x86_64-apple-darwin/release
++ #cgo darwin,arm64 LDFLAGS: -L${SRCDIR}/../../../../../target/aarch64-apple-darwin/release
++-#cgo darwin LDFLAGS: -framework CoreFoundation -framework Security -lrdp_client -lpthread -ldl -lm
+++#cgo darwin LDFLAGS: -framework CoreFoundation -framework Security -lrdp_client -lpthread -ldl -lm -lssl -lcrypto
++ #include <librdprs.h>
++ */
++ import "C"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a9c3f1734786..383e721d815d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10773,7 +10773,9 @@ with pkgs;
+ 
+   telegraf = callPackage ../servers/monitoring/telegraf { };
+ 
+-  teleport = callPackage ../servers/teleport {};
++  teleport = callPackage ../servers/teleport {
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
++  };
+ 
+   telepresence = callPackage ../tools/networking/telepresence {
+     pythonPackages = python3Packages;
