@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create Enlightenment team
-Date: Sun, 01 May 2022 14:32:37 +0000
-Message-ID: <168526.closed.1651415557@nixpkgs.nixlore.dev>
-In-Reply-To: <168526@nixpkgs.nixlore.dev>
-References: <168526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: 1.2.2 -> 1.2.3
+Date: Sun, 01 May 2022 14:34:06 +0000
+Message-ID: <168207.c1114254077@nixpkgs.nixlore.dev>
+In-Reply-To: <168207@nixpkgs.nixlore.dev>
+References: <168207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168526
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168207#issuecomment-1114254077
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks all! :+1:
