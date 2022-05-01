@@ -1,88 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python310Packages.smart-open: 5.2.1 -> 6.0.0
-Date: Sun, 01 May 2022 11:09:09 +0000
-Message-ID: <171121.patch.ce38d2669c70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python310Packages.pathy: support later smart-open releases
+Date: Sun, 01 May 2022 11:09:10 +0000
+Message-ID: <171121.patch.e3f55d56f5d2@nixpkgs.nixlore.dev>
 In-Reply-To: <171121@nixpkgs.nixlore.dev>
 References: <171121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171121/commits/ce38d2669c70cde5bc4a130e65bf0d74d604914c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171121/commits/e3f55d56f5d21c21baa34460400d26b4b77d06e5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/smart-open/default.nix     | 34 +++++--------------
- 1 file changed, 8 insertions(+), 26 deletions(-)
+ .../python-modules/pathy/default.nix          | 51 ++++++++++++++-----
+ 1 file changed, 37 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smart-open/default.nix b/pkgs/development/python-modules/smart-open/default.nix
-index bbe8b1b468ee..b124a7c887e9 100644
---- a/pkgs/development/python-modules/smart-open/default.nix
-+++ b/pkgs/development/python-modules/smart-open/default.nix
-@@ -9,21 +9,21 @@
- , google-cloud-storage
- , requests
- , moto
--, parameterizedtestcase
+diff --git a/pkgs/development/python-modules/pathy/default.nix b/pkgs/development/python-modules/pathy/default.nix
+index aba6fdccb327..30cdd782df2e 100644
+--- a/pkgs/development/python-modules/pathy/default.nix
++++ b/pkgs/development/python-modules/pathy/default.nix
+@@ -1,36 +1,59 @@
+ { lib
+ , buildPythonPackage
++, dataclasses
+ , fetchPypi
++, fetchpatch
++, google-cloud-storage
++, mock
  , pytestCheckHook
+-, typer
++, pythonOlder
+ , smart-open
+-, mock
+-, google-cloud-storage
++, typer
  }:
  
  buildPythonPackage rec {
-   pname = "smart-open";
--  version = "5.2.1";
-+  version = "6.0.0";
+   pname = "pathy";
+   version = "0.6.1";
 +  format = "setuptools";
- 
--  disabled = pythonOlder "3.5";
++
 +  disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "RaRe-Technologies";
-     repo = "smart_open";
-     rev = "v${version}";
--    sha256 = "13a1qsb4vwrhx45hz4qcl0d7bgv20ai5vsy7cq0q6qbj212nff19";
-+    sha256 = "sha256-FEIJ1DBW0mz7n+J03C1Lg8uAs2ZxI0giM7+mvuNPyGg=";
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "838624441f799a06b446a657e4ecc9ebc3fdd05234397e044a7c87e8f6e76b1c";
    };
  
-   propagatedBuildInputs = [
-@@ -37,35 +37,17 @@ buildPythonPackage rec {
+-  propagatedBuildInputs = [ smart-open typer google-cloud-storage ];
++  propagatedBuildInputs = [
++    smart-open
++    typer
++    google-cloud-storage
++  ] ++ lib.optionals (pythonOlder "3.7") [
++    dataclasses
++  ];
++
++  checkInputs = [
++    mock
++    pytestCheckHook
++  ];
  
-   checkInputs = [
-     moto
--    parameterizedtestcase
-     pytestCheckHook
-   ];
+-  postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace "smart-open>=2.2.0,<4.0.0" "smart-open>=2.2.0"
+-  '';
++  patches = [
++    # Support for smart-open >= 6.0.0, https://github.com/justindujardin/pathy/pull/71
++    (fetchpatch {
++      name = "support-later-smart-open.patch";
++      url = "https://github.com/justindujardin/pathy/commit/ba1c23df6ee5d1e57bdfe845ff6a9315cba3df6a.patch";
++      sha256 = "sha256-V1i4tx73Xkdqb/wZhQIv4p6FVpF9SEfDhlBkwaaRE3w=";
++    })
++  ];
  
--  pytestFlagsArray = [ "smart_open" ];
--
--  disabledTestPaths = [
--    "smart_open/tests/test_http.py"
--    "smart_open/tests/test_s3.py"
--    "smart_open/tests/test_s3_version.py"
--    "smart_open/tests/test_sanity.py"
-+  pytestFlagsArray = [
-+    "smart_open"
-   ];
+-  checkInputs = [ pytestCheckHook mock ];
++  disabledTestPaths = [
++    # Exclude tests that require provider credentials
++    "pathy/_tests/test_clients.py"
++    "pathy/_tests/test_gcs.py"
++    "pathy/_tests/test_s3.py"
++  ];
  
--  disabledTests = [
--    "test_compression_invalid"
--    "test_gs_uri_contains_question_mark"
--    "test_gzip_compress_sanity"
--    "test_http"
--    "test_ignore_ext"
--    "test_initialize_write"
--    "test_read_explicit"
--    "test_s3_handles_querystring"
--    "test_s3_uri_contains_question_mark"
--    "test_webhdfs"
--    "test_write"
+-  # Exclude tests that require provider credentials
+-  pytestFlagsArray = [
+-    "--ignore=pathy/_tests/test_clients.py"
+-    "--ignore=pathy/_tests/test_gcs.py"
+-    "--ignore=pathy/_tests/test_s3.py"
 +  pythonImportsCheck = [
-+    "smart_open"
++    "pathy"
    ];
  
--  pythonImportsCheck = [ "smart_open" ];
--
    meta = with lib; {
-     description = "Library for efficient streaming of very large file";
-     homepage = "https://github.com/RaRe-Technologies/smart_open";
