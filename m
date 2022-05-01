@@ -1,21 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gcc: if isPower64, add --with-long-double-64 --without-long-double-128
-Date: Sun, 01 May 2022 00:01:28 +0000
-Message-ID: <170857.c1114075042@nixpkgs.nixlore.dev>
-In-Reply-To: <170857@nixpkgs.nixlore.dev>
-References: <170857@nixpkgs.nixlore.dev>
+Subject: Re: LLVM needs additional maintainers (mainly for updates)
+Date: Sun, 01 May 2022 00:07:19 +0000
+Message-ID: <171047.c1114076395@nixpkgs.nixlore.dev>
+In-Reply-To: <171047@nixpkgs.nixlore.dev>
+References: <171047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170857#issuecomment-1114075042
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171047#issuecomment-1114076395
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not aware of such efforts.
-
-I might look into writing a PR for it.
-
-> I wouldn't expect issues from some parts being built by a bit older compiler. 
-
-It's only a problem when there is an ABI change without a new multiarch tuple.  In theory that should never happen.  But this whole IBM long double mess appears to be a possible counterexample.
+I'm not sure how much time I can devote to this as well – the git conflict resolution seems like it may require deeper knowledge than I currently have. Could you put some steps down that I could try to follow to see if I have the expertise to do it?
