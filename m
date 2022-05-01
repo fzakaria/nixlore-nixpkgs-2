@@ -1,35 +1,24 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saleae-logic-2: 2.3.50 -> 2.3.51
-Date: Sun, 01 May 2022 17:59:51 +0000
-Message-ID: <171159.patch.70a88f3de300@nixpkgs.nixlore.dev>
-In-Reply-To: <171159@nixpkgs.nixlore.dev>
-References: <171159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update some low-key fdo packages
+Date: Sun, 01 May 2022 18:06:32 +0000
+Message-ID: <171071.r958616638@nixpkgs.nixlore.dev>
+In-Reply-To: <171071@nixpkgs.nixlore.dev>
+References: <171071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171159/commits/70a88f3de3007cae3f279268c5dbca33e6a6a5d5
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171071#pullrequestreview-958616638
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/saleae-logic-2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelogs for everything look ok, as does the diff here. Minor nit on the commit message for `power-profiles-daemon`, wrong package name spelling (profile vs profiles).
 
-diff --git a/pkgs/development/tools/misc/saleae-logic-2/default.nix b/pkgs/development/tools/misc/saleae-logic-2/default.nix
-index f90f6b067b7e..c3349661c559 100644
---- a/pkgs/development/tools/misc/saleae-logic-2/default.nix
-+++ b/pkgs/development/tools/misc/saleae-logic-2/default.nix
-@@ -1,10 +1,10 @@
- { lib, fetchurl, makeDesktopItem, appimageTools, gtk3 }:
- let
-   name = "saleae-logic-2";
--  version = "2.3.50";
-+  version = "2.3.51";
-   src = fetchurl {
-     url = "https://downloads.saleae.com/logic2/Logic-${version}-master.AppImage";
--    sha256 = "sha256-jkdFdgiSP2ssrUajl85FA4E21Qi6BUgrjKFdlBYyG7c=";
-+    sha256 = "sha256-Z5GPA1cJbQJOjntWXe1uF26e7nJ99+ANoCP57Y/OO5A=";
-   };
-   desktopItem = makeDesktopItem {
-     inherit name;
+`bolt` is once again failing for me on the atime tests despite the bail out that's in there tho. I'll try to look at that next week, not really in the mood/space to do so today.
+
+```
+Bail out! ERROR:../tests/test-common.c:1674:test_fs_touch_atime: assertion failed (ts == tp): (0 == 626648700)
+stderr:
+**
+ERROR:../tests/test-common.c:1674:test_fs_touch_atime: assertion failed (ts == tp): (0 == 626648700)
+```
