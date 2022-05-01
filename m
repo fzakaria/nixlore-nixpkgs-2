@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma: Install Discover by default
-Date: Fri, 29 Apr 2022 07:24:15 +0000
-Message-ID: <107988.c1112949663@nixpkgs.nixlore.dev>
-In-Reply-To: <107988@nixpkgs.nixlore.dev>
-References: <107988@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config produces network configuration that times out when interface is removed
+Date: Sun, 01 May 2022 14:24:17 +0000
+Message-ID: <107908.c1114252237@nixpkgs.nixlore.dev>
+In-Reply-To: <107908@nixpkgs.nixlore.dev>
+References: <107908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107988#issuecomment-1112949663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107908#issuecomment-1114252237
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
