@@ -1,131 +1,42 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/cloudflare-dyndns: init
-Date: Sun, 01 May 2022 22:24:20 +0000
-Message-ID: <171171.patch.ecfb5500f7ed@nixpkgs.nixlore.dev>
-In-Reply-To: <171171@nixpkgs.nixlore.dev>
-References: <171171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] er-patcher: init at 1.04-1
+Date: Sun, 01 May 2022 22:41:02 +0000
+Message-ID: <171172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171171/commits/ecfb5500f7ed72e407b9ce5e8a6cab8483d5f47a
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171172
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |  1 +
- .../services/networking/cloudflare-dyndns.nix | 93 +++++++++++++++++++
- 2 files changed, 94 insertions(+)
- create mode 100644 nixos/modules/services/networking/cloudflare-dyndns.nix
+###### Description of changes
+This adds [er-patcher](https://github.com/gurrgur/er-patcher), some enhancement patches for Elden Ring most notably adding ultrawide support. It's just a simple python script used as a wrapper through steam, so there's not much going on in this derivation. 
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b132808ad06d..d1cda0d84e96 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -737,6 +737,7 @@
-   ./services/networking/blocky.nix
-   ./services/networking/charybdis.nix
-   ./services/networking/cjdns.nix
-+  ./services/networking/cloudflare-dyndns.nix
-   ./services/networking/cntlm.nix
-   ./services/networking/connman.nix
-   ./services/networking/consul.nix
-diff --git a/nixos/modules/services/networking/cloudflare-dyndns.nix b/nixos/modules/services/networking/cloudflare-dyndns.nix
-new file mode 100644
-index 000000000000..ab5b1a08539a
---- /dev/null
-+++ b/nixos/modules/services/networking/cloudflare-dyndns.nix
-@@ -0,0 +1,93 @@
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.cloudflare-dyndns;
-+in
-+{
-+  options = {
-+    services.cloudflare-dyndns = {
-+      enable = mkEnableOption "Cloudflare Dynamic DNS Client";
-+
-+      apiTokenFile = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        description = ''
-+          The path to a file containing the CloudFlare API token.
-+
-+          The file must have the form `CLOUDFLARE_API_TOKEN=...`
-+        '';
-+      };
-+
-+      domains = mkOption {
-+        type = types.listOf types.str;
-+        default = [ ];
-+        description = ''
-+          List of domain names to update records for.
-+        '';
-+      };
-+
-+      proxied = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether this is a DNS-only record, or also being proxied through CloudFlare.
-+        '';
-+      };
-+
-+      ipv4 = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Whether to enable setting IPv4 A records.
-+        '';
-+      };
-+
-+      ipv6 = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to enable setting IPv6 AAAA records.
-+        '';
-+      };
-+
-+      deleteMissing = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to delete the record when no IP address is found.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.cloudflare-dyndns = {
-+      description = "CloudFlare Dynamic DNS Client";
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      startAt = "*:0/5";
-+
-+      environment = {
-+        CLOUDFLARE_DOMAINS = toString cfg.domains;
-+      };
-+
-+      serviceConfig = {
-+        Type = "simple";
-+        DynamicUser = true;
-+        StateDirectory = "cloudflare-dyndns";
-+        EnvironmentFile = cfg.apiTokenFile;
-+        ExecStart =
-+          let
-+            args = [ "--cache-file /var/lib/cloudflare-dyndns/ip.cache" ]
-+              ++ (if cfg.ipv4 then [ "-4" ] else [ "-no-4" ])
-+              ++ (if cfg.ipv6 then [ "-6" ] else [ "-no-6" ])
-+              ++ optional cfg.deleteMissing "--delete-missing"
-+              ++ optional cfg.proxied "--proxied";
-+          in
-+          "${pkgs.cloudflare-dyndns}/bin/cloudflare-dyndns ${toString args}";
-+      };
-+    };
-+  };
-+}
+I've tested this for way longer than I should've already :sweat_smile:, everything seems to work just as expected.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and “core” functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171172
+base-commit: 260ed44242cfba14b9fa53fb93d2aa7d1538388d
