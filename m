@@ -1,25 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: 0.6.17 -> 0.6.18
-Date: Sun, 01 May 2022 15:24:38 +0000
-Message-ID: <171004.c1114265151@nixpkgs.nixlore.dev>
-In-Reply-To: <171004@nixpkgs.nixlore.dev>
-References: <171004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
+Date: Sun, 01 May 2022 15:27:42 +0000
+Message-ID: <170953.rc862489232@nixpkgs.nixlore.dev>
+In-Reply-To: <170953@nixpkgs.nixlore.dev>
+References: <170953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171004#issuecomment-1114265151
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r862489232
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/web-apps/photoprism.nix b/nixos/modules/services/web-apps/photoprism.nix
+> @@ -0,0 +1,291 @@
+> [...]
+> +      type = types.attrsOf types.str;
+> +      default = { };
+> +      example = { PHOTOPRISM_DEBUG = "true"; };
+> +      description = ''
+> +        Additional environment variables for the photoprism service.
+> +
+> +        See <link xlink:href="https://dl.photoprism.app/docker/docker-compose.yml"/>
+> +        and <link xlink:href="https://github.com/photoprism/photoprism/blob/develop/internal/config/flags.go">
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-171004-to-release-21.11 origin/release-21.11
-cd .worktree/backport-171004-to-release-21.11
-git checkout -b backport-171004-to-release-21.11
-ancref=$(git merge-base 25063a99793596f659583076a5d5b22a7390fe4e 6f012370db8b7aea5e3154bb38cec435bb625207)
-git cherry-pick -x $ancref..6f012370db8b7aea5e3154bb38cec435bb625207
+```suggestion
+        and <link xlink:href="https://github.com/photoprism/photoprism/blob/develop/internal/config/flags.go"/>
 ```
