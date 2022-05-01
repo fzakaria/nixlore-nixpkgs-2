@@ -1,22 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 0.11.2 -> 0.11.4
-Date: Sun, 01 May 2022 17:48:31 +0000
-Message-ID: <171127.r958615256@nixpkgs.nixlore.dev>
-In-Reply-To: <171127@nixpkgs.nixlore.dev>
-References: <171127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-31 -> 7.1.0-32
+Date: Sun, 01 May 2022 17:58:04 +0000
+Message-ID: <171154.merged.1651427884@nixpkgs.nixlore.dev>
+In-Reply-To: <171154@nixpkgs.nixlore.dev>
+References: <171154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171127#pullrequestreview-958615256
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171154
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-1 package built:
-metals
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Merged into release-21.11 as 9f0d1b354d463afefe85e0e5066c96f066506290.
