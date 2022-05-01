@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dbus: support dbus-broker
-Date: Tue, 19 Apr 2022 12:50:50 +0000
-Message-ID: <122547.c1102610630@nixpkgs.nixlore.dev>
-In-Reply-To: <122547@nixpkgs.nixlore.dev>
-References: <122547@nixpkgs.nixlore.dev>
+Subject: Re: fetchpatch: missing documentation
+Date: Sun, 01 May 2022 14:24:31 +0000
+Message-ID: <122538.c1114252296@nixpkgs.nixlore.dev>
+In-Reply-To: <122538@nixpkgs.nixlore.dev>
+References: <122538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122547#issuecomment-1102610630
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122538#issuecomment-1114252296
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is still important
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
