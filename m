@@ -1,31 +1,19 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/data/themes/qogir/default.nix
-Date: Sun, 01 May 2022 12:51:43 +0000
-Message-ID: <171132.patch.1e484c0c5ebe@nixpkgs.nixlore.dev>
-In-Reply-To: <171132@nixpkgs.nixlore.dev>
-References: <171132@nixpkgs.nixlore.dev>
+Subject: Why is GRUB enabled by default?
+Date: Sun, 01 May 2022 12:52:40 +0000
+Message-ID: <171133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171132/commits/1e484c0c5ebe1d0a4a5708ee2189938caf634393
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171133
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/qogir/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Just an odd thing I noticed, I'm not sure this should be ideally the case.
+I feel it may be a good thing to generate by default by ``nixos-generate-config`` per-platform (x86, standard desktop/laptop) but having it on by default seems somewhat unnecessary.
+We support several different platforms, some of which don't need or use GRUB, or the user may want to use another bootloader instead.
+Having GRUB enabled by default also means the user has to explicitly disable GRUB if the user doesn't want to use it.
 
-diff --git a/pkgs/data/themes/qogir/default.nix b/pkgs/data/themes/qogir/default.nix
-index 34c4055049b4..528ff53be378 100644
---- a/pkgs/data/themes/qogir/default.nix
-+++ b/pkgs/data/themes/qogir/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-     rm $out/share/themes/*/{AUTHORS,COPYING}
-   '';
- 
--  passthru.updateScript = gitUpdater {inherit pname version; };
-+  passthru.updateScript = gitUpdater { inherit pname version; };
- 
-   meta = with lib; {
-     description = "Flat Design theme for GTK based desktop environments";
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171133
