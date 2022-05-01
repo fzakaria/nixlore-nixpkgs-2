@@ -1,37 +1,19 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pycapnp: fix by moving pkgconfig back to buildInputs
-Date: Sun, 01 May 2022 13:53:21 +0000
-Message-ID: <171139.patch.2e5eb0d0501b@nixpkgs.nixlore.dev>
-In-Reply-To: <171139@nixpkgs.nixlore.dev>
-References: <171139@nixpkgs.nixlore.dev>
+Subject: Re: Why is GRUB enabled by default?
+Date: Sun, 01 May 2022 13:56:16 +0000
+Message-ID: <171133.c1114244702@nixpkgs.nixlore.dev>
+In-Reply-To: <171133@nixpkgs.nixlore.dev>
+References: <171133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171139/commits/2e5eb0d0501bfc2290fc1eaa9672f8a32be3e200
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171133#issuecomment-1114244702
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #170796.
+> Unless I'm misunderstanding, boot.isContainer is still false at nixos-rebuild or nixos-install, assuming you don't enable it manually, thus default = !config.boot.isContainer; becomes true. Thus, GRUB is technically enabled by default.
 
-Partially reverts 30b30332967dc5caadd84c3d5930221e5c7813d6 .
----
- pkgs/development/python-modules/pycapnp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ahh, I missed the `!` symbol.
 
-diff --git a/pkgs/development/python-modules/pycapnp/default.nix b/pkgs/development/python-modules/pycapnp/default.nix
-index cd2e8f450cd2..2d656ae70735 100644
---- a/pkgs/development/python-modules/pycapnp/default.nix
-+++ b/pkgs/development/python-modules/pycapnp/default.nix
-@@ -20,9 +20,9 @@ buildPythonPackage rec {
-     sha256 = "1xi6df93ggkpmwckwbi356v7m32zv5qry8s45hvsps66dz438kmi";
-   };
- 
--  nativeBuildInputs = [ cython pkgconfig ];
-+  nativeBuildInputs = [ cython ];
- 
--  buildInputs = [ capnproto ];
-+  buildInputs = [ capnproto pkgconfig ];
- 
-   # Tests depend on schema_capnp which fails to generate
-   doCheck = false;
+I guess it might make more sense to have all bootloaders disabled by default and just throw an error if a bootloader is required but none are enabled.
