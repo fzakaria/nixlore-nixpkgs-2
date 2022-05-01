@@ -1,59 +1,38 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycurl: pull fix for curl 7.83.0
-Date: Sun, 01 May 2022 07:21:33 +0000
-Message-ID: <171098.patch.79d9ef8a93be@nixpkgs.nixlore.dev>
-In-Reply-To: <171098@nixpkgs.nixlore.dev>
-References: <171098@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/28] haskellPackages: update stackage and hackage
+Date: Sun, 01 May 2022 07:23:13 +0000
+Message-ID: <171099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171098/commits/79d9ef8a93be99bca1ee66eb53388e0cfbc3ea68
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171099
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `python3Packages.pycurl` tests fail on `staging`:
+### This Merge
 
-    $ nix build -f. -L python3Packages.pycurl
-    ...
-    python3.9-pycurl> tests/error_test.py F..F                                                 [ 12%]
-    ...
-    python3.9-pycurl> >           self.assertEqual('No URL set!', msg)
-    python3.9-pycurl> E           AssertionError: 'No URL set!' != 'No URL set'
-    python3.9-pycurl> E           - No URL set!
-    python3.9-pycurl> E           ?           -
-    python3.9-pycurl> E           + No URL set
-    python3.9-pycurl> tests/error_test.py:32: AssertionError
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
 ---
- pkgs/development/python-modules/pycurl/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
-index e7f3b87ad0c3..4b0e215f22c1 100644
---- a/pkgs/development/python-modules/pycurl/default.nix
-+++ b/pkgs/development/python-modules/pycurl/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , isPyPy
- , fetchPypi
-+, fetchpatch
- , pythonOlder
- , curl
- , openssl
-@@ -20,6 +21,16 @@ buildPythonPackage rec {
-     sha256 = "sha256-qGOtGP9Hj1VFkkBXiHza5CLhsnRuQWdGFfaHSY6luIo=";
-   };
- 
-+  patches = [
-+    # Pull upstream patch for curl-3.83:
-+    #  https://github.com/pycurl/pycurl/pull/753
-+    (fetchpatch {
-+      name = "curl-3.83.patch";
-+      url = "https://github.com/pycurl/pycurl/commit/d47c68b1364f8a1a45ab8c584c291d44b762f7b1.patch";
-+      sha256 = "sha256-/lGq7O7ZyytzBAxWJPigcWdvypM7OHLBcp9ItmX7z1g=";
-+    })
-+  ];
-+
-   preConfigure = ''
-     substituteInPlace setup.py --replace '--static-libs' '--libs'
-     export PYCURL_SSL_LIBRARY=openssl
+This is the follow-up to #169513. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171099
+base-commit: 2c501af79199ed80e4c853aa2837381a8618cb95
