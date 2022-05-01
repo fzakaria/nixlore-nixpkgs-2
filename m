@@ -1,33 +1,31 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] duckdb: add darwin library path to allow tests to run
-Date: Sun, 01 May 2022 14:21:43 +0000
-Message-ID: <171142.patch.c05e64b281fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] duckdb: concat with space separator explicitly
+Date: Sun, 01 May 2022 14:21:44 +0000
+Message-ID: <171142.patch.da664a14400b@nixpkgs.nixlore.dev>
 In-Reply-To: <171142@nixpkgs.nixlore.dev>
 References: <171142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171142/commits/c05e64b281fabb2099537100a46291b14436df50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171142/commits/da664a14400bcc97cbd7807f1d8132798b840e94
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/duckdb/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/duckdb/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
-index ffec2e9ea35a..1969385cd02c 100644
+index 1969385cd02c..b128ed709452 100644
 --- a/pkgs/development/libraries/duckdb/default.nix
 +++ b/pkgs/development/libraries/duckdb/default.nix
-@@ -49,6 +49,10 @@ stdenv.mkDerivation rec {
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+     ''
+       runHook preInstallCheck
  
-   doInstallCheck = true;
+-      $PWD/test/unittest ${toString excludes}
++      $PWD/test/unittest ${lib.concatStringsSep " " excludes}
  
-+  preInstallCheck = lib.optionalString stdenv.isDarwin ''
-+    export DYLD_LIBRARY_PATH="$out/lib''${DYLD_LIBRARY_PATH:+:}''${DYLD_LIBRARY_PATH}"
-+  '';
-+
-   installCheckPhase =
-     let
-       excludes = map (pattern: "exclude:'${pattern}'") [
+       runHook postInstallCheck
+     '';
