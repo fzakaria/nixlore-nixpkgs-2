@@ -1,15 +1,16 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: prevent build failure on warnings
-Date: Sun, 01 May 2022 17:20:17 +0000
-Message-ID: <171151.merged.1651425617@nixpkgs.nixlore.dev>
-In-Reply-To: <171151@nixpkgs.nixlore.dev>
-References: <171151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Disable GRUB by default
+Date: Sun, 01 May 2022 17:22:01 +0000
+Message-ID: <171149.c1114291161@nixpkgs.nixlore.dev>
+In-Reply-To: <171149@nixpkgs.nixlore.dev>
+References: <171149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171151
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171149#issuecomment-1114291161
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90ff5b954f9973007dbe85850700460755aa9a54.
+Is there a better way to fix tests other than manually adding ``boot.loader.grub.enable = true;`` to each test?
+Playing with ``testing-python.nix`` and ``build-vms.nix`` and not really getting anywhere.
