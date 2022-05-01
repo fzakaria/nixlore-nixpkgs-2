@@ -1,19 +1,22 @@
-From: "pborzenkov" <pborzenkov@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: 0.6.17 -> 0.6.18
-Date: Sun, 01 May 2022 13:09:20 +0000
-Message-ID: <171004.c1114232639@nixpkgs.nixlore.dev>
-In-Reply-To: <171004@nixpkgs.nixlore.dev>
-References: <171004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: add templates to dolphin "create new" menu
+Date: Sun, 01 May 2022 13:10:32 +0000
+Message-ID: <170809.rc862473494@nixpkgs.nixlore.dev>
+In-Reply-To: <170809.rc862438676@nixpkgs.nixlore.dev>
+References: <170809@nixpkgs.nixlore.dev> <170809.rc862438676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171004#issuecomment-1114232639
-X-GitHub-Login: pborzenkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170809#discussion_r862473494
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171004` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27629,6 +27629,7 @@ with pkgs;
+>          kdeIntegration = true;
+>          variant = "fresh";
+>        });
+> +    dolphinTemplates = true;
 
-  1 package built:
-
-- calibre-web
+???? I dont understand what youre saying. Could you rephrase it?
