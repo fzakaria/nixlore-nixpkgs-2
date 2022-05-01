@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Heroic Games Launcher Cannot see other installed protons, nor use proton
-Date: Sun, 01 May 2022 16:34:26 +0000
-Message-ID: <171077.c1114279666@nixpkgs.nixlore.dev>
-In-Reply-To: <171077@nixpkgs.nixlore.dev>
-References: <171077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 0.11.2 -> 0.11.4
+Date: Sun, 01 May 2022 16:36:59 +0000
+Message-ID: <171127.c1114280072@nixpkgs.nixlore.dev>
+In-Reply-To: <171127@nixpkgs.nixlore.dev>
+References: <171127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171077#issuecomment-1114279666
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171127#issuecomment-1114280072
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately I don't know how can this be fixed on a packaging level. Have you checked if there are issues related on the Heroic repo? This might help in understanding what to fix, specially because I don't have on hand my gaming rig anymore.
+Mostly LGTM.  The PATH bits makes me think there was some utility or need for jdk vs jre, but I don't know.  If we aren't sure I'm okay either way.  I have only minimally used metals so I don't know it's functionality well enough to say-- it does look fairly comprehensive so seems plausible.
