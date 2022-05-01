@@ -1,95 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] snakemake: 6.15.5 -> 7.5.0
-Date: Sun, 01 May 2022 11:09:13 +0000
-Message-ID: <171121.patch.8b176291d7e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python310Packages.spacy-transformers: adjust inputs
+Date: Sun, 01 May 2022 11:09:14 +0000
+Message-ID: <171121.patch.fc5fdba43057@nixpkgs.nixlore.dev>
 In-Reply-To: <171121@nixpkgs.nixlore.dev>
 References: <171121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171121/commits/8b176291d7e33b49be8094588f5aa1206965b88b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171121/commits/fc5fdba4305744bae818a40d8bb0d9d0ecae7ad2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/misc/snakemake/default.nix        | 40 +++++++++++++------
- 1 file changed, 27 insertions(+), 13 deletions(-)
+ .../python-modules/spacy-transformers/default.nix  | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
-index f4a3da9711dd..0249752797c1 100644
---- a/pkgs/applications/science/misc/snakemake/default.nix
-+++ b/pkgs/applications/science/misc/snakemake/default.nix
-@@ -1,10 +1,21 @@
--{ lib, python3Packages, fetchFromGitHub }:
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
- 
--python3Packages.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "snakemake";
--  version = "6.15.5";
-+  version = "7.5.0";
+diff --git a/pkgs/development/python-modules/spacy-transformers/default.nix b/pkgs/development/python-modules/spacy-transformers/default.nix
+index 2a81a5bce083..afc3ffbd25ed 100644
+--- a/pkgs/development/python-modules/spacy-transformers/default.nix
++++ b/pkgs/development/python-modules/spacy-transformers/default.nix
+@@ -2,6 +2,7 @@
+ , callPackage
+ , fetchPypi
+ , buildPythonPackage
++, dataclasses
+ , pytorch
+ , pythonOlder
+ , spacy
+@@ -13,30 +14,31 @@
+ buildPythonPackage rec {
+   pname = "spacy-transformers";
+   version = "1.1.5";
 +  format = "setuptools";
  
--  propagatedBuildInputs = with python3Packages; [
-+  src = fetchFromGitHub {
-+    owner = "snakemake";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-KIKuV6DVHn3dDY/rJG1zNWM79tdDB6GGVH9/kYn6XaE=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-     appdirs
-     configargparse
-     connection-pool
-@@ -22,26 +33,21 @@ python3Packages.buildPythonApplication rec {
-     pyyaml
-     ratelimiter
-     requests
-+    retry
-     smart-open
-     stopit
-     tabulate
-     toposort
-     wrapt
-+    yte
-   ];
+   disabled = pythonOlder "3.6";
  
--  src = fetchFromGitHub {
--    owner = "snakemake";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-i8C7gPLzUzSxNH9xwpr+fUKI1SvpYFsFBlspS74LoWU=";
--  };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-nxbmnFyHptbe5M7rQi2ECGoBpxUuutdCtY20eHsGDPI=";
++    hash = "sha256-nxbmnFyHptbe5M7rQi2ECGoBpxUuutdCtY20eHsGDPI=";
+   };
+ 
+-  postPatch = ''
+-    sed -i 's/transformers>=3.4.0,<4.13.0/transformers/' setup.cfg
+-  '';
 -
-   # See
-   # https://github.com/snakemake/snakemake/blob/main/.github/workflows/main.yml#L99
-   # for the current basic test suite. Tibanna and Tes require extra
-   # setup.
- 
--  checkInputs = with python3Packages; [
-+  checkInputs = with python3.pkgs; [
-     pandas
-     pytestCheckHook
-     requests-mock
-@@ -53,7 +59,15 @@ python3Packages.buildPythonApplication rec {
-     "tests/test_linting.py"
+   propagatedBuildInputs = [
+     pytorch
+     spacy
+     spacy-alignments
+     srsly
+     transformers
++  ] ++ lib.optionals (pythonOlder "3.7") [
++    dataclasses
    ];
  
--  pythonImportsCheck = [ "snakemake" ];
-+  disabledTests = [
-+    # Tests require network access
-+    "test_github_issue1396"
-+    "test_github_issue1460"
-+  ];
-+
+   # Test fails due to missing arguments for trfs2arrays().
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "spacy_transformers" ];
 +  pythonImportsCheck = [
-+    "snakemake"
++    "spacy_transformers"
 +  ];
  
-   meta = with lib; {
-     homepage = "https://snakemake.github.io";
+   passthru.tests.annotation = callPackage ./annotation-test { };
+ 
