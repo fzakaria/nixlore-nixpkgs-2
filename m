@@ -1,10 +1,12 @@
-From: "mklca" <mklca@users.noreply.github.com>
+From: "Mikaela Allan" <me@mikaela.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxcrypt: prevent build failure on warnings
-Date: Sun, 01 May 2022 15:59:38 +0000
-Message-ID: <171151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxcrypt: prevent build failure on warnings
+Date: Sun, 01 May 2022 15:59:39 +0000
+Message-ID: <171151.patch.50aea6ef03bc@nixpkgs.nixlore.dev>
+In-Reply-To: <171151@nixpkgs.nixlore.dev>
+References: <171151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171151/commits/50aea6ef03bc8687444b54893837fe8a5c1071ea
 X-GitHub-Login: mklca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,30 +17,22 @@ compiler warnings as errors. While this can be useful for development
 and maintenance it's not ideal for packaging and distribution: newer
 versions of compilers may detect warnings that previous versions of the
 compilers failed to detect and cause this package to fail to build.
-
-###### Description of changes
-
-Pass `--disable-werror` via `configureFlags`.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - `libxcrypt` runs checks after build
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171151
-base-commit: cd3a3510dc34e9ec89257f6ea84671241922b8bc
+ pkgs/development/libraries/libxcrypt/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
+index 8bba9945abfe..782655ef5ee0 100644
+--- a/pkgs/development/libraries/libxcrypt/default.nix
++++ b/pkgs/development/libraries/libxcrypt/default.nix
+@@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
+     ./autogen.sh
+   '';
+ 
++  configureFlags = [
++    "--disable-werror"
++  ];
++
+   nativeBuildInputs = [ autoconf automake libtool pkg-config perl ];
+ 
+   doCheck = true;
