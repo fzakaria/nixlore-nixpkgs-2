@@ -1,41 +1,44 @@
-From: "mothsART" <mothsART@users.noreply.github.com>
+From: =?utf-8?q?Ferry_J=C3=A9r=C3=A9mie?= <ferryjeremie@free.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pouf: 0.4.1 -> 0.4.3
-Date: Sun, 01 May 2022 19:27:26 +0000
-Message-ID: <171161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pouf: 0.4.1 -> 0.4.3
+Date: Sun, 01 May 2022 19:27:27 +0000
+Message-ID: <171161.patch.996f6afd0879@nixpkgs.nixlore.dev>
+In-Reply-To: <171161@nixpkgs.nixlore.dev>
+References: <171161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171161/commits/996f6afd08796bdb6f72d2f782d6c8a3a1fb05ec
 X-GitHub-Login: mothsART
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Some bug fixes + autocompletion on fish/bash/zsh
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171161
-base-commit: ab2dbe2999330e6e03779227ccdaec288f92b46c
+ pkgs/tools/misc/pouf/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/pouf/default.nix b/pkgs/tools/misc/pouf/default.nix
+index 9a6520453938..06a1e37836de 100644
+--- a/pkgs/tools/misc/pouf/default.nix
++++ b/pkgs/tools/misc/pouf/default.nix
+@@ -6,16 +6,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pouf";
+-  version = "0.4.1";
++  version = "0.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "mothsart";
+     repo = pname;
+     rev = version;
+-    sha256 = "0q7kj6x61xci8piax6vg3bsm9di11li7pm84vj13iwahdydhs1hn";
++    sha256 = "1dgk2g13hz64vdx9sqkixl0321cnfnhrm7hxp68vwfcfx3gvfjv8";
+   };
+ 
+-  cargoSha256 = "128fgdp74lyv5k054cdjxzwmyb5cyy0jq0a9l4bsc34122mznnq7";
++  cargoSha256 = "0ipyc9l9kr7izh3dmvczq1i7al56yiaz20yaarz8bpsfcrmgwy3s";
++
++  postInstall = "make PREFIX=$out copy-data";
+ 
+   meta = with lib; {
+     description = "A cli program for produce fake datas.";
