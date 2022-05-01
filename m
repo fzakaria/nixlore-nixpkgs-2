@@ -1,15 +1,17 @@
-From: "lostnet" <lostnet@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] couchdb3: 3.2.1 -> 3.2.2
-Date: Sun, 01 May 2022 14:04:01 +0000
-Message-ID: <169810.closed.1651413841@nixpkgs.nixlore.dev>
-In-Reply-To: <169810@nixpkgs.nixlore.dev>
-References: <169810@nixpkgs.nixlore.dev>
+Subject: Re: intel-graphics-compiler is not being fetched from the cache and the compilation fails
+Date: Sun, 01 May 2022 14:44:36 +0000
+Message-ID: <169729.c1114255838@nixpkgs.nixlore.dev>
+In-Reply-To: <169729@nixpkgs.nixlore.dev>
+References: <169729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169810
-X-GitHub-Login: lostnet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169729#issuecomment-1114255838
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Upgrading `intel-graphics-compiler` and therefore `intel-compute-runtime`, `spirv-llvm-translator`, `spirv-tools`, `spirv-headers`, `opencl-lang` and `glslang` seems to do the trick for me https://github.com/calbrecht/f4s-fixups/blob/main/flake.nix#L22-L179
+
+BUT, i don't really have a clue what i'm doing...
