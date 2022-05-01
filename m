@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.pytrafikverket: 0.1.6.2 -> 0.2.0.1
-Date: Sun, 01 May 2022 02:43:18 +0000
-Message-ID: <171084.patch.89bf44810644@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.pytrafikverket: disable on older Python releases
+Date: Sun, 01 May 2022 02:43:19 +0000
+Message-ID: <171084.patch.3ffb4a77a510@nixpkgs.nixlore.dev>
 In-Reply-To: <171084@nixpkgs.nixlore.dev>
 References: <171084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171084/commits/89bf448106442102b03d9329be647e97424eda29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171084/commits/3ffb4a77a51043d5644cbfca80a98e168776ad1f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytrafikverket/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pytrafikverket/default.nix         | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pytrafikverket/default.nix b/pkgs/development/python-modules/pytrafikverket/default.nix
-index 0a65a960fb79..cb42d08c7592 100644
+index cb42d08c7592..379b36635d2d 100644
 --- a/pkgs/development/python-modules/pytrafikverket/default.nix
 +++ b/pkgs/development/python-modules/pytrafikverket/default.nix
-@@ -8,11 +8,11 @@
+@@ -4,15 +4,19 @@
+ , aiohttp
+ , async-timeout
+ , lxml
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "pytrafikverket";
--  version = "0.1.6.2";
-+  version = "0.2.0.1";
+   version = "0.2.0.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0hrjsw53ixgmhsiszdrzzh0wma705nrhq8npzacsyaf43r29zvqy";
-+    sha256 = "sha256-RsB8b96aCIBM3aABOuuexB5fIo7H1Kq/XsGvV8b7/sA=";
+-    sha256 = "sha256-RsB8b96aCIBM3aABOuuexB5fIo7H1Kq/XsGvV8b7/sA=";
++    hash = "sha256-RsB8b96aCIBM3aABOuuexB5fIo7H1Kq/XsGvV8b7/sA=";
    };
  
    propagatedBuildInputs = [
+@@ -23,7 +27,10 @@ buildPythonPackage rec {
+ 
+   # Project has no tests
+   doCheck = false;
+-  pythonImportsCheck = [ "pytrafikverket" ];
++
++  pythonImportsCheck = [
++    "pytrafikverket"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library to manage Etekcity Devices and Levoit Air Purifier";
