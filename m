@@ -1,22 +1,17 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: add templates to dolphin "create new" menu
-Date: Sun, 01 May 2022 13:10:32 +0000
-Message-ID: <170809.rc862473494@nixpkgs.nixlore.dev>
-In-Reply-To: <170809.rc862438676@nixpkgs.nixlore.dev>
-References: <170809@nixpkgs.nixlore.dev> <170809.rc862438676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: 0.3.3 -> 0.3.4
+Date: Sun, 01 May 2022 13:25:42 +0000
+Message-ID: <171025.r958590301@nixpkgs.nixlore.dev>
+In-Reply-To: <171025@nixpkgs.nixlore.dev>
+References: <171025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170809#discussion_r862473494
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171025#pullrequestreview-958590301
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27629,6 +27629,7 @@ with pkgs;
->          kdeIntegration = true;
->          variant = "fresh";
->        });
-> +    dolphinTemplates = true;
+Approved.
 
-???? I dont understand what youre saying. Could you rephrase it?
+Reviewed-by: risicle <risicle@users.noreply.github.com>
