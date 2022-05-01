@@ -1,15 +1,15 @@
-From: "ilpianista" <ilpianista@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.molecule{,-docker}: init
-Date: Fri, 29 Apr 2022 08:37:49 +0000
-Message-ID: <156612.c1113035552@nixpkgs.nixlore.dev>
-In-Reply-To: <156612@nixpkgs.nixlore.dev>
-References: <156612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] colima: backport from unstable
+Date: Sun, 01 May 2022 01:29:20 +0000
+Message-ID: <156768.merged.1651368560@nixpkgs.nixlore.dev>
+In-Reply-To: <156768@nixpkgs.nixlore.dev>
+References: <156768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156612#issuecomment-1113035552
-X-GitHub-Login: ilpianista
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156768
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.molecule python3Packages.molecule-docker
+Merged into release-21.11 as e41bd3eeadc4cab64f5de69f0c099058fa7d4127.
