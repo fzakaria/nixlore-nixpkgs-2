@@ -1,19 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add Tesseract 5 & update Tessdata to 4.1.0
-Date: Sun, 01 May 2022 15:52:36 +0000
-Message-ID: <170653.rc862491880@nixpkgs.nixlore.dev>
-In-Reply-To: <170653@nixpkgs.nixlore.dev>
-References: <170653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
+Date: Sun, 01 May 2022 16:08:26 +0000
+Message-ID: <170953.rc862493526@nixpkgs.nixlore.dev>
+In-Reply-To: <170953.r958606755@nixpkgs.nixlore.dev>
+References: <170953@nixpkgs.nixlore.dev> <170953.r958606755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170653#discussion_r862491880
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r862493526
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/tesseract5.diff b/tesseract5.diff
-> @@ -0,0 +1,359 @@
-> +diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
+> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+> @@ -83,6 +83,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - [ArchiSteamFarm](https://github.com/JustArchiNET/ArchiSteamFarm), a C# application with primary purpose of idling Steam cards from multiple accounts simultaneously. Available as [services.archisteamfarm](options.html#opt-services.archisteamfarm.enable).
+>  
+> +- [photoprism](https://photoprism.app), a self-hosted server-based application for browsing, organizing, and sharing your personal photo collection. Available as [services.photoprism](options.html#opt-services.photoprism.enable).
 
-This probably was not supposed to be committed?
+```suggestion
+- [PhotoPrism](https://photoprism.app), a self-hosted server-based application for browsing, organizing, and sharing your personal photo collection. Available as [services.photoprism](options.html#opt-services.photoprism.enable).
+```
