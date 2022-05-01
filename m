@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: use gcc11 for riscv
-Date: Sun, 01 May 2022 04:22:49 +0000
-Message-ID: <170991.rc862421120@nixpkgs.nixlore.dev>
-In-Reply-To: <170991.patch.5b13c1e65713@nixpkgs.nixlore.dev>
-References: <170991@nixpkgs.nixlore.dev> <170991.patch.5b13c1e65713@nixpkgs.nixlore.dev>
+Date: Sun, 01 May 2022 04:29:34 +0000
+Message-ID: <170991.rc862421502@nixpkgs.nixlore.dev>
+In-Reply-To: <170991.rc862421120@nixpkgs.nixlore.dev>
+References: <170991@nixpkgs.nixlore.dev> <170991.rc862421120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170991#discussion_r862421120
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170991#discussion_r862421502
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >          else if stdenv.targetPlatform.isAarch64 then 9
 >          else 10;
 
-It reads `else 10`, I believe, the same line is in staging.
+I think what is meant is that most target platforms are already using 11, with this change.
