@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyshp: 2.2.0 -> 2.3.0
-Date: Sun, 01 May 2022 08:30:12 +0000
-Message-ID: <171105.patch.d048af160c24@nixpkgs.nixlore.dev>
-In-Reply-To: <171105@nixpkgs.nixlore.dev>
-References: <171105@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/21] staging-next-21.11: iteration 12 - 2022-05-01
+Date: Sun, 01 May 2022 08:37:13 +0000
+Message-ID: <171106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171105/commits/d048af160c24ba2f07162a6fd254d10db064435f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171106
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyshp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- documentation: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch
+- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-21.11
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-21.11/unstable#tabs-constituents
+- previous staging-next-21.11 PR: https://github.com/NixOS/nixpkgs/pull/170284
 
-diff --git a/pkgs/development/python-modules/pyshp/default.nix b/pkgs/development/python-modules/pyshp/default.nix
-index fab58a72251f..122d90ccf1ea 100644
---- a/pkgs/development/python-modules/pyshp/default.nix
-+++ b/pkgs/development/python-modules/pyshp/default.nix
-@@ -2,12 +2,12 @@
- , setuptools }:
- 
- buildPythonPackage rec {
--  version = "2.2.0";
-+  version = "2.3.0";
-   pname = "pyshp";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Dtogm9YvM0VwHE9nmbY4wRTOtn/uKClc3bThyvBT6UQ=";
-+    sha256 = "sha256-glBk6kA6zxNehGz4sJJEmUMOa+HNN6DzS+cTCQZhfTw=";
-   };
- 
-   buildInputs = [ setuptools ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171106
+base-commit: fd43ce017d4c95f47166d28664a004f57458a0b1
