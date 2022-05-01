@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdrPlugins.fritzbox: 1.5.3 -> 1.5.4
-Date: Sun, 01 May 2022 15:41:54 +0000
-Message-ID: <169931.c1114268296@nixpkgs.nixlore.dev>
-In-Reply-To: <169931@nixpkgs.nixlore.dev>
-References: <169931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/vmware-host: init at 16.2.3
+Date: Sun, 01 May 2022 17:57:02 +0000
+Message-ID: <169966.rc862503994@nixpkgs.nixlore.dev>
+In-Reply-To: <169966.rc862090470@nixpkgs.nixlore.dev>
+References: <169966@nixpkgs.nixlore.dev> <169966.rc862090470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169931#issuecomment-1114268296
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169966#discussion_r862503994
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/virtualisation/vmware-host.nix b/nixos/modules/virtualisation/vmware-host.nix
+> @@ -0,0 +1,182 @@
+> [...]
+> +  options = {
+> +    virtualisation.vmware.host = {
+> +      enable = mkEnableOption "Enable VMWare host virtualisation";
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.vmware-workstation;
+> +        defaultText = literalExpression "pkgs.vmware-workstation";
+> +        description = ''VMWare host virtualisation package to use
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/838
+yeah I know, just a suggestion ofc.
