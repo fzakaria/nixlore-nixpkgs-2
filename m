@@ -1,84 +1,21 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: enable tests
-Date: Sat, 30 Apr 2022 23:45:45 +0000
-Message-ID: <170828.c1114073336@nixpkgs.nixlore.dev>
-In-Reply-To: <170828@nixpkgs.nixlore.dev>
-References: <170828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gcc: if isPower64, add --with-long-double-64 --without-long-double-128
+Date: Sun, 01 May 2022 00:01:28 +0000
+Message-ID: <170857.c1114075042@nixpkgs.nixlore.dev>
+In-Reply-To: <170857@nixpkgs.nixlore.dev>
+References: <170857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170828#issuecomment-1114073336
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170857#issuecomment-1114075042
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the following output for the failing test:
+> I'm not aware of such efforts.
 
-```
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1450
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1450
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1450
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1450
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1450
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1450
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1450
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1450
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1450
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1450
-RUN: failed to start the DICT server
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1451
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1451
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1451
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1451
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1451
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1451
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1451
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1451
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1451
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1451
-RUN: failed to start the SMB server
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1452
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1452
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1452
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1452
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1452
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1452
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1452
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1452
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1452
-env: python3: No such file or directory
-== Contents of files in the log/ dir after test 1452
-RUN: failed to start the TELNET server
-test 1453... exit FAILED
-```
+I might look into writing a PR for it.
 
-It's complaining about a few things I could try to fix such as a missing `python3` command and being unable to start the `TELNET server`.
+> I wouldn't expect issues from some parts being built by a bit older compiler. 
+
+It's only a problem when there is an ABI change without a new multiarch tuple.  In theory that should never happen.  But this whole IBM long double mess appears to be a possible counterexample.
