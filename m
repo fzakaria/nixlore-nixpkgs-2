@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lxqt: enable libinput
-Date: Sun, 01 May 2022 14:31:51 +0000
-Message-ID: <170508.merged.1651415511@nixpkgs.nixlore.dev>
-In-Reply-To: <170508@nixpkgs.nixlore.dev>
-References: <170508@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.uuuu:_0.2.0_=E2=86=92_0.3.0?=
+Date: Sun, 01 May 2022 15:17:27 +0000
+Message-ID: <170439.c1114263815@nixpkgs.nixlore.dev>
+In-Reply-To: <170439@nixpkgs.nixlore.dev>
+References: <170439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170508
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170439#issuecomment-1114263815
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60a652400b9651d6f527dbc6b95c1eee66c3682d.
+@GrahamcOfBorg build ocamlPackages.uuuu
