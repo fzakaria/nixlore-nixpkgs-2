@@ -1,38 +1,145 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/28] haskellPackages: update stackage and hackage
-Date: Sun, 01 May 2022 07:23:13 +0000
-Message-ID: <171099@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/28] haskellPackages: xhtml is not bundled if haddock is disabled
+Date: Sun, 01 May 2022 07:23:14 +0000
+Message-ID: <171099.patch.813f8b5efbc8@nixpkgs.nixlore.dev>
+In-Reply-To: <171099@nixpkgs.nixlore.dev>
+References: <171099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171099/commits/813f8b5efbc827bf39416120b8a651cc1a2df8c5
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
+The xhtml library is only built as part of the GHC build process if GHC
+is disabled. This means that no GHC cross compiler has xhtml bundled,
+since haddock can't be built if GHC is a cross compiler (see relevant
+notes in the GHC nix expressions). This means that all packages
+depending on xhtml would currently fail to build when cross-compiled, as
+haskellPackages would assume it'd be provided by GHC. This is fixed by
+this commit.
 
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
+pkgsStatic hits this case, so we test compilation of xhtml for these
+package sets which will remind us to update the attribute name whenever
+its version changes.
 ---
+ pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 4 +++-
+ pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix  | 4 +++-
+ pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix  | 4 +++-
+ pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix  | 4 +++-
+ pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix  | 4 +++-
+ pkgs/development/haskell-modules/configuration-ghc-head.nix   | 4 +++-
+ pkgs/top-level/release-haskell.nix                            | 2 ++
+ 7 files changed, 20 insertions(+), 6 deletions(-)
 
-This is the follow-up to #169513. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/171099
-base-commit: 2c501af79199ed80e4c853aa2837381a8618cb95
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index c8e7c8179e6d..48972849cf6a 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -43,7 +43,9 @@ self: super: {
+   time = null;
+   transformers = null;
+   unix = null;
+-  xhtml = null;
++  # GHC only bundles the xhtml library if haddock is enabled, check if this is
++  # still the case when updating: https://gitlab.haskell.org/ghc/ghc/-/blob/0198841877f6f04269d6050892b98b5c3807ce4c/ghc.mk#L463
++  xhtml = if self.ghc.hasHaddock or true then null else self.xhtml_3000_2_2_1;
+ 
+   # cabal-install needs more recent versions of Cabal and base16-bytestring.
+   cabal-install = super.cabal-install.overrideScope (self: super: {
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+index 5eaa1ae413d4..11c3677913ea 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+@@ -42,7 +42,9 @@ self: super: {
+   time = null;
+   transformers = null;
+   unix = null;
+-  xhtml = null;
++  # GHC only bundles the xhtml library if haddock is enabled, check if this is
++  # still the case when updating: https://gitlab.haskell.org/ghc/ghc/-/blob/0198841877f6f04269d6050892b98b5c3807ce4c/ghc.mk#L463
++  xhtml = if self.ghc.hasHaddock or true then null else self.xhtml_3000_2_2_1;
+ 
+   # Needs Cabal 3.0.x.
+   cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_3_2_1_0; });
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+index 98eaab707317..d7b049b205b6 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+@@ -42,7 +42,9 @@ self: super: {
+   time = null;
+   transformers = null;
+   unix = null;
+-  xhtml = null;
++  # GHC only bundles the xhtml library if haddock is enabled, check if this is
++  # still the case when updating: https://gitlab.haskell.org/ghc/ghc/-/blob/0198841877f6f04269d6050892b98b5c3807ce4c/ghc.mk#L463
++  xhtml = if self.ghc.hasHaddock or true then null else self.xhtml_3000_2_2_1;
+ 
+   # GHC 8.8.x can build haddock version 2.23.*
+   haddock = self.haddock_2_23_1;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+index 855afa28101d..db38ebd8b708 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+@@ -44,7 +44,9 @@ self: super: {
+   time = null;
+   transformers = null;
+   unix = null;
+-  xhtml = null;
++  # GHC only bundles the xhtml library if haddock is enabled, check if this is
++  # still the case when updating: https://gitlab.haskell.org/ghc/ghc/-/blob/0198841877f6f04269d6050892b98b5c3807ce4c/ghc.mk#L463
++  xhtml = if self.ghc.hasHaddock or true then null else self.xhtml_3000_2_2_1;
+ 
+   # cabal-install needs more recent versions of Cabal and base16-bytestring.
+   cabal-install = (doJailbreak super.cabal-install).overrideScope (self: super: {
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index 249816cc49c4..00c1698b6a0c 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -44,7 +44,9 @@ self: super: {
+   time = null;
+   transformers = null;
+   unix = null;
+-  xhtml = null;
++  # GHC only bundles the xhtml library if haddock is enabled, check if this is
++  # still the case when updating: https://gitlab.haskell.org/ghc/ghc/-/blob/0198841877f6f04269d6050892b98b5c3807ce4c/ghc.mk#L463
++  xhtml = if self.ghc.hasHaddock or true then null else self.xhtml_3000_2_2_1;
+ 
+   # Tests fail because of typechecking changes
+   conduit = dontCheck super.conduit;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-head.nix b/pkgs/development/haskell-modules/configuration-ghc-head.nix
+index bc65e209911e..ad3aea047ae3 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-head.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-head.nix
+@@ -52,7 +52,9 @@ self: super: {
+   time = null;
+   transformers = null;
+   unix = null;
+-  xhtml = null;
++  # GHC only bundles the xhtml library if haddock is enabled, check if this is
++  # still the case when updating: https://gitlab.haskell.org/ghc/ghc/-/blob/0198841877f6f04269d6050892b98b5c3807ce4c/ghc.mk#L463
++  xhtml = if self.ghc.hasHaddock or true then null else self.xhtml_3000_2_2_1;
+ 
+   # https://github.com/tibbe/unordered-containers/issues/214
+   unordered-containers = dontCheck super.unordered-containers;
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 88b53f6b636a..a1e72c90bea4 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -317,6 +317,7 @@ let
+                 random
+                 QuickCheck
+                 cabal2nix
++                xhtml # isn't bundled for cross
+               ;
+             };
+ 
+@@ -327,6 +328,7 @@ let
+                 random
+                 QuickCheck
+                 cabal2nix
++                xhtml # isn't bundled for cross
+               ;
+             };
+           };
