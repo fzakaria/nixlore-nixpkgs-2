@@ -1,17 +1,25 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
-Date: Sun, 01 May 2022 19:43:40 +0000
-Message-ID: <170953.c1114319147@nixpkgs.nixlore.dev>
-In-Reply-To: <170953@nixpkgs.nixlore.dev>
-References: <170953@nixpkgs.nixlore.dev>
+Date: Sun, 01 May 2022 19:45:08 +0000
+Message-ID: <170953.rc862514043@nixpkgs.nixlore.dev>
+In-Reply-To: <170953.r958624013@nixpkgs.nixlore.dev>
+References: <170953@nixpkgs.nixlore.dev> <170953.r958624013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#issuecomment-1114319147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#discussion_r862514043
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I somehow make the script get the version from the .nix file, or is a `version` bash variable on the script itself enough?
+> diff --git a/pkgs/servers/photoprism/generate-dependencies.sh b/pkgs/servers/photoprism/generate-dependencies.sh
+> @@ -0,0 +1,14 @@
+> +#!/usr/bin/env nix-shell
+> +#! nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/tarball/21.11 -i bash -p nodePackages.node2nix curl
+> +
+> +version="220302-0059f429"
+> +base_url="https://raw.githubusercontent.com/photoprism/photoprism/${version}/frontend"
+> +
+> +curl "${base_url}/package.json" > package.json
 
-It should either get the newest version from GitHub or use `$1`.
+We don't need this, do we?
