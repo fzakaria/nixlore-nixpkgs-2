@@ -1,38 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lisgd: 0.3.3 -> 0.3.4
-Date: Sun, 01 May 2022 04:38:20 +0000
-Message-ID: <171092.patch.f8e7a4fa613a@nixpkgs.nixlore.dev>
-In-Reply-To: <171092@nixpkgs.nixlore.dev>
-References: <171092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.49.0 -> 0.50.0
+Date: Sun, 01 May 2022 04:39:19 +0000
+Message-ID: <171085.c1114130692@nixpkgs.nixlore.dev>
+In-Reply-To: <171085@nixpkgs.nixlore.dev>
+References: <171085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171092/commits/f8e7a4fa613a0b74ce1848ea2de7a28229f3f49e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171085#issuecomment-1114130692
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/lisgd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 171085` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/inputmethods/lisgd/default.nix b/pkgs/tools/inputmethods/lisgd/default.nix
-index 3592f2373b26..c525772d5d0c 100644
---- a/pkgs/tools/inputmethods/lisgd/default.nix
-+++ b/pkgs/tools/inputmethods/lisgd/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lisgd";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchFromSourcehut {
-     owner = "~mil";
-     repo = "lisgd";
-     rev = version;
--    sha256 = "sha256-zcDxR2fKsjuX+vxjhr5UcqEsiNM+zWd2SBaA6Xly3AI=";
-+    hash = "sha256-ZzPdIwN4/G5Te51gJpbNcHVkG4Rplcaa8yHDJr58oyk=";
-   };
- 
-   inherit patches;
+  2 packages built:
+
+- pony-corral
+- ponyc
