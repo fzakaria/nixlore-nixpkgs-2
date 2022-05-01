@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: enable split-object compilation for static build
-Date: Wed, 27 Apr 2022 19:24:05 +0000
-Message-ID: <109652.c1111393197@nixpkgs.nixlore.dev>
-In-Reply-To: <109652@nixpkgs.nixlore.dev>
-References: <109652@nixpkgs.nixlore.dev>
+Subject: Re: AppImage-run segfaults on LittleWeeb (problem with electron-based appimages?)
+Date: Sun, 01 May 2022 14:24:16 +0000
+Message-ID: <109576.c1114252234@nixpkgs.nixlore.dev>
+In-Reply-To: <109576@nixpkgs.nixlore.dev>
+References: <109576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109652#issuecomment-1111393197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109576#issuecomment-1114252234
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
