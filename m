@@ -1,32 +1,30 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] nixos/installer/cd-dvd/system-tarball-pc: remove deprecrated grub config
-Date: Sun, 01 May 2022 15:25:33 +0000
-Message-ID: <171149.patch.5277339c2360@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] nixos/installer/cd-dvd/system-tarball-sheevaplug: remove deprecrated grub config
+Date: Sun, 01 May 2022 15:25:34 +0000
+Message-ID: <171149.patch.f070ddd0802b@nixpkgs.nixlore.dev>
 In-Reply-To: <171149@nixpkgs.nixlore.dev>
 References: <171149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171149/commits/5277339c2360d8b15d841070ec9671083141a562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171149/commits/f070ddd0802b3930f5c883c3bb72ca8c09fc58d2
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/cd-dvd/system-tarball-pc.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ nixos/modules/installer/cd-dvd/system-tarball-sheevaplug.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/installer/cd-dvd/system-tarball-pc.nix b/nixos/modules/installer/cd-dvd/system-tarball-pc.nix
-index 674fb6c8a33c..02f2c2ea416a 100644
---- a/nixos/modules/installer/cd-dvd/system-tarball-pc.nix
-+++ b/nixos/modules/installer/cd-dvd/system-tarball-pc.nix
-@@ -117,9 +117,6 @@ in
-     kernelPackages = pkgs.linuxKernel.packages.linux_3_4;
-   };
+diff --git a/nixos/modules/installer/cd-dvd/system-tarball-sheevaplug.nix b/nixos/modules/installer/cd-dvd/system-tarball-sheevaplug.nix
+index 329bd329dc15..30fb8770287b 100644
+--- a/nixos/modules/installer/cd-dvd/system-tarball-sheevaplug.nix
++++ b/nixos/modules/installer/cd-dvd/system-tarball-sheevaplug.nix
+@@ -80,7 +80,6 @@ in
+       pkgs.joe
+     ];
  
--  # No grub for the tarball.
 -  boot.loader.grub.enable = false;
--
-   /* fake entry, just to have a happy stage-1. Users
-      may boot without having stage-1 though */
-   fileSystems.fake =
+   boot.loader.generationsDir.enable = false;
+   system.boot.loader.kernelFile = "uImage";
+ 
