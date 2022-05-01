@@ -1,43 +1,130 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "Justinas Stankevicius" <justinas@justinas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] teleport: 8.1.3 -> 9.1.2, add rdpclient
-Date: Sun, 01 May 2022 20:43:56 +0000
-Message-ID: <171165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teleport: 8.1.3 -> 9.1.2
+Date: Sun, 01 May 2022 20:43:57 +0000
+Message-ID: <171165.patch.25cf5ebcd09b@nixpkgs.nixlore.dev>
+In-Reply-To: <171165@nixpkgs.nixlore.dev>
+References: <171165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171165/commits/25cf5ebcd09b155219b11fccff44bd34a61dfb77
 X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Two separate commits to make review easier. I can squash if necessary to comply with contribution guidelines.
-
-Module tests pass. I do not currently have real-world Teleport clusters to test on. `aarch64-darwin` build seems to have hung for some reason. AFAIK `aarch64-darwin` is not supported by the upstream just yet, though the Intel version should work fine through Rosetta.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171165
-base-commit: 888c0bd1f1eb09200b9d4b900de5ff11ad9faef9
+ .../from_md/release-notes/rl-2205.section.xml | 10 +++++++
+ .../manual/release-notes/rl-2205.section.md   |  2 ++
+ pkgs/servers/teleport/default.nix             | 30 +++++++++----------
+ 3 files changed, 26 insertions(+), 16 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index ab0edcebc679..737cd8677296 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -1165,6 +1165,16 @@
+           migration guide</link> for more details.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>teleport</literal> has been upgraded to major version
++          9. Please see upstream
++          <link xlink:href="https://goteleport.com/docs/setup/operations/upgrading/">upgrade
++          instructions</link> and
++          <link xlink:href="https://goteleport.com/docs/changelog/#900">release
++          notes</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           For <literal>pkgs.python3.pkgs.ipython</literal>, its direct
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index af65ae461312..90d3393647c0 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -488,6 +488,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - The `autorestic` package has been upgraded from 1.3.0 to 1.5.0 which introduces breaking changes in config file, check [their migration guide](https://autorestic.vercel.app/migration/1.4_1.5) for more details.
+ 
++- `teleport` has been upgraded to major version 9. Please see upstream [upgrade instructions](https://goteleport.com/docs/setup/operations/upgrading/) and [release notes](https://goteleport.com/docs/changelog/#900).
++
+ - For `pkgs.python3.pkgs.ipython`, its direct dependency `pkgs.python3.pkgs.matplotlib-inline`
+   (which is really an adapter to integrate matplotlib in ipython if it is installed) does
+   not depend on `pkgs.python3.pkgs.matplotlib` anymore.
+diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
+index 9f1348fff19f..d343da7c32ea 100644
+--- a/pkgs/servers/teleport/default.nix
++++ b/pkgs/servers/teleport/default.nix
+@@ -16,17 +16,16 @@ let
+     owner = "gravitational";
+     repo = "teleport";
+     rev = "v${version}";
+-    sha256 = "sha256-ir2NMNIjSpv7l6dVNHczARg6b+doFofinsJy1smEC7o=";
++    sha256 = "sha256-KQfdeMuZ9LJHhEJLMl58Yb0+gxgDT7VcVnK1JxjVZaI=";
+   };
+-  version = "8.1.3";
++  version = "9.1.2";
+ 
+   roleTester = rustPlatform.buildRustPackage {
+     name = "teleport-roletester";
+-    inherit version;
++    inherit version src;
+ 
+-    src = "${src}/lib/datalog";
+-    cargoSha256 = "sha256-cpW7kel02t/fB2CvDvVqWlzgS3Vg2qLnemF/bW2Ii1A=";
+-    sourceRoot = "datalog/roletester";
++    cargoSha256 = "sha256-gCm4ETbXy6tGJQVSzUkoAWUmKD3poYgkw133LtziASI=";
++    buildAndTestSubdir = "lib/datalog/roletester";
+ 
+     PROTOC = "${protobuf}/bin/protoc";
+     PROTOC_INCLUDE = "${protobuf}/include";
+@@ -39,17 +38,17 @@ let
+   webassets = fetchFromGitHub {
+     owner = "gravitational";
+     repo = "webassets";
+-    rev = "ea3c67c941c56cfb6c228612e88100df09fb6f9c";
+-    sha256 = "sha256-oKvDXkxA73IJOi+ciBFVLkYcmeRUsTC+3rcYf64vDoY=";
++    rev = "67e608db77300d8a6cb17709be67f12c1d3271c3";
++    sha256 = "sha256-o4qjXGaNi5XDSUQrUuU+G77EdRnvJ1WUPWrryZU1CUE=";
+   };
+ in
+ buildGoModule rec {
+   pname = "teleport";
+ 
+   inherit src version;
+-  vendorSha256 = null;
++  vendorSha256 = "sha256-UMgWM7KHag99JR4i4mwVHa6yd9aHQ6Dy+pmUijNL4Ew=";
+ 
+-  subPackages = [ "tool/tctl" "tool/teleport" "tool/tsh" ];
++  subPackages = [ "tool/tbot" "tool/tctl" "tool/teleport" "tool/tsh" ];
+   tags = [ "webassets_embed" ] ++
+     lib.optional withRoleTester "roletester";
+ 
+@@ -73,14 +72,12 @@ buildGoModule rec {
+     make lib/web/build/webassets
+ 
+     ${lib.optionalString withRoleTester
+-      "cp -r ${roleTester}/target lib/datalog/roletester/."}
++      "cp -r ${roleTester}/target ."}
+   '';
+ 
+-  doCheck = !stdenv.isDarwin;
+-
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
++  # Multiple tests fail in the build sandbox
++  # due to trying to spawn nixbld's shell (/noshell), etc.
++  doCheck = false;
+ 
+   postInstall = ''
+     install -Dm755 -t $client/bin $out/bin/tsh
+@@ -93,6 +90,7 @@ buildGoModule rec {
+   installCheckPhase = ''
+     $out/bin/tsh version | grep ${version} > /dev/null
+     $client/bin/tsh version | grep ${version} > /dev/null
++    $out/bin/tbot version | grep ${version} > /dev/null
+     $out/bin/tctl version | grep ${version} > /dev/null
+     $out/bin/teleport version | grep ${version} > /dev/null
+   '';
