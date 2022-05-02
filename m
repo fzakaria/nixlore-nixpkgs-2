@@ -1,16 +1,15 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "deinferno" <deinferno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intel-graphics-compiler is not being fetched from the cache and the compilation fails
-Date: Sun, 01 May 2022 21:30:29 +0000
-Message-ID: <169729.c1114341459@nixpkgs.nixlore.dev>
-In-Reply-To: <169729@nixpkgs.nixlore.dev>
-References: <169729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/vmware-host: init at 16.2.3
+Date: Mon, 02 May 2022 01:41:11 +0000
+Message-ID: <169966.c1114419688@nixpkgs.nixlore.dev>
+In-Reply-To: <169966@nixpkgs.nixlore.dev>
+References: <169966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169729#issuecomment-1114341459
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169966#issuecomment-1114419688
+X-GitHub-Login: deinferno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, just tried to run `clinfo` in my previous NixOS generation. It gave some output and did not segfault. 
-So my current approach is compiling but seems to not work correctly.
+All 3 empty lines in installer script are converted to 1 line
