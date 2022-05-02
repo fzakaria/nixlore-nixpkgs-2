@@ -1,79 +1,47 @@
-From: "MikePlayle" <MikePlayle@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: Don't look for plugins in the store path
-Date: Mon, 02 May 2022 10:49:40 +0000
-Message-ID: <171126.c1114718265@nixpkgs.nixlore.dev>
-In-Reply-To: <171126@nixpkgs.nixlore.dev>
-References: <171126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/flakes: move eachSystem from flake-utils
+Date: Mon, 02 May 2022 10:56:14 +0000
+Message-ID: <171235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171126#issuecomment-1114718265
-X-GitHub-Login: MikePlayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171235
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. Here's a Nix expression that demonstrates the problem.
-```
-{ pkgs ? import <nixpkgs> {} }:
+###### Description of changes
+moved https://github.com/numtide/flake-utils/blob/a4b154ebbdc88c8498a5c7b01589addc9e9cb678/default.nix#L75 to nixpkgs
 
-with pkgs;
+https://github.com/numtide/flake-utils/issues/62
+supersedes https://github.com/NixOS/nixpkgs/pull/123117
 
-let
-  rabbitmq-delimiter-exchange = stdenv.mkDerivation rec {
-    version = "v3.8.x";
-    pname = "rabbitmq_delimiter_exchange";
+see @lilyball comment https://github.com/NixOS/nixpkgs/pull/123117#issuecomment-1015778014
 
-    src = fetchFromGitHub {
-      owner = "whitfin";
-      repo = "rabbitmq-delimiter-exchange";
-      rev = "${version}";
-      sha256 = "SNuuZ5HH7+rlmMX0DDI1gdgdl1t0R1Y9EDJUx5R7IUQ=";
-    };
+intentionally not added to `lib` to keep it only available at `lib.flakes.eachSystem`
 
-    buildInputs = [ erlang elixir (beam.packagesWith erlang).hex git curl python rsync zip which ];
+###### Things done
 
-    buildPhase = ''
-      export HOME=`pwd`
-      export GIT_SSL_CAINFO="${cacert}/etc/ssl/certs/ca-bundle.crt"
-      export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
-      make dist
-    '';
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-    installPhase = ''
-      mkdir -p $out/plugins
-      cp -r plugins/rabbitmq_delimiter_exchange* $out/plugins/
-    '';
-  };
-
-in
-dockerTools.buildLayeredImage {
-  name = "rabbitmq-container";
-  tag = "latest";
-  contents = [
-    tini
-    bashInteractive
-    coreutils
-    rabbitmq-server
-    rabbitmq-delimiter-exchange
-  ];
-  config = {
-    Entrypoint = [
-      "/bin/tini" "--"
-      "/bin/bash"
-    ];
-  };
-}
-```
-Build this and start the resulting Docker container. Run `rabbitmq-plugins list` and note that the `rabbitmq-delimiter-exchange` plugin is not shown in the output.
-
-One way to fix it and make the plugin visible is to run
-
-`cp -r /plugins/rabbitmq_delimiter_exchange-0.0.0/ /nix/store/y8ihxmnnjbmh3w268gjdgjzz9hw8bwfj-rabbitmq-server-3.9.14/plugins/`
-
-This is very naughty because it modifies the contents of the Nix store!
-
-Another way to make the plugin visible is to run
-
-`export RABBITMQ_PLUGINS_DIR=/plugins`
-
-How should I package the `rabbitmq-delimiter-exchange` plugin? I don't see how to do this without changing the server's plugin search path. I could fix this by setting the `RABBITMQ_PLUGINS_DIR` environment variable externally, but this feels like it shouldn't be necessary. Surely it should be possible to install an out-of-tree plugin from its own package without having to do this?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171235
+base-commit: a585b1c70900a1ecf0a782eb0f6f09d405e5e6e3
