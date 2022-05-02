@@ -1,41 +1,102 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "milahu" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gstreamermm: 1.10.0 -> unstable-2022-05-03
-Date: Mon, 02 May 2022 15:32:38 +0000
-Message-ID: <171274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gstreamermm: 1.10.0 -> unstable-2022-05-03
+Date: Mon, 02 May 2022 15:32:39 +0000
+Message-ID: <171274.patch.c9cb28e97cfe@nixpkgs.nixlore.dev>
+In-Reply-To: <171274@nixpkgs.nixlore.dev>
+References: <171274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171274/commits/c9cb28e97cfe0320459f0364c6f3484cb69a7abb
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-fix #170186
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171274
-base-commit: 25eb166cf5d89572731f5840ffbdba3e2328c410
+ .../gstreamer/gstreamermm/default.nix         | 58 +++++++++++++++----
+ 1 file changed, 47 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/gstreamer/gstreamermm/default.nix b/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
+index 76adcc1fae33..2af4727e5b1f 100644
+--- a/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
++++ b/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
+@@ -1,26 +1,63 @@
+-{ lib, stdenv, fetchurl, pkg-config, file, glibmm, gst_all_1, gnome }:
++{ lib
++, stdenv
++, fetchFromGitLab
++, autoconf
++, automake
++, libtool
++, perl
++, mm-common
++, pkg-config
++, file
++, glibmm
++, gst_all_1
++, nix-update-script
++}:
++
+ stdenv.mkDerivation rec {
+   pname = "gstreamermm";
+-  version = "1.10.0";
++  version = "unstable-2022-05-03";
+ 
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0q4dx9sncqbwgpzma0zvj6zssc279yl80pn8irb95qypyyggwn5y";
++  src = fetchFromGitLab {
++    # https://gitlab.gnome.org/GNOME/gstreamermm
++    domain = "gitlab.gnome.org";
++    owner = "GNOME";
++    repo = "gstreamermm";
++    # https://gitlab.gnome.org/GNOME/gstreamermm/-/merge_requests/5
++    rev = "89b2ece5cab32b5094686bb96426a004029a9449";
++    sha256 = "sha256-b6719eTiBJ21eNA/tgul6GuAkKF0gmsbbG2x9NAtW3s=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  nativeBuildInputs = [ pkg-config file ];
++  nativeBuildInputs = [
++    autoconf
++    automake
++    libtool
++    mm-common
++    pkg-config
++    file
++    (perl.withPackages (p: [ p.XMLParser ]))
++  ];
+ 
+-  propagatedBuildInputs = [ glibmm gst_all_1.gst-plugins-base ];
++  propagatedBuildInputs = [
++    glibmm
++    gst_all_1.gst-plugins-base
++  ];
+ 
+   enableParallelBuilding = true;
+ 
++  preConfigure = ''
++    NOCONFIGURE=1 ./autogen.sh
++  '';
++
++  configureFlags = [
++    # Enable generating of binding code (pre-generated C++ files not available in Git).
++    "--enable-maintainer-mode"
++  ];
++
+   passthru = {
+-    updateScript = gnome.updateScript {
++    updateScript = nix-update-script {
+       attrPath = "gst_all_1.gstreamermm";
+-      packageName = "gstreamermm";
+-      versionPolicy = "odd-unstable";
+     };
+   };
+ 
+@@ -31,5 +68,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ romildo ];
+   };
+-
+ }
