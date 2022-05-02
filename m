@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Excessively long environment variables in kde plasma
-Date: Sat, 30 Apr 2022 09:24:34 +0000
-Message-ID: <126590.c1113956549@nixpkgs.nixlore.dev>
-In-Reply-To: <126590@nixpkgs.nixlore.dev>
-References: <126590@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compilation package sets should be named based on the platform config
+Date: Mon, 02 May 2022 07:24:17 +0000
+Message-ID: <126949.c1114571270@nixpkgs.nixlore.dev>
+In-Reply-To: <126949@nixpkgs.nixlore.dev>
+References: <126949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126590#issuecomment-1113956549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126949#issuecomment-1114571270
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
