@@ -1,50 +1,40 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.11] clickhouse: 21.8.8.29 -> 21.8.15.7
-Date: Mon, 02 May 2022 18:19:02 +0000
-Message-ID: <171296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickhouse: 21.8.8.29 -> 21.8.15.7
+Date: Mon, 02 May 2022 18:19:03 +0000
+Message-ID: <171296.patch.aabc99f35d56@nixpkgs.nixlore.dev>
+In-Reply-To: <171296@nixpkgs.nixlore.dev>
+References: <171296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171296/commits/aabc99f35d567d5cc007a6761a969789496a9d1d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-#166622
-
-https://nvd.nist.gov/vuln/detail/CVE-2021-43304
-https://nvd.nist.gov/vuln/detail/CVE-2021-43305
-https://nvd.nist.gov/vuln/detail/CVE-2021-42387
-https://nvd.nist.gov/vuln/detail/CVE-2021-42388
-https://nvd.nist.gov/vuln/detail/CVE-2021-42389
-https://nvd.nist.gov/vuln/detail/CVE-2021-42390
-https://nvd.nist.gov/vuln/detail/CVE-2021-42391
-
-All fixed in 21.8.15.7 according to https://github.com/ClickHouse/ClickHouse/issues/35633#issuecomment-1079655213
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171296
-base-commit: 9e49886b3d83d18ca59f66ec7b388315fa3d2e60
+ pkgs/servers/clickhouse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+index dc9ec63ce908..2f6729d4305f 100644
+--- a/pkgs/servers/clickhouse/default.nix
++++ b/pkgs/servers/clickhouse/default.nix
+@@ -8,7 +8,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clickhouse";
+-  version = "21.8.8.29";
++  version = "21.8.15.7";
+ 
+   broken = stdenv.buildPlatform.is32bit; # not supposed to work on 32-bit https://github.com/ClickHouse/ClickHouse/pull/23959#issuecomment-835343685
+ 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     repo   = "ClickHouse";
+     rev    = "v${version}-lts";
+     fetchSubmodules = true;
+-    sha256 = "1hvsnh3fzbh1vl7cki0sbpd5ar6cxdc7k3mfqby0xxv3zfywmmr2";
++    sha256 = "06n02l3j27mw1gpnay4fs4hnmzlr7pf4c3s9i680cjdrhscrqmjp";
+   };
+ 
+   nativeBuildInputs = [ cmake libtool llvm-bintools ninja ];
