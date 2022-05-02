@@ -1,43 +1,55 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.preprocess-cancellation: Fetch from PyPi
-Date: Mon, 02 May 2022 03:11:06 +0000
-Message-ID: <171190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.preprocess-cancellation: Fetch from PyPi
+Date: Mon, 02 May 2022 03:11:07 +0000
+Message-ID: <171190.patch.03cac69a04d7@nixpkgs.nixlore.dev>
+In-Reply-To: <171190@nixpkgs.nixlore.dev>
+References: <171190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171190/commits/03cac69a04d76e1d468ec8ed8bf47b1a6a7d3a17
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package was broken by [breaking changes in setuptools 61](https://setuptools.pypa.io/en/latest/history.html#v61-0-0). Since fixing this requires adding setuptools-specific project discovery configs as well as PEP 621 metadata to `pyproject.toml` and upstream uses Poetry, let's just fetch the wheel from PyPi.
-
-Unblocks https://github.com/NixOS/nixpkgs/pull/165896#issuecomment-1113912001.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171190
-base-commit: 43d7b5760b5a2be67818b9e28519fe263841a6ef
+ .../preprocess-cancellation/default.nix        | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/preprocess-cancellation/default.nix b/pkgs/development/python-modules/preprocess-cancellation/default.nix
+index d671cb4d66eb..b89eb8480afb 100644
+--- a/pkgs/development/python-modules/preprocess-cancellation/default.nix
++++ b/pkgs/development/python-modules/preprocess-cancellation/default.nix
+@@ -1,26 +1,20 @@
+-{ lib, fetchFromGitHub, buildPythonPackage, pythonOlder, poetry-core
+-, pytestCheckHook, pytest-cov
++{ lib, fetchPypi, buildPythonPackage, pythonOlder
+ , shapely }:
+ 
+ buildPythonPackage rec {
+   pname = "preprocess-cancellation";
+   version = "0.2.0";
+   disabled = pythonOlder "3.6"; # >= 3.6
+-  format = "pyproject";
+ 
+-  # No tests in PyPI
+-  src = fetchFromGitHub {
+-    owner = "kageurufu";
+-    repo = "cancelobject-preprocessor";
+-    rev = version;
+-    hash = "sha256-mn3/etXA5dkL+IsyxwD4/XjU/t4/roYFVyqQxlLOoOI=";
++  src = fetchPypi {
++    inherit version;
++    pname = "preprocess_cancellation";
++    hash = "sha256-62hJTjXAof6DcW8qFOErPhze35RYdSvhys4A+UTZB2A=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
+-
+   propagatedBuildInputs = [ shapely ];
+ 
+-  checkInputs = [ pytestCheckHook pytest-cov ];
++  pythonImportsCheck = [ "preprocess_cancellation" ];
+ 
+   meta = with lib; {
+     description = "Klipper GCode Preprocessor for Object Cancellation";
