@@ -1,17 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.preprocess-cancellation: fix build
-Date: Mon, 02 May 2022 06:24:12 +0000
-Message-ID: <171200.c1114536804@nixpkgs.nixlore.dev>
-In-Reply-To: <171200@nixpkgs.nixlore.dev>
-References: <171200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-smarttub: 0.0.31 -> 0.0.32
+Date: Mon, 02 May 2022 06:25:50 +0000
+Message-ID: <171191.r958746050@nixpkgs.nixlore.dev>
+In-Reply-To: <171191@nixpkgs.nixlore.dev>
+References: <171191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171200#issuecomment-1114536804
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171191#pullrequestreview-958746050
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm fine either way. If you want to throw a PR upstream go ahead.
+Approved.
 
-It's your call, you're the maintainer.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
