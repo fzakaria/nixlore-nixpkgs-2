@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.isoduration: init at 20.11.0
-Date: Mon, 02 May 2022 14:02:54 +0000
-Message-ID: <171257.c1114919119@nixpkgs.nixlore.dev>
-In-Reply-To: <171257@nixpkgs.nixlore.dev>
-References: <171257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.preprocess-cancellation: Fetch from PyPi
+Date: Mon, 02 May 2022 14:03:30 +0000
+Message-ID: <171190.c1114919815@nixpkgs.nixlore.dev>
+In-Reply-To: <171190@nixpkgs.nixlore.dev>
+References: <171190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171257#issuecomment-1114919119
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171190#issuecomment-1114919815
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> let's just fetch the wheel from PyPi.
 
-  2 packages built:
-
-- python310Packages.isoduration
-- python39Packages.isoduration
+You are fetching the source tarball, not the wheel. Which is good because that is acceptable while fetching the wheel should be avoided at all time.
