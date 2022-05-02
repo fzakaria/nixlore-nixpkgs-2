@@ -1,55 +1,37 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] systemd: Wrap in LUKS2 tokens
-Date: Mon, 02 May 2022 11:34:39 +0000
-Message-ID: <171242.patch.d3378dfbb9ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] systemd: Remove accidential sysinit re-add
+Date: Mon, 02 May 2022 11:34:40 +0000
+Message-ID: <171242.patch.e01a0827677c@nixpkgs.nixlore.dev>
 In-Reply-To: <171242@nixpkgs.nixlore.dev>
 References: <171242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171242/commits/d3378dfbb9ac79f7c12086d6a243a4fea618580f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171242/commits/e01a0827677c3e570f9f28d21ed08667b04cc4c9
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #167994
+0423158e106ec4a838f0d8f956faecfacf4396f3 re-introduced a previously
+removed mv call.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/systemd/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 9e914132ef22..3892a37afb0d 100644
+index 3892a37afb0d..000eba758c0d 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -7,6 +7,7 @@
- , fetchpatch
- , fetchzip
- , buildPackages
-+, makeBinaryWrapper
- , ninja
- , meson
- , m4
-@@ -345,6 +346,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs =
-     [
-       pkg-config
-+      makeBinaryWrapper
-       gperf
-       ninja
-       meson
-@@ -674,7 +676,14 @@ stdenv.mkDerivation {
-   preFixup = lib.optionalString withEfi ''
-     mv $out/lib/systemd/boot/efi $out/dont-strip-me
-   '';
--  postFixup = lib.optionalString withEfi ''
-+
-+  postFixup = ''
-+    # Wrap in the correct path for LUKS2 tokens. Must be after the fixup phase
-+    # or the rpath cleanup removes the directories again.
-+    for f in lib/systemd/systemd-cryptsetup bin/systemd-cryptenroll; do
-+      wrapProgram $out/$f --prefix LD_LIBRARY_PATH : ${placeholder "out"}/lib/cryptsetup
-+    done
-+  '' + lib.optionalString withEfi ''
-     mv $out/dont-strip-me $out/lib/systemd/boot/efi
+@@ -643,12 +643,6 @@ stdenv.mkDerivation {
    '';
  
+   postInstall = ''
+-    # sysinit.target: Don't depend on
+-    # systemd-tmpfiles-setup.service. This interferes with NixOps's
+-    # send-keys feature (since sshd.service depends indirectly on
+-    # sysinit.target).
+-    mv $out/lib/systemd/system/sysinit.target.wants/systemd-tmpfiles-setup-dev.service $out/lib/systemd/system/multi-user.target.wants/
+-
+     mkdir -p $out/example/systemd
+     mv $out/lib/{modules-load.d,binfmt.d,sysctl.d,tmpfiles.d} $out/example
+     mv $out/lib/systemd/{system,user} $out/example/systemd
