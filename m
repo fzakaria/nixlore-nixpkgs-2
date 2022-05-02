@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qemu 6.2.0->7.0.0 causes colima to hard-crash M1 Macbook Pro
-Date: Mon, 02 May 2022 18:40:54 +0000
-Message-ID: <171283.closed.1651516854@nixpkgs.nixlore.dev>
-In-Reply-To: <171283@nixpkgs.nixlore.dev>
-References: <171283@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_n8n:_0.174.0_=E2=86=92_0.175.0?=
+Date: Mon, 02 May 2022 18:47:16 +0000
+Message-ID: <171286.merged.1651517236@nixpkgs.nixlore.dev>
+In-Reply-To: <171286@nixpkgs.nixlore.dev>
+References: <171286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171283
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171286
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as eda8812e66c0337bb5516bb3cf2f31e2c8b6fa0e.
