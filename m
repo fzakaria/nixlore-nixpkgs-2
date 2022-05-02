@@ -1,22 +1,15 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-modules/packages: Improve `checkFlags` handling
-Date: Mon, 02 May 2022 14:47:10 +0000
-Message-ID: <171177.c1114988038@nixpkgs.nixlore.dev>
-In-Reply-To: <171177@nixpkgs.nixlore.dev>
-References: <171177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timetagger: 22.3.1 -> 22.4.2
+Date: Mon, 02 May 2022 14:47:11 +0000
+Message-ID: <171260.merged.1651502831@nixpkgs.nixlore.dev>
+In-Reply-To: <171260@nixpkgs.nixlore.dev>
+References: <171260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171177#issuecomment-1114988038
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171260
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To make this easier to test I'd prefer to narrow it to just `checkFlags` in this PR, can you drop `checkFlagsArray` and `return 0` please?
-
-Done and updated the PR description too.
-
-
-> I'm happy do to `return 0` myself in another PR and `checkFlagsArray` can be submitted in another PR if we really want to add it.
-
-Understood. I'll send a `return 0` PR later.
+Merged into master as e96fa424d0fbef1cbaa6b344c83c76ab5734b51e.
