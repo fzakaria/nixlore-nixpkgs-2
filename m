@@ -1,23 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github: use issue forms for templates
-Date: Mon, 02 May 2022 22:39:25 +0000
-Message-ID: <171258.r959618052@nixpkgs.nixlore.dev>
-In-Reply-To: <171258@nixpkgs.nixlore.dev>
-References: <171258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saleae-logic-2: 2.3.50 -> 2.3.51
+Date: Mon, 02 May 2022 22:52:49 +0000
+Message-ID: <171159.r959639661@nixpkgs.nixlore.dev>
+In-Reply-To: <171159@nixpkgs.nixlore.dev>
+References: <171159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171258#pullrequestreview-959618052
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171159#pullrequestreview-959639661
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Definitely for forms but we should consider how much bureaucracy we really want.
-
-Only the bare minimum necessary for us to act on an issue should be required with everything else being optional IMO.
-
-I left some more specific thoughts and notes.
-
-FYI @danth, you could set this branch as the default for your fork and enable issues to allow us to quickly take a look at these templates.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
