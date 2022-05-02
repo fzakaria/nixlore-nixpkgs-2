@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
-Date: Thu, 28 Apr 2022 11:59:24 +0000
-Message-ID: <147786.rc860804210@nixpkgs.nixlore.dev>
-In-Reply-To: <147786.rc859989736@nixpkgs.nixlore.dev>
-References: <147786@nixpkgs.nixlore.dev> <147786.rc859989736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: fix cross compilation
+Date: Mon, 02 May 2022 19:25:12 +0000
+Message-ID: <147986.c1115274892@nixpkgs.nixlore.dev>
+In-Reply-To: <147986@nixpkgs.nixlore.dev>
+References: <147986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#discussion_r860804210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147986#issuecomment-1115274892
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/supergfxctl/default.nix b/pkgs/tools/misc/supergfxctl/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  buildInputs = [ udev ];
-> +
-> +  cargoHash = "sha256-qT6XRcfx9Zu0PnBxeTeqKv+PiX6tXJpJBdhSr7TjtXk=";
-> +
-> +  makeFlags = [ "prefix=${placeholder "out"}" ];
-> +  # Use default phases since the build scripts install systemd services and udev rules too
-> +  buildPhase = "buildPhase";
-> +  installPhase = "installPhase";
-
-We definitely want to run our cargo build phase because it is very different from standard cargo build process. We can run anything else in post phases.
-Also we already handle stripping and vendoring outself.
+The gtk3 patchset is merged, hopefully that'll be enough to get this working. Could you rebase this? Or do you want to wait until the gtk3 change hits master before investing more time in this (the build will be very long for sure for firefox, I'm guessing).
