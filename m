@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Moritz_B=C3=B6hme?= <mail@moritzboeh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sptlrx: 0.1.0 -> 0.2.0
-Date: Mon, 02 May 2022 20:35:06 +0000
-Message-ID: <171313.patch.ae30d1e0c94a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sptlrx: add version test
+Date: Mon, 02 May 2022 20:35:07 +0000
+Message-ID: <171313.patch.fb47c2c40376@nixpkgs.nixlore.dev>
 In-Reply-To: <171313@nixpkgs.nixlore.dev>
 References: <171313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171313/commits/ae30d1e0c94a5bbce596604a99af0b46fe6cac56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171313/commits/fb47c2c403760b0bd7f3427475547b76b0a9b510
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/sptlrx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/sptlrx/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/audio/sptlrx/default.nix b/pkgs/applications/audio/sptlrx/default.nix
-index 1d53c2f4cea4..2ec9562c6202 100644
+index 2ec9562c6202..dc0181b7b8e2 100644
 --- a/pkgs/applications/audio/sptlrx/default.nix
 +++ b/pkgs/applications/audio/sptlrx/default.nix
-@@ -2,16 +2,16 @@
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, testVersion, sptlrx }:
  
  buildGoModule rec {
    pname = "sptlrx";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "raitonoberu";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Wk4vXm6sB+Rw0VFAhfD0GKxsP+1LwpS6VFHa3UENuJk=";
-+    sha256 = "sha256-b38DACSdnjwPsLMrkt0Ubpqpn/4SDAgrdSlp9iAcxfE=";
-   };
- 
--  vendorSha256 = "sha256-l5gIbjB2rJyNmZBqrHo4kwClmAgjgDWHTs5KWzrfC08=";
-+  vendorSha256 = "sha256-/fqWnRQBpLNoTwqrFDKqQuv1r9do1voysBhLuj223S0=";
+@@ -15,6 +15,12 @@ buildGoModule rec {
  
    ldflags = [ "-s" "-w" ];
  
++  passthru.tests.version = testVersion {
++    package = sptlrx;
++    # TODO Wrong version in `0.2.0`. Has been fixed upstream.
++    version = "v0.1.0";
++  };
++
+   meta = with lib; {
+     description = "Spotify lyrics in your terminal";
+     homepage = "https://github.com/raitonoberu/sptlrx";
