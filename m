@@ -1,43 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ropper: 1.13.6 -> 1.13.7
-Date: Mon, 02 May 2022 21:12:30 +0000
-Message-ID: <171316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ropper: 1.13.6 -> 1.13.7
+Date: Mon, 02 May 2022 21:12:31 +0000
+Message-ID: <171316.patch.f9ec68bd6dbb@nixpkgs.nixlore.dev>
+In-Reply-To: <171316@nixpkgs.nixlore.dev>
+References: <171316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171316/commits/f9ec68bd6dbb1a8b56066330d44b91d64dc850a7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update to latest upstream release 1.13.7
-
-- enable tests
-- add `pythonImportsCheck`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171316
-base-commit: 982e2ccfe27134f6269e35e1f566b4593673ef45
+ .../python-modules/ropper/default.nix         | 41 ++++++++++++-------
+ 1 file changed, 26 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ropper/default.nix b/pkgs/development/python-modules/ropper/default.nix
+index 391e8d36139b..82dee5155a9a 100644
+--- a/pkgs/development/python-modules/ropper/default.nix
++++ b/pkgs/development/python-modules/ropper/default.nix
+@@ -1,32 +1,43 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , capstone
+ , filebytes
+-, pytest
++, pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ropper";
+-  version = "1.13.6";
++  version = "1.13.7";
++  format = "setuptools";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "6e4226f5ef01951c7df87029535e051c6deb3f156f7511613fb69e8a7f4801fb";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "sashs";
++    repo = "Ropper";
++    rev = "v${version}";
++    hash = "sha256-3tWWIYqh/G/b7Z6BMua5bRvtSh4SibT6pv/NArhmqPE=";
+   };
+-  # XXX tests rely on user-writeable /dev/shm to obtain process locks and return PermissionError otherwise
+-  # workaround: sudo chmod 777 /dev/shm
+-  checkPhase = ''
+-    py.test testcases
+-  '';
+-  doCheck = false; # Tests not included in archive
+ 
+-  checkInputs = [pytest];
+-  propagatedBuildInputs = [ capstone filebytes ];
++  propagatedBuildInputs = [
++    capstone
++    filebytes
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "ropper"
++  ];
++
+   meta = with lib; {
++    description = "Show information about files in different file formats";
+     homepage = "https://scoding.de/ropper/";
+     license = licenses.bsd3;
+-    description = "Show information about files in different file formats";
+     maintainers = with maintainers; [ bennofs ];
+   };
+ }
