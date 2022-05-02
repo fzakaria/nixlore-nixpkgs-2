@@ -1,29 +1,19 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coreboot-toolchain: remove hardcoded hash of 21.11's `x86_64-linux.stdenv`
-Date: Mon, 02 May 2022 21:25:46 +0000
-Message-ID: <171223.rc863202587@nixpkgs.nixlore.dev>
-In-Reply-To: <171223.rc862805543@nixpkgs.nixlore.dev>
-References: <171223@nixpkgs.nixlore.dev> <171223.rc862805543@nixpkgs.nixlore.dev>
+Date: Mon, 02 May 2022 21:32:05 +0000
+Message-ID: <171223.c1115390619@nixpkgs.nixlore.dev>
+In-Reply-To: <171223@nixpkgs.nixlore.dev>
+References: <171223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171223#discussion_r863202587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171223#issuecomment-1115390619
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-> @@ -22,14 +22,14 @@ let
-> [...]
-> -        sha256 = "073n8yid3v0l9wgwnrdqrlgzaj9mnhs33a007dgr7xq3z0iw3i52";
-> +        sha256 = "sha256-PCum+IvJ136eZQLovUi9u4xTLLs17MkMP5Oc0/2mMY4=";
->          fetchSubmodules = false;
->          leaveDotGit = true;
->          postFetch = ''
-> -          patchShebangs $out/util/crossgcc/buildgcc
-> -          PATH=${lib.makeBinPath [ getopt ]}:$PATH $out/util/crossgcc/buildgcc -W > $out/.crossgcc_version
-> +          PATH=${lib.makeBinPath [ getopt ]}:$PATH ${stdenv.shell} $out/util/crossgcc/buildgcc -W > $out/.crossgcc_version
+> Commit messages missing and problem statement needs to be improved.
 
-> Is that what "the nix store-path of stdenv.shell is now hardwired into the hash above." refers to?
+Done.
 
-Yes.
+Mainly the middle commit; the first commit is a straightforward one-line code change.  The last commit fixes the issue described in the middle commit, so the last commit's message refers the reader to the previous commit's message.
