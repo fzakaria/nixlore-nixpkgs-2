@@ -1,15 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: 1.4.00.26453 -> 1.5.00.10453
-Date: Mon, 02 May 2022 07:34:59 +0000
-Message-ID: <170863.merged.1651476899@nixpkgs.nixlore.dev>
-In-Reply-To: <170863@nixpkgs.nixlore.dev>
-References: <170863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] php.extensions: improve correctness and usability
+Date: Mon, 02 May 2022 08:10:22 +0000
+Message-ID: <170962.r958815735@nixpkgs.nixlore.dev>
+In-Reply-To: <170962@nixpkgs.nixlore.dev>
+References: <170962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170863
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170962#pullrequestreview-958815735
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 807011966b4e00fdf174c8ba5c496f47d084fa26.
+Approved.
+
+LGTM ! Nice debunck of the situation.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
