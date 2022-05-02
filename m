@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timetagger: 22.3.1 -> 22.4.2
-Date: Mon, 02 May 2022 14:23:42 +0000
-Message-ID: <171260.r959134426@nixpkgs.nixlore.dev>
-In-Reply-To: <171260@nixpkgs.nixlore.dev>
-References: <171260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.preprocess-cancellation: fix build
+Date: Mon, 02 May 2022 14:23:57 +0000
+Message-ID: <171200.c1114956165@nixpkgs.nixlore.dev>
+In-Reply-To: <171200@nixpkgs.nixlore.dev>
+References: <171200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171260#pullrequestreview-959134426
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171200#issuecomment-1114956165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Btw, the version information is missing: `result/lib/python3.9/site-packages/preprocess_cancellation-0.0.0.dist-info`.
+
+This needs to be fixed
