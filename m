@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fqdn: init at 1.5.1
-Date: Mon, 02 May 2022 18:54:35 +0000
-Message-ID: <171255.merged.1651517675@nixpkgs.nixlore.dev>
-In-Reply-To: <171255@nixpkgs.nixlore.dev>
-References: <171255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ghp-import: 2.0.2 -> 2.1.0
+Date: Mon, 02 May 2022 18:55:14 +0000
+Message-ID: <171287.r959434060@nixpkgs.nixlore.dev>
+In-Reply-To: <171287@nixpkgs.nixlore.dev>
+References: <171287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171287#pullrequestreview-959434060
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 859e3595d0b447ce0c84244d043cfaefe74011fc.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
