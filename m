@@ -1,15 +1,29 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add Tesseract 5 & update Tessdata to 4.1.0
-Date: Mon, 02 May 2022 19:55:13 +0000
-Message-ID: <170653.c1115299952@nixpkgs.nixlore.dev>
-In-Reply-To: <170653@nixpkgs.nixlore.dev>
-References: <170653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv/check-meta: add a warning for maintainerless derivations
+Date: Mon, 02 May 2022 20:06:34 +0000
+Message-ID: <170992.rc863152040@nixpkgs.nixlore.dev>
+In-Reply-To: <170992.patch.3a34b6c820b1@nixpkgs.nixlore.dev>
+References: <170992@nixpkgs.nixlore.dev> <170992.patch.3a34b6c820b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170653#issuecomment-1115299952
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170992#discussion_r863152040
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erikarvstedt I added your suggested change. Unfortunately you don’t show up as the author, I don’t know how to do that.
+> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+> @@ -50,6 +50,18 @@ let
+>        '';
+>      };
+>  
+> +    showDerivationWarnings = mkOption {
+> +      type = types.bool;
+> +      default = false;
+
+```suggestion
+      type = types.enum [ "hasNoMaintainers" ];
+      default = [ ];
+```
+
+maybe as a enum so users could pick which warnings they want shown
