@@ -1,38 +1,22 @@
-From: "Mihai Fufezan" <fufexan@protonmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orchis-theme: 2022-02-18 -> 2022-05-01
-Date: Mon, 02 May 2022 12:08:59 +0000
-Message-ID: <171245.patch.c0a1035b5e73@nixpkgs.nixlore.dev>
-In-Reply-To: <171245@nixpkgs.nixlore.dev>
-References: <171245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreboot-toolchain: remove hardcoded hash of 21.11's `x86_64-linux.stdenv`
+Date: Mon, 02 May 2022 12:31:45 +0000
+Message-ID: <171223.rc862804670@nixpkgs.nixlore.dev>
+In-Reply-To: <171223.rc862787902@nixpkgs.nixlore.dev>
+References: <171223@nixpkgs.nixlore.dev> <171223.rc862787902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171245/commits/c0a1035b5e73024a4cd57af8edce07a54a2b745f
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171223#discussion_r862804670
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/orchis-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+> @@ -40,6 +40,8 @@ let
+>        dontInstall = true;
+>  
+>        postPatch = ''
+> +        patchShebangs $out/util/crossgcc/buildgcc
 
-diff --git a/pkgs/data/themes/orchis-theme/default.nix b/pkgs/data/themes/orchis-theme/default.nix
-index ccaee7f65522..793547bbeafa 100644
---- a/pkgs/data/themes/orchis-theme/default.nix
-+++ b/pkgs/data/themes/orchis-theme/default.nix
-@@ -21,13 +21,13 @@ assert lib.assertMsg (unknownTweaks == [ ]) ''
- stdenvNoCC.mkDerivation
- rec {
-   pname = "orchis-theme";
--  version = "2022-02-18";
-+  version = "2022-05-01";
- 
-   src = fetchFromGitHub {
-     repo = "Orchis-theme";
-     owner = "vinceliuice";
-     rev = version;
--    sha256 = "sha256-SqptW8DEDCB6LMHalRlf71TWK93gW+blbu6Q1Oommes=";
-+    sha256 = "sha256-OYB/TnVm8AOQTdF+rGiY5tQjUjkSSpMrqFo0+TXSHzA=";
-   };
- 
-   nativeBuildInputs = [ gtk3 sassc ];
+That's okay, its shebang doesn't need to be patched anymore (edit: for the `postFetch` stage), because it is now passed as an argument to the shell up above, on line 29.
