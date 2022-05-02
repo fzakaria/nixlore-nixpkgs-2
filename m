@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight-qt: 3.2.0 -> 4.0.0
-Date: Sun, 01 May 2022 19:07:53 +0000
-Message-ID: <167282.merged.1651432073@nixpkgs.nixlore.dev>
-In-Reply-To: <167282@nixpkgs.nixlore.dev>
-References: <167282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svgcleaner: init at unstable-2021-08-30
+Date: Mon, 02 May 2022 19:39:54 +0000
+Message-ID: <167390.c1115287643@nixpkgs.nixlore.dev>
+In-Reply-To: <167390@nixpkgs.nixlore.dev>
+References: <167390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167282
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167390#issuecomment-1115287643
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d408811242ab42513bd74e3d8c10df660a28e1a2.
+thank you for merging btw!
