@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python39Packages.fontmake: init at 3.3.0
-Date: Mon, 02 May 2022 23:12:42 +0000
-Message-ID: <170618.rc863251526@nixpkgs.nixlore.dev>
-In-Reply-To: <170618.rc862107192@nixpkgs.nixlore.dev>
-References: <170618@nixpkgs.nixlore.dev> <170618.rc862107192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.37.116 -> 1.38.109 and fix VAAPI/Vulkan
+Date: Mon, 02 May 2022 23:14:18 +0000
+Message-ID: <170655.merged.1651533258@nixpkgs.nixlore.dev>
+In-Reply-To: <170655@nixpkgs.nixlore.dev>
+References: <170655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170618#discussion_r863251526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170655
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/skia-pathops/default.nix b/pkgs/development/python-modules/skia-pathops/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  src = fetchPypi{
-> +    pname = "skia_pathops";
-> +    inherit version format;
-> +    dist = "cp39";
-> +    python = "cp39";
-> +    abi = "cp39";
-> +    platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
-> +    sha256 = "GTKjh7FMlmH0pXjP10pxsBQ2rcxO89D1JrhbfT8o8qM=";
-
-Yes and not really at this point.
+Merged into master as ad739de03b60a584f6e0133c536b3c53fc55d792.
