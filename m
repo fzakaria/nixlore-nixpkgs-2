@@ -1,43 +1,83 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asterisk: add nixos test
-Date: Mon, 02 May 2022 10:40:48 +0000
-Message-ID: <171234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asterisk: add nixos test
+Date: Mon, 02 May 2022 10:40:49 +0000
+Message-ID: <171234.patch.b59f57139b18@nixpkgs.nixlore.dev>
+In-Reply-To: <171234@nixpkgs.nixlore.dev>
+References: <171234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171234/commits/b59f57139b185cea7d96b9f1e933437d9edca375
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added a test for the `asterisk` package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc: @DerTim1 @yayayayaka @sbruder
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171234
-base-commit: 379056838fb8654aa1bdc7c7f201c47e40886eda
+ nixos/tests/all-tests.nix         |  1 +
+ nixos/tests/asterisk.nix          | 22 ++++++++++++++++++++++
+ pkgs/servers/asterisk/default.nix |  7 +++++--
+ 3 files changed, 28 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/tests/asterisk.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d3dc8b9ca08a..896a63ae5eec 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -78,6 +78,7 @@ in {
+   amazon-init-shell = handleTest ./amazon-init-shell.nix {};
+   apfs = handleTest ./apfs.nix {};
+   apparmor = handleTest ./apparmor.nix {};
++  asterisk = handleTest ./asterisk.nix {};
+   atd = handleTest ./atd.nix {};
+   atop = handleTest ./atop.nix {};
+   auth-mysql = handleTest ./auth-mysql.nix {};
+diff --git a/nixos/tests/asterisk.nix b/nixos/tests/asterisk.nix
+new file mode 100644
+index 000000000000..812c31dbb1fb
+--- /dev/null
++++ b/nixos/tests/asterisk.nix
+@@ -0,0 +1,22 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "asterisk";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ yorickvp ];
++  };
++
++  nodes.machine =
++    { ... }:
++    {
++      services.asterisk = {
++        enable = true;
++      };
++    };
++
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("asterisk.service")
++
++    with machine.nested("Waiting for asterisk to work"):
++        machine.wait_until_succeeds("asterisk -r -x \"show uptime\"", timeout=10)
++  '';
++})
+diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
+index 36927f4f6d3a..5bbf4d519f14 100644
+--- a/pkgs/servers/asterisk/default.nix
++++ b/pkgs/servers/asterisk/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, fetchsvn, fetchFromGitHub,
++{ stdenv, lib, fetchurl, fetchsvn, fetchFromGitHub, nixosTests,
+   jansson, libedit, libxml2, libxslt, ncurses, openssl, sqlite,
+   util-linux, dmidecode, libuuid, newt,
+   lua, speex, libopus, opusfile, libogg,
+@@ -162,7 +162,10 @@ in {
+   asterisk-lts = versions.asterisk_18;
+   asterisk-stable = versions.asterisk_19;
+   asterisk = versions.asterisk_19.overrideAttrs (o: {
+-    passthru = (o.passthru or {}) // { inherit updateScript; };
++    passthru = (o.passthru or {}) // {
++      inherit updateScript;
++      tests = { inherit (nixosTests) asterisk; };
++    };
+   });
+ 
+ } // versions
