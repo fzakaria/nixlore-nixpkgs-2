@@ -1,19 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/flakes: move eachSystem from flake-utils
-Date: Mon, 02 May 2022 20:35:53 +0000
-Message-ID: <171235.c1115341085@nixpkgs.nixlore.dev>
-In-Reply-To: <171235@nixpkgs.nixlore.dev>
-References: <171235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] htop: 3.1.2 -> 3.2.0
+Date: Mon, 02 May 2022 20:42:43 +0000
+Message-ID: <171222.rc863175594@nixpkgs.nixlore.dev>
+In-Reply-To: <171222.patch.1fddd7401aa6@nixpkgs.nixlore.dev>
+References: <171222@nixpkgs.nixlore.dev> <171222.patch.1fddd7401aa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171235#issuecomment-1115341085
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171222#discussion_r863175594
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> random thought, what if there was another repo for experimental flake lib functions, that was then pulled into `nixpkgs-lib` in an experimental namespace?
-> 
-> That way we still have a single-lib-util-repo, but we can keep the experimental churn out of nixpkgs proper?
+> diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
+> @@ -5,48 +5,46 @@
+> [...]
+>      ''
+>        ${optionalPatch sensorsSupport "${lm_sensors}/lib/libsensors.so"}
+>        ${optionalPatch systemdSupport "${systemd}/lib/libsystemd.so"}
+>      '';
+>  
+> -  meta = {
+> +  meta = with lib; {
+>      description = "An interactive process viewer for Linux";
 
-https://github.com/nix-community/nixpkgs.lib/pull/2
+```suggestion
+    description = "An interactive process viewer";
+```
