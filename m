@@ -1,78 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "khrj" <khrj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bore-cli: 0.2.3 -> 0.4.0
-Date: Mon, 02 May 2022 17:20:46 +0000
-Message-ID: <171289.patch.fe2be5eec29e@nixpkgs.nixlore.dev>
-In-Reply-To: <171289@nixpkgs.nixlore.dev>
-References: <171289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] bootstrap-studio: init at 6.0.1
+Date: Mon, 02 May 2022 17:22:28 +0000
+Message-ID: <171290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171289/commits/fe2be5eec29e2761d18d68f60c06232c36de6736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171290
+X-GitHub-Login: khrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/bore-cli/default.nix | 18 ++++++++++++++----
- pkgs/top-level/all-packages.nix            |  6 +++++-
- 2 files changed, 19 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/bore-cli/default.nix b/pkgs/tools/networking/bore-cli/default.nix
-index 370a726caa64..5ca16499fe82 100644
---- a/pkgs/tools/networking/bore-cli/default.nix
-+++ b/pkgs/tools/networking/bore-cli/default.nix
-@@ -1,17 +1,26 @@
--{ lib, rustPlatform, fetchFromGitHub }:
-+{ lib
-+, stdenv
-+, rustPlatform
-+, fetchFromGitHub
-+, Security
-+}:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bore-cli";
--  version = "0.2.3";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "ekzhang";
-     repo = "bore";
-     rev = "v${version}";
--    sha256 = "sha256-KSJ5KYXOwjtK1oE9IpsVKb7H4uuKJroCpM1Dk+2XJlY=";
-+    hash = "sha256-ywdJH39OYLaM4st/DIcvvtIUzExpbAucMMpqouJL1yI=";
-   };
- 
--  cargoSha256 = "sha256-HPMEbHDRmsmcr7Fuhsyr+NkdI9t1sL7q8uzj8sFks0s=";
-+  cargoSha256 = "sha256-ZnEVTFiPo3AFyo1BoV88X2nCqYzRK6PkcbawiR+QnV0=";
-+
-+  buildInputs = lib.optional stdenv.isDarwin [
-+    Security
-+  ];
- 
-   # tests do not find grcov path correctly
-   meta = with lib; {
-@@ -19,5 +28,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/ekzhang/bore";
-     license = licenses.mit;
-     maintainers = with maintainers; [ DieracDelta ];
-+    mainProgram = "bore";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e780640be541..c27e0d56ac1a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14987,7 +14987,11 @@ with pkgs;
-   libodb = callPackage ../development/libraries/libodb { };
-   libodb-sqlite = callPackage ../development/libraries/libodb-sqlite { };
-   bdep = callPackage ../development/tools/build-managers/build2/bdep.nix { };
--  bore-cli = callPackage ../tools/networking/bore-cli/default.nix {};
-+
-+  bore-cli = callPackage ../tools/networking/bore-cli/default.nix {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   bpkg = callPackage ../development/tools/build-managers/build2/bpkg.nix { };
- 
-   buildkite-agent = callPackage ../development/tools/continuous-integration/buildkite-agent { };
+https://bootstrapstudio.io/
+
+"A powerful desktop app for creating responsive websites using the Bootstrap framework."
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171290
+base-commit: 6e6ba864b32a474e51e9e0ecfa81bfc0caa03db1
