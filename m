@@ -1,24 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] php.extensions: improve correctness and usability
-Date: Mon, 02 May 2022 08:14:00 +0000
-Message-ID: <170962.rc862665219@nixpkgs.nixlore.dev>
-In-Reply-To: <170962.rc862563639@nixpkgs.nixlore.dev>
-References: <170962@nixpkgs.nixlore.dev> <170962.rc862563639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-tui: add collection variant patch
+Date: Mon, 02 May 2022 08:16:20 +0000
+Message-ID: <170915.c1114606842@nixpkgs.nixlore.dev>
+In-Reply-To: <170915@nixpkgs.nixlore.dev>
+References: <170915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170962#discussion_r862665219
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170915#issuecomment-1114606842
+X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -518,10 +541,23 @@ lib.makeScope pkgs.newScope (self: with self; {
->          { name = "pspell"; configureFlags = [ "--with-pspell=${aspell}" ]; }
->          {
->            name = "readline";
-> -          buildInputs = [ libedit readline ];
-> -          configureFlags = [ "--with-readline=${readline.dev}" ];
-> -          postPhpize = lib.optionalString (lib.versionOlder php.version "7.4") ''
-
-I guess we can merge this PR with your upcoming patch? Better wait for it I guess?
+Could you try again now?
+Apparently a combination of cargoPatches and patches did the trick...
