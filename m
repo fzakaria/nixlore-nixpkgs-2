@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adreaper: init at 1.1
-Date: Mon, 02 May 2022 11:27:28 +0000
-Message-ID: <171231.c1114744914@nixpkgs.nixlore.dev>
-In-Reply-To: <171231@nixpkgs.nixlore.dev>
-References: <171231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add generated `nixpkgs.config` doc to Nixpkgs manual
+Date: Mon, 02 May 2022 11:28:03 +0000
+Message-ID: <171163.c1114745344@nixpkgs.nixlore.dev>
+In-Reply-To: <171163@nixpkgs.nixlore.dev>
+References: <171163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171231#issuecomment-1114744914
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171163#issuecomment-1114745344
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+rendered
+![image](https://user-images.githubusercontent.com/56650223/166225810-0511421b-3021-43fe-b0ce-541fbce830cf.png)
 
-  1 package built:
+should probably be linked from https://nixos.org/manual/nixpkgs/stable/#chap-packageconfig if possible
 
-- adreaper
+i'll add allowUnfree to config.nix
+
+EDIT: https://github.com/NixOS/nixpkgs/pull/171248
