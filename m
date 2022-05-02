@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] duckdb: run unit tests
-Date: Mon, 02 May 2022 14:24:36 +0000
-Message-ID: <171142.merged.1651501476@nixpkgs.nixlore.dev>
-In-Reply-To: <171142@nixpkgs.nixlore.dev>
-References: <171142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterircd: 0.25.0 -> 0.25.1
+Date: Mon, 02 May 2022 14:24:48 +0000
+Message-ID: <171197.merged.1651501488@nixpkgs.nixlore.dev>
+In-Reply-To: <171197@nixpkgs.nixlore.dev>
+References: <171197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171142
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171197
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dec0eb2b138a0be5f57ecc61dbdb0ed692ee473.
+Merged into master as 4cc006b43331f944d4aa51430a2576966bfb6858.
