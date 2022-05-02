@@ -1,19 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubecfg: 0.22.0 -> 0.26.0
-Date: Mon, 02 May 2022 14:35:58 +0000
-Message-ID: <171259.c1114968411@nixpkgs.nixlore.dev>
-In-Reply-To: <171259@nixpkgs.nixlore.dev>
-References: <171259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timetagger: 22.3.1 -> 22.4.2
+Date: Mon, 02 May 2022 14:36:17 +0000
+Message-ID: <171260.rc862901901@nixpkgs.nixlore.dev>
+In-Reply-To: <171260.rc862890455@nixpkgs.nixlore.dev>
+References: <171260@nixpkgs.nixlore.dev> <171260.rc862890455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171259#issuecomment-1114968411
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171260#discussion_r862901901
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/timetagger/default.nix b/pkgs/development/python-modules/timetagger/default.nix
+> @@ -9,13 +9,13 @@
+> [...]
+> +  version = "22.4.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "almarklein";
+>      repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "sha256-pHogDjqXuoQp5afSnPvMPaKoBtPE6u3kMi87SzY5yoU=";
+> +    rev = "refs/tags/v${version}";
 
-  1 package built:
-
-- kubecfg
+Ah, cool.
