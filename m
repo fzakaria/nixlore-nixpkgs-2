@@ -1,15 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_0, bazel_0_26, bazel_0_29, bazel_1: remove
-Date: Mon, 02 May 2022 05:01:45 +0000
-Message-ID: <170056.c1114498439@nixpkgs.nixlore.dev>
-In-Reply-To: <170056@nixpkgs.nixlore.dev>
-References: <170056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/strings: call toString within hasInfix
+Date: Mon, 02 May 2022 07:07:20 +0000
+Message-ID: <170090.r958769247@nixpkgs.nixlore.dev>
+In-Reply-To: <170090@nixpkgs.nixlore.dev>
+References: <170090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170056#issuecomment-1114498439
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170090#pullrequestreview-958769247
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @NixOS/bazel
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
