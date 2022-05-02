@@ -1,38 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] htop: 3.1.2 -> 3.2.0
-Date: Mon, 02 May 2022 10:05:43 +0000
-Message-ID: <171222.patch.db312071f941@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] htop: remove linux only hint from description
+Date: Mon, 02 May 2022 10:05:44 +0000
+Message-ID: <171222.patch.1fddd7401aa6@nixpkgs.nixlore.dev>
 In-Reply-To: <171222@nixpkgs.nixlore.dev>
 References: <171222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171222/commits/db312071f9413048769e23fc9f9117235b00eae2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171222/commits/1fddd7401aa6667dd19780a3d041e9a7ea673c31
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+because it also works on darwin
 ---
- pkgs/tools/system/htop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/system/htop/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
-index c074b075d232..823d20630eb3 100644
+index 823d20630eb3..47ebee52fe16 100644
 --- a/pkgs/tools/system/htop/default.nix
 +++ b/pkgs/tools/system/htop/default.nix
-@@ -9,13 +9,13 @@ assert systemdSupport -> stdenv.isLinux;
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+     '';
  
- stdenv.mkDerivation rec {
-   pname = "htop";
--  version = "3.1.2";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "htop-dev";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-RKYS8UYZTVKMR/3DG31eqkG4knPRl8WXsZU/XGmGmAg=";
-+    sha256 = "sha256-p/lc7G/XFllulXrM47mPE6W5vVuoi4uXB8To36PIgZo=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+   meta = with lib; {
+-    description = "An interactive process viewer for Linux";
++    description = "An interactive process viewer";
+     homepage = "https://htop.dev";
+     license = licenses.gpl2Only;
+     platforms = platforms.all;
