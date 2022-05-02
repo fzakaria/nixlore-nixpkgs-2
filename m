@@ -1,27 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github: use issue forms for templates
-Date: Mon, 02 May 2022 22:22:03 +0000
-Message-ID: <171258.rc863231632@nixpkgs.nixlore.dev>
-In-Reply-To: <171258.patch.70f3d65f24ae@nixpkgs.nixlore.dev>
-References: <171258@nixpkgs.nixlore.dev> <171258.patch.70f3d65f24ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pywinrm: 0.4.2 -> 0.4.3
+Date: Mon, 02 May 2022 22:24:58 +0000
+Message-ID: <171319.c1115430080@nixpkgs.nixlore.dev>
+In-Reply-To: <171319@nixpkgs.nixlore.dev>
+References: <171319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171258#discussion_r863231632
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171319#issuecomment-1115430080
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/packaging_request.yml b/.github/ISSUE_TEMPLATE/packaging_request.yml
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  - type: input
-> +    attributes:
-> +      label: Homepage URL
-> +      description: Homepage of the project. Can be its source repository if the project does not have a dedicated homepage.
-> +      placeholder: https://example.com/
-> +    validations:
-> +      required: true
+Result of `nixpkgs-review pr 171319` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Often times source code == home page. No need to duplicate that.
+  4 packages built:
+
+- pyinfra (python39Packages.pyinfra)
+- python310Packages.pyinfra
+- python310Packages.pywinrm
+- python39Packages.pywinrm
