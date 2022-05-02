@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cli53: 0.8.12 -> 0.8.18
-Date: Mon, 02 May 2022 14:13:52 +0000
-Message-ID: <168991.merged.1651500832@nixpkgs.nixlore.dev>
-In-Reply-To: <168991@nixpkgs.nixlore.dev>
-References: <168991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsWrapper: preload autoloads
+Date: Mon, 02 May 2022 17:11:00 +0000
+Message-ID: <168954.c1115134626@nixpkgs.nixlore.dev>
+In-Reply-To: <168954@nixpkgs.nixlore.dev>
+References: <168954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168991
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168954#issuecomment-1115134626
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2af62da4c227194fda9e05eeb20102edd975ebcb.
+Yes I agree, this has already caused a greater fallout than I was expecting. I will make a PR that optionalizes this, with the default being off.
+
+However, the generated `nix-generated-autoload` file consists of `#'load` calls which are called with arguments, that they should not raise errors. @myguidingstar , if you can figure out which packages caused the breakage for you, then I would be very curious.
