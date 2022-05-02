@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "danth" <danth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: 1.4.00.26453 -> 1.5.00.10453
-Date: Mon, 02 May 2022 19:03:43 +0000
-Message-ID: <170863.c1115254175@nixpkgs.nixlore.dev>
-In-Reply-To: <170863@nixpkgs.nixlore.dev>
-References: <170863@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: extraApps url file caching error
+Date: Mon, 02 May 2022 19:04:58 +0000
+Message-ID: <170719.c1115255376@nixpkgs.nixlore.dev>
+In-Reply-To: <170719@nixpkgs.nixlore.dev>
+References: <170719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170863#issuecomment-1115254175
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170719#issuecomment-1115255376
+X-GitHub-Login: danth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, completely missed there were two hashes. I'll merge tomorrow. Thanks for the heads-up. :)
+Nix caches downloads based on the hash. This is, if it already has something stored which matches the given `sha256`, then it won't try to download anything even if the URL is different.
