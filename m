@@ -1,40 +1,95 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.pyeapi: fix Python 3.10 support
-Date: Mon, 02 May 2022 10:08:46 +0000
-Message-ID: <171225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python39Packages.pyeapi: fix Python 3.10 support
+Date: Mon, 02 May 2022 10:08:47 +0000
+Message-ID: <171225.patch.2bddfc7cd326@nixpkgs.nixlore.dev>
+In-Reply-To: <171225@nixpkgs.nixlore.dev>
+References: <171225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171225/commits/2bddfc7cd326eae64fc1dfb954ae151b7db15860
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Enable support for Python 3.10
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171225
-base-commit: fb679d351ad1a9b5ef97441f55f790c94b9aec46
+ .../python-modules/pyeapi/default.nix         | 39 +++++++++++++++----
+ 1 file changed, 31 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyeapi/default.nix b/pkgs/development/python-modules/pyeapi/default.nix
+index a31123492d42..e856a33da02c 100644
+--- a/pkgs/development/python-modules/pyeapi/default.nix
++++ b/pkgs/development/python-modules/pyeapi/default.nix
+@@ -1,10 +1,11 @@
+ { lib
+ , buildPythonPackage
+-, pythonAtLeast
+ , fetchFromGitHub
++, fetchpatch
++, mock
+ , netaddr
+ , pytestCheckHook
+-, mock
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+@@ -12,8 +13,7 @@ buildPythonPackage rec {
+   version = "0.8.4";
+   format = "pyproject";
+ 
+-  # https://github.com/arista-eosplus/pyeapi/issues/189
+-  disabled = pythonAtLeast "3.10";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "arista-eosplus";
+@@ -22,21 +22,44 @@ buildPythonPackage rec {
+     sha256 = "13chya6wix5jb82k67gr44bjx35gcdwz80nsvpv0gvzs6shn4d7b";
+   };
+ 
+-  propagatedBuildInputs = [ netaddr ];
++  propagatedBuildInputs = [
++    netaddr
++  ];
+ 
+   checkInputs = [
+     mock
+     pytestCheckHook
+   ];
+ 
+-  pytestFlagsArray = [ "test/unit" ];
++  patches = [
++    # Fix usage of collection, https://github.com/arista-eosplus/pyeapi/pull/223
++    (fetchpatch {
++      name = "fix-collection-usage.patch";
++      url = "https://github.com/arista-eosplus/pyeapi/commit/81754f57eb095703cc474f527a0915360af76f68.patch";
++      sha256 = "sha256-ZNBTPRNmXCFVJeRAJxzIHmCOXZiGwU6t4ekSupU3BX8=";
++    })
++  ];
++
++  postPatch = ''
++    # https://github.com/arista-eosplus/pyeapi/pull/223
++    substituteInPlace test/unit/test_utils.py \
++      --replace "collections.Iterable" "collections.abc.Iterable"
++    substituteInPlace pyeapi/api/abstract.py \
++      --replace "from collections" "from collections.abc"
++  '';
++
++  pytestFlagsArray = [
++    "test/unit"
++  ];
+ 
+-  pythonImportsCheck = [ "pyeapi" ];
++  pythonImportsCheck = [
++    "pyeapi"
++  ];
+ 
+   meta = with lib; {
+     description = "Client for Arista eAPI";
+     homepage = "https://github.com/arista-eosplus/pyeapi";
+     license = licenses.bsd3;
+-    maintainers = [ maintainers.astro ];
++    maintainers = with maintainers; [ astro ];
+   };
+ }
