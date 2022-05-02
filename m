@@ -1,17 +1,17 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 22.05 Feature Freeze
-Date: Mon, 02 May 2022 00:21:42 +0000
-Message-ID: <167025.c1114379028@nixpkgs.nixlore.dev>
-In-Reply-To: <167025@nixpkgs.nixlore.dev>
-References: <167025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] config.allowAliases: Define as option
+Date: Mon, 02 May 2022 06:07:49 +0000
+Message-ID: <166792.c1114526594@nixpkgs.nixlore.dev>
+In-Reply-To: <166792@nixpkgs.nixlore.dev>
+References: <166792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1114379028
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166792#issuecomment-1114526594
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #73404 is blocking installation if `config.boot.initrd.secrets` is set.
+> generate documentation
 
-Not sure if it is related, but I also have initrd secrets set, and on latest `nixos-unstable` I have a strange "not a git repo" error if I call `sudo nixos-rebuild`, but if I instead pass the `--use-remote-sudo` flag it rebuilds just fine :shrug:
+https://github.com/NixOS/nixpkgs/pull/171163
