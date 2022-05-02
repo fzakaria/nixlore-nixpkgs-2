@@ -1,86 +1,39 @@
-From: "Ram Kromberg" <ramkromberg@mail.com>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rc: update 1.7.4 -> unstable-2021-08-03
-Date: Mon, 02 May 2022 19:06:42 +0000
-Message-ID: <171301.patch.db93a10d817e@nixpkgs.nixlore.dev>
-In-Reply-To: <171301@nixpkgs.nixlore.dev>
-References: <171301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] datalad: init at 0.16.5
+Date: Mon, 02 May 2022 19:07:16 +0000
+Message-ID: <171302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171301/commits/db93a10d817edc9cba5d08352411ba911f945f05
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171302
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/rc/default.nix | 40 ++++++++++++++++++++------------------
- 1 file changed, 21 insertions(+), 19 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/shells/rc/default.nix b/pkgs/shells/rc/default.nix
-index af43c42dd4bd..804919665ec2 100644
---- a/pkgs/shells/rc/default.nix
-+++ b/pkgs/shells/rc/default.nix
-@@ -1,42 +1,44 @@
--{ lib, stdenv, fetchurl, autoreconfHook
--, ncurses #acinclude.m4 wants headers for tgetent().
--, historySupport ? false
--, readline ? null
--}:
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, byacc
-+, ncurses, readline
-+, historySupport ? false, readlineSupport ? true }:
- 
- stdenv.mkDerivation rec {
-   pname = "rc";
--  version = "1.7.4";
-+  version = "unstable-2021-08-03";
- 
--  src = fetchurl {
--    url = "http://static.tobold.org/rc/rc-${version}.tar.gz";
--    sha256 = "1n5zz6d6z4z6s3fwa0pscqqawy561k4xfnmi91i626hcvls67ljy";
-+  src = fetchFromGitHub {
-+    owner = "rakitzis";
-+    repo = "rc";
-+    rev = "8ca9ab1305c3e30cd064290081d6e5a1fa841d26";
-+    sha256 = "0744ars6y9zzsjr9xazms91qy6bi7msg2gg87526waziahfh4s4z";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ ncurses ]
--    ++ lib.optionals (readline != null) [ readline ];
-+
-+  # acinclude.m4 wants headers for tgetent().
-+  buildInputs = [ byacc ncurses ]
-+    ++ lib.optionals readlineSupport [ readline ];
- 
-   configureFlags = [
-     "--enable-def-interp=${stdenv.shell}" #183
-     ] ++ lib.optionals historySupport [ "--with-history" ]
--    ++ lib.optionals (readline != null) [ "--with-edit=readline" ];
-+    ++ lib.optionals readlineSupport [ "--with-edit=readline" ];
- 
--  prePatch = ''
-+  #reproducible-build
-+  postPatch = ''
-     substituteInPlace configure.ac \
--      --replace "date -I" "echo 2015-05-13" #reproducible-build
-+      --replace "$(git describe || echo '(git description unavailable)')" "${builtins.substring 0 7 src.rev}"
-   '';
- 
--  passthru = {
--    shellPath = "/bin/rc";
--  };
-+  passthru.shellPath = "/bin/rc";
- 
-   meta = with lib; {
-     description = "The Plan 9 shell";
--    longDescription = "Byron Rakitzis' UNIX reimplementation of Tom Duff's Plan 9 shell.";
--    homepage = "http://tobold.org/article/rc";
-+    longDescription = "Byron Rakitzis' UNIX reimplementation of Tom Duff's Plan 9 shell";
-+    homepage = "https://web.archive.org/web/20180820053030/tobold.org/article/rc";
-     license = with licenses; zlib;
-     maintainers = with maintainers; [ ramkromberg ];
-+    mainProgram = "rc";
-     platforms = with platforms; all;
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171302
+base-commit: d9b980c98e218658d365482265fe4ac8fcacf130
