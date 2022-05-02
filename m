@@ -1,41 +1,72 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <viraptor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fm-tune: init at 1.1
-Date: Mon, 02 May 2022 11:57:30 +0000
-Message-ID: <171243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fm-tune: init at 1.1
+Date: Mon, 02 May 2022 11:57:31 +0000
+Message-ID: <171243.patch.2b3fd11c30f5@nixpkgs.nixlore.dev>
+In-Reply-To: <171243@nixpkgs.nixlore.dev>
+References: <171243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171243/commits/2b3fd11c30f5988f64ea71af4319b7783870843f
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Add the fm_tune application for initial sdr tuning.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171243
-base-commit: 9ae20ca43d0ab63091d3a64a3096267f0fbfaf2b
+ pkgs/applications/radio/fm-tune/default.nix | 32 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/radio/fm-tune/default.nix
+
+diff --git a/pkgs/applications/radio/fm-tune/default.nix b/pkgs/applications/radio/fm-tune/default.nix
+new file mode 100644
+index 000000000000..59c61dc4ed5b
+--- /dev/null
++++ b/pkgs/applications/radio/fm-tune/default.nix
+@@ -0,0 +1,32 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, liquid-dsp, soapysdr }:
++
++stdenv.mkDerivation rec {
++  pname = "fm-tune";
++  version = "1.1";
++
++  src = fetchFromGitHub {
++    owner = "viraptor";
++    repo = "fm_tune";
++    rev = version;
++    sha256 = "pwL2G1Ni1Ixw/N0diSoGGIoVrtmF92mWZ5i57OOvkX4=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ liquid-dsp soapysdr ];
++
++  meta = with lib; {
++    description = "Find initial calibration offset for SDR devices";
++    longDescription = ''
++      fm_tune finds the initial offset for calibrating an SDR device. This is
++      based a given FM radio station frequency. The offset given by this tool is
++      not precise, but can be useful as a starting point for other tools which
++      cannot correct for very large errors.
++    '';
++    homepage = "https://github.com/viraptor/fm_tune";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ viraptor ];
++    mainProgram = "fm_tune";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 146c63597b6d..ff726ee5bf67 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1679,6 +1679,8 @@ with pkgs;
+ 
+   fabs = callPackage ../tools/backup/fabs { };
+ 
++  fm-tune = callPackage ../applications/radio/fm-tune { };
++
+   fwbuilder = libsForQt5.callPackage ../tools/security/fwbuilder { };
+ 
+   hblock = callPackage ../tools/networking/hblock { };
