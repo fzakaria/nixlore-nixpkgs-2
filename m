@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gstreamermm: 1.10.0 -> unstable-2022-05-03
-Date: Mon, 02 May 2022 20:35:16 +0000
-Message-ID: <171274.c1115340469@nixpkgs.nixlore.dev>
-In-Reply-To: <171274@nixpkgs.nixlore.dev>
-References: <171274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.gensim: 4.1.2 -> 4.2.0
+Date: Mon, 02 May 2022 20:35:29 +0000
+Message-ID: <171285.c1115340696@nixpkgs.nixlore.dev>
+In-Reply-To: <171285@nixpkgs.nixlore.dev>
+References: <171285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171274#issuecomment-1115340469
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171285#issuecomment-1115340696
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will try to fix the glibmm.
+(`nixpkgs-review` happy, macos 10.15 & nixos x86_64)
