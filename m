@@ -1,128 +1,43 @@
-From: "Lara" <lara@uwu.is>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asterisk: Create symlinks for each config individually
-Date: Mon, 02 May 2022 10:38:11 +0000
-Message-ID: <171233.patch.7720a8f34765@nixpkgs.nixlore.dev>
-In-Reply-To: <171233@nixpkgs.nixlore.dev>
-References: <171233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asterisk: add nixos test
+Date: Mon, 02 May 2022 10:40:48 +0000
+Message-ID: <171234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171233/commits/7720a8f347658a6006b30187dc594b7a782542dd
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171234
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit refactors the way how configuration files are deployed to
-the `/etc/asterisk` directory.
+###### Description of changes
 
-The current solution builds a Nix derivation containing all config files
-and symlinks it to `/etc/asterisk`. The problem with that approach is
-that it is not possible to provide additional configuration that should
-not be written to the Nix store, i.e. files containing credentials.
+Added a test for the `asterisk` package.
 
-The proposed solution changes the creation of configuration files so
-that each configuration file gets symlinked to `/etc/asterisk`
-individually so that it becomes possible to provide additional config
-files to `/etc/asterisk` as well.
+###### Things done
 
-(cherry picked from commit ce220610f741ba209a02d7655fb3425f3e5a3358)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc: @DerTim1 @yayayayaka @sbruder
+
 ---
- .../modules/services/networking/asterisk.nix  | 54 ++++---------------
- 1 file changed, 11 insertions(+), 43 deletions(-)
-
-diff --git a/nixos/modules/services/networking/asterisk.nix b/nixos/modules/services/networking/asterisk.nix
-index af091d55c01b..297d0b3b2d02 100644
---- a/nixos/modules/services/networking/asterisk.nix
-+++ b/nixos/modules/services/networking/asterisk.nix
-@@ -14,28 +14,9 @@ let
- 
-   # Add filecontents from files of useTheseDefaultConfFiles to confFiles, do not override
-   defaultConfFiles = subtractLists (attrNames cfg.confFiles) cfg.useTheseDefaultConfFiles;
--  allConfFiles =
--    cfg.confFiles //
--    builtins.listToAttrs (map (x: { name = x;
--                                    value = builtins.readFile (cfg.package + "/etc/asterisk/" + x); })
--                              defaultConfFiles);
--
--  asteriskEtc = pkgs.stdenv.mkDerivation
--  ((mapAttrs' (name: value: nameValuePair
--        # Fudge the names to make bash happy
--        ((replaceChars ["."] ["_"] name) + "_")
--        (value)
--      ) allConfFiles) //
--  {
--    confFilesString = concatStringsSep " " (
--      attrNames allConfFiles
--    );
--
--    name = "asterisk-etc";
--
-+  allConfFiles = {
-     # Default asterisk.conf file
--    # (Notice that astetcdir will be set to the path of this derivation)
--    asteriskConf = ''
-+    "asterisk.conf".text = ''
-       [directories]
-       astetcdir => /etc/asterisk
-       astmoddir => ${cfg.package}/lib/asterisk/modules
-@@ -48,43 +29,28 @@ let
-       astrundir => /run/asterisk
-       astlogdir => /var/log/asterisk
-       astsbindir => ${cfg.package}/sbin
-+      ${cfg.extraConfig}
-     '';
--    extraConf = cfg.extraConfig;
- 
-     # Loading all modules by default is considered sensible by the authors of
-     # "Asterisk: The Definitive Guide". Secure sites will likely want to
-     # specify their own "modules.conf" in the confFiles option.
--    modulesConf = ''
-+    "modules.conf".text = ''
-       [modules]
-       autoload=yes
-     '';
- 
-     # Use syslog for logging so logs can be viewed with journalctl
--    loggerConf = ''
-+    "logger.conf".text = ''
-       [general]
- 
-       [logfiles]
-       syslog.local0 => notice,warning,error
-     '';
-+  } //
-+    mapAttrs (name: text: { inherit text; }) cfg.confFiles //
-+    listToAttrs (map (x: nameValuePair x { source = cfg.package + "/etc/asterisk/" + x; }) defaultConfFiles);
- 
--    buildCommand = ''
--      mkdir -p "$out"
--
--      # Create asterisk.conf, pointing astetcdir to the path of this derivation
--      echo "$asteriskConf" | sed "s|@out@|$out|g" > "$out"/asterisk.conf
--      echo "$extraConf" >> "$out"/asterisk.conf
--
--      echo "$modulesConf" > "$out"/modules.conf
--
--      echo "$loggerConf" > "$out"/logger.conf
--
--      # Config files specified in confFiles option override all other files
--      for i in $confFilesString; do
--        conf=$(echo "$i"_ | sed 's/\./_/g')
--        echo "''${!conf}" > "$out"/"$i"
--      done
--    '';
--  });
- in
- 
- {
-@@ -209,7 +175,9 @@ in
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
- 
--    environment.etc.asterisk.source = asteriskEtc;
-+    environment.etc = mapAttrs' (name: value:
-+      nameValuePair "asterisk/${name}" value
-+    ) allConfFiles;
- 
-     users.users.asterisk =
-       { name = asteriskUser;
+GitHub: https://github.com/NixOS/nixpkgs/pull/171234
+base-commit: 379056838fb8654aa1bdc7c7f201c47e40886eda
