@@ -1,40 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.envs: 1.3 -> 1.4
-Date: Mon, 02 May 2022 07:04:43 +0000
-Message-ID: <171201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.envs: 1.3 -> 1.4
+Date: Mon, 02 May 2022 07:04:44 +0000
+Message-ID: <171201.patch.a032d2f24411@nixpkgs.nixlore.dev>
+In-Reply-To: <171201@nixpkgs.nixlore.dev>
+References: <171201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171201/commits/a032d2f2441105894c64af5c857e92a56536e369
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update to latest upstream release 1.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171201
-base-commit: 4f7f7883fe7654b728a2e64eb2e950250d6d769d
+ .../python-modules/envs/default.nix           | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/envs/default.nix b/pkgs/development/python-modules/envs/default.nix
+index 25e6d235cff3..3f095459642a 100644
+--- a/pkgs/development/python-modules/envs/default.nix
++++ b/pkgs/development/python-modules/envs/default.nix
+@@ -1,29 +1,29 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, fetchpatch
+ , click
++, fetchPypi
+ , jinja2
+-, terminaltables
+ , mock
+ , nose
++, poetry-core
++, pythonOlder
++, terminaltables
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "envs";
+-  version = "1.3";
++  version = "1.4";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ccf5cd85ddb8ed335e39ed8a22e0d23658f5a6d7da430f225e6f750c6f50ae42";
++    hash = "sha256-nYQ1xphdHN1oKZ4ExY4r24rmz2ayWWqAeeb5qT8qA5g=";
+   };
+ 
+-  patches = [
+-    # https://github.com/capless/envs/pull/19
+-    (fetchpatch {
+-      url = "https://github.com/capless/envs/commit/6947043fa9120a7b17094fd43ee0e1edf808f42b.patch";
+-      sha256 = "0zswg8kp2g922mkc7x34ps37qli1d1mjwna2jfrbnsq2fg4mk818";
+-    })
++  nativeBuildInputs = [
++    poetry-core
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -45,6 +45,10 @@ buildPythonPackage rec {
+     runHook postCheck
+   '';
+ 
++  pythonImportsCheck = [
++    "envs"
++  ];
++
+   meta = with lib; {
+     description = "Easy access to environment variables from Python";
+     homepage = "https://github.com/capless/envs";
