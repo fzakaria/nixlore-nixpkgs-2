@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 112: qemu-6.1.1: 4 advisories [8.8]
-Date: Mon, 02 May 2022 12:33:03 +0000
-Message-ID: <166686.closed.1651494783@nixpkgs.nixlore.dev>
-In-Reply-To: <166686@nixpkgs.nixlore.dev>
-References: <166686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ff2mpv: init at 4.0.0
+Date: Mon, 02 May 2022 13:25:34 +0000
+Message-ID: <166581.rc862843150@nixpkgs.nixlore.dev>
+In-Reply-To: <166581.rc862658620@nixpkgs.nixlore.dev>
+References: <166581@nixpkgs.nixlore.dev> <166581.rc862658620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166686
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166581#discussion_r862843150
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/misc/ff2mpv/default.nix b/pkgs/applications/misc/ff2mpv/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-sxUp/JlmnYW2sPDpIO2/q40cVJBVDveJvbQMT70yjP4=";
+> +  };
+> +
+> +  buildInputs = [ python3 mpv ];
+> +
+> +  patchPhase = ''
+
+Fixed 👍
