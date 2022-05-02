@@ -1,75 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pytest-datafiles: enable tests
-Date: Mon, 02 May 2022 10:37:19 +0000
-Message-ID: <171232.patch.4187af0fb171@nixpkgs.nixlore.dev>
-In-Reply-To: <171232@nixpkgs.nixlore.dev>
-References: <171232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] asterisk: Create symlinks for each config individually
+Date: Mon, 02 May 2022 10:38:10 +0000
+Message-ID: <171233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171232/commits/4187af0fb1717d30909a8c43c038f25a5fac8736
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171233
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add pythonImportsCheck
-- disable on older Python releases
----
- .../pytest-datafiles/default.nix              | 39 +++++++++++++++----
- 1 file changed, 32 insertions(+), 7 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #149323.
 
-diff --git a/pkgs/development/python-modules/pytest-datafiles/default.nix b/pkgs/development/python-modules/pytest-datafiles/default.nix
-index f9f743274b06..fb960c13de51 100644
---- a/pkgs/development/python-modules/pytest-datafiles/default.nix
-+++ b/pkgs/development/python-modules/pytest-datafiles/default.nix
-@@ -1,18 +1,43 @@
--{ lib, buildPythonPackage, fetchPypi, py, pytest }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, py
-+, pytest
-+, pytestCheckHook
-+, pythonOlder
-+}:
- 
- buildPythonPackage rec {
-   pname = "pytest-datafiles";
-   version = "2.0.1";
--  src = fetchPypi {
--    inherit version pname;
--    sha256 = "sha256-b2VY0qbny95xT2JBHOhOXALM0ZW9elAmO/3YiL5KFUQ=";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "omarkohl";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-M0Lnsqi05Xs0uN6LlafNS7HJZOut+nrMZyvGPMMhIkc=";
-   };
- 
--  buildInputs = [ py pytest ];
-+  buildInputs = [
-+    py
-+    pytest
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pytest_datafiles"
-+  ];
- 
-   meta = with lib; {
--    license = licenses.mit;
-+    description = "Pytest plugin to create a tmpdir containing predefined files/directories";
-     homepage = "https://github.com/omarkohl/pytest-datafiles";
--    description = "py.test plugin to create a 'tmpdir' containing predefined files/directories.";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171233
+base-commit: 66a2919980c87f22fa199f9e2210ea71504f2fd0
