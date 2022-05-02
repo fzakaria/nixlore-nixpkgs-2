@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MotionEye
-Date: Mon, 18 Apr 2022 18:17:06 +0000
-Message-ID: <117713.c1101625613@nixpkgs.nixlore.dev>
-In-Reply-To: <117713@nixpkgs.nixlore.dev>
-References: <117713@nixpkgs.nixlore.dev>
+Subject: Re: packaging request: etherpad
+Date: Mon, 02 May 2022 07:24:36 +0000
+Message-ID: <117608.c1114571528@nixpkgs.nixlore.dev>
+In-Reply-To: <117608@nixpkgs.nixlore.dev>
+References: <117608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117713#issuecomment-1101625613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117608#issuecomment-1114571528
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
