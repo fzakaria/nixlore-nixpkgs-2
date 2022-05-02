@@ -1,27 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github: use issue forms for templates
-Date: Mon, 02 May 2022 22:18:05 +0000
-Message-ID: <171258.rc863229959@nixpkgs.nixlore.dev>
-In-Reply-To: <171258.rc863229429@nixpkgs.nixlore.dev>
-References: <171258@nixpkgs.nixlore.dev> <171258.rc863229429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytenable: 1.4.4 -> 1.4.6
+Date: Mon, 02 May 2022 22:19:28 +0000
+Message-ID: <171321.c1115426329@nixpkgs.nixlore.dev>
+In-Reply-To: <171321@nixpkgs.nixlore.dev>
+References: <171321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171258#discussion_r863229959
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171321#issuecomment-1115426329
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/bug_report.yml b/.github/ISSUE_TEMPLATE/bug_report.yml
-> @@ -0,0 +1,59 @@
-> [...]
-> +  - type: input
-> +    attributes:
-> +      label: Notify maintainers
-> +      description: |
-> +        Please @ people who are in the `meta.maintainers` list of the offending package or module.
-> +        If in doubt, check `git blame` for whoever last touched something.
-> +    validations:
-> +      required: true
+Result of `nixpkgs-review pr 171321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-A better policy might be to achieve maintainer/people who know about the topic at hand is to use the assignee system and have maintainers assign them based on experience (I know this person maintains/knows a lot about about *x*) for this but that would be a topic for an RFC I think.
+  2 packages built:
+
+- python310Packages.pytenable
+- python39Packages.pytenable
