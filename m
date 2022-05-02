@@ -1,33 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-motion: 2018-04-09 -> 1.1.0
-Date: Mon, 02 May 2022 19:51:22 +0000
-Message-ID: <171271.r959494395@nixpkgs.nixlore.dev>
-In-Reply-To: <171271@nixpkgs.nixlore.dev>
-References: <171271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/flakes: move eachSystem from flake-utils
+Date: Mon, 02 May 2022 19:51:26 +0000
+Message-ID: <171235.c1115297031@nixpkgs.nixlore.dev>
+In-Reply-To: <171235@nixpkgs.nixlore.dev>
+References: <171235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171271#pullrequestreview-959494395
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171235#issuecomment-1115297031
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+random thought, what if there was another repo for experimental flake lib functions, that was then pulled into `nixpkgs-lib` in an experimental namespace?
 
-- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/171271#issuecomment-1115295881)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
-```bash
-...review/pr-171271]$ ./results/go-motion/bin/motion -h
-Usage of ./results/go-motion/bin/motion:
-  -dir string
-    	Directory to be parsed
-  -file string
-    	Filename to be parsed
-[...]
-```
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+That way we still have a single-lib-util-repo, but we can keep the experimental churn out of nixpkgs proper?
