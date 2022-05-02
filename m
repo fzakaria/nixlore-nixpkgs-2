@@ -1,70 +1,41 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `services.home-assistant.openFirewall = true` causes "obsolete option" warning for `port`
-Date: Mon, 02 May 2022 05:10:03 +0000
-Message-ID: <171198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.16.6 -> 1.16.7
+Date: Mon, 02 May 2022 05:24:09 +0000
+Message-ID: <171199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171198
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171199
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On nixos-unstable it appears that `services.home-assistant.port` was renamed to `services.home-assistant.config.http.server_port`. However the config line for applying the `services.home-assistant.openFirewall` option still references the obsolete option name:
+###### Description of changes
 
-https://github.com/NixOS/nixpkgs/blob/e10da1c7f542515b609f8dfbcf788f3d85b14936/nixos/modules/services/home-automation/home-assistant.nix#L363
+https://github.com/go-gitea/gitea/releases/tag/v1.16.7
 
-This means that enabling `openFirewall` produces a warning like
+###### Things done
 
-```
-trace: Obsolete option `services.home-assistant.port' is used. It was renamed to `services.home-assistant.config.http.server_port'.
-```
-
-Relatedly, using this without defining `services.home-assistant.config` also throws an error ``The option `services.home-assistant.config' is used but not defined.``, as the renamed option is now part of the `config` tree (which is defined as a `nullOr submodule` with no default value).
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-```nix
-{
-  services.home-assistant = {
-    enable = true;
-    openFirewall = true;
-    # config.default_config = {};
-  };
-}
-```
-
-```console
-> nix flake check
-trace: Obsolete option `services.home-assistant.port' is used. It was renamed to `services.home-assistant.config.http.server_port'.
-error: The option `services.home-assistant.config' is used but not defined.
-```
-
-### Expected behavior
-`openFirewall = true` should not produce any warnings or errors.
-
-Uncommenting the `config.default_config` line removes the error but leaves the warning.
-
-### Notify maintainers
-@fab @globin @hexa @mic92
-
-### Metadata
-
-```console
-[user@system:~]$ nix run nixpkgs#nix-info -- -m
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.4.0, macOS 12.3.1`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.8.0`
- - channels(lily): `"darwin, home-manager"`
- - channels(root): `"nixpkgs-21.11pre330171.92204897f3d"`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
-
-(though the flake output in question is for `aarch64-linux`)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/171198
+GitHub: https://github.com/NixOS/nixpkgs/pull/171199
+base-commit: df4411302893a37e8e23504fcfa8d237827af1c7
