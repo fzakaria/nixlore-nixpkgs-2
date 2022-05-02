@@ -1,41 +1,54 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlite-utils: 3.26 -> 3.26.1
-Date: Mon, 02 May 2022 22:54:48 +0000
-Message-ID: <171323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite-utils: 3.26 -> 3.26.1
+Date: Mon, 02 May 2022 22:54:49 +0000
+Message-ID: <171323.patch.23c4e4aa6d0d@nixpkgs.nixlore.dev>
+In-Reply-To: <171323@nixpkgs.nixlore.dev>
+References: <171323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171323/commits/23c4e4aa6d0d0ab67e54d22e4fdc6692d02349cd
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/simonw/sqlite-utils/releases/tag/3.26.1
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171323
-base-commit: 73268cc1b4297b5c09d8bb74ba97dcddd04b5122
+ .../python-modules/sqlite-utils/default.nix           | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sqlite-utils/default.nix b/pkgs/development/python-modules/sqlite-utils/default.nix
+index b3621802a097..d7f07eea073c 100644
+--- a/pkgs/development/python-modules/sqlite-utils/default.nix
++++ b/pkgs/development/python-modules/sqlite-utils/default.nix
+@@ -14,16 +14,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "sqlite-utils";
+-  version = "3.26";
++  version = "3.26.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-G2Fy9PEYtq0dIWhsgV4HZa5y+wLxcI3CYSgDL6ijkdo=";
++    hash = "sha256-GK/036zijOSi9IWZSFifXrexY8dyo6cfwWyaF06x82c=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "click-default-group-wheel" "click-default-group"
++  '';
++
+   propagatedBuildInputs = [
+     click
+     click-default-group
+@@ -45,6 +50,6 @@ buildPythonPackage rec {
+     description = "Python CLI utility and library for manipulating SQLite databases";
+     homepage = "https://github.com/simonw/sqlite-utils";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ meatcar ];
++    maintainers = with maintainers; [ meatcar techknowlogick ];
+   };
+ }
