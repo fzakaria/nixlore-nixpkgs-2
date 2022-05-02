@@ -1,89 +1,135 @@
 From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/nextcloud: Expose the "default_locale" option
-Date: Mon, 02 May 2022 09:44:32 +0000
-Message-ID: <171220.patch.5725637a8458@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/nextcloud: Expose 2FA options
+Date: Mon, 02 May 2022 09:44:33 +0000
+Message-ID: <171220.patch.2d963c9b2ada@nixpkgs.nixlore.dev>
 In-Reply-To: <171220@nixpkgs.nixlore.dev>
 References: <171220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171220/commits/5725637a8458c8477846032196aef1e8d4177368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171220/commits/2d963c9b2ada2d32ad8be151fa3f2b18ef7a84a8
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an option to the nix module to set the "default_locale" config.php option.
+Allow setting the two-factor authentication options via nix options instead of
+letting Nextcloud manage these.
 ---
- .../from_md/release-notes/rl-2205.section.xml |  7 +++++++
- .../manual/release-notes/rl-2205.section.md   |  2 ++
- nixos/modules/services/web-apps/nextcloud.nix | 19 +++++++++++++++++++
- 3 files changed, 28 insertions(+)
+ .../from_md/release-notes/rl-2205.section.xml |  4 +-
+ .../manual/release-notes/rl-2205.section.md   |  3 +-
+ nixos/modules/services/web-apps/nextcloud.nix | 59 ++++++++++++++++++-
+ 3 files changed, 62 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 2046e2449cc5..7c99caf93912 100644
+index 7c99caf93912..c45c1ad84f2e 100644
 --- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
 +++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -2346,6 +2346,13 @@
-           enabled.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The Nextcloud module now exposes the
-+          <literal>default_locale</literal>
-+          <literal>config.php</literal> setting.
-+        </para>
-+      </listitem>
+@@ -2349,8 +2349,8 @@
        <listitem>
          <para>
-           The <literal>spark3</literal> package has been updated from
+           The Nextcloud module now exposes the
+-          <literal>default_locale</literal>
+-          <literal>config.php</literal> setting.
++          <literal>default_locale</literal>, and two-factor
++          authentication <literal>config.php</literal> settings.
+         </para>
+       </listitem>
+       <listitem>
 diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 9674eb66a4cf..d37b250eca34 100644
+index d37b250eca34..4d9d5d6d2998 100644
 --- a/nixos/doc/manual/release-notes/rl-2205.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -835,6 +835,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+@@ -835,7 +835,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  - The Nextcloud module now supports to create a Mysql database automatically
    with `services.nextcloud.database.createLocally` enabled.
  
-+- The Nextcloud module now exposes the `default_locale` `config.php` setting.
-+
+-- The Nextcloud module now exposes the `default_locale` `config.php` setting.
++- The Nextcloud module now exposes the `default_locale`, and two-factor
++  authentication `config.php` settings.
+ 
  - The `spark3` package has been updated from 3.1.2 to 3.2.1 ([#160075](https://github.com/NixOS/nixpkgs/pull/160075)):
  
-   - Testing has been enabled for `aarch64-linux` in addition to `x86_64-linux`.
 diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index a4b886821ebf..c24efd867340 100644
+index c24efd867340..e0e52713b0af 100644
 --- a/nixos/modules/services/web-apps/nextcloud.nix
 +++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -374,6 +374,24 @@ in {
+@@ -268,7 +268,14 @@ in {
+     };
+ 
+ 
+-    config = {
++    config = let
++      uiClashWarning = ''
++        <warning>
++          <para>Setting this option will prevent changing this via the
++          Nextcloud UI, but it wil still appear editable in the UI.</para>
++        </warning>
++        '';
++    in {
+       dbtype = mkOption {
+         type = types.enum [ "sqlite" "pgsql" "mysql" ];
+         default = "sqlite";
+@@ -392,6 +399,53 @@ in {
          '';
        };
  
-+      defaultLocale = mkOption {
-+        default = null;
-+        type = types.nullOr types.str;
-+        example = "de_CH";
-+        description = ''
-+          <warning>
-+           <para>This option exists since Nextcloud 21! If older versions are used,
-+            this will throw an eval-error!</para>
-+          </warning>
++      twofactorEnforced = let
++        twoFactorAuthUpstreamManualUrl = "https://docs.nextcloud.com/server/latest/admin_manual/configuration_user/two_factor-auth.html";
++      in {
++        enabled = mkOption {
++          default = null;
++          type = types.nullOr types.bool;
++          example = true;
++          description = ''
++            ${uiClashWarning}
 +
-+          Default locale to use when Nextcloud fails to detect the user's
-+          locale.
++            Whether to enforce two-factor authentication.
 +
-+          Further details about this setting and supported locale codes can be found in the
-+          <link xlink:href="https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/language_configuration.html">upstream documentation</link>.
-+        '';
++            Further details about this setting and supported locale codes can be found in the
++            <link xlink:href="${twoFactorAuthUpstreamManualUrl}">upstream documentation</link>.
++          '';
++        };
++        groups = mkOption {
++          default = null;
++          type = types.nullOr (types.listOf types.str);
++          example = [ "admin" ];
++          description = ''
++            ${uiClashWarning}
++
++            Enforce two-factor authentication for only users in these named
++            groups.  The groups must already exist in the Nextcloud database.
++
++            Further details about this setting and supported locale codes can be found in the
++            <link xlink:href="${twoFactorAuthUpstreamManualUrl}">upstream documentation</link>.
++          '';
++        };
++        excludedGroups = mkOption {
++          default = null;
++          type = types.nullOr (types.listOf types.str);
++          example = [ "guests" ];
++          description = ''
++            ${uiClashWarning}
++
++            Do <emphasis>not</emphasis> enforce two-factor authentication for
++            users in these named groups.  The groups must already exist in the
++            Nextcloud database.
++
++            Further details about this setting and supported locale codes can be found in the
++            <link xlink:href="${twoFactorAuthUpstreamManualUrl}">upstream documentation</link>.
++          '';
++        };
 +      };
 +
        objectstore = {
          s3 = {
            enable = mkEnableOption ''
-@@ -714,6 +732,7 @@ in {
-               'trusted_domains' => ${writePhpArrary ([ cfg.hostName ] ++ c.extraTrustedDomains)},
+@@ -733,6 +787,9 @@ in {
                'trusted_proxies' => ${writePhpArrary (c.trustedProxies)},
                ${optionalString (c.defaultPhoneRegion != null) "'default_phone_region' => '${c.defaultPhoneRegion}',"}
-+              ${optionalString (c.defaultLocale != null) "'default_locale' => '${c.defaultLocale}',"}
+               ${optionalString (c.defaultLocale != null) "'default_locale' => '${c.defaultLocale}',"}
++              ${optionalString (c.twofactorEnforced.enabled != null) "'twofactor_enforced' => '${lib.boolToString c.twofactorEnforced.enabled}',"}
++              ${optionalString (c.twofactorEnforced.groups != null) "'twofactor_enforced_groups' => ${writePhpArrary c.twofactorEnforced.groups},"}
++              ${optionalString (c.twofactorEnforced.excludedGroups != null) "'twofactor_enforced_excluded_groups' => ${writePhpArrary c.twofactorEnforced.excludedGroups},"}
                ${optionalString (nextcloudGreaterOrEqualThan "23") "'profile.enabled' => ${boolToString cfg.globalProfiles}"}
                ${objectstoreConfig}
              ];
