@@ -1,27 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ff2mpv: init at 4.0.0
-Date: Mon, 02 May 2022 13:25:34 +0000
-Message-ID: <166581.rc862843150@nixpkgs.nixlore.dev>
-In-Reply-To: <166581.rc862658620@nixpkgs.nixlore.dev>
-References: <166581@nixpkgs.nixlore.dev> <166581.rc862658620@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 112: calibre-web-0.6.16: 2 advisories [9.9]
+Date: Mon, 02 May 2022 14:59:10 +0000
+Message-ID: <166621.c1115001224@nixpkgs.nixlore.dev>
+In-Reply-To: <166621@nixpkgs.nixlore.dev>
+References: <166621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166581#discussion_r862843150
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166621#issuecomment-1115001224
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ff2mpv/default.nix b/pkgs/applications/misc/ff2mpv/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-sxUp/JlmnYW2sPDpIO2/q40cVJBVDveJvbQMT70yjP4=";
-> +  };
-> +
-> +  buildInputs = [ python3 mpv ];
-> +
-> +  patchPhase = ''
-
-Fixed 👍
+Bumped in both branches
