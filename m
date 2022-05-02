@@ -1,24 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.envs: 1.3 -> 1.4
-Date: Mon, 02 May 2022 14:20:52 +0000
-Message-ID: <171201.rc862887958@nixpkgs.nixlore.dev>
-In-Reply-To: <171201.patch.a032d2f24411@nixpkgs.nixlore.dev>
-References: <171201@nixpkgs.nixlore.dev> <171201.patch.a032d2f24411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fqdn: init at 1.5.1
+Date: Mon, 02 May 2022 14:21:03 +0000
+Message-ID: <171255.c1114953021@nixpkgs.nixlore.dev>
+In-Reply-To: <171255@nixpkgs.nixlore.dev>
+References: <171255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171201#discussion_r862887958
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171255#issuecomment-1114953021
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/envs/default.nix b/pkgs/development/python-modules/envs/default.nix
-> @@ -39,12 +39,14 @@ buildPythonPackage rec {
->  
->    checkPhase = ''
->      runHook preCheck
-> -
->      nosetests --with-isolation
-> -
+Result of `nixpkgs-review pr 171255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please keep the new lines here.
+  2 packages built:
+
+- python310Packages.fqdn
+- python39Packages.fqdn
