@@ -1,21 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv.mkDerivation: be less strict about check execution for cross
-Date: Sat, 30 Apr 2022 09:18:20 +0000
-Message-ID: <140271.c1113955763@nixpkgs.nixlore.dev>
-In-Reply-To: <140271@nixpkgs.nixlore.dev>
-References: <140271@nixpkgs.nixlore.dev>
+Subject: Re: `programs.ccache.enable` + `.packageNames` has no effect
+Date: Mon, 02 May 2022 18:12:19 +0000
+Message-ID: <140410.c1115205616@nixpkgs.nixlore.dev>
+In-Reply-To: <140410@nixpkgs.nixlore.dev>
+References: <140410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140271#issuecomment-1113955763
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140410#issuecomment-1115205616
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like the manual is failing? Not sure what the issue is there.
+Add the default ccache cachedir, `/var/cache/ccache`, to you the `nix.settings.extra-sandbox-paths` option. You can also set it at the flake level via the `nixConfig.extra-sandbox-paths` option in flake.nix. I'm not sure why enabling the program doesn't add the path to the sandbox paths.
 
-Yeah, it's a strange error I'll have to look into still.
-
-> Tested out a handful of packages in pkgsCross.gnu32 and they all worked. Will probably need to see what happens on cross-trunk to see if any packages regress, and I imagine it'd be easy to manually disable cross testing for those. So this looks good to me, I say let's give it a shot
-
-I agree, it seems like this would generally be no problem. I can imagine that there'll be some things we need to disable manually again and weird issues in `pkgsStatic` probably, but I think by doing this after 22.05, we'll be able to notice and fix most regressions pretty well.
+Also, from related issues it looks like some mkDerivation wrapper are not correctly overridden to enable ccache. Once you confirm that ccache is working, I think it would be best to create separate issues for each package/mkDerivation wrapper that isn't respecting the setting.
