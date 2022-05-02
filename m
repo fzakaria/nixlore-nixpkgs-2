@@ -1,49 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-motion: 2018-04-09 -> 1.1.0
-Date: Mon, 02 May 2022 19:44:59 +0000
-Message-ID: <171305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-motion: 2018-04-09 -> 1.1.0
+Date: Mon, 02 May 2022 19:45:00 +0000
+Message-ID: <171305.patch.e97db89a7fb7@nixpkgs.nixlore.dev>
+In-Reply-To: <171305@nixpkgs.nixlore.dev>
+References: <171305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171305/commits/e97db89a7fb708ddac93c7e9914bc00d55c362d9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/fatih/motion/releases/tag/v1.1.0
-```bash
-...~/nixpkgs]$ ./result/bin/motion -h
-Usage of ./result/bin/motion:
-  -dir string
-    	Directory to be parsed
-  -file string
-    	Filename to be parsed
-[...]
-````
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171305
-base-commit: b9e29b16bae4a8bf92e993d18caa1f33be634961
+ pkgs/development/tools/go-motion/default.nix | 22 +++++++++-----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/go-motion/default.nix b/pkgs/development/tools/go-motion/default.nix
+index 5004afc28e35..7e851dba9a2e 100644
+--- a/pkgs/development/tools/go-motion/default.nix
++++ b/pkgs/development/tools/go-motion/default.nix
+@@ -1,23 +1,21 @@
+-{ buildGoPackage
+-, lib
++{ lib
++, buildGoModule
+ , fetchFromGitHub
+ }:
+ 
+-buildGoPackage rec {
+-  pname = "motion-unstable";
+-  version = "2018-04-09";
+-  rev = "218875ebe23806e7af82f3b5b14bb3355534f679";
+-
+-  goPackagePath = "github.com/fatih/motion";
++buildGoModule rec {
++  pname = "motion";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+-    inherit rev;
+-
+     owner = "fatih";
+-    repo = "motion";
+-    sha256 = "08lp61hmb77p0cknf71jp8lssplxad3ddyqjxh8x3cr0bmn9ykr9";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-bD6Mm9/LOzguoK/xMpVEeT7G8j1shCsMv14wFostlW4=";
+   };
+ 
++  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
++
+   meta = with lib; {
+     description = "Navigation and insight in Go";
+     longDescription = ''
