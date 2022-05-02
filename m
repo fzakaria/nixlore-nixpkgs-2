@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-todo: unstable-2022-03-11 -> unstable-2022-03-13
-Date: Fri, 29 Apr 2022 23:59:03 +0000
-Message-ID: <164196.c1113867386@nixpkgs.nixlore.dev>
-In-Reply-To: <164196@nixpkgs.nixlore.dev>
-References: <164196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.gtts: 2.2.3 -> 2.2.4
+Date: Mon, 02 May 2022 09:13:46 +0000
+Message-ID: <164288.merged.1651482826@nixpkgs.nixlore.dev>
+In-Reply-To: <164288@nixpkgs.nixlore.dev>
+References: <164288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164196#issuecomment-1113867386
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164288
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We mostly just check if the commits do not introduce obvious breakage and merge then – the stable version is broken and the upstream maintainer is currently focusing on other projects so it only really receives translation updates anyway.
+Merged into master as 5eae56ce1b0801c255a655242d828623489aef4a.
