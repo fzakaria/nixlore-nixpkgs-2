@@ -1,40 +1,79 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse: 21.8.8.29 -> 21.8.15.7
-Date: Mon, 02 May 2022 18:19:03 +0000
-Message-ID: <171296.patch.aabc99f35d56@nixpkgs.nixlore.dev>
-In-Reply-To: <171296@nixpkgs.nixlore.dev>
-References: <171296@nixpkgs.nixlore.dev>
+Subject: binfmt armv7 not working on aarch64 linux on Apple M1 CPU
+Date: Mon, 02 May 2022 18:20:50 +0000
+Message-ID: <171297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171296/commits/aabc99f35d567d5cc007a6761a969789496a9d1d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171297
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/clickhouse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+binfmt not working on aarch64 linux on Apple M1 CPU
 
-diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-index dc9ec63ce908..2f6729d4305f 100644
---- a/pkgs/servers/clickhouse/default.nix
-+++ b/pkgs/servers/clickhouse/default.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clickhouse";
--  version = "21.8.8.29";
-+  version = "21.8.15.7";
- 
-   broken = stdenv.buildPlatform.is32bit; # not supposed to work on 32-bit https://github.com/ClickHouse/ClickHouse/pull/23959#issuecomment-835343685
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     repo   = "ClickHouse";
-     rev    = "v${version}-lts";
-     fetchSubmodules = true;
--    sha256 = "1hvsnh3fzbh1vl7cki0sbpd5ar6cxdc7k3mfqby0xxv3zfywmmr2";
-+    sha256 = "06n02l3j27mw1gpnay4fs4hnmzlr7pf4c3s9i680cjdrhscrqmjp";
-   };
- 
-   nativeBuildInputs = [ cmake libtool llvm-bintools ninja ];
+Apple M1 CPU does not support aarch32/armv7 architecture:
+https://news.ycombinator.com/item?id=27278019
+```console
+[root@nixos:~]# cat /run/binfmt/armv7l-linux
+#!/nix/store/ldyxgarwyhqfvsck38g0s8caxqgmxcfk-bash-5.1-p16/bin/sh
+exec -- /nix/store/ldyxgarwyhqfvsck38g0s8caxqgmxcfk-bash-5.1-p16/bin/bash -c '"$@"' -- "$@"
+```
+In `/run/binfmt/armv7l-linux` should be `qemu-arm` not just `bash`
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-build '<nixpkgs>' -A pkgsCross.armv7l-hf-multiplatform.hello`
+2.
+```console
+[root@nixos:~]# ./result/bin/hello
+-bash: ./result/bin/hello: cannot execute binary file: Exec format error
+
+[root@nixos:~]# file ./result/bin/hello
+./result/bin/hello: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /nix/store/s07i6932bbg7q9ddis3k6rx1i52jqjyh-glibc-armv7l-unknown-linux-gnueabihf-2.34-115/lib/ld-linux-armhf.so.3, for GNU/Linux 2.6.32, not stripped
+
+[root@nixos:~]# qemu-arm ./result/bin/hello
+Hello, world!
+```
+3. Add `boot.binfmt.emulatedSystems = [ "armv7l-linux" ];` into `/etc/nixos/configuration.nix`
+4. `nixos-rebuild switch`
+5. `./result/bin/hello` <- it cause infinite loop of `bash -> bash -> bash -> ...`
+```console
+[root@nixos:~]# strace -p 297658 -e execve
+strace: Process 297658 attached
+execve("/nix/store/ldyxgarwyhqfvsck38g0s8caxqgmxcfk-bash-5.1-p16/bin/bash", ["/nix/store/ldyxgarwyhqfvsck38g0s"..., "-c", "\"$@\"", "--", "./result/bin/hello"], 0x3f8a4210 /* 36 vars */) = 0
+execve("./result/bin/hello", ["./result/bin/hello"], 0x14d7c210 /* 36 vars */) = 0
+execve("/nix/store/ldyxgarwyhqfvsck38g0s8caxqgmxcfk-bash-5.1-p16/bin/bash", ["/nix/store/ldyxgarwyhqfvsck38g0s"..., "-c", "\"$@\"", "--", "./result/bin/hello"], 0xbdc3210 /* 36 vars */) = 0
+execve("./result/bin/hello", ["./result/bin/hello"], 0x2e33e210 /* 36 vars */) = 0
+execve("/nix/store/ldyxgarwyhqfvsck38g0s8caxqgmxcfk-bash-5.1-p16/bin/bash", ["/nix/store/ldyxgarwyhqfvsck38g0s"..., "-c", "\"$@\"", "--", "./result/bin/hello"], 0x1041d210 /* 36 vars */) = 0
+execve("./result/bin/hello", ["./result/bin/hello"], 0x3543c210 /* 36 vars */) = 0
+execve("/nix/store/ldyxgarwyhqfvsck38g0s8caxqgmxcfk-bash-5.1-p16/bin/bash", ["/nix/store/ldyxgarwyhqfvsck38g0s"..., "-c", "\"$@\"", "--", "./result/bin/hello"], 0x10f52210 /* 36 vars */) = 0
+execve("./result/bin/hello", ["./result/bin/hello"], 0xe030210 /* 36 vars */) = 0
+execve("/nix/store/ldyxgarwyhqfvsck38g0s8caxqgmxcfk-bash-5.1-p16/bin/bash", ["/nix/store/ldyxgarwyhqfvsck38g0s"..., "-c", "\"$@\"", "--", "./result/bin/hello"], 0x1599b210 /* 36 vars */) = 0
+execve("./result/bin/hello", ["./result/bin/hello"], 0x24de4210 /* 36 vars */) = 0
+execve("/nix/store/ldyxgarwyhqfvsck38g0s8caxqgmxcfk-bash-5.1-p16/bin/bash", ["/nix/store/ldyxgarwyhqfvsck38g0s"..., "-c", "\"$@\"", "--", "./result/bin/hello"], 0x10719210 /* 36 vars */) = 0
+```
+### Expected behavior
+Possible to run armv7 binary using binfmt. Now it is not possible.
+
+### Screenshots
+https://user-images.githubusercontent.com/3074260/166302238-f4d90ef2-d7e8-45fd-baf9-cb645845b547.png
+
+### Notify maintainers
+@matthewbauer
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[root@nixos:~]# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.17.3, NixOS, 22.05 (Quokka), 22.05.20220425.6a32390`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171297
