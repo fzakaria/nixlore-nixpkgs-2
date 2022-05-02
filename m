@@ -1,57 +1,42 @@
-From: "D Anzorge" <d.anzorge@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] streamlink: 3.2.0 -> 4.1.0
-Date: Mon, 02 May 2022 01:25:59 +0000
-Message-ID: <171179.patch.49db11a0fe3f@nixpkgs.nixlore.dev>
-In-Reply-To: <171179@nixpkgs.nixlore.dev>
-References: <171179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rage: 0.7.1 -> 0.8.0
+Date: Mon, 02 May 2022 01:37:06 +0000
+Message-ID: <171180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171179/commits/49db11a0fe3f847e6b0c6960611dc0fad4b91629
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171180
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/streamlink/streamlink/releases/tag/4.0.0
-- https://github.com/streamlink/streamlink/releases/tag/4.0.1
-- https://github.com/streamlink/streamlink/releases/tag/4.1.0
 
-Streamlink switched to the pyproject format in 4.0.0
+###### Description of changes
+
+https://github.com/str4d/rage/releases/tag/v0.8.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/video/streamlink/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/streamlink/default.nix b/pkgs/applications/video/streamlink/default.nix
-index 415790b4c11c..8e15e79a7f97 100644
---- a/pkgs/applications/video/streamlink/default.nix
-+++ b/pkgs/applications/video/streamlink/default.nix
-@@ -6,13 +6,15 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "streamlink";
--  version = "3.2.0";
-+  version = "4.1.0";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-l3DS2DhExTeKc+FBMNy3YKvIVlZsqgpB/FuXoN7V2SY=";
-+    sha256 = "sha256-C0ks9IzxyPEq3BEuQt9QSFcIg2PwNvQAvJMw+A/wCJM=";
-   };
- 
-+  format = "pyproject";
-+
-   checkInputs = with python3Packages; [
-     pytestCheckHook
-     mock
-@@ -20,6 +22,10 @@ python3Packages.buildPythonApplication rec {
-     freezegun
-   ];
- 
-+  nativeBuildInputs = with python3Packages; [
-+    versioningit
-+  ];
-+
-   propagatedBuildInputs = (with python3Packages; [
-     isodate
-     lxml
+GitHub: https://github.com/NixOS/nixpkgs/pull/171180
+base-commit: 43d7b5760b5a2be67818b9e28519fe263841a6ef
