@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xen does not build on EFI systems, deprecated checks being performed
-Date: Mon, 02 May 2022 17:24:18 +0000
-Message-ID: <127404.c1115147607@nixpkgs.nixlore.dev>
-In-Reply-To: <127404@nixpkgs.nixlore.dev>
-References: <127404@nixpkgs.nixlore.dev>
+Subject: Re: Should the `libvirtd` group actually be `libvirt` ?
+Date: Mon, 02 May 2022 17:24:19 +0000
+Message-ID: <127356.c1115147620@nixpkgs.nixlore.dev>
+In-Reply-To: <127356@nixpkgs.nixlore.dev>
+References: <127356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127404#issuecomment-1115147607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127356#issuecomment-1115147620
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
