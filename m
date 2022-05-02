@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foot: 1.11.0 -> 1.12.1
-Date: Mon, 02 May 2022 21:10:14 +0000
-Message-ID: <171315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foot: 1.11.0 -> 1.12.1
+Date: Mon, 02 May 2022 21:10:15 +0000
+Message-ID: <171315.patch.9f8d844340e8@nixpkgs.nixlore.dev>
+In-Reply-To: <171315@nixpkgs.nixlore.dev>
+References: <171315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171315/commits/9f8d844340e8026758b56c449f7c3596155cf3e7
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 https://codeberg.org/dnkl/foot/releases/tag/1.12.0
 https://codeberg.org/dnkl/foot/releases/tag/1.12.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171315
-base-commit: 9201e07cba263c024deaf5f5bcb403e0777b43f6
+ pkgs/applications/terminal-emulators/foot/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/foot/default.nix b/pkgs/applications/terminal-emulators/foot/default.nix
+index 41154cc1034f..abcea5f69a06 100644
+--- a/pkgs/applications/terminal-emulators/foot/default.nix
++++ b/pkgs/applications/terminal-emulators/foot/default.nix
+@@ -27,7 +27,7 @@
+ }:
+ 
+ let
+-  version = "1.11.0";
++  version = "1.12.1";
+ 
+   # build stimuli file for PGO build and the script to generate it
+   # independently of the foot's build, so we can cache the result
+@@ -99,7 +99,7 @@ stdenv.mkDerivation rec {
+     owner = "dnkl";
+     repo = pname;
+     rev = version;
+-    sha256 = "1d9bk8lhmw5lc8k0mw80g0vbwgxyh3gw5c7ppy3sir07s9y0y0fn";
++    sha256 = "14jqs4sarxbrgi5pxz0afqa9jxq90cb5ayqd21qj2n65whqa5bpk";
+   };
+ 
+   depsBuildBuild = [
+@@ -144,6 +144,7 @@ stdenv.mkDerivation rec {
+   mesonBuildType = "release";
+ 
+   # See https://codeberg.org/dnkl/foot/src/tag/1.9.2/INSTALL.md#options
++  # TODO(@sternenseemann): install systemd user units
+   mesonFlags = [
+     # Use lto
+     "-Db_lto=true"
