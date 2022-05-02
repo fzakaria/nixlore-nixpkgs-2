@@ -1,18 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pycapnp: fix by moving pkgconfig back to buildInputs
-Date: Mon, 02 May 2022 14:26:45 +0000
-Message-ID: <171139.c1114958976@nixpkgs.nixlore.dev>
-In-Reply-To: <171139@nixpkgs.nixlore.dev>
-References: <171139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add generated `nixpkgs.config` doc to Nixpkgs manual
+Date: Mon, 02 May 2022 14:27:18 +0000
+Message-ID: <171163.c1114959539@nixpkgs.nixlore.dev>
+In-Reply-To: <171163@nixpkgs.nixlore.dev>
+References: <171163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171139#issuecomment-1114958976
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171163#issuecomment-1114959539
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As an aside, it's curious why this needs to be a buildInputs-- and
-> cython doesn't-- but it does appear to be the case.
+Result of `nixpkgs-review pr 171163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Both should be in nativeBuildInputs.
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
