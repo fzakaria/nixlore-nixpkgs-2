@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox install from NixOS 20.03 ISO does not start X, in Virtualbox version 5.2.42
-Date: Mon, 25 Apr 2022 12:19:40 +0000
-Message-ID: <100879.c1108498775@nixpkgs.nixlore.dev>
-In-Reply-To: <100879@nixpkgs.nixlore.dev>
-References: <100879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
+Date: Mon, 02 May 2022 15:14:57 +0000
+Message-ID: <100871.c1115021662@nixpkgs.nixlore.dev>
+In-Reply-To: <100871@nixpkgs.nixlore.dev>
+References: <100871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100879#issuecomment-1108498775
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#issuecomment-1115021662
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+[1.0.0](https://github.com/ipfs/ipfs-cluster/releases/tag/v1.0.0) has recently been out with breaking changes, need anything be done aside from the version bump here?
