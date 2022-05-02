@@ -1,67 +1,44 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node2nix: 1.9.0 -> 1.11.0
-Date: Mon, 02 May 2022 01:21:51 +0000
-Message-ID: <171178.patch.bfd254307e28@nixpkgs.nixlore.dev>
-In-Reply-To: <171178@nixpkgs.nixlore.dev>
-References: <171178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] streamlink: 3.2.0 -> 4.1.0; pythonPackages.versioningit: init at 1.1.1
+Date: Mon, 02 May 2022 01:25:57 +0000
+Message-ID: <171179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171178/commits/bfd254307e28d07a0482c6e6949064c6a91f0a28
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171179
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/default.nix | 38 ----------------------
- 1 file changed, 38 deletions(-)
+###### Description of changes
+Changelogs:
+* https://github.com/streamlink/streamlink/releases/tag/4.0.0
+* https://github.com/streamlink/streamlink/releases/tag/4.0.1
+* https://github.com/streamlink/streamlink/releases/tag/4.1.0
 
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index b11474232b1b..afba39c38450 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -247,44 +247,6 @@ let
- 
-     node2nix = super.node2nix.override {
-       buildInputs = [ pkgs.makeWrapper ];
--      # We need to apply a patch to the source, but buildNodePackage doesn't allow patches.
--      # So we pin the patched commit instead. The commit actually contains two other newer commits
--      # since the last (1.9.0) release, but actually this is a good thing since one of them is a
--      # Hydra-specific fix.
--      src = applyPatches {
--        src = fetchFromGitHub {
--          owner = "svanderburg";
--          repo = "node2nix";
--          rev = "node2nix-1.9.0";
--          sha256 = "0l4wp1131nhl9c14cn8bwawb8f77h1nfbnswgi5lp5m3kzkb27jn";
--        };
--
--        patches = [
--          # remove node_ name prefix
--          (fetchpatch {
--            url = "https://github.com/svanderburg/node2nix/commit/b54d45207427ff46e90f16f2f32771fdc8bff5a4.patch";
--            sha256 = "sha256-ubUdF0q3l4xxqZ7f9EiQEUQzyqxi9Q6zsRPETHlfzh8=";
--          })
--          # set meta platform
--          (fetchpatch {
--            url = "https://github.com/svanderburg/node2nix/commit/58736093161f2d237c17e75a96529b018cd0ac64.patch";
--            sha256 = "0sif7803c9g6gjmmdniw5qxrq5igiz9nqdmdrcf1hxfi5x43a32h";
--          })
--          # Extract common logic from composePackage to a shell function
--          (fetchpatch {
--            url = "https://github.com/svanderburg/node2nix/commit/e4c951971df6c9f9584c7252971c13b55c369916.patch";
--            sha256 = "0w8fcyr12g2340rn06isv40jkmz2khmak81c95zpkjgipzx7hp7w";
--          })
--          # handle package alias in dependencies
--          # https://github.com/svanderburg/node2nix/pull/240
--          #
--          # TODO: remove after node2nix 1.10.0
--          (fetchpatch {
--            url = "https://github.com/svanderburg/node2nix/commit/644e90c0304038a446ed53efc97e9eb1e2831e71.patch";
--            sha256 = "sha256-sQgVf80H1ouUjzHq+2d9RO4a+o++kh+l+FOTNXfPBH0=";
--          })
--        ];
--      };
-       postInstall = ''
-         wrapProgram "$out/bin/node2nix" --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.nix ]}
-       '';
+In 4.0.0, Streamlink switched to the PEP 518 format (pyproject.toml), and additionally introduced a build-time dependency on versioningit (although the PyPI source distribution has the version number substituted in, so we don't need the full Git history). 
+
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171179
+base-commit: 97905532e0b60ef9ae6162ebde49c96076a9f615
