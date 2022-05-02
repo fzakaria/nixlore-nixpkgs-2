@@ -1,39 +1,59 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-junit-report: 2018-06-14 -> 1.0.0
-Date: Mon, 02 May 2022 14:58:54 +0000
-Message-ID: <171266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-junit-report: 2018-06-14 -> 1.0.0
+Date: Mon, 02 May 2022 14:58:55 +0000
+Message-ID: <171266.patch.3caced8853a9@nixpkgs.nixlore.dev>
+In-Reply-To: <171266@nixpkgs.nixlore.dev>
+References: <171266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171266/commits/3caced8853a95b280c1afeb3516348768bffe372
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171266
-base-commit: d770c33587d1ad73b0959c88479439c4aaa1dd90
+ .../tools/go-junit-report/default.nix         | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/go-junit-report/default.nix b/pkgs/development/tools/go-junit-report/default.nix
+index 110cdbfabc9f..af6b72c65fda 100644
+--- a/pkgs/development/tools/go-junit-report/default.nix
++++ b/pkgs/development/tools/go-junit-report/default.nix
+@@ -1,23 +1,24 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
+-  pname = "go-junit-report-unstable";
+-  version = "2018-06-14";
+-  rev = "385fac0ced9acaae6dc5b39144194008ded00697";
+-
+-  goPackagePath = "github.com/jstemmer/go-junit-report";
++buildGoModule rec {
++  pname = "go-junit-report";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+-    inherit rev;
+     owner = "jstemmer";
+     repo = "go-junit-report";
+-    sha256 = "109zs8wpdmc2ijc2khyqija8imay88ka6v50xvrpnnwnd3ywckxi";
++    rev = "v${version}";
++    sha256 = "sha256-/ER99EmYrERBjcJeYeV3GBq6lDjACM0loICg41hUuPQ=";
+   };
+ 
++  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
++
++  ldflags = [ "-s" "-w" ];
++
+   meta = with lib; {
+-    description = "Converts go test output to an xml report, suitable for applications that expect junit xml reports (e.g. Jenkins)";
+-    homepage    = "https://${goPackagePath}";
++    description = "Convert go test output to junit xml";
++    homepage = "https://github.com/jstemmer/go-junit-report";
++    license = licenses.mit;
+     maintainers = with maintainers; [ cryptix ];
+-    license     = licenses.mit;
+   };
+ }
