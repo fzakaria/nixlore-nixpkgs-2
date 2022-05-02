@@ -1,27 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: Fix systemd-cryptenroll TPM2 + fix systemd-tmpfiles-setup-dev.service
-Date: Mon, 02 May 2022 15:25:43 +0000
-Message-ID: <171242.rc862943863@nixpkgs.nixlore.dev>
-In-Reply-To: <171242.rc862865593@nixpkgs.nixlore.dev>
-References: <171242@nixpkgs.nixlore.dev> <171242.rc862865593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-taggit: 2.1.0 -> 3.0.0
+Date: Mon, 02 May 2022 15:27:02 +0000
+Message-ID: <171267.r959212574@nixpkgs.nixlore.dev>
+In-Reply-To: <171267@nixpkgs.nixlore.dev>
+References: <171267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171242#discussion_r862943863
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171267#pullrequestreview-959212574
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -674,7 +670,14 @@ stdenv.mkDerivation {
-> [...]
->    '';
-> -  postFixup = lib.optionalString withEfi ''
-> +
-> +  postFixup = ''
-> +    # Wrap in the correct path for LUKS2 tokens. Must be after the fixup phase
-> +    # or the rpath cleanup removes the directories again.
-> +    for f in lib/systemd/systemd-cryptsetup bin/systemd-cryptenroll; do
-> +      wrapProgram $out/$f --prefix LD_LIBRARY_PATH : ${placeholder "out"}/lib/cryptsetup
+Approved.
 
-No, `${systemd}/lib` is not the same thing as `${systemd}/lib/cryptsetup`
+LGTM
+
+Result of nixpkgs-review pr 171267 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+
+- netbox
+- python310Packages.django-modelcluster
+- python310Packages.django-taggit
+- python39Packages.django-modelcluster
+- python39Packages.django-taggit
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
