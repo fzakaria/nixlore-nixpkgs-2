@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "impartialgrudge" <impartialgrudge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.monty: 2022.1.19 -> 2022.4.26
-Date: Mon, 02 May 2022 15:45:14 +0000
-Message-ID: <171277.patch.50d31845fcc7@nixpkgs.nixlore.dev>
-In-Reply-To: <171277@nixpkgs.nixlore.dev>
-References: <171277@nixpkgs.nixlore.dev>
+Subject: Spotify clients cannot find spotify daemon
+Date: Mon, 02 May 2022 15:57:46 +0000
+Message-ID: <171278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171277/commits/50d31845fcc7f03a33128ffb85550fb8de6dff66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171278
+X-GitHub-Login: impartialgrudge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/monty/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+[spotify-tui](https://github.com/Rigellute/spotify-tui) cannot find the spotifyd service, rendering it unable to play music.
 
-diff --git a/pkgs/development/python-modules/monty/default.nix b/pkgs/development/python-modules/monty/default.nix
-index ea95e2b2d85d..8e115bf3a180 100644
---- a/pkgs/development/python-modules/monty/default.nix
-+++ b/pkgs/development/python-modules/monty/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "monty";
--  version = "2022.1.19";
-+  version = "2022.4.26";
-   disabled = pythonOlder "3.5"; # uses type annotations
- 
-   src = fetchFromGitHub {
-     owner = "materialsvirtuallab";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-CGYYPpXRBvqf6GJYYZUARpzt4XFc5uAw91n21UInYpU=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-SQku10nzTSuO5ISUDyDKAEoMhBBxPzyLNhoAyrlKH+E=";
-   };
- 
-   postPatch = ''
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. Enable the `spotifyd` service in configuration.nix and rebuild.
+2. Edit `~/.config/spotifyd/spotifyd.conf` to include information required by spotifyd
+3. Install, run, and complete the spotify-tui setup.
+4. Check devices by dressing `D`, but spotifyd cannot be found, nor can it play music
+
+### Expected behavior
+I expect spotify-tui to find spotifyd and play music
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/28985840/166238102-6d92e106-bf65-4a59-b1e3-03e074e2434d.png)
+
+### Additional context
+With [spotify-qt](https://github.com/kraxarn/spotify-qt), I had the personal problem of being unable to find the daemon, like [where the maintainer said it should be](https://github.com/kraxarn/spotify-qt/issues/26#issuecomment-678826942) - rendering it also unable to play music. Possibly NixOS is putting the daemon at a different path, and not telling either of the apps where it actually is. I have*
+ also verified `spotifyd.service` is running.
+
+### Notify maintainers
+@anderslundstedt
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.34, NixOS, 22.05 (Quokka), 22.05.20220426.e10da1c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0pre20220411_f7276bc`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171278
