@@ -1,26 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: Fix systemd-cryptenroll TPM2 + fix systemd-tmpfiles-setup-dev.service
-Date: Mon, 02 May 2022 13:51:47 +0000
-Message-ID: <171242.rc862863972@nixpkgs.nixlore.dev>
-In-Reply-To: <171242.patch.e01a0827677c@nixpkgs.nixlore.dev>
-References: <171242@nixpkgs.nixlore.dev> <171242.patch.e01a0827677c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] define check-meta.nix configs in config.nix
+Date: Mon, 02 May 2022 13:53:24 +0000
+Message-ID: <171248.rc862865249@nixpkgs.nixlore.dev>
+In-Reply-To: <171248.patch.9f05fc666188@nixpkgs.nixlore.dev>
+References: <171248@nixpkgs.nixlore.dev> <171248.patch.9f05fc666188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171242#discussion_r862863972
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171248#discussion_r862865249
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -641,12 +643,6 @@ stdenv.mkDerivation {
->    '';
->  
->    postInstall = ''
-> -    # sysinit.target: Don't depend on
-> -    # systemd-tmpfiles-setup.service. This interferes with NixOps's
-> -    # send-keys feature (since sshd.service depends indirectly on
-> -    # sysinit.target).
-> -    mv $out/lib/systemd/system/sysinit.target.wants/systemd-tmpfiles-setup-dev.service $out/lib/systemd/system/multi-user.target.wants/
+> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+> @@ -58,6 +58,20 @@ let
+> [...]
+> +      # getEnv part is in check-meta.nix
+> +      defaultText = literalExpression ''false || builtins.getEnv "NIXPKGS_ALLOW_UNFREE" == "1"'';
+> +      description = let
+> +        url = "https://nixos.org/manual/nixpkgs/stable/#sec-allow-unfree";
+> +      in ''
+> +        Whether to allow unfree packages.
+> +
+> +        See <link xlink:href="${url}">Installing unfree packages</link> in the NixOS manual.
 
-Please put this in an additional PR.
+```suggestion
+      description = ''
+        Whether to allow unfree packages.
+
+        See <link xlink:href=https://nixos.org/manual/nixpkgs/stable/#sec-allow-unfree>Installing unfree packages</link> in the NixOS manual.
+```
