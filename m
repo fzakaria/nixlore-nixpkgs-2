@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github: use issue forms for templates
-Date: Mon, 02 May 2022 22:14:50 +0000
-Message-ID: <171258.rc863227989@nixpkgs.nixlore.dev>
-In-Reply-To: <171258.patch.70f3d65f24ae@nixpkgs.nixlore.dev>
-References: <171258@nixpkgs.nixlore.dev> <171258.patch.70f3d65f24ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.svdtools: 0.1.22 -> 0.1.23
+Date: Mon, 02 May 2022 22:14:54 +0000
+Message-ID: <171241.merged.1651529694@nixpkgs.nixlore.dev>
+In-Reply-To: <171241@nixpkgs.nixlore.dev>
+References: <171241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171258#discussion_r863227989
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171241
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/bug_report.yml b/.github/ISSUE_TEMPLATE/bug_report.yml
-> @@ -0,0 +1,59 @@
-> [...]
-> +      required: false
-> +
-> +  - type: textarea
-> +    attributes:
-> +      label: Metadata
-> +      description: Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result here.
-> +    validations:
-> +      required: true
-
-Marking this as required introduces unnecessary overhead for Nixpkgs maintainers who just want to communicate about/track issues on master.
+Merged into master as c079039ba29da349f1bb093e4474eae0c9492987.
