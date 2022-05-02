@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-cryptsetup is broken when used with tpm2
-Date: Mon, 02 May 2022 11:35:15 +0000
-Message-ID: <167994.c1114750407@nixpkgs.nixlore.dev>
-In-Reply-To: <167994@nixpkgs.nixlore.dev>
-References: <167994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-engines.bamboo: 0.7.0 -> 0.7.7
+Date: Mon, 02 May 2022 11:44:40 +0000
+Message-ID: <167901.merged.1651491880@nixpkgs.nixlore.dev>
+In-Reply-To: <167901@nixpkgs.nixlore.dev>
+References: <167901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167994#issuecomment-1114750407
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167901
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix: #171242
+Merged into master as cd3794a21dfc042980a53e3f71380caa9b3dab64.
