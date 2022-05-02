@@ -1,15 +1,19 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 17.0.1 -> 18.0.0
-Date: Mon, 02 May 2022 17:48:35 +0000
-Message-ID: <171066.c1115171141@nixpkgs.nixlore.dev>
-In-Reply-To: <171066@nixpkgs.nixlore.dev>
-References: <171066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20220425 -> 20220430
+Date: Mon, 02 May 2022 17:49:29 +0000
+Message-ID: <171292.c1115172793@nixpkgs.nixlore.dev>
+In-Reply-To: <171292@nixpkgs.nixlore.dev>
+References: <171292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171066#issuecomment-1115171141
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171292#issuecomment-1115172793
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The way the database port is configured changed in a backwards incompatible way in Keycloak 18: https://github.com/keycloak/keycloak/commit/7811f3721a2992739ffa24b855f5772d5a009df5. I have a fix you can pull in here: https://github.com/talyz/nixpkgs/commit/63e5826ac894f6e3b33d68c1c0615bace6bb2b80. With it, all tests pass for me.
+Result of `nixpkgs-review pr 171292` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signalbackup-tools
