@@ -1,89 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.ttp-templates: init at 0.1.3
-Date: Mon, 02 May 2022 08:52:05 +0000
-Message-ID: <171215.patch.64e76cbca5ed@nixpkgs.nixlore.dev>
-In-Reply-To: <171215@nixpkgs.nixlore.dev>
-References: <171215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gdb: 11.2 -> 12.1
+Date: Mon, 02 May 2022 08:55:37 +0000
+Message-ID: <171216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171215/commits/64e76cbca5edd6b12f679ea20b74bc63e834f872
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171216
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ttp-templates/default.nix  | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/ttp-templates/default.nix
+Added trivial updater script.
+Refreshed nix-specific patch with path to debug symbols.
+Dropped upstreamed patches for gcc-12 support and musl support.
 
-diff --git a/pkgs/development/python-modules/ttp-templates/default.nix b/pkgs/development/python-modules/ttp-templates/default.nix
-new file mode 100644
-index 000000000000..46db94782be5
---- /dev/null
-+++ b/pkgs/development/python-modules/ttp-templates/default.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, netmiko
-+, pytestCheckHook
-+, python
-+, pythonOlder
-+, ttp
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ttp-templates";
-+  version = "0.1.3";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "dmulyalin";
-+    repo = "ttp_templates";
-+    rev = version;
-+    hash = "sha256-Qx+z/srYgD67FjXzYrc8xtA99n8shWK7yWj/r/ETN2U=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    ttp
-+  ];
-+
-+  checkInputs = [
-+    netmiko
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "ttp_templates"
-+  ];
-+
-+  pytestFlagsArray = [
-+    # The other tests requires data which is no part of the source
-+    "test/test_ttp_templates_methods.py"
-+    "test/test_yang_openconfig_lldp.py"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Template Text Parser Templates collections";
-+    homepage = "https://github.com/dmulyalin/ttp_templates";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ba279cd37dae..825d476bd8b5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10397,6 +10397,8 @@ in {
- 
-   ttp = callPackage ../development/python-modules/ttp { };
- 
-+  ttp-templates = callPackage ../development/python-modules/ttp-templates { };
-+
-   tubes = callPackage ../development/python-modules/tubes { };
- 
-   tunigo = callPackage ../development/python-modules/tunigo { };
+Changes: https://www.sourceware.org/gdb/download/ANNOUNCEMENT
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171216
+base-commit: a6902b39739e68ef243306222c5eb652b04ef159
