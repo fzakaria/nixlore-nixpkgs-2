@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.scikit-survival: 0.17.1 -> 0.17.2
-Date: Mon, 02 May 2022 08:18:39 +0000
-Message-ID: <170394.c1114608909@nixpkgs.nixlore.dev>
-In-Reply-To: <170394@nixpkgs.nixlore.dev>
-References: <170394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nscd: Fix lib.literalExample deprecation
+Date: Mon, 02 May 2022 08:46:11 +0000
+Message-ID: <170412.merged.1651481171@nixpkgs.nixlore.dev>
+In-Reply-To: <170412@nixpkgs.nixlore.dev>
+References: <170412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170394#issuecomment-1114608909
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170412
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Merged into master as 757278a53c11065e89f530b53b07a6b895838f30.
