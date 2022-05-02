@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin: deprecate phases
-Date: Sat, 30 Apr 2022 16:58:05 +0000
-Message-ID: <161270.merged.1651337885@nixpkgs.nixlore.dev>
-In-Reply-To: <161270@nixpkgs.nixlore.dev>
-References: <161270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubico-piv-tool: 2.0.0 -> 2.2.1
+Date: Mon, 02 May 2022 13:10:09 +0000
+Message-ID: <161198.c1114840317@nixpkgs.nixlore.dev>
+In-Reply-To: <161198@nixpkgs.nixlore.dev>
+References: <161198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161270
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161198#issuecomment-1114840317
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 02dbca8c2b6df7ef5c827005cbb61f1d4ad99751.
+Turns out that there's a man page generated upstream at release, so we don't have to regenerate it during the build. This removes the TODO.
