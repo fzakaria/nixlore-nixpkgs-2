@@ -1,39 +1,69 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] define check-meta.nix configs in config.nix
-Date: Mon, 02 May 2022 12:51:53 +0000
-Message-ID: <171248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] config.allowUnfree: define as option
+Date: Mon, 02 May 2022 12:51:54 +0000
+Message-ID: <171248.patch.1c49b8126385@nixpkgs.nixlore.dev>
+In-Reply-To: <171248@nixpkgs.nixlore.dev>
+References: <171248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171248/commits/1c49b81263858c69b932da05ae63a7767b308e74
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171248
-base-commit: c3d245708475479761eec225c8bdd9237a8dc627
+ nixos/modules/hardware/all-firmware.nix |  2 +-
+ pkgs/stdenv/generic/check-meta.nix      |  2 +-
+ pkgs/top-level/config.nix               | 12 ++++++++++++
+ 3 files changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
+index 176056d0a917..da2bc8ffef4b 100644
+--- a/nixos/modules/hardware/all-firmware.nix
++++ b/nixos/modules/hardware/all-firmware.nix
+@@ -72,7 +72,7 @@ in {
+     })
+     (mkIf cfg.enableAllFirmware {
+       assertions = [{
+-        assertion = !cfg.enableAllFirmware || (config.nixpkgs.config.allowUnfree or false);
++        assertion = !cfg.enableAllFirmware || config.nixpkgs.config.allowUnfree;
+         message = ''
+           the list of hardware.enableAllFirmware contains non-redistributable licensed firmware files.
+             This requires nixpkgs.config.allowUnfree to be true.
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 8ad5fa6b89bd..9903ceec0e36 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -13,7 +13,7 @@ let
+   # for why this defaults to false, but I (@copumpkin) want to default it to true soon.
+   shouldCheckMeta = config.checkMeta or false;
+ 
+-  allowUnfree = config.allowUnfree or false
++  allowUnfree = config.allowUnfree
+     || builtins.getEnv "NIXPKGS_ALLOW_UNFREE" == "1";
+ 
+   allowlist = config.allowlistedLicenses or config.whitelistedLicenses or [];
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 1ee44a47af9f..cb713ec27730 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -58,6 +58,18 @@ let
+       '';
+     };
+ 
++    allowUnfree = mkOption {
++      type = types.bool;
++      default = false;
++      # getEnv part is in check-meta.nix
++      defaultText = literalExpression ''false || builtins.getEnv "NIXPKGS_ALLOW_UNFREE" == "1"'';
++      description = ''
++        Whether to allow unfree packages.
++
++        See <link xlink:href="https://nixos.org/manual/nixpkgs/stable/#sec-allow-unfree">Installing unfree packages</link> in the NixOS manual.
++      '';
++    };
++
+   };
+ 
+ in {
