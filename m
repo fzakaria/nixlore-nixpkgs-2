@@ -1,29 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv/check-meta: add a warning for maintainerless derivations
-Date: Mon, 02 May 2022 20:06:34 +0000
-Message-ID: <170992.rc863152040@nixpkgs.nixlore.dev>
-In-Reply-To: <170992.patch.3a34b6c820b1@nixpkgs.nixlore.dev>
-References: <170992@nixpkgs.nixlore.dev> <170992.patch.3a34b6c820b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] BCHD: init at 0.18.1
+Date: Mon, 02 May 2022 20:11:14 +0000
+Message-ID: <171026.rc863154927@nixpkgs.nixlore.dev>
+In-Reply-To: <171026.patch.2b13878dac64@nixpkgs.nixlore.dev>
+References: <171026@nixpkgs.nixlore.dev> <171026.patch.2b13878dac64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170992#discussion_r863152040
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171026#discussion_r863154927
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-> @@ -50,6 +50,18 @@ let
->        '';
->      };
->  
-> +    showDerivationWarnings = mkOption {
-> +      type = types.bool;
-> +      default = false;
+> diff --git a/pkgs/applications/blockchains/bchd/default.nix b/pkgs/applications/blockchains/bchd/default.nix
+> @@ -0,0 +1,23 @@
+> +{ buildGoModule, fetchFromGitHub, lib }:
+> +buildGoModule rec {
 
 ```suggestion
-      type = types.enum [ "hasNoMaintainers" ];
-      default = [ ];
-```
+{ buildGoModule, fetchFromGitHub, lib }:
 
-maybe as a enum so users could pick which warnings they want shown
+buildGoModule rec {
+```
