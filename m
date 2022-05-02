@@ -1,80 +1,39 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/flakes: move eachSystem from flake-utils
-Date: Mon, 02 May 2022 10:56:15 +0000
-Message-ID: <171235.patch.a7d58781a835@nixpkgs.nixlore.dev>
-In-Reply-To: <171235@nixpkgs.nixlore.dev>
-References: <171235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inspircd: 3.12.0 -> 3.13.0
+Date: Mon, 02 May 2022 10:57:13 +0000
+Message-ID: <171236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171235/commits/a7d58781a835a3c08685da681e407ac7c9335b06
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171236
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/flakes.nix | 53 ++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
+###### Description of changes
 
-diff --git a/lib/flakes.nix b/lib/flakes.nix
-index 4dc027b6c9b3..f564f53cf461 100644
---- a/lib/flakes.nix
-+++ b/lib/flakes.nix
-@@ -19,4 +19,57 @@ rec {
-     in
-     self;
- 
-+
-+  /* Builds a map from <attr>=value to <attr>.<system>=value for each system,
-+     except for the `hydraJobs` attribute, where it maps the inner attributes,
-+     from hydraJobs.<attr>=value to hydraJobs.<attr>.<system>=value.
-+
-+     Example:
-+       eachSystem [ "x86_64-linux" "aarch64-linux" ] (system: { hello = 42; })
-+       => { hello = { aarch64-linux = 42; x86_64-linux = 42; }; }
-+  */
-+  eachSystem = systems: f:
-+    let
-+      # Used to match Hydra's convention of how to define jobs. Basically transforms
-+      #
-+      #     hydraJobs = {
-+      #       hello = <derivation>;
-+      #       haskellPackages.aeson = <derivation>;
-+      #     }
-+      #
-+      # to
-+      #
-+      #     hydraJobs = {
-+      #       hello.x86_64-linux = <derivation>;
-+      #       haskellPackages.aeson.x86_64-linux = <derivation>;
-+      #     }
-+      #
-+      # if the given flake does `eachSystem [ "x86_64-linux" ] { ... }`.
-+      pushDownSystem = system: merged:
-+        builtins.mapAttrs
-+          (name: value:
-+            if ! (builtins.isAttrs value) then value
-+            else if lib.isDerivation value then (merged.${name} or {}) // { ${system} = value; }
-+            else pushDownSystem system (merged.${name} or {}) value);
-+
-+      # Merge together the outputs for all systems.
-+      op = attrs: system:
-+        let
-+          ret = f system;
-+          op = attrs: key:
-+            let
-+              appendSystem = key: system: ret:
-+                if key == "hydraJobs"
-+                  then (pushDownSystem system (attrs.hydraJobs or {}) ret.hydraJobs)
-+                  else { ${system} = ret.${key}; };
-+            in attrs //
-+              {
-+                ${key} = (attrs.${key} or { })
-+                  // (appendSystem key system ret);
-+              }
-+          ;
-+        in
-+        builtins.foldl' op attrs (builtins.attrNames ret);
-+    in
-+    builtins.foldl' op { } systems;
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171236
+base-commit: a585b1c70900a1ecf0a782eb0f6f09d405e5e6e3
