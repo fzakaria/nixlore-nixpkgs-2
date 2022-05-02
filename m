@@ -1,37 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sopel: 7.1.8 -> 7.1.9
-Date: Mon, 02 May 2022 10:28:42 +0000
-Message-ID: <171229.patch.67d46db17491@nixpkgs.nixlore.dev>
-In-Reply-To: <171229@nixpkgs.nixlore.dev>
-References: <171229@nixpkgs.nixlore.dev>
+Subject: Can't install LaTeX with doc: collision dvipdfmx
+Date: Mon, 02 May 2022 10:31:52 +0000
+Message-ID: <171230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171229/commits/67d46db17491029d8c040f0fed132998254555e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171230
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sopel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+In NixOs unstable, I installed Texlive with the documentation:
+```
+    (texlive.combine {
+      inherit (texlive) scheme-full;
+      pkgFilter = pkg: lib.elem pkg.tlType [ "run" "bin" "doc" ];
+    })
+```
+to avoid this issue https://github.com/NixOS/nixpkgs/issues/171218, I also need to switch first my configuration to (maybe a smaller number would also work):
+```
+  security.pam.loginLimits = [{
+    domain = "*";
+    type = "soft";
+    item = "nofile";
+    value = "262144";
+  }];
+```
+then I get an error:
+```
+building '/nix/store/abkk30qqmcz8glismg1ahcyg42wjv08y-texlive-combined-2021.drv'...
+error: collision between `/nix/store/qhgzxnry5lljagbsv9chafjcmgn6p186-texlive-dvipdfmx.doc-61101/doc/man/man1/dvipdfmx.1' and `/nix/store/0h425354rllsyzn3xz2pb6iyfh9hqy9y-texlive-bin-2021-doc/doc/man/man1/dvipdfmx.1'
+error: builder for '/nix/store/abkk30qqmcz8glismg1ahcyg42wjv08y-texlive-combined-2021.drv' failed with exit code 25
+error: 1 dependencies of derivation '/nix/store/6wgslqcfbkpjird7rbik39k4kg7ya5nb-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/95ic53n912pjin89i8qjcks9f49mkr5m-nixos-system-bestos-22.05pre-git.drv' failed to build
+```
+### Notify maintainers
 
-diff --git a/pkgs/development/python-modules/sopel/default.nix b/pkgs/development/python-modules/sopel/default.nix
-index bbc3f8edbf2d..7f10b9646bff 100644
---- a/pkgs/development/python-modules/sopel/default.nix
-+++ b/pkgs/development/python-modules/sopel/default.nix
-@@ -13,12 +13,12 @@
- 
- buildPythonPackage rec {
-   pname = "sopel";
--  version = "7.1.8";
-+  version = "7.1.9";
-   disabled = isPyPy;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-zxb95GVcDrd3FG/k+0PLg+dVlMgQpf1ntG8jF/zpHH4=";
-+    sha256 = "sha256-IJ+ovLQv6/UU1oepmUQjzaWBG3Rdd3xvui7FjK85Urs=";
-   };
- 
-   propagatedBuildInputs = [
+@xworld21 @veprbl
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.34, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0pre20220411_f7276bc`
+ - channels(leo): `"nixos-unstable-22.05pre369988.1ffba9f2f68, local-nixos-unstable-22.05pre366144.bc4b9eef3ce, home-manager, local-nixpkgs-unstable-21.11pre304920.dd98b100651, nixos-20-03-20.03.3328.6d1a044fc9f, test"`
+ - channels(root): `"nixos-21.11pre325514.a4bf4434570"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171230
