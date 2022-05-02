@@ -1,54 +1,41 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coreboot-toolchain: move patchShebangs outside of fetchgit
-Date: Mon, 02 May 2022 10:08:19 +0000
-Message-ID: <171223.patch.f18e17b2d2dc@nixpkgs.nixlore.dev>
-In-Reply-To: <171223@nixpkgs.nixlore.dev>
-References: <171223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] godns: 2.7.5 -> 2.7.6
+Date: Mon, 02 May 2022 10:08:29 +0000
+Message-ID: <171224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171223/commits/f18e17b2d2dc383c26f19fed82fa8fd1260aaf0f
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171224
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit fixes the issue described in detail in the commit message
-of the previous commit.
----
- .../tools/misc/coreboot-toolchain/default.nix            | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-index b4403938c72c..7e3604c3511a 100644
---- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-+++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-@@ -1,4 +1,4 @@
--{ lib, callPackage }:
-+{ stdenv, lib, callPackage }:
- let
-   common = arch: callPackage (
-     { bison
-@@ -22,12 +22,11 @@ let
-       src = fetchgit {
-         url = "https://review.coreboot.org/coreboot";
-         rev = version;
--        sha256 = "073n8yid3v0l9wgwnrdqrlgzaj9mnhs33a007dgr7xq3z0iw3i52";
-+        sha256 = "sha256-PCum+IvJ136eZQLovUi9u4xTLLs17MkMP5Oc0/2mMY4=";
-         fetchSubmodules = false;
-         leaveDotGit = true;
-         postFetch = ''
--          patchShebangs $out/util/crossgcc/buildgcc
--          PATH=${lib.makeBinPath [ getopt ]}:$PATH $out/util/crossgcc/buildgcc -W > $out/.crossgcc_version
-+          PATH=${lib.makeBinPath [ getopt ]}:$PATH ${stdenv.shell} $out/util/crossgcc/buildgcc -W > $out/.crossgcc_version
-           rm -rf $out/.git
-         '';
-         allowedRequisites = [ ];
-@@ -41,6 +40,8 @@ let
-       dontInstall = true;
- 
-       postPatch = ''
-+        patchShebangs $out/util/crossgcc/buildgcc
-+
-         mkdir -p util/crossgcc/tarballs
- 
-         ${lib.concatMapStringsSep "\n" (
+Update godns to [2.7.6](https://github.com/TimothyYe/godns/releases/tag/v2.7.6).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171224
+base-commit: fb679d351ad1a9b5ef97441f55f790c94b9aec46
