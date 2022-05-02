@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.svdtools: 0.1.22 -> 0.1.23
-Date: Mon, 02 May 2022 11:26:08 +0000
-Message-ID: <171241.patch.8fc246e8cf68@nixpkgs.nixlore.dev>
-In-Reply-To: <171241@nixpkgs.nixlore.dev>
-References: <171241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adreaper: init at 1.1
+Date: Mon, 02 May 2022 11:27:28 +0000
+Message-ID: <171231.c1114744914@nixpkgs.nixlore.dev>
+In-Reply-To: <171231@nixpkgs.nixlore.dev>
+References: <171231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171241/commits/8fc246e8cf6803d63526eba0baacfa3332ab0e4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171231#issuecomment-1114744914
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/svdtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 171231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/svdtools/default.nix b/pkgs/development/python-modules/svdtools/default.nix
-index 98b59c18bdc3..21e6a143ce7e 100644
---- a/pkgs/development/python-modules/svdtools/default.nix
-+++ b/pkgs/development/python-modules/svdtools/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "svdtools";
--  version = "0.1.22";
-+  version = "0.1.23";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit version pname;
--    hash = "sha256-5zMuCFCvh7BXr9BbyyDhWw1Lt/Fomv0SALiPJQbxJNQ=";
-+    hash = "sha256-LuursRuUZEDLbk9Wbnq/S0dsZHbzIJo1YCSVFMUoiog=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- adreaper
