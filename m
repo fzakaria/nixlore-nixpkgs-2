@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytelegrambotapi: 4.4.1 -> 4.5.0
-Date: Mon, 02 May 2022 15:33:06 +0000
-Message-ID: <171275.patch.29c45ec1f324@nixpkgs.nixlore.dev>
-In-Reply-To: <171275@nixpkgs.nixlore.dev>
-References: <171275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.gradient: 1.11.0 -> 2.0.3
+Date: Mon, 02 May 2022 15:33:40 +0000
+Message-ID: <171253.r959220210@nixpkgs.nixlore.dev>
+In-Reply-To: <171253@nixpkgs.nixlore.dev>
+References: <171253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171275/commits/29c45ec1f324234509045f44deaf9d708d14ed47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171253#pullrequestreview-959220210
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyTelegramBotAPI/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-index 508e6f71d11f..36f25fce9d14 100644
---- a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-+++ b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyTelegramBotAPI";
--  version = "4.4.1";
-+  version = "4.5.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-3Qppp/UDKiGChnvMOgW8EKygI75gYzv37c0ctExmK+g=";
-+    hash = "sha256-Jonbb26MbK/LKztFkB7IlaHQm98DPYn4lYK4ikDPpaE=";
-   };
- 
-   propagatedBuildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 171253 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.gradient
+- python39Packages.gradient
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
