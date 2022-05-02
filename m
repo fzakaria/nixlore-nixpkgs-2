@@ -1,54 +1,27 @@
-From: "techknowlogick" <techknowlogick@gitea.io>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite-utils: 3.26 -> 3.26.1
-Date: Mon, 02 May 2022 22:54:49 +0000
-Message-ID: <171323.patch.23c4e4aa6d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <171323@nixpkgs.nixlore.dev>
-References: <171323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warpd: init at 1.2.2
+Date: Mon, 02 May 2022 23:00:58 +0000
+Message-ID: <171304.rc863247341@nixpkgs.nixlore.dev>
+In-Reply-To: <171304.rc863196579@nixpkgs.nixlore.dev>
+References: <171304@nixpkgs.nixlore.dev> <171304.rc863196579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171323/commits/23c4e4aa6d0d0ab67e54d22e4fdc6692d02349cd
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171304#discussion_r863247341
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sqlite-utils/default.nix           | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/X11/warpd/default.nix b/pkgs/tools/X11/warpd/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    libXtst
+> +    libX11
+> +    libXext
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,share/man/man1}
+> +    install -m644 warpd.1.gz $out/share/man/man1/
 
-diff --git a/pkgs/development/python-modules/sqlite-utils/default.nix b/pkgs/development/python-modules/sqlite-utils/default.nix
-index b3621802a097..d7f07eea073c 100644
---- a/pkgs/development/python-modules/sqlite-utils/default.nix
-+++ b/pkgs/development/python-modules/sqlite-utils/default.nix
-@@ -14,16 +14,21 @@
- 
- buildPythonPackage rec {
-   pname = "sqlite-utils";
--  version = "3.26";
-+  version = "3.26.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-G2Fy9PEYtq0dIWhsgV4HZa5y+wLxcI3CYSgDL6ijkdo=";
-+    hash = "sha256-GK/036zijOSi9IWZSFifXrexY8dyo6cfwWyaF06x82c=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "click-default-group-wheel" "click-default-group"
-+  '';
-+
-   propagatedBuildInputs = [
-     click
-     click-default-group
-@@ -45,6 +50,6 @@ buildPythonPackage rec {
-     description = "Python CLI utility and library for manipulating SQLite databases";
-     homepage = "https://github.com/simonw/sqlite-utils";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ meatcar ];
-+    maintainers = with maintainers; [ meatcar techknowlogick ];
-   };
- }
+OK, change to `installManPage`
