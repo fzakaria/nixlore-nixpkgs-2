@@ -1,44 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adreaper: init at 1.1
-Date: Mon, 02 May 2022 10:32:24 +0000
-Message-ID: <171231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adreaper: init at 1.1
+Date: Mon, 02 May 2022 10:32:25 +0000
+Message-ID: <171231.patch.f5a3980a5b24@nixpkgs.nixlore.dev>
+In-Reply-To: <171231@nixpkgs.nixlore.dev>
+References: <171231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171231/commits/f5a3980a5b24bbffef9b66aba48b1eba6cfa05c8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Enumeration tool for Windows Active Directories
-
-https://github.com/AidenPearce369/ADReaper
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171231
-base-commit: 71285d11fde6c9c32a6950fb4a5aa0d87acf40e0
+ pkgs/tools/security/adreaper/default.nix | 33 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/security/adreaper/default.nix
+
+diff --git a/pkgs/tools/security/adreaper/default.nix b/pkgs/tools/security/adreaper/default.nix
+new file mode 100644
+index 000000000000..e0329a83f62b
+--- /dev/null
++++ b/pkgs/tools/security/adreaper/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "adreaper";
++  version = "1.1";
++
++  src = fetchFromGitHub {
++    owner = "AidenPearce369";
++    repo = "ADReaper";
++    rev = "ADReaperv${version}";
++    sha256 = "sha256-+FCb5TV9MUcRyex2M4rn2RhcIsXQFbtm1T4r7MpcRQs=";
++  };
++
++  vendorSha256 = "sha256-lU39kj/uz0l7Rodsu6+UMv2o579eu1KUbutUNZni7bM=";
++
++  postInstall = lib.optionalString (!stdenv.isDarwin) ''
++    mv $out/bin/ADReaper $out/bin/$pname
++  '';
++
++  meta = with lib; {
++    description = "Enumeration tool for Windows Active Directories";
++    homepage = "https://github.com/AidenPearce369/ADReaper";
++    # Upstream doesn't have a license yet
++    # https://github.com/AidenPearce369/ADReaper/issues/2
++    license = with licenses; [ unfree ];
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "ADReaper";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e780640be541..38a48914f602 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14684,6 +14684,8 @@ with pkgs;
+ 
+   actionlint = callPackage ../development/tools/analysis/actionlint { };
+ 
++  adreaper = callPackage ../tools/security/adreaper { };
++
+   adtool = callPackage ../tools/admin/adtool { };
+ 
+   inherit (callPackage ../development/tools/alloy {
