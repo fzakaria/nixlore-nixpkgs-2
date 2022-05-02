@@ -1,60 +1,73 @@
 From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] libraspberrypi: passthru.version
-Date: Mon, 02 May 2022 19:56:43 +0000
-Message-ID: <171308.patch.886c155f2b5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] raspberrypiWirelessFirmware: passthru.version
+Date: Mon, 02 May 2022 19:56:44 +0000
+Message-ID: <171308.patch.355c578aa377@nixpkgs.nixlore.dev>
 In-Reply-To: <171308@nixpkgs.nixlore.dev>
 References: <171308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171308/commits/886c155f2b5f01a9092cb815622c467dd07f878d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171308/commits/355c578aa377ad01384ccd035431f20a85f48222
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libraspberrypi/default.nix          | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ .../firmware/raspberrypi-wireless/default.nix | 25 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libraspberrypi/default.nix b/pkgs/development/libraries/libraspberrypi/default.nix
-index bc0ae86aec35..152525688f77 100644
---- a/pkgs/development/libraries/libraspberrypi/default.nix
-+++ b/pkgs/development/libraries/libraspberrypi/default.nix
-@@ -1,19 +1,24 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , fetchpatch
- , cmake
- , pkg-config
- }:
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
+index 987eb357109c..2bd48ceb4ef1 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
+@@ -1,23 +1,36 @@
+ { lib, stdenvNoCC, fetchFromGitHub }:
  
-+let verinfo = {
-+  rev = "54fd97ae4066a10b6b02089bc769ceed328737e0";
-+  hash = "sha512-f7tBgIykcIdkwcFjBKk5ooD/5Bsyrd/0OFr7LNCwWFYeE4DH3XA7UR7YjArkwqUVCVBByr82EOaacw0g1blOkw==";
-+  version = "unstable-2022-06-16";
-+}; in
- stdenv.mkDerivation rec {
-   pname = "libraspberrypi";
--  version = "unstable-2022-06-16";
++let
++  verinfo = {
++    version = "2022-07-06";
++    btfw = {
++      rev = "dd840d991939f5046959b8c564596c7228f9d41d";
++      hash = "sha512-XvF6IHDoKBJkSs0Wyt8O1vcCMpSNS9WSYopn0+EyCr4btABGsHWTkgxb4nQbd+VbE6Ls2dcKr+c+X6aw/y1jhQ==";
++    };
++    wififw = {
++      rev = "541e5a05d152e7e6f0d9be45622e4a3741e51c02";
++      hash = "sha512-0erVWiFom0V5AMu+XlolJnY9Q5/RCFlZwUovMBMNdEPb+L5rHcCdrA7zehDX1oRNe8DPb4S5gjny0iG/G7G6NQ==";
++    };
++  };
++in
+ stdenvNoCC.mkDerivation {
+   pname = "raspberrypi-wireless-firmware";
+-  version = "2022-07-06";
 +  version = verinfo.version;
  
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = "userland";
--    rev = "54fd97ae4066a10b6b02089bc769ceed328737e0";
--    hash = "sha512-f7tBgIykcIdkwcFjBKk5ooD/5Bsyrd/0OFr7LNCwWFYeE4DH3XA7UR7YjArkwqUVCVBByr82EOaacw0g1blOkw==";
-+    inherit (verinfo) rev hash;
-   };
- 
-   patches = [
-@@ -30,6 +35,8 @@ stdenv.mkDerivation rec {
-     "-DVMCS_INSTALL_PREFIX=${placeholder "out"}"
+   srcs = [
+     (fetchFromGitHub {
+       name = "bluez-firmware";
+       owner = "RPi-Distro";
+       repo = "bluez-firmware";
+-      rev = "dd840d991939f5046959b8c564596c7228f9d41d";
+-      hash = "sha512-XvF6IHDoKBJkSs0Wyt8O1vcCMpSNS9WSYopn0+EyCr4btABGsHWTkgxb4nQbd+VbE6Ls2dcKr+c+X6aw/y1jhQ==";
++      rev = verinfo.btfw.rev;
++      hash = verinfo.btfw.hash;
+     })
+     (fetchFromGitHub {
+       name = "firmware-nonfree";
+       owner = "RPi-Distro";
+       repo = "firmware-nonfree";
+-      rev = "541e5a05d152e7e6f0d9be45622e4a3741e51c02";
+-      hash = "sha512-0erVWiFom0V5AMu+XlolJnY9Q5/RCFlZwUovMBMNdEPb+L5rHcCdrA7zehDX1oRNe8DPb4S5gjny0iG/G7G6NQ==";
++      rev = verinfo.wififw.rev;
++      hash = verinfo.wififw.hash;
+     })
    ];
+ 
+@@ -45,6 +58,8 @@ stdenvNoCC.mkDerivation {
+     runHook postInstall
+   '';
  
 +  passthru.verinfo = verinfo;
 +
    meta = with lib; {
-     description = "Userland tools & libraries for interfacing with Raspberry Pi hardware";
-     homepage = "https://github.com/raspberrypi/userland";
+     description = "Firmware for builtin Wifi/Bluetooth devices in the Raspberry Pi 3+ and Zero W";
+     homepage = "https://github.com/RPi-Distro/firmware-nonfree";
