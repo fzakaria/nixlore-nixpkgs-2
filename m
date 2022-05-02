@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: init at 1.7.6
-Date: Mon, 02 May 2022 08:32:26 +0000
-Message-ID: <170711.c1114620028@nixpkgs.nixlore.dev>
-In-Reply-To: <170711@nixpkgs.nixlore.dev>
-References: <170711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv/check-meta: add a warning for maintainerless derivations
+Date: Mon, 02 May 2022 08:35:08 +0000
+Message-ID: <170992.c1114622162@nixpkgs.nixlore.dev>
+In-Reply-To: <170992@nixpkgs.nixlore.dev>
+References: <170992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170711#issuecomment-1114620028
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170992#issuecomment-1114622162
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Please add to `pkgs/top-level/config.nix`.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/498
+See #166792 https://github.com/NixOS/nixpkgs/pull/171163
