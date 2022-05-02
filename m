@@ -1,54 +1,44 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't install LaTeX with doc: collision dvipdfmx
-Date: Mon, 02 May 2022 10:31:52 +0000
-Message-ID: <171230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adreaper: init at 1.1
+Date: Mon, 02 May 2022 10:32:24 +0000
+Message-ID: <171231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171230
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171231
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-In NixOs unstable, I installed Texlive with the documentation:
-```
-    (texlive.combine {
-      inherit (texlive) scheme-full;
-      pkgFilter = pkg: lib.elem pkg.tlType [ "run" "bin" "doc" ];
-    })
-```
-to avoid this issue https://github.com/NixOS/nixpkgs/issues/171218, I also need to switch first my configuration to (maybe a smaller number would also work):
-```
-  security.pam.loginLimits = [{
-    domain = "*";
-    type = "soft";
-    item = "nofile";
-    value = "262144";
-  }];
-```
-then I get an error:
-```
-building '/nix/store/abkk30qqmcz8glismg1ahcyg42wjv08y-texlive-combined-2021.drv'...
-error: collision between `/nix/store/qhgzxnry5lljagbsv9chafjcmgn6p186-texlive-dvipdfmx.doc-61101/doc/man/man1/dvipdfmx.1' and `/nix/store/0h425354rllsyzn3xz2pb6iyfh9hqy9y-texlive-bin-2021-doc/doc/man/man1/dvipdfmx.1'
-error: builder for '/nix/store/abkk30qqmcz8glismg1ahcyg42wjv08y-texlive-combined-2021.drv' failed with exit code 25
-error: 1 dependencies of derivation '/nix/store/6wgslqcfbkpjird7rbik39k4kg7ya5nb-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/95ic53n912pjin89i8qjcks9f49mkr5m-nixos-system-bestos-22.05pre-git.drv' failed to build
-```
-### Notify maintainers
+###### Description of changes
+Enumeration tool for Windows Active Directories
 
-@xworld21 @veprbl
+https://github.com/AidenPearce369/ADReaper
 
-### Metadata
+Related to https://github.com/NixOS/nixpkgs/issues/81418
 
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.34, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0pre20220411_f7276bc`
- - channels(leo): `"nixos-unstable-22.05pre369988.1ffba9f2f68, local-nixos-unstable-22.05pre366144.bc4b9eef3ce, home-manager, local-nixpkgs-unstable-21.11pre304920.dd98b100651, nixos-20-03-20.03.3328.6d1a044fc9f, test"`
- - channels(root): `"nixos-21.11pre325514.a4bf4434570"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/171230
+GitHub: https://github.com/NixOS/nixpkgs/pull/171231
+base-commit: 71285d11fde6c9c32a6950fb4a5aa0d87acf40e0
