@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Buggy spellCheckerLanguage option in signal-desktop/default.nix
-Date: Sun, 01 May 2022 14:24:20 +0000
-Message-ID: <113346.c1114252254@nixpkgs.nixlore.dev>
-In-Reply-To: <113346@nixpkgs.nixlore.dev>
-References: <113346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postrunner: init at 1.0.5
+Date: Mon, 02 May 2022 12:19:48 +0000
+Message-ID: <113317.c1114783511@nixpkgs.nixlore.dev>
+In-Reply-To: <113317@nixpkgs.nixlore.dev>
+References: <113317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113346#issuecomment-1114252254
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113317#issuecomment-1114783511
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+As we don't squash on merge, perhaps the last 3 commits could be squashed into one `postrunner: init at 1.0.5` commit?
