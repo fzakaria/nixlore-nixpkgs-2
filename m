@@ -1,77 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.poetry-dynamic-versioning: update inputs
-Date: Mon, 02 May 2022 13:48:21 +0000
-Message-ID: <171254.patch.75f801a8b1b1@nixpkgs.nixlore.dev>
-In-Reply-To: <171254@nixpkgs.nixlore.dev>
-References: <171254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: Fix systemd-cryptenroll TPM2 + fix systemd-tmpfiles-setup-dev.service
+Date: Mon, 02 May 2022 13:51:47 +0000
+Message-ID: <171242.rc862863972@nixpkgs.nixlore.dev>
+In-Reply-To: <171242.patch.e01a0827677c@nixpkgs.nixlore.dev>
+References: <171242@nixpkgs.nixlore.dev> <171242.patch.e01a0827677c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171254/commits/75f801a8b1b1b933c754e95250e8b4392e44ddef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171242#discussion_r862863972
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../poetry-dynamic-versioning/default.nix     | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -641,12 +643,6 @@ stdenv.mkDerivation {
+>    '';
+>  
+>    postInstall = ''
+> -    # sysinit.target: Don't depend on
+> -    # systemd-tmpfiles-setup.service. This interferes with NixOps's
+> -    # send-keys feature (since sshd.service depends indirectly on
+> -    # sysinit.target).
+> -    mv $out/lib/systemd/system/sysinit.target.wants/systemd-tmpfiles-setup-dev.service $out/lib/systemd/system/multi-user.target.wants/
 
-diff --git a/pkgs/development/python-modules/poetry-dynamic-versioning/default.nix b/pkgs/development/python-modules/poetry-dynamic-versioning/default.nix
-index 7b445ae6a125..b662452d8a0b 100644
---- a/pkgs/development/python-modules/poetry-dynamic-versioning/default.nix
-+++ b/pkgs/development/python-modules/poetry-dynamic-versioning/default.nix
-@@ -1,15 +1,15 @@
- { lib
- , buildPythonPackage
--, fetchFromGitHub
--, pytestCheckHook
--, pythonOlder
- , dunamai
-+, fetchFromGitHub
- , jinja2
- , markupsafe
- , poetry-core
--, pytest
-+, pytestCheckHook
-+, pythonOlder
- , tomlkit
- }:
-+
- buildPythonPackage rec {
-   pname = "poetry-dynamic-versioning";
-   version = "0.15.0";
-@@ -24,16 +24,20 @@ buildPythonPackage rec {
-     hash = "sha256-RHCP5SakizURg5MwD96Bxs/NvoTdPSCKWVYt5m4meLA=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
- 
-   propagatedBuildInputs = [
-     dunamai
--    tomlkit
-     jinja2
-     markupsafe
-+    tomlkit
-   ];
- 
--  checkInputs = [ pytestCheckHook ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   disabledTests = [
-     # these require .git, but leaveDotGit = true doesn't help
-@@ -41,7 +45,9 @@ buildPythonPackage rec {
-     "test__get_version__format_jinja"
-   ];
- 
--  pythonImportsCheck = [ "poetry_dynamic_versioning" ];
-+  pythonImportsCheck = [
-+    "poetry_dynamic_versioning"
-+  ];
- 
-   meta = with lib; {
-     description = "Plugin for Poetry to enable dynamic versioning based on VCS tags";
+Please put this in an additional PR.
