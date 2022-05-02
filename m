@@ -1,19 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki-bin: 2.1.49 -> 2.1.51
-Date: Sun, 01 May 2022 22:24:26 +0000
-Message-ID: <168300.r958636660@nixpkgs.nixlore.dev>
-In-Reply-To: <168300@nixpkgs.nixlore.dev>
-References: <168300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad-pack: 2022-02-11 -> 2022-04-12
+Date: Mon, 02 May 2022 09:24:28 +0000
+Message-ID: <168352.merged.1651483468@nixpkgs.nixlore.dev>
+In-Reply-To: <168352@nixpkgs.nixlore.dev>
+References: <168352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168300#pullrequestreview-958636660
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168352
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on x86_64-linux and can confirm it's working again.
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+Merged into master as 5441b2def7327f5b6340c79c61ad9b29ad0034c3.
