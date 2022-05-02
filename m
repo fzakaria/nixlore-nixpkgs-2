@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colmena: 0.2.2 -> 0.3.0
-Date: Mon, 02 May 2022 23:07:54 +0000
-Message-ID: <170709.merged.1651532874@nixpkgs.nixlore.dev>
-In-Reply-To: <170709@nixpkgs.nixlore.dev>
-References: <170709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python39Packages.fontmake: init at 3.3.0
+Date: Mon, 02 May 2022 23:12:42 +0000
+Message-ID: <170618.rc863251526@nixpkgs.nixlore.dev>
+In-Reply-To: <170618.rc862107192@nixpkgs.nixlore.dev>
+References: <170618@nixpkgs.nixlore.dev> <170618.rc862107192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170709
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170618#discussion_r863251526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c69577b23bca5431f6849edc9768b7e0d9d4001.
+> diff --git a/pkgs/development/python-modules/skia-pathops/default.nix b/pkgs/development/python-modules/skia-pathops/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  src = fetchPypi{
+> +    pname = "skia_pathops";
+> +    inherit version format;
+> +    dist = "cp39";
+> +    python = "cp39";
+> +    abi = "cp39";
+> +    platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
+> +    sha256 = "GTKjh7FMlmH0pXjP10pxsBQ2rcxO89D1JrhbfT8o8qM=";
+
+Yes and not really at this point.
