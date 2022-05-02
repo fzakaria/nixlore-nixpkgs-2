@@ -1,15 +1,15 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] relpipe: init at 0.17.1
-Date: Tue, 19 Apr 2022 02:42:49 +0000
-Message-ID: <89787.closed.1650336169@nixpkgs.nixlore.dev>
-In-Reply-To: <89787@nixpkgs.nixlore.dev>
-References: <89787@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox: shared clipboard does not work
+Date: Mon, 02 May 2022 07:24:22 +0000
+Message-ID: <89923.c1114571334@nixpkgs.nixlore.dev>
+In-Reply-To: <89923@nixpkgs.nixlore.dev>
+References: <89923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89787
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89923#issuecomment-1114571334
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
