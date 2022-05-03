@@ -1,46 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 2.0.1102 -> 2.0.1110
-Date: Tue, 03 May 2022 21:48:25 +0000
-Message-ID: <171455.patch.3e93ff80f883@nixpkgs.nixlore.dev>
-In-Reply-To: <171455@nixpkgs.nixlore.dev>
-References: <171455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport: 8.1.3 -> 9.1.2, add rdpclient
+Date: Tue, 03 May 2022 21:49:41 +0000
+Message-ID: <171165.rc864287554@nixpkgs.nixlore.dev>
+In-Reply-To: <171165.rc862763655@nixpkgs.nixlore.dev>
+References: <171165@nixpkgs.nixlore.dev> <171165.rc862763655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171455/commits/3e93ff80f8837aaadc5a3a7c0111e2fc6f39ffec
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171165#discussion_r864287554
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkov/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
+> @@ -61,22 +86,29 @@ buildGoModule rec {
+> [...]
+> +      cp -r ${webassets}/* webassets/
+> +      make lib/web/build/webassets
+> +
+> +      cp -r ${rustDeps}/. .
+> +    '';
+>  
+> -  doCheck = !stdenv.isDarwin;
+> +  doCheck = false;
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 92bcfec2790e..1245603c53a4 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -32,13 +32,13 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.0.1102";
-+  version = "2.0.1110";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = version;
--    hash = "sha256-OPYlgj8jdgCQJddy9UUXMjHJtQcoMrZbghgPUdyUV5Y=";
-+    hash = "sha256-HtXJGi20SbbOofL8TAZDZ9L3aFVx33Xz+QS/f7NxYFI=";
-   };
- 
-   nativeBuildInputs = with py.pkgs; [
-@@ -89,6 +89,7 @@ buildPythonApplication rec {
-     pytest-mock
-     pytest-xdist
-     pytestCheckHook
-+    responses
-   ];
- 
-   postPatch = ''
+Sadly, Go provides a way to [include only certain tests](https://stackoverflow.com/questions/48465080/how-do-i-run-specific-golang-test-using-go-test-run) in the run, but not to exclude specific tests. We could produce a patch that would remove the problematic tests, or better yet, fix them, but I haven't had the time to properly investigate the failures yet.
