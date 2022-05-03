@@ -1,38 +1,21 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: fix opt-in parallel build_ext builds for setuptools
-Date: Tue, 03 May 2022 18:31:54 +0000
-Message-ID: <171430.patch.7a5b4d965bc3@nixpkgs.nixlore.dev>
-In-Reply-To: <171430@nixpkgs.nixlore.dev>
-References: <171430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ventoy-bin: 1.0.72 -> 1.0.74
+Date: Tue, 03 May 2022 18:34:47 +0000
+Message-ID: <171306.c1116428959@nixpkgs.nixlore.dev>
+In-Reply-To: <171306@nixpkgs.nixlore.dev>
+References: <171306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171430/commits/7a5b4d965bc33af7763aea96bbbe8273c9483bd2
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171306#issuecomment-1116428959
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 52248e44662 ("python: enable opt-in parallel build_ext builds
-for setuptools", 2022-04-22), merged in #169761, broke building of
-xpra package. The error message is:
+Probably to prevent copying that to the output, since it seems to unconditionally copy stuff later in the install script.
 
-    error: option --with-vsock--parallel not recognized
+Result of `nixpkgs-review pr 171306` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We fix the problem by adding a space.
----
- .../interpreters/python/hooks/setuptools-build-hook.sh          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  1 package built:
 
-diff --git a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-index 89a95e982197..c3a4ee7c1a67 100644
---- a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-@@ -12,7 +12,7 @@ setuptoolsBuildPhase() {
-         args+="$setupPyGlobalFlags"
-     fi
-     if [ -n "$enableParallelBuilding" ]; then
--        setupPyBuildFlags+="--parallel $NIX_BUILD_CORES"
-+        setupPyBuildFlags+=" --parallel $NIX_BUILD_CORES"
-     fi
-     if [ -n "$setupPyBuildFlags" ]; then
-         args+="build_ext $setupPyBuildFlags"
+- ventoy-bin
