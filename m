@@ -1,30 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] podman: add oci-containers.podman to passthru.tests
-Date: Tue, 03 May 2022 10:12:45 +0000
-Message-ID: <171381.patch.825078447ac4@nixpkgs.nixlore.dev>
-In-Reply-To: <171381@nixpkgs.nixlore.dev>
-References: <171381@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_nss=5Flatest:_3.76.1_->_3.78.0;_firefox{,-bin}:?= =?utf-8?q?_99.0.1_->_100.0_=F0=9F=A5=B3_;_firefox-esr:_91.8.0esr_->_91.9.?= =?utf-8?q?0esr?=
+Date: Tue, 03 May 2022 10:13:26 +0000
+Message-ID: <171332.c1115939216@nixpkgs.nixlore.dev>
+In-Reply-To: <171332@nixpkgs.nixlore.dev>
+References: <171332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171381/commits/825078447ac48ed4912e609d671d1f037a1e813c
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171332#issuecomment-1115939216
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/podman/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index 1f596c609062..89568129918d 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -88,6 +88,7 @@ buildGoModule rec {
-       podman-tls-ghostunnel
-       podman-dnsname
-       ;
-+    oci-containers-podman = nixosTests.oci-containers.podman;
-   };
- 
-   meta = with lib; {
+Or at the very least move the comment that got to a wrong place due to that reordering.
