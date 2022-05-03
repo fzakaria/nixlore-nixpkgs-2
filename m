@@ -1,10 +1,12 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: fix opt-in parallel build_ext builds for setuptools
-Date: Tue, 03 May 2022 18:31:53 +0000
-Message-ID: <171430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: fix opt-in parallel build_ext builds for setuptools
+Date: Tue, 03 May 2022 18:31:54 +0000
+Message-ID: <171430.patch.7a5b4d965bc3@nixpkgs.nixlore.dev>
+In-Reply-To: <171430@nixpkgs.nixlore.dev>
+References: <171430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171430/commits/7a5b4d965bc33af7763aea96bbbe8273c9483bd2
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,31 +19,20 @@ xpra package. The error message is:
     error: option --with-vsock--parallel not recognized
 
 We fix the problem by adding a space.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171430
-base-commit: 51a899bdc1e8b28ed6783f9d382d3b9e7838e4b2
+ .../interpreters/python/hooks/setuptools-build-hook.sh          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
+index 89a95e982197..c3a4ee7c1a67 100644
+--- a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
+@@ -12,7 +12,7 @@ setuptoolsBuildPhase() {
+         args+="$setupPyGlobalFlags"
+     fi
+     if [ -n "$enableParallelBuilding" ]; then
+-        setupPyBuildFlags+="--parallel $NIX_BUILD_CORES"
++        setupPyBuildFlags+=" --parallel $NIX_BUILD_CORES"
+     fi
+     if [ -n "$setupPyBuildFlags" ]; then
+         args+="build_ext $setupPyBuildFlags"
