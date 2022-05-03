@@ -1,13 +1,13 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/udev: systemd initrd improvements
-Date: Tue, 03 May 2022 18:31:33 +0000
-Message-ID: <171021.rc864074528@nixpkgs.nixlore.dev>
+Date: Tue, 03 May 2022 18:44:10 +0000
+Message-ID: <171021.rc864087726@nixpkgs.nixlore.dev>
 In-Reply-To: <171021.rc862424365@nixpkgs.nixlore.dev>
 References: <171021@nixpkgs.nixlore.dev> <171021.rc862424365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171021#discussion_r864074528
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171021#discussion_r864087726
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # TODO move this into the initrd-network module when it exists
 > +  initrdLinkUnits = pkgs.runCommand "initrd-link-units" {} ''
 
-But can't we use the `initrd.systemd.units` logic for this?
+@arianvp That would place units in `/etc/systemd/system`, not in `/etc/systemd/network`.
