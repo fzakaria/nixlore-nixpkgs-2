@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad-pack: 2022-02-11 -> 2022-04-12
-Date: Mon, 02 May 2022 09:24:28 +0000
-Message-ID: <168352.merged.1651483468@nixpkgs.nixlore.dev>
-In-Reply-To: <168352@nixpkgs.nixlore.dev>
-References: <168352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.zigpy: 0.44.1 -> 0.44.2
+Date: Tue, 03 May 2022 03:23:23 +0000
+Message-ID: <168356.c1115617718@nixpkgs.nixlore.dev>
+In-Reply-To: <168356@nixpkgs.nixlore.dev>
+References: <168356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168352
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168356#issuecomment-1115617718
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5441b2def7327f5b6340c79c61ad9b29ad0034c3.
+[Already updated on Nixpkgs](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/zigpy/default.nix#L62)
