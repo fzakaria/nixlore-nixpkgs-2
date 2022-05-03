@@ -1,30 +1,20 @@
-From: "Kyle Wanzek" <kyle@bookbub.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Test wkhtml
-Date: Tue, 03 May 2022 19:06:38 +0000
-Message-ID: <171433.patch.5c60a76a10be@nixpkgs.nixlore.dev>
-In-Reply-To: <171433@nixpkgs.nixlore.dev>
-References: <171433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.hy: 1.0a3 -> 1.0a4; hy: replace it with python3Packages.hy; hyrule: init at 0.1
+Date: Tue, 03 May 2022 19:07:32 +0000
+Message-ID: <171432.c1116461939@nixpkgs.nixlore.dev>
+In-Reply-To: <171432@nixpkgs.nixlore.dev>
+References: <171432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171433/commits/5c60a76a10bec19f697f0b00d0745c49ac933480
-X-GitHub-Login: kyle-bookbub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171432#issuecomment-1116461939
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/wkhtmltopdf-bin/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 171432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix b/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
-index 3c2b446a8e1c..546ca91a30a1 100644
---- a/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
-+++ b/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
-@@ -46,6 +46,6 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ nbr ];
--    platforms = [ "x86_64-darwin" ];
-+    platforms = [ "x86_64-darwin", "aarch64-darwin" ];
-   };
- }
+  2 packages built:
+
+- hy (python39Packages.hy)
+- python310Packages.hy
