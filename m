@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_nss=5Flatest:_3.76.1_->_3.78.0;_firefox{,-bin}:?= =?utf-8?q?_99.0.1_->_100.0_=F0=9F=A5=B3_;_firefox-esr:_91.8.0esr_->_91.9.?= =?utf-8?q?0esr?=
-Date: Tue, 03 May 2022 10:13:26 +0000
-Message-ID: <171332.c1115939216@nixpkgs.nixlore.dev>
-In-Reply-To: <171332@nixpkgs.nixlore.dev>
-References: <171332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/release: add podman, oci-containers.podman to tested
+Date: Tue, 03 May 2022 10:15:48 +0000
+Message-ID: <171381.r960170161@nixpkgs.nixlore.dev>
+In-Reply-To: <171381@nixpkgs.nixlore.dev>
+References: <171381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171332#issuecomment-1115939216
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171381#pullrequestreview-960170161
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or at the very least move the comment that got to a wrong place due to that reordering.
+Approved.
+
+LGTM 🦖
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
