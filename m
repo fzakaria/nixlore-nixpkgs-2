@@ -1,77 +1,134 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.relatorio: 0.10.0 -> 0.10.1
-Date: Tue, 03 May 2022 05:28:07 +0000
-Message-ID: <171354.patch.921f4f96eae4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.trytond: 6.2.6 -> 6.4.0
+Date: Tue, 03 May 2022 05:28:08 +0000
+Message-ID: <171354.patch.995979860bbb@nixpkgs.nixlore.dev>
 In-Reply-To: <171354@nixpkgs.nixlore.dev>
 References: <171354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171354/commits/921f4f96eae4a51fa8a7dee3f298355d0ef08c01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171354/commits/995979860bbbd9f31a31c0c306f857e4d2c2ecb2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hg.tryton.org/relatorio/file/0.10.1/CHANGELOG
+https://hg.tryton.org/trytond/file/6.4.0/CHANGELOG
 ---
- .../python-modules/relatorio/default.nix      | 34 ++++++++++++++++---
- 1 file changed, 29 insertions(+), 5 deletions(-)
+ .../python-modules/trytond/default.nix        | 61 +++++++++----------
+ 1 file changed, 28 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/development/python-modules/relatorio/default.nix b/pkgs/development/python-modules/relatorio/default.nix
-index 3185213123c2..86e53cde95d5 100644
---- a/pkgs/development/python-modules/relatorio/default.nix
-+++ b/pkgs/development/python-modules/relatorio/default.nix
-@@ -1,24 +1,48 @@
--{ lib, fetchPypi, buildPythonPackage, genshi, lxml, python-magic }:
-+{ lib
+diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
+index c2509c662d3d..431342cf02d5 100644
+--- a/pkgs/development/python-modules/trytond/default.nix
++++ b/pkgs/development/python-modules/trytond/default.nix
+@@ -1,9 +1,8 @@
+ { lib
+-, buildPythonApplication
+-, fetchpatch
 +, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, genshi
-+, lxml
-+, pyyaml
-+, python-magic
-+, pytestCheckHook
-+}:
+ , fetchPypi
+ , pythonOlder
+-, mock
++, defusedxml
+ , lxml
+ , relatorio
+ , genshi
+@@ -13,44 +12,30 @@
+ , werkzeug
+ , wrapt
+ , passlib
+-, pillow
+-, bcrypt
+ , pydot
+ , python-Levenshtein
+-, simplejson
+ , html2text
+-, psycopg2
+-, withPostgresql ? true
++, weasyprint
++, gevent
++, pillow
++, withPostgresql ? true, psycopg2
++, python
+ }:
  
- buildPythonPackage rec {
-   pname = "relatorio";
--  version = "0.10.0";
-+  version = "0.10.1";
-+
-+  disabled = pythonOlder "3.5";
-+
-+  format = "setuptools";
+-buildPythonApplication rec {
++buildPythonPackage rec {
+   pname = "trytond";
+-  version = "6.2.6";
++  version = "6.4.0";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6b9390eab696bdf569639ff58794fb9ef8ff19f94feea5b505a6ba06d0cfd026";
-+    sha256 = "a0c72302d50d5dfa433ddab191672eec1dde1c6ed26330a378b720e5a3012e23";
+-    sha256 = "sha256-Sof6A9lxU70YnCbboJr56CAdTL0cRbaRNxdvG5Tnqnw=";
++    sha256 = "3c04d75c2a779b88b8c7ab6dd252cf4fc51f9546bf42760d10dbd1a17f61b288";
    };
  
+-  patches = [
+-    (fetchpatch {
+-      # werkzeug 2.1 compatibility for the tests
+-      url = "https://github.com/tryton/trytond/commit/86a50ca06cf0d79404dbd731141ed29f8e9fcb9d.patch";
+-      hash = "sha256-xY5Sdhkd0lEgscV7NHwX2YWxobWqQFElY5BJvDT+we8=";
+-    })
+-  ];
+-
+-  # Tells the tests which database to use
+-  DB_NAME = ":memory:";
+-
+-  buildInputs = [
+-    mock
+-  ];
+-
    propagatedBuildInputs = [
-     genshi
++    defusedxml
      lxml
--    python-magic
-   ];
+     relatorio
+     genshi
+@@ -59,20 +44,29 @@ buildPythonApplication rec {
+     python-sql
+     werkzeug
+     wrapt
+-    pillow
+     passlib
  
-+  passthru.extras-require = {
-+    chart = [ /* pycha */ pyyaml ];
-+    fodt = [ python-magic ];
-+  };
+     # extra dependencies
+-    bcrypt
+     pydot
+     python-Levenshtein
+-    simplejson
+     html2text
+-  ] ++ lib.optional withPostgresql psycopg2;
++    weasyprint
++    gevent
++    pillow
++  ] ++ relatorio.extras-require.fodt
++    ++ passlib.extras-require.bcrypt
++    ++ passlib.extras-require.argon2
++    ++ lib.optional withPostgresql psycopg2;
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ] ++ passthru.extras-require.fodt;
++  checkPhase = ''
++    runHook preCheck
+ 
+-  # If unset, trytond will try to mkdir /homeless-shelter
+-  preCheck = ''
+     export HOME=$(mktemp -d)
++    export TRYTOND_DATABASE_URI="sqlite://"
++    export DB_NAME=":memory:";
++    ${python.interpreter} -m unittest discover -s trytond.tests
 +
-+  pythonImportsCheck = [ "relatorio" ];
-+
-   meta = {
-     homepage = "https://relatorio.tryton.org/";
-+    changelog = "https://hg.tryton.org/relatorio/file/${version}/CHANGELOG";
-     description = "A templating library able to output odt and pdf files";
-     maintainers = with lib.maintainers; [ johbo ];
--    license = lib.licenses.gpl3;
-+    license = lib.licenses.gpl2Plus;
++    runHook postCheck
+   '';
+ 
+   meta = with lib; {
+@@ -86,6 +80,7 @@ buildPythonApplication rec {
+       modularity, scalability and security.
+     '';
+     homepage = "http://www.tryton.org/";
++    changelog = "https://hg.tryton.org/trytond/file/${version}/CHANGELOG";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ udono johbo ];
    };
- }
