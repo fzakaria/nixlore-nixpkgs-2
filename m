@@ -1,46 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "deinferno" <deinferno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python: enable opt-in parallel build_ext builds for setuptools
-Date: Tue, 03 May 2022 19:19:23 +0000
-Message-ID: <169761.c1116472269@nixpkgs.nixlore.dev>
-In-Reply-To: <169761@nixpkgs.nixlore.dev>
-References: <169761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/vmware-host: init at 16.2.3
+Date: Tue, 03 May 2022 20:53:43 +0000
+Message-ID: <169966.rc864252921@nixpkgs.nixlore.dev>
+In-Reply-To: <169966.rc863866339@nixpkgs.nixlore.dev>
+References: <169966@nixpkgs.nixlore.dev> <169966.rc863866339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169761#issuecomment-1116472269
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169966#discussion_r864252921
+X-GitHub-Login: deinferno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems to break xpra. See https://hydra.nixos.org/build/175365335/log. Excerpt:
-> 
-> ```
-> [39/41] Cythonizing xpra/x11/bindings/ximage.pyx
-> [41/41] Cythonizing xpra/x11/gtk3/gdk_display_source.pyx
-> usage: nix_run_setup [global_opts] cmd1 [cmd1_opts] [cmd2 [cmd2_opts] ...]
->    or: nix_run_setup --help [cmd1 cmd2 ...]
->    or: nix_run_setup --help-commands
->    or: nix_run_setup cmd --help
-> 
-> error: option --with-vsock--parallel not recognized
-> ```
-> 
-> I hope that the following change fixes that. I'm currently trying to recompile xpra and if it is sucessfull, I'll send a PR with the fix.
-> 
-> ```diff
-> diff --git a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-> index 89a95e98219..c3a4ee7c1a6 100644
-> --- a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-> +++ b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-> @@ -12,7 +12,7 @@ setuptoolsBuildPhase() {
->          args+="$setupPyGlobalFlags"
->      fi
->      if [ -n "$enableParallelBuilding" ]; then
-> -        setupPyBuildFlags+="--parallel $NIX_BUILD_CORES"
-> +        setupPyBuildFlags+=" --parallel $NIX_BUILD_CORES"
->      fi
->      if [ -n "$setupPyBuildFlags" ]; then
->          args+="build_ext $setupPyBuildFlags"
-> ```
+> diff --git a/pkgs/applications/virtualization/vmware-workstation/default.nix b/pkgs/applications/virtualization/vmware-workstation/default.nix
+> @@ -0,0 +1,343 @@
+> [...]
+> +    sha256 = "sha256-+JE1KnRfawcaBannIyEr1TNZTF7YXRYYaFMVq0/erbM=";
+> +  };
+> +
+> +  unpackPhase = ''
+> +    ${vmware-unpack-env}/bin/vmware-unpack-env -c "sh ${src} --extract unpacked"
+> +  '';
+> +
+> +  installPhase = ''
 
-Already fixed in https://github.com/NixOS/nixpkgs/pull/170060.
+I used Ubuntu VM and compared list of files that vmware-installer copied. Installation process and components didn't changed much in 7 years.
+
+`vmware-installer` itself is complicated beast, it uses hardcoded FHS pathes all over the place and even evals hidden in binary bundle python code + shell scripts, so fixing it for nix build purpose is more complicated and hacky that copying files manually in `installPhase`.
