@@ -1,27 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: systemd initrd improvements
-Date: Tue, 03 May 2022 18:44:10 +0000
-Message-ID: <171021.rc864087726@nixpkgs.nixlore.dev>
-In-Reply-To: <171021.rc862424365@nixpkgs.nixlore.dev>
-References: <171021@nixpkgs.nixlore.dev> <171021.rc862424365@nixpkgs.nixlore.dev>
+Subject: Re: command_not_found_handle needs to be rewritten for flakes
+Date: Tue, 03 May 2022 19:07:16 +0000
+Message-ID: <171054.c1116461726@nixpkgs.nixlore.dev>
+In-Reply-To: <171054@nixpkgs.nixlore.dev>
+References: <171054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171021#discussion_r864087726
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171054#issuecomment-1116461726
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-> @@ -8,6 +8,24 @@ let
-> [...]
-> +  '';
-> +
-> +
-> +  # networkd link files are used early by udev to set up interfaces early.
-> +  # This must be done in stage 1 to avoid race conditions between udev and
-> +  # network daemons.
-> +  # TODO move this into the initrd-network module when it exists
-> +  initrdLinkUnits = pkgs.runCommand "initrd-link-units" {} ''
-
-@arianvp That would place units in `/etc/systemd/system`, not in `/etc/systemd/network`.
+as a alternative [nix-index](https://github.com/bennofs/nix-index) with a [prebuilt index](https://github.com/Mic92/nix-index-database) can be used
