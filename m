@@ -1,19 +1,17 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intel-graphics-compiler is not being fetched from the cache and the compilation fails
-Date: Tue, 03 May 2022 18:58:20 +0000
-Message-ID: <169729.c1116453890@nixpkgs.nixlore.dev>
-In-Reply-To: <169729@nixpkgs.nixlore.dev>
-References: <169729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] cc-wrapper, clang-tools: move libcxx before cflags
+Date: Tue, 03 May 2022 19:11:39 +0000
+Message-ID: <169962.c1116465600@nixpkgs.nixlore.dev>
+In-Reply-To: <169962@nixpkgs.nixlore.dev>
+References: <169962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169729#issuecomment-1116453890
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169962#issuecomment-1116465600
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now this https://github.com/calbrecht/f4s-fixups/blob/main/flake.nix#L22-L225 builds and `clinfo` does not segfault any longer.
+@Ericson2314 would you be able to either take a look or point me in a direction?
 
-I gues the main trick was to add `-DBUILD_SHARED_LIBS=YES` to `spirv-llvm-translator`s `cmakeFlags` to make it compile a shared `libLLVMSPIRVLib.so` instead of the static `libLLVMSPIRVLib.a`.
-
-It seems like the static `libLLVMSPIRVLib.a` led to the segfault by including libLLVM statically into the build and when calling functions of libLLVM it got confused about its split personality? i don't know.
+I'm currently looking for next steps, whether that is to revise the approach, do more testing, come back to this later (such as after the current release window), or something else. Thank you!
