@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_nss=5Flatest:_3.76.1_->_3.78.0;_firefox{,-bin}:?= =?utf-8?q?_99.0.1_->_100.0_=F0=9F=A5=B3_;_firefox-esr:_91.8.0esr_->_91.9.?= =?utf-8?q?0esr?=
-Date: Tue, 03 May 2022 13:08:08 +0000
-Message-ID: <171332.c1116077497@nixpkgs.nixlore.dev>
-In-Reply-To: <171332@nixpkgs.nixlore.dev>
-References: <171332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-paramiko: 2.8.21 -> 2.10.0
+Date: Tue, 03 May 2022 13:10:47 +0000
+Message-ID: <171394.merged.1651583447@nixpkgs.nixlore.dev>
+In-Reply-To: <171394@nixpkgs.nixlore.dev>
+References: <171394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171332#issuecomment-1116077497
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171394
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks and runs good so far.
-
-And you're in the release notes 💯
+Merged into master as 44977f20bffb05d1e7a347ea069671a486c9d25a.
