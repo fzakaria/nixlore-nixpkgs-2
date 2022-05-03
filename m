@@ -1,26 +1,22 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hopper: 4.5.29 -> 5.5.3; libffi_3_3: init
-Date: Tue, 03 May 2022 18:46:55 +0000
-Message-ID: <169857.rc864089674@nixpkgs.nixlore.dev>
-In-Reply-To: <169857@nixpkgs.nixlore.dev>
-References: <169857@nixpkgs.nixlore.dev>
+Date: Tue, 03 May 2022 18:47:16 +0000
+Message-ID: <169857.rc864089921@nixpkgs.nixlore.dev>
+In-Reply-To: <169857.patch.0558cb24cd5e@nixpkgs.nixlore.dev>
+References: <169857@nixpkgs.nixlore.dev> <169857.patch.0558cb24cd5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169857#discussion_r864089674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169857#discussion_r864089921
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libffi/7.nix b/pkgs/development/libraries/libffi/7.nix
-> @@ -0,0 +1,69 @@
-> +{ lib, stdenv, fetchurl, fetchpatch
-> +, autoreconfHook
-> +
-> +, doCheck ? true # test suite depends on dejagnu which cannot be used during bootstrapping
-> +, dejagnu
-> +}:
-> +
-> +# Note: this package is used for bootstrapping fetchurl, and thus
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18482,6 +18482,7 @@ with pkgs;
+>    libffcall = callPackage ../development/libraries/libffcall { };
+>  
+>    libffi = callPackage ../development/libraries/libffi { };
+> +  libffi7 = callPackage ../development/libraries/libffi/7.nix { };
 
-This comment not true for this alternative version of the libffi package.
+maybe just call it libffi3_3?
