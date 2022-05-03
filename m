@@ -1,39 +1,20 @@
-From: "Madoura" <madouura@gmail.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bcachefs-tools: unstable-2022-04-08 -> unstable-2022-05-02
-Date: Tue, 03 May 2022 03:12:33 +0000
-Message-ID: <171347.patch.58d1bd206bdf@nixpkgs.nixlore.dev>
-In-Reply-To: <171347@nixpkgs.nixlore.dev>
-References: <171347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorestic: 1.5.8 -> 1.7.1
+Date: Tue, 03 May 2022 03:19:41 +0000
+Message-ID: <171303.rc863364331@nixpkgs.nixlore.dev>
+In-Reply-To: <171303.patch.493c9e0d860c@nixpkgs.nixlore.dev>
+References: <171303@nixpkgs.nixlore.dev> <171303.patch.493c9e0d860c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171347/commits/58d1bd206bdfc398694a4a1fa60ada3a838db6db
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171303#discussion_r863364331
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/backup/autorestic/default.nix b/pkgs/tools/backup/autorestic/default.nix
+> @@ -1,17 +1,17 @@
+> -{ lib, fetchFromGitHub, installShellFiles, buildGoModule }:
+> +{ lib, fetchFromGitHub, installShellFiles, buildGo118Module }:
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index b94f1d83394b..bd8bf1adb9fc 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation {
-   pname = "bcachefs-tools";
--  version = "unstable-2022-04-08";
-+  version = "unstable-2022-05-02";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
--    rev = "986533d8d5b21c8eb512bbb3f0496d3d2a087c5d";
--    sha256 = "1qvb5l937nnls5j82ipgrdh6q5fk923z752rzzqqcms6fz7rrjs4";
-+    rev = "6f5afc0c12bbf56ffdabe5b2c5297aef255c4baa";
-+    sha256 = "0483zhm3gmk6fd1pn815i3fixwlwsnks3817gn7n3idbbw0kg5ng";
-   };
- 
-   postPatch = ''
+rather than swapping buildGoModule here, you could do it in all-packages similar to https://github.com/NixOS/nixpkgs/pull/165041/files#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22
