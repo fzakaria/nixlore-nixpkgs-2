@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.tests.boot.biosUsb.x86_64-linux fails on hydra: "cpage out of range (5)"
-Date: Tue, 03 May 2022 07:51:03 +0000
-Message-ID: <170803.c1115826156@nixpkgs.nixlore.dev>
-In-Reply-To: <170803@nixpkgs.nixlore.dev>
-References: <170803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualisation.oci-containers: Use podman as the default backend
+Date: Tue, 03 May 2022 08:09:23 +0000
+Message-ID: <170650.merged.1651565363@nixpkgs.nixlore.dev>
+In-Reply-To: <170650@nixpkgs.nixlore.dev>
+References: <170650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170803#issuecomment-1115826156
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170650
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you be able to bisect between b3fa8577 and 1.13.0?
-
-I could, though it's rather slow work, since the problem doesn't occur every time. Also it's not entirely clear it would help much: I noticed that when I add some debugging statements to seabios in just the right/wrong places, I can no longer reproduce the problem either... so even if we find the first commit that reproduces the problem, that might not be the commit that actually introduced the bug.
+Merged into master as f0df5506029220d9ee4c3f4c47ac4913c6cc2f03.
