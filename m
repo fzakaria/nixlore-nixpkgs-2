@@ -1,17 +1,15 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "oati" <oati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Noto-fonts: switch to variable fonts
-Date: Tue, 03 May 2022 15:58:20 +0000
-Message-ID: <166953.c1116263975@nixpkgs.nixlore.dev>
-In-Reply-To: <166953@nixpkgs.nixlore.dev>
-References: <166953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sanic: enable since GHSA-7p79-6x2v-5h88 is resolved
+Date: Tue, 03 May 2022 16:21:48 +0000
+Message-ID: <166594.c1116289419@nixpkgs.nixlore.dev>
+In-Reply-To: <166594@nixpkgs.nixlore.dev>
+References: <166594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166953#issuecomment-1116263975
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166594#issuecomment-1116289419
+X-GitHub-Login: oati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it should at least be in https://github.com/google/fonts/tree/main/ofl. But it isn't. I think I will wait until it appears on GitHub somewhere, as the website link https://fonts.google.com/download?family=Noto%20Emoji looks like it will break when they update the font.
-
-As far as packaging goes, we should probably have separate noto-emoji-color and noto-emoji packages.
+@costrouc @AluisioASG
