@@ -1,15 +1,15 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost159: fix build on aarch64-darwin
-Date: Tue, 03 May 2022 04:44:51 +0000
-Message-ID: <160000.c1115737092@nixpkgs.nixlore.dev>
-In-Reply-To: <160000@nixpkgs.nixlore.dev>
-References: <160000@nixpkgs.nixlore.dev>
+Subject: Re: GNSS_SDR: add -DENABLE_OSMOSDR=ON to build flags
+Date: Tue, 03 May 2022 18:59:26 +0000
+Message-ID: <159996.c1116454864@nixpkgs.nixlore.dev>
+In-Reply-To: <159996@nixpkgs.nixlore.dev>
+References: <159996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160000#issuecomment-1115737092
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159996#issuecomment-1116454864
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping on this? I've just hit it.
+Yeah, I tried building with that flag again but now it errored out, so I think it's more complicated than I previously thought it was. Maybe try to contact other gnuradio maintainers @Split7fire
