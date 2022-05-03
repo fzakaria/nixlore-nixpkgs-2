@@ -1,12 +1,12 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hopper: 4.5.29 -> 5.5.3; libffi_3_3: init
-Date: Tue, 03 May 2022 18:47:16 +0000
-Message-ID: <169857.rc864089921@nixpkgs.nixlore.dev>
-In-Reply-To: <169857.patch.0558cb24cd5e@nixpkgs.nixlore.dev>
-References: <169857@nixpkgs.nixlore.dev> <169857.patch.0558cb24cd5e@nixpkgs.nixlore.dev>
+Date: Tue, 03 May 2022 18:47:28 +0000
+Message-ID: <169857.rc864090060@nixpkgs.nixlore.dev>
+In-Reply-To: <169857.rc864089921@nixpkgs.nixlore.dev>
+References: <169857@nixpkgs.nixlore.dev> <169857.rc864089921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169857#discussion_r864089921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169857#discussion_r864090060
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    libffi = callPackage ../development/libraries/libffi { };
 > +  libffi7 = callPackage ../development/libraries/libffi/7.nix { };
 
-maybe just call it libffi3_3?
+or libffi_so7
