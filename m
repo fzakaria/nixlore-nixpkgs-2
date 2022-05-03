@@ -1,40 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.cert-chain-resolver: add missing input
-Date: Tue, 03 May 2022 07:56:35 +0000
-Message-ID: <171365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.cert-chain-resolver: add missing input
+Date: Tue, 03 May 2022 07:56:36 +0000
+Message-ID: <171365.patch.fb5fd13212e1@nixpkgs.nixlore.dev>
+In-Reply-To: <171365@nixpkgs.nixlore.dev>
+References: <171365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171365/commits/fb5fd13212e10b53bda033b24f1fca0860e18990
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/175234689)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171365
-base-commit: f20de92232ffc9eb3faeb9d49b451c9fcee2af32
+ .../cert-chain-resolver/default.nix           | 29 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cert-chain-resolver/default.nix b/pkgs/development/python-modules/cert-chain-resolver/default.nix
+index eea43d5c7393..6491749498bd 100644
+--- a/pkgs/development/python-modules/cert-chain-resolver/default.nix
++++ b/pkgs/development/python-modules/cert-chain-resolver/default.nix
+@@ -1,35 +1,50 @@
+ { lib
+-, fetchFromGitHub
+ , buildPythonPackage
++, cryptography
++, fetchFromGitHub
+ , pytestCheckHook
+ , pytest-mock
+-, cryptography
++, pythonOlder
++, six
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cert-chain-resolver";
+   version = "1.0.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "rkoopmans";
+     repo = "python-certificate-chain-resolver";
+     rev = version;
+-    sha256 = "1kmig4ksbx1wvgcjn4r9jjg2pn1ag5rq871bjwxkp9kslb3x3d1l";
++    hash = "sha256-NLTRx6J6pjs7lyschHN5KtgrnpQpEyvZ2zz0pSd5sc4=";
+   };
+ 
+-  propagatedBuildInputs = [ cryptography ];
++  propagatedBuildInputs = [
++    cryptography
++  ];
+ 
+-  checkInputs = [ pytestCheckHook pytest-mock ];
++  checkInputs = [
++    pytestCheckHook
++    pytest-mock
++    six
++  ];
+ 
+-  # online tests
+   disabledTests = [
++    # Tests require network access
+     "test_cert_returns_completed_chain"
+     "test_display_flag_is_properly_formatted"
+   ];
+ 
++  pythonImportsCheck = [
++    "cert_chain_resolver"
++  ];
++
+   meta = with lib; {
+-    homepage = "https://github.com/rkoopmans/python-certificate-chain-resolver";
+     description = "Resolve / obtain the certificate intermediates of a x509 certificate";
++    homepage = "https://github.com/rkoopmans/python-certificate-chain-resolver";
+     license = licenses.mit;
+     maintainers = with maintainers; [ veehaitch ];
+   };
