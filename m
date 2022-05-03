@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client: segfault on initial startup
-Date: Thu, 28 Apr 2022 07:27:59 +0000
-Message-ID: <121594.c1111843897@nixpkgs.nixlore.dev>
-In-Reply-To: <121594@nixpkgs.nixlore.dev>
-References: <121594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-utilities: version test
+Date: Tue, 03 May 2022 13:20:41 +0000
+Message-ID: <121896.c1116090096@nixpkgs.nixlore.dev>
+In-Reply-To: <121896@nixpkgs.nixlore.dev>
+References: <121896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121594#issuecomment-1111843897
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121896#issuecomment-1116090096
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can be worked around by deleting `~/.cache/Nextcloud` and `~/.local/share/Nextcloud`
-
-(788119f suggests deleting `~/.cache/Nextcloud/qmlcache` might be sufficient, let's try that then)
+Haven't seen this until now. This is awesome. Thank you very much! :sparkles:
