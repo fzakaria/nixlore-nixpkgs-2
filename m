@@ -1,15 +1,41 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Calamares Installer: include config in package
-Date: Tue, 03 May 2022 20:23:58 +0000
-Message-ID: <171422.c1116557698@nixpkgs.nixlore.dev>
-In-Reply-To: <171422@nixpkgs.nixlore.dev>
-References: <171422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdeltachat: 1.78.0 -> 1.79.0
+Date: Tue, 03 May 2022 20:24:32 +0000
+Message-ID: <171443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171422#issuecomment-1116557698
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171443
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would make more sense to not have a configuration in by default, since if a person wants to use the `calamares` package for their own distro, they should probably create a package similar to `calamares-nixos-extensions` that contains the configs a branding for their distro. Also I'm not opposed to adding a default configuration, but since it's not part of upstream calamares' build by default, I'm not too enthusiastic about adding more custom patches to the base package. Maybe it would make more sense to have `calamares-nixos` have `calamares-nixos-extensions` as a depencency or something similar? That way someone could install that one packages, test and see how it works, and then make their own based off of that
+
+###### Description of changes
+https://github.com/deltachat/deltachat-core-rust/blob/1.79.0/CHANGELOG.md
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171443
+base-commit: 7feb7321d238e140b6d12682fe624b854fc755ef
