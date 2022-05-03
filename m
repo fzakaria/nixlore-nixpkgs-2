@@ -1,25 +1,17 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fake-background-webcam: init at unstable-2023-05-15
-Date: Sun, 17 Apr 2022 10:27:03 +0000
-Message-ID: <153255.rc851735368@nixpkgs.nixlore.dev>
-In-Reply-To: <153255.rc798058974@nixpkgs.nixlore.dev>
-References: <153255@nixpkgs.nixlore.dev> <153255.rc798058974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] [staging] fetchFromGitHub: name source with content intristic to the value
+Date: Tue, 03 May 2022 02:23:34 +0000
+Message-ID: <153386.c1115552941@nixpkgs.nixlore.dev>
+In-Reply-To: <153386@nixpkgs.nixlore.dev>
+References: <153386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153255#discussion_r851735368
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386#issuecomment-1115552941
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opencv-python/default.nix b/pkgs/development/python-modules/opencv-python/default.nix
-> @@ -0,0 +1,17 @@
-> +{ lib, buildPythonPackage, opencv4, isHeadless ? false, isContrib ? false }:
-> +
-> +#TODO: check whether opencv is built with contrib extensions and is not truly headless
-> +buildPythonPackage {
-> +  inherit (opencv4) version meta;
-> +  pname = "opencv${lib.optionalString isContrib "-contrib"}-python${lib.optionalString isHeadless "-headless"}";
-> +  src = ./.;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-only something from my shell,nothing relevant at hand
+https://discourse.nixos.org/t/how-to-reference-src-directory-in-nix/18956/4
