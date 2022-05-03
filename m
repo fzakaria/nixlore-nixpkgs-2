@@ -1,27 +1,33 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport: 8.1.3 -> 9.1.2, add rdpclient
-Date: Tue, 03 May 2022 21:49:41 +0000
-Message-ID: <171165.rc864287554@nixpkgs.nixlore.dev>
-In-Reply-To: <171165.rc862763655@nixpkgs.nixlore.dev>
-References: <171165@nixpkgs.nixlore.dev> <171165.rc862763655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jwt-cli: 5.0.2 -> 5.0.3
+Date: Tue, 03 May 2022 21:50:36 +0000
+Message-ID: <171451.r961128534@nixpkgs.nixlore.dev>
+In-Reply-To: <171451@nixpkgs.nixlore.dev>
+References: <171451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171165#discussion_r864287554
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171451#pullrequestreview-961128534
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-> @@ -61,22 +86,29 @@ buildGoModule rec {
-> [...]
-> +      cp -r ${webassets}/* webassets/
-> +      make lib/web/build/webassets
-> +
-> +      cp -r ${rustDeps}/. .
-> +    '';
->  
-> -  doCheck = !stdenv.isDarwin;
-> +  doCheck = false;
+Approved.
 
-Sadly, Go provides a way to [include only certain tests](https://stackoverflow.com/questions/48465080/how-do-i-run-specific-golang-test-using-go-test-run) in the run, but not to exclude specific tests. We could produce a patch that would remove the problematic tests, or better yet, fix them, but I haven't had the time to properly investigate the failures yet.
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/171451#issuecomment-1116693805)
+- [ ] all depending packages build
+- [x] tested on x86_64
+```bash
+...ew/pr-171451]$ ./results/jwt-cli/bin/jwt 
+jwt 5.0.3
+Mike Engel <mike@mike-engel.com>, Corey McGregor <https://github.com/shousper>, Aaron Schaef
+<https://github.com/atschaef>, Hugh Simpson <https://github.com/hughsimpson>
+A super fast CLI tool to decode and encode JWTs built in Rust
+
+USAGE:
+    jwt <SUBCOMMAND>
+[...]
+```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
