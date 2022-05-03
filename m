@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_nss=5Flatest:_3.76.1_->_3.78.0;_firefox{,-bin}:?= =?utf-8?q?_99.0.1_->_100.0_=F0=9F=A5=B3_;_firefox-esr:_91.8.0esr_->_91.9.?= =?utf-8?q?0esr?=
-Date: Tue, 03 May 2022 16:45:08 +0000
-Message-ID: <171332.merged.1651596308@nixpkgs.nixlore.dev>
-In-Reply-To: <171332@nixpkgs.nixlore.dev>
-References: <171332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feedreader: remove
+Date: Tue, 03 May 2022 16:45:51 +0000
+Message-ID: <171384.rc863980021@nixpkgs.nixlore.dev>
+In-Reply-To: <171384.rc863930465@nixpkgs.nixlore.dev>
+References: <171384@nixpkgs.nixlore.dev> <171384.rc863930465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171332
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171384#discussion_r863980021
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25eb166cf5d89572731f5840ffbdba3e2328c410.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -377,6 +377,7 @@ mapAliases ({
+>    fast-neural-doodle = throw "fast-neural-doodle has been removed, as the upstream project has been abandoned"; # Added 2020-03-28
+>    fastnlo = fastnlo_toolkit; # Added 2021-04-24
+>    fedora-coreos-config-transpiler = throw "fedora-coreos-config-transpiler has been renamed to 'butane'"; # Added 2021-04-13
+> +  feedreader = throw "FeedReader is no longer activily maintained since 2019. The developer is working on a spiritual successor called NewsFlash."; # Added 2020-05-03
+
+oh no what happened the last 2 years :grimacing:
