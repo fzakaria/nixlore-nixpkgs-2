@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kanidm: init at 1.1.0-alpha.8, add module
-Date: Mon, 02 May 2022 23:36:10 +0000
-Message-ID: <143134.r959655399@nixpkgs.nixlore.dev>
-In-Reply-To: <143134@nixpkgs.nixlore.dev>
-References: <143134@nixpkgs.nixlore.dev>
+Date: Tue, 03 May 2022 13:39:21 +0000
+Message-ID: <143134.rc863788923@nixpkgs.nixlore.dev>
+In-Reply-To: <143134.rc863256023@nixpkgs.nixlore.dev>
+References: <143134@nixpkgs.nixlore.dev> <143134.rc863256023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#pullrequestreview-959655399
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#discussion_r863788923
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two nits and a request for release notes.
+> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+> @@ -0,0 +1,345 @@
+> [...]
+> +          assertion = !cfg.enablePam || options.services.kanidm.clientSettings.isDefined;
+> +          message = ''
+> +            <option>services.kanidm.clientSettings</option> needs to be configured
+> +            for the PAM daemon to connect to the Kanidm server.
+> +          '';
+> +        }
+> +        {
+> +          assertion = !cfg.enableServer || (isNull cfg.serverSettings.domain
+
+:+1:
