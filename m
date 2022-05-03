@@ -1,29 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kde/plasma: 5.24.4 -> 5.24.5
-Date: Tue, 03 May 2022 20:27:49 +0000
-Message-ID: <171410.rc864207898@nixpkgs.nixlore.dev>
-In-Reply-To: <171410.patch.61ac5be0b0f0@nixpkgs.nixlore.dev>
-References: <171410@nixpkgs.nixlore.dev> <171410.patch.61ac5be0b0f0@nixpkgs.nixlore.dev>
+Subject: Calamares Installer: improve unfree in summary
+Date: Tue, 03 May 2022 20:28:09 +0000
+Message-ID: <171444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171410#discussion_r864207898
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171444
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/presage/default.nix b/pkgs/development/libraries/presage/default.nix
-> @@ -30,6 +30,11 @@ stdenv.mkDerivation rec {
->        sha256 = "0243nx1ygggmsly7057vndb4pkjxg9rpay5gyqqrq9jjzjzh63dj";
->      })
->      ./fixed-cppunit-detection.patch
-> +    # fix gcc11 build
-> +    (fetchpatch {
-> +      url = "https://build.opensuse.org/public/source/openSUSE:Factory/presage/presage-0.9.1-gcc11.patch?rev=3f8b4b19c99276296d6ea595cc6c431f";
-> +      sha256 = "sha256-pLrIFXvJHRvv4x9gBIfal4Y68lByDE3XE2NZNiAXe9k=";
+## Issue description
 
-```suggestion
-      name = "presage-0.9.1-gcc11.patch";
-      url = "https://build.opensuse.org/public/source/openSUSE:Factory/presage/presage-0.9.1-gcc11.patch?rev=3f8b4b19c99276296d6ea595cc6c431f";
-      sha256 = "...";
-```
+It should be more precise.
+
+![Screenshot from 2022-04-28 19-27-33](https://user-images.githubusercontent.com/91113/166560074-8d860b85-aba1-48c2-96cb-a0556747b5b6.png)
+
+Use full sentence like the other points, e.g.:
+
+> Installation of unfree software is [not] allowed.
+
+@vlinkz
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+wait for merge of installer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171444
