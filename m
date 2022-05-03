@@ -1,52 +1,63 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.watchdog: fix darwin-x86_64 build
-Date: Tue, 03 May 2022 11:30:51 +0000
-Message-ID: <171388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.watchdog: fix darwin-x86_64 build
+Date: Tue, 03 May 2022 11:30:52 +0000
+Message-ID: <171388.patch.61013d7c56d7@nixpkgs.nixlore.dev>
+In-Reply-To: <171388@nixpkgs.nixlore.dev>
+References: <171388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171388/commits/61013d7c56d7837dc2799c79cd2f74600884d69b
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This change allows the `watchdog` package to build on x86_64-darwin.
-
-It turns out that the use of the fsevents API isn't a hard requirement and
-watchdog will fallback to a kqueue-based implementation of the equivalent
-functionality on platforms that don't support fsevents or always, with the
-included patch.
-
-I don't have access to a macOS machine to test the functionality, so any help
-there would be much appreciated.
-
-Fixes: #113777
-Closes: #156597
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171388
-base-commit: ac72b18db25fd6bee181fc9c7e2d0ea6a12c394b
+ .../development/python-modules/watchdog/default.nix |  7 ++++---
+ .../watchdog/watchdog-force-kqueue.patch            | 13 +++++++++++++
+ 2 files changed, 17 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/python-modules/watchdog/watchdog-force-kqueue.patch
+
+diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
+index 9afd0f032fc3..2ff0234a0295 100644
+--- a/pkgs/development/python-modules/watchdog/default.nix
++++ b/pkgs/development/python-modules/watchdog/default.nix
+@@ -20,6 +20,10 @@ buildPythonPackage rec {
+     sha256 = "sha256-P9R4FTU76cRO68lMwo/iaysMW9iJ2vxKWny9+SQUNIA=";
+   };
+ 
++  patches = lib.optionals (stdenv.isDarwin && !stdenv.isAarch64) [
++    ./watchdog-force-kqueue.patch
++  ];
++
+   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
+ 
+   propagatedBuildInputs = [
+@@ -58,8 +62,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/gorakhargosh/watchdog";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ goibhniu ];
+-    # error: use of undeclared identifier 'kFSEventStreamEventFlagItemCloned'
+-    # builds fine on aarch64-darwin
+-    broken = stdenv.isDarwin && !stdenv.isAarch64;
+   };
+ }
+diff --git a/pkgs/development/python-modules/watchdog/watchdog-force-kqueue.patch b/pkgs/development/python-modules/watchdog/watchdog-force-kqueue.patch
+new file mode 100644
+index 000000000000..6a316d663fdc
+--- /dev/null
++++ b/pkgs/development/python-modules/watchdog/watchdog-force-kqueue.patch
+@@ -0,0 +1,13 @@
++diff --git a/setup.py b/setup.py
++index 072dfc8..cb9aa7a 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -39,7 +39,7 @@ _apple_devices = ('appletv', 'iphone', 'ipod', 'ipad', 'watch')
++ is_macos = sys.platform == 'darwin' and not machine().lower().startswith(_apple_devices)
++ 
++ ext_modules = []
++-if is_macos or os.getenv('FORCE_MACOS_MACHINE', '0') == '1':
+++if False:
++     ext_modules = [
++         Extension(
++             name='_watchdog_fsevents',
