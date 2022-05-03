@@ -1,17 +1,15 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ventoy-bin: 1.0.72 -> 1.0.74
-Date: Tue, 03 May 2022 18:07:50 +0000
-Message-ID: <171306.r960780534@nixpkgs.nixlore.dev>
-In-Reply-To: <171306@nixpkgs.nixlore.dev>
-References: <171306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xorgserver: apply patch fixing crashes
+Date: Tue, 03 May 2022 18:11:38 +0000
+Message-ID: <171113.c1116404522@nixpkgs.nixlore.dev>
+In-Reply-To: <171113@nixpkgs.nixlore.dev>
+References: <171113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171306#pullrequestreview-960780534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171113#issuecomment-1116404522
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The breakpointHook and TODO sound like this needs some work still.
+Hmm, so for FPtje this solves it but for 2 others it doesn't.
