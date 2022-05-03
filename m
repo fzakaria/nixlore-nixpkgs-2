@@ -1,40 +1,46 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] roon-server: 1.8-933 -> 1.8-935
-Date: Tue, 03 May 2022 23:29:10 +0000
-Message-ID: <171460.patch.c15cf25d3d8a@nixpkgs.nixlore.dev>
-In-Reply-To: <171460@nixpkgs.nixlore.dev>
-References: <171460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxml2: 2.9.13 -> 2.9.14
+Date: Tue, 03 May 2022 23:32:03 +0000
+Message-ID: <171461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171460/commits/c15cf25d3d8af5db8bd090d41a639bc912c39543
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171461
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/roon-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
-index a9166985ead2..9e8c0254fca9 100644
---- a/pkgs/servers/roon-server/default.nix
-+++ b/pkgs/servers/roon-server/default.nix
-@@ -16,7 +16,7 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "roon-server";
--  version = "1.8-933";
-+  version = "1.8-935";
- 
-   src =
-     let
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     in
-     fetchurl {
-       url = "http://download.roonlabs.com/builds/RoonServer_linuxx64_${urlVersion}.tar.bz2";
--      hash = "sha256-9vAp60hck1Zys0Yv4uibLp7GUAoPvkE9AxNp9DXsQfE=";
-+      hash = "sha256-6I612imOCqxVlNu6zCXWS/Yy8bnot+0723t3Se4DjLg=";
-     };
- 
-   dontConfigure = true;
+Fixes CVE-2022-29824, see https://gitlab.gnome.org/GNOME/libxml2/-/tags/v2.9.14
+
+https://www.cvedetails.com/cve/CVE-2022-29824/
+
+Other changelog looks good.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+    - on `nixos-unstable`
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171461
+base-commit: 51a899bdc1e8b28ed6783f9d382d3b9e7838e4b2
