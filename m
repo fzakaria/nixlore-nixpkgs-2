@@ -1,46 +1,84 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsWrapper: Put autoloads behind optional flag
-Date: Tue, 03 May 2022 12:22:42 +0000
-Message-ID: <171393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsWrapper: Put autoloads behind optional flag
+Date: Tue, 03 May 2022 12:22:43 +0000
+Message-ID: <171393.patch.c9a4439a993d@nixpkgs.nixlore.dev>
+In-Reply-To: <171393@nixpkgs.nixlore.dev>
+References: <171393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171393/commits/c9a4439a993dd98c1f4ab54d2d05ae88e6f2a282
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This puts the recently introduced autoloads for emacs behind an optional
 flag, which is off by default.
 
 See https://github.com/NixOS/nixpkgs/pull/168954 for more information.
-
-@myguidingstar can you please check if this works for you?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171393
-base-commit: 252d5293da35451fe31d990a5f6b484c548b93a0
+ pkgs/applications/editors/emacs/generic.nix |  3 ++-
+ pkgs/build-support/emacs/wrapper.nix        | 15 ++++++++++-----
+ 2 files changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+index b1c8a8d6cc9b..9cc95fa449ec 100644
+--- a/pkgs/applications/editors/emacs/generic.nix
++++ b/pkgs/applications/editors/emacs/generic.nix
+@@ -38,6 +38,7 @@
+   else if withMotif then "motif"
+   else if withAthena then "athena"
+   else "lucid")
++, withAutoloads ? false
+ }:
+ 
+ assert (libXft != null) -> libpng != null;      # probably a bug
+@@ -215,7 +216,7 @@ let emacs = stdenv.mkDerivation (lib.optionalAttrs nativeComp {
+   ];
+ 
+   passthru = {
+-    inherit nativeComp;
++    inherit nativeComp withAutoloads;
+     pkgs = dontRecurseIntoAttrs (emacsPackagesFor emacs);
+     tests = { inherit (nixosTests) emacs-daemon; };
+   };
+diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
+index d61f6967c4b8..ced246d3c0ee 100644
+--- a/pkgs/build-support/emacs/wrapper.nix
++++ b/pkgs/build-support/emacs/wrapper.nix
+@@ -42,6 +42,8 @@ let
+ 
+   nativeComp = emacs.nativeComp or false;
+ 
++  withAutoloads = emacs.withAutoloads or false;
++
+ in
+ 
+ packagesFun: # packages explicitly requested by the user
+@@ -199,10 +201,12 @@ runCommand
+       local progname=$(basename "$prog")
+       local autoloadExpression=""
+       rm -f "$out/bin/$progname"
+-      if [[ $progname == emacs ]]; then
+-        # progs other than "emacs" do not understand the `-l` switches
+-        autoloadExpression="-l cl-loaddefs -l nix-generated-autoload"
+-      fi
++      ${optionalString withAutoloads ''
++        if [[ $progname == emacs ]]; then
++          # progs other than "emacs" do not understand the `-l` switches
++          autoloadExpression="-l cl-loaddefs -l nix-generated-autoload"
++        fi
++      ''}
+ 
+       substitute ${./wrapper.sh} $out/bin/$progname \
+         --subst-var-by bash ${emacs.stdenv.shell} \
+@@ -228,7 +232,8 @@ runCommand
+         --subst-var-by bash ${emacs.stdenv.shell} \
+         --subst-var-by wrapperSiteLisp "$deps/share/emacs/site-lisp" \
+         --subst-var-by wrapperSiteLispNative "$deps/share/emacs/native-lisp:" \
+-        --subst-var-by autoloadExpression "-l cl-loaddefs -l nix-generated-autoload" \
++        --subst-var-by autoloadExpression \
++          '"${optionalString withAutoloads "-l cl-loaddefs -l nix-generated-autoload"}"' \
+         --subst-var-by prog "$emacs/Applications/Emacs.app/Contents/MacOS/Emacs"
+       chmod +x $out/Applications/Emacs.app/Contents/MacOS/Emacs
+     fi
