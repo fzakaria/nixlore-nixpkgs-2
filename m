@@ -1,17 +1,22 @@
-From: "gbtb" <gbtb@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocketchat-desktop: 3.7.8 -> 3.8.5
-Date: Tue, 03 May 2022 12:02:12 +0000
-Message-ID: <170883.c1116019773@nixpkgs.nixlore.dev>
-In-Reply-To: <170883@nixpkgs.nixlore.dev>
-References: <170883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: add templates to dolphin "create new" menu
+Date: Tue, 03 May 2022 12:10:04 +0000
+Message-ID: <170809.rc863707499@nixpkgs.nixlore.dev>
+In-Reply-To: <170809.rc862438676@nixpkgs.nixlore.dev>
+References: <170809@nixpkgs.nixlore.dev> <170809.rc862438676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170883#issuecomment-1116019773
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170809#discussion_r863707499
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> meta.platforms is wrong. The download link is presumable only working on x86_64-linux and nothing else.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27629,6 +27629,7 @@ with pkgs;
+>          kdeIntegration = true;
+>          variant = "fresh";
+>        });
+> +    dolphinTemplates = true;
 
-Thanks for pointing this out. I'll remember to change the target platform to x86_64-linux when I'll update package to the next version.
+Oh, yeah why not. My initial idea was that people who are using dolphin are most likely use choosing libreoffice-qt over libreoffice. But it won't hurt to have it enabled by default
