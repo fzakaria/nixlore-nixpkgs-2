@@ -1,23 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefox: fix cross compilation
-Date: Tue, 03 May 2022 08:09:32 +0000
-Message-ID: <147986.rc863556160@nixpkgs.nixlore.dev>
-In-Reply-To: <147986.rc863552985@nixpkgs.nixlore.dev>
-References: <147986@nixpkgs.nixlore.dev> <147986.rc863552985@nixpkgs.nixlore.dev>
+Date: Tue, 03 May 2022 17:51:45 +0000
+Message-ID: <147986.c1116380884@nixpkgs.nixlore.dev>
+In-Reply-To: <147986@nixpkgs.nixlore.dev>
+References: <147986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147986#discussion_r863556160
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147986#issuecomment-1116380884
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12690,7 +12690,7 @@ with pkgs;
->    gcc_latest = gcc11;
->  
->    # Use the same GCC version as the one from stdenv by default
-> -  gfortran = wrapCC (gccStdenv.cc.cc.override {
-> +  gfortran = wrapCC (gcc11.cc.override {
+If we want to get this in as it is, this needs to go to staging. Since the gtk3 change is only in staging anyway, maybe it makes most sense to just send this all to staging for now.
 
-Let me do a rebuild to figure it out.
+It's also possible to factor out the gfortran change and send the rest to master, but it'll only work after staging goes to master anyway.
