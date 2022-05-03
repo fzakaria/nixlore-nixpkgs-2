@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yubico-piv-tool: 2.0.0 -> 2.2.1
-Date: Mon, 02 May 2022 13:49:57 +0000
-Message-ID: <161198.merged.1651499397@nixpkgs.nixlore.dev>
-In-Reply-To: <161198@nixpkgs.nixlore.dev>
-References: <161198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platforms.nix: use {} on failed detection instead of silently assuming pc
+Date: Tue, 03 May 2022 17:37:23 +0000
+Message-ID: <161156.c1116368322@nixpkgs.nixlore.dev>
+In-Reply-To: <161156@nixpkgs.nixlore.dev>
+References: <161156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161198
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161156#issuecomment-1116368322
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ff547036a4f99115340fa298f63a1884448d4f6.
+So the result is that you end up with blank configs now rather than pc?
+
+In general, this does seem like a good idea
