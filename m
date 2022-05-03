@@ -1,41 +1,119 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.trytond: 6.2.6 -> 6.4.0
-Date: Tue, 03 May 2022 05:28:05 +0000
-Message-ID: <171354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.passlib: specify extras-require
+Date: Tue, 03 May 2022 05:28:06 +0000
+Message-ID: <171354.patch.99ed27107eaf@nixpkgs.nixlore.dev>
+In-Reply-To: <171354@nixpkgs.nixlore.dev>
+References: <171354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171354/commits/99ed27107eafcd4bad40d0dbb1b65b92616bb98c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @udono
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171354
-base-commit: 219573548cbacd9d90126e39093caeb34fcaf6d2
+ .../python-modules/fastapi/default.nix        |  2 +-
+ .../flask-security-too/default.nix            |  2 ++
+ .../python-modules/passlib/default.nix        | 19 ++++++++++++++-----
+ .../tools/devpi-server/default.nix            |  2 +-
+ pkgs/servers/radicale/3.x.nix                 |  2 +-
+ 5 files changed, 19 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+index c3abc2163be7..63071fd9e446 100644
+--- a/pkgs/development/python-modules/fastapi/default.nix
++++ b/pkgs/development/python-modules/fastapi/default.nix
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+     pytest-asyncio
+     sqlalchemy
+     trio
+-  ];
++  ] ++ passlib.extras-require.bcrypt;
+ 
+   patches = [
+     # Bump starlette, https://github.com/tiangolo/fastapi/pull/4483
+diff --git a/pkgs/development/python-modules/flask-security-too/default.nix b/pkgs/development/python-modules/flask-security-too/default.nix
+index 8379ec7bcfe4..c3d98e405f3c 100644
+--- a/pkgs/development/python-modules/flask-security-too/default.nix
++++ b/pkgs/development/python-modules/flask-security-too/default.nix
+@@ -32,6 +32,7 @@
+ , passlib
+ 
+ # tests
++, argon2_cffi
+ , flask-mongoengine
+ , mongoengine
+ , mongomock
+@@ -85,6 +86,7 @@ buildPythonPackage rec {
+   };
+ 
+   checkInputs = [
++    argon2_cffi
+     flask-mongoengine
+     mongoengine
+     mongomock
+diff --git a/pkgs/development/python-modules/passlib/default.nix b/pkgs/development/python-modules/passlib/default.nix
+index ab29ab74d684..9e35fb8f76a7 100644
+--- a/pkgs/development/python-modules/passlib/default.nix
++++ b/pkgs/development/python-modules/passlib/default.nix
+@@ -1,9 +1,10 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, nose
+-, bcrypt
+ , argon2_cffi
++, bcrypt
++, cryptography
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -15,9 +16,17 @@ buildPythonPackage rec {
+     sha256 = "defd50f72b65c5402ab2c573830a6978e5f202ad0d984793c8dde2c4152ebe04";
+   };
+ 
+-  checkInputs = [ nose ];
+-  propagatedBuildInputs = [ bcrypt argon2_cffi ];
+-  propagatedNativeBuildInputs = [ argon2_cffi ];
++  passthru.extras-require = {
++    argon2 = [ argon2_cffi ];
++    bcrypt = [ bcrypt ];
++    totp = [ cryptography ];
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ] ++ passthru.extras-require.argon2
++    ++ passthru.extras-require.bcrypt
++    ++ passthru.extras-require.totp;
+ 
+   meta = with lib; {
+     description = "A password hashing library for Python";
+diff --git a/pkgs/development/tools/devpi-server/default.nix b/pkgs/development/tools/devpi-server/default.nix
+index 8e78bebebe9b..3f89bd4a1c50 100644
+--- a/pkgs/development/tools/devpi-server/default.nix
++++ b/pkgs/development/tools/devpi-server/default.nix
+@@ -46,7 +46,7 @@ buildPythonApplication rec {
+     pyramid
+     strictyaml
+     waitress
+-  ];
++  ] ++ passlib.extras-require.argon2;
+ 
+   checkInputs = [
+     beautifulsoup4
+diff --git a/pkgs/servers/radicale/3.x.nix b/pkgs/servers/radicale/3.x.nix
+index 9867922d8523..7171b4550fd1 100644
+--- a/pkgs/servers/radicale/3.x.nix
++++ b/pkgs/servers/radicale/3.x.nix
+@@ -20,7 +20,7 @@ python3.pkgs.buildPythonApplication rec {
+     passlib
+     vobject
+     python-dateutil
+-  ];
++  ] ++ passlib.extras-require.bcrypt;
+ 
+   checkInputs = with python3.pkgs; [
+     pytestCheckHook
