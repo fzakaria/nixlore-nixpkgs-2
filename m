@@ -1,48 +1,31 @@
 From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <viraptor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cvs2svn: add man pages
-Date: Tue, 03 May 2022 10:41:10 +0000
-Message-ID: <171386.patch.e63b0f634e9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cvs2svn: add self to maintainers
+Date: Tue, 03 May 2022 10:41:11 +0000
+Message-ID: <171386.patch.578441d11bb6@nixpkgs.nixlore.dev>
 In-Reply-To: <171386@nixpkgs.nixlore.dev>
 References: <171386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171386/commits/e63b0f634e9f38fe3290660fb37fb6833ed5cf9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171386/commits/578441d11bb6edd4299ff3a723e31e17250fa477
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/cvs2svn/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/version-management/cvs2svn/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/version-management/cvs2svn/default.nix b/pkgs/applications/version-management/cvs2svn/default.nix
-index 9f1df695a174..80225630c0a6 100644
+index 80225630c0a6..a5903b7266e4 100644
 --- a/pkgs/applications/version-management/cvs2svn/default.nix
 +++ b/pkgs/applications/version-management/cvs2svn/default.nix
-@@ -1,6 +1,7 @@
- { lib, fetchurl, makeWrapper
- , pypy2Packages
- , cvs, subversion, git, breezy
-+, installShellFiles
- }:
- 
- pypy2Packages.buildPythonApplication  rec {
-@@ -12,7 +13,7 @@ pypy2Packages.buildPythonApplication  rec {
-     sha256 = "1ska0z15sjhyfi860rjazz9ya1gxbf5c0h8dfqwz88h7fccd22b4";
+@@ -33,7 +33,7 @@ pypy2Packages.buildPythonApplication  rec {
+   meta = with lib; {
+     description = "A tool to convert CVS repositories to Subversion repositories";
+     homepage = "https://github.com/mhagger/cvs2svn";
+-    maintainers = [ maintainers.makefu ];
++    maintainers = with maintainers; [ makefu viraptor ];
+     platforms = platforms.unix;
+     license = licenses.asl20;
    };
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
-   checkInputs = [ subversion git breezy ];
- 
-@@ -24,6 +25,8 @@ pypy2Packages.buildPythonApplication  rec {
-     for i in bzr svn git; do
-       wrapProgram $out/bin/cvs2$i \
-           --prefix PATH : "${lib.makeBinPath [ cvs ]}"
-+      $out/bin/cvs2$i --man > csv2$i.1
-+      installManPage csv2$i.1
-     done
-   '';
- 
