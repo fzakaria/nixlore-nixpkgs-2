@@ -1,46 +1,52 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] salt: 3004.1 -> unstable-2022-05-03
-Date: Tue, 03 May 2022 20:09:39 +0000
-Message-ID: <171440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] salt: 3004.1 -> unstable-2022-05-03
+Date: Tue, 03 May 2022 20:09:40 +0000
+Message-ID: <171440.patch.49806565b6e2@nixpkgs.nixlore.dev>
+In-Reply-To: <171440@nixpkgs.nixlore.dev>
+References: <171440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171440/commits/49806565b6e24405fd9b00dff8e6c79f1e819421
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 salt failed to run since the last jinja update to 3.1.
 
 I tried applying the patches from upstream, but they failed to apply
 cleanly, salt 3004.1 seems to expect jinja 2.x, so I updated to the
 latest commit instead.
-
-Fixes #171400
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171440
-base-commit: c2e533b7f6ae64a8d0d3ce3d5691585f55a5a5d1
+ pkgs/tools/admin/salt/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
+index 774ea6c8cfa7..5a29ac032657 100644
+--- a/pkgs/tools/admin/salt/default.nix
++++ b/pkgs/tools/admin/salt/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, fetchFromGitHub
+ , python3
+ , openssl
+   # Many Salt modules require various Python modules to be installed,
+@@ -22,11 +23,14 @@ let
+ in
+ py.pkgs.buildPythonApplication rec {
+   pname = "salt";
+-  version = "3004.1";
++  # Unstable because 3004.1 is not compatible with jinja2 3.1
++  version = "unstable-2022-05-03";
+ 
+-  src = py.pkgs.fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-fzRKJDJkik8HjapazMaNzf/hCVzqE+wh5QQTVg8Ewpg=";
++  src = fetchFromGitHub {
++    owner = "saltstack";
++    repo = pname;
++    rev = "72a673ba2c24651dcd88c825f0a60f081b4ae665";
++    hash = "sha256-dqYbU1pu/K+yQZX7AlS7N5dz/Dm22GTTD5Tzs4k7TPI=";
+   };
+ 
+   propagatedBuildInputs = with py.pkgs; [
