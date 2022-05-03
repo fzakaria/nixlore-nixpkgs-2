@@ -1,39 +1,62 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.paramiko: 2.10.3 -> 2.10.4
-Date: Tue, 03 May 2022 14:54:08 +0000
-Message-ID: <171403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.paramiko: adopt
+Date: Tue, 03 May 2022 14:54:09 +0000
+Message-ID: <171403.patch.52cd85f1726c@nixpkgs.nixlore.dev>
+In-Reply-To: <171403@nixpkgs.nixlore.dev>
+References: <171403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171403/commits/52cd85f1726c58f6c57b7eeb0be066ad7db603f2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171403
-base-commit: 7beebb590d541ffa534aa34b0b163f81c3c72c2c
+ .../python-modules/paramiko/default.nix       | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
+index c5680c5c8a36..d7de25bd47d0 100644
+--- a/pkgs/development/python-modules/paramiko/default.nix
++++ b/pkgs/development/python-modules/paramiko/default.nix
+@@ -22,6 +22,15 @@ buildPythonPackage rec {
+     sha256 = "sha256-3bGXeFOu+CgEs11yoOWXskT6MmxATDUL0AxbAdv+5xo=";
+   };
+ 
++  patches = [
++    # Fix usage of dsa keys
++    # https://github.com/paramiko/paramiko/pull/1606/
++    (fetchpatch {
++      url = "https://github.com/paramiko/paramiko/commit/18e38b99f515056071fb27b9c1a4f472005c324a.patch";
++      sha256 = "sha256-bPDghPeLo3NiOg+JwD5CJRRLv2VEqmSx1rOF2Tf8ZDA=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     bcrypt
+     cryptography
+@@ -51,15 +60,6 @@ buildPythonPackage rec {
+     "paramiko"
+   ];
+ 
+-  patches = [
+-    # Fix usage of dsa keys
+-    # https://github.com/paramiko/paramiko/pull/1606/
+-    (fetchpatch {
+-      url = "https://github.com/paramiko/paramiko/commit/18e38b99f515056071fb27b9c1a4f472005c324a.patch";
+-      sha256 = "sha256-bPDghPeLo3NiOg+JwD5CJRRLv2VEqmSx1rOF2Tf8ZDA=";
+-    })
+-  ];
+-
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = with lib; {
+@@ -72,6 +72,6 @@ buildPythonPackage rec {
+       between python scripts. All major ciphers and hash methods are
+       supported. SFTP client and server mode are both supported too.
+     '';
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ SuperSandro2000 ];
+   };
+ }
