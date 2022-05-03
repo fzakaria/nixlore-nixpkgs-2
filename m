@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "malbarbo" <malbarbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Balena Etcher is broken
-Date: Tue, 03 May 2022 10:45:03 +0000
-Message-ID: <153537.closed.1651574703@nixpkgs.nixlore.dev>
-In-Reply-To: <153537@nixpkgs.nixlore.dev>
-References: <153537@nixpkgs.nixlore.dev>
+Subject: Re: webkitgtk: broken on i686
+Date: Tue, 03 May 2022 13:54:23 +0000
+Message-ID: <153528.c1116128507@nixpkgs.nixlore.dev>
+In-Reply-To: <153528@nixpkgs.nixlore.dev>
+References: <153528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153537
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153528#issuecomment-1116128507
+X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@vvs- what modifications did you used in the past?
