@@ -1,41 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] firefox-esr: 91.8.0esr -> 91.9.0esr
-Date: Tue, 03 May 2022 17:49:10 +0000
-Message-ID: <171423.patch.8882a088eb62@nixpkgs.nixlore.dev>
-In-Reply-To: <171423@nixpkgs.nixlore.dev>
-References: <171423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xpra: fix SyntaxError: invalid syntax
+Date: Tue, 03 May 2022 17:50:46 +0000
+Message-ID: <171424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171423/commits/8882a088eb62990230cc16d0923f926615797c33
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171424
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/91.9.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2022-17/
+###### Description of changes
 
-Fixes: CVE-2022-29914, CVE-2022-29909, CVE-2022-29916, CVE-2022-29911,
-       CVE-2022-29912, CVE-2022-29917
-(cherry picked from commit f6fd7e36d36b4fc714bec0489375aad905d83295)
+fix #122159
+
+possible alternative solution #87982
+
+in my case, the bug is triggered by
+```
+firejail --x11=xpra openbox
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 7283a54bc3ff..33135a2a9a4c 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -32,10 +32,10 @@ rec {
- 
-   firefox-esr-91 = common rec {
-     pname = "firefox-esr";
--    version = "91.8.0esr";
-+    version = "91.9.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "edea2c7d4d3d0322091b20b623019ef041090d9f89f33c8e3140f66a54624261f278257393db70d2038154de8ee02da0bee6ecf85c281f3558338da71fc173c3";
-+      sha512 = "fd69d489429052013d2c1b8b766a47920ecee62f0688505758f593b27ae66d6343b9107163749406251aedebdf836147e4d562415a811b04d7ab2ae31e32f133";
-     };
- 
-     meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/171424
+base-commit: ab0bd3aff91e64bbeab321b5a182ca24428de937
