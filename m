@@ -1,33 +1,30 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pulseview: fix build
-Date: Tue, 03 May 2022 10:08:35 +0000
-Message-ID: <171380.patch.d654b2616e38@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libsigrok: 0.5.1 -> 0.5.2
+Date: Tue, 03 May 2022 10:08:36 +0000
+Message-ID: <171380.patch.278cef0e063d@nixpkgs.nixlore.dev>
 In-Reply-To: <171380@nixpkgs.nixlore.dev>
 References: <171380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171380/commits/d654b2616e385461927f062e0c1335d10f2d9c0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171380/commits/278cef0e063deee324ea00d5751b1cc9cad994aa
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/tools/libsigrok/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 47d3dd1d701c..7075c3cfcb83 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29036,7 +29036,9 @@ with pkgs;
+diff --git a/pkgs/development/tools/libsigrok/default.nix b/pkgs/development/tools/libsigrok/default.nix
+index 5a11db8b3b94..14c074e06bbc 100644
+--- a/pkgs/development/tools/libsigrok/default.nix
++++ b/pkgs/development/tools/libsigrok/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, pkg-config, libzip, glib, libusb1, libftdi1, check
+ , libserialport, librevisa, doxygen, glibmm, python
+-, version ? "0.5.1", sha256 ? "171b553dir5gn6w4f7n37waqk62nq2kf1jykx4ifjacdz5xdw3z4", doInstallCheck ? true
++, version ? "0.5.2", sha256 ? "sha256-TTQfkLYiDT6MslHaz3JsQRZShWEiSPLFLRXfRZChzjw=", doInstallCheck ? true
+ }:
  
-   pulseaudio-dlna = callPackage ../applications/audio/pulseaudio-dlna { };
- 
--  pulseview = libsForQt514.callPackage ../applications/science/electronics/pulseview { };
-+  pulseview = libsForQt514.callPackage ../applications/science/electronics/pulseview {
-+    boost = boost.override { inherit (libsForQt514) stdenv; };
-+  };
- 
-   puredata = callPackage ../applications/audio/puredata { };
-   puredata-with-plugins = plugins: callPackage ../applications/audio/puredata/wrapper.nix { inherit plugins; };
+ stdenv.mkDerivation rec {
