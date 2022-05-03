@@ -1,15 +1,15 @@
-From: "myguidingstar" <myguidingstar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsWrapper: Put autoloads behind optional flag
-Date: Tue, 03 May 2022 17:34:27 +0000
-Message-ID: <171393.c1116365667@nixpkgs.nixlore.dev>
-In-Reply-To: <171393@nixpkgs.nixlore.dev>
-References: <171393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyomo: 6.3.0 -> 6.4.0
+Date: Tue, 03 May 2022 17:35:00 +0000
+Message-ID: <171383.merged.1651599300@nixpkgs.nixlore.dev>
+In-Reply-To: <171383@nixpkgs.nixlore.dev>
+References: <171383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171393#issuecomment-1116365667
-X-GitHub-Login: myguidingstar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171383
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've looked at the code and it looks great, but I don't have the computer to really run it soon
+Merged into master as 958d48135b7e254e3cbbdd323b149fc8d668f3f7.
