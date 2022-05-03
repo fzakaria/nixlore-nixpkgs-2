@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibmm: 2.66.2 -> 2.66.3
-Date: Tue, 03 May 2022 08:59:33 +0000
-Message-ID: <171373.patch.d893c6545d79@nixpkgs.nixlore.dev>
-In-Reply-To: <171373@nixpkgs.nixlore.dev>
-References: <171373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcachefs: 2022-04 -> 2022-05
+Date: Tue, 03 May 2022 09:05:44 +0000
+Message-ID: <171347.r960103674@nixpkgs.nixlore.dev>
+In-Reply-To: <171347@nixpkgs.nixlore.dev>
+References: <171347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171373/commits/d893c6545d79d2ae9d64ef079a1cd504dac99d30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171347#pullrequestreview-960103674
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glibmm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/glibmm/default.nix b/pkgs/development/libraries/glibmm/default.nix
-index f409935372ee..8ba33b98634e 100644
---- a/pkgs/development/libraries/glibmm/default.nix
-+++ b/pkgs/development/libraries/glibmm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "glibmm";
--  version = "2.66.2";
-+  version = "2.66.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-sqTNe5rph3lMu1ob7MEM7LZRgrm7hBhoYl1ruxI+2x0=";
-+    sha256 = "sha256-r7liAkkUhdP0QQLZghmhctotP563j848+5JVm6SW5Jk=";
-   };
- 
-   outputs = [ "out" "dev" ];
+Change looks good
+
+Builds, tests successful
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
