@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashblog: init at unstable-2022-03-26
-Date: Mon, 02 May 2022 23:47:45 +0000
-Message-ID: <169636.c1115473820@nixpkgs.nixlore.dev>
-In-Reply-To: <169636@nixpkgs.nixlore.dev>
-References: <169636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pydeconz: 87 -> 90
+Date: Tue, 03 May 2022 01:26:54 +0000
+Message-ID: <169935.c1115526408@nixpkgs.nixlore.dev>
+In-Reply-To: <169935@nixpkgs.nixlore.dev>
+References: <169935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169636#issuecomment-1115473820
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169935#issuecomment-1115526408
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/841
+Can be merged once https://github.com/home-assistant/core/pull/70449 reaches our version of Home Assistant.
