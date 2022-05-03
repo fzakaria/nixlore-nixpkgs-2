@@ -1,27 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ari Becker" <ari-becker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.filetype: 1.0.10 -> 1.0.13
+Subject: [PATCH 2/2] Remove whitespace
 Date: Tue, 03 May 2022 06:25:04 +0000
-Message-ID: <171115.rc863503706@nixpkgs.nixlore.dev>
-In-Reply-To: <171115.rc862492994@nixpkgs.nixlore.dev>
-References: <171115@nixpkgs.nixlore.dev> <171115.rc862492994@nixpkgs.nixlore.dev>
+Message-ID: <171356.patch.09046b11ceda@nixpkgs.nixlore.dev>
+In-Reply-To: <171356@nixpkgs.nixlore.dev>
+References: <171356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171115#discussion_r863503706
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171356/commits/09046b11ceda489ec0dd9751fb8ed2fdff7e380a
+X-GitHub-Login: ari-becker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/filetype/default.nix b/pkgs/development/python-modules/filetype/default.nix
-> @@ -1,21 +1,41 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "filetype"
-> +  ];
-> +
-> +  disabledTests = [
-> +    # AttributeError: 'list' object has no attribute 'startswith'
+---
+ pkgs/applications/editors/android-studio/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks, updated.
+diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
+index 2b469eafa767..5a870453d215 100644
+--- a/pkgs/applications/editors/android-studio/common.nix
++++ b/pkgs/applications/editors/android-studio/common.nix
+@@ -115,7 +115,7 @@ let
+           libXi
+           libXrender
+           libXtst
+-          
++
+           # No crash, but attempted to load at startup
+           e2fsprogs
+ 
