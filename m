@@ -1,15 +1,28 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.weconnect: 0.38.1 -> 0.39.0
-Date: Tue, 03 May 2022 03:28:24 +0000
-Message-ID: <169179.closed.1651548504@nixpkgs.nixlore.dev>
-In-Reply-To: <169179@nixpkgs.nixlore.dev>
-References: <169179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Pgadmin update 6.8, fix build breakage on master
+Date: Tue, 03 May 2022 07:01:16 +0000
+Message-ID: <169370.rc863518123@nixpkgs.nixlore.dev>
+In-Reply-To: <169370.rc854497346@nixpkgs.nixlore.dev>
+References: <169370@nixpkgs.nixlore.dev> <169370.rc854497346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169179
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169370#discussion_r863518123
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/tests/pgadmin4.nix b/nixos/tests/pgadmin4.nix
+> @@ -5,62 +5,93 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+> [...]
+>    {
+>      name = "pgadmin4";
+>      meta.maintainers = with lib.maintainers; [ gador ];
+>  
+>      nodes.machine = { pkgs, ... }: {
+>        imports = [ ./common/x11.nix ];
+> +      # needed because pgadmin 6.8 will fail, if those dependencies get updated
+> +      nixpkgs.overlays = [
+
+@SuperSandro2000
+Do you have time for (yet) another look?
