@@ -1,41 +1,63 @@
-From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
+From: "Vladyslav Burzakovskyy" <vladislav.burzakovskij@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-hcaptcha: init at 0.2.0
-Date: Tue, 03 May 2022 15:17:36 +0000
-Message-ID: <171405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-hcaptcha: init at 0.2.0
+Date: Tue, 03 May 2022 15:17:37 +0000
+Message-ID: <171405.patch.9b66787cbf89@nixpkgs.nixlore.dev>
+In-Reply-To: <171405@nixpkgs.nixlore.dev>
+References: <171405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171405/commits/9b66787cbf89037ceb74025bbed793853f7ef1d1
 X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-  Add a new package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171405
-base-commit: 348518c7ef7a07ca17cdf2e4c090573e24f7d858
+ .../django-hcaptcha/default.nix               | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-hcaptcha/default.nix
+
+diff --git a/pkgs/development/python-modules/django-hcaptcha/default.nix b/pkgs/development/python-modules/django-hcaptcha/default.nix
+new file mode 100644
+index 000000000000..b146d6df2d0c
+--- /dev/null
++++ b/pkgs/development/python-modules/django-hcaptcha/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi, django, isPy27 }:
++
++buildPythonPackage rec {
++  pname = "django-hCaptcha";
++  version = "0.2.0";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "06kcrcm24q21k6anhbc5wkhn3ky5488k09gqfan6ay691jprwldj";
++  };
++
++  # Requires hCaptcha credentials
++  doCheck = false;
++
++  propagatedBuildInputs = [ django ];
++
++  meta = with lib; {
++    description = "Provides a simple way to protect your django forms using hCaptcha.";
++    homepage = "https://github.com/AndrejZbin/django-hcaptcha";
++    maintainers = with maintainers; [ mrmebelman ];
++    license = licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5fc08d1d688a..889f97135e35 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2555,6 +2555,8 @@ in {
+ 
+   django-haystack = callPackage ../development/python-modules/django-haystack { };
+ 
++  django-hcaptcha = callPackage ../development/python-modules/django-hcaptcha { };
++
+   django-health-check = callPackage ../development/python-modules/django-health-check { };
+ 
+   django_hijack_admin = callPackage ../development/python-modules/django-hijack-admin { };
