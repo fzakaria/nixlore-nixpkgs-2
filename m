@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl_1_1: 1.1.1n -> 1.1.1o; openssl_3_0: 3.0.2 -> 3.0.3
-Date: Tue, 03 May 2022 18:03:28 +0000
-Message-ID: <171413.c1116391568@nixpkgs.nixlore.dev>
-In-Reply-To: <171413@nixpkgs.nixlore.dev>
-References: <171413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fclones: 0.22.0 -> 0.23.0
+Date: Tue, 03 May 2022 18:05:08 +0000
+Message-ID: <171371.r960777676@nixpkgs.nixlore.dev>
+In-Reply-To: <171371@nixpkgs.nixlore.dev>
+References: <171371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171413#issuecomment-1116391568
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171371#pullrequestreview-960777676
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: cyounkins <cyounkins@users.noreply.github.com>
