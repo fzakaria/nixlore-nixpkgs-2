@@ -1,31 +1,24 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.watchdog: don't run test_delete on darwin
-Date: Tue, 03 May 2022 11:30:55 +0000
-Message-ID: <171388.patch.2e37657b6374@nixpkgs.nixlore.dev>
-In-Reply-To: <171388@nixpkgs.nixlore.dev>
-References: <171388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Replace "rm" call with "git rm"
+Date: Tue, 03 May 2022 11:38:28 +0000
+Message-ID: <171389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171388/commits/2e37657b63743bbbf90622273d8b6a90a665d61f
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171389
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/watchdog/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
-index 666260c2a469..0b4825af9159 100644
---- a/pkgs/development/python-modules/watchdog/default.nix
-+++ b/pkgs/development/python-modules/watchdog/default.nix
-@@ -46,6 +46,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # probably failing because of an encoding related issue
-     "test_create_wrong_encoding"
-+  ] ++ lib.optionals (stdenv.isDarwin && !stdenv.isAarch64) [
-+    "test_delete"
-   ];
- 
-   disabledTestPaths = [
+`git rm` should always be preferred over "normal" `rm`.
+
+Fixes #116475
+
+@davidak as author of #116475
+@FRidh, @samueldr and @siraben as reviewers of #116475
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171389
+base-commit: d33eace057c830a5c1b43914d1e4287f7db605bb
