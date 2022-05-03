@@ -1,41 +1,22 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresqlPackages.pg_safeupdate: 1.2 -> 1.4
-Date: Tue, 03 May 2022 22:32:01 +0000
-Message-ID: <171459.patch.c6a441476654@nixpkgs.nixlore.dev>
-In-Reply-To: <171459@nixpkgs.nixlore.dev>
-References: <171459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix / update pulseview and libsigrok
+Date: Tue, 03 May 2022 22:44:12 +0000
+Message-ID: <171380.rc864313119@nixpkgs.nixlore.dev>
+In-Reply-To: <171380.rc863744901@nixpkgs.nixlore.dev>
+References: <171380@nixpkgs.nixlore.dev> <171380.rc863744901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171459/commits/c6a4414766547f32ba4b70261c42db3578ddafff
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171380#discussion_r864313119
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build with PostgreSQL 14.
----
- pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
+> @@ -235,6 +235,8 @@ let
+>          };
+>        } ../hooks/qmake-hook.sh;
+>  
+> +      inherit stdenv;
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-index b2a58b6bc3e4..5e9976c014d3 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pg-safeupdate";
--  version = "1.2";
-+  version = "1.4";
- 
-   buildInputs = [ postgresql ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner  = "eradman";
-     repo   = pname;
-     rev    = version;
--    sha256 = "010m57jcv5v8pyfm1cqs3a306y750lvnvla9m5d98v5vdx3349jg";
-+    sha256 = "sha256-1cyvVEC9MQGMr7Tg6EUbsVBrMc8ahdFS3+CmDkmAq4Y=";
-   };
- 
-   installPhase = ''
+Every derivation also re-exposes its `stdenv`, so another solution could be e.g. `libsForQt514.qtbase.stdenv`. Would be nice to investigate the cause of the rebuild, though, before deciding on an implementation.
