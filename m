@@ -1,43 +1,139 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] treewide: misc updates
-Date: Tue, 03 May 2022 23:29:07 +0000
-Message-ID: <171460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] opencpn: unstable-2019-11-21 -> 5.6.2
+Date: Tue, 03 May 2022 23:29:08 +0000
+Message-ID: <171460.patch.0ad185694c0b@nixpkgs.nixlore.dev>
+In-Reply-To: <171460@nixpkgs.nixlore.dev>
+References: <171460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171460/commits/0ad185694c0b70d1f779c7ac357a8af86a46a6d6
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- opencpn: unstable-2019-11-21 -> 5.6.2
-- hqplayerd: 4.30.3-87 -> 4.31.0-89
-- roon-server: 1.8-933 -> 1.8-935
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171460
-base-commit: 585c1f2b8e5fd725672c063a79bb234a95577755
+ pkgs/applications/misc/opencpn/default.nix | 101 +++++++++++++++++----
+ 1 file changed, 85 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/misc/opencpn/default.nix b/pkgs/applications/misc/opencpn/default.nix
+index 522c5739a882..1e726f81bfb1 100644
+--- a/pkgs/applications/misc/opencpn/default.nix
++++ b/pkgs/applications/misc/opencpn/default.nix
+@@ -1,31 +1,100 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, gtk2, wxGTK30, libpulseaudio, curl,
+-  gettext, glib, portaudio }:
++{ stdenv, lib
++, alsa-utils
++, at-spi2-core
++, cmake
++, curl
++, dbus
++, epoxy
++, fetchFromGitHub
++, flac
++, gtk3
++, jasper
++, libGLU
++, libarchive
++, libdatrie
++, libelf
++, libexif
++, libogg
++, libopus
++, libselinux
++, libsepol
++, libsndfile
++, libthai
++, libunarr
++, libusb
++, libvorbis
++, libxkbcommon
++, lsb-release
++, lz4
++, pcre
++, pkg-config
++, portaudio
++, sqlite
++, tinyxml
++, udev
++, util-linux
++, wxGTK31-gtk3
++, xorg
++}:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "opencpn-unstable";
+-  version = "2019-11-21";
++  pname = "opencpn";
++  version = "5.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenCPN";
+     repo = "OpenCPN";
+-    rev = "e73dc935545b2bbcf193cc61d987a0178c52d7a7";
+-    sha256 = "0yiqahkzwcbzgabc5xgxmwlngapkfiaqyva3mwz29xj0c5lg2bdk";
++    rev = "Release_${version}";
++    hash = "sha256-sNZYf/2gtjRrrGPuazVnKTgcuIQpKPazhexqlK21T4g=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ gtk2 wxGTK30 libpulseaudio curl gettext
+-                  glib portaudio ];
+-
+-  cmakeFlags = [
+-    "-DGTK2_GDKCONFIG_INCLUDE_DIR=${gtk2.out}/lib/gtk-2.0/include"
+-    "-DGTK2_GLIBCONFIG_INCLUDE_DIR=${glib.out}/lib/glib-2.0/include"
++  nativeBuildInputs = [ cmake lsb-release pkg-config ];
++  buildInputs = [
++    alsa-utils
++    at-spi2-core
++    curl
++    dbus
++    epoxy
++    flac
++    gtk3
++    jasper
++    libGLU
++    libarchive
++    libdatrie
++    libelf
++    libexif
++    libogg
++    libopus
++    libselinux
++    libsepol
++    libsndfile
++    libthai
++    libunarr
++    libusb
++    libvorbis
++    libxkbcommon
++    lz4
++    pcre
++    portaudio
++    sqlite
++    tinyxml
++    udev
++    util-linux
++    wxGTK31-gtk3
++    xorg.libXdmcp
++    xorg.libXtst
+   ];
+ 
+-  meta = {
++
++  cmakeFlags = [ "-DOCPN_BUNDLE_DOCS=true" ];
++
++  doCheck = true;
++
++  meta = with lib; {
+     description = "A concise ChartPlotter/Navigator";
+-    maintainers = [ lib.maintainers.kragniz ];
++    maintainers = with maintainers; [ kragniz lovesegfault ];
+     platforms = [ "x86_64-linux" ];
+-    license = lib.licenses.gpl2;
++    license = licenses.gpl2;
+     homepage = "https://opencpn.org/";
+   };
+ }
