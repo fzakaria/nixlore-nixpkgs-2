@@ -1,38 +1,15 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] ghcHEAD: Fix Windows cross-compilation with lld.
-Date: Tue, 03 May 2022 17:12:18 +0000
-Message-ID: <171418.patch.ece10a711f5a@nixpkgs.nixlore.dev>
-In-Reply-To: <171418@nixpkgs.nixlore.dev>
-References: <171418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-boot: use mktemp from coreutils in installer
+Date: Tue, 03 May 2022 17:15:56 +0000
+Message-ID: <171247.merged.1651598156@nixpkgs.nixlore.dev>
+In-Reply-To: <171247@nixpkgs.nixlore.dev>
+References: <171247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171418/commits/ece10a711f5a2c406d8907c66c99c61f776c2ac1
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171247
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By specifying pkgs.libffi here instead of letting callPackage handle
-it, we confuse the splicing logic and put the host libffi into
-NIX_LDFLAGS_FOR_TARGET. This previously hasn't been a problem, as we
-also pass an explicit configure flag pointing to the target libffi,
-and so the only side-effect is a senseless -rpath flag.
-
-ld.lld (rightly) does not recognize the -rpath flag when targeting
-Windows, however, so this causes build failures.
----
- pkgs/top-level/haskell-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index c46a7f1bcd24..fac1d546832d 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -145,7 +145,6 @@ in {
-       inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
-       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
-       llvmPackages = pkgs.llvmPackages_12;
--      libffi = pkgs.libffi;
-     };
- 
-     ghcjs = compiler.ghcjs810;
+Merged into master as ec4686ee142b062246342d63e55b45229988953d.
