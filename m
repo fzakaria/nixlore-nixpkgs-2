@@ -1,40 +1,86 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.jug: 2.1.1 -> 2.2.0
-Date: Tue, 03 May 2022 09:27:48 +0000
-Message-ID: <171376.patch.346742d3cb85@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.jug: update inputs
+Date: Tue, 03 May 2022 09:27:49 +0000
+Message-ID: <171376.patch.75a38be967f0@nixpkgs.nixlore.dev>
 In-Reply-To: <171376@nixpkgs.nixlore.dev>
 References: <171376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171376/commits/346742d3cb85314f63ee54ca97a7ed971f50cc50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171376/commits/75a38be967f062c01220e1a1314f900c9db42b9d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jug/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/jug/default.nix            | 47 ++++++++++++-------
+ 1 file changed, 30 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/development/python-modules/jug/default.nix b/pkgs/development/python-modules/jug/default.nix
-index 3c805b4eca58..3f647f2873a6 100644
+index 3f647f2873a6..1dea4743cdb1 100644
 --- a/pkgs/development/python-modules/jug/default.nix
 +++ b/pkgs/development/python-modules/jug/default.nix
-@@ -5,7 +5,7 @@
+@@ -1,33 +1,46 @@
+-{ lib, buildPythonPackage, fetchPypi, nose, numpy
+-, bottle, pyyaml, redis, six
+-, zlib
+-, pytestCheckHook }:
++{ lib
++, bottle
++, buildPythonPackage
++, fetchPypi
++, numpy
++, pytestCheckHook
++, pythonOlder
++, pyyaml
++, redis
++}:
  
  buildPythonPackage rec {
-   pname = "Jug";
--  version = "2.1.1";
-+  version = "2.2.0";
-   buildInputs = [ nose numpy ];
+-  pname = "Jug";
++  pname = "jug";
+   version = "2.2.0";
+-  buildInputs = [ nose numpy ];
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    pname = "Jug";
++    inherit version;
++    hash = "sha256-2Y9xRr5DyV9UqG6tiq9rYET2Z7LaPXfzwYKKGwR3OSs=";
++  };
++
    propagatedBuildInputs = [
      bottle
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
++  ];
++
++  checkInputs = [
++    numpy
++    pytestCheckHook
+     pyyaml
+     redis
+-    six
+-
+-    zlib
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8ae7bb45d4495cf3d0dc5dd9df104a35bba2ca83eb4576732cadf8469e7cf1a1";
-+    sha256 = "sha256-2Y9xRr5DyV9UqG6tiq9rYET2Z7LaPXfzwYKKGwR3OSs=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-2Y9xRr5DyV9UqG6tiq9rYET2Z7LaPXfzwYKKGwR3OSs=";
+-  };
+-
+-  checkInputs = [ pytestCheckHook ];
+-  pythonImportsCheck = [ "jug" ];
++  pythonImportsCheck = [
++    "jug"
++  ];
+ 
+   meta = with lib; {
+     description = "A Task-Based Parallelization Framework";
+-    license = licenses.mit;
+     homepage = "https://jug.readthedocs.io/";
++    license = licenses.mit;
+     maintainers = with maintainers; [ luispedro ];
    };
- 
-   checkInputs = [ pytestCheckHook ];
+ }
