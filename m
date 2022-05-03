@@ -1,43 +1,39 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_testing_bcachefs: unstable-2022-04-08 -> unstable-2022-04-25
-Date: Tue, 03 May 2022 03:12:32 +0000
-Message-ID: <171347.patch.064da2621ae3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bcachefs-tools: unstable-2022-04-08 -> unstable-2022-05-02
+Date: Tue, 03 May 2022 03:12:33 +0000
+Message-ID: <171347.patch.58d1bd206bdf@nixpkgs.nixlore.dev>
 In-Reply-To: <171347@nixpkgs.nixlore.dev>
 References: <171347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171347/commits/064da2621ae34c0eb55f2b6229384b5aeed767fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171347/commits/58d1bd206bdfc398694a4a1fa60ada3a838db6db
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index 83bd92f44f71..51f47cea2c45 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,9 +1,9 @@
- { lib
- , fetchpatch
- , kernel
--, date ? "2022-04-08"
--, commit ? "6ddf061e68560a2bb263b126af7e894a6c1afb5f"
--, diffHash ? "1nkrr1cxavw0rqxlyiz7pf9igvqay0d5kk7194v9ph3fcp9rz5kc"
-+, date ? "2022-04-25"
-+, commit ? "bdf6d7c1350497bc7b0be6027a51d9330645672d"
-+, diffHash ? "09bcbklvfj9i9czjdpix2iz7fvjksmavaljx8l92ay1i9fapjmhc"
- , kernelPatches # must always be defined in bcachefs' all-packages.nix entry because it's also a top-level attribute supplied by callPackage
- , argsOverride ? {}
- , ...
-@@ -17,7 +17,6 @@
-     extraMeta = {
-       branch = "master";
-       maintainers = with lib.maintainers; [ davidak Madouura ];
--      broken = true;
-     };
-   } // argsOverride;
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index b94f1d83394b..bd8bf1adb9fc 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -22,13 +22,13 @@
  
+ stdenv.mkDerivation {
+   pname = "bcachefs-tools";
+-  version = "unstable-2022-04-08";
++  version = "unstable-2022-05-02";
+ 
+   src = fetchFromGitHub {
+     owner = "koverstreet";
+     repo = "bcachefs-tools";
+-    rev = "986533d8d5b21c8eb512bbb3f0496d3d2a087c5d";
+-    sha256 = "1qvb5l937nnls5j82ipgrdh6q5fk923z752rzzqqcms6fz7rrjs4";
++    rev = "6f5afc0c12bbf56ffdabe5b2c5297aef255c4baa";
++    sha256 = "0483zhm3gmk6fd1pn815i3fixwlwsnks3817gn7n3idbbw0kg5ng";
+   };
+ 
+   postPatch = ''
