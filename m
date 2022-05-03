@@ -1,40 +1,42 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-21.11] cacert: 3.74 -> 3.77
-Date: Tue, 03 May 2022 21:47:54 +0000
-Message-ID: <171454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cacert: 3.74 -> 3.77
+Date: Tue, 03 May 2022 21:47:55 +0000
+Message-ID: <171454.patch.c11a1ea2be2b@nixpkgs.nixlore.dev>
+In-Reply-To: <171454@nixpkgs.nixlore.dev>
+References: <171454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171454/commits/c11a1ea2be2bd519220dc1f35dd3189b2fded6d9
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 corresponds to 8e773802506eb620d90921497d7ce2bcf62ad149 on master
 but without the changes to update.sh
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171454
-base-commit: d23c7df4669330eac439da94d3ac80bbf6e05298
+ pkgs/data/misc/cacert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
+index 4e9925147a35..2e09cad2fbf3 100644
+--- a/pkgs/data/misc/cacert/default.nix
++++ b/pkgs/data/misc/cacert/default.nix
+@@ -20,7 +20,7 @@ let
+   blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
+   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
+ 
+-  srcVersion = "3.74";
++  srcVersion = "3.77";
+   version = if nssOverride != null then nssOverride.version else srcVersion;
+   meta = with lib; {
+     homepage = "https://curl.haxx.se/docs/caextract.html";
+@@ -35,7 +35,7 @@ let
+ 
+     src = if nssOverride != null then nssOverride.src else fetchurl {
+       url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings ["."] ["_"] version}_RTM/src/nss-${version}.tar.gz";
+-      sha256 = "0mnhdkm4galhpvfz4rv0918jwmjlwkvcvb1f5va8f3zlz48qi4l8";
++      sha256 = "1pfy33b51914sivqyaxdwfd930hzb77gm07z4f57hnyk5xddypl2";
+     };
+ 
+     dontBuild = true;
