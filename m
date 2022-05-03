@@ -1,22 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix / update pulseview and libsigrok
-Date: Tue, 03 May 2022 13:17:37 +0000
-Message-ID: <171380.rc863762270@nixpkgs.nixlore.dev>
-In-Reply-To: <171380.rc863744901@nixpkgs.nixlore.dev>
-References: <171380@nixpkgs.nixlore.dev> <171380.rc863744901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.4.4 -> 3.5.0
+Date: Tue, 03 May 2022 13:20:55 +0000
+Message-ID: <171392.merged.1651584055@nixpkgs.nixlore.dev>
+In-Reply-To: <171392@nixpkgs.nixlore.dev>
+References: <171392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171380#discussion_r863762270
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171392
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-> @@ -235,6 +235,8 @@ let
->          };
->        } ../hooks/qmake-hook.sh;
->  
-> +      inherit stdenv;
-
-It would be nice to eliminate the rebuild though .. is there another way to accomplish that?
+Merged into master as 83beeb19acf9e39cfd941f5514dc55a3e63f4175.
