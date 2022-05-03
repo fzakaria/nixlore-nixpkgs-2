@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.hy: 1.0a3 -> 1.0a4; hy: replace it with python3Packages.hy; hyrule: init at 0.1
-Date: Tue, 03 May 2022 21:08:58 +0000
-Message-ID: <171432.c1116659409@nixpkgs.nixlore.dev>
-In-Reply-To: <171432@nixpkgs.nixlore.dev>
-References: <171432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl_1_1: 1.1.1n -> 1.1.1o; openssl_3_0: 3.0.2 -> 3.0.3
+Date: Tue, 03 May 2022 21:11:00 +0000
+Message-ID: <171413.c1116661584@nixpkgs.nixlore.dev>
+In-Reply-To: <171413@nixpkgs.nixlore.dev>
+References: <171413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171432#issuecomment-1116659409
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171413#issuecomment-1116661584
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+iirc `openssl_3_0` can still just go to master, because barely anything depends on it
