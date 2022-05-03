@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Replace "rm" call with "git rm"
-Date: Tue, 03 May 2022 17:08:17 +0000
-Message-ID: <171389.merged.1651597697@nixpkgs.nixlore.dev>
-In-Reply-To: <171389@nixpkgs.nixlore.dev>
-References: <171389@nixpkgs.nixlore.dev>
+Subject: Re: Userfriendly test output
+Date: Tue, 03 May 2022 17:11:17 +0000
+Message-ID: <171404.c1116343295@nixpkgs.nixlore.dev>
+In-Reply-To: <171404@nixpkgs.nixlore.dev>
+References: <171404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171389
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171404#issuecomment-1116343295
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2a6bffa538225dd1ba94daf417116b22f63eb0c.
+I have not much hope they make anything userfriendly, but moved the issue there: https://github.com/NixOS/nix/issues/6475
