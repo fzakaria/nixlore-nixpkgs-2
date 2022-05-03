@@ -1,31 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gstreamermm: 1.10.0 -> unstable-2022-05-03
-Date: Tue, 03 May 2022 16:42:13 +0000
-Message-ID: <171274.rc863970870@nixpkgs.nixlore.dev>
-In-Reply-To: <171274.rc863675811@nixpkgs.nixlore.dev>
-References: <171274@nixpkgs.nixlore.dev> <171274.rc863675811@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_nss=5Flatest:_3.76.1_->_3.78.0;_firefox{,-bin}:?= =?utf-8?q?_99.0.1_->_100.0_=F0=9F=A5=B3_;_firefox-esr:_91.8.0esr_->_91.9.?= =?utf-8?q?0esr?=
+Date: Tue, 03 May 2022 16:45:08 +0000
+Message-ID: <171332.merged.1651596308@nixpkgs.nixlore.dev>
+In-Reply-To: <171332@nixpkgs.nixlore.dev>
+References: <171332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171274#discussion_r863970870
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171332
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/gstreamermm/default.nix b/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
-> @@ -1,26 +1,62 @@
-> [...]
->  
-> +  GMMPROC_DIR = "${glibmm}/lib/glibmm-2.4/proc";
-> +  PERL = (perl.withPackages (p: [ p.XMLParser ])) + "/bin/perl";
-> +
-> +  # must run before autoreconfPhase
-> +  postPatch = ''
-> +    autoupdate
-> +    sed -i '/^autoreconf /d' autogen.sh
-
-> ```
->     Install Prefix:              /usr/local
-> ```
-
-my bad, i had autoconf.sh in configurePhase
+Merged into master as 25eb166cf5d89572731f5840ffbdba3e2328c410.
