@@ -1,31 +1,101 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] cc-wrapper: clang doesn't support -fPIC on Windows
-Date: Tue, 03 May 2022 17:12:03 +0000
-Message-ID: <171418.patch.4b503b2a58fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] llvm-bintools: Include aliases for windres and dlltool on Windows
+Date: Tue, 03 May 2022 17:12:04 +0000
+Message-ID: <171418.patch.a73b59a157f1@nixpkgs.nixlore.dev>
 In-Reply-To: <171418@nixpkgs.nixlore.dev>
 References: <171418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171418/commits/4b503b2a58fd7776a497b1c0109f5de1eb76fdb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171418/commits/a73b59a157f149369283eda571b61f7990e6afa3
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/cc-wrapper/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/llvm/13/bintools/default.nix  | 9 ++++++---
+ pkgs/development/compilers/llvm/14/bintools/default.nix  | 9 ++++++---
+ pkgs/development/compilers/llvm/git/bintools/default.nix | 9 ++++++---
+ 3 files changed, 18 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 3738f628b187..76f218de4d24 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -476,6 +476,8 @@ stdenv.mkDerivation {
-       hardening_unsupported_flags+=" pic"
-     '' + optionalString targetPlatform.isMinGW ''
-       hardening_unsupported_flags+=" stackprotector fortify"
-+    '' + optionalString (targetPlatform.isWindows && isClang) ''
-+      hardening_unsupported_flags+=" pic"
-     '' + optionalString targetPlatform.isAvr ''
-       hardening_unsupported_flags+=" stackprotector pic"
-     '' + optionalString (targetPlatform.libc == "newlib") ''
+diff --git a/pkgs/development/compilers/llvm/13/bintools/default.nix b/pkgs/development/compilers/llvm/13/bintools/default.nix
+index 53f7941e3369..e01e152d159f 100644
+--- a/pkgs/development/compilers/llvm/13/bintools/default.nix
++++ b/pkgs/development/compilers/llvm/13/bintools/default.nix
+@@ -1,11 +1,11 @@
+-{ runCommand, stdenv, llvm, lld, version }:
++{ runCommand, stdenv, llvm, lld, version, lib }:
+ 
+ let
+   prefix =
+     if stdenv.hostPlatform != stdenv.targetPlatform
+     then "${stdenv.targetPlatform.config}-"
+     else "";
+-in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
++in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } (''
+    mkdir -p $out/bin
+    for prog in ${lld}/bin/*; do
+      ln -s $prog $out/bin/${prefix}$(basename $prog)
+@@ -26,4 +26,7 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
+    ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
+ 
+    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
+-''
++'' + lib.optionalString stdenv.targetPlatform.isWindows ''
++   ln -s ${llvm}/bin/llvm-windres $out/bin/${prefix}windres
++   ln -s ${llvm}/bin/llvm-dlltool $out/bin/${prefix}dlltool
++'')
+diff --git a/pkgs/development/compilers/llvm/14/bintools/default.nix b/pkgs/development/compilers/llvm/14/bintools/default.nix
+index 53f7941e3369..e01e152d159f 100644
+--- a/pkgs/development/compilers/llvm/14/bintools/default.nix
++++ b/pkgs/development/compilers/llvm/14/bintools/default.nix
+@@ -1,11 +1,11 @@
+-{ runCommand, stdenv, llvm, lld, version }:
++{ runCommand, stdenv, llvm, lld, version, lib }:
+ 
+ let
+   prefix =
+     if stdenv.hostPlatform != stdenv.targetPlatform
+     then "${stdenv.targetPlatform.config}-"
+     else "";
+-in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
++in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } (''
+    mkdir -p $out/bin
+    for prog in ${lld}/bin/*; do
+      ln -s $prog $out/bin/${prefix}$(basename $prog)
+@@ -26,4 +26,7 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
+    ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
+ 
+    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
+-''
++'' + lib.optionalString stdenv.targetPlatform.isWindows ''
++   ln -s ${llvm}/bin/llvm-windres $out/bin/${prefix}windres
++   ln -s ${llvm}/bin/llvm-dlltool $out/bin/${prefix}dlltool
++'')
+diff --git a/pkgs/development/compilers/llvm/git/bintools/default.nix b/pkgs/development/compilers/llvm/git/bintools/default.nix
+index 53f7941e3369..e01e152d159f 100644
+--- a/pkgs/development/compilers/llvm/git/bintools/default.nix
++++ b/pkgs/development/compilers/llvm/git/bintools/default.nix
+@@ -1,11 +1,11 @@
+-{ runCommand, stdenv, llvm, lld, version }:
++{ runCommand, stdenv, llvm, lld, version, lib }:
+ 
+ let
+   prefix =
+     if stdenv.hostPlatform != stdenv.targetPlatform
+     then "${stdenv.targetPlatform.config}-"
+     else "";
+-in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
++in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } (''
+    mkdir -p $out/bin
+    for prog in ${lld}/bin/*; do
+      ln -s $prog $out/bin/${prefix}$(basename $prog)
+@@ -26,4 +26,7 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
+    ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
+ 
+    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
+-''
++'' + lib.optionalString stdenv.targetPlatform.isWindows ''
++   ln -s ${llvm}/bin/llvm-windres $out/bin/${prefix}windres
++   ln -s ${llvm}/bin/llvm-dlltool $out/bin/${prefix}dlltool
++'')
