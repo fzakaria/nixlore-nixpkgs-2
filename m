@@ -1,23 +1,20 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: reduce closure size
-Date: Tue, 03 May 2022 07:49:18 +0000
-Message-ID: <170460.rc863543381@nixpkgs.nixlore.dev>
-In-Reply-To: <170460.rc859713666@nixpkgs.nixlore.dev>
-References: <170460@nixpkgs.nixlore.dev> <170460.rc859713666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Hare programming language: init
+Date: Tue, 03 May 2022 16:59:32 +0000
+Message-ID: <170359.c1116332671@nixpkgs.nixlore.dev>
+In-Reply-To: <170359@nixpkgs.nixlore.dev>
+References: <170359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#discussion_r863543381
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170359#issuecomment-1116332671
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -68,7 +68,7 @@ let
->            # And if it's enabled by default, only change that if we explicitly disable python to remove python from the closure
->            nfs-utils.override (old: { enablePython = old.enablePython or true && enablePython; })
->          }/bin/exportfs"
-> -        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "${samba}/bin/net"
-> +        substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "/run/current-system/sw/bin/net"
+Result of `nixpkgs-review pr 170359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not workin this variant.
+  2 packages built:
+
+- hare
+- harec
