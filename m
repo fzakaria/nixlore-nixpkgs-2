@@ -1,19 +1,19 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 3.5.1 -> 3.5.2
-Date: Wed, 04 May 2022 00:27:58 +0000
-Message-ID: <171463.r961230984@nixpkgs.nixlore.dev>
-In-Reply-To: <171463@nixpkgs.nixlore.dev>
-References: <171463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorestic: 1.5.8 -> 1.7.1
+Date: Wed, 04 May 2022 00:29:32 +0000
+Message-ID: <171303.c1116810763@nixpkgs.nixlore.dev>
+In-Reply-To: <171303@nixpkgs.nixlore.dev>
+References: <171303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171463#pullrequestreview-961230984
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171303#issuecomment-1116810763
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 171303` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks! You will also need to invalidate the hash for `yarnOfflineCache` in default.nix. The updateScript is incomplete currently...
+  1 package built:
 
-Edit: I guess this is what is causing the current build failure.
+- autorestic
