@@ -1,54 +1,40 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Brian Leung" <leungbk@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] sane-backends: fix build on Darwin
-Date: Wed, 04 May 2022 06:40:28 +0000
-Message-ID: <171497.patch.f6999e0cc5d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] pandoc: don't use remove-references-to with haskellPackages.HTTP
+Date: Wed, 04 May 2022 06:40:29 +0000
+Message-ID: <171497.patch.e34b228626cc@nixpkgs.nixlore.dev>
 In-Reply-To: <171497@nixpkgs.nixlore.dev>
 References: <171497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497/commits/f6999e0cc5d3b5b970bfa2fdc52e9c9fbcde2091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497/commits/e34b228626cc36ea05455376f5d21c13fd9040cf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Pandoc no longer depends on haskellPackages.HTTP at all.
 ---
- pkgs/applications/graphics/sane/backends/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/tools/pandoc/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-index 93a7d75ce45a..d3c5b1c0b75f 100644
---- a/pkgs/applications/graphics/sane/backends/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/default.nix
-@@ -40,18 +40,19 @@ stdenv.mkDerivation {
-   buildInputs = [
-     avahi
-     libgphoto2
--    libieee1284
-     libjpeg
-     libpng
-     libtiff
-     libusb1
--    libv4l
--    net-snmp
-     curl
--    systemd
-     libxml2
-     poppler
-     gawk
-+  ] ++ lib.optionals stdenv.isLinux [
-+    libieee1284
-+    libv4l
-+    net-snmp
-+    systemd
-   ];
- 
-   enableParallelBuilding = true;
-@@ -113,6 +114,6 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/tools/pandoc/default.nix b/pkgs/development/tools/pandoc/default.nix
+index e587a2ef4e75..515c7dc4c37d 100644
+--- a/pkgs/development/tools/pandoc/default.nix
++++ b/pkgs/development/tools/pandoc/default.nix
+@@ -13,9 +13,6 @@ in
+       remove-references-to \
+         -t ${haskellPackages.pandoc-types} \
+         $out/bin/pandoc
+-      remove-references-to \
+-        -t ${haskellPackages.HTTP} \
+-        $out/bin/pandoc
      '';
-     homepage = "http://www.sane-project.org/";
-     license = licenses.gpl2Plus;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+   }) static).overrideAttrs (drv: {
+     # These libraries are still referenced, because they generate
+@@ -25,5 +22,5 @@ in
+     # lead to a transitive runtime dependency on the whole GHC distribution.
+     # This should ideally be fixed in haskellPackages (or even Cabal),
+     # but a minimal pandoc is important enough to patch it manually.
+-    disallowedReferences = [ haskellPackages.pandoc-types haskellPackages.HTTP ];
++    disallowedReferences = [ haskellPackages.pandoc-types ];
+   })
