@@ -1,54 +1,63 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_02/12]_tepl:_6.00.0_=E2=86=92_6.0.1?=
-Date: Wed, 04 May 2022 14:12:45 +0000
-Message-ID: <171534.patch.6599ce3d43ab@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/12]_amtk:_5.3.1_=E2=86=92_5.4.0?=
+Date: Wed, 04 May 2022 14:12:46 +0000
+Message-ID: <171534.patch.79757d8908d5@nixpkgs.nixlore.dev>
 In-Reply-To: <171534@nixpkgs.nixlore.dev>
 References: <171534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171534/commits/6599ce3d43ab075b020092fed09a1112de170dab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171534/commits/79757d8908d54a9e353b57c99d8513afba828d36
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Repo moved to https://gitlab.gnome.org/swilmet/tepl, the versioning is a bit of a mess.
-https://gitlab.gnome.org/swilmet/tepl/-/blob/6.0.1/NEWS
----
- pkgs/development/libraries/tepl/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Repo moved to https://gitlab.gnome.org/swilmet/amtk
 
-diff --git a/pkgs/development/libraries/tepl/default.nix b/pkgs/development/libraries/tepl/default.nix
-index f561efb473c5..a10ad67b23d9 100644
---- a/pkgs/development/libraries/tepl/default.nix
-+++ b/pkgs/development/libraries/tepl/default.nix
-@@ -9,17 +9,19 @@
- , gtksourceview4
- , icu
+https://gitlab.gnome.org/swilmet/amtk/-/compare/5.3.1...5.4.0
+---
+ pkgs/development/libraries/amtk/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/amtk/default.nix b/pkgs/development/libraries/amtk/default.nix
+index 5743a18c0fd0..961c63a3037f 100644
+--- a/pkgs/development/libraries/amtk/default.nix
++++ b/pkgs/development/libraries/amtk/default.nix
+@@ -1,10 +1,13 @@
+-{ lib, stdenv
++{ stdenv
++, lib
+ , fetchurl
+ , gtk3
+ , meson
+ , ninja
  , pkg-config
+ , gobject-introspection
 +, gtk-doc
 +, docbook-xsl-nons
- }:
+ , gnome
+ , dbus
+ , xvfb-run
+@@ -12,11 +15,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "tepl";
--  version = "6.00.0";
-+  version = "6.0.1";
- 
--  outputs = [ "out" "dev" ];
+   pname = "amtk";
+-  version = "5.3.1";
++  version = "5.4.0";
++
 +  outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0qvs7s86gqyyrzi0r5fbrj8zczlgv8xhdjswgbgc1afwjnl9fqx8";
-+    sha256 = "J08Fa75V8wpq5EQq0i8VfQTTphtWjZC8hRF7txMgIME=";
+-    sha256 = "12v3nj1bb7507ndprjggq0hpz8k719b4bwvl8sm43p3ibmn27anm";
++    sha256 = "g10IUHo96sie91NRzOu0szWv/qNhuIvQ+mZ/QM53enA=";
    };
  
    nativeBuildInputs = [
-@@ -27,6 +29,8 @@ stdenv.mkDerivation rec {
-     ninja
-     gobject-introspection
+@@ -25,6 +30,8 @@ stdenv.mkDerivation rec {
      pkg-config
+     dbus
+     gobject-introspection
 +    gtk-doc
 +    docbook-xsl-nons
    ];
