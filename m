@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: fix SyntaxError: invalid syntax
-Date: Wed, 04 May 2022 20:47:26 +0000
-Message-ID: <171424.c1117917639@nixpkgs.nixlore.dev>
-In-Reply-To: <171424@nixpkgs.nixlore.dev>
-References: <171424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Add mingwW64-llvm cross-system.
+Date: Wed, 04 May 2022 20:47:27 +0000
+Message-ID: <171418.c1117917690@nixpkgs.nixlore.dev>
+In-Reply-To: <171418@nixpkgs.nixlore.dev>
+References: <171418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171424#issuecomment-1117917639
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171418#issuecomment-1117917690
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the observed changes, isn't it possible to compress your commits into a single one?
+Rebased on staging.
