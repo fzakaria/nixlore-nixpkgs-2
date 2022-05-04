@@ -1,17 +1,15 @@
-From: "suryasr007" <suryasr007@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.17.3 -> 0.17.6
-Date: Wed, 04 May 2022 06:00:34 +0000
-Message-ID: <171492.r961366388@nixpkgs.nixlore.dev>
-In-Reply-To: <171492@nixpkgs.nixlore.dev>
-References: <171492@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.nbclient` does not work: `import nbclient` fails
+Date: Wed, 04 May 2022 06:07:14 +0000
+Message-ID: <171493.c1116958731@nixpkgs.nixlore.dev>
+In-Reply-To: <171493@nixpkgs.nixlore.dev>
+References: <171493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171492#pullrequestreview-961366388
-X-GitHub-Login: suryasr007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171493#issuecomment-1116958731
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: suryasr007 <suryasr007@users.noreply.github.com>
+Upgrading nbclient to 0.6.2, the current latest at the time of writing, doesn't work either.
