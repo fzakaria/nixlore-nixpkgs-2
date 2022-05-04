@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdepend: init at 2.10.3
-Date: Wed, 04 May 2022 13:48:40 +0000
-Message-ID: <170614.merged.1651672120@nixpkgs.nixlore.dev>
-In-Reply-To: <170614@nixpkgs.nixlore.dev>
-References: <170614@nixpkgs.nixlore.dev>
+Subject: Re: wineWowPackages.staging fails to build
+Date: Wed, 04 May 2022 14:16:19 +0000
+Message-ID: <170946.c1117368294@nixpkgs.nixlore.dev>
+In-Reply-To: <170946@nixpkgs.nixlore.dev>
+References: <170946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170614
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170946#issuecomment-1117368294
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e055969580114dba856f5969e2b030184b066e74.
+No, not really related.  It's good to have a closer look at the logs.  It's always failing to find some generated file, so `--cores 1` works around that reliably, but it takes a long time.  [On Hydra](https://hydra.nixos.org/job/nixpkgs/trunk/wineWowPackages.staging.x86_64-linux) it seems OK, so perhaps its default `--cores 2` suffice usually.
