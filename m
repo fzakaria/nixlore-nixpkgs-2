@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] thunderbird, thunderbird-bin: 91.8.0 -> 91.8.1
-Date: Wed, 04 May 2022 07:58:07 +0000
-Message-ID: <171102.merged.1651651087@nixpkgs.nixlore.dev>
-In-Reply-To: <171102@nixpkgs.nixlore.dev>
-References: <171102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fluxcd: 0.29.5 -> 0.30.2
+Date: Wed, 04 May 2022 08:08:13 +0000
+Message-ID: <171504.c1117035904@nixpkgs.nixlore.dev>
+In-Reply-To: <171504@nixpkgs.nixlore.dev>
+References: <171504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171102
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171504#issuecomment-1117035904
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 4a75a726e38dcb7507164b99b91fd077be97f8c8.
+Result of `nixpkgs-review pr 171504` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fluxcd
