@@ -1,37 +1,75 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_lagrange:_1.12.2_=E2=86=92_1.13.3?=
-Date: Wed, 04 May 2022 10:32:27 +0000
-Message-ID: <171517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] the-foundation: init at 1.4.0
+Date: Wed, 04 May 2022 10:32:28 +0000
+Message-ID: <171517.patch.daace980f693@nixpkgs.nixlore.dev>
+In-Reply-To: <171517@nixpkgs.nixlore.dev>
+References: <171517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171517/commits/daace980f6936ca0d61452658c5af0994908d2ce
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-* [Changelog](https://github.com/skyjake/lagrange/releases)
-* unbundle `the-foundation` library
-* add `sealcurses` library
-* enable TUI (terminal that supports a modifiable palette should be used)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171517
-base-commit: bab6710b733d2c487721accd77c15daf1ffa563a
+ .../libraries/the-foundation/default.nix      | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/libraries/the-foundation/default.nix
+
+diff --git a/pkgs/development/libraries/the-foundation/default.nix b/pkgs/development/libraries/the-foundation/default.nix
+new file mode 100644
+index 000000000000..012d13964c4b
+--- /dev/null
++++ b/pkgs/development/libraries/the-foundation/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, stdenv
++, fetchFromGitea
++, cmake
++, pkg-config
++, curl
++, libunistring
++, openssl
++, pcre
++, zlib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "the-foundation";
++  version = "1.4.0";
++
++  src = fetchFromGitea {
++    domain = "git.skyjake.fi";
++    owner = "skyjake";
++    repo = "the_Foundation";
++    rev = "v${version}";
++    hash = "sha256-IHwWJryG4HcrW9Bf8KJrisCrbF86RBQj6Xl1HTmcr6k=";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++
++  buildInputs = [ curl libunistring openssl pcre zlib ];
++
++  meta = with lib; {
++    description = "Opinionated C11 library for low-level functionality";
++    homepage = "https://git.skyjake.fi/skyjake/the_Foundation";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ sikmir ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b4b57603731..235d32ecdd9f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20835,6 +20835,8 @@ with pkgs;
+ 
+   tet = callPackage ../development/tools/misc/tet { };
+ 
++  the-foundation = callPackage ../development/libraries/the-foundation { };
++
+   theft = callPackage ../development/libraries/theft { };
+ 
+   thrift = callPackage ../development/libraries/thrift { };
