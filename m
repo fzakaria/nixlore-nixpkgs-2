@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Wed, 04 May 2022 15:38:54 +0000
-Message-ID: <158486.rc864988400@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 15:56:59 +0000
+Message-ID: <158486.rc865007238@nixpkgs.nixlore.dev>
 In-Reply-To: <158486.rc859977425@nixpkgs.nixlore.dev>
 References: <158486@nixpkgs.nixlore.dev> <158486.rc859977425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r864988400
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r865007238
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      sed -i 's|^# nvidia-container-cli path =.*$|nvidia-container-cli path = ${lib.makeBinPath [nvidia-docker]}/nvidia-container-cli|' $out/etc/${projectName}/${projectName}.conf
 > +      sed -i 's|^# ldconfig path =.*$|ldconfig path = ${lib.makeBinPath [glibc.bin]}/ldconfig|' $out/etc/${projectName}/${projectName}.conf
 
-> and the current expression probably requires `build == host` anyway
-
-Sorry, but I'm not quite understand what `build == host` stands for. (I have seen similar conditional statement once, but I couldn't recall it.)
+I meant that the machine where we build the package and the machine where we use it probably (I'm really not familiar with the subject) should have the same platform because of how we use derivations (e.g. `nvidia-docker`) in string interpolation (e.g. `" ... ${... nvidia-docker ...} ..."`). If we just put these in `nativeBuildInputs`, we'd have the same limitation. Doesn't matter I guess
