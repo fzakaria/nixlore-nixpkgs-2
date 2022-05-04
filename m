@@ -1,41 +1,52 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.vicious: 2.5.0 -> 2.5.1
-Date: Wed, 04 May 2022 01:55:37 +0000
-Message-ID: <171475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.vicious: 2.5.0 -> 2.5.1
+Date: Wed, 04 May 2022 01:55:38 +0000
+Message-ID: <171475.patch.465b76b02ff6@nixpkgs.nixlore.dev>
+In-Reply-To: <171475@nixpkgs.nixlore.dev>
+References: <171475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171475/commits/465b76b02ff69d20c14e0eabe4a07ac4b36f90ed
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changes in 2.5.1](https://vicious.readthedocs.io/en/latest/changelog.html#changes-in-2-5-1)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171475
-base-commit: ccb9c0e53779ec8995d22b26cbc792ad13f8d503
+ pkgs/top-level/lua-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index e8ac6445d0eb..3e0e8e25b2fa 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -105,13 +105,13 @@ in
+ 
+   vicious = luaLib.toLuaModule( stdenv.mkDerivation rec {
+     pname = "vicious";
+-    version = "2.5.0";
++    version = "2.5.1";
+ 
+     src = fetchFromGitHub {
+-      owner = "Mic92";
++      owner = "vicious-widgets";
+       repo = "vicious";
+       rev = "v${version}";
+-      sha256 = "0lb90334mz0my8ydsmnsnkki0xr58kinsg0hf9d6k4b0vjfi0r0a";
++      sha256 = "sha256-geu/g/dFAVxtY1BuJYpZoVtFS/oL66NFnqiLAnJELtI=";
+     };
+ 
+     buildInputs = [ lua ];
+@@ -124,9 +124,9 @@ in
+ 
+     meta = with lib; {
+       description = "A modular widget library for the awesome window manager";
+-      homepage    = "https://github.com/Mic92/vicious";
+-      license     = licenses.gpl2;
+-      maintainers = with maintainers; [ makefu mic92 ];
++      homepage    = "https://vicious.rtfd.io";
++      license     = licenses.gpl2Plus;
++      maintainers = with maintainers; [ makefu mic92 McSinyx ];
+       platforms   = platforms.linux;
+     };
+   });
