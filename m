@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6: init at 6.3.0
-Date: Wed, 04 May 2022 12:51:42 +0000
-Message-ID: <169296.c1117276590@nixpkgs.nixlore.dev>
-In-Reply-To: <169296@nixpkgs.nixlore.dev>
-References: <169296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.asana: 0.10.9 -> 0.10.13
+Date: Wed, 04 May 2022 15:37:02 +0000
+Message-ID: <169163.c1117501585@nixpkgs.nixlore.dev>
+In-Reply-To: <169163@nixpkgs.nixlore.dev>
+References: <169163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#issuecomment-1117276590
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169163#issuecomment-1117501585
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 169163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/844
+  2 packages built:
+
+- python310Packages.asana
+- python39Packages.asana
