@@ -1,40 +1,65 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/20] python3Packages.zwave-js-server-python: 0.35.3 -> 0.36.1
-Date: Wed, 04 May 2022 19:45:02 +0000
-Message-ID: <171570.patch.8006deeb3c9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/20] python3Packages.voluptuous: 0.13.0 -> 0.13.1
+Date: Wed, 04 May 2022 19:45:03 +0000
+Message-ID: <171570.patch.f58df705e7c6@nixpkgs.nixlore.dev>
 In-Reply-To: <171570@nixpkgs.nixlore.dev>
 References: <171570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171570/commits/8006deeb3c9a5bdeaae390c6a25b06e5c9f72b3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171570/commits/f58df705e7c65b58e2c3aa0b6309cf7418bc169c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zwave-js-server-python/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/voluptuous/default.nix     | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-index 028e30f4cb74..d0f938c6a8bf 100644
---- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
-+++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/voluptuous/default.nix b/pkgs/development/python-modules/voluptuous/default.nix
+index d2e221d6e390..4212de031be8 100644
+--- a/pkgs/development/python-modules/voluptuous/default.nix
++++ b/pkgs/development/python-modules/voluptuous/default.nix
+@@ -1,27 +1,31 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, nose
++, fetchFromGitHub
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "zwave-js-server-python";
--  version = "0.35.3";
-+  version = "0.36.1";
-   format = "setuptools";
+   pname = "voluptuous";
+-  version = "0.13.0";
++  version = "0.13.1";
  
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-vM5GEqq32VdC5UjGVlnrN8/LRcCHHkJFzEbaA2Snte8=";
-+    sha256 = "sha256-XVFOx0f5lBh5i7q8XEb4qd0Lu09jEEYKyJUJBqXwirc=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-yuakUmtDS2QoFrNKAOEYbVpfXgyUirlNKpGOAeWHQGY=";
++  src = fetchFromGitHub {
++    owner = "alecthomas";
++    repo = pname;
++    rev = version;
++    hash = "sha256-cz3Bd+/yPh+VOHxzi/W+gbDh/H5Nl/n4jvxDOirmAVk=";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [
+-    nose
++    pytestCheckHook
+   ];
+ 
+-  checkPhase = ''
+-    nosetests
+-  '';
++  pythonImportsCheck = [
++    "voluptuous"
++  ];
+ 
+-  pythonImportsCheck = [ "voluptuous" ];
++  pytestFlagsArray = [
++    "voluptuous/tests/"
++  ];
+ 
+   meta = with lib; {
+     description = "Python data validation library";
