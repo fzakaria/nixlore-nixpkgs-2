@@ -1,15 +1,17 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haruna: 0.7.3 -> 0.8.0
-Date: Wed, 04 May 2022 12:50:34 +0000
-Message-ID: <171328.c1117275529@nixpkgs.nixlore.dev>
-In-Reply-To: <171328@nixpkgs.nixlore.dev>
-References: <171328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamermm: 1.10.0 -> unstable-2022-05-03
+Date: Wed, 04 May 2022 12:51:42 +0000
+Message-ID: <171274.c1117276600@nixpkgs.nixlore.dev>
+In-Reply-To: <171274@nixpkgs.nixlore.dev>
+References: <171274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171328#issuecomment-1117275529
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171274#issuecomment-1117276600
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think these error messages are because of Haruna itself, not the packaging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/844
