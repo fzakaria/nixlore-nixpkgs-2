@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.signedjson: 1.1.1 -> 1.1.4
+Subject: [PATCH 021/100] Merge staging-next into staging
 Date: Wed, 04 May 2022 06:40:43 +0000
-Message-ID: <171359.merged.1651646443@nixpkgs.nixlore.dev>
-In-Reply-To: <171359@nixpkgs.nixlore.dev>
-References: <171359@nixpkgs.nixlore.dev>
+Message-ID: <171497.patch.978c7ce28cde@nixpkgs.nixlore.dev>
+In-Reply-To: <171497@nixpkgs.nixlore.dev>
+References: <171497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171359
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497/commits/978c7ce28cde78be4c36af9de2953a2ee43e8aec
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbc98ee7062162e6e6b934e8236794e144b075fd.
+[nixlore: commit 978c7ce28cde78be4c36af9de2953a2ee43e8aec is a merge and has no patch of its own.]
