@@ -1,44 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python: use whitespace to split possible existing options
-Date: Wed, 04 May 2022 06:40:40 +0000
-Message-ID: <171497.patch.a649d4f03832@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] vim: 8.2.4609 -> 8.2.4816
+Date: Wed, 04 May 2022 06:40:41 +0000
+Message-ID: <171497.patch.0c2197472daa@nixpkgs.nixlore.dev>
 In-Reply-To: <171497@nixpkgs.nixlore.dev>
 References: <171497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497/commits/a649d4f03832964080ca853695cd74d5fbaafa14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497/commits/0c2197472daaf4f61b5c09692df5c083f855a0e1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed option globbing when tried to enable parallelism by default
-locally for most packages by default. python3Packages.yt-dlp failed as:
-
-    python3.9-yt-dlp> /nix/store/5mywvxdjkk1q6srwwwgdkzc37ibla801-python3.9-setuptools-61.2.0/lib/python3.9/site-packages/setuptools/dist.py:516: UserWarning: Normalizing '2022.04.08' to '2022.4.8'
-    python3.9-yt-dlp>   warnings.warn(tmpl.format(**locals()))
-    python3.9-yt-dlp> invalid command name 'build_lazy_extractors--parallel'
-
-The change adds leading whitespace everywhere where options might
-already be present.
 ---
- .../interpreters/python/hooks/setuptools-build-hook.sh        | 4 ++--
+ pkgs/applications/editors/vim/common.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-index 89a95e982197..958a9378ef14 100644
---- a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-@@ -12,10 +12,10 @@ setuptoolsBuildPhase() {
-         args+="$setupPyGlobalFlags"
-     fi
-     if [ -n "$enableParallelBuilding" ]; then
--        setupPyBuildFlags+="--parallel $NIX_BUILD_CORES"
-+        setupPyBuildFlags+=" --parallel $NIX_BUILD_CORES"
-     fi
-     if [ -n "$setupPyBuildFlags" ]; then
--        args+="build_ext $setupPyBuildFlags"
-+        args+=" build_ext $setupPyBuildFlags"
-     fi
-     eval "@pythonInterpreter@ nix_run_setup $args bdist_wheel"
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index fe5d5b85080d..8c5058658495 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "8.2.4609";
++  version = "8.2.4816";
  
+   src = fetchFromGitHub {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    sha256 = "sha256-IiWZJ4zT+VbcxwKChl847pS9jU9AlxZ/yQUIL8I2MhQ=";
++    sha256 = "1lgqr3ki50hwkz4vhdyaryirrs99qq4kgkhmpx7ygvn6aj2wapg5";
+   };
+ 
+   enableParallelBuilding = true;
