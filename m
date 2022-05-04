@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qt6: init at 6.3.0
-Date: Wed, 04 May 2022 20:54:04 +0000
-Message-ID: <169296.rc865377525@nixpkgs.nixlore.dev>
-In-Reply-To: <169296@nixpkgs.nixlore.dev>
-References: <169296@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 20:54:26 +0000
+Message-ID: <169296.rc865377738@nixpkgs.nixlore.dev>
+In-Reply-To: <169296.patch.5baa20d7c8bd@nixpkgs.nixlore.dev>
+References: <169296@nixpkgs.nixlore.dev> <169296.patch.5baa20d7c8bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#discussion_r865377525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#discussion_r865377738
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/mkDerivation.nix b/pkgs/development/libraries/qt-6/mkDerivation.nix
-> @@ -0,0 +1,15 @@
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+> @@ -0,0 +1,264 @@
 > [...]
-> +
-> +let
-> +  args_ = {
-> +
-> +    nativeBuildInputs = (args.nativeBuildInputs or [ ]) ++ [ wrapQtAppsHook ];
-> +
-> +  };
-> +in
+> +, vulkan-headers
+> +, vulkan-loader
+> +, valgrind
+> +, libthai
+> +, libdrm
+> +, libdatrie
+> +, lttng-ust
+> +, epoxy ? null
 
-see https://github.com/NixOS/nixpkgs/pull/171535
+```suggestion
+, epoxy
+```
