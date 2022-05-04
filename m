@@ -1,40 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/20] python3Packages.pyevilgenius: 1.0.0 -> 2.0.0
-Date: Wed, 04 May 2022 19:44:56 +0000
-Message-ID: <171570.patch.f12a40ff5851@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/20] python310Packages.pyinsteon: 1.0.16 -> 1.1.0
+Date: Wed, 04 May 2022 19:44:57 +0000
+Message-ID: <171570.patch.f5b90ecc8d3c@nixpkgs.nixlore.dev>
 In-Reply-To: <171570@nixpkgs.nixlore.dev>
 References: <171570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171570/commits/f12a40ff5851af9e88c86b4252fe83dfa4968be0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171570/commits/f5b90ecc8d3cdb14bce7c88591c5d2e3dc6bcbb5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyevilgenius/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyinsteon/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyevilgenius/default.nix b/pkgs/development/python-modules/pyevilgenius/default.nix
-index 28bb1a2c4c0a..b59f2ad4fe9e 100644
---- a/pkgs/development/python-modules/pyevilgenius/default.nix
-+++ b/pkgs/development/python-modules/pyevilgenius/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/pyinsteon/default.nix b/pkgs/development/python-modules/pyinsteon/default.nix
+index 0dc1c5be49c2..ed28f1c75226 100644
+--- a/pkgs/development/python-modules/pyinsteon/default.nix
++++ b/pkgs/development/python-modules/pyinsteon/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "pyevilgenius";
--  version = "1.0.0";
-+  version = "2.0.0";
+   pname = "pyinsteon";
+-  version = "1.0.16";
++  version = "1.1.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
+   disabled = pythonOlder "3.6";
+@@ -24,8 +24,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = pname;
      repo = pname;
-     rev = version;
--    sha256 = "06xnl93sqklg7gx0z50vm79xwww0yyw05c1yynajc9aijfi8cmi3";
-+    sha256 = "sha256-wjC32oq/lW3Z4XB+4SILRKIOuCgBKk1gruOo4uc/4/o=";
+-    rev = version;
+-    hash = "sha256-V0niLQAplN/uZ0YeN6g8uax3U/d0LUT4aXxe3ENXIHc=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-YoDCvYpbw06MXx371SNarrtQ0t4xlhwm1CBbl524P7c=";
    };
  
    propagatedBuildInputs = [
