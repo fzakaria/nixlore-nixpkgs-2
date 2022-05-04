@@ -1,41 +1,56 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "Luke Sandell" <lasandell@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xca: 2.2.1 -> 2.4.0
-Date: Wed, 04 May 2022 03:21:01 +0000
-Message-ID: <171481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xca: 2.2.1 -> 2.4.0
+Date: Wed, 04 May 2022 03:21:02 +0000
+Message-ID: <171481.patch.88429e63a8f7@nixpkgs.nixlore.dev>
+In-Reply-To: <171481@nixpkgs.nixlore.dev>
+References: <171481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171481/commits/88429e63a8f76b1a1d5789bef8ad5822496e479a
 X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Version bump to get rid of error dialogs on startup with current version of OpenSSL.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171481
-base-commit: e475fb95fb66cc258ad711bf6fba22882a04d151
+ pkgs/applications/misc/xca/default.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/misc/xca/default.nix b/pkgs/applications/misc/xca/default.nix
+index 9e05e09caefe..2a6bab5ebda7 100644
+--- a/pkgs/applications/misc/xca/default.nix
++++ b/pkgs/applications/misc/xca/default.nix
+@@ -1,25 +1,23 @@
+-{ mkDerivation, lib, fetchFromGitHub, autoreconfHook, perl, pkg-config
+-, libtool, openssl, qtbase, qttools }:
++{ mkDerivation, lib, fetchFromGitHub, autoreconfHook, pkg-config
++, libtool, openssl, qtbase, qttools, sphinx }:
+ 
+ mkDerivation rec {
+   pname = "xca";
+-  version = "2.2.1";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "chris2511";
+     repo   = "xca";
+     rev    = "RELEASE.${version}";
+-    sha256 = "0na2816lkfkkvssh9kmf5vwy6x8kd4x7h138jzy61wrvs69vhnbi";
++    sha256 = "04z0mmjsry72nvib4icmwh1717y4q9pf2gr68ljrzln4vv4ckpwk";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace doc/code2html \
+-      --replace /usr/bin/perl ${perl}/bin/perl
+-  '';
+-
+   buildInputs = [ libtool openssl qtbase ];
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config qttools ];
++  nativeBuildInputs = [ autoreconfHook pkg-config qttools sphinx ];
++
++  # Needed for qcollectiongenerator (see https://github.com/NixOS/nixpkgs/pull/92710)
++  QT_PLUGIN_PATH = "${qtbase}/${qtbase.qtPluginPrefix}";
+ 
+   enableParallelBuilding = true;
+ 
