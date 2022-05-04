@@ -1,13 +1,13 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hopper: 4.5.29 -> 5.5.3; libffi_3_3: init
-Date: Wed, 04 May 2022 21:38:52 +0000
-Message-ID: <169857.rc865406791@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 21:40:00 +0000
+Message-ID: <169857.rc865407525@nixpkgs.nixlore.dev>
 In-Reply-To: <169857.rc864089921@nixpkgs.nixlore.dev>
 References: <169857@nixpkgs.nixlore.dev> <169857.rc864089921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169857#discussion_r865406791
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169857#discussion_r865407525
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    libffi = callPackage ../development/libraries/libffi { };
 > +  libffi7 = callPackage ../development/libraries/libffi/7.nix { };
 
-I'll go with libffi_3_3 to match most other things in nixpkgs (e.g. terraform_0_15).
+SGTM
