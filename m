@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging] lzip: 1.22 -> 1.23, split output
-Date: Wed, 04 May 2022 12:22:37 +0000
-Message-ID: <158183.closed.1651666957@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 12:22:40 +0000
+Message-ID: <158183.reopened.1651666960@nixpkgs.nixlore.dev>
 In-Reply-To: <158183@nixpkgs.nixlore.dev>
 References: <158183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
