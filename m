@@ -1,23 +1,24 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-modules: simplify overriding
-Date: Wed, 04 May 2022 22:43:52 +0000
-Message-ID: <171586.c1118001525@nixpkgs.nixlore.dev>
-In-Reply-To: <171586@nixpkgs.nixlore.dev>
-References: <171586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bsp-layout: fix postInstall
+Date: Wed, 04 May 2022 22:45:45 +0000
+Message-ID: <171569.rc865442477@nixpkgs.nixlore.dev>
+In-Reply-To: <171569.patch.01853e27627c@nixpkgs.nixlore.dev>
+References: <171569@nixpkgs.nixlore.dev> <171569.patch.01853e27627c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171586#issuecomment-1118001525
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171569#discussion_r865442477
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure I understand why only some of these are `final`/`finalAttrs` but not others?
+> diff --git a/pkgs/tools/misc/bsp-layout/default.nix b/pkgs/tools/misc/bsp-layout/default.nix
+> @@ -17,14 +24,22 @@ stdenv.mkDerivation rec {
+>    makeFlags = [ "PREFIX=$(out)" ];
+>  
+>    postInstall = ''
+> -    substituteInPlace $out/bin/bsp-layout --replace 'bc ' '${bc}/bin/bc '
+> +    substituteInPlace $out/lib/bsp-layout/layout.sh --replace 'bc ' '${bc}/bin/bc '
+> +    substituteInPlace $out/lib/bsp-layout/layouts/tall.sh --replace 'bc ' '${bc}/bin/bc '
 
-Great question!
-
-If an attribute is derived from another attribute (that could come from a `rec`, for instance), it should now depend on `finalAttrs`. If its value comes from somewhere else, such as an argument, it should not.
-
-Some attributes, like `vendorSha256`, are only used by the `go-modules` derivation, but need to be set on the `package` derivation so that they can be overridden. These are then accessed by `go-modules` under `finalAttrs` since they now depend on those attributes from the `package`'s derivation.
-
-I hope this makes sense!
+Please use a loop
