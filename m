@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry pi4B: can't boot on usb+gpt with 4TB drive (all ok on 8G usbkey)
-Date: Fri, 29 Apr 2022 07:24:18 +0000
-Message-ID: <114157.c1112949702@nixpkgs.nixlore.dev>
-In-Reply-To: <114157@nixpkgs.nixlore.dev>
-References: <114157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdfresize: init at 1.5
+Date: Wed, 04 May 2022 21:54:34 +0000
+Message-ID: <114156.c1117971374@nixpkgs.nixlore.dev>
+In-Reply-To: <114156@nixpkgs.nixlore.dev>
+References: <114156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114157#issuecomment-1112949702
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114156#issuecomment-1117971374
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@SuperSandro2000 done, better late than never :-)
