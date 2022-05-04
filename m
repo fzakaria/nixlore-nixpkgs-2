@@ -1,39 +1,49 @@
-From: "P. R. d. O" <d.ol.rod@tutanota.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssm-session-manager-plugin: 1.2.54.0 -> 1.2.312.0
-Date: Wed, 04 May 2022 14:25:04 +0000
-Message-ID: <171536.patch.eb8ce99204db@nixpkgs.nixlore.dev>
-In-Reply-To: <171536@nixpkgs.nixlore.dev>
-References: <171536@nixpkgs.nixlore.dev>
+Subject: iOS cross compilation broken
+Date: Wed, 04 May 2022 14:25:33 +0000
+Message-ID: <171537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171536/commits/eb8ce99204db35f505f0c029cf204963e5444bae
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171537
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/ssm-session-manager-plugin/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix b/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
-index 2caa0dc22808..1fd71cb8e991 100644
---- a/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
-+++ b/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, lib, fetchurl, autoPatchelfHook, dpkg, awscli, unzip }:
- let
--  ver = "1.2.54.0";
-+  ver = "1.2.312.0";
-   source =
-     if stdenv.isDarwin then {
-       url = "https://s3.amazonaws.com/session-manager-downloads/plugin/${ver}/mac/sessionmanager-bundle.zip";
--      sha256 = "kgxoQrtu2tsV5t/3oA+Z2juY24hPOznPGjlQMsqOIZg=";
-+      sha256 = "50aac34a4dedddf20c20be24989ee5d33b46a72187791715fb9b395b54db8ef9";
-     } else {
-       url = "https://s3.amazonaws.com/session-manager-downloads/plugin/${ver}/ubuntu_64bit/session-manager-plugin.deb";
--      sha256 = "uug1cT4yRxNQcf+zWz0mi72G4EGa3eZHVuG36INSqrM=";
-+      sha256 = "2e51ce5bf8f23a1e590fff866bbdadcf82aa03c5054c671d9115482a1b263cc7";
-     };
-   archivePath = if stdenv.isDarwin then "sessionmanager-bundle" else "usr/local/sessionmanagerplugin";
- in
+Attempting to install any package from `pkgsCross.iphone64...` seems to fail building. I have already added XCode to the system and I am past #13624. All packages seem to fail to build because they can not find C / Unix standard headers. For example, when trying to install `pkgsCross.iphone64.zlib` I get:
+```
+...
+
+Checking for return value of snprintf()... Yes.
+Checking for attribute(visibility) support... Yes.
+building
+build flags: -j1 -l1 SHELL=/nix/store/5yyrxlapjd87sr01i0majvy67d69skcv-bash-5.1-p8/bin/bash PREFIX=aarch64-apple-ios- SHARED_MODE=1
+aarch64-apple-ios-clang -O3 -DHAVE_HIDDEN -I. -c -o example.o test/example.c
+In file included from test/example.c:8:
+In file included from ./zlib.h:34:
+./zconf.h:450:14: fatal error: 'stdarg.h' file not found
+#    include <stdarg.h>         /* for va_list */
+             ^~~~~~~~~~
+1 error generated.
+make: *** [Makefile:147: example.o] Error 1
+builder for '/nix/store/2hwb71rx9jahiy7jf2a0161advyf7qsr-zlib-1.2.12-aarch64-apple-ios.drv' failed with exit code 2
+error: build of '/nix/store/2hwb71rx9jahiy7jf2a0161advyf7qsr-zlib-1.2.12-aarch64-apple-ios.drv' failed
+```
+### Steps To Reproduce
+Install any package from `pkgsCross.iphone64`
+
+### Expected behavior
+Some packages build and install properly.
+
+### Additional context
+
+As a **workaround**, if some of you are using iOS cross-compilation, can someone point me to an old commit from `nixpkgs` where things do work?
+
+I am trying to find one but it is difficult, particularly considering that settings things up (specially adding XCode to the store) is not trivial.
+
+I am on MacOS Monterrey 12.3.1.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171537
