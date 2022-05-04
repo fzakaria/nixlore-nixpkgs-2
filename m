@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dramaturg" <dramaturg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/openssh: add timeouts to all ssh invocations
-Date: Wed, 04 May 2022 18:06:16 +0000
-Message-ID: <171488.c1117649565@nixpkgs.nixlore.dev>
-In-Reply-To: <171488@nixpkgs.nixlore.dev>
-References: <171488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.52.1 -> 1.54.0
+Date: Wed, 04 May 2022 18:25:13 +0000
+Message-ID: <171338.r962300970@nixpkgs.nixlore.dev>
+In-Reply-To: <171338@nixpkgs.nixlore.dev>
+References: <171338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171488#issuecomment-1117649565
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171338#pullrequestreview-962300970
+X-GitHub-Login: dramaturg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's already broken so...
+Approved.
+
+builds and runs fine
+
+Reviewed-by: dramaturg <dramaturg@users.noreply.github.com>
