@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "robockie" <robockie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [21.11] nss_latest: init at 3.78; firefox{,-bin}: 99.0.1 -> 100.0; firefox-esr: 91.8.0esr -> 91.9.0esr
-Date: Wed, 04 May 2022 13:58:48 +0000
-Message-ID: <171423.c1117348208@nixpkgs.nixlore.dev>
-In-Reply-To: <171423@nixpkgs.nixlore.dev>
-References: <171423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 5.2.0 -> 5.3.0
+Date: Wed, 04 May 2022 14:00:47 +0000
+Message-ID: <171526.c1117350462@nixpkgs.nixlore.dev>
+In-Reply-To: <171526@nixpkgs.nixlore.dev>
+References: <171526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171423#issuecomment-1117348208
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171526#issuecomment-1117350462
+X-GitHub-Login: robockie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm that now everything builds again (x86_64-linux).
+Result of `nixpkgs-review pr 171526` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- rpcs3
+- wolfssl
