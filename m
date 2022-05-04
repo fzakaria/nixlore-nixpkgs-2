@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matplotlib: 3.5.1 -> 3.5.2
-Date: Wed, 04 May 2022 05:37:20 +0000
-Message-ID: <171467.r961355598@nixpkgs.nixlore.dev>
-In-Reply-To: <171467@nixpkgs.nixlore.dev>
-References: <171467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.superqt: 0.3.1 -> 0.3.2
+Date: Wed, 04 May 2022 05:38:20 +0000
+Message-ID: <171478.r961356016@nixpkgs.nixlore.dev>
+In-Reply-To: <171478@nixpkgs.nixlore.dev>
+References: <171478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171467#pullrequestreview-961355598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171478#pullrequestreview-961356016
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,12 @@ Approved.
 
 LGTM
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/171467
+Result of nixpkgs-review pr 171478 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
 
-1 package failed to build:
-python3Packages.textacy
+- python310Packages.napari    3 packages built:
 
-2 packages built:
-python3Packages.nbval python3Packages.trackpy
-```
+- napari (python39Packages.napari)
+- python310Packages.superqt
+- python39Packages.superqt
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
