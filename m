@@ -1,125 +1,39 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc/installation: fix alignment of created partitions
-Date: Wed, 04 May 2022 18:26:06 +0000
-Message-ID: <171562.patch.f18befaaf4cd@nixpkgs.nixlore.dev>
-In-Reply-To: <171562@nixpkgs.nixlore.dev>
-References: <171562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Samuela/jupyter stuff
+Date: Wed, 04 May 2022 18:29:57 +0000
+Message-ID: <171563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171562/commits/f18befaaf4cdb84e20da306ea853e497f4fe4bdf
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171563
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-$ parted /dev/nvme1n1 -- mkpart primary linux-swap -8GiB 100%
-Warning: The resulting partition is not properly aligned for best performance: 3108850352s % 2048s != 0s
-Ignore/Cancel?
-Information: You may need to update /etc/fstab.
+###### Description of changes
 
-When using GB than parted seems to round up itself.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../from_md/installation/installing.chapter.xml      | 12 ++++++------
- nixos/doc/manual/installation/installing.chapter.md  | 12 ++++++------
- 2 files changed, 12 insertions(+), 12 deletions(-)
-
-diff --git a/nixos/doc/manual/from_md/installation/installing.chapter.xml b/nixos/doc/manual/from_md/installation/installing.chapter.xml
-index aee0b30a7076..fb8d3a4c5eb1 100644
---- a/nixos/doc/manual/from_md/installation/installing.chapter.xml
-+++ b/nixos/doc/manual/from_md/installation/installing.chapter.xml
-@@ -177,17 +177,17 @@ OK
-             the boot partition.
-           </para>
-           <programlisting>
--# parted /dev/sda -- mkpart primary 512MiB -8GiB
-+# parted /dev/sda -- mkpart primary 512MB -8GB
- </programlisting>
-         </listitem>
-         <listitem>
-           <para>
-             Next, add a <emphasis>swap</emphasis> partition. The size
--            required will vary according to needs, here a 8GiB one is
-+            required will vary according to needs, here a 8GB one is
-             created.
-           </para>
-           <programlisting>
--# parted /dev/sda -- mkpart primary linux-swap -8GiB 100%
-+# parted /dev/sda -- mkpart primary linux-swap -8GB 100%
- </programlisting>
-           <note>
-             <para>
-@@ -204,7 +204,7 @@ OK
-             reserved 512MiB at the start of the disk.
-           </para>
-           <programlisting>
--# parted /dev/sda -- mkpart ESP fat32 1MiB 512MiB
-+# parted /dev/sda -- mkpart ESP fat32 1MB 512MB
- # parted /dev/sda -- set 3 esp on
- </programlisting>
-         </listitem>
-@@ -242,7 +242,7 @@ OK
-             live.
-           </para>
-           <programlisting>
--# parted /dev/sda -- mkpart primary 1MiB -8GiB
-+# parted /dev/sda -- mkpart primary 1MB -8GB
- </programlisting>
-         </listitem>
-         <listitem>
-@@ -252,7 +252,7 @@ OK
-             created.
-           </para>
-           <programlisting>
--# parted /dev/sda -- mkpart primary linux-swap -8GiB 100%
-+# parted /dev/sda -- mkpart primary linux-swap -8GB 100%
- </programlisting>
-           <note>
-             <para>
-diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-index 8a46d68ae3ba..5991a6cb26a1 100644
---- a/nixos/doc/manual/installation/installing.chapter.md
-+++ b/nixos/doc/manual/installation/installing.chapter.md
-@@ -133,14 +133,14 @@ update /etc/fstab.
-     which will be used by the boot partition.
- 
-     ```ShellSession
--    # parted /dev/sda -- mkpart primary 512MiB -8GiB
-+    # parted /dev/sda -- mkpart primary 512MB -8GB
-     ```
- 
- 3.  Next, add a *swap* partition. The size required will vary according
--    to needs, here a 8GiB one is created.
-+    to needs, here a 8GB one is created.
- 
-     ```ShellSession
--    # parted /dev/sda -- mkpart primary linux-swap -8GiB 100%
-+    # parted /dev/sda -- mkpart primary linux-swap -8GB 100%
-     ```
- 
-     ::: {.note}
-@@ -153,7 +153,7 @@ update /etc/fstab.
-     reserved 512MiB at the start of the disk.
- 
-     ```ShellSession
--    # parted /dev/sda -- mkpart ESP fat32 1MiB 512MiB
-+    # parted /dev/sda -- mkpart ESP fat32 1MB 512MB
-     # parted /dev/sda -- set 3 esp on
-     ```
- 
-@@ -180,14 +180,14 @@ update /etc/fstab.
-     end part, where the swap will live.
- 
-     ```ShellSession
--    # parted /dev/sda -- mkpart primary 1MiB -8GiB
-+    # parted /dev/sda -- mkpart primary 1MB -8GB
-     ```
- 
- 3.  Finally, add a *swap* partition. The size required will vary
-     according to needs, here a 8GiB one is created.
- 
-     ```ShellSession
--    # parted /dev/sda -- mkpart primary linux-swap -8GiB 100%
-+    # parted /dev/sda -- mkpart primary linux-swap -8GB 100%
-     ```
- 
-     ::: {.note}
+GitHub: https://github.com/NixOS/nixpkgs/pull/171563
+base-commit: 100ee30fd68490a4c9f4d456363001eea961febd
