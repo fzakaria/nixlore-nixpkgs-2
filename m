@@ -1,30 +1,29 @@
-From: "Mathnerd314" <mathnerd314.gph+github@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/customization: Set outputsToInstall for individual outputs to satisfy nix-env
-Date: Wed, 04 May 2022 20:00:11 +0000
-Message-ID: <171571.patch.62b4df3ab9e1@nixpkgs.nixlore.dev>
-In-Reply-To: <171571@nixpkgs.nixlore.dev>
-References: <171571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Samuela/jupyter stuff
+Date: Wed, 04 May 2022 20:00:20 +0000
+Message-ID: <171563.rc865288173@nixpkgs.nixlore.dev>
+In-Reply-To: <171563.patch.e2100d5148b8@nixpkgs.nixlore.dev>
+References: <171563@nixpkgs.nixlore.dev> <171563.patch.e2100d5148b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171571/commits/62b4df3ab9e1b73870d34d5534508015ff0f4959
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171563#discussion_r865288173
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/customisation.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/nbclient/default.nix b/pkgs/development/python-modules/nbclient/default.nix
+> @@ -1,27 +1,65 @@
+> [...]
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "sha256-QMUsm148MfrsruafICs/U+ONfBxWPeD63enX7aD9r+g=";
+> +  src = fetchFromGitHub {
+> +    owner = "jupyter";
+> +    repo = pname;
+> +    rev = "refs/tags/v${version}";
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index cc9a9b1c55d0..e172dddfe514 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -200,6 +200,7 @@ rec {
-           value = commonAttrs // {
-             inherit (drv.${outputName}) type outputName;
-             outputSpecified = true;
-+            meta = drv.meta // { outputsToInstall = [ outputName ]; };
-             drvPath = assert condition; drv.${outputName}.drvPath;
-             outPath = assert condition; drv.${outputName}.outPath;
-           };
+```suggestion
+    rev = "v${version}";
+```
