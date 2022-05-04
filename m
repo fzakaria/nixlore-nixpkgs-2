@@ -1,96 +1,39 @@
-From: "tshaynik" <tshaynik@protonmail.com>
+From: "jaen" <jaen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-sam-cli: 1.37.0 -> 1.48.0
-Date: Wed, 04 May 2022 17:57:03 +0000
-Message-ID: <171560.patch.ea97665645dd@nixpkgs.nixlore.dev>
-In-Reply-To: <171560@nixpkgs.nixlore.dev>
-References: <171560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.38.109 -> 1.38.111, fix GPU acceleration on Wayland
+Date: Wed, 04 May 2022 18:24:18 +0000
+Message-ID: <171561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171560/commits/ea97665645ddbe7094ba98eedb05471ca6cd812d
-X-GitHub-Login: tshaynik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171561
+X-GitHub-Login: jaen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump version to latest release
-Patch deprecated use of click.get_terminal_size
-Update dependency: aws-sam-translator: 1.42.0 -> 1.45.0
-add comment about skipped test
----
- .../python-modules/aws-sam-translator/default.nix         | 6 ++++--
- pkgs/development/tools/aws-sam-cli/default.nix            | 8 ++++++--
- 2 files changed, 10 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/aws-sam-translator/default.nix b/pkgs/development/python-modules/aws-sam-translator/default.nix
-index ca01e35a3c55..e6d35bb351aa 100644
---- a/pkgs/development/python-modules/aws-sam-translator/default.nix
-+++ b/pkgs/development/python-modules/aws-sam-translator/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aws-sam-translator";
--  version = "1.42.0";
-+  version = "1.45.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "aws";
-     repo = "serverless-application-model";
-     rev = "v${version}";
--    sha256 = "sha256-pjcRsmxPL4lbgDopW+wKQRkRcqebLPTd95JTL8PiWtc=";
-+    sha256 = "sha256-4X2wFLJQMMvL2/fzUkzl3ngSp0uOiTUBAwFrsv1Z3MA=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -48,6 +48,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # AssertionError: Expected 7 errors, found 9:
-     "test_errors_13_error_definitionuri"
-+    # NoRegionFound("AWS Region cannot be found")
-+    "test_region_configuration"
-   ];
- 
-   pythonImportsCheck = [
-diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
-index 0bbe2056be54..bef90f7cbbb5 100644
---- a/pkgs/development/tools/aws-sam-cli/default.nix
-+++ b/pkgs/development/tools/aws-sam-cli/default.nix
-@@ -5,11 +5,11 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "aws-sam-cli";
--  version = "1.37.0";
-+  version = "1.48.0";
- 
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    hash = "sha256-XE3g2mKwAiaJvi0ShVScnCKrmz7ujaQgOeFXuYwtP4g=";
-+    hash = "sha256-6bxVF47i1iCtY7TmKgKZmWsq9BiyXGvKxlJyIyXemDg=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
-@@ -23,6 +23,7 @@ python3.pkgs.buildPythonApplication rec {
-     docker
-     flask
-     jmespath
-+    markupsafe
-     requests
-     serverlessrepo
-     tomlkit
-@@ -38,12 +39,15 @@ python3.pkgs.buildPythonApplication rec {
- 
-   # fix over-restrictive version bounds
-   postPatch = ''
-+    sed -e '5i import shutil' -e 's/click.get_terminal_size/shutil.get_terminal_size/' -i samcli/commands/_utils/table_print.py
-     substituteInPlace requirements/base.txt \
-       --replace "aws_lambda_builders==" "aws-lambda-builders #" \
-       --replace "click~=7.1" "click~=8.0" \
-       --replace "dateparser~=1.0" "dateparser>=0.7" \
-       --replace "docker~=4.2.0" "docker>=4.2.0" \
-       --replace "Flask~=1.1.2" "Flask~=2.0" \
-+      --replace "jmespath~=0.10.0" "jmespath #" \
-+      --replace "MarkupSafe==2.0.1" "MarkupSafe #" \
-       --replace "PyYAML~=5.3" "PyYAML #" \
-       --replace "regex==" "regex #" \
-       --replace "requests==" "requests #" \
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171561
+base-commit: 14ad619e32539c3f6f76e6ba73bb48d3aa92fc07
