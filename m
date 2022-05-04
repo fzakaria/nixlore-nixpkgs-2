@@ -1,41 +1,47 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-sync-readme: 1.0 -> 1.1
-Date: Wed, 04 May 2022 04:36:13 +0000
-Message-ID: <171485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-sync-readme: 1.0 -> 1.1
+Date: Wed, 04 May 2022 04:36:14 +0000
+Message-ID: <171485.patch.ecf564b266bc@nixpkgs.nixlore.dev>
+In-Reply-To: <171485@nixpkgs.nixlore.dev>
+References: <171485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171485/commits/ecf564b266bc268bb868e66916fc55d3a18ed2b2
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelog: <https://github.com/phaazon/cargo-sync-readme/blob/1.1/CHANGELOG.md#11>
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171485
-base-commit: 0b9843c3bcca2ac748db8b52659e6cad5c0fd794
+ pkgs/development/tools/rust/cargo-sync-readme/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-sync-readme/default.nix b/pkgs/development/tools/rust/cargo-sync-readme/default.nix
+index 07c51c3163cb..904404c65c30 100644
+--- a/pkgs/development/tools/rust/cargo-sync-readme/default.nix
++++ b/pkgs/development/tools/rust/cargo-sync-readme/default.nix
+@@ -2,20 +2,21 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-sync-readme";
+-  version = "1.0";
++  version = "1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "phaazon";
+     repo = pname;
+     rev = version;
+-    sha256 = "1c38q87fyfmj6nlwdpavb1xxpi26ncywkgqcwbvblad15c6ydcyc";
++    sha256 = "sha256-n9oIWblTTuXFFQFN6mpQiCH5N7yg5fAp8v9vpB5/DAo=";
+   };
+ 
+-  cargoSha256 = "0vrbgs49ghhl4z4ljhghcs9fnbf7qx1an9kwbrgv9wng8m1dccah";
++  cargoSha256 = "sha256-DsB2C2ELuvuVSvxG/xztmnY2qfX8+Y7udbXlpRQoL/c=";
+ 
+   meta = with lib; {
+     description = "A cargo plugin that generates a Markdown section in your README based on your Rust documentation";
+     homepage = "https://github.com/phaazon/cargo-sync-readme";
++    changelog = "https://github.com/phaazon/cargo-sync-readme/blob/${version}/CHANGELOG.md";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ b4dm4n ];
+   };
