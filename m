@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openjdk18: init at 18+37
-Date: Wed, 04 May 2022 11:48:33 +0000
-Message-ID: <165354.rc864739531@nixpkgs.nixlore.dev>
-In-Reply-To: <165354.patch.da40a449e9e7@nixpkgs.nixlore.dev>
-References: <165354@nixpkgs.nixlore.dev> <165354.patch.da40a449e9e7@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 11:49:08 +0000
+Message-ID: <165354.r961722660@nixpkgs.nixlore.dev>
+In-Reply-To: <165354@nixpkgs.nixlore.dev>
+References: <165354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165354#discussion_r864739531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165354#pullrequestreview-961722660
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/darwin/18.nix b/pkgs/development/compilers/openjdk/darwin/18.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +
-> +    aarch64-darwin = {
-> +      arch = "aarch64";
-> +      zuluVersion = "18.28.13";
-> +      jdkVersion = "18.0.0";
-> +      sha256 = "0ch4jp2d4pjvxbmbswvjwf7w2flajrvjg5f16ggiy80y8l0y15cm";
-> +    };
-> +  }."${stdenv.hostPlatform.system}";
-
-Missing or throw unsupported system or eval fails on other platforms.
+Changes requested.
