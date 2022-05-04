@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.lektor: 3.3.3 -> 3.3.4
-Date: Wed, 04 May 2022 06:39:33 +0000
-Message-ID: <171425.merged.1651646373@nixpkgs.nixlore.dev>
-In-Reply-To: <171425@nixpkgs.nixlore.dev>
-References: <171425@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2022-05-04
+Date: Wed, 04 May 2022 06:40:22 +0000
+Message-ID: <171497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171425
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bb69b56cbea936b51c1caace32c0efa80905c78.
+- workflow docs: [nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy](https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy)
+- constitutents: [hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents](https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents)
+- jobset: [hydra.nixos.org/jobset/nixpkgs/staging-next](https://hydra.nixos.org/jobset/nixpkgs/staging-next)
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/169965
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171497
+base-commit: 806344b3e2d5001743064e0bc79775d4526a6db3
