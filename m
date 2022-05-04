@@ -1,62 +1,32 @@
 From: "hexop" <hexop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi4: GPIO Access and Hardware Revision Missing
-Date: Tue, 03 May 2022 12:44:03 +0000
-Message-ID: <122993.c1116056420@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 14:12:28 +0000
+Message-ID: <122993.c1117363866@nixpkgs.nixlore.dev>
 In-Reply-To: <122993@nixpkgs.nixlore.dev>
 References: <122993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122993#issuecomment-1116056420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122993#issuecomment-1117363866
 X-GitHub-Login: hexop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm interested in accesing the hardware PWMs and the I2C of the Raspberry Pi 4 but I wasn't able to get it to work. I tried to load the overlays using the following configuration:
+I just realized that the dtoverlay doesn't seem to be executed on boot, if I run the following commands:
 
-```nix
-  # A bunch of boot parameters needed for optimal runtime on RPi 4B
-  boot.kernelPackages = pkgs.linuxPackages_rpi4;
-  boot.kernelParams = [
-    "zfs.zfs_arc_max=134217728"
-    "console=TTYAMA0,115200"
-    "console=tty1"
-    "8250.nr_uarts=1"
-    "iomem=relaxed"
-    "strict-devmem=0"
-  ];
-
-  # Enable SATA-HAT GPIO features
-  boot.loader.raspberryPi = {
-    enable = true;
-    version = 4;
-    firmwareConfig = ''
-      iomem=relaxed
-      strict-devmem=0
-      dtoverlay=pwm-2chan,pin=12,func=4,pin2=13,func2=4
-      dtoverlay=w1-gpio
-      dtparam=i2c1=on
-    '';
-  };
-
-  # Load PWM hardware timers
-  hardware.deviceTree = {
-    enable = true;
-    filter = "*-rpi-*.dtb";
-    overlays = [
-      {
-        name = "pwm-2chan";
-        dtboFile = "${pkgs.device-tree_rpi.overlays}/pwm-2chan.dtbo";
-      }
-      {
-        name = "w1-gpio";
-        dtboFile = "${pkgs.device-tree_rpi.overlays}/w1-gpio.dtbo";
-      }
-    ];
-  };
-
-  # Enable I2C
-  hardware.i2c.enable = true;
+```bash
+modprobe pwm_bcm2835
+dtoverlay -d "/boot/nixos/4mamyanz1hlc4wz3c427qjh6rabngwvj-linux-5.10.17-1.20210303-dtbs/overlays/" pwm-2chan,pin=12,func=4,pin2=13,func2=
 ```
 
-Anyone has successfully loaded these device tree overlays? I am not sure I'm doing it the right way
+I can find the pwm timers at /sys/class/pwm 
+
+EDIT:
+
+I was able to load the PWM timers by adding the modules to kernelModules:
+
+```nix
+  boot.kernelModules = [ "pwm_bcm2835" "w1-gpio" ];
+```
+
+And running the dtoverlay commands using a systemd service, if anyone is interested in my config you can find it [here](https://git.coolneng.duckdns.org/coolneng/zion/commit/fb19003d0bab63dc0a049fe78ec7967fcbff30cd)
