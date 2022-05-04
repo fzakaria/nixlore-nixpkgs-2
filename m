@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: systemd initrd improvements
-Date: Wed, 04 May 2022 16:09:09 +0000
-Message-ID: <171021.merged.1651680549@nixpkgs.nixlore.dev>
-In-Reply-To: <171021@nixpkgs.nixlore.dev>
-References: <171021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: Add loadLatestSave
+Date: Wed, 04 May 2022 16:19:08 +0000
+Message-ID: <170912.c1117549057@nixpkgs.nixlore.dev>
+In-Reply-To: <170912@nixpkgs.nixlore.dev>
+References: <170912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171021
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170912#issuecomment-1117549057
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a41fab23f1cb09df7137c0ac437be1d8e71dbec.
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
+
+ `git rebase -i` is a powerful command which achieves this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
