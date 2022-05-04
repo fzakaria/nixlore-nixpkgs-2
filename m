@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] buildRustCrate: don't try to set CARGO_FEATURE_ variables for `dep:` features
-Date: Wed, 04 May 2022 02:36:45 +0000
-Message-ID: <170555.merged.1651631805@nixpkgs.nixlore.dev>
-In-Reply-To: <170555@nixpkgs.nixlore.dev>
-References: <170555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Hare programming language: init
+Date: Wed, 04 May 2022 03:23:35 +0000
+Message-ID: <170359.merged.1651634615@nixpkgs.nixlore.dev>
+In-Reply-To: <170359@nixpkgs.nixlore.dev>
+References: <170359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170555
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170359
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as e979daf5d6e23591b95eb921180fdecded78deca.
+Merged into master as abfd31179174133ab8131139d650297bf4da63b7.
