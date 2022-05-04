@@ -1,24 +1,21 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix / update pulseview and libsigrok
-Date: Wed, 04 May 2022 15:45:16 +0000
-Message-ID: <171380.rc864994865@nixpkgs.nixlore.dev>
-In-Reply-To: <171380.rc863744901@nixpkgs.nixlore.dev>
-References: <171380@nixpkgs.nixlore.dev> <171380.rc863744901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.mkDerivation: use lib.{fix,extends} instead of //
+Date: Wed, 04 May 2022 15:48:47 +0000
+Message-ID: <171543.rc864998560@nixpkgs.nixlore.dev>
+In-Reply-To: <171543.patch.4d32075a0e08@nixpkgs.nixlore.dev>
+References: <171543@nixpkgs.nixlore.dev> <171543.patch.4d32075a0e08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171380#discussion_r864994865
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171543#discussion_r864998560
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-> @@ -235,6 +235,8 @@ let
->          };
->        } ../hooks/qmake-hook.sh;
->  
-> +      inherit stdenv;
+> diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
+> @@ -1,10 +1,10 @@
+>  { mkDerivation, fetchurl, makeWrapper, lib, php }:
+> -mkDerivation rec {
+> +mkDerivation(finalAttrs: {
 
-However, this still requires boost to be overridden explicitly and effectively does nothing above that for pulseview or sigrok. 
-
-So I was actually leaning towards reducing this PR to just use qtbase.stdenv, and open up a separate issue for `stdenv` in the qt scopes, which may also entail consolidating overrides for `boost` and other ABI sensitive libraries.
+Function arguments should be separated by a space.
