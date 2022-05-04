@@ -1,13 +1,13 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pixie: remove
-Date: Wed, 04 May 2022 19:25:53 +0000
-Message-ID: <169664.rc865207114@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 19:28:14 +0000
+Message-ID: <169664.rc865208884@nixpkgs.nixlore.dev>
 In-Reply-To: <169664.rc864565037@nixpkgs.nixlore.dev>
 References: <169664@nixpkgs.nixlore.dev> <169664.rc864565037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169664#discussion_r865207114
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169664#discussion_r865208884
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    pg_tmp = throw "'pg_tmp' has been renamed to/replaced by 'ephemeralpg'"; # Converted to throw 2022-02-22
 > +  pixie = throw "pixie has been removed: abandoned by upstream"; # Added 2022-04-21
 
-I don't see pixie in nur-combined, so pointing people to NUR wouldn't seem helpful?
+I'll merge whenever this is rebased. Folloe up can be done if and when it's added to NUR or wherever :)
