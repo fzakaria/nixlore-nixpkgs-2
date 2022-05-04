@@ -1,46 +1,42 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Static bioinformatics packages: samtools, megahit, prodigal, and bwa
-Date: Wed, 04 May 2022 17:05:25 +0000
-Message-ID: <171469.c1117594046@nixpkgs.nixlore.dev>
-In-Reply-To: <171469@nixpkgs.nixlore.dev>
-References: <171469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamermm: 1.10.0 -> unstable-2022-05-03
+Date: Wed, 04 May 2022 17:15:30 +0000
+Message-ID: <171274.rc865081411@nixpkgs.nixlore.dev>
+In-Reply-To: <171274.rc864802335@nixpkgs.nixlore.dev>
+References: <171274@nixpkgs.nixlore.dev> <171274.rc864802335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171469#issuecomment-1117594046
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171274#discussion_r865081411
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171469` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/gstreamer/gstreamermm/default.nix b/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
+> @@ -1,26 +1,63 @@
+> [...]
+> -    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+> -    sha256 = "0q4dx9sncqbwgpzma0zvj6zssc279yl80pn8irb95qypyyggwn5y";
+> +  src = fetchFromGitLab {
+> +    # https://gitlab.gnome.org/GNOME/gstreamermm
+> +    domain = "gitlab.gnome.org";
+> +    owner = "GNOME";
+> +    repo = "gstreamermm";
+> +    # https://gitlab.gnome.org/GNOME/gstreamermm/-/merge_requests/5
 
-  1 package marked as broken and skipped:
+> if we carry "custom" patches I think we should properly document it as such.
 
-- truvari
+that's why i added the comment https://gitlab.gnome.org/GNOME/gstreamermm/-/merge_requests/5 to `fetchFromGitLab`
+i can also add `ref = "heads/wip/jtojnar/build-fixes";` but technically, its not needed
 
-  4 packages failed to build:
+> it is a good idea to give people chance to review when it is not my project.
 
-- octopus-caller
-- python310Packages.cnvkit
-- python39Packages.cnvkit
-- tebreak
+the patch is trivial, build is passing. testing the runtime is on my todo list ...
 
-  17 packages built:
+risk: we merge this today as `unstable-2022-05-03`
+and tomorrow upstream merges your patch as `1.10.1`
+then we would need 1 more commit to sync with upstream
 
-- angsd
-- bcftools
-- bwa
-- deeptools
-- delly
-- htslib
-- megahit
-- mosdepth
-- nimPackages.hts-nim
-- platypus
-- python310Packages.HTSeq
-- python310Packages.bwapy
-- python310Packages.pysam
-- python39Packages.HTSeq
-- python39Packages.bwapy
-- python39Packages.pysam
-- samtools
+but i guess that risk is low,
+and upstream will take the "usual" weeks and months to merge this
+let's wait 2 more days for upstream?
