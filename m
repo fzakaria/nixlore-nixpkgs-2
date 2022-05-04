@@ -1,27 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Add mingwW64-llvm cross-system.
-Date: Wed, 04 May 2022 02:39:58 +0000
-Message-ID: <171418.rc864422734@nixpkgs.nixlore.dev>
-In-Reply-To: <171418.patch.504d38ae7ba8@nixpkgs.nixlore.dev>
-References: <171418@nixpkgs.nixlore.dev> <171418.patch.504d38ae7ba8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modem-manager-gui: fix build with meson >= 0.61
+Date: Wed, 04 May 2022 02:50:03 +0000
+Message-ID: <171462.rc864424973@nixpkgs.nixlore.dev>
+In-Reply-To: <171462.patch.ab09393283f1@nixpkgs.nixlore.dev>
+References: <171462@nixpkgs.nixlore.dev> <171462.patch.ab09393283f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171418#discussion_r864422734
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171462#discussion_r864424973
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
-> @@ -1,22 +1,34 @@
+> diff --git a/pkgs/applications/networking/modem-manager-gui/default.nix b/pkgs/applications/networking/modem-manager-gui/default.nix
+> @@ -44,6 +45,17 @@ stdenv.mkDerivation rec {
 > [...]
-> +    then [ "--disable-lib32" "--disable-lib64" "--enable-libarm32" ]
-> +    else if stdenv.targetPlatform.isAarch64
-> +    then [ "--disable-lib32" "--disable-lib64" "--enable-libarm64" ]
-> +    else if stdenv.targetPlatform.isx86_32
-> +    then [ "--enable-lib32" "--disable-lib64" ]
-> +    else if stdenv.targetPlatform.isx86_64
-> +    then [ "--disable-lib32" "--enable-lib64" ]
-> +    else [];
+>    ];
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://salsa.debian.org/debian/modem-manager-gui/-/raw/master/debian/patches/fix-tray-icon.patch";
+> +      sha256 = "sha256-9LjCEQl8YfraVlO1W7+Yy7egLAPu5YfnvGvCI3uGFh8=";
+> +    })
+> +    (fetchpatch {
 
-I would use `lib.enableFeature` for these to avoid O(n^2) string literals.
+It will be nice to document what the patch is for with a short comment (same for another patch).
+
+```suggestion
+    # Fix build with meson 0.61
+    # appdata/meson.build:3:5: ERROR: Function does not take positional arguments.
+    (fetchpatch {
+```
