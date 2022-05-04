@@ -1,24 +1,27 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] Add mingwW64-llvm cross-system.
-Date: Wed, 04 May 2022 20:08:27 +0000
-Message-ID: <171418.rc865302099@nixpkgs.nixlore.dev>
-In-Reply-To: <171418.rc864793189@nixpkgs.nixlore.dev>
-References: <171418@nixpkgs.nixlore.dev> <171418.rc864793189@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 20:09:54 +0000
+Message-ID: <171418.rc865305350@nixpkgs.nixlore.dev>
+In-Reply-To: <171418.rc864798813@nixpkgs.nixlore.dev>
+References: <171418@nixpkgs.nixlore.dev> <171418.rc864798813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171418#discussion_r865302099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171418#discussion_r865305350
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -17,6 +17,7 @@
->  , isGNU ? false, isClang ? cc.isClang or false, gnugrep ? null
->  , buildPackages ? {}
->  , libcxx ? null
-> +, isCompilerRT ? false
+> diff --git a/pkgs/development/compilers/llvm/13/libcxx/default.nix b/pkgs/development/compilers/llvm/13/libcxx/default.nix
+> @@ -41,7 +41,13 @@ stdenv.mkDerivation rec {
+> [...]
+> -    ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF";
+> +    ]
+> +    ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF"
+> +    ++ lib.optionals (!headersOnly && libcxxabi.semi-static) [
+> +      "-DLIBCXX_ENABLE_STATIC_ABI_LIBRARY=TRUE"
+> +      "-DLIBCXX_CXX_ABI_LIBRARY_PATH=${libcxxabi}/lib"
+> +    ] ++ lib.optional (!headersOnly && libcxxabi.useLLVMUnwinder)
+> +      "-DLIBCXXABI_USE_LLVM_UNWINDER=ON";
 
-No, you can use this with `llvmPackages.tools.clangUseLLVM` etc.
-
-Probably there is a better system. e.g. something like `compiler-rt` is perhaps plausibly an attribute of the platform (if it's required to be consistent across libraries and executables being linked together) whereas something like the linker really isn't (at least on platforms where there are multiple interchangeable linkers). But I'd prefer to separate out these improvements to how these are handled from the functional addition in this PR, unless there's a better current alternative.
+I got link errors without this, I wouldn't be surprised if it's only needed when `LIBCXX_ENABLE_STATIC_ABI_LIBRARY` (which is narrowly tested).
