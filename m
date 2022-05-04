@@ -1,41 +1,66 @@
-From: "jaen" <jaen@users.noreply.github.com>
+From: =?utf-8?q?Tomek_Ma=C5=84ko?= <tomek.manko@railgun-solutions.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brave: fix GPU acceleration on Wayland
-Date: Wed, 04 May 2022 19:05:06 +0000
-Message-ID: <171568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brave: fix GPU acceleration on Wayland
+Date: Wed, 04 May 2022 19:05:07 +0000
+Message-ID: <171568.patch.de4a99db5e4a@nixpkgs.nixlore.dev>
+In-Reply-To: <171568@nixpkgs.nixlore.dev>
+References: <171568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171568/commits/de4a99db5e4a34e41175179c12f61b724472ca1e
 X-GitHub-Login: jaen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes GPU acceleration for Brave on Wayland, see https://github.com/NixOS/nixpkgs/issues/137232
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171568
-base-commit: b4cc9cd38f05f1a764e21bfb1b14e89be76068b0
+ .../networking/browsers/brave/default.nix           | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index ed9f16066b0d..20ee39b549aa 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -49,6 +49,9 @@
+ , pulseSupport ? stdenv.isLinux
+ , libpulseaudio
+ 
++# For GPU acceleration support on Wayland (without the lib it doesn't seem to work)
++, libGL
++
+ # For video acceleration via VA-API (--enable-features=VaapiVideoDecoder,VaapiVideoEncoder)
+ , libvaSupport ? stdenv.isLinux
+ , libva
+@@ -66,7 +69,7 @@ let
+ 
+   deps = [
+     alsa-lib at-spi2-atk at-spi2-core atk cairo cups dbus expat
+-    fontconfig freetype gdk-pixbuf glib gtk3 libdrm libX11
++    fontconfig freetype gdk-pixbuf glib gtk3 libdrm libX11 libGL
+     libxkbcommon libXScrnSaver libXcomposite libXcursor libXdamage
+     libXext libXfixes libXi libXrandr libXrender libxshmfence
+     libXtst libuuid mesa nspr nss pango pipewire udev wayland
+@@ -128,9 +131,9 @@ stdenv.mkDerivation rec {
+       ln -sf $BINARYWRAPPER $out/bin/brave
+ 
+       for exe in $out/opt/brave.com/brave/{brave,chrome_crashpad_handler}; do
+-      patchelf \
+-          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-          --set-rpath "${rpath}" $exe
++          patchelf \
++              --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++              --set-rpath "${rpath}" $exe
+       done
+ 
+       # Fix paths
+@@ -170,10 +173,10 @@ stdenv.mkDerivation rec {
+       ${optionalString (disableFeatures != []) ''
+       --add-flags "--disable-features=${strings.concatStringsSep "," disableFeatures}"
+       ''}
+-      --add-flags ${escapeShellArg commandLineArgs}
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}"
+       ${optionalString vulkanSupport ''
+       --prefix XDG_DATA_DIRS  : "${addOpenGLRunpath.driverLink}/share"
++      --add-flags ${escapeShellArg commandLineArgs}
+       ''}
+     )
+   '';
