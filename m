@@ -1,71 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.howdoi: disable failing tests
-Date: Wed, 04 May 2022 11:15:23 +0000
-Message-ID: <171519.patch.a5151720c0de@nixpkgs.nixlore.dev>
-In-Reply-To: <171519@nixpkgs.nixlore.dev>
-References: <171519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-amber: 2020-09-23 -> 2022-04-21
+Date: Wed, 04 May 2022 11:19:03 +0000
+Message-ID: <171520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171519/commits/a5151720c0defe6eb8fb7d3b72874ce0c9d6ddf0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171520
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/howdoi/default.nix          | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/howdoi/default.nix b/pkgs/development/python-modules/howdoi/default.nix
-index 213c382be0bd..49535fd33398 100644
---- a/pkgs/development/python-modules/howdoi/default.nix
-+++ b/pkgs/development/python-modules/howdoi/default.nix
-@@ -10,17 +10,21 @@
- , pyquery
- , requests
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "howdoi";
-   version = "2.0.19";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "gleitz";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0hl7cpxm4llsgw6390bpjgkzrprrpb0vxx2flgly7wiy9zl1rc5q";
-+    hash = "sha256-uLAc6E8+8uPpo070vsG6Od/855N3gTQMf5pSUvtlh0I=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -46,6 +50,16 @@ buildPythonPackage rec {
-     # AssertionError: "The...
-     "test_get_text_with_one_link"
-     "test_get_text_without_links"
-+    # Those tests are failing in the sandbox
-+    # OSError: [Errno 24] Too many open files
-+    "test_answers"
-+    "test_answers_bing"
-+    "test_colorize"
-+    "test_json_output"
-+    "test_missing_pre_or_code_query"
-+    "test_multiple_answers"
-+    "test_position"
-+    "test_unicode_answer"
-   ];
- 
-   pythonImportsCheck = [
-@@ -54,7 +68,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Instant coding answers via the command line";
--    homepage = "https://pypi.python.org/pypi/howdoi";
-+    homepage = "https://github.com/gleitz/howdoi";
-     license = licenses.mit;
-     maintainers = with maintainers; [ costrouc ];
-   };
+Amber stopped compiling with a compiler update, so take the chance to
+update the package to a more recent commit.
+
+Also update the pinned dependencies to their new version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171520
+base-commit: 538bcfe88034019ab8b60c87624bda13e3bdf598
