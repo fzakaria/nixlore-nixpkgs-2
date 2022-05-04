@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: drop ncurses dep
-Date: Wed, 04 May 2022 07:08:52 +0000
-Message-ID: <171499.c1116993079@nixpkgs.nixlore.dev>
-In-Reply-To: <171499@nixpkgs.nixlore.dev>
-References: <171499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [21.11] nss_latest: init at 3.78; firefox{,-bin}: 99.0.1 -> 100.0; firefox-esr: 91.8.0esr -> 91.9.0esr
+Date: Wed, 04 May 2022 07:13:41 +0000
+Message-ID: <171423.c1116996139@nixpkgs.nixlore.dev>
+In-Reply-To: <171423@nixpkgs.nixlore.dev>
+References: <171423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171499#issuecomment-1116993079
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171423#issuecomment-1116996139
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on `x86_64-darwin`.
+I think this breaks build of thunderbird.
