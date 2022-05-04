@@ -1,17 +1,15 @@
-From: "sgillespie" <sgillespie@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Vulkan: 1.2.198.0 -> 1.3.211.0
-Date: Wed, 04 May 2022 02:00:37 +0000
-Message-ID: <170366.c1116862561@nixpkgs.nixlore.dev>
-In-Reply-To: <170366@nixpkgs.nixlore.dev>
-References: <170366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] buildRustCrate: don't try to set CARGO_FEATURE_ variables for `dep:` features
+Date: Wed, 04 May 2022 02:36:45 +0000
+Message-ID: <170555.merged.1651631805@nixpkgs.nixlore.dev>
+In-Reply-To: <170555@nixpkgs.nixlore.dev>
+References: <170555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170366#issuecomment-1116862561
-X-GitHub-Login: sgillespie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170555
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> error: Function called without required argument "pkgconfig" at /home/rick/.cache/nixpkgs-review/pr-171147/nixpkgs/pkgs/tools/graphics/vulkan-tools/default.nix:5, did you mean "pkg-config" or "pkgconf"?
-
-I've made the changes here: https://github.com/NixOS/nixpkgs/pull/171474
+Merged into release-21.11 as e979daf5d6e23591b95eb921180fdecded78deca.
