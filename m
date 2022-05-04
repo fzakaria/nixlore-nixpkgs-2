@@ -1,17 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: remove 10.x
-Date: Wed, 04 May 2022 06:21:17 +0000
-Message-ID: <167047.r961377829@nixpkgs.nixlore.dev>
-In-Reply-To: <167047@nixpkgs.nixlore.dev>
-References: <167047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pynws: 1.3.2 -> 1.4.1
+Date: Wed, 04 May 2022 19:17:47 +0000
+Message-ID: <166779.c1117721928@nixpkgs.nixlore.dev>
+In-Reply-To: <166779@nixpkgs.nixlore.dev>
+References: <166779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167047#pullrequestreview-961377829
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166779#issuecomment-1117721928
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ivan <ivan@users.noreply.github.com>
+I have cherry-picked this change into my staging tree, thank you!
