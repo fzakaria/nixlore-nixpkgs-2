@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/udev: systemd initrd improvements
-Date: Wed, 04 May 2022 09:18:59 +0000
-Message-ID: <171021.rc864618651@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 09:28:13 +0000
+Message-ID: <171021.rc864631294@nixpkgs.nixlore.dev>
 In-Reply-To: <171021.rc862424365@nixpkgs.nixlore.dev>
 References: <171021@nixpkgs.nixlore.dev> <171021.rc862424365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171021#discussion_r864618651
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171021#discussion_r864631294
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # TODO move this into the initrd-network module when it exists
 > +  initrdLinkUnits = pkgs.runCommand "initrd-link-units" {} ''
 
-@arianvp see: https://github.com/NixOS/nixpkgs/pull/169116 :)
+So. we can keep this workaround for now; and then clean it up later once that PR is ready? Must just make sure to not forget.
