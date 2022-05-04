@@ -1,18 +1,15 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacman: 5.2.2 -> 6.0.1
-Date: Sat, 30 Apr 2022 14:23:05 +0000
-Message-ID: <161115.c1113997146@nixpkgs.nixlore.dev>
-In-Reply-To: <161115@nixpkgs.nixlore.dev>
-References: <161115@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_libxml2:_2.9.12_=E2=86=92_2.9.13?=
+Date: Wed, 04 May 2022 10:31:25 +0000
+Message-ID: <161071.c1117158649@nixpkgs.nixlore.dev>
+In-Reply-To: <161071@nixpkgs.nixlore.dev>
+References: <161071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161115#issuecomment-1113997146
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161071#issuecomment-1117158649
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to get arch-install-scripts fully functional on a [NixOS live image](https://github.com/SamLukeYes/my-livecd), and I have to set `hardeningDisable = ["all"]` in pacman to get `pacstrap` working, or I'll get an error like this:
-![来自 2022-04-27 17-44-06 的截图](https://user-images.githubusercontent.com/12882091/166109047-7eb5d331-68f9-4a3e-aaae-3ee920c99369.png)
-
-Not sure what hardening flags are exactly required to be disabled.
+21.11 backport of security fix commits: PR https://github.com/NixOS/nixpkgs/pull/171516
