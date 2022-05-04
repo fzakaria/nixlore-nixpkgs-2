@@ -1,21 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fusion 360 through wine
-Date: Wed, 04 May 2022 19:24:44 +0000
-Message-ID: <171182.c1117735913@nixpkgs.nixlore.dev>
-In-Reply-To: <171182@nixpkgs.nixlore.dev>
-References: <171182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Add mingwW64-llvm cross-system.
+Date: Wed, 04 May 2022 19:36:10 +0000
+Message-ID: <171418.c1117755909@nixpkgs.nixlore.dev>
+In-Reply-To: <171418@nixpkgs.nixlore.dev>
+References: <171418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171182#issuecomment-1117735913
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171418#issuecomment-1117755909
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just letting you know that in the past proposals to add Windows applications to Nixpkgs have been rejected.
-
-Of course, that doesn't mean you can't package Fusion 360. A number of approches have been developed and are discussed [here](https://discourse.nixos.org/t/what-is-your-approach-to-packaging-wine-applications-with-nix-derivations/12799).
-
-Based on the link you provided, the most similar Nix-based approach is [wrapWine](https://github.com/lucasew/nixcfg/blob/master/packages/wrapWine.nix).
-
-One tricky aspect will be dealing with the URL to download the application. If you can't provide a url that you can use with `fetchurl`, then you can use `requireFile`, which makes it possible to manually download the installer and then shove it into the Nix store so that your package can find it. Here's an example of how to use it: https://github.com/emmanuelrosa/erosanix/blob/master/pkgs/amazon-kindle/default.nix#L22
+This will now be a mass rebuild on llvm systems, will rebase on staging once all open issues are addressed
