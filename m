@@ -1,85 +1,65 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] python3Packages.gcal-sync: init at 0.7.1
-Date: Wed, 04 May 2022 19:45:07 +0000
-Message-ID: <171570.patch.9170fcf74fa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] python3Packages.insteon-frontend-home-assistant: init at 0.1.0
+Date: Wed, 04 May 2022 19:45:08 +0000
+Message-ID: <171570.patch.f886c041ca72@nixpkgs.nixlore.dev>
 In-Reply-To: <171570@nixpkgs.nixlore.dev>
 References: <171570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171570/commits/9170fcf74fa760c0f30ad207b3049047075e1652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171570/commits/f886c041ca72d7f32ae9953574231aafe3f73ccd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gcal-sync/default.nix      | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/gcal-sync/default.nix
+ .../default.nix                               | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
 
-diff --git a/pkgs/development/python-modules/gcal-sync/default.nix b/pkgs/development/python-modules/gcal-sync/default.nix
+diff --git a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
 new file mode 100644
-index 000000000000..101a3ef53d6d
+index 000000000000..646ffec6552e
 --- /dev/null
-+++ b/pkgs/development/python-modules/gcal-sync/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
+@@ -0,0 +1,26 @@
 +{ lib
 +, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, aiohttp
-+, pydantic
-+, freezegun
-+, pytest-aiohttp
-+, pytest-asyncio
-+, pytestCheckHook
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "gcal-sync";
-+  version = "0.7.1";
++  pname = "insteon-frontend-home-assistant";
++  version = "0.1.0";
 +
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "allenporter";
-+    repo = "gcal_sync";
-+    rev = version;
-+    hash = "sha256-NOB74P+5i63FEeHJsPXRdRgY6iyIUEn7BogbVKm8P5M=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "70ee413cae8717416f5add1be7647158d8ff4303942dafccac0792ef44336cdf";
 +  };
 +
-+  propagatedBuildInputs = [
-+    aiohttp
-+    pydantic
-+  ];
++  # upstream has no tests
++  doCheck = false;
 +
-+  checkInputs = [
-+    freezegun
-+    pytest-aiohttp
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "gcal_sync" ];
++  pythonImportsCheck = [ "insteon_frontend" ];
 +
 +  meta = {
-+    description = "Python library for syncing Google Calendar to local storage";
-+    homepage = "https://github.com/allenporter/gcal_sync";
-+    license = lib.licenses.asl20;
++    description = "The Insteon frontend for Home Assistant";
++    homepage = "https://github.com/teharris1/insteon-panel";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 032349a2d49f..f632a1200e36 100644
+index f632a1200e36..5f830e5a3476 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3268,6 +3268,8 @@ in {
+@@ -4150,6 +4150,8 @@ in {
  
-   gbulb = callPackage ../development/python-modules/gbulb { };
+   installer = callPackage ../development/python-modules/installer { };
  
-+  gcal-sync = callPackage ../development/python-modules/gcal-sync { };
++  insteon-frontend-home-assistant = callPackage ../development/python-modules/insteon-frontend-home-assistant { };
 +
-   gcovr = callPackage ../development/python-modules/gcovr { };
+   intake = callPackage ../development/python-modules/intake { };
  
-   gcsfs = callPackage ../development/python-modules/gcsfs { };
+   intake-parquet = callPackage ../development/python-modules/intake-parquet { };
