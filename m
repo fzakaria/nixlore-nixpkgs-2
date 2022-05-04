@@ -1,15 +1,24 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
-Date: Wed, 04 May 2022 13:40:14 +0000
-Message-ID: <119942.c1117327772@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 13:46:41 +0000
+Message-ID: <119942.c1117334806@nixpkgs.nixlore.dev>
 In-Reply-To: <119942@nixpkgs.nixlore.dev>
 References: <119942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#issuecomment-1117327772
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#issuecomment-1117334806
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe @xaverdh is talking about https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qt-5/mkDerivation.nix, which `pkgs.libsForQt5.callPackage` automatically injects when requested.
+yeah doesn't work there
+
+```
+
+nix-repl> libsForQt5.mkDerivation (finalAttrs: { name = "hi"; version = finalAttrs.name; } )
+error: value is a function while a set was expected
+
+nix-repl> stdenv.mkDerivation (finalAttrs: { name = "hi"; version = finalAttrs.name; } )
+«derivation /nix/store/qbr9vsxv0p5lhhf26kbm5639gwyvmr32-hi.drv»
+```
