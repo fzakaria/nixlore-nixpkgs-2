@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linphone: Cleanup dependencies
-Date: Wed, 04 May 2022 21:41:11 +0000
-Message-ID: <171368.c1117962669@nixpkgs.nixlore.dev>
-In-Reply-To: <171368@nixpkgs.nixlore.dev>
-References: <171368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: fix SyntaxError: invalid syntax
+Date: Wed, 04 May 2022 21:49:10 +0000
+Message-ID: <171424.c1117967928@nixpkgs.nixlore.dev>
+In-Reply-To: <171424@nixpkgs.nixlore.dev>
+References: <171424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171368#issuecomment-1117962669
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171424#issuecomment-1117967928
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we lose any consistency checks by dropping tests?
+squashed commits. i still like [the polyglot solution](https://github.com/NixOS/nixpkgs/issues/122159#issuecomment-1115953071) as its more generic ...
