@@ -1,34 +1,39 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.mkDerivation Support creating overlay style overridable recursive attribute sets
-Date: Wed, 04 May 2022 14:23:48 +0000
-Message-ID: <171535.rc864899983@nixpkgs.nixlore.dev>
-In-Reply-To: <171535.patch.61b511ea075c@nixpkgs.nixlore.dev>
-References: <171535@nixpkgs.nixlore.dev> <171535.patch.61b511ea075c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssm-session-manager-plugin: 1.2.54.0 -> 1.2.312.0
+Date: Wed, 04 May 2022 14:25:03 +0000
+Message-ID: <171536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171535#discussion_r864899983
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171536
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/mkDerivation.nix b/pkgs/development/libraries/qt-5/mkDerivation.nix
-> @@ -1,17 +1,6 @@
-> [...]
-> -
-> -  };
-> -in
-> -
-> -mkDerivation (args // args_)
-> +finalAttrs: (mkDerivation finalAttrs).overrideAttrs(super: {
-> +  nativeBuildInputs = (super.nativeBuildInputs or [ ]) ++ [ wrapQtAppsHook ];
-> +})
+###### Description of changes
 
-```suggestion
-finalAttrs: (mkDerivation finalAttrs).overrideAttrs(previousAttrs: {
-  nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [ wrapQtAppsHook ];
-})
-```
+###### Things done
 
-let's use the naming that's used in the docs
-https://github.com/NixOS/nixpkgs/pull/119942/files#diff-c032817f6a62e23767f4c7706e35eef36e8353aa5ba5d6f9bce8c6a8cc0db01dR53
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171536
+base-commit: 3167af9d78f47c10b1389a23ee46a13085da2771
