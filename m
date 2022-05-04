@@ -1,27 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdb: 11.2 -> 12.1
-Date: Wed, 04 May 2022 03:42:37 +0000
-Message-ID: <171216.rc864437009@nixpkgs.nixlore.dev>
-In-Reply-To: <171216.patch.e6491be4e39a@nixpkgs.nixlore.dev>
-References: <171216@nixpkgs.nixlore.dev> <171216.patch.e6491be4e39a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.trytond: 6.2.6 -> 6.4.0
+Date: Wed, 04 May 2022 03:43:03 +0000
+Message-ID: <171354.c1116898323@nixpkgs.nixlore.dev>
+In-Reply-To: <171354@nixpkgs.nixlore.dev>
+References: <171354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171216#discussion_r864437009
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171354#issuecomment-1116898323
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gdb/debug-info-from-env.patch b/pkgs/development/tools/misc/gdb/debug-info-from-env.patch
-> @@ -1,24 +1,21 @@
-> [...]
-> -+  if (debug_file_directory != NULL)
-> +-    = relocate_gdb_directory (DEBUGDIR, DEBUGDIR_RELOCATABLE);
-> ++  const char * nix_debug = getenv ("NIX_DEBUG_INFO_DIRS");
-> ++  if (nix_debug != NULL)
->  +    // This might be updated later using
->  +    // $ set debug-file-directory /to/some/path
->  +    // which will use xfree. We must then have a xmallocated
->  +    // copy of the string that can be xfeed later.
-
-not blocking the PR, but xfeed -> xfreed
+@ofborg eval
