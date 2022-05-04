@@ -1,59 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/12]_gnome.gnome-control-center:_42.0_=E2=86=92_42.1?=
-Date: Wed, 04 May 2022 14:12:48 +0000
-Message-ID: <171534.patch.a5b98c8d9612@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_06/12]_gnome-desktop:_42.0_=E2=86=92_42.1?=
+Date: Wed, 04 May 2022 14:12:49 +0000
+Message-ID: <171534.patch.43a48aad3ff3@nixpkgs.nixlore.dev>
 In-Reply-To: <171534@nixpkgs.nixlore.dev>
 References: <171534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171534/commits/a5b98c8d9612f602d10e652e168ff3f23841fd0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171534/commits/43a48aad3ff380002d25d9560d644f023ed01109
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/42.0...42.1
+https://gitlab.gnome.org/GNOME/gnome-desktop/-/compare/42.0...42.1
 ---
- .../gnome/core/gnome-control-center/default.nix      | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/gnome-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-index c7da1e43a15c..dbe3665f1ef8 100644
---- a/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-@@ -2,7 +2,6 @@
- , lib
- , stdenv
- , substituteAll
--, fetchpatch
- , accountsservice
- , adwaita-icon-theme
- , colord
-@@ -64,11 +63,11 @@
+diff --git a/pkgs/development/libraries/gnome-desktop/default.nix b/pkgs/development/libraries/gnome-desktop/default.nix
+index 5d682e23b277..49f21fa54041 100644
+--- a/pkgs/development/libraries/gnome-desktop/default.nix
++++ b/pkgs/development/libraries/gnome-desktop/default.nix
+@@ -27,13 +27,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-control-center";
+   pname = "gnome-desktop";
 -  version = "42.0";
 +  version = "42.1";
  
+   outputs = [ "out" "dev" "devdoc" ];
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-BzLvp8QXHOCg7UEGWAtM41pXsQFSwOo20jkTSRN3fto=";
-+    sha256 = "sha256-+zCv+Q++HSrVYQfW6fX4pKOq82NbvYiSDXW1aLt3Z4U=";
+     url = "mirror://gnome/sources/gnome-desktop/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-88qik6Xob2zK0Y+BcnPbHGcGHmgNedg5qop1KOW7JtY=";
++    sha256 = "sha256-JDOrYG0kTDUk3luBIJTbimcPsR7Z/3GAwtAhrh/J/AU=";
    };
  
    patches = [
-@@ -79,13 +78,6 @@ stdenv.mkDerivation rec {
-       inherit glibc libgnomekbd tzdata;
-       inherit cups networkmanagerapplet;
-     })
--
--    # Fix Online Accounts configuration on X11
--    # https://gitlab.gnome.org/GNOME/gnome-control-center/-/merge_requests/1272
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-control-center/-/commit/7fe322b9cedae313cd9af6f403eab9bfc6027674.patch";
--      sha256 = "cv1abqv0Kbfkfu7mZzEaZKXPE85yVBcQbjNHW+8ODFE=";
--    })
-   ];
- 
-   nativeBuildInputs = [
