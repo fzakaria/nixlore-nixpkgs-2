@@ -1,46 +1,40 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pylint: 2.13.5 -> 2.13.8
-Date: Wed, 04 May 2022 12:20:06 +0000
-Message-ID: <171523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] astroid: 2.11.2 -> 2.11.4
+Date: Wed, 04 May 2022 12:20:07 +0000
+Message-ID: <171523.patch.c85705dc301c@nixpkgs.nixlore.dev>
+In-Reply-To: <171523@nixpkgs.nixlore.dev>
+References: <171523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171523/commits/c85705dc301cd32f3e69a85ed05712577556e6be
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update pylint from 2.13.5 to 2.13.8
-Update astroid from 2.11.2 to 2.11.4 (tested compatibility with pylint)
-Add top-level package reference for pylint
-Add longDescription with included commands (pyreverse, epylint and symilar)
-Disable failing tests on x86_64-darwin. Enable formerly non-working tests.
-Add myself as maintainer (totoroot)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171523
-base-commit: 0f538d6a5ece5c8983dc045ce1c69fefdaa94f30
+ pkgs/development/python-modules/astroid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
+index 539787403c6e..b34f230cbf15 100644
+--- a/pkgs/development/python-modules/astroid/default.nix
++++ b/pkgs/development/python-modules/astroid/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "astroid";
+-  version = "2.11.2"; # Check whether the version is compatible with pylint
++  version = "2.11.4"; # Check whether the version is compatible with pylint
+ 
+   disabled = pythonOlder "3.6.2";
+ 
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "PyCQA";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-adnvJCchsMWQxsIlenndUb6Mw1MgCNAanZcTmssmsEc=";
++    sha256 = "sha256-NJ8TzxK+PjMRScwptl2zwvcTSdmd2OX3LQLP3JUFjNQ=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
