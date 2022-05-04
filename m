@@ -1,26 +1,42 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [21.11] llvmPackages_14: 14.0.0rc1 -> 14.0.1
-Date: Wed, 04 May 2022 20:33:52 +0000
-Message-ID: <171556.c1117887268@nixpkgs.nixlore.dev>
-In-Reply-To: <171556@nixpkgs.nixlore.dev>
-References: <171556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-21.11] python3.pkgs.hatchling: init
+Date: Wed, 04 May 2022 20:34:18 +0000
+Message-ID: <171576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171556#issuecomment-1117887268
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171576
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @primeos that is fine, but it is not just one commit, but this list:
+###### Description of changes
+Another attempt at https://github.com/NixOS/nixpkgs/pull/171541.
 
-Yes, that's fine ;)
+###### Things done
 
-> Can you provide some guidance how to proceed with these?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I usually do one of two things (after examining the commit):
-a) I don't cherry-pick the commit (because it's optional, requires other commits with major changes, etc.)
-b) I only cherry-pick the relevant changes (i.e., pkgs/development/compilers/llvm/14 in this case; requires a bit of Git fu) and make it clear in the commit message (e.g., by changing `openmp: new fix-find-tools patch` to `llvmPackages_14.openmp: new fix-find-tools patch`)
-Edit: Oh, and if the commit requires changes to other files that could be considered breaking or require `staging`, I usually leave them out (unless they provide important fixes vs. new features, etc.).
+cc @NorfairKing
 
-In this case I didn't cherry-pick any of those commits since NixOS 22.05 is imminent and I only care about Chromium but it's of course fine to backport those commits.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171576
+base-commit: a9aa0fe64c25af0db5ce69e128c57e1ac6098eaa
