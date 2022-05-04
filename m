@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.superqt: 0.3.1 -> 0.3.2
-Date: Wed, 04 May 2022 02:07:24 +0000
-Message-ID: <171478.patch.cac4b37053e5@nixpkgs.nixlore.dev>
-In-Reply-To: <171478@nixpkgs.nixlore.dev>
-References: <171478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qgroundcontrol: fix build
+Date: Wed, 04 May 2022 02:10:37 +0000
+Message-ID: <171479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171478/commits/cac4b37053e50befe2b741e4142c75a90bac6189
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171479
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/superqt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes build problems on x86_64 caused by a bug in their vendored version of
+gst-plugins-good. Unfortunately I can't `fetchpatch` the fix because it just
+changes a submodule pointer. The patch I added was generated from the fix at
+https://github.com/mavlink/qgroundcontrol/issues/10140 .
 
-diff --git a/pkgs/development/python-modules/superqt/default.nix b/pkgs/development/python-modules/superqt/default.nix
-index af600f623423..1386706a3317 100644
---- a/pkgs/development/python-modules/superqt/default.nix
-+++ b/pkgs/development/python-modules/superqt/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "superqt";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "napari";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-DPjJxOgybNvZ3YvYHr48fmx59Puck61Dzm2G4M9qKo4=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-P1uKQaYgXVTE7DK5w4Ct4aJyfdQ6jUPfaTOcYkpo9pc=";
-   };
-   format = "pyproject";
-   nativeBuildInputs = [ setuptools-scm ];
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171479
+base-commit: ccb9c0e53779ec8995d22b26cbc792ad13f8d503
