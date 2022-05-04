@@ -1,29 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.mkDerivation: use lib.{fix,extends} instead of //
-Date: Wed, 04 May 2022 16:18:15 +0000
-Message-ID: <171543.rc865027327@nixpkgs.nixlore.dev>
-In-Reply-To: <171543.patch.4d32075a0e08@nixpkgs.nixlore.dev>
-References: <171543@nixpkgs.nixlore.dev> <171543.patch.4d32075a0e08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-05-04
+Date: Wed, 04 May 2022 16:18:21 +0000
+Message-ID: <171497.c1117548285@nixpkgs.nixlore.dev>
+In-Reply-To: <171497@nixpkgs.nixlore.dev>
+References: <171497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171543#discussion_r865027327
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497#issuecomment-1117548285
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -53,10 +53,10 @@ lib.makeScope pkgs.newScope (self: with self; {
-> [...]
->    };
->  
-> -  # Wrap mkDerivation to prepend pname with "php-" to make names consistent
-> +  # Prepend name with "php-" to make names consistent
->    # with how buildPecl does it and make the file easier to overview.
-> -  mkDerivation = { pname, ... }@args: pkgs.stdenv.mkDerivation (args // {
-> -    pname = "php-${pname}";
-> +  mkDerivation = attrs: (pkgs.stdenv.mkDerivation attrs).overrideAttrs(finalAttrs: _: {
+> @bobrik initially introduced it, maybe they know how to update it?
 
-```suggestion
-  mkDerivation = attrs: (pkgs.stdenv.mkDerivation attrs).overrideAttrs (finalAttrs: _previousAttrs: {
-```
+Previously I waited for @fxcoudert to update his fork and created a patch from the tags diff there. Looks like there's no update for 11.3 thought. Homebrew puts 11.2 as 11.3:
+
+* https://github.com/Homebrew/homebrew-core/commit/5849ebff85a5684a4f67459cd2ab771aa3663143
