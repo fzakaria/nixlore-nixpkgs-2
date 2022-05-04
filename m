@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: okteta, yakuake and pygtk leak dev packages in runtime
-Date: Wed, 04 May 2022 07:05:24 +0000
-Message-ID: <170486.c1116990944@nixpkgs.nixlore.dev>
-In-Reply-To: <170486@nixpkgs.nixlore.dev>
-References: <170486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: Generate per-plugin config in different languages
+Date: Wed, 04 May 2022 07:42:46 +0000
+Message-ID: <170533.c1117016775@nixpkgs.nixlore.dev>
+In-Reply-To: <170533@nixpkgs.nixlore.dev>
+References: <170533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170486#issuecomment-1116990944
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170533#issuecomment-1117016775
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's good to know. It's possible then that these expressions have never been updated. The way Qt is supported has changed several times. I can't tell like this how it's working currently.
+I will update this after the branch off for 22.05
