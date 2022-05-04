@@ -1,104 +1,29 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haruna: 0.7.3 -> 0.8.0
-Date: Wed, 04 May 2022 13:02:12 +0000
-Message-ID: <171527.patch.00e2f8e63c10@nixpkgs.nixlore.dev>
-In-Reply-To: <171527@nixpkgs.nixlore.dev>
-References: <171527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamermm: 1.10.0 -> unstable-2022-05-03
+Date: Wed, 04 May 2022 13:03:10 +0000
+Message-ID: <171274.rc864802335@nixpkgs.nixlore.dev>
+In-Reply-To: <171274.patch.c9cb28e97cfe@nixpkgs.nixlore.dev>
+References: <171274@nixpkgs.nixlore.dev> <171274.patch.c9cb28e97cfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171527/commits/00e2f8e63c101b1089611b41eb0b50e52cc39d52
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171274#discussion_r864802335
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/haruna/default.nix | 25 +++++++++++-----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/development/libraries/gstreamer/gstreamermm/default.nix b/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
+> @@ -1,26 +1,63 @@
+> [...]
+> -    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+> -    sha256 = "0q4dx9sncqbwgpzma0zvj6zssc279yl80pn8irb95qypyyggwn5y";
+> +  src = fetchFromGitLab {
+> +    # https://gitlab.gnome.org/GNOME/gstreamermm
+> +    domain = "gitlab.gnome.org";
+> +    owner = "GNOME";
+> +    repo = "gstreamermm";
+> +    # https://gitlab.gnome.org/GNOME/gstreamermm/-/merge_requests/5
 
-diff --git a/pkgs/applications/video/haruna/default.nix b/pkgs/applications/video/haruna/default.nix
-index 5d204e8297a5..ad01eab08a46 100644
---- a/pkgs/applications/video/haruna/default.nix
-+++ b/pkgs/applications/video/haruna/default.nix
-@@ -6,69 +6,68 @@
- , cmake
- , extra-cmake-modules
- , ffmpeg-full
--, kcodecs
- , kconfig
- , kcoreaddons
- , kfilemetadata
- , ki18n
- , kiconthemes
- , kio
--, kio-extras
- , kirigami2
- , kxmlgui
-+, kdoctools
- , mpv
- , pkg-config
-+, wrapQtAppsHook
- , qqc2-desktop-style
- , qtbase
- , qtquickcontrols2
--, qtwayland
--, youtube-dl
-+, yt-dlp
- }:
- 
- mkDerivation rec {
-   pname = "haruna";
--  version = "0.7.3";
-+  version = "0.8.0";
- 
-   src = fetchFromGitLab {
-     owner = "multimedia";
-     repo = "haruna";
-     rev = "v${version}";
--    sha256 = "sha256-pFrmTaRvsqxJw34VULzfjx2k56kJgkB96nJtai2D1wY=";
-+    sha256 = "sha256-Lom9iQUKH3lQHrVK4dJzo+FG79xSCg0b4gY/KAevL6I=";
-     domain = "invent.kde.org";
-   };
- 
-   buildInputs = [
-     breeze-icons
-     breeze-qt5
-+    qqc2-desktop-style
-+    yt-dlp
-+
-     ffmpeg-full
--    kcodecs
-     kconfig
-     kcoreaddons
-     kfilemetadata
-     ki18n
-     kiconthemes
-     kio
--    kio-extras
-     kirigami2
-     kxmlgui
-+    kdoctools
-     mpv
--    qqc2-desktop-style
-     qtbase
-     qtquickcontrols2
--    qtwayland
--    youtube-dl
-   ];
- 
-   nativeBuildInputs = [
-     cmake
-     extra-cmake-modules
-     pkg-config
-+    wrapQtAppsHook
-   ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/g-fb/haruna";
-+    homepage = "https://invent.kde.org/multimedia/haruna";
-     description = "Open source video player built with Qt/QML and libmpv";
--    license = with licenses; [ bsd3 cc-by-40 gpl3Plus wtfpl ];
-+    license = with licenses; [ bsd3 cc-by-40 cc-by-sa-40 cc0 gpl2Plus gpl3Plus wtfpl ];
-     maintainers = with maintainers; [ jojosch ];
-   };
- }
+I think I'd much prefer if this was applied via a patches = [ ... ];
+
+Currently this gives the impression (at least to me) that this is just backporting some already accepted upstream patch. But in fact, this seems to still be waiting for review and merge into the upstream repo.
