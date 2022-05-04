@@ -1,39 +1,66 @@
 From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pappl: 1.1.0 -> unstable-2022-05-04
-Date: Wed, 04 May 2022 10:13:33 +0000
-Message-ID: <171515.patch.d6e6a3b7c5f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pappl: set PAPPL_SOCKDIR for NixOS compatibility
+Date: Wed, 04 May 2022 10:13:34 +0000
+Message-ID: <171515.patch.86838183abfd@nixpkgs.nixlore.dev>
 In-Reply-To: <171515@nixpkgs.nixlore.dev>
 References: <171515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171515/commits/d6e6a3b7c5f0f0a86b940c6b335c86110b9e95cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171515/commits/86838183abfd78269419ad120f57fbdb73bb790c
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/printing/pappl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ ...in-Configure-PAPPL_SOCKDIR-for-NixOS.patch | 25 +++++++++++++++++++
+ pkgs/applications/printing/pappl/default.nix  |  4 +++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/printing/pappl/0001-config.h.in-Configure-PAPPL_SOCKDIR-for-NixOS.patch
 
+diff --git a/pkgs/applications/printing/pappl/0001-config.h.in-Configure-PAPPL_SOCKDIR-for-NixOS.patch b/pkgs/applications/printing/pappl/0001-config.h.in-Configure-PAPPL_SOCKDIR-for-NixOS.patch
+new file mode 100644
+index 000000000000..d8794e6a4a74
+--- /dev/null
++++ b/pkgs/applications/printing/pappl/0001-config.h.in-Configure-PAPPL_SOCKDIR-for-NixOS.patch
+@@ -0,0 +1,25 @@
++From d36ff8efa2bcc14580c6c98d654dfe578ff8651f Mon Sep 17 00:00:00 2001
++From: ckie <git-525ff67@ckie.dev>
++Date: Wed, 4 May 2022 11:21:09 +0300
++Subject: [PATCH] config.h.in: Configure PAPPL_SOCKDIR for NixOS
++
++---
++ config.h.in | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/config.h.in b/config.h.in
++index 828aaf5..7ff4a24 100644
++--- a/config.h.in
+++++ b/config.h.in
++@@ -18,7 +18,7 @@
++ 
++ 
++ // Location of PAPPL domain socket (when run as root)
++-#define PAPPL_SOCKDIR		"/usr/local/var/run"
+++#define PAPPL_SOCKDIR		"/run"
++ 
++ 
++ // Location of CUPS config files
++-- 
++2.35.1
++
 diff --git a/pkgs/applications/printing/pappl/default.nix b/pkgs/applications/printing/pappl/default.nix
-index 5df1d93f9c82..be109ef1a6ef 100644
+index be109ef1a6ef..ea1f28dd4a00 100644
 --- a/pkgs/applications/printing/pappl/default.nix
 +++ b/pkgs/applications/printing/pappl/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pappl";
--  version = "1.1.0";
-+  version = "unstable-2022-05-04";
- 
-   src = fetchFromGitHub {
-     owner = "michaelrsweet";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-FsmR0fFb9bU9G3oUyJU1eDLcoZ6OQ2//TINlPrW6lU0=";
-+    rev = "b09e21d62aabcb7344dc018fd9c340e76bc345c9";
-+    sha256 = "sha256-m9tGD1SN15dxBiqYcEWFC+YfZXGsflrKaIhdeznt3r8=";
+@@ -21,6 +21,10 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-m9tGD1SN15dxBiqYcEWFC+YfZXGsflrKaIhdeznt3r8=";
    };
  
++  patches = [
++    ./0001-config.h.in-Configure-PAPPL_SOCKDIR-for-NixOS.patch
++  ];
++
    outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [
