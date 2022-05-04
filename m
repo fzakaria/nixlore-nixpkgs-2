@@ -1,33 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodejs-18_x: fix completion generation
-Date: Wed, 04 May 2022 23:36:10 +0000
-Message-ID: <171593.patch.c0bb20e08e42@nixpkgs.nixlore.dev>
-In-Reply-To: <171593@nixpkgs.nixlore.dev>
-References: <171593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-modules: simplify overriding
+Date: Wed, 04 May 2022 23:41:34 +0000
+Message-ID: <171586.c1118029508@nixpkgs.nixlore.dev>
+In-Reply-To: <171586@nixpkgs.nixlore.dev>
+References: <171586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171593/commits/c0bb20e08e426f585b45cafc51b0ba73109a8434
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171586#issuecomment-1118029508
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since Node.js 18.0.0 the completion generation requires the environment
-variable HOME to be set.
----
- pkgs/development/web/nodejs/nodejs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Maybe I'm just too tired and I'm not seeing it but neither are used in `go-modules` derivation so I'm not really following.
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 53d24a81aec1..ab9a8b95d1a0 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -136,7 +136,7 @@ let
- 
-       ${optionalString (enableNpm && stdenv.hostPlatform == stdenv.buildPlatform) ''
-         mkdir -p $out/share/bash-completion/completions/
--        $out/bin/npm completion > $out/share/bash-completion/completions/npm || :
-+        HOME=$TMPDIR $out/bin/npm completion > $out/share/bash-completion/completions/npm
-         for dir in "$out/lib/node_modules/npm/man/"*; do
-           mkdir -p $out/share/man/$(basename "$dir")
-           for page in "$dir"/*; do
+While I realise some people want a way of being able to override this TBH I don't think is a good idea. Rather than introducing more complexity to address the non-default use case maybe we should try to find another approach that would hopefully be simpler even if it is a rewrite of `buildGoModule` (which I've been thinking about doing anyway).
