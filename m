@@ -1,43 +1,81 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.easy-format:_1.2.0_=E2=86=92_1.3.2?=
-Date: Wed, 04 May 2022 15:18:58 +0000
-Message-ID: <171544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.biniou: remove legacy version 1.0.9 for OCaml < 4.02
+Date: Wed, 04 May 2022 15:18:59 +0000
+Message-ID: <171544.patch.a0d549fad7a1@nixpkgs.nixlore.dev>
+In-Reply-To: <171544@nixpkgs.nixlore.dev>
+References: <171544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171544/commits/a0d549fad7a1be0c678bfd15ac27471cb5260aa9
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Change build-system to `dune`: https://github.com/ocaml-community/easy-format/blob/1.3.2/CHANGES.md#132-2019-08-02
-
-Note that 1.3.3 is out, but can wait for a later PR.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171544
-base-commit: 8051ce4529b4765a4b338500f0ba2a30af7e5617
+ pkgs/development/ocaml-modules/biniou/1.0.nix | 39 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  5 +--
+ 2 files changed, 1 insertion(+), 43 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/biniou/1.0.nix
+
+diff --git a/pkgs/development/ocaml-modules/biniou/1.0.nix b/pkgs/development/ocaml-modules/biniou/1.0.nix
+deleted file mode 100644
+index ec81e5b8db91..000000000000
+--- a/pkgs/development/ocaml-modules/biniou/1.0.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{lib, stdenv, fetchurl, ocaml, findlib, easy-format}:
+-let
+-  pname = "biniou";
+-  version = "1.0.9";
+-  webpage = "http://mjambon.com/${pname}.html";
+-in
+-
+-assert lib.versionAtLeast (lib.getVersion ocaml) "3.11";
+-
+-stdenv.mkDerivation rec {
+-
+-  name = "${pname}-${version}";
+-
+-  src = fetchurl {
+-    url = "http://mjambon.com/releases/${pname}/${name}.tar.gz";
+-    sha256 = "14j3hrhbjqxbizr1pr8fcig9dmfzhbjjwzwyc99fcsdic67w8izb";
+-  };
+-
+-  nativeBuildInputs = [ ocaml findlib ];
+-  buildInputs = [ easy-format ];
+-
+-  strictDeps = true;
+-
+-  createFindlibDestdir = true;
+-
+-  makeFlags = [ "PREFIX=$(out)" ];
+-
+-  preBuild = ''
+-    mkdir -p $out/bin
+-  '';
+-
+-  meta = with lib; {
+-    description = "A binary data format designed for speed, safety, ease of use and backward compatibility as protocols evolve";
+-    homepage = webpage;
+-    license = licenses.bsd3;
+-    maintainers = [ maintainers.vbgl ];
+-    platforms = ocaml.meta.platforms or [];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 9d7bce728c55..4bb51cf75bda 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -139,10 +139,7 @@ let
+ 
+     benchmark = callPackage ../development/ocaml-modules/benchmark { };
+ 
+-    biniou =
+-      if lib.versionOlder "4.02" ocaml.version
+-      then callPackage ../development/ocaml-modules/biniou { }
+-      else callPackage ../development/ocaml-modules/biniou/1.0.nix { };
++    biniou = callPackage ../development/ocaml-modules/biniou { };
+ 
+     bisect_ppx = callPackage ../development/ocaml-modules/bisect_ppx { };
+ 
