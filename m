@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ansible-doctor: 1.2.1 -> 1.2.4
-Date: Tue, 03 May 2022 21:58:14 +0000
-Message-ID: <167418.closed.1651615094@nixpkgs.nixlore.dev>
-In-Reply-To: <167418@nixpkgs.nixlore.dev>
-References: <167418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pylint: add top-level package
+Date: Wed, 04 May 2022 12:22:17 +0000
+Message-ID: <167508.c1117248670@nixpkgs.nixlore.dev>
+In-Reply-To: <167508@nixpkgs.nixlore.dev>
+References: <167508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167418
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167508#issuecomment-1117248670
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing this in favour of PR #171523
