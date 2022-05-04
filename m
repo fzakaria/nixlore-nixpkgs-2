@@ -1,45 +1,54 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] imlib2: add svg and heif support
-Date: Wed, 04 May 2022 06:40:27 +0000
-Message-ID: <171497.patch.078379eb336c@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] sane-backends: fix build on Darwin
+Date: Wed, 04 May 2022 06:40:28 +0000
+Message-ID: <171497.patch.f6999e0cc5d3@nixpkgs.nixlore.dev>
 In-Reply-To: <171497@nixpkgs.nixlore.dev>
 References: <171497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497/commits/078379eb336c73ebe87323732b53ea06e8e700cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497/commits/f6999e0cc5d3b5b970bfa2fdc52e9c9fbcde2091
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/imlib2/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/sane/backends/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/imlib2/default.nix b/pkgs/development/libraries/imlib2/default.nix
-index 43f3c71d394e..a882a6608335 100644
---- a/pkgs/development/libraries/imlib2/default.nix
-+++ b/pkgs/development/libraries/imlib2/default.nix
-@@ -2,7 +2,7 @@
- # Image file formats
- , libjpeg, libtiff, giflib, libpng, libwebp
- # imlib2 can load images from ID3 tags.
--, libid3tag
-+, libid3tag, librsvg, libheif
- , freetype , bzip2, pkg-config
- , x11Support ? true, xlibsWrapper ? null
- }:
-@@ -21,8 +21,11 @@ stdenv.mkDerivation rec {
- 
+diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
+index 93a7d75ce45a..d3c5b1c0b75f 100644
+--- a/pkgs/applications/graphics/sane/backends/default.nix
++++ b/pkgs/applications/graphics/sane/backends/default.nix
+@@ -40,18 +40,19 @@ stdenv.mkDerivation {
    buildInputs = [
-     libjpeg libtiff giflib libpng libwebp
--    bzip2 freetype libid3tag
--  ] ++ optional x11Support xlibsWrapper;
-+    bzip2 freetype libid3tag libheif
-+  ] ++ optional x11Support xlibsWrapper
-+  # Compilation error on Darwin with librsvg. For more information see:
-+  # https://github.com/NixOS/nixpkgs/pull/166452#issuecomment-1090725613
-+  ++ optional (!stdenv.isDarwin) librsvg;
+     avahi
+     libgphoto2
+-    libieee1284
+     libjpeg
+     libpng
+     libtiff
+     libusb1
+-    libv4l
+-    net-snmp
+     curl
+-    systemd
+     libxml2
+     poppler
+     gawk
++  ] ++ lib.optionals stdenv.isLinux [
++    libieee1284
++    libv4l
++    net-snmp
++    systemd
+   ];
  
-   nativeBuildInputs = [ pkg-config ];
- 
+   enableParallelBuilding = true;
+@@ -113,6 +114,6 @@ stdenv.mkDerivation {
+     '';
+     homepage = "http://www.sane-project.org/";
+     license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
