@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdepend: init at 2.10.3
-Date: Wed, 04 May 2022 20:19:05 +0000
-Message-ID: <170614.rc865317048@nixpkgs.nixlore.dev>
-In-Reply-To: <170614.rc865205097@nixpkgs.nixlore.dev>
-References: <170614@nixpkgs.nixlore.dev> <170614.rc865205097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.PyChromecast: 11.0.0 -> 12.0.0
+Date: Wed, 04 May 2022 20:34:14 +0000
+Message-ID: <170592.c1117887694@nixpkgs.nixlore.dev>
+In-Reply-To: <170592@nixpkgs.nixlore.dev>
+References: <170592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170614#discussion_r865317048
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170592#issuecomment-1117887694
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/pdepend/default.nix b/pkgs/development/php-packages/pdepend/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    longDescription = "
-> +      PHP Depend is an adaptation of the established Java
-> +      development tool JDepend. This tool shows you the quality
-> +      of your design in terms of extensibility, reusability and
-> +      maintainability.
-> +    ";
-> +    maintainers = teams.php.members;
-> +    platforms = platforms.all;
-
-IMHO, I never saw anything like this in any PHP packages so far.
+I have cherry-picked this change into my staging tree, thank you!
