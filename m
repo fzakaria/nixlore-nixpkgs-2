@@ -1,22 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix / update pulseview and libsigrok
-Date: Wed, 04 May 2022 13:58:23 +0000
-Message-ID: <171380.rc864861352@nixpkgs.nixlore.dev>
-In-Reply-To: <171380.rc863744901@nixpkgs.nixlore.dev>
-References: <171380@nixpkgs.nixlore.dev> <171380.rc863744901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [21.11] nss_latest: init at 3.78; firefox{,-bin}: 99.0.1 -> 100.0; firefox-esr: 91.8.0esr -> 91.9.0esr
+Date: Wed, 04 May 2022 13:58:48 +0000
+Message-ID: <171423.c1117348208@nixpkgs.nixlore.dev>
+In-Reply-To: <171423@nixpkgs.nixlore.dev>
+References: <171423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171380#discussion_r864861352
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171423#issuecomment-1117348208
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-> @@ -235,6 +235,8 @@ let
->          };
->        } ../hooks/qmake-hook.sh;
->  
-> +      inherit stdenv;
-
-Right, I should've figured that out. The change sounds sane, although there may be complications in individual cases. Definitely needs to be retargeted to `staging`.
+I confirm that now everything builds again (x86_64-linux).
