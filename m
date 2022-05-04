@@ -1,121 +1,73 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.pygments: adopt, enable tests
-Date: Wed, 04 May 2022 20:04:24 +0000
-Message-ID: <171573.patch.90157969cf10@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.wcag-contrast-ratio: init at 0.9
+Date: Wed, 04 May 2022 20:04:25 +0000
+Message-ID: <171573.patch.bad010fae807@nixpkgs.nixlore.dev>
 In-Reply-To: <171573@nixpkgs.nixlore.dev>
 References: <171573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171573/commits/90157969cf10699f9a65077fb709b8935b2612f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171573/commits/bad010fae807f2dbf104c1cdd1c98c1d0e6b7a2d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/Pygments/default.nix       | 28 -----------
- .../python-modules/pygments/default.nix       | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +-
- 3 files changed, 47 insertions(+), 29 deletions(-)
- delete mode 100644 pkgs/development/python-modules/Pygments/default.nix
- create mode 100644 pkgs/development/python-modules/pygments/default.nix
+ .../wcag-contrast-ratio/default.nix           | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wcag-contrast-ratio/default.nix
 
-diff --git a/pkgs/development/python-modules/Pygments/default.nix b/pkgs/development/python-modules/Pygments/default.nix
-deleted file mode 100644
-index af125e1f40ef..000000000000
---- a/pkgs/development/python-modules/Pygments/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, docutils
--}:
--
--buildPythonPackage rec {
--  pname = "Pygments";
--  version = "2.11.2";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "4e426f72023d88d03b2fa258de560726ce890ff3b630f88c21cbb8b2503b8c6a";
--  };
--
--  propagatedBuildInputs = [ docutils ];
--
--  # Circular dependency with sphinx
--  doCheck = false;
--  pythonImportsCheck = [ "pygments" ];
--
--  meta = {
--    homepage = "https://pygments.org/";
--    description = "A generic syntax highlighter";
--    license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ ];
--  };
--}
-diff --git a/pkgs/development/python-modules/pygments/default.nix b/pkgs/development/python-modules/pygments/default.nix
+diff --git a/pkgs/development/python-modules/wcag-contrast-ratio/default.nix b/pkgs/development/python-modules/wcag-contrast-ratio/default.nix
 new file mode 100644
-index 000000000000..6ab6cec42959
+index 000000000000..c7b7e9bc9e82
 --- /dev/null
-+++ b/pkgs/development/python-modules/pygments/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/wcag-contrast-ratio/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, docutils
-+, lxml
++, hypothesis
 +, pytestCheckHook
-+, wcag-contrast-ratio
 +}:
 +
-+let pygments = buildPythonPackage
-+  rec {
-+    pname = "pygments";
-+    version = "2.11.2";
++buildPythonPackage rec {
++  pname = "wcag-contrast-ratio";
++  version = "0.9";
 +
-+    src = fetchPypi {
-+      pname = "Pygments";
-+      inherit version;
-+      sha256 = "4e426f72023d88d03b2fa258de560726ce890ff3b630f88c21cbb8b2503b8c6a";
-+    };
-+
-+    propagatedBuildInputs = [
-+      docutils
-+    ];
-+
-+    # circular dependencies if enabled by default
-+    doCheck = false;
-+    checkInputs = [
-+      lxml
-+      pytestCheckHook
-+      wcag-contrast-ratio
-+    ];
-+
-+    pythonImportsCheck = [ "pygments" ];
-+
-+    passthru.tests = {
-+      check = pygments.overridePythonAttrs (_: { doCheck = true; });
-+    };
-+
-+    meta = with lib; {
-+      homepage = "https://pygments.org/";
-+      description = "A generic syntax highlighter";
-+      license = licenses.bsd2;
-+      maintainers = with maintainers; [ SuperSandro2000 ];
-+    };
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-aRkrjlwKfQ3F/xGH7rPjmBQWM6S95RxpyH9Y/oftNhw=";
 +  };
-+in pygments
++
++  checkInputs = [
++    hypothesis
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [
++    "test.py"
++  ];
++
++  pythonImportsCheck = [ "wcag_contrast_ratio" ];
++
++  meta = with lib; {
++    description = "Library for computing contrast ratios, as required by WCAG 2.0";
++    homepage = "https://github.com/gsnedders/wcag-contrast-ratio";
++    license = licenses.mit;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dbdaba232b4b..7326e68e62de 100644
+index 7326e68e62de..23dfa239aa04 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7192,7 +7192,7 @@ in {
+@@ -10838,6 +10838,8 @@ in {
  
-   pygments-better-html = callPackage ../development/python-modules/pygments-better-html { };
+   wazeroutecalculator = callPackage ../development/python-modules/wazeroutecalculator { };
  
--  pygments = callPackage ../development/python-modules/Pygments { };
-+  pygments = callPackage ../development/python-modules/pygments { };
++  wcag-contrast-ratio = callPackage ../development/python-modules/wcag-contrast-ratio { };
++
+   wcmatch = callPackage ../development/python-modules/wcmatch { };
  
-   pygments-markdown-lexer = callPackage ../development/python-modules/pygments-markdown-lexer { };
- 
+   wcwidth = callPackage ../development/python-modules/wcwidth { };
