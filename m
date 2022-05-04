@@ -1,44 +1,22 @@
-From: "zaphar" <zaphar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fix sile for darwin platforms now that there is a makeBinaryWrapper solution
-Date: Wed, 04 May 2022 22:20:01 +0000
-Message-ID: <171473.c1117987363@nixpkgs.nixlore.dev>
-In-Reply-To: <171473@nixpkgs.nixlore.dev>
-References: <171473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamermm: 1.10.0 -> unstable-2022-05-03
+Date: Wed, 04 May 2022 22:39:04 +0000
+Message-ID: <171274.c1117999037@nixpkgs.nixlore.dev>
+In-Reply-To: <171274@nixpkgs.nixlore.dev>
+References: <171274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171473#issuecomment-1117987363
-X-GitHub-Login: zaphar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171274#issuecomment-1117999037
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have naively tried an override in a nix flake and a local copy of the sile package as an attempt to fix this:
+Looking at the [history](https://gitlab.gnome.org/GNOME/gstreamermm/-/commits/master), we would only need four `fetchpatch` invocation:
 
-```nix
-{
-  inputs = {
-    nixpkgs.url = "nixpkgs";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
+- https://gitlab.gnome.org/GNOME/gstreamermm/-/commit/37116547fb5f9066978e39b4cf9f79f2154ad425.patch
+- https://gitlab.gnome.org/GNOME/gstreamermm/-/commit/20090e4db48fa30e193be2637e881add4cb6d3d4.patch
+- https://gitlab.gnome.org/GNOME/gstreamermm/-/commit/3f5fe44d45f4c2cefd0731bbd874a9bc9ae2dc5c.patch
+- https://gitlab.gnome.org/GNOME/gstreamermm/-/commit/4d1efb14d2e99b7525f222a561bb1eb9f4576026.patch
 
-  outputs = {self, nixpkgs, flake-utils}:
-  flake-utils.lib.eachDefaultSystem (system:
-  let
-    pkgs = import nixpkgs { inherit system; };
-    sile = with pkgs; (callPackage ./package.nix { makeWrapper = pkgs.makeBinaryWrapper; });
-  in {
-      defaultPackage = sile;
-  });
-}
-```
-
-and I still get this kind of error:
-
-```
-/nix/store/ysiz8w1ga4mb3psw2hiphyvjswyaa7bm-sile-0.12.5/bin/sile: line 2: SYSTEM_SILE_PATH: command not found
-/nix/store/ysiz8w1ga4mb3psw2hiphyvjswyaa7bm-sile-0.12.5/bin/sile: line 3: SHARED_LIB_EXT: command not found
-/nix/store/ysiz8w1ga4mb3psw2hiphyvjswyaa7bm-sile-0.12.5/bin/sile: line 5: syntax error near unexpected token `('
-/nix/store/ysiz8w1ga4mb3psw2hiphyvjswyaa7bm-sile-0.12.5/bin/sile: line 5: `local executable = debug.getinfo(1, "S").short_src'
-```
-
-Which indicates that it isn't using the binary wrapper? I'm not sure if I'm doing something wrong or if it's less simple than just passing in the binary wrapper instead of the regular wrapper.
+**Edit:** actually, except for the build fix, they all require re-generating the bindings anyway.
