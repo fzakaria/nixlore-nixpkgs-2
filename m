@@ -1,15 +1,20 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Heroic Games Launcher Cannot see other installed protons, nor use proton
-Date: Wed, 04 May 2022 13:09:18 +0000
-Message-ID: <171077.c1117293765@nixpkgs.nixlore.dev>
-In-Reply-To: <171077@nixpkgs.nixlore.dev>
-References: <171077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyinfra: 2.0.1 -> 2.1
+Date: Wed, 04 May 2022 13:14:13 +0000
+Message-ID: <171530.c1117299423@nixpkgs.nixlore.dev>
+In-Reply-To: <171530@nixpkgs.nixlore.dev>
+References: <171530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171077#issuecomment-1117293765
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171530#issuecomment-1117299423
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then this might be something to consider with legendary developers, or at least there isn't much we can do at packaging level (unless someone can provide a clue of what is missing).
+Result of `nixpkgs-review pr 171530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- pyinfra (python39Packages.pyinfra)
+- python310Packages.pyinfra
