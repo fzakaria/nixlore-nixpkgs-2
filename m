@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.snowflake-connector-python: 2.7.6 -> 2.7.7
-Date: Wed, 04 May 2022 22:03:27 +0000
-Message-ID: <170740.merged.1651701807@nixpkgs.nixlore.dev>
-In-Reply-To: <170740@nixpkgs.nixlore.dev>
-References: <170740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protonvpn-cli: 2.2.6 -> 3.11.1, protonvpn-cli_2: init at 2.2.11
+Date: Wed, 04 May 2022 22:04:58 +0000
+Message-ID: <170726.rc865422962@nixpkgs.nixlore.dev>
+In-Reply-To: <170726.patch.0ffb521ac872@nixpkgs.nixlore.dev>
+References: <170726@nixpkgs.nixlore.dev> <170726.patch.0ffb521ac872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170740
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170726#discussion_r865422962
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 691b73c588f54f07542391e5965cc583601a6d0e.
+> diff --git a/pkgs/applications/networking/protonvpn-cli/default.nix b/pkgs/applications/networking/protonvpn-cli/default.nix
+> @@ -1,29 +1,30 @@
+> [...]
+> -      dialog
+> -      openvpn
+> -      iptables
+> -    ];
+> +  propagatedBuildInputs = [
+> +    protonvpn-nm-lib
+> +    pythondialog
+> +  ] ++ [
+
+```suggestion
+```
