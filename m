@@ -1,39 +1,59 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sage: 9.5 -> 9.6
-Date: Wed, 04 May 2022 09:05:47 +0000
-Message-ID: <171511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lrcalc: 1.2 -> 2.1
+Date: Wed, 04 May 2022 09:05:48 +0000
+Message-ID: <171511.patch.09ab2aba13e2@nixpkgs.nixlore.dev>
+In-Reply-To: <171511@nixpkgs.nixlore.dev>
+References: <171511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171511/commits/09ab2aba13e275eefb4cbb237c54847070006297
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171511
-base-commit: 2ca6036b62c4fd132fcc67e8b53aaa3638ef7327
+ pkgs/applications/science/math/lrcalc/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/science/math/lrcalc/default.nix b/pkgs/applications/science/math/lrcalc/default.nix
+index 96eb77964516..90ee50c68280 100644
+--- a/pkgs/applications/science/math/lrcalc/default.nix
++++ b/pkgs/applications/science/math/lrcalc/default.nix
+@@ -1,18 +1,17 @@
+ { lib, stdenv
+ , fetchFromBitbucket
+-, fetchpatch
+ , autoreconfHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.2";
++  version = "2.1";
+   pname = "lrcalc";
+ 
+   src = fetchFromBitbucket {
+     owner = "asbuch";
+     repo = "lrcalc";
+     rev = "lrcalc-${version}";
+-    sha256 = "1c12d04jdyxkkav4ak8d1aqrv594gzihwhpxvc6p9js0ry1fahss";
++    sha256 = "0s3amf3z75hnrjyszdndrvk4wp5p630dcgyj341i6l57h43d1p4k";
+   };
+ 
+   doCheck = true;
+@@ -21,15 +20,6 @@ stdenv.mkDerivation rec {
+     autoreconfHook
+   ];
+ 
+-  patches = [
+-    # Fix include syntax:
+-    # For private includes, use `#include "..."` instead of `#include <...>`
+-    (fetchpatch {
+-      url = "https://bitbucket.org/asbuch/lrcalc/commits/226981a0/raw/";
+-      sha256 = "02kaqx5s3l642rhh28kn2wg9wr098vzpknxyl4pv627lqa3lv9vm";
+-    })
+-  ];
+-
+   meta = with lib; {
+     description = "Littlewood-Richardson calculator";
+     homepage = "http://math.rutgers.edu/~asbuch/lrcalc/";
