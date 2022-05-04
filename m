@@ -1,31 +1,53 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] icu: 70.1 -> 71.1
-Date: Wed, 04 May 2022 06:40:32 +0000
-Message-ID: <171497.patch.4f55f016f5fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] systemd: disable EFI stripping
+Date: Wed, 04 May 2022 06:40:33 +0000
+Message-ID: <171497.patch.77a189e066a8@nixpkgs.nixlore.dev>
 In-Reply-To: <171497@nixpkgs.nixlore.dev>
 References: <171497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497/commits/4f55f016f5fe90aedeaa627f629bc095f4ea2ee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497/commits/77a189e066a839b1c8bb7cb8c125d434d15854ac
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+In Issue #169693 we found out that systemd-bootaa64.efi does not have
+required `#### LoaderInfo: systemd-boot 250.4 ####` marking.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5df293f5aca0..a6f6dfd26259 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17807,7 +17807,7 @@ with pkgs;
-       stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
-     }));
+It is destroyed by `nixpkgs`'s `_doStrip` hook (part of `fixupOutputHooks`).
+It makes sense as PE32+ is a bit different from ELF where `.sdmagic` section
+is inserted.
+
+The change avoids stripping EFI files altogether by moving them out
+of default strip directories of _doStrip for the time while `fixupPhase`
+is running.
+
+Closes: https://github.com/NixOS/nixpkgs/issues/169693
+---
+ pkgs/os-specific/linux/systemd/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index e130abbf27ff..a32083850b57 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -666,6 +666,18 @@ stdenv.mkDerivation {
+     rm -rf $out/share/doc
+   '';
  
--  icu = icu70;
-+  icu = icu71;
- 
-   id3lib = callPackage ../development/libraries/id3lib { };
- 
++  # Avoid *.EFI binary stripping. At least on aarch64-linux strip
++  # removes too much from PE32+ files:
++  #   https://github.com/NixOS/nixpkgs/issues/169693
++  # The hack is to move EFI file out of lib/ before doStrip
++  # run and return it after doStrip run.
++  preFixup = lib.optionalString withEfi ''
++    mv $out/lib/systemd/boot/efi $out/dont-strip-me
++  '';
++  postFixup = lib.optionalString withEfi ''
++    mv $out/dont-strip-me $out/lib/systemd/boot/efi
++  '';
++
+   passthru = {
+     # The interface version prevents NixOS from switching to an
+     # incompatible systemd at runtime.  (Switching across reboots is
