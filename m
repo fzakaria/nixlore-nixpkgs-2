@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: fix SyntaxError: invalid syntax
-Date: Wed, 04 May 2022 22:16:26 +0000
-Message-ID: <171424.c1117985373@nixpkgs.nixlore.dev>
-In-Reply-To: <171424@nixpkgs.nixlore.dev>
-References: <171424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamermm: 1.10.0 -> unstable-2022-05-03
+Date: Wed, 04 May 2022 22:18:04 +0000
+Message-ID: <171274.c1117986262@nixpkgs.nixlore.dev>
+In-Reply-To: <171274@nixpkgs.nixlore.dev>
+References: <171274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171424#issuecomment-1117985373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171274#issuecomment-1117986262
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should rather add ``--argv0`` to the wrapper.
+Can't we fetchpatch the commits?
