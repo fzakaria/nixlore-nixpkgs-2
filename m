@@ -1,15 +1,31 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some plugins for haskell-language-server 8.10.7 are missing
-Date: Wed, 04 May 2022 17:08:17 +0000
-Message-ID: <168064.c1117596572@nixpkgs.nixlore.dev>
-In-Reply-To: <168064@nixpkgs.nixlore.dev>
-References: <168064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.{nbclient: 0.5.11 -> 0.6.2, nbconvert: 6.4.2 -> 6.5.0, bleach: 4.1.0 -> 5.0.0}
+Date: Wed, 04 May 2022 17:29:58 +0000
+Message-ID: <168473.rc865096618@nixpkgs.nixlore.dev>
+In-Reply-To: <168473.patch.0c90ed17cedc@nixpkgs.nixlore.dev>
+References: <168473@nixpkgs.nixlore.dev> <168473.patch.0c90ed17cedc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168064#issuecomment-1117596572
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168473#discussion_r865096618
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we enable stylish-haskell conditionally on ghc-9, where it seems to be available?
+> diff --git a/pkgs/development/python-modules/bleach/default.nix b/pkgs/development/python-modules/bleach/default.nix
+> @@ -11,12 +11,12 @@
+> [...]
+> -  version = "4.1.0";
+> +  version = "5.0.0";
+>    disabled = pythonOlder "3.6";
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "sha256-CQDYs366YagC7kCsAGH4wrXe4pwZJ90dIz4HXr9acdo=";
+> +    sha256 = "sha256-xtbMBUvcnIO0i4CD4jbl8A8jhChmbSzi4IPqpf1WhWU=";
+
+```suggestion
+    hash = "sha256-xtbMBUvcnIO0i4CD4jbl8A8jhChmbSzi4IPqpf1WhWU=";
+```
+
+Using SRI hashes and the `hash` argument is preferred these days as it is more future-proof.
