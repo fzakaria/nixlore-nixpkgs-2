@@ -1,15 +1,15 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intel-graphics-compiler is not being fetched from the cache and the compilation fails
-Date: Wed, 04 May 2022 21:43:27 +0000
-Message-ID: <169729.c1117964195@nixpkgs.nixlore.dev>
-In-Reply-To: <169729@nixpkgs.nixlore.dev>
-References: <169729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jadx: 1.3.4 -> 1.3.5
+Date: Wed, 04 May 2022 21:51:00 +0000
+Message-ID: <170054.merged.1651701060@nixpkgs.nixlore.dev>
+In-Reply-To: <170054@nixpkgs.nixlore.dev>
+References: <170054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169729#issuecomment-1117964195
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170054
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh, thanks for the clarification, now i see why i couldn't make sense of the patching mechanism. :)
+Merged into master as af56903adb67202dbca2a8b31d3b162b0ee71cd6.
