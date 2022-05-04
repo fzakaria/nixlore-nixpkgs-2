@@ -1,44 +1,41 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] purescript: drop ncurses dep
-Date: Wed, 04 May 2022 06:56:26 +0000
-Message-ID: <171499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] purescript: drop ncurses dep
+Date: Wed, 04 May 2022 06:56:27 +0000
+Message-ID: <171499.patch.c3a7edf7d23f@nixpkgs.nixlore.dev>
+In-Reply-To: <171499@nixpkgs.nixlore.dev>
+References: <171499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171499/commits/c3a7edf7d23fe20f8ba9a4e0c4b6fe6678f8e0ea
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 `purs` no longer depends on ncurses/libtinfo since 0.14.8:
 https://github.com/purescript/purescript/releases/tag/v0.14.8
-
-Thanks to @kritzcreek for suggesting this in https://github.com/NixOS/nixpkgs/pull/171001#issuecomment-1115394510.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171499
-base-commit: 73f731e9565192a4d7c9e2298460aaed0302577a
+ .../development/compilers/purescript/purescript/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
+index 897348daf3dd..4c7311d53252 100644
+--- a/pkgs/development/compilers/purescript/purescript/default.nix
++++ b/pkgs/development/compilers/purescript/purescript/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, pkgs, fetchurl, zlib, gmp, ncurses5, lib }:
++{ stdenv, pkgs, fetchurl, zlib, gmp, lib }:
+ 
+ # from justinwoo/easy-purescript-nix
+ # https://github.com/justinwoo/easy-purescript-nix/blob/d383972c82620a712ead4033db14110497bc2c9c/purs.nix
+@@ -35,9 +35,7 @@ in stdenv.mkDerivation rec {
+     };
+ 
+ 
+-  buildInputs = [ zlib
+-                  gmp
+-                  ncurses5 ];
++  buildInputs = [ zlib gmp ];
+   libPath = lib.makeLibraryPath buildInputs;
+   dontStrip = true;
+ 
