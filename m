@@ -1,26 +1,47 @@
-From: "alexjp" <alexjp@users.noreply.github.com>
+From: "jaen" <jaen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: brave: gpu rasterization and hardware acceleration broken
-Date: Wed, 04 May 2022 13:06:55 +0000
-Message-ID: <137232.c1117291155@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 14:12:32 +0000
+Message-ID: <137232.c1117363928@nixpkgs.nixlore.dev>
 In-Reply-To: <137232@nixpkgs.nixlore.dev>
 References: <137232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137232#issuecomment-1117291155
-X-GitHub-Login: alexjp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137232#issuecomment-1117363928
+X-GitHub-Login: jaen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jaen  I am using wayland, I think on x11 I also get gpu accel. But on wayland, it only works with that change.
+@alexjp can you check if this also fixes your issue? Seems a bit more correct than just passing `libGL` only
 
-On wayland, this is what happens with that change:
+```patch
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index ed9f16066b0..775cfa61dfc 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -99,7 +99,7 @@ stdenv.mkDerivation rec {
+   dontPatchELF = true;
+   doInstallCheck = true;
 
-with lib change:
+-  nativeBuildInputs = [ dpkg wrapGAppsHook ];
++  nativeBuildInputs = [ dpkg wrapGAppsHook addOpenGLRunpath  ];
 
-![with_libGL](https://user-images.githubusercontent.com/85806/166686936-c7c85524-0a07-4ca6-bb5a-bf01d65c8d6f.png)
+   buildInputs = [
+     # needed for GSETTINGS_SCHEMAS_PATH
+@@ -128,9 +128,11 @@ stdenv.mkDerivation rec {
+       ln -sf $BINARYWRAPPER $out/bin/brave
 
+       for exe in $out/opt/brave.com/brave/{brave,chrome_crashpad_handler}; do
+-      patchelf \
+-          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-          --set-rpath "${rpath}" $exe
++          patchelf \
++              --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++              --set-rpath "${rpath}" $exe
++
++          addOpenGLRunpath $exe
+       done
 
-without it (as it is on nixos-unstable ):
+       # Fix paths
 
-![without_libGL](https://user-images.githubusercontent.com/85806/166687004-7e607023-b648-492d-87da-8140b41d12dd.png)
+```
