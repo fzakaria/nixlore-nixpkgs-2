@@ -1,82 +1,109 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_09/12]_gtranslator:_41.0_=E2=86=92_42.0?=
-Date: Wed, 04 May 2022 14:12:52 +0000
-Message-ID: <171534.patch.f8343c7fe9fb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_10/12]_networkmanager-sstp:_unstable-2020-04-20_?= =?utf-8?q?=E2=86=92_1.3.0?=
+Date: Wed, 04 May 2022 14:12:53 +0000
+Message-ID: <171534.patch.cdfff4219709@nixpkgs.nixlore.dev>
 In-Reply-To: <171534@nixpkgs.nixlore.dev>
 References: <171534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171534/commits/f8343c7fe9fb1146652a094c026d566927a309b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171534/commits/cdfff421970966ceb2d7a90187e5eaadc756957e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtranslator/-/compare/41.0...42.0
----
- pkgs/tools/text/gtranslator/default.nix | 20 ++++----------------
- 1 file changed, 4 insertions(+), 16 deletions(-)
+https://gitlab.gnome.org/GNOME/network-manager-sstp/-/compare/735d8ca078f933e085029f60a737e3cf1d8c29a8...release-1.3.0
 
-diff --git a/pkgs/tools/text/gtranslator/default.nix b/pkgs/tools/text/gtranslator/default.nix
-index d5e7922831ea..e15941b5fc8c 100644
---- a/pkgs/tools/text/gtranslator/default.nix
-+++ b/pkgs/tools/text/gtranslator/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
+- Maintained again, moved to GNOME servers
+- GTK4 support
+- clean up
+---
+ .../networkmanager/sstp/default.nix           | 52 +++++++++++--------
+ 1 file changed, 30 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/tools/networking/networkmanager/sstp/default.nix b/pkgs/tools/networking/networkmanager/sstp/default.nix
+index 8b75db6495f7..93fd87b005b5 100644
+--- a/pkgs/tools/networking/networkmanager/sstp/default.nix
++++ b/pkgs/tools/networking/networkmanager/sstp/default.nix
+@@ -1,51 +1,59 @@
+-{ lib, stdenv
+-, autoreconfHook
+-, fetchFromGitHub
 -, fetchpatch
- , meson
- , ninja
- , pkg-config
-@@ -12,11 +11,10 @@
- , libxml2
- , libgda6
- , libhandy
--, libsoup
-+, libsoup_3
- , json-glib
- , gspell
++{ stdenv
++, lib
++, fetchurl
+ , file
  , glib
--, libdazzle
- , gtk3
- , gtksourceview4
  , gnome
-@@ -25,22 +23,13 @@
+ , gtk3
++, gtk4
+ , intltool
+ , libnma
++, libnma-gtk4
+ , libsecret
+ , networkmanager
+ , pkg-config
+ , ppp
+ , sstp
+-, substituteAll
+-, withGnome ? true }:
++, withGnome ? true
++}:
  
- stdenv.mkDerivation rec {
-   pname = "gtranslator";
--  version = "41.0";
-+  version = "42.0";
+-let
++stdenv.mkDerivation rec {
+   pname = "NetworkManager-sstp";
+-  version = "unstable-2020-04-20";
+-in stdenv.mkDerivation {
++  version = "1.3.0";
+   name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "E28R/gOhlJkMQ6/jOL0eoK0U5+H26Gjlv3xbUsTF5eE=";
-+    sha256 = "Kme8v+ZDBhsGltiaEIR9UL81kF/zNhuYcTV9PjQi8Ts=";
+-  src = fetchFromGitHub {
+-    owner = "enaess";
+-    repo = "network-manager-sstp";
+-    rev = "735d8ca078f933e085029f60a737e3cf1d8c29a8";
+-    sha256 = "0aahfhy2ch951kzj6gnd8p8hv2s5yd5y10wrmj68djhnx2ml8cd3";
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "+IJw3jvOYs/+NDS9HvCrSQ6wxh1x1yqwiFij7UZb+rU=";
    };
  
--  patches = [
--    # Fix build with meson 0.61
--    # data/meson.build:15:5: ERROR: Function does not take positional arguments.
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gtranslator/-/commit/7ac572cc8c8c37ca3826ecf0d395edd3c38e8e22.patch";
--      sha256 = "aRg6dYweftV8F7FXykO7m0G+p4SLTFnhTcZx72UCMDE=";
--    })
--  ];
+-  buildInputs = [ sstp networkmanager glib ppp ]
+-    ++ lib.optionals withGnome [ gtk3 libsecret libnma ];
++  nativeBuildInputs = [
++    file
++    intltool
++    pkg-config
++  ];
+ 
+-  nativeBuildInputs = [ file intltool autoreconfHook pkg-config ];
++  buildInputs = [
++    sstp
++    networkmanager
++    glib
++    ppp
++  ] ++ lib.optionals withGnome [
++    gtk3
++    gtk4
++    libsecret
++    libnma
++    libnma-gtk4
++  ];
+ 
+   postPatch = ''
+     sed -i 's#/sbin/pppd#${ppp}/bin/pppd#' src/nm-sstp-service.c
+     sed -i 's#/sbin/sstpc#${sstp}/bin/sstpc#' src/nm-sstp-service.c
+   '';
+ 
+-  # glib-2.62 deprecations
+-  NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS";
 -
-   nativeBuildInputs = [
-     meson
-     ninja
-@@ -55,11 +44,10 @@ stdenv.mkDerivation rec {
-     libxml2
-     glib
-     gtk3
--    libdazzle
-     gtksourceview4
-     libgda6
-     libhandy
--    libsoup
-+    libsoup_3
-     json-glib
-     gettext
-     gspell
+-  preConfigure = "intltoolize";
+   configureFlags = [
+-    "--without-libnm-glib"
+     "--with-gnome=${if withGnome then "yes" else "no"}"
++    "--with-gtk4=${if withGnome then "yes" else "no"}"
+     "--enable-absolute-paths"
+   ];
+ 
