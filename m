@@ -1,15 +1,19 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.nbclient` does not work: `import nbclient` fails
-Date: Wed, 04 May 2022 20:45:47 +0000
-Message-ID: <171493.closed.1651697147@nixpkgs.nixlore.dev>
-In-Reply-To: <171493@nixpkgs.nixlore.dev>
-References: <171493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Add mingwW64-llvm cross-system.
+Date: Wed, 04 May 2022 20:47:21 +0000
+Message-ID: <171418.c1117917421@nixpkgs.nixlore.dev>
+In-Reply-To: <171418@nixpkgs.nixlore.dev>
+References: <171418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171493
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171418#issuecomment-1117917421
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> > I forward-ported the changes to 14 so they won't get lost as llvm gets upgraded
+> 
+> You should do `llvmPackages_git` as well then.
+
+Done
