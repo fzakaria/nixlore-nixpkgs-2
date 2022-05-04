@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grype: 0.36.0 -> 0.36.1, syft: 0.44.1 -> 0.45.1
-Date: Wed, 04 May 2022 11:41:57 +0000
-Message-ID: <171521.c1117212039@nixpkgs.nixlore.dev>
-In-Reply-To: <171521@nixpkgs.nixlore.dev>
-References: <171521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: remove empty host key files before generating new ones
+Date: Wed, 04 May 2022 11:44:36 +0000
+Message-ID: <171490.r961718669@nixpkgs.nixlore.dev>
+In-Reply-To: <171490@nixpkgs.nixlore.dev>
+References: <171490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171521#issuecomment-1117212039
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171490#pullrequestreview-961718669
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- grype
-- syft
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
