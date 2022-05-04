@@ -1,64 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python310Packages.limits: remove extra requirements
-Date: Wed, 04 May 2022 06:41:59 +0000
-Message-ID: <171497.patch.1c4be4e27174@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] libsndfile: 1.0.31 -> 1.1.0
+Date: Wed, 04 May 2022 06:42:00 +0000
+Message-ID: <171497.patch.093a95361bfc@nixpkgs.nixlore.dev>
 In-Reply-To: <171497@nixpkgs.nixlore.dev>
 References: <171497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497/commits/1c4be4e27174812a00531521adeb323a414d31ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497/commits/093a95361bfc1b49823dc99444ddb285a57b2402
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/limits/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libsndfile/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/limits/default.nix b/pkgs/development/python-modules/limits/default.nix
-index 451bcb4466a1..e99c23a79f4f 100644
---- a/pkgs/development/python-modules/limits/default.nix
-+++ b/pkgs/development/python-modules/limits/default.nix
-@@ -1,7 +1,9 @@
- { lib
- , buildPythonPackage
-+, deprecated
- , fetchFromGitHub
- , hiro
-+, packaging
- , pymemcache
- , pymongo
- , pytest-asyncio
-@@ -10,6 +12,7 @@
- , pythonOlder
- , redis
- , setuptools
-+, typing-extensions
- }:
+diff --git a/pkgs/development/libraries/libsndfile/default.nix b/pkgs/development/libraries/libsndfile/default.nix
+index dbe108f586f4..a319de5ce6b2 100644
+--- a/pkgs/development/libraries/libsndfile/default.nix
++++ b/pkgs/development/libraries/libsndfile/default.nix
+@@ -4,13 +4,13 @@
  
- buildPythonPackage rec {
-@@ -27,17 +30,20 @@ buildPythonPackage rec {
+ stdenv.mkDerivation rec {
+   pname = "libsndfile";
+-  version = "1.0.31";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "1alba3iv8i7i2jb5fd6q5s7j9bcj48sf28nfjd3qigz2n2is5jl2";
++    sha256 = "sha256-bhIXVSKuUnUzs5aaLDHt21RcnqekEpLU414sFtl2Lro=";
    };
  
-   propagatedBuildInputs = [
-+    deprecated
-+    packaging
-     setuptools
--    redis
--    pymemcache
--    pymongo
-+    typing-extensions
-   ];
- 
-   checkInputs = [
-     hiro
-+    pymemcache
-+    pymongo
-     pytest-asyncio
-     pytest-lazy-fixture
-     pytestCheckHook
-+    redis
-   ];
- 
-   postPatch = ''
+   nativeBuildInputs = [ autoreconfHook autogen pkg-config python3 ];
