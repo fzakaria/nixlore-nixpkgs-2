@@ -1,40 +1,56 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] python3Packages.total-connect-client: 2022.2.1 -> 2022.3
-Date: Wed, 04 May 2022 19:45:05 +0000
-Message-ID: <171570.patch.2401e18f6845@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] python3Packages.pydeconz: 90 -> 91
+Date: Wed, 04 May 2022 19:45:06 +0000
+Message-ID: <171570.patch.440f2e1de28d@nixpkgs.nixlore.dev>
 In-Reply-To: <171570@nixpkgs.nixlore.dev>
 References: <171570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171570/commits/2401e18f68453c8752a3f1fad7ad471c0dac3388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171570/commits/440f2e1de28ddb442c9f4298246d6bc05c1d3a60
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Kane610/deconz/releases/tag/v91
 ---
- .../python-modules/total-connect-client/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pydeconz/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/total-connect-client/default.nix b/pkgs/development/python-modules/total-connect-client/default.nix
-index 7846525f65fd..24d2093a59db 100644
---- a/pkgs/development/python-modules/total-connect-client/default.nix
-+++ b/pkgs/development/python-modules/total-connect-client/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/pydeconz/default.nix b/pkgs/development/python-modules/pydeconz/default.nix
+index fdab2c925ca9..8523fd96f643 100644
+--- a/pkgs/development/python-modules/pydeconz/default.nix
++++ b/pkgs/development/python-modules/pydeconz/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , aiohttp
+ , aioresponses
++, async-timeout
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytest-aiohttp
+@@ -10,20 +11,21 @@
  
  buildPythonPackage rec {
-   pname = "total-connect-client";
--  version = "2022.2.1";
-+  version = "2022.3";
+   pname = "pydeconz";
+-  version = "90";
++  version = "91";
    format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "craigjmidwinter";
-     repo = "total-connect-client";
-     rev = version;
--    hash = "sha256-1/uqOxaJqrT+E+0ikNZX9AfIRRbpBSjh2nINrqGWxbY=";
-+    hash = "sha256-KfJFU85yQmBZn4f0ljnaiy/DjHMOuNi+Q7nb8yCpKVk=";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "Kane610";
+     repo = "deconz";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-DojTqgv3Dr+th2n/gPM70r/5QE487OgyYOBVxVzvcXE=";
++    hash = "sha256-JoQapWQZPjP9TD6gnIGE23hzBt22kAWDKreTzq3GBWQ=";
    };
  
    propagatedBuildInputs = [
+     aiohttp
++    async-timeout
+   ];
+ 
+   checkInputs = [
