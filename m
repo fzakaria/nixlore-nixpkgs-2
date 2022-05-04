@@ -1,45 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.11] matrix-appservice-irc: update matrix-org-irc to 1.2.1
-Date: Wed, 04 May 2022 09:04:59 +0000
-Message-ID: <171510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-appservice-irc: update matrix-org-irc to 1.2.1
+Date: Wed, 04 May 2022 09:05:00 +0000
+Message-ID: <171510.patch.65e9232e88c4@nixpkgs.nixlore.dev>
+In-Reply-To: <171510@nixpkgs.nixlore.dev>
+References: <171510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171510/commits/65e9232e88c441c0b25f03c473525e784a1736ac
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/matrix-org/node-irc/blob/master/CHANGELOG.md#121-2022-05-04
-
-###### Description of changes
-
-Patching around the auto-generated node-packages is not ideal, but there were breaking changes since 0.30 in matrix-appservice-irc, so here we go.
-
-Backport test fixes from #171505
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171510
-base-commit: 4a75a726e38dcb7507164b99b91fd077be97f8c8
+ .../matrix-synapse/matrix-appservice-irc/node-packages.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/node-packages.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/node-packages.nix
+index f2d2b6fc94c1..3a8d196a1857 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-irc/node-packages.nix
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-irc/node-packages.nix
+@@ -3112,10 +3112,10 @@ let
+     "matrix-org-irc-1.2.0" = {
+       name = "matrix-org-irc";
+       packageName = "matrix-org-irc";
+-      version = "1.2.0";
++      version = "1.2.1";
+       src = fetchurl {
+-        url = "https://registry.npmjs.org/matrix-org-irc/-/matrix-org-irc-1.2.0.tgz";
+-        sha512 = "RnfeR9FimJJD/iOWw0GiV7NIPRmBJobvFasUgjVmGre9A4qJ9klHIDOlQ5vXIoPPMjzG8XXuAf4WHgMCNBfZkQ==";
++        url = "https://registry.npmjs.org/matrix-org-irc/-/matrix-org-irc-1.2.1.tgz";
++        sha256 = "sha256-H+MDx3PftBtglgHThT7UJ5ePf6QXPDWCygydEUbMj7E=";
+       };
+     };
+     "media-typer-0.3.0" = {
