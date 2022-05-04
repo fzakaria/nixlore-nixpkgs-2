@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adguardhome: 0.107.6 -> 0.107.5
-Date: Wed, 04 May 2022 08:12:11 +0000
-Message-ID: <171468.closed.1651651931@nixpkgs.nixlore.dev>
-In-Reply-To: <171468@nixpkgs.nixlore.dev>
-References: <171468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf: 99.0.1-4 -> 100.0-1
+Date: Wed, 04 May 2022 08:14:51 +0000
+Message-ID: <171477.merged.1651652091@nixpkgs.nixlore.dev>
+In-Reply-To: <171477@nixpkgs.nixlore.dev>
+References: <171477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171468
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171477
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a664d2a42c26b5bf2bb214135502d66632e8f975.
