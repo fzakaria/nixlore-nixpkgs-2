@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.flametree: 0.1.11 -> 0.1.12
-Date: Wed, 04 May 2022 14:39:28 +0000
-Message-ID: <171538.patch.8bfcef793c55@nixpkgs.nixlore.dev>
-In-Reply-To: <171538@nixpkgs.nixlore.dev>
-References: <171538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.mkDerivation Support creating overlay style overridable recursive attribute sets
+Date: Wed, 04 May 2022 14:41:28 +0000
+Message-ID: <171535.rc864922981@nixpkgs.nixlore.dev>
+In-Reply-To: <171535.rc864899983@nixpkgs.nixlore.dev>
+References: <171535@nixpkgs.nixlore.dev> <171535.rc864899983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171538/commits/8bfcef793c553cf25a6cf3e77b8aecfade954c2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171535#discussion_r864922981
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flametree/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-5/mkDerivation.nix b/pkgs/development/libraries/qt-5/mkDerivation.nix
+> @@ -1,17 +1,6 @@
+> [...]
+> -
+> -  };
+> -in
+> -
+> -mkDerivation (args // args_)
+> +finalAttrs: (mkDerivation finalAttrs).overrideAttrs(super: {
+> +  nativeBuildInputs = (super.nativeBuildInputs or [ ]) ++ [ wrapQtAppsHook ];
+> +})
 
-diff --git a/pkgs/development/python-modules/flametree/default.nix b/pkgs/development/python-modules/flametree/default.nix
-index b4311eeb7cd6..047f2849d046 100644
---- a/pkgs/development/python-modules/flametree/default.nix
-+++ b/pkgs/development/python-modules/flametree/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "flametree";
--  version = "0.1.11";
-+  version = "0.1.12";
- 
-   src = fetchFromGitHub {
-     owner = "Edinburgh-Genome-Foundry";
-     repo = "Flametree";
--    rev = "v${version}";
--    sha256 = "1ynrk1ivl1vjiga0ayl8k89vs5il7i0pf9jz2ycn771c47szwk4x";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-oyiuhsYouGDKRssKc0aYIoG32H7GS6Bn4RtI7/9N158=";
-   };
- 
-   checkInputs = [
+Fixed.
