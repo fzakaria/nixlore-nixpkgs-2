@@ -1,17 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fix sile for darwin platforms now that there is a makeBinaryWrapper solution
-Date: Wed, 04 May 2022 16:43:57 +0000
-Message-ID: <171473.c1117573589@nixpkgs.nixlore.dev>
-In-Reply-To: <171473@nixpkgs.nixlore.dev>
-References: <171473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-openldap-exporter: 2.2.0 -> 2.2.1
+Date: Wed, 04 May 2022 16:44:16 +0000
+Message-ID: <171337.c1117573840@nixpkgs.nixlore.dev>
+In-Reply-To: <171337@nixpkgs.nixlore.dev>
+References: <171337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171473#issuecomment-1117573589
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171337#issuecomment-1117573840
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
+Result of `nixpkgs-review pr 171337` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-override your package or package set and pass in the other `makeWrapper` package. They are compatible, the binary just misses a few hardly used arguments if I am correct.
+  1 package built:
+
+- prometheus-openldap-exporter
