@@ -1,27 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/phosh: add Phosh, the Phone Shell
-Date: Wed, 04 May 2022 04:33:42 +0000
-Message-ID: <153940.rc864449725@nixpkgs.nixlore.dev>
-In-Reply-To: <153940.rc820089149@nixpkgs.nixlore.dev>
-References: <153940@nixpkgs.nixlore.dev> <153940.rc820089149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-motd: 0.1.1 -> 0.2.1
+Date: Wed, 04 May 2022 15:43:41 +0000
+Message-ID: <153860.merged.1651679021@nixpkgs.nixlore.dev>
+In-Reply-To: <153860@nixpkgs.nixlore.dev>
+References: <153860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153940#discussion_r864449725
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153860
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/phosh.nix b/nixos/modules/services/x11/desktop-managers/phosh.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +        ExecStart = "${cfg.package}/bin/phosh";
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +        PAMName = "login";
-> +        WorkingDirectory = "~";
-> +        Restart = "always";
-> +
-> +        TTYPath = "/dev/tty7";
-
-For some reason journalctl doesn't show anything anymore for me when running this, could this be related?
+Merged into master as 3c36acf988e6f7e104adea166124fa8451e9abfe.
