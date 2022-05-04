@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.9.13 -> 2.9.14
-Date: Wed, 04 May 2022 06:35:59 +0000
-Message-ID: <171461.merged.1651646159@nixpkgs.nixlore.dev>
-In-Reply-To: <171461@nixpkgs.nixlore.dev>
-References: <171461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.xknx: 0.21.1 -> 0.21.2
+Date: Wed, 04 May 2022 06:36:11 +0000
+Message-ID: <171486.r961387642@nixpkgs.nixlore.dev>
+In-Reply-To: <171486@nixpkgs.nixlore.dev>
+References: <171486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171461
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171486#pullrequestreview-961387642
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b19da9c94b70a85b2f325f2d26dd44bf25d05ca7.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
