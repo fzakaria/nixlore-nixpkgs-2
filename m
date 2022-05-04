@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cht-sh: unstable-2022-04-17 -> unstable-2022-04-18
-Date: Wed, 04 May 2022 12:14:02 +0000
-Message-ID: <169253.merged.1651666442@nixpkgs.nixlore.dev>
-In-Reply-To: <169253@nixpkgs.nixlore.dev>
-References: <169253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6: init at 6.3.0
+Date: Wed, 04 May 2022 12:51:42 +0000
+Message-ID: <169296.c1117276590@nixpkgs.nixlore.dev>
+In-Reply-To: <169296@nixpkgs.nixlore.dev>
+References: <169296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169253
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#issuecomment-1117276590
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a2e25b86949a035bda555fd55d23f56cb29c5c4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/844
