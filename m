@@ -1,15 +1,17 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains IDE plugin codestream does not load properly
-Date: Mon, 02 May 2022 15:08:05 +0000
-Message-ID: <110342.closed.1651504085@nixpkgs.nixlore.dev>
-In-Reply-To: <110342@nixpkgs.nixlore.dev>
-References: <110342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firewall: move rpfilter to mangle.PREROUTING to fix conntrack
+Date: Wed, 04 May 2022 12:51:44 +0000
+Message-ID: <110197.c1117276626@nixpkgs.nixlore.dev>
+In-Reply-To: <110197@nixpkgs.nixlore.dev>
+References: <110197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110342
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110197#issuecomment-1117276626
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/844
