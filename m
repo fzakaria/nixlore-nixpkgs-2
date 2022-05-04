@@ -1,24 +1,20 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Add mingwW64-llvm cross-system.
-Date: Wed, 04 May 2022 10:39:24 +0000
-Message-ID: <171418.rc864688872@nixpkgs.nixlore.dev>
-In-Reply-To: <171418.rc864431938@nixpkgs.nixlore.dev>
-References: <171418@nixpkgs.nixlore.dev> <171418.rc864431938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyrogram: 2.0.14 -> 2.0.16
+Date: Wed, 04 May 2022 10:44:11 +0000
+Message-ID: <171436.c1117168124@nixpkgs.nixlore.dev>
+In-Reply-To: <171436@nixpkgs.nixlore.dev>
+References: <171436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171418#discussion_r864688872
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171436#issuecomment-1117168124
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
-> @@ -14,7 +14,8 @@ let
->      then [ "--disable-lib32" "--enable-lib64" ]
->      else [];
->  
-> -in stdenv.mkDerivation {
-> +  crt = stdenv.hostPlatform.libc;
-> +in assert crt == "ucrt" || crt == "msvcrt"; stdenv.mkDerivation {
+Result of `nixpkgs-review pr 171436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  2 packages built:
+
+- python310Packages.pyrogram
+- python39Packages.pyrogram
