@@ -1,31 +1,29 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdepend: Remove extra `default.nix`.
-Date: Wed, 04 May 2022 20:15:37 +0000
-Message-ID: <171575.patch.8403b412ce34@nixpkgs.nixlore.dev>
-In-Reply-To: <171575@nixpkgs.nixlore.dev>
-References: <171575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Samuela/jupyter stuff
+Date: Wed, 04 May 2022 20:16:33 +0000
+Message-ID: <171563.rc865313826@nixpkgs.nixlore.dev>
+In-Reply-To: <171563.rc865289990@nixpkgs.nixlore.dev>
+References: <171563@nixpkgs.nixlore.dev> <171563.rc865289990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171575/commits/8403b412ce347a7d520dd605e3c22aeccb2bd288
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171563#discussion_r865313826
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/nbclient/default.nix b/pkgs/development/python-modules/nbclient/default.nix
+> @@ -1,27 +1,65 @@
+> [...]
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "nbclient";
+> -  version = "0.5.13";
+> +  version = "0.6.2";
+> +  # As of version 0.6.2, there is both a setup.py and pyproject.toml. However,
+> +  # the pyproject.toml does not appear to be the main entry point.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d08ec3d0737..05f400c72005 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2378,7 +2378,7 @@ with pkgs;
- 
-   passExtensions = recurseIntoAttrs pass.extensions;
- 
--  pdepend = callPackage ../development/php-packages/pdepend/default.nix { };
-+  pdepend = callPackage ../development/php-packages/pdepend { };
- 
-   platformsh = callPackage ../misc/platformsh { };
- 
+maybe but this is already a source of confusion without the comment as evidenced in other reviews: https://github.com/NixOS/nixpkgs/pull/171563#discussion_r865310873 😜
+
+I was also confused by this when I first read the code!
