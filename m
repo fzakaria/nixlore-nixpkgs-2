@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wallabag: fix comment with usage instructions
-Date: Wed, 04 May 2022 02:55:25 +0000
-Message-ID: <170624.merged.1651632925@nixpkgs.nixlore.dev>
-In-Reply-To: <170624@nixpkgs.nixlore.dev>
-References: <170624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
+Date: Wed, 04 May 2022 05:08:11 +0000
+Message-ID: <170953.c1116933810@nixpkgs.nixlore.dev>
+In-Reply-To: <170953@nixpkgs.nixlore.dev>
+References: <170953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170624
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#issuecomment-1116933810
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e475fb95fb66cc258ad711bf6fba22882a04d151.
+I see quite a few
+```
+Package mount was not found in the pkg-config search path.
+Perhaps you should add the directory containing `mount.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'mount', required by 'gio-2.0', not found
+```
