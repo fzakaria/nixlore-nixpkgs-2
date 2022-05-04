@@ -1,47 +1,82 @@
-From: "sgillespie" <sgillespie@users.noreply.github.com>
+From: "Sean D Gillespie" <sean@mistersg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Vulkan: Refactor (pkgconfig -> pkg-config)
-Date: Wed, 04 May 2022 01:52:31 +0000
-Message-ID: <171474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Vulkan: Refactor (pkgconfig -> pkg-config)
+Date: Wed, 04 May 2022 01:52:32 +0000
+Message-ID: <171474.patch.a656052b5d7a@nixpkgs.nixlore.dev>
+In-Reply-To: <171474@nixpkgs.nixlore.dev>
+References: <171474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171474/commits/a656052b5d7a02bd49be50aef559d8a4e23f8852
 X-GitHub-Login: sgillespie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Update Vulkan packages that use `pkgconfig` to the actual package `pkg-config`. This updates:
-
- * vulkan-validation-layers
- * vulkan-tools
-
-Fixes https://github.com/NixOS/nixpkgs/pull/170366#issuecomment-1114326066
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Use pkg-config rather than pkgconfig
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171474
-base-commit: ccb9c0e53779ec8995d22b26cbc792ad13f8d503
+ pkgs/development/tools/vulkan-validation-layers/default.nix | 6 +++---
+ pkgs/tools/graphics/vulkan-tools/default.nix                | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
+index 586aa1797bc4..17ef58be4bcb 100644
+--- a/pkgs/development/tools/vulkan-validation-layers/default.nix
++++ b/pkgs/development/tools/vulkan-validation-layers/default.nix
+@@ -3,7 +3,7 @@
+ , stdenv
+ , fetchFromGitHub
+ , cmake
+-, pkgconfig
++, pkg-config
+ , glslang
+ , libffi
+ , libX11
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     cmake
+-    pkgconfig
++    pkg-config
+   ];
+ 
+   buildInputs = [
+@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
+     "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers}"
+     "-DROBIN_HOOD_HASHING_INSTALL_DIR=${robin-hood-hashing}"
+     "-DBUILD_LAYER_SUPPORT_FILES=ON"
+-    "-DPKG_CONFIG_EXECUTABLE=${pkgconfig}/bin/pkg-config"
++    "-DPKG_CONFIG_EXECUTABLE=${pkg-config}/bin/pkg-config"
+     # Hide dev warnings that are useless for packaging
+     "-Wno-dev"
+   ];
+diff --git a/pkgs/tools/graphics/vulkan-tools/default.nix b/pkgs/tools/graphics/vulkan-tools/default.nix
+index 77d23df4923f..9cc83e197691 100644
+--- a/pkgs/tools/graphics/vulkan-tools/default.nix
++++ b/pkgs/tools/graphics/vulkan-tools/default.nix
+@@ -2,7 +2,7 @@
+ , stdenv
+ , fetchFromGitHub
+ , cmake
+-, pkgconfig
++, pkg-config
+ , glslang
+ , libffi
+ , libX11
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     cmake
+-    pkgconfig
++    pkg-config
+   ];
+ 
+   buildInputs = [
+@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
+     "-DBUILD_ICD=OFF"
+     # vulkaninfo loads libvulkan using dlopen, so we have to add it manually to RPATH
+     "-DCMAKE_INSTALL_RPATH=${libraryPath}"
+-    "-DPKG_CONFIG_EXECUTABLE=${pkgconfig}/bin/pkg-config"
++    "-DPKG_CONFIG_EXECUTABLE=${pkg-config}/bin/pkg-config"
+     # Hide dev warnings that are useless for packaging
+     "-Wno-dev"
+   ];
