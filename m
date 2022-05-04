@@ -1,40 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aioairzone: 0.3.4 -> 0.4.2
-Date: Wed, 04 May 2022 09:31:47 +0000
-Message-ID: <171513.patch.273c59139f93@nixpkgs.nixlore.dev>
-In-Reply-To: <171513@nixpkgs.nixlore.dev>
-References: <171513@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.nbclient` does not work: `import nbclient` fails
+Date: Wed, 04 May 2022 09:32:16 +0000
+Message-ID: <171493.c1117108991@nixpkgs.nixlore.dev>
+In-Reply-To: <171493@nixpkgs.nixlore.dev>
+References: <171493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171513/commits/273c59139f93a4b5a422d146a3dfad3000f479e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171493#issuecomment-1117108991
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioairzone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aioairzone/default.nix b/pkgs/development/python-modules/aioairzone/default.nix
-index fc62525915e9..4865812023b9 100644
---- a/pkgs/development/python-modules/aioairzone/default.nix
-+++ b/pkgs/development/python-modules/aioairzone/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioairzone";
--  version = "0.3.4";
-+  version = "0.4.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "Noltari";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-ENdgaG30Fll5HQOTcghkmqOAiMYEY1aHRIel4Bd25Pk=";
-+    hash = "sha256-SPxSIcsDjsT7dZQs1CoU7DstQTxYN1c0qAB+XQjVXlo=";
-   };
- 
-   propagatedBuildInputs = [
+Regarding nbclient 0.6.2: https://github.com/NixOS/nixpkgs/pull/168473
+But that doesn't seem to fix the problem yet.
