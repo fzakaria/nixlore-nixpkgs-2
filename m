@@ -1,53 +1,41 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "tshaynik" <tshaynik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tor Browser currently broken
-Date: Wed, 04 May 2022 17:54:06 +0000
-Message-ID: <171559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-sam-cli: 1.37.0 -> 1.48.0
+Date: Wed, 04 May 2022 17:57:02 +0000
+Message-ID: <171560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171559
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171560
+X-GitHub-Login: tshaynik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On startup, Tor Browser doesn't start if some variables about Wayland aren't set.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Unset `MOZ_ENABLE_WAYLAND` and `WAYLAND_DISPLAY` (if set)
-2. Launch Tor Browser in a terminal and see the error message.
+Bump version of aws-cli version to latest release, and the version of its dependency aws-sam-translator
 
-### Expected behavior
-Tor Browser should start.
+###### Things done
 
-### Additional context
-This issue was caused by #168497. #171167 currently does not fix the problem.
-```console
-[user@system:~]$ tor-browser
-/etc/profiles/per-user/wyndon/bin/tor-browser: line 81: MOZ_ENABLE_WAYLAND: unbound variable
-```
-In the meantime, an easy fix would be :
-```console
-[user@system:~]$ MOZ_ENABLE_WAYLAND= WAYLAND_DISPLAY= tor-browser
-```
-### Notify maintainers
-
-Notifying peoples from the aforementioned PRs instead.
-@Artturin @LutzCle
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.34-xanmod1, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0`
- - channels(root): `"nixos-22.05pre347261.6d8215281b2"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/171559
+GitHub: https://github.com/NixOS/nixpkgs/pull/171560
+base-commit: e6d7f2b44f26da02a8fe2120bef1bdc1efe08b3e
