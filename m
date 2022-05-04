@@ -1,60 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_07/12]_gnome-latex:_3.38.0_=E2=86=92_3.40.0?=
-Date: Wed, 04 May 2022 14:12:50 +0000
-Message-ID: <171534.patch.6331a4ead43a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_08/12]_gtkmm3:_3.24.5_=E2=86=92_3.24.6?=
+Date: Wed, 04 May 2022 14:12:51 +0000
+Message-ID: <171534.patch.bee7ab631408@nixpkgs.nixlore.dev>
 In-Reply-To: <171534@nixpkgs.nixlore.dev>
 References: <171534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171534/commits/6331a4ead43a4018853ab3d662141768b2111883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171534/commits/bee7ab631408d36905eef3d36a0e50cf93467a13
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Repo moved to https://gitlab.gnome.org/swilmet/gnome-latex
-
-https://gitlab.gnome.org/swilmet/gnome-latex/-/compare/3.38.0...3.40.0
+https://gitlab.gnome.org/GNOME/gtkmm/-/compare/3.24.5...3.24.6
 ---
- .../editors/gnome-latex/default.nix             | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+ pkgs/development/libraries/gtkmm/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/gnome-latex/default.nix b/pkgs/applications/editors/gnome-latex/default.nix
-index 8fc6feecd57c..fe8666fd741b 100644
---- a/pkgs/applications/editors/gnome-latex/default.nix
-+++ b/pkgs/applications/editors/gnome-latex/default.nix
-@@ -1,7 +1,6 @@
--{ lib
--, stdenv
-+{ stdenv
-+, lib
- , fetchurl
--, fetchpatch
- , autoreconfHook
- , gtk-doc
- , vala
-@@ -22,22 +21,14 @@
- }:
+diff --git a/pkgs/development/libraries/gtkmm/3.x.nix b/pkgs/development/libraries/gtkmm/3.x.nix
+index 2d0921cf097f..420dee6cbaaf 100644
+--- a/pkgs/development/libraries/gtkmm/3.x.nix
++++ b/pkgs/development/libraries/gtkmm/3.x.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
--  version = "3.38.0";
-+  version = "3.40.0";
-   pname = "gnome-latex";
+   pname = "gtkmm";
+-  version = "3.24.5";
++  version = "3.24.6";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0xqd49pgi82dygqnxj08i1v22b0vwwhx3zvdinhrx4jny339yam8";
-+    sha256 = "xad/55vUDjeOooyPRaZjJ/vIzFw7W48PCcAhfufMCpA=";
+-    sha256 = "1ri2msp3cmzi6r65ghwb8gfavfaxv0axpwi3q60nm7v8hvg36qw5";
++    sha256 = "Sz4ULpROFjO7oAiQBgXDQak8/XVaf6KgCwXQQTQfEdY=";
    };
  
--  patches = [
--    # Fix build with latest tepl.
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/Archive/gnome-latex/commit/e1b01186f8a4e5d3fee4c9ccfbedd6d098517df9.patch";
--      sha256 = "H8cbp5hDZoXytEdKE2D/oYHNKIbEFwxQoEaC4JMfGHY=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     pkg-config
-     autoreconfHook
+   outputs = [ "out" "dev" ];
