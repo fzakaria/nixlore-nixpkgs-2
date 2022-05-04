@@ -1,15 +1,20 @@
-From: "ylixir" <ylixir@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sumneko-lua-language-server fails to build in nixos-nightly
-Date: Wed, 04 May 2022 12:41:33 +0000
-Message-ID: <171108.c1117266909@nixpkgs.nixlore.dev>
-In-Reply-To: <171108@nixpkgs.nixlore.dev>
-References: <171108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hp-printer-app: init at unstable-2022-05-04
+Date: Wed, 04 May 2022 12:43:08 +0000
+Message-ID: <171515.c1117268272@nixpkgs.nixlore.dev>
+In-Reply-To: <171515@nixpkgs.nixlore.dev>
+References: <171515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171108#issuecomment-1117266909
-X-GitHub-Login: ylixir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171515#issuecomment-1117268272
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this was broken for me as well on wsl (worked fine in darwin). i just updated to head today and now it works (in wsl anyhow). not sure why, there was no changes in the sumneko package
+Result of `nixpkgs-review pr 171515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- hp-printer-app
+- pappl
