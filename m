@@ -1,13 +1,13 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefox: fix cross compilation
-Date: Wed, 04 May 2022 04:05:44 +0000
-Message-ID: <147986.rc864442463@nixpkgs.nixlore.dev>
-In-Reply-To: <147986.patch.f6c57619358d@nixpkgs.nixlore.dev>
-References: <147986@nixpkgs.nixlore.dev> <147986.patch.f6c57619358d@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 04:26:57 +0000
+Message-ID: <147986.rc864447991@nixpkgs.nixlore.dev>
+In-Reply-To: <147986.rc864442463@nixpkgs.nixlore.dev>
+References: <147986@nixpkgs.nixlore.dev> <147986.rc864442463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147986#discussion_r864442463
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147986#discussion_r864447991
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    inherit (llvmPackages) bintools;
 > +    bintools = if ltoSupport then buildPackages.rustc.llvmPackages.bintools else stdenv.cc.bintools;
 
-Why isn't it always `llvmPackagesBuildBuild.bintools`?
+llvm bintools are having trouble creating binaries for riscv, namely linker relaxation is not implemented, let alone LTO. This change ensures llvm bintools are only used when required as in LTO, to workaround such troubles.
