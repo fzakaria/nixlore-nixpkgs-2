@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/20] python310Packages.pyinsteon: 1.0.16 -> 1.1.0
-Date: Wed, 04 May 2022 19:44:57 +0000
-Message-ID: <171570.patch.f5b90ecc8d3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/20] python310Packages.pynws: 1.3.2 -> 1.4.1
+Date: Wed, 04 May 2022 19:44:58 +0000
+Message-ID: <171570.patch.ed5b29c1cd7f@nixpkgs.nixlore.dev>
 In-Reply-To: <171570@nixpkgs.nixlore.dev>
 References: <171570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171570/commits/f5b90ecc8d3cdb14bce7c88591c5d2e3dc6bcbb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171570/commits/ed5b29c1cd7f1098b277add00065715fa4da9cfd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyinsteon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pynws/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyinsteon/default.nix b/pkgs/development/python-modules/pyinsteon/default.nix
-index 0dc1c5be49c2..ed28f1c75226 100644
---- a/pkgs/development/python-modules/pyinsteon/default.nix
-+++ b/pkgs/development/python-modules/pyinsteon/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/pynws/default.nix b/pkgs/development/python-modules/pynws/default.nix
+index df258cad930b..eb19d273459b 100644
+--- a/pkgs/development/python-modules/pynws/default.nix
++++ b/pkgs/development/python-modules/pynws/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "pyinsteon";
--  version = "1.0.16";
-+  version = "1.1.0";
-   format = "setuptools";
- 
+   pname = "pynws";
+-  version = "1.3.2";
++  version = "1.4.1";
    disabled = pythonOlder "3.6";
-@@ -24,8 +24,8 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = pname;
+     owner = "MatthewFlamm";
      repo = pname;
--    rev = version;
--    hash = "sha256-V0niLQAplN/uZ0YeN6g8uax3U/d0LUT4aXxe3ENXIHc=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-YoDCvYpbw06MXx371SNarrtQ0t4xlhwm1CBbl524P7c=";
+     rev = "v${version}";
+-    sha256 = "0d2x3vlm444aar4wbdg48xzpgwng5m7i2d7h1z0pb6c514747sd1";
++    sha256 = "sha256-hAUD92wlQZ0BZ++e/KdIOgTzavmUkrH3esDhI3mbl5Y=";
    };
  
    propagatedBuildInputs = [
