@@ -1,31 +1,19 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "fxcoudert" <fxcoudert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dive: enable tests
-Date: Wed, 04 May 2022 16:35:10 +0000
-Message-ID: <171552.patch.b377b29d9e09@nixpkgs.nixlore.dev>
-In-Reply-To: <171552@nixpkgs.nixlore.dev>
-References: <171552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-05-04
+Date: Wed, 04 May 2022 16:36:35 +0000
+Message-ID: <171497.c1117566577@nixpkgs.nixlore.dev>
+In-Reply-To: <171497@nixpkgs.nixlore.dev>
+References: <171497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171552/commits/b377b29d9e097cca191ce28689dfbb956f7d8b67
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497#issuecomment-1117566577
+X-GitHub-Login: fxcoudert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/dive/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> Homebrew puts 11.2 as 11.3
 
-diff --git a/pkgs/development/tools/dive/default.nix b/pkgs/development/tools/dive/default.nix
-index 581b0db3b35a..d6217671b0c1 100644
---- a/pkgs/development/tools/dive/default.nix
-+++ b/pkgs/development/tools/dive/default.nix
-@@ -13,8 +13,6 @@ buildGoModule rec {
- 
-   vendorSha256 = "sha256-0gJ3dAPoilh3IWkuesy8geNsuI1T0DN64XvInc9LvlM=";
- 
--  doCheck = false;
--
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = lib.optionals stdenv.isLinux [ btrfs-progs gpgme lvm2 ];
+The release of gcc 12.1.0 will happen on Friday, so I deemed the effort of rebasing a 11.3 port for two weeks not worth it. You can have a look at this branch by the darwin GCC maintainer, if you want: https://github.com/iains/gcc-11-branch/tree/gcc-11-3-apple-si
+
+It contains the diff you can apply on top of 11.3
