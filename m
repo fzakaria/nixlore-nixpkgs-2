@@ -1,76 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.hatchling: 0.20.0 -> 0.20.1
-Date: Wed, 04 May 2022 14:51:10 +0000
-Message-ID: <171541.patch.e8255415910f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python310Packages.hatchling: 0.20.1 -> 0.22.0
+Date: Wed, 04 May 2022 14:51:11 +0000
+Message-ID: <171541.patch.96a96044c39f@nixpkgs.nixlore.dev>
 In-Reply-To: <171541@nixpkgs.nixlore.dev>
 References: <171541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171541/commits/e8255415910ff51f1d1062800b361af034610b0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171541/commits/96a96044c39f9baaef725751e64067a9d4cfa4c3
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switches to the PyPi source per the upstream maintainers request in
-https://github.com/NixOS/nixpkgs/pull/163088#issuecomment-1060748447
 ---
- .../python-modules/hatchling/default.nix      | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/hatchling/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
-index 0b433083519b..09cbdead671a 100644
+index 09cbdead671a..045bbafd6360 100644
 --- a/pkgs/development/python-modules/hatchling/default.nix
 +++ b/pkgs/development/python-modules/hatchling/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchFromGitHub
-+, fetchPypi
- , pythonOlder
- 
- # runtime
-@@ -21,23 +21,17 @@
+@@ -21,7 +21,7 @@
  
  let
    pname = "hatchling";
--  version = "0.20.0";
-+  version = "0.20.1";
+-  version = "0.20.1";
++  version = "0.22.0";
  in
  buildPythonPackage {
    inherit pname version;
-   format = "pyproject";
+@@ -29,7 +29,7 @@ buildPythonPackage {
  
--  src = fetchFromGitHub {
--    owner = "ofek";
--    repo = "hatch";
--    rev = "${pname}-v${version}";
--    hash = "sha256-Sm3utqkuofVDn815HPj501KEuypnaYKm06ehsu+m3i4=";
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-l1VRce5H3CSAwZBeuxRyy7bNpOM6zX5s2L1/DXPo/Bg=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-l1VRce5H3CSAwZBeuxRyy7bNpOM6zX5s2L1/DXPo/Bg=";
++    hash = "sha256-BUJ24F4oON/9dWpnnDNM5nIOuh3yuwlvDnLA9uQAIXo=";
    };
  
--  prePatch = ''
--    cd backend
--  '';
--
    # listed in backend/src/hatchling/ouroboros.py
-   propagatedBuildInputs = [
-     editables
-@@ -51,6 +45,7 @@ buildPythonPackage {
- 
-   pythonImportsCheck = [
-     "hatchling"
-+    "hatchling.build"
-   ];
- 
-   # tries to fetch packages from the internet
-@@ -79,6 +74,6 @@ buildPythonPackage {
-     description = "Modern, extensible Python build backend";
-     homepage = "https://ofek.dev/hatch/latest/";
-     license = licenses.mit;
--    maintainers = with maintainers; [ hexa ];
-+    maintainers = with maintainers; [ hexa ofek ];
-   };
- }
