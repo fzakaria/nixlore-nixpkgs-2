@@ -1,40 +1,32 @@
 From: "Luis Pedro Coelho" <luis@luispedro.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Static build for samtools
-Date: Wed, 04 May 2022 00:48:22 +0000
-Message-ID: <171469.patch.47588733783c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Static bwa
+Date: Wed, 04 May 2022 00:48:23 +0000
+Message-ID: <171469.patch.596c5e7ea26b@nixpkgs.nixlore.dev>
 In-Reply-To: <171469@nixpkgs.nixlore.dev>
 References: <171469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171469/commits/47588733783c4133de4973caa466d52d9c04992a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171469/commits/596c5e7ea26ba8c0bcd6d2f09ca7cb8202c20e70
 X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Curses is not supported (it may be possible to support it)
+AR needs to be passed specifically on the command line
 ---
- pkgs/applications/science/biology/samtools/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/applications/science/biology/bwa/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/science/biology/samtools/default.nix b/pkgs/applications/science/biology/samtools/default.nix
-index 98b0394c35f1..ec61e0bd7ce4 100644
---- a/pkgs/applications/science/biology/samtools/default.nix
-+++ b/pkgs/applications/science/biology/samtools/default.nix
-@@ -22,8 +22,15 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/science/biology/bwa/default.nix b/pkgs/applications/science/biology/bwa/default.nix
+index a2a11b1d4517..d4727b41bd0e 100644
+--- a/pkgs/applications/science/biology/bwa/default.nix
++++ b/pkgs/applications/science/biology/bwa/default.nix
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+     sed -i '/^CC/d' Makefile
+   '';
  
-   buildInputs = [ zlib ncurses htslib ];
- 
-+  preConfigure = lib.optional stdenv.hostPlatform.isStatic ''
-+    export LIBS="-lz -lbz2 -llzma"
-+  '';
 +  makeFlags = lib.optional stdenv.hostPlatform.isStatic "AR=${stdenv.cc.targetPrefix}ar";
 +
-   configureFlags = [ "--with-htslib=${htslib}" ]
--    ++ lib.optional (ncurses == null) "--without-curses";
-+    ++ lib.optional (ncurses == null) "--without-curses"
-+    ++ lib.optional stdenv.hostPlatform.isStatic ["--without-curses" ]
-+    ;
- 
-   preCheck = ''
-     patchShebangs test/
+   # it's unclear which headers are intended to be part of the public interface
+   # so we may find ourselves having to add more here over time
+   installPhase = ''
