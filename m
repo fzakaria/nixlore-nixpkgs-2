@@ -1,17 +1,27 @@
-From: "michielboekhoff" <michielboekhoff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openjdk18: init at 18+37
-Date: Wed, 04 May 2022 09:01:12 +0000
-Message-ID: <165354.c1117079806@nixpkgs.nixlore.dev>
-In-Reply-To: <165354@nixpkgs.nixlore.dev>
-References: <165354@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 11:48:33 +0000
+Message-ID: <165354.rc864739531@nixpkgs.nixlore.dev>
+In-Reply-To: <165354.patch.da40a449e9e7@nixpkgs.nixlore.dev>
+References: <165354@nixpkgs.nixlore.dev> <165354.patch.da40a449e9e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165354#issuecomment-1117079806
-X-GitHub-Login: michielboekhoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165354#discussion_r864739531
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been test driving this for a few weeks. It's worked great until the recent glibc upgrade to 2.34 because this is still being built with glibc 2.33 (I've confirmed rebasing fixes this).
+> diff --git a/pkgs/development/compilers/openjdk/darwin/18.nix b/pkgs/development/compilers/openjdk/darwin/18.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +
+> +    aarch64-darwin = {
+> +      arch = "aarch64";
+> +      zuluVersion = "18.28.13";
+> +      jdkVersion = "18.0.0";
+> +      sha256 = "0ch4jp2d4pjvxbmbswvjwf7w2flajrvjg5f16ggiy80y8l0y15cm";
+> +    };
+> +  }."${stdenv.hostPlatform.system}";
 
-Can we get this off the ground please? Is there anything else to do to get this into `master`?
+Missing or throw unsupported system or eval fails on other platforms.
