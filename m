@@ -1,36 +1,25 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] imlib2: 1.7.5 -> 1.8.1
-Date: Wed, 04 May 2022 06:40:26 +0000
-Message-ID: <171497.patch.688695bde7c8@nixpkgs.nixlore.dev>
-In-Reply-To: <171497@nixpkgs.nixlore.dev>
-References: <171497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: 2.9.13 -> 2.9.14
+Date: Wed, 04 May 2022 06:40:27 +0000
+Message-ID: <171461.c1116976784@nixpkgs.nixlore.dev>
+In-Reply-To: <171461@nixpkgs.nixlore.dev>
+References: <171461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497/commits/688695bde7c85088cccc1419a0f8a273966415eb
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171461#issuecomment-1116976784
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/imlib2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `staging-21.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/libraries/imlib2/default.nix b/pkgs/development/libraries/imlib2/default.nix
-index 1447a327e0df..43f3c71d394e 100644
---- a/pkgs/development/libraries/imlib2/default.nix
-+++ b/pkgs/development/libraries/imlib2/default.nix
-@@ -12,11 +12,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "imlib2";
--  version = "1.7.5";
-+  version = "1.8.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/enlightenment/${pname}-${version}.tar.xz";
--    hash = "sha256-RY2DAKp6bUzjU1GDi7pdn9+wiES9WxU8WTjs/kP/Ngo=";
-+    hash = "sha256-Ui4ecOZbwO3f4gdhfRXJo5VmKnwJBmHaqiwpT7fZ/ao=";
-   };
- 
-   buildInputs = [
+Please cherry-pick the changes locally.
+```bash
+git fetch origin staging-21.11
+git worktree add -d .worktree/backport-171461-to-staging-21.11 origin/staging-21.11
+cd .worktree/backport-171461-to-staging-21.11
+git checkout -b backport-171461-to-staging-21.11
+ancref=$(git merge-base 51a899bdc1e8b28ed6783f9d382d3b9e7838e4b2 207c4030f52ccefe6908b4589b837300bd6debfe)
+git cherry-pick -x $ancref..207c4030f52ccefe6908b4589b837300bd6debfe
+```
