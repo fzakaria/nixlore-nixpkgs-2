@@ -1,38 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfssl: 5.2.0 -> 5.3.0
-Date: Wed, 04 May 2022 12:45:34 +0000
-Message-ID: <171526.patch.716b60f62263@nixpkgs.nixlore.dev>
-In-Reply-To: <171526@nixpkgs.nixlore.dev>
-References: <171526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Add mingwW64-llvm cross-system.
+Date: Wed, 04 May 2022 12:45:43 +0000
+Message-ID: <171418.rc864786329@nixpkgs.nixlore.dev>
+In-Reply-To: <171418.patch.15aa32e08212@nixpkgs.nixlore.dev>
+References: <171418@nixpkgs.nixlore.dev> <171418.patch.15aa32e08212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171526/commits/716b60f62263e4abbfb080f56aa8733ac931779b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171418#discussion_r864786329
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wolfssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/13/bintools/default.nix b/pkgs/development/compilers/llvm/13/bintools/default.nix
+> @@ -1,11 +1,17 @@
+> [...]
+>      if stdenv.hostPlatform != stdenv.targetPlatform
+>      then "${stdenv.targetPlatform.config}-"
+>      else "";
+> -in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
+> +in runCommand "llvm-binutils-${version}" {
+> +  preferLocalBuild = true;
+> +  passthru = {
+> +    isLLD = true;
 
-diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
-index 2fc57b87ab3b..0ae563f8b193 100644
---- a/pkgs/development/libraries/wolfssl/default.nix
-+++ b/pkgs/development/libraries/wolfssl/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wolfssl";
--  version = "5.2.0";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     rev = "v${version}-stable";
--    sha256 = "1xdhbhn31q7waw7w158hz9n0vj76zlfn5njq7hncf73ks38drj6k";
-+    sha256 = "sha256-KteArWAgDohlqEYaNfzLPuBn6uy5ABA8vV/LRCVIPGA=";
-   };
- 
-   postPatch = ''
+I'm a bit torn on this one. I think it's alright and probably useful, *but* it should be introduced in a consistent manner.
+
+My proposal would be to add this separately bundled with a similar disambiguator added for `cctools` and GNU `binutils` as well. `bintools-wrapper` should also add the missing disambiguators via elaboration.
+
+For now `stdenv.hostPlatform.linker == "lld"` works just as well, with the slight disadvantage of inaccuracy if a non-default `bintools` is passed *manually*.
