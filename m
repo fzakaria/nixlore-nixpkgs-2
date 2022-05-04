@@ -1,27 +1,20 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kompute: init at 0.8.1
-Date: Wed, 04 May 2022 01:29:47 +0000
-Message-ID: <169891.rc864405635@nixpkgs.nixlore.dev>
-In-Reply-To: <169891.rc862045800@nixpkgs.nixlore.dev>
-References: <169891@nixpkgs.nixlore.dev> <169891.rc862045800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 22.0.4 -> 22.1.1
+Date: Wed, 04 May 2022 05:55:52 +0000
+Message-ID: <170003.c1116953963@nixpkgs.nixlore.dev>
+In-Reply-To: <170003@nixpkgs.nixlore.dev>
+References: <170003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169891#discussion_r864405635
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170003#issuecomment-1116953963
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kompute/default.nix b/pkgs/development/libraries/kompute/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +      Qualcomm, NVIDIA & friends). Blazing fast, mobile-enabled,
-> +      asynchronous and optimized for advanced GPU data
-> +      processing usecases. Backed by the Linux Foundation"
-> +    '';
-> +    homepage = "https://kompute.cc/";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ atila ];
-> +    platforms = platforms.all;
+This is probably not a right place for this question so my apologies in advance.
 
-@symphorien I just restricted it to linux. I spent some time trying to make the test run inside the nix-build, but since it doesn't have access to a vulkan compatible device it fails. I tried using swiftshader but that one is broken.
+In the past one could update mesa drivers without full system rebuild using `driDrivers` attribute like this
+https://github.com/NixOS/nixpkgs/issues/165636#issuecomment-1079649286
+
+PR https://github.com/NixOS/nixpkgs/pull/161085 removed this attribute and this approach no longer works. Is there some way to achieve similar result? Or this is something that was never supported/recommended in the first place and was a hack?
