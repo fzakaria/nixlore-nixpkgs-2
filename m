@@ -1,47 +1,28 @@
-From: "jaen" <jaen@users.noreply.github.com>
+From: "daristo" <daristo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: brave: gpu rasterization and hardware acceleration broken
-Date: Wed, 04 May 2022 14:12:32 +0000
-Message-ID: <137232.c1117363928@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 14:28:58 +0000
+Message-ID: <137232.c1117384076@nixpkgs.nixlore.dev>
 In-Reply-To: <137232@nixpkgs.nixlore.dev>
 References: <137232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137232#issuecomment-1117363928
-X-GitHub-Login: jaen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137232#issuecomment-1117384076
+X-GitHub-Login: daristo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexjp can you check if this also fixes your issue? Seems a bit more correct than just passing `libGL` only
+> I know this is old, but see if this will help: https://github.com/NixOS/nixpkgs/pull/170655. At least for me everything seems to work correctly. I have `brave` overridden thus (for cmdline args):
+> ```nix
+> brave.override {
+>   commandLineArgs = ''
+>     --use-gl=desktop \
+>     --ignore-gpu-blocklist \
+>     --enable-gpu-rasterization \
+>     --enable-zero-copy
+>   '';
+> }
+> ```
+> It _might_ also help for Vulkan (just override `vulkanSupport` to `true`), but it seems to break video acceleration then (maybe there's another magic incantation to fix it, but didn't yet find it).
 
-```patch
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index ed9f16066b0..775cfa61dfc 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -99,7 +99,7 @@ stdenv.mkDerivation rec {
-   dontPatchELF = true;
-   doInstallCheck = true;
-
--  nativeBuildInputs = [ dpkg wrapGAppsHook ];
-+  nativeBuildInputs = [ dpkg wrapGAppsHook addOpenGLRunpath  ];
-
-   buildInputs = [
-     # needed for GSETTINGS_SCHEMAS_PATH
-@@ -128,9 +128,11 @@ stdenv.mkDerivation rec {
-       ln -sf $BINARYWRAPPER $out/bin/brave
-
-       for exe in $out/opt/brave.com/brave/{brave,chrome_crashpad_handler}; do
--      patchelf \
--          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--          --set-rpath "${rpath}" $exe
-+          patchelf \
-+              --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+              --set-rpath "${rpath}" $exe
-+
-+          addOpenGLRunpath $exe
-       done
-
-       # Fix paths
-
-```
+The original issue might be a bit dated, but the issue is now still prevalent :).
