@@ -1,15 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fluxcd: 0.29.5 -> 0.30.2
-Date: Wed, 04 May 2022 15:40:04 +0000
-Message-ID: <171504.merged.1651678804@nixpkgs.nixlore.dev>
-In-Reply-To: <171504@nixpkgs.nixlore.dev>
-References: <171504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix / update pulseview and libsigrok
+Date: Wed, 04 May 2022 15:45:16 +0000
+Message-ID: <171380.rc864994865@nixpkgs.nixlore.dev>
+In-Reply-To: <171380.rc863744901@nixpkgs.nixlore.dev>
+References: <171380@nixpkgs.nixlore.dev> <171380.rc863744901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171504
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171380#discussion_r864994865
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae21cc8d1f31352b4e52c4b7a19969fd49d19e11.
+> diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
+> @@ -235,6 +235,8 @@ let
+>          };
+>        } ../hooks/qmake-hook.sh;
+>  
+> +      inherit stdenv;
+
+However, this still requires boost to be overridden explicitly and effectively does nothing above that for pulseview or sigrok. 
+
+So I was actually leaning towards reducing this PR to just use qtbase.stdenv, and open up a separate issue for `stdenv` in the qt scopes, which may also entail consolidating overrides for `boost` and other ABI sensitive libraries.
