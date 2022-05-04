@@ -1,694 +1,779 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poetry2nix: 1.27.1 -> 1.28.0
-Date: Wed, 04 May 2022 21:37:31 +0000
-Message-ID: <171580.patch.063015ee9c45@nixpkgs.nixlore.dev>
-In-Reply-To: <171580@nixpkgs.nixlore.dev>
-References: <171580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] home-assistant: 2022.4.7 -> 2022.5.0
+Date: Wed, 04 May 2022 21:39:50 +0000
+Message-ID: <171570.c1117961625@nixpkgs.nixlore.dev>
+In-Reply-To: <171570@nixpkgs.nixlore.dev>
+References: <171570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171580/commits/063015ee9c4583bb657c564029cfc7b921d10a70
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171570#issuecomment-1117961625
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/poetry2nix/poetry2nix/default.nix   |  12 +-
- .../tools/poetry2nix/poetry2nix/lib.nix       |   2 +-
- .../poetry2nix/overrides/build-systems.json   | 158 +++++++++++++++++-
- .../poetry2nix/overrides/default.nix          | 102 ++++++++++-
- 4 files changed, 262 insertions(+), 12 deletions(-)
+Result of `nixpkgs-review pr 171570` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
-index 6489a23c37d8..f42ee6b79cc0 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   # Poetry2nix version
--  version = "1.27.1";
-+  version = "1.28.0";
- 
-   inherit (poetryLib) isCompatible readTOML moduleName;
- 
-@@ -287,12 +287,20 @@ lib.makeScope pkgs.newScope (self: {
-         (name: value: projectDir + "/${value.path}")
-         (lib.filterAttrs (name: dep: dep.develop or false && hasAttr "path" dep) set);
- 
--      editablePackageSources' = (
-+      excludedEditablePackageNames = builtins.filter
-+        (pkg: editablePackageSources."${pkg}" == null)
-+        (builtins.attrNames editablePackageSources);
-+
-+      allEditablePackageSources = (
-         (getEditableDeps (pyProject.tool.poetry."dependencies" or { }))
-         // (getEditableDeps (pyProject.tool.poetry."dev-dependencies" or { }))
-         // editablePackageSources
-       );
- 
-+      editablePackageSources' = builtins.removeAttrs
-+        allEditablePackageSources
-+        excludedEditablePackageNames;
-+
-       poetryPython = self.mkPoetryPackages {
-         inherit pyproject poetrylock overrides python pwd preferWheels pyProject;
-         editablePackageSources = editablePackageSources';
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix b/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
-index a905d302d2a9..b5bf0c975e05 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
-@@ -180,7 +180,7 @@ let
-       hasGitIgnore = builtins.pathExists gitIgnore;
-       gitIgnores = if hasGitIgnore then [ gitIgnore ] else [ ];
-     in
--    lib.optionals (builtins.toString path != "/" && ! isGitRoot) (findGitIgnores parent) ++ gitIgnores;
-+    lib.optionals (builtins.pathExists path && builtins.toString path != "/" && ! isGitRoot) (findGitIgnores parent) ++ gitIgnores;
- 
-   /*
-     Provides a source filtering mechanism that:
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
-index e3c74473b8cc..e4d64b05b997 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
-@@ -29,6 +29,9 @@
-   "aioflo": [
-     "poetry-core"
-   ],
-+  "aiogithubapi": [
-+    "poetry-core"
-+  ],
-   "aioguardian": [
-     "poetry-core"
-   ],
-@@ -89,9 +92,21 @@
-   "amqtt": [
-     "poetry-core"
-   ],
-+  "ansible-doctor": [
-+    "poetry-core"
-+  ],
-+  "ansible-later": [
-+    "poetry-core"
-+  ],
-+  "ansible-runner": [
-+    "pbr"
-+  ],
-   "apache-beam": [
-     "cython"
-   ],
-+  "aplpy": [
-+    "cython"
-+  ],
-   "argon2_cffi": [
-     "flitBuildHook"
-   ],
-@@ -114,15 +129,24 @@
-   "atomman": [
-     "cython"
-   ],
-+  "atpublic": [
-+    "pdm-pep517"
-+  ],
-   "autarco": [
-     "poetry-core"
-   ],
-   "authcaptureproxy": [
-     "poetry-core"
-   ],
-+  "av": [
-+    "cython"
-+  ],
-   "awesomeversion": [
-     "poetry-core"
-   ],
-+  "aws-adfs": [
-+    "poetry-core"
-+  ],
-   "aws-error-utils": [
-     "poetry"
-   ],
-@@ -147,6 +171,9 @@
-   "boltztrap2": [
-     "cython"
-   ],
-+  "bsblan": [
-+    "poetry-core"
-+  ],
-   "build": [
-     "flit-core"
-   ],
-@@ -183,6 +210,9 @@
-   "clikit": [
-     "poetry-core"
-   ],
-+  "cloudflare-dyndns": [
-+    "poetry"
-+  ],
-   "collections-extended": [
-     "poetry-core"
-   ],
-@@ -210,7 +240,8 @@
-     "poetry-core"
-   ],
-   "cssselect2": [
--    "flit"
-+    "flit",
-+    "flit-core"
-   ],
-   "cwcwidth": [
-     "cython"
-@@ -224,9 +255,15 @@
-   "cypari2": [
-     "cython"
-   ],
-+  "cypherpunkpay": [
-+    "poetry-core"
-+  ],
-   "cysignals": [
-     "cython"
-   ],
-+  "datadog": [
-+    "hatchling"
-+  ],
-   "datrie": [
-     "cython"
-   ],
-@@ -260,6 +297,9 @@
-   "doc8": [
-     "pbr"
-   ],
-+  "docstring-parser": [
-+    "poetry-core"
-+  ],
-   "dtlssocket": [
-     "cython"
-   ],
-@@ -301,7 +341,8 @@
-     "poetry-core"
-   ],
-   "entrypoints": [
--    "flit"
-+    "flit",
-+    "flit-core"
-   ],
-   "enturclient": [
-     "poetry-core"
-@@ -309,6 +350,13 @@
-   "enumatch": [
-     "poetry"
-   ],
-+  "exceptiongroup": [
-+    "flit-core",
-+    "flitBuildHook"
-+  ],
-+  "falcon": [
-+    "cython"
-+  ],
-   "fastapi": [
-     "flitBuildHook"
-   ],
-@@ -378,6 +426,9 @@
-   "generic": [
-     "poetry-core"
-   ],
-+  "gensim": [
-+    "cython"
-+  ],
-   "glances-api": [
-     "poetry-core"
-   ],
-@@ -492,9 +543,15 @@
-   "ipwhl": [
-     "flitBuildHook"
-   ],
-+  "iso8601": [
-+    "poetry-core"
-+  ],
-   "isort": [
-     "poetry-core"
-   ],
-+  "jarowinkler": [
-+    "cython"
-+  ],
-   "jedi-language-server": [
-     "poetry"
-   ],
-@@ -519,6 +576,12 @@
-   "jupyterlab": [
-     "jupyter-packaging"
-   ],
-+  "jupyterlab-code-formatter": [
-+    "jupyter-packaging"
-+  ],
-+  "jupyterlab-pygments": [
-+    "jupyter-packaging"
-+  ],
-   "keystoneauth1": [
-     "pbr"
-   ],
-@@ -537,6 +600,9 @@
-   "ldappool": [
-     "pbr"
-   ],
-+  "levenshtein": [
-+    "cython"
-+  ],
-   "libgpuarray": [
-     "cython"
-   ],
-@@ -564,6 +630,9 @@
-   "lockfile": [
-     "pbr"
-   ],
-+  "lsassy": [
-+    "poetry-core"
-+  ],
-   "luftdaten": [
-     "poetry-core"
-   ],
-@@ -585,6 +654,9 @@
-   "marisa-trie": [
-     "cython"
-   ],
-+  "markdown-it-py": [
-+    "flit-core"
-+  ],
-   "mask-rcnn": [
-     "cython"
-   ],
-@@ -607,6 +679,9 @@
-   "memory-allocator": [
-     "cython"
-   ],
-+  "meteofrance-api": [
-+    "poetry"
-+  ],
-   "metprint": [
-     "poetry-core"
-   ],
-@@ -618,6 +693,7 @@
-     "poetry"
-   ],
-   "mkdocs-jupyter": [
-+    "ipython_genutils",
-     "poetry-core"
-   ],
-   "mkdocs-literate-nav": [
-@@ -674,6 +750,9 @@
-   "netdata": [
-     "poetry-core"
-   ],
-+  "netutils": [
-+    "poetry-core"
-+  ],
-   "newversion": [
-     "poetry-core"
-   ],
-@@ -689,6 +768,9 @@
-   "nkdfu": [
-     "flitBuildHook"
-   ],
-+  "notebook-shim": [
-+    "jupyter-packaging"
-+  ],
-   "notus-scanner": [
-     "poetry-core"
-   ],
-@@ -728,6 +810,9 @@
-   "openvino": [
-     "cython"
-   ],
-+  "ordered-set": [
-+    "flit-core"
-+  ],
-   "ormar": [
-     "poetry-core"
-   ],
-@@ -807,6 +892,9 @@
-   "poetry": [
-     "poetry-core"
-   ],
-+  "poetry-dynamic-versioning": [
-+    "poetry-core"
-+  ],
-   "poetry2conda": [
-     "poetry"
-   ],
-@@ -930,6 +1018,9 @@
-   "pymaven-patch": [
-     "pbr"
-   ],
-+  "pymdown-extensions": [
-+    "hatchling"
-+  ],
-   "pymfy": [
-     "poetry-core"
-   ],
-@@ -954,6 +1045,9 @@
-   "pyoverkiz": [
-     "poetry-core"
-   ],
-+  "pyparsing": [
-+    "flit-core"
-+  ],
-   "pypass": [
-     "pbr"
-   ],
-@@ -978,12 +1072,21 @@
-   "pyproject-flake8": [
-     "flit-core"
-   ],
-+  "pypsrp": [
-+    "poetry-core"
-+  ],
-   "pyquil": [
-     "poetry-core"
-   ],
-+  "pyrad": [
-+    "poetry-core"
-+  ],
-   "pyregion": [
-     "cython"
-   ],
-+  "pyrevolve": [
-+    "cython"
-+  ],
-   "pyrmvtransport": [
-     "flit"
-   ],
-@@ -999,6 +1102,9 @@
-   "pysigma": [
-     "poetry-core"
-   ],
-+  "pysigma-backend-insightidr": [
-+    "poetry-core"
-+  ],
-   "pysigma-backend-splunk": [
-     "poetry-core"
-   ],
-@@ -1008,14 +1114,30 @@
-   "pysigma-pipeline-sysmon": [
-     "poetry-core"
-   ],
-+  "pysigma-pipeline-windows": [
-+    "poetry-core"
-+  ],
-+  "pyslurm": [
-+    "cython"
-+  ],
-   "pysmf": [
-     "cython"
-   ],
-   "pysml": [
-     "poetry-core"
-   ],
-+  "pysnmp-pyasn1": [
-+    "poetry-core"
-+  ],
-+  "pysnmp-pysmi": [
-+    "poetry-core"
-+  ],
-+  "pysnmplib": [
-+    "poetry-core"
-+  ],
-   "pysnow": [
--    "poetry"
-+    "poetry",
-+    "poetry-core"
-   ],
-   "pysptk": [
-     "cython"
-@@ -1035,6 +1157,9 @@
-   "pytest-httpserver": [
-     "poetry-core"
-   ],
-+  "pytest-isort": [
-+    "poetry-core"
-+  ],
-   "pytest-mockservers": [
-     "poetry-core"
-   ],
-@@ -1097,6 +1222,9 @@
-   "python-openstackclient": [
-     "pbr"
-   ],
-+  "python-pae": [
-+    "poetry-core"
-+  ],
-   "python-pkcs11": [
-     "cython"
-   ],
-@@ -1215,7 +1343,8 @@
-     "poetry-core"
-   ],
-   "rokuecp": [
--    "poetry"
-+    "poetry",
-+    "poetry-core"
-   ],
-   "roombapy": [
-     "poetry-core"
-@@ -1280,6 +1409,9 @@
-   "sentinel": [
-     "poetry-core"
-   ],
-+  "seventeentrack": [
-+    "poetry-core"
-+  ],
-   "sfepy": [
-     "cython"
-   ],
-@@ -1301,9 +1433,15 @@
-   "slowapi": [
-     "poetry-core"
-   ],
-+  "socksio": [
-+    "flit-core"
-+  ],
-   "solo-python": [
-     "flitBuildHook"
-   ],
-+  "soupsieve": [
-+    "hatchling"
-+  ],
-   "spacy-pkuseg": [
-     "cython"
-   ],
-@@ -1425,7 +1563,8 @@
-     "cython"
-   ],
-   "testpath": [
--    "flit"
-+    "flit",
-+    "flit-core"
-   ],
-   "testrepository": [
-     "pbr"
-@@ -1505,6 +1644,9 @@
-   "typing-extensions": [
-     "flit-core"
-   ],
-+  "uharfbuzz": [
-+    "cython"
-+  ],
-   "unpaddedbase64": [
-     "poetry-core"
-   ],
-@@ -1550,8 +1692,14 @@
-   "yoda": [
-     "cython"
-   ],
-+  "yte": [
-+    "poetry-core"
-+  ],
-   "zeversolarlocal": [
-     "flit-core",
-     "flitBuildHook"
-+  ],
-+  "zwave-me-ws": [
-+    "poetry-core"
-   ]
- }
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-index 5439f1814dc5..a04e2d65385c 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-@@ -8,13 +8,14 @@ let
-     { self
-     , drv
-     , attr
-+    , extraAttrs ? [ ]
-     }:
-     let
-       buildSystem = if attr == "cython" then self.python.pythonForBuild.pkgs.cython else self.${attr};
-     in
-     (
-       # Flit only works on Python3
--      if (attr == "flit-core" || attr == "flit") && !self.isPy3k then drv
-+      if (attr == "flit-core" || attr == "flit" || attr == "hatchling") && !self.isPy3k then drv
-       else
-         drv.overridePythonAttrs (
-           old:
-@@ -23,7 +24,7 @@ let
-             { }
-           else
-             {
--              nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ self.${attr} ];
-+              nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ self.${attr} ] ++ map (a: self.${a}) extraAttrs;
-             }
-         )
-     );
-@@ -55,6 +56,16 @@ lib.composeManyExtensions [
-         systems)
-       buildSystems)
- 
-+  # Build systems with conditionals
-+  (self: super: {
-+
-+    platformdirs =
-+      if lib.versionAtLeast super.platformdirs.version "2.5.2"
-+      then addBuildSystem { inherit self; drv = super.platformdirs; attr = "hatchling"; extraAttrs = [ "hatch-vcs" ]; }
-+      else super.platformdirs;
-+
-+  })
-+
-   # Build fixes
-   (self: super:
-     let
-@@ -437,6 +448,17 @@ lib.composeManyExtensions [
-         }
-       );
- 
-+      # Setuptools >= 60 broke build_py_2to3
-+      docutils =
-+        if lib.versionOlder super.docutils.version "0.16" && lib.versionAtLeast super.setuptools.version "60" then
-+          (
-+            super.docutils.overridePythonAttrs (
-+              old: {
-+                SETUPTOOLS_USE_DISTUTILS = "stdlib";
-+              }
-+            )
-+          ) else super.docutils;
-+
-       # Environment markers are not always included (depending on how a dep was defined)
-       enum34 = if self.pythonAtLeast "3.4" then null else super.enum34;
- 
-@@ -844,6 +866,17 @@ lib.composeManyExtensions [
-         }
-       );
- 
-+      lsassy =
-+        if super.lsassy.version == "3.1.1" then
-+          super.lsassy.overridePythonAttrs
-+            (old: {
-+              # pyproject.toml contains a constraint `rich = "^10.6.0"` which is not replicated in setup.py
-+              # hence pypi misses it and poetry pins rich to 11.0.0
-+              preConfigure = (old.preConfigure or "") + ''
-+                rm pyproject.toml
-+              '';
-+            }) else super.lsassy;
-+
-       lxml = super.lxml.overridePythonAttrs (
-         old: {
-           nativeBuildInputs = with pkgs.buildPackages; (old.nativeBuildInputs or [ ]) ++ [ pkg-config libxml2.dev libxslt.dev ] ++ lib.optionals stdenv.isDarwin [ xcodebuild ];
-@@ -1143,6 +1176,26 @@ lib.composeManyExtensions [
-         }
-       );
- 
-+      orjson =
-+        let
-+          getCargoHash = version: {
-+            "3.6.7" = "sha256-sz2k9podPB6QSptkyOu7+BoVTrKhefizRtYU+MICPt4=";
-+            "3.6.8" = "sha256-vpfceVtYkU09xszNIihY1xbqGWieqDquxwsAmDH8jd4=";
-+          }.${version} or null;
-+        in
-+        super.orjson.overridePythonAttrs (old: {
-+          cargoDeps = pkgs.rustPlatform.fetchCargoTarball {
-+            inherit (old) src;
-+            name = "${old.pname}-${old.version}";
-+            hash = getCargoHash old.version;
-+          };
-+          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
-+            pkgs.rustPlatform.cargoSetupHook
-+            pkgs.rustPlatform.maturinBuildHook
-+          ];
-+          buildInputs = (old.buildInputs or [ ]) ++ lib.optional pkgs.stdenv.isDarwin pkgs.libiconv;
-+        });
-+
-       osqp = super.osqp.overridePythonAttrs (
-         old: {
-           nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.cmake ];
-@@ -1150,6 +1203,29 @@ lib.composeManyExtensions [
-         }
-       );
- 
-+
-+      pandas = super.pandas.overridePythonAttrs (old: {
-+
-+        buildInputs = old.buildInputs or [ ] ++ lib.optional stdenv.isDarwin pkgs.libcxx;
-+
-+        # Doesn't work with -Werror,-Wunused-command-line-argument
-+        # https://github.com/NixOS/nixpkgs/issues/39687
-+        hardeningDisable = lib.optional stdenv.cc.isClang "strictoverflow";
-+
-+        # For OSX, we need to add a dependency on libcxx, which provides
-+        # `complex.h` and other libraries that pandas depends on to build.
-+        postPatch = lib.optionalString stdenv.isDarwin ''
-+          cpp_sdk="${lib.getDev pkgs.libcxx}/include/c++/v1";
-+          echo "Adding $cpp_sdk to the setup.py common_include variable"
-+          substituteInPlace setup.py \
-+            --replace "['pandas/src/klib', 'pandas/src']" \
-+                      "['pandas/src/klib', 'pandas/src', '$cpp_sdk']"
-+        '';
-+
-+
-+        enableParallelBuilding = true;
-+      });
-+
-       pantalaimon = super.pantalaimon.overridePythonAttrs (old: {
-         nativeBuildInputs = old.nativeBuildInputs or [ ] ++ [ pkgs.installShellFiles ];
-         postInstall = old.postInstall or "" + ''
-@@ -1196,8 +1272,12 @@ lib.composeManyExtensions [
- 
-       pillow = super.pillow.overridePythonAttrs (
-         old: {
--          nativeBuildInputs = [ pkg-config self.pytest-runner ] ++ (old.nativeBuildInputs or [ ]);
--          buildInputs = with pkgs; [ freetype libjpeg zlib libtiff libwebp tcl lcms2 ] ++ (old.buildInputs or [ ]);
-+          nativeBuildInputs = (old.nativeBuildInputs or [ ])
-+            ++ [ pkg-config self.pytest-runner ];
-+          buildInputs = with pkgs; (old.buildInputs or [ ])
-+            ++ [ freetype libjpeg zlib libtiff libwebp tcl lcms2 ]
-+            ++ lib.optionals (lib.versionAtLeast old.version "7.1.0") [ xorg.libxcb ]
-+            ++ lib.optionals (self.isPyPy) [ tk xorg.libX11 ];
-         }
-       );
- 
-@@ -1246,6 +1326,14 @@ lib.composeManyExtensions [
-         }
-       );
- 
-+      psycopg2cffi = super.psycopg2cffi.overridePythonAttrs (
-+        old: {
-+          buildInputs = (old.buildInputs or [ ])
-+            ++ lib.optional stdenv.isDarwin pkgs.openssl;
-+          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.postgresql ];
-+        }
-+      );
-+
-       py-solc-x = super.py-solc-x.overridePythonAttrs (
-         old: {
-           preConfigure = ''
-@@ -1860,6 +1948,12 @@ lib.composeManyExtensions [
- 
-       });
- 
-+      soundfile = super.soundfile.overridePythonAttrs (old: {
-+        postPatch = ''
-+          substituteInPlace soundfile.py --replace "_find_library('sndfile')" "'${pkgs.libsndfile.out}/lib/libsndfile${stdenv.hostPlatform.extensions.sharedLibrary}'"
-+        '';
-+      });
-+
-       systemd-python = super.systemd-python.overridePythonAttrs (old: {
-         buildInputs = old.buildInputs ++ [ pkgs.systemd ];
-         nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.pkg-config ];
+  6 packages marked as broken and skipped:
+
+- home-assistant-component-tests.airtouch4
+- home-assistant-component-tests.bsblan
+- home-assistant-component-tests.dnsip
+- home-assistant-component-tests.efergy
+- home-assistant-component-tests.ssdp
+- home-assistant-component-tests.subaru
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  1 package failed to build:
+
+- elasticsearch-curator
+
+  744 packages built:
+
+- appdaemon
+- dvc
+- dvc-with-remotes
+- esphome
+- gnomecast
+- home-assistant
+- home-assistant-component-tests.abode
+- home-assistant-component-tests.accuweather
+- home-assistant-component-tests.acmeda
+- home-assistant-component-tests.adax
+- home-assistant-component-tests.adguard
+- home-assistant-component-tests.advantage_air
+- home-assistant-component-tests.aemet
+- home-assistant-component-tests.agent_dvr
+- home-assistant-component-tests.air_quality
+- home-assistant-component-tests.airly
+- home-assistant-component-tests.airnow
+- home-assistant-component-tests.airthings
+- home-assistant-component-tests.airvisual
+- home-assistant-component-tests.airzone
+- home-assistant-component-tests.alarm_control_panel
+- home-assistant-component-tests.alarmdecoder
+- home-assistant-component-tests.alert
+- home-assistant-component-tests.alexa
+- home-assistant-component-tests.almond
+- home-assistant-component-tests.ambee
+- home-assistant-component-tests.amberelectric
+- home-assistant-component-tests.ambiclimate
+- home-assistant-component-tests.ambient_station
+- home-assistant-component-tests.analytics
+- home-assistant-component-tests.androidtv
+- home-assistant-component-tests.apache_kafka
+- home-assistant-component-tests.api
+- home-assistant-component-tests.apple_tv
+- home-assistant-component-tests.apprise
+- home-assistant-component-tests.aprs
+- home-assistant-component-tests.arcam_fmj
+- home-assistant-component-tests.aseko_pool_live
+- home-assistant-component-tests.asuswrt
+- home-assistant-component-tests.atag
+- home-assistant-component-tests.august
+- home-assistant-component-tests.aurora
+- home-assistant-component-tests.aurora_abb_powerone
+- home-assistant-component-tests.aussie_broadband
+- home-assistant-component-tests.auth
+- home-assistant-component-tests.automation
+- home-assistant-component-tests.awair
+- home-assistant-component-tests.aws
+- home-assistant-component-tests.axis
+- home-assistant-component-tests.azure_devops
+- home-assistant-component-tests.azure_event_hub
+- home-assistant-component-tests.backup
+- home-assistant-component-tests.balboa
+- home-assistant-component-tests.bayesian
+- home-assistant-component-tests.binary_sensor
+- home-assistant-component-tests.blackbird
+- home-assistant-component-tests.blebox
+- home-assistant-component-tests.blink
+- home-assistant-component-tests.blueprint
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bmw_connected_drive
+- home-assistant-component-tests.bond
+- home-assistant-component-tests.bosch_shc
+- home-assistant-component-tests.braviatv
+- home-assistant-component-tests.broadlink
+- home-assistant-component-tests.brother
+- home-assistant-component-tests.buienradar
+- home-assistant-component-tests.button
+- home-assistant-component-tests.caldav
+- home-assistant-component-tests.calendar
+- home-assistant-component-tests.camera
+- home-assistant-component-tests.canary
+- home-assistant-component-tests.cast
+- home-assistant-component-tests.cert_expiry
+- home-assistant-component-tests.climacell
+- home-assistant-component-tests.climate
+- home-assistant-component-tests.cloud
+- home-assistant-component-tests.cloudflare
+- home-assistant-component-tests.co2signal
+- home-assistant-component-tests.color_extractor
+- home-assistant-component-tests.comfoconnect
+- home-assistant-component-tests.command_line
+- home-assistant-component-tests.compensation
+- home-assistant-component-tests.config
+- home-assistant-component-tests.configurator
+- home-assistant-component-tests.control4
+- home-assistant-component-tests.conversation
+- home-assistant-component-tests.coolmaster
+- home-assistant-component-tests.coronavirus
+- home-assistant-component-tests.counter
+- home-assistant-component-tests.cover
+- home-assistant-component-tests.cpuspeed
+- home-assistant-component-tests.crownstone
+- home-assistant-component-tests.daikin
+- home-assistant-component-tests.darksky
+- home-assistant-component-tests.datadog
+- home-assistant-component-tests.debugpy
+- home-assistant-component-tests.deconz
+- home-assistant-component-tests.default_config
+- home-assistant-component-tests.deluge
+- home-assistant-component-tests.demo
+- home-assistant-component-tests.denonavr
+- home-assistant-component-tests.derivative
+- home-assistant-component-tests.device_automation
+- home-assistant-component-tests.device_sun_light_trigger
+- home-assistant-component-tests.device_tracker
+- home-assistant-component-tests.devolo_home_control
+- home-assistant-component-tests.devolo_home_network
+- home-assistant-component-tests.dexcom
+- home-assistant-component-tests.dhcp
+- home-assistant-component-tests.diagnostics
+- home-assistant-component-tests.dialogflow
+- home-assistant-component-tests.directv
+- home-assistant-component-tests.discord
+- home-assistant-component-tests.discovery
+- home-assistant-component-tests.dlna_dmr
+- home-assistant-component-tests.dlna_dms
+- home-assistant-component-tests.doorbird
+- home-assistant-component-tests.dsmr
+- home-assistant-component-tests.dte_energy_bridge
+- home-assistant-component-tests.duckdns
+- home-assistant-component-tests.dunehd
+- home-assistant-component-tests.dynalite
+- home-assistant-component-tests.eafm
+- home-assistant-component-tests.ecobee
+- home-assistant-component-tests.econet
+- home-assistant-component-tests.elgato
+- home-assistant-component-tests.elkm1
+- home-assistant-component-tests.elmax
+- home-assistant-component-tests.emonitor
+- home-assistant-component-tests.emulated_hue
+- home-assistant-component-tests.emulated_kasa
+- home-assistant-component-tests.emulated_roku
+- home-assistant-component-tests.energy
+- home-assistant-component-tests.enocean
+- home-assistant-component-tests.enphase_envoy
+- home-assistant-component-tests.environment_canada
+- home-assistant-component-tests.epson
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.everlights
+- home-assistant-component-tests.evil_genius_labs
+- home-assistant-component-tests.ezviz
+- home-assistant-component-tests.faa_delays
+- home-assistant-component-tests.facebook
+- home-assistant-component-tests.facebox
+- home-assistant-component-tests.fail2ban
+- home-assistant-component-tests.fan
+- home-assistant-component-tests.feedreader
+- home-assistant-component-tests.ffmpeg
+- home-assistant-component-tests.fibaro
+- home-assistant-component-tests.fido
+- home-assistant-component-tests.file
+- home-assistant-component-tests.filesize
+- home-assistant-component-tests.filter
+- home-assistant-component-tests.fireservicerota
+- home-assistant-component-tests.firmata
+- home-assistant-component-tests.fivem
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.flic
+- home-assistant-component-tests.flick_electric
+- home-assistant-component-tests.flipr
+- home-assistant-component-tests.flo
+- home-assistant-component-tests.flume
+- home-assistant-component-tests.flunearyou
+- home-assistant-component-tests.flux
+- home-assistant-component-tests.flux_led
+- home-assistant-component-tests.folder
+- home-assistant-component-tests.folder_watcher
+- home-assistant-component-tests.foobot
+- home-assistant-component-tests.forecast_solar
+- home-assistant-component-tests.foscam
+- home-assistant-component-tests.freebox
+- home-assistant-component-tests.freedns
+- home-assistant-component-tests.freedompro
+- home-assistant-component-tests.fritz
+- home-assistant-component-tests.fritzbox
+- home-assistant-component-tests.fritzbox_callmonitor
+- home-assistant-component-tests.fronius
+- home-assistant-component-tests.frontend
+- home-assistant-component-tests.garages_amsterdam
+- home-assistant-component-tests.gdacs
+- home-assistant-component-tests.generic
+- home-assistant-component-tests.generic_hygrostat
+- home-assistant-component-tests.generic_thermostat
+- home-assistant-component-tests.geo_json_events
+- home-assistant-component-tests.geo_location
+- home-assistant-component-tests.geo_rss_events
+- home-assistant-component-tests.geofency
+- home-assistant-component-tests.geonetnz_quakes
+- home-assistant-component-tests.geonetnz_volcano
+- home-assistant-component-tests.gios
+- home-assistant-component-tests.github
+- home-assistant-component-tests.glances
+- home-assistant-component-tests.goalzero
+- home-assistant-component-tests.gogogate2
+- home-assistant-component-tests.goodwe
+- home-assistant-component-tests.google
+- home-assistant-component-tests.google_assistant
+- home-assistant-component-tests.google_domains
+- home-assistant-component-tests.google_pubsub
+- home-assistant-component-tests.google_translate
+- home-assistant-component-tests.google_travel_time
+- home-assistant-component-tests.google_wifi
+- home-assistant-component-tests.gpslogger
+- home-assistant-component-tests.graphite
+- home-assistant-component-tests.gree
+- home-assistant-component-tests.group
+- home-assistant-component-tests.growatt_server
+- home-assistant-component-tests.guardian
+- home-assistant-component-tests.habitica
+- home-assistant-component-tests.hangouts
+- home-assistant-component-tests.harmony
+- home-assistant-component-tests.hassio
+- home-assistant-component-tests.hddtemp
+- home-assistant-component-tests.heos
+- home-assistant-component-tests.here_travel_time
+- home-assistant-component-tests.hisense_aehw4a1
+- home-assistant-component-tests.history
+- home-assistant-component-tests.history_stats
+- home-assistant-component-tests.hive
+- home-assistant-component-tests.hlk_sw16
+- home-assistant-component-tests.home_connect
+- home-assistant-component-tests.home_plus_control
+- home-assistant-component-tests.homeassistant
+- home-assistant-component-tests.homekit
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.homematic
+- home-assistant-component-tests.homematicip_cloud
+- home-assistant-component-tests.homewizard
+- home-assistant-component-tests.honeywell
+- home-assistant-component-tests.html5
+- home-assistant-component-tests.http
+- home-assistant-component-tests.huawei_lte
+- home-assistant-component-tests.hue
+- home-assistant-component-tests.huisbaasje
+- home-assistant-component-tests.humidifier
+- home-assistant-component-tests.hunterdouglas_powerview
+- home-assistant-component-tests.hvv_departures
+- home-assistant-component-tests.hyperion
+- home-assistant-component-tests.ialarm
+- home-assistant-component-tests.iaqualink
+- home-assistant-component-tests.icloud
+- home-assistant-component-tests.ifttt
+- home-assistant-component-tests.ign_sismologia
+- home-assistant-component-tests.image
+- home-assistant-component-tests.image_processing
+- home-assistant-component-tests.imap_email_content
+- home-assistant-component-tests.influxdb
+- home-assistant-component-tests.input_boolean
+- home-assistant-component-tests.input_button
+- home-assistant-component-tests.input_datetime
+- home-assistant-component-tests.input_number
+- home-assistant-component-tests.input_select
+- home-assistant-component-tests.input_text
+- home-assistant-component-tests.integration
+- home-assistant-component-tests.intellifire
+- home-assistant-component-tests.intent
+- home-assistant-component-tests.intent_script
+- home-assistant-component-tests.ios
+- home-assistant-component-tests.iotawatt
+- home-assistant-component-tests.ipma
+- home-assistant-component-tests.ipp
+- home-assistant-component-tests.iqvia
+- home-assistant-component-tests.islamic_prayer_times
+- home-assistant-component-tests.isy994
+- home-assistant-component-tests.izone
+- home-assistant-component-tests.jellyfin
+- home-assistant-component-tests.jewish_calendar
+- home-assistant-component-tests.juicenet
+- home-assistant-component-tests.keenetic_ndms2
+- home-assistant-component-tests.kira
+- home-assistant-component-tests.kmtronic
+- home-assistant-component-tests.knx
+- home-assistant-component-tests.kodi
+- home-assistant-component-tests.konnected
+- home-assistant-component-tests.kraken
+- home-assistant-component-tests.kulersky
+- home-assistant-component-tests.lastfm
+- home-assistant-component-tests.launch_library
+- home-assistant-component-tests.lcn
+- home-assistant-component-tests.light
+- home-assistant-component-tests.litterrobot
+- home-assistant-component-tests.local_file
+- home-assistant-component-tests.local_ip
+- home-assistant-component-tests.locative
+- home-assistant-component-tests.lock
+- home-assistant-component-tests.logbook
+- home-assistant-component-tests.logentries
+- home-assistant-component-tests.logger
+- home-assistant-component-tests.london_air
+- home-assistant-component-tests.lookin
+- home-assistant-component-tests.lovelace
+- home-assistant-component-tests.luftdaten
+- home-assistant-component-tests.lutron_caseta
+- home-assistant-component-tests.lyric
+- home-assistant-component-tests.mailbox
+- home-assistant-component-tests.manual
+- home-assistant-component-tests.manual_mqtt
+- home-assistant-component-tests.maxcube
+- home-assistant-component-tests.mazda
+- home-assistant-component-tests.media_player
+- home-assistant-component-tests.media_source
+- home-assistant-component-tests.melcloud
+- home-assistant-component-tests.meraki
+- home-assistant-component-tests.met
+- home-assistant-component-tests.met_eireann
+- home-assistant-component-tests.meteo_france
+- home-assistant-component-tests.meteoclimatic
+- home-assistant-component-tests.microsoft_face
+- home-assistant-component-tests.microsoft_face_detect
+- home-assistant-component-tests.microsoft_face_identify
+- home-assistant-component-tests.mikrotik
+- home-assistant-component-tests.mill
+- home-assistant-component-tests.min_max
+- home-assistant-component-tests.minecraft_server
+- home-assistant-component-tests.minio
+- home-assistant-component-tests.mjpeg
+- home-assistant-component-tests.mobile_app
+- home-assistant-component-tests.modbus
+- home-assistant-component-tests.modem_callerid
+- home-assistant-component-tests.modern_forms
+- home-assistant-component-tests.mold_indicator
+- home-assistant-component-tests.moon
+- home-assistant-component-tests.motion_blinds
+- home-assistant-component-tests.motioneye
+- home-assistant-component-tests.mqtt
+- home-assistant-component-tests.mqtt_eventstream
+- home-assistant-component-tests.mqtt_json
+- home-assistant-component-tests.mqtt_room
+- home-assistant-component-tests.mqtt_statestream
+- home-assistant-component-tests.mullvad
+- home-assistant-component-tests.mutesync
+- home-assistant-component-tests.my
+- home-assistant-component-tests.myq
+- home-assistant-component-tests.mysensors
+- home-assistant-component-tests.mythicbeastsdns
+- home-assistant-component-tests.nam
+- home-assistant-component-tests.namecheapdns
+- home-assistant-component-tests.nanoleaf
+- home-assistant-component-tests.neato
+- home-assistant-component-tests.ness_alarm
+- home-assistant-component-tests.nest
+- home-assistant-component-tests.netatmo
+- home-assistant-component-tests.netgear
+- home-assistant-component-tests.network
+- home-assistant-component-tests.nexia
+- home-assistant-component-tests.nightscout
+- home-assistant-component-tests.nina
+- home-assistant-component-tests.no_ip
+- home-assistant-component-tests.notify
+- home-assistant-component-tests.notion
+- home-assistant-component-tests.nsw_rural_fire_service_feed
+- home-assistant-component-tests.nuki
+- home-assistant-component-tests.number
+- home-assistant-component-tests.nut
+- home-assistant-component-tests.nws
+- home-assistant-component-tests.nx584
+- home-assistant-component-tests.octoprint
+- home-assistant-component-tests.omnilogic
+- home-assistant-component-tests.onboarding
+- home-assistant-component-tests.oncue
+- home-assistant-component-tests.ondilo_ico
+- home-assistant-component-tests.onewire
+- home-assistant-component-tests.onvif
+- home-assistant-component-tests.open_meteo
+- home-assistant-component-tests.openalpr_cloud
+- home-assistant-component-tests.openalpr_local
+- home-assistant-component-tests.openerz
+- home-assistant-component-tests.opengarage
+- home-assistant-component-tests.openhardwaremonitor
+- home-assistant-component-tests.opentherm_gw
+- home-assistant-component-tests.openuv
+- home-assistant-component-tests.openweathermap
+- home-assistant-component-tests.opnsense
+- home-assistant-component-tests.overkiz
+- home-assistant-component-tests.ovo_energy
+- home-assistant-component-tests.owntracks
+- home-assistant-component-tests.p1_monitor
+- home-assistant-component-tests.panel_custom
+- home-assistant-component-tests.panel_iframe
+- home-assistant-component-tests.peco
+- home-assistant-component-tests.persistent_notification
+- home-assistant-component-tests.person
+- home-assistant-component-tests.philips_js
+- home-assistant-component-tests.pi_hole
+- home-assistant-component-tests.picnic
+- home-assistant-component-tests.ping
+- home-assistant-component-tests.plaato
+- home-assistant-component-tests.plant
+- home-assistant-component-tests.plex
+- home-assistant-component-tests.plugwise
+- home-assistant-component-tests.point
+- home-assistant-component-tests.poolsense
+- home-assistant-component-tests.profiler
+- home-assistant-component-tests.prometheus
+- home-assistant-component-tests.prosegur
+- home-assistant-component-tests.proximity
+- home-assistant-component-tests.pure_energie
+- home-assistant-component-tests.push
+- home-assistant-component-tests.pushbullet
+- home-assistant-component-tests.pvoutput
+- home-assistant-component-tests.pvpc_hourly_pricing
+- home-assistant-component-tests.python_script
+- home-assistant-component-tests.qld_bushfire
+- home-assistant-component-tests.qnap_qsw
+- home-assistant-component-tests.rachio
+- home-assistant-component-tests.radarr
+- home-assistant-component-tests.radio_browser
+- home-assistant-component-tests.rainforest_eagle
+- home-assistant-component-tests.rainmachine
+- home-assistant-component-tests.random
+- home-assistant-component-tests.rdw
+- home-assistant-component-tests.recollect_waste
+- home-assistant-component-tests.recorder
+- home-assistant-component-tests.reddit
+- home-assistant-component-tests.remote
+- home-assistant-component-tests.renault
+- home-assistant-component-tests.rest
+- home-assistant-component-tests.rest_command
+- home-assistant-component-tests.rflink
+- home-assistant-component-tests.rfxtrx
+- home-assistant-component-tests.ridwell
+- home-assistant-component-tests.ring
+- home-assistant-component-tests.risco
+- home-assistant-component-tests.rituals_perfume_genie
+- home-assistant-component-tests.rmvtransport
+- home-assistant-component-tests.roku
+- home-assistant-component-tests.roomba
+- home-assistant-component-tests.roon
+- home-assistant-component-tests.rpi_power
+- home-assistant-component-tests.rss_feed_template
+- home-assistant-component-tests.rtsp_to_webrtc
+- home-assistant-component-tests.ruckus_unleashed
+- home-assistant-component-tests.safe_mode
+- home-assistant-component-tests.samsungtv
+- home-assistant-component-tests.scene
+- home-assistant-component-tests.scrape
+- home-assistant-component-tests.screenlogic
+- home-assistant-component-tests.script
+- home-assistant-component-tests.search
+- home-assistant-component-tests.season
+- home-assistant-component-tests.select
+- home-assistant-component-tests.sense
+- home-assistant-component-tests.senseme
+- home-assistant-component-tests.sensibo
+- home-assistant-component-tests.sensor
+- home-assistant-component-tests.sentry
+- home-assistant-component-tests.senz
+- home-assistant-component-tests.seventeentrack
+- home-assistant-component-tests.shell_command
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.shopping_list
+- home-assistant-component-tests.sia
+- home-assistant-component-tests.sigfox
+- home-assistant-component-tests.sighthound
+- home-assistant-component-tests.signal_messenger
+- home-assistant-component-tests.simplisafe
+- home-assistant-component-tests.simulated
+- home-assistant-component-tests.siren
+- home-assistant-component-tests.slack
+- home-assistant-component-tests.sleepiq
+- home-assistant-component-tests.slimproto
+- home-assistant-component-tests.sma
+- home-assistant-component-tests.smappee
+- home-assistant-component-tests.smart_meter_texas
+- home-assistant-component-tests.smartthings
+- home-assistant-component-tests.smarttub
+- home-assistant-component-tests.smhi
+- home-assistant-component-tests.smtp
+- home-assistant-component-tests.snips
+- home-assistant-component-tests.solaredge
+- home-assistant-component-tests.solarlog
+- home-assistant-component-tests.solax
+- home-assistant-component-tests.soma
+- home-assistant-component-tests.somfy
+- home-assistant-component-tests.somfy_mylink
+- home-assistant-component-tests.sonarr
+- home-assistant-component-tests.songpal
+- home-assistant-component-tests.sonos
+- home-assistant-component-tests.soundtouch
+- home-assistant-component-tests.spaceapi
+- home-assistant-component-tests.spc
+- home-assistant-component-tests.speedtestdotnet
+- home-assistant-component-tests.spider
+- home-assistant-component-tests.spotify
+- home-assistant-component-tests.sql
+- home-assistant-component-tests.squeezebox
+- home-assistant-component-tests.srp_energy
+- home-assistant-component-tests.starline
+- home-assistant-component-tests.startca
+- home-assistant-component-tests.statistics
+- home-assistant-component-tests.statsd
+- home-assistant-component-tests.steamist
+- home-assistant-component-tests.stookalert
+- home-assistant-component-tests.stream
+- home-assistant-component-tests.stt
+- home-assistant-component-tests.sun
+- home-assistant-component-tests.surepetcare
+- home-assistant-component-tests.switch
+- home-assistant-component-tests.switch_as_x
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.switcher_kis
+- home-assistant-component-tests.syncthing
+- home-assistant-component-tests.syncthru
+- home-assistant-component-tests.synology_dsm
+- home-assistant-component-tests.system_bridge
+- home-assistant-component-tests.system_health
+- home-assistant-component-tests.system_log
+- home-assistant-component-tests.tado
+- home-assistant-component-tests.tag
+- home-assistant-component-tests.tailscale
+- home-assistant-component-tests.tankerkoenig
+- home-assistant-component-tests.tasmota
+- home-assistant-component-tests.tautulli
+- home-assistant-component-tests.tcp
+- home-assistant-component-tests.telegram
+- home-assistant-component-tests.telegram_bot
+- home-assistant-component-tests.tellduslive
+- home-assistant-component-tests.template
+- home-assistant-component-tests.tesla_wall_connector
+- home-assistant-component-tests.threshold
+- home-assistant-component-tests.tibber
+- home-assistant-component-tests.tile
+- home-assistant-component-tests.time_date
+- home-assistant-component-tests.timer
+- home-assistant-component-tests.tod
+- home-assistant-component-tests.todoist
+- home-assistant-component-tests.tolo
+- home-assistant-component-tests.tomato
+- home-assistant-component-tests.tomorrowio
+- home-assistant-component-tests.toon
+- home-assistant-component-tests.totalconnect
+- home-assistant-component-tests.tplink
+- home-assistant-component-tests.traccar
+- home-assistant-component-tests.trace
+- home-assistant-component-tests.tractive
+- home-assistant-component-tests.tradfri
+- home-assistant-component-tests.trafikverket_ferry
+- home-assistant-component-tests.trafikverket_train
+- home-assistant-component-tests.trafikverket_weatherstation
+- home-assistant-component-tests.transmission
+- home-assistant-component-tests.transport_nsw
+- home-assistant-component-tests.trend
+- home-assistant-component-tests.tts
+- home-assistant-component-tests.tuya
+- home-assistant-component-tests.twentemilieu
+- home-assistant-component-tests.twilio
+- home-assistant-component-tests.twinkly
+- home-assistant-component-tests.twitch
+- home-assistant-component-tests.uk_transport
+- home-assistant-component-tests.unifi
+- home-assistant-component-tests.unifi_direct
+- home-assistant-component-tests.universal
+- home-assistant-component-tests.upb
+- home-assistant-component-tests.upcloud
+- home-assistant-component-tests.update
+- home-assistant-component-tests.upnp
+- home-assistant-component-tests.uptime
+- home-assistant-component-tests.uptimerobot
+- home-assistant-component-tests.usb
+- home-assistant-component-tests.usgs_earthquakes_feed
+- home-assistant-component-tests.utility_meter
+- home-assistant-component-tests.uvc
+- home-assistant-component-tests.vacuum
+- home-assistant-component-tests.velbus
+- home-assistant-component-tests.venstar
+- home-assistant-component-tests.vera
+- home-assistant-component-tests.verisure
+- home-assistant-component-tests.version
+- home-assistant-component-tests.vesync
+- home-assistant-component-tests.vicare
+- home-assistant-component-tests.vilfo
+- home-assistant-component-tests.vizio
+- home-assistant-component-tests.vlc_telnet
+- home-assistant-component-tests.voicerss
+- home-assistant-component-tests.volumio
+- home-assistant-component-tests.vulcan
+- home-assistant-component-tests.vultr
+- home-assistant-component-tests.wake_on_lan
+- home-assistant-component-tests.wallbox
+- home-assistant-component-tests.water_heater
+- home-assistant-component-tests.watttime
+- home-assistant-component-tests.waze_travel_time
+- home-assistant-component-tests.weather
+- home-assistant-component-tests.webhook
+- home-assistant-component-tests.webostv
+- home-assistant-component-tests.websocket_api
+- home-assistant-component-tests.wemo
+- home-assistant-component-tests.whirlpool
+- home-assistant-component-tests.whois
+- home-assistant-component-tests.wiffi
+- home-assistant-component-tests.wilight
+- home-assistant-component-tests.wiz
+- home-assistant-component-tests.wled
+- home-assistant-component-tests.workday
+- home-assistant-component-tests.worldclock
+- home-assistant-component-tests.wsdot
+- home-assistant-component-tests.xbox
+- home-assistant-component-tests.xiaomi
+- home-assistant-component-tests.xiaomi_aqara
+- home-assistant-component-tests.xiaomi_miio
+- home-assistant-component-tests.yale_smart_alarm
+- home-assistant-component-tests.yamaha
+- home-assistant-component-tests.yamaha_musiccast
+- home-assistant-component-tests.yandex_transport
+- home-assistant-component-tests.yandextts
+- home-assistant-component-tests.yeelight
+- home-assistant-component-tests.youless
+- home-assistant-component-tests.zeroconf
+- home-assistant-component-tests.zerproc
+- home-assistant-component-tests.zha
+- home-assistant-component-tests.zodiac
+- home-assistant-component-tests.zone
+- home-assistant-component-tests.zwave_js
+- home-assistant-component-tests.zwave_me
+- idasen (python39Packages.idasen)
+- mkchromecast
+- openstackclient (python39Packages.python-openstackclient)
+- opsdroid
+- pulseaudio-dlna
+- python310Packages.PyChromecast
+- python310Packages.aioairzone
+- python310Packages.aioguardian
+- python310Packages.aioslimproto
+- python310Packages.androidtv
+- python310Packages.async-upnp-client
+- python310Packages.bellows
+- python310Packages.env-canada
+- python310Packages.gcal-sync
+- python310Packages.hacking
+- python310Packages.hahomematic
+- python310Packages.hatasmota
+- python310Packages.idasen
+- python310Packages.keystoneauth1
+- python310Packages.nestedtext
+- python310Packages.openhomedevice
+- python310Packages.openstacksdk
+- python310Packages.osc-lib
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-config
+- python310Packages.oslo-context
+- python310Packages.oslo-db
+- python310Packages.oslo-i18n
+- python310Packages.oslo-log
+- python310Packages.oslo-serialization
+- python310Packages.oslo-utils
+- python310Packages.pybotvac
+- python310Packages.pydeconz
+- python310Packages.pyevilgenius
+- python310Packages.pygti
+- python310Packages.pyhs100
+- python310Packages.pyinsteon
+- python310Packages.pymysensors
+- python310Packages.pynws
+- python310Packages.python-awair
+- python310Packages.python-cinderclient
+- python310Packages.python-glanceclient
+- python310Packages.python-heatclient
+- python310Packages.python-ironicclient
+- python310Packages.python-kasa
+- python310Packages.python-keystoneclient
+- python310Packages.python-manilaclient
+- python310Packages.python-novaclient
+- python310Packages.python-openstackclient
+- python310Packages.python-songpal
+- python310Packages.python-swiftclient
+- python310Packages.pytomorrowio
+- python310Packages.simplisafe-python
+- python310Packages.solax
+- python310Packages.stestr
+- python310Packages.subunit2sql
+- python310Packages.tempest
+- python310Packages.total-connect-client
+- python310Packages.voluptuous
+- python310Packages.voluptuous-serialize
+- python310Packages.zha-quirks
+- python310Packages.zigpy
+- python310Packages.zigpy-cc
+- python310Packages.zigpy-deconz
+- python310Packages.zigpy-xbee
+- python310Packages.zigpy-zigate
+- python310Packages.zigpy-znp
+- python310Packages.zwave-js-server-python
+- python39Packages.PyChromecast
+- python39Packages.aioairzone
+- python39Packages.aioguardian
+- python39Packages.aioslimproto
+- python39Packages.androidtv
+- python39Packages.async-upnp-client
+- python39Packages.bellows
+- python39Packages.env-canada
+- python39Packages.gcal-sync
+- python39Packages.hacking
+- python39Packages.hahomematic
+- python39Packages.hatasmota
+- python39Packages.keystoneauth1
+- python39Packages.nestedtext
+- python39Packages.openhomedevice
+- python39Packages.openstacksdk
+- python39Packages.osc-lib
+- python39Packages.oslo-concurrency
+- python39Packages.oslo-config
+- python39Packages.oslo-context
+- python39Packages.oslo-db
+- python39Packages.oslo-i18n
+- python39Packages.oslo-log
+- python39Packages.oslo-serialization
+- python39Packages.oslo-utils
+- python39Packages.pybotvac
+- python39Packages.pydeconz
+- python39Packages.pyevilgenius
+- python39Packages.pygti
+- python39Packages.pyhs100
+- python39Packages.pyinsteon
+- python39Packages.pymysensors
+- python39Packages.pynws
+- python39Packages.python-awair
+- python39Packages.python-cinderclient
+- python39Packages.python-glanceclient
+- python39Packages.python-heatclient
+- python39Packages.python-ironicclient
+- python39Packages.python-kasa
+- python39Packages.python-keystoneclient
+- python39Packages.python-manilaclient
+- python39Packages.python-novaclient
+- python39Packages.python-songpal
+- swiftclient (python39Packages.python-swiftclient)
+- python39Packages.pytomorrowio
+- python39Packages.simplisafe-python
+- python39Packages.solax
+- python39Packages.stestr
+- python39Packages.subunit2sql
+- python39Packages.tempest
+- python39Packages.total-connect-client
+- python39Packages.voluptuous
+- python39Packages.voluptuous-serialize
+- python39Packages.zha-quirks
+- python39Packages.zigpy
+- python39Packages.zigpy-cc
+- python39Packages.zigpy-deconz
+- python39Packages.zigpy-xbee
+- python39Packages.zigpy-zigate
+- python39Packages.zigpy-znp
+- python39Packages.zwave-js-server-python
