@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skytemple: 1.3.2 -> 1.3.10
-Date: Wed, 04 May 2022 12:30:53 +0000
-Message-ID: <162931.merged.1651667453@nixpkgs.nixlore.dev>
-In-Reply-To: <162931@nixpkgs.nixlore.dev>
-References: <162931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] SPIRV-LLVM-Translator: Add llvm-spirv tool; libclc: 11.0.1 -> 12.0.1
+Date: Wed, 04 May 2022 17:50:26 +0000
+Message-ID: <162603.r962262550@nixpkgs.nixlore.dev>
+In-Reply-To: <162603@nixpkgs.nixlore.dev>
+References: <162603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162931
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162603#pullrequestreview-962262550
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7143d2485eaec2078a0190d08b4fe6484e7500d1.
+Approved.
+
+I applied this to nixpkgs master and did not encounter issues when building an x86_64 NixOS 22.05-pre that depends on this through ffmpeg -> mesa -> libclc. Also, this release has been out for a while, and I would guess it is safe to use.
+
+Reviewed-by: ivan <ivan@users.noreply.github.com>
