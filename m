@@ -1,10 +1,12 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sweethome3d: fix impurity
-Date: Wed, 04 May 2022 03:05:01 +0000
-Message-ID: <171480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sweethome3d: fix impurity
+Date: Wed, 04 May 2022 03:05:02 +0000
+Message-ID: <171480.patch.1dcc140d7fd7@nixpkgs.nixlore.dev>
+In-Reply-To: <171480@nixpkgs.nixlore.dev>
+References: <171480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171480/commits/1dcc140d7fd7837144dd3420252815e69c2cbfe2
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,31 +25,57 @@ paths so that Nix can see the references and account for them. I suspect this
 problem might be lurking in other Java programs in nixpkgs.
 
 Fixes #66471.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171480
-base-commit: 0ab6bcebc81cec39295802a0d76780ddf237722e
+ .../applications/misc/sweethome3d/default.nix | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/sweethome3d/default.nix b/pkgs/applications/misc/sweethome3d/default.nix
+index f2c8e6075d9d..3ea247f4b080 100644
+--- a/pkgs/applications/misc/sweethome3d/default.nix
++++ b/pkgs/applications/misc/sweethome3d/default.nix
+@@ -10,6 +10,7 @@
+ , gtk3
+ , gsettings-desktop-schemas
+ , p7zip
++, autoPatchelfHook
+ , libXxf86vm
+ , unzip
+ }:
+@@ -41,14 +42,17 @@ let
+     };
+ 
+     postPatch = ''
+-      patchelf --set-rpath ${libXxf86vm}/lib lib/java3d-1.6/linux/amd64/libnativewindow_awt.so
+-      patchelf --set-rpath ${libXxf86vm}/lib lib/java3d-1.6/linux/amd64/libnativewindow_x11.so
+-      patchelf --set-rpath ${libXxf86vm}/lib lib/java3d-1.6/linux/i586/libnativewindow_awt.so
+-      patchelf --set-rpath ${libXxf86vm}/lib lib/java3d-1.6/linux/i586/libnativewindow_x11.so
++      addAutoPatchelfSearchPath ${jre8}/lib/openjdk/jre/lib/
++      autoPatchelf lib
++
++      # Nix cannot see the runtime references to the paths we just patched in
++      # once they've been compressed into the .jar. Scan for and remember them
++      # as plain text so they don't get overlooked.
++      find . -name '*.so' | xargs strings | { grep '/nix/store' || :; } >> ./.jar-paths
+     '';
+ 
+-    nativeBuildInputs = [ makeWrapper unzip ];
+-    buildInputs = [ ant jdk8 p7zip gtk3 gsettings-desktop-schemas ];
++    nativeBuildInputs = [ makeWrapper unzip autoPatchelfHook ];
++    buildInputs = [ ant jdk8 p7zip gtk3 gsettings-desktop-schemas libXxf86vm ];
+ 
+     buildPhase = ''
+       runHook preBuild
+@@ -80,6 +84,13 @@ let
+         --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:${gtk3.out}/share:${gsettings-desktop-schemas}/share:$out/share:$GSETTINGS_SCHEMAS_PATH" \
+         --add-flags "-Dsun.java2d.opengl=true -jar $out/share/java/${module}-${version}.jar -cp $out/share/java/Furniture.jar:$out/share/java/Textures.jar:$out/share/java/Help.jar -d${toString stdenv.hostPlatform.parsed.cpu.bits}"
+ 
++
++      # remember the store paths found inside the .jar libraries. note that
++      # which file they are in does not matter in particular, just that some
++      # file somewhere lists them in plain-text
++      mkdir -p $out/nix-support
++      cp .jar-paths $out/nix-support/depends
++
+       runHook postInstall
+     '';
+ 
