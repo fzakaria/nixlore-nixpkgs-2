@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/openssh: add timeouts to all ssh invocations
-Date: Wed, 04 May 2022 18:05:42 +0000
-Message-ID: <171488.c1117649084@nixpkgs.nixlore.dev>
-In-Reply-To: <171488@nixpkgs.nixlore.dev>
-References: <171488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] clickhouse: 21.8.8.29 -> 21.8.15.7
+Date: Wed, 04 May 2022 18:05:43 +0000
+Message-ID: <171296.c1117649097@nixpkgs.nixlore.dev>
+In-Reply-To: <171296@nixpkgs.nixlore.dev>
+References: <171296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171488#issuecomment-1117649084
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171296#issuecomment-1117649097
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this breaks we can always easily revert anyway.
+Result of `nixpkgs-review pr 171296` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- clickhouse
