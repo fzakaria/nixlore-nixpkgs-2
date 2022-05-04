@@ -1,44 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/matrix-appservice-irc: disable registration verification
-Date: Wed, 04 May 2022 09:05:01 +0000
-Message-ID: <171510.patch.cffe01aab550@nixpkgs.nixlore.dev>
-In-Reply-To: <171510@nixpkgs.nixlore.dev>
-References: <171510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] sage: 9.5 -> 9.6
+Date: Wed, 04 May 2022 09:05:47 +0000
+Message-ID: <171511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171510/commits/cffe01aab550d9667c3acbf86564f45b64ff632a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171511
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test would previously error out like this:
+###### Description of changes
 
-> synapse_homeserver[1155]: synapse.config._base.ConfigError: You have
-> enabled open registration without any verification. This is a known
-> vector for spam and abuse. If you would like to allow public
-> registration, please consider adding email, captcha, or token-based
-> verification. Otherwise this check can be removed by setting the
-> `enable_registration_without_verification` config option to `true`.
+###### Things done
 
-(cherry picked from commit 1d2a0b801a8c5aad8d7d302df661a16142eddc7d)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/tests/matrix-appservice-irc.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/nixos/tests/matrix-appservice-irc.nix b/nixos/tests/matrix-appservice-irc.nix
-index e1da410af060..7f332bda9b1d 100644
---- a/nixos/tests/matrix-appservice-irc.nix
-+++ b/nixos/tests/matrix-appservice-irc.nix
-@@ -19,6 +19,11 @@ import ./make-test-python.nix ({ pkgs, ... }:
- 
-             enable_registration = true;
- 
-+            extraConfig = ''
-+              # don't use this in production, always use some form of verification
-+              enable_registration_without_verification: true
-+            '';
-+
-             listeners = [
-               # The default but tls=false
-               {
+GitHub: https://github.com/NixOS/nixpkgs/pull/171511
+base-commit: 2ca6036b62c4fd132fcc67e8b53aaa3638ef7327
