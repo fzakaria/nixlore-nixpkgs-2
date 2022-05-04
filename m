@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.loopy: 2020.2 -> 2020.2.1
-Date: Wed, 04 May 2022 06:35:50 +0000
-Message-ID: <171414.merged.1651646150@nixpkgs.nixlore.dev>
-In-Reply-To: <171414@nixpkgs.nixlore.dev>
-References: <171414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: 2.9.13 -> 2.9.14
+Date: Wed, 04 May 2022 06:35:59 +0000
+Message-ID: <171461.merged.1651646159@nixpkgs.nixlore.dev>
+In-Reply-To: <171461@nixpkgs.nixlore.dev>
+References: <171461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171414
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171461
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36fb2a2b8e11e9331a5a7995462cce594154950f.
+Merged into staging as b19da9c94b70a85b2f325f2d26dd44bf25d05ca7.
