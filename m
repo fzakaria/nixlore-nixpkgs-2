@@ -1,80 +1,46 @@
-From: =?utf-8?q?Tomek_Ma=C5=84ko?= <tomek.manko@railgun-solutions.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.38.109 -> 1.38.111, fix GPU acceleration on Wayland
-Date: Wed, 04 May 2022 18:24:19 +0000
-Message-ID: <171561.patch.3a86c0a025a6@nixpkgs.nixlore.dev>
-In-Reply-To: <171561@nixpkgs.nixlore.dev>
-References: <171561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc/installation: fix alignment of created partitions
+Date: Wed, 04 May 2022 18:26:05 +0000
+Message-ID: <171562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171561/commits/3a86c0a025a6f262b8229fcfc2c3f5c6969d81c0
-X-GitHub-Login: jaen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171562
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/brave/default.nix       | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+$ parted /dev/nvme1n1 -- mkpart primary linux-swap -8GiB 100%
+Warning: The resulting partition is not properly aligned for best performance: 3108850352s % 2048s != 0s
+Ignore/Cancel?
+Information: You may need to update /etc/fstab.
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index ed9f16066b0d..b216d750d562 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -49,6 +49,9 @@
- , pulseSupport ? stdenv.isLinux
- , libpulseaudio
- 
-+# For GPU acceleration support on Wayland (without the lib it doesn't seem to work)
-+, libGL
-+
- # For video acceleration via VA-API (--enable-features=VaapiVideoDecoder,VaapiVideoEncoder)
- , libvaSupport ? stdenv.isLinux
- , libva
-@@ -66,7 +69,7 @@ let
- 
-   deps = [
-     alsa-lib at-spi2-atk at-spi2-core atk cairo cups dbus expat
--    fontconfig freetype gdk-pixbuf glib gtk3 libdrm libX11
-+    fontconfig freetype gdk-pixbuf glib gtk3 libdrm libX11 libGL
-     libxkbcommon libXScrnSaver libXcomposite libXcursor libXdamage
-     libXext libXfixes libXi libXrandr libXrender libxshmfence
-     libXtst libuuid mesa nspr nss pango pipewire udev wayland
-@@ -87,11 +90,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.38.109";
-+  version = "1.38.111";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-w/Wm8msW4etF6E1UDujLfixhxmKBcnB+uw/CMcj4jGI=";
-+    sha256 = "sha256-sUTQktCQOVyXbw58u9ilFZaKg6D24Okpa+rUIO56ors=";
-   };
- 
-   dontConfigure = true;
-@@ -128,9 +131,9 @@ stdenv.mkDerivation rec {
-       ln -sf $BINARYWRAPPER $out/bin/brave
- 
-       for exe in $out/opt/brave.com/brave/{brave,chrome_crashpad_handler}; do
--      patchelf \
--          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--          --set-rpath "${rpath}" $exe
-+          patchelf \
-+              --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+              --set-rpath "${rpath}" $exe
-       done
- 
-       # Fix paths
-@@ -170,10 +173,10 @@ stdenv.mkDerivation rec {
-       ${optionalString (disableFeatures != []) ''
-       --add-flags "--disable-features=${strings.concatStringsSep "," disableFeatures}"
-       ''}
--      --add-flags ${escapeShellArg commandLineArgs}
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}"
-       ${optionalString vulkanSupport ''
-       --prefix XDG_DATA_DIRS  : "${addOpenGLRunpath.driverLink}/share"
-+      --add-flags ${escapeShellArg commandLineArgs}
-       ''}
-     )
-   '';
+When using GB than parted seems to round up itself.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171562
+base-commit: 100ee30fd68490a4c9f4d456363001eea961febd
