@@ -1,17 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] chickenPackages_5: more eggs
-Date: Wed, 04 May 2022 08:49:14 +0000
-Message-ID: <165023.c1117069264@nixpkgs.nixlore.dev>
-In-Reply-To: <165023@nixpkgs.nixlore.dev>
-References: <165023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: 1.7.2105 -> 1.7.2731, support Vulkan
+Date: Wed, 04 May 2022 10:33:22 +0000
+Message-ID: <164741.c1117160033@nixpkgs.nixlore.dev>
+In-Reply-To: <164741@nixpkgs.nixlore.dev>
+References: <164741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023#issuecomment-1117069264
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164741#issuecomment-1117160033
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have implemented this here https://github.com/nagy/nixpkgs/commit/ad055de7b6f8b78894446a8e56aa7e64e6e08456 and it works fine.
-
-I will make a PR out of it.
+Would be nice to get some input from the people listed as maintainers. If one of them uses this on wayland, I wouldn't want to break that.
