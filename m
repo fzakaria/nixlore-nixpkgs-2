@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] systemd: Fix systemd-cryptenroll TPM2 + fix systemd-tmpfiles-setup-dev.service
-Date: Wed, 04 May 2022 12:46:47 +0000
-Message-ID: <171242.r961788059@nixpkgs.nixlore.dev>
+Date: Wed, 04 May 2022 12:50:10 +0000
+Message-ID: <171242.closed.1651668610@nixpkgs.nixlore.dev>
 In-Reply-To: <171242@nixpkgs.nixlore.dev>
 References: <171242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171242#pullrequestreview-961788059
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171242
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed without merging.
