@@ -1,22 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hopper: 4.5.29 -> 5.5.3; libffi_3_3: init
-Date: Wed, 04 May 2022 21:40:00 +0000
-Message-ID: <169857.rc865407525@nixpkgs.nixlore.dev>
-In-Reply-To: <169857.rc864089921@nixpkgs.nixlore.dev>
-References: <169857@nixpkgs.nixlore.dev> <169857.rc864089921@nixpkgs.nixlore.dev>
+Subject: Re: intel-graphics-compiler is not being fetched from the cache and the compilation fails
+Date: Wed, 04 May 2022 21:43:27 +0000
+Message-ID: <169729.c1117964195@nixpkgs.nixlore.dev>
+In-Reply-To: <169729@nixpkgs.nixlore.dev>
+References: <169729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169857#discussion_r865407525
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169729#issuecomment-1117964195
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18482,6 +18482,7 @@ with pkgs;
->    libffcall = callPackage ../development/libraries/libffcall { };
->  
->    libffi = callPackage ../development/libraries/libffi { };
-> +  libffi7 = callPackage ../development/libraries/libffi/7.nix { };
-
-SGTM
+Ahh, thanks for the clarification, now i see why i couldn't make sense of the patching mechanism. :)
