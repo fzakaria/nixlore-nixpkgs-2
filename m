@@ -1,59 +1,70 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lrcalc: 1.2 -> 2.1
-Date: Wed, 04 May 2022 09:05:48 +0000
-Message-ID: <171511.patch.09ab2aba13e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.lrcalc-python: init at 2.1
+Date: Wed, 04 May 2022 09:05:49 +0000
+Message-ID: <171511.patch.e531fc20cdbd@nixpkgs.nixlore.dev>
 In-Reply-To: <171511@nixpkgs.nixlore.dev>
 References: <171511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171511/commits/09ab2aba13e275eefb4cbb237c54847070006297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171511/commits/e531fc20cdbd15dfff7169bfa9392a53b0a8e385
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/lrcalc/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ .../python-modules/lrcalc-python/default.nix  | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lrcalc-python/default.nix
 
-diff --git a/pkgs/applications/science/math/lrcalc/default.nix b/pkgs/applications/science/math/lrcalc/default.nix
-index 96eb77964516..90ee50c68280 100644
---- a/pkgs/applications/science/math/lrcalc/default.nix
-+++ b/pkgs/applications/science/math/lrcalc/default.nix
-@@ -1,18 +1,17 @@
- { lib, stdenv
- , fetchFromBitbucket
--, fetchpatch
- , autoreconfHook
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2";
+diff --git a/pkgs/development/python-modules/lrcalc-python/default.nix b/pkgs/development/python-modules/lrcalc-python/default.nix
+new file mode 100644
+index 000000000000..66c0ad46e5b7
+--- /dev/null
++++ b/pkgs/development/python-modules/lrcalc-python/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, cython
++, pkg-config
++, lrcalc
++}:
++
++buildPythonPackage rec {
++  pname = "lrcalc-python";
 +  version = "2.1";
-   pname = "lrcalc";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "lrcalc";
++    sha256 = "e3a0509aeda487b412b391a52e817ca36b5c063a8305e09fd54d53259dd6aaa9";
++  };
++
++  nativeBuildInputs = [ cython pkg-config ];
++
++  buildInputs = [ lrcalc ];
++
++  pythonImportsCheck = [ "lrcalc" ];
++
++  meta = with lib; {
++    description = "Littlewood-Richardson Calculator bindings";
++    homepage = "https://sites.math.rutgers.edu/~asbuch/lrcalc/";
++    maintainers = teams.sage.members;
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7fad7ce562e1..f7f0e853589f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4996,6 +4996,8 @@ in {
  
-   src = fetchFromBitbucket {
-     owner = "asbuch";
-     repo = "lrcalc";
-     rev = "lrcalc-${version}";
--    sha256 = "1c12d04jdyxkkav4ak8d1aqrv594gzihwhpxvc6p9js0ry1fahss";
-+    sha256 = "0s3amf3z75hnrjyszdndrvk4wp5p630dcgyj341i6l57h43d1p4k";
-   };
+   losant-rest = callPackage ../development/python-modules/losant-rest { };
  
-   doCheck = true;
-@@ -21,15 +20,6 @@ stdenv.mkDerivation rec {
-     autoreconfHook
-   ];
++  lrcalc-python = callPackage ../development/python-modules/lrcalc-python { };
++
+   lru-dict = callPackage ../development/python-modules/lru-dict { };
  
--  patches = [
--    # Fix include syntax:
--    # For private includes, use `#include "..."` instead of `#include <...>`
--    (fetchpatch {
--      url = "https://bitbucket.org/asbuch/lrcalc/commits/226981a0/raw/";
--      sha256 = "02kaqx5s3l642rhh28kn2wg9wr098vzpknxyl4pv627lqa3lv9vm";
--    })
--  ];
--
-   meta = with lib; {
-     description = "Littlewood-Richardson calculator";
-     homepage = "http://math.rutgers.edu/~asbuch/lrcalc/";
+   lsassy = callPackage ../development/python-modules/lsassy { };
