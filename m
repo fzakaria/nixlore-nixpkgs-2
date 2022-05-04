@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jaen" <jaen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosec: enable tests
-Date: Wed, 04 May 2022 18:28:50 +0000
-Message-ID: <171553.merged.1651688930@nixpkgs.nixlore.dev>
-In-Reply-To: <171553@nixpkgs.nixlore.dev>
-References: <171553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.38.109 -> 1.38.111
+Date: Wed, 04 May 2022 18:29:39 +0000
+Message-ID: <171472.c1117669461@nixpkgs.nixlore.dev>
+In-Reply-To: <171472@nixpkgs.nixlore.dev>
+References: <171472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171553
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171472#issuecomment-1117669461
+X-GitHub-Login: jaen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 100ee30fd68490a4c9f4d456363001eea961febd.
+I made a PR (https://github.com/NixOS/nixpkgs/pull/171561) that has both the update and fix that seem to work for @alexjp – would be nice to merge it instead, as it will make the GPU acceleration work for both X and Wayland for 22.05. I'm just waiting for final confirmation that it indeed works the same as his local fix.
