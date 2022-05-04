@@ -1,20 +1,15 @@
-From: "dramaturg" <dramaturg@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exoscale-cli: man pages and completion
-Date: Wed, 04 May 2022 18:30:18 +0000
-Message-ID: <171518.c1117670146@nixpkgs.nixlore.dev>
-In-Reply-To: <171518@nixpkgs.nixlore.dev>
-References: <171518@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.nbclient` does not work: `import nbclient` fails
+Date: Wed, 04 May 2022 18:34:43 +0000
+Message-ID: <171493.c1117674010@nixpkgs.nixlore.dev>
+In-Reply-To: <171493@nixpkgs.nixlore.dev>
+References: <171493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171518#issuecomment-1117670146
-X-GitHub-Login: dramaturg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171493#issuecomment-1117674010
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm afraid #171338 which updates the package also moves it from buildGoPackage
-to buildGoModule so it breaks this.
-(Which is the recommended way to do things, as far as I was able to figure out?)
-
-Could you rebase this PR once that is merged? From a quick glance that should
-be straightforward.
+Yeah, I tried something similar in https://github.com/NixOS/nixpkgs/pull/171563. Lots of other things to fix and upgrade, but I didn't manage to find a way to fix this `import nbclient` issue.
