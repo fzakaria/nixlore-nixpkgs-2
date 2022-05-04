@@ -1,75 +1,67 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] the-foundation: init at 1.4.0
-Date: Wed, 04 May 2022 10:32:28 +0000
-Message-ID: <171517.patch.daace980f693@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sealcurses: init at unstable-2022-04-28
+Date: Wed, 04 May 2022 10:32:29 +0000
+Message-ID: <171517.patch.08d33e379bbe@nixpkgs.nixlore.dev>
 In-Reply-To: <171517@nixpkgs.nixlore.dev>
 References: <171517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171517/commits/daace980f6936ca0d61452658c5af0994908d2ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171517/commits/08d33e379bbe29328f70d46446f9e4ec55632280
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/the-foundation/default.nix      | 36 +++++++++++++++++++
+ .../libraries/sealcurses/default.nix          | 28 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/libraries/the-foundation/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/sealcurses/default.nix
 
-diff --git a/pkgs/development/libraries/the-foundation/default.nix b/pkgs/development/libraries/the-foundation/default.nix
+diff --git a/pkgs/development/libraries/sealcurses/default.nix b/pkgs/development/libraries/sealcurses/default.nix
 new file mode 100644
-index 000000000000..012d13964c4b
+index 000000000000..21ee2a782a2f
 --- /dev/null
-+++ b/pkgs/development/libraries/the-foundation/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, stdenv
-+, fetchFromGitea
-+, cmake
-+, pkg-config
-+, curl
-+, libunistring
-+, openssl
-+, pcre
-+, zlib
-+}:
++++ b/pkgs/development/libraries/sealcurses/default.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchFromGitea, cmake, pkg-config, ncurses, the-foundation }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "the-foundation";
-+  version = "1.4.0";
++  pname = "sealcurses";
++  version = "unstable-2022-04-28"; # No release yet
 +
 +  src = fetchFromGitea {
 +    domain = "git.skyjake.fi";
 +    owner = "skyjake";
-+    repo = "the_Foundation";
-+    rev = "v${version}";
-+    hash = "sha256-IHwWJryG4HcrW9Bf8KJrisCrbF86RBQj6Xl1HTmcr6k=";
++    repo = pname;
++    rev = "abf27cfd2567a0765aaa115cabab0abb7f862253";
++    hash = "sha256-c4zi/orHyr1hkuEisqZ9V8SaiH1IoxIbeGMrLBEkZ0A=";
 +  };
 +
 +  nativeBuildInputs = [ cmake pkg-config ];
 +
-+  buildInputs = [ curl libunistring openssl pcre zlib ];
++  buildInputs = [ ncurses the-foundation ];
++
++  cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
 +
 +  meta = with lib; {
-+    description = "Opinionated C11 library for low-level functionality";
-+    homepage = "https://git.skyjake.fi/skyjake/the_Foundation";
++    description = "SDL Emulation and Adaptation Layer for Curses (ncursesw)";
++    homepage = "https://git.skyjake.fi/skyjake/sealcurses";
 +    license = licenses.bsd2;
 +    maintainers = with maintainers; [ sikmir ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b4b57603731..235d32ecdd9f 100644
+index 235d32ecdd9f..d0c8e5f2e6b2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20835,6 +20835,8 @@ with pkgs;
+@@ -20483,6 +20483,8 @@ with pkgs;
  
-   tet = callPackage ../development/tools/misc/tet { };
+   selinux-sandbox = callPackage ../os-specific/linux/selinux-sandbox { };
  
-+  the-foundation = callPackage ../development/libraries/the-foundation { };
++  sealcurses = callPackage ../development/libraries/sealcurses { };
 +
-   theft = callPackage ../development/libraries/theft { };
+   seasocks = callPackage ../development/libraries/seasocks { };
  
-   thrift = callPackage ../development/libraries/thrift { };
+   serd = callPackage ../development/libraries/serd {};
