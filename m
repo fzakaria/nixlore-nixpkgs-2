@@ -1,39 +1,39 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssm-session-manager-plugin: 1.2.54.0 -> 1.2.312.0
-Date: Wed, 04 May 2022 14:25:03 +0000
-Message-ID: <171536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssm-session-manager-plugin: 1.2.54.0 -> 1.2.312.0
+Date: Wed, 04 May 2022 14:25:04 +0000
+Message-ID: <171536.patch.eb8ce99204db@nixpkgs.nixlore.dev>
+In-Reply-To: <171536@nixpkgs.nixlore.dev>
+References: <171536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171536/commits/eb8ce99204db35f505f0c029cf204963e5444bae
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171536
-base-commit: 3167af9d78f47c10b1389a23ee46a13085da2771
+ .../cluster/ssm-session-manager-plugin/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix b/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
+index 2caa0dc22808..1fd71cb8e991 100644
+--- a/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
++++ b/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, lib, fetchurl, autoPatchelfHook, dpkg, awscli, unzip }:
+ let
+-  ver = "1.2.54.0";
++  ver = "1.2.312.0";
+   source =
+     if stdenv.isDarwin then {
+       url = "https://s3.amazonaws.com/session-manager-downloads/plugin/${ver}/mac/sessionmanager-bundle.zip";
+-      sha256 = "kgxoQrtu2tsV5t/3oA+Z2juY24hPOznPGjlQMsqOIZg=";
++      sha256 = "50aac34a4dedddf20c20be24989ee5d33b46a72187791715fb9b395b54db8ef9";
+     } else {
+       url = "https://s3.amazonaws.com/session-manager-downloads/plugin/${ver}/ubuntu_64bit/session-manager-plugin.deb";
+-      sha256 = "uug1cT4yRxNQcf+zWz0mi72G4EGa3eZHVuG36INSqrM=";
++      sha256 = "2e51ce5bf8f23a1e590fff866bbdadcf82aa03c5054c671d9115482a1b263cc7";
+     };
+   archivePath = if stdenv.isDarwin then "sessionmanager-bundle" else "usr/local/sessionmanagerplugin";
+ in
