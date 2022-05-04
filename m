@@ -1,37 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python310Packages.editables: 0.2 -> 0.3
-Date: Wed, 04 May 2022 20:34:24 +0000
-Message-ID: <171576.patch.a385b4b4f978@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3.pkgs.hatchling: Relax version constraints
+Date: Wed, 04 May 2022 20:34:25 +0000
+Message-ID: <171576.patch.836da54b4c77@nixpkgs.nixlore.dev>
 In-Reply-To: <171576@nixpkgs.nixlore.dev>
 References: <171576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171576/commits/a385b4b4f9787076cdb764e14c2afb37ffc77ce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171576/commits/836da54b4c77bddde094e626aad09ab96466b2d1
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit adc727d6f8367a1e84326007d2ef1a724575252e)
+So we don't have to backport updates to "scary" packages like tomli and packaging.
 ---
- pkgs/development/python-modules/editables/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hatchling/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/editables/default.nix b/pkgs/development/python-modules/editables/default.nix
-index ee902d772c99..e5deb02af52f 100644
---- a/pkgs/development/python-modules/editables/default.nix
-+++ b/pkgs/development/python-modules/editables/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "editables";
--  version = "0.2";
-+  version = "0.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6918f16225258f24ef9800c2327e14eded42ddac344e77982380749464024f35";
-+    sha256 = "sha256-FnUk43c1jtHxN05hwmjw16S/fb0EbGVve0EM3hYWGxo=";
+diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
+index 1a95d20cff70..4c7927bc9b31 100644
+--- a/pkgs/development/python-modules/hatchling/default.nix
++++ b/pkgs/development/python-modules/hatchling/default.nix
+@@ -32,6 +32,11 @@ buildPythonPackage {
+     hash = "sha256-zmdl9bW688tX0vgBlsUOIB43KMrNlTU/XJtPA9/fTrk=";
    };
  
-   checkInputs = [
++  postPatch = ''
++    substituteInPlace ./src/hatchling/ouroboros.py --replace 'tomli>=1.2.2' 'tomli>=1.2.0'
++    substituteInPlace ./src/hatchling/ouroboros.py --replace 'packaging>=21.3' 'packaging>=20.9'
++  '';
++
+   # listed in backend/src/hatchling/ouroboros.py
+   propagatedBuildInputs = [
+     editables
