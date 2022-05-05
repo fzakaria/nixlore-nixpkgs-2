@@ -1,41 +1,80 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lmdb: fix cross compilation to mingwW64
-Date: Thu, 05 May 2022 17:10:06 +0000
-Message-ID: <171686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lmdb: fix cross compilation to mingwW64
+Date: Thu, 05 May 2022 17:10:07 +0000
+Message-ID: <171686.patch.c745afadf4f7@nixpkgs.nixlore.dev>
+In-Reply-To: <171686@nixpkgs.nixlore.dev>
+References: <171686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171686/commits/c745afadf4f7870fb398cf94ddf51652d6fed2d8
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Two small changes to allow to cross compile `lmdb` via `mingwW64`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171686
-base-commit: c126babb28f381d307855a633a63595600a61df2
+ pkgs/development/libraries/lmdb/bin-ext.patch | 21 +++++++++++++++++++
+ pkgs/development/libraries/lmdb/default.nix   |  9 +++++---
+ 2 files changed, 27 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/libraries/lmdb/bin-ext.patch
+
+diff --git a/pkgs/development/libraries/lmdb/bin-ext.patch b/pkgs/development/libraries/lmdb/bin-ext.patch
+new file mode 100644
+index 000000000000..2d5af99772c0
+--- /dev/null
++++ b/pkgs/development/libraries/lmdb/bin-ext.patch
+@@ -0,0 +1,21 @@
++diff --git a/libraries/liblmdb/Makefile b/libraries/liblmdb/Makefile
++index 612484e..2e6b562 100644
++--- a/libraries/liblmdb/Makefile
+++++ b/libraries/liblmdb/Makefile
++@@ -27,6 +27,7 @@ CFLAGS	= $(THREADS) $(OPT) $(W) $(XCFLAGS)
++ LDLIBS	=
++ SOLIBS	=
++ SOEXT	= .so
+++BINEXT  =
++ prefix	= /usr/local
++ exec_prefix = $(prefix)
++ bindir = $(exec_prefix)/bin
++@@ -49,7 +50,7 @@ install: $(ILIBS) $(IPROGS) $(IHDRS)
++ 	mkdir -p $(DESTDIR)$(libdir)
++ 	mkdir -p $(DESTDIR)$(includedir)
++ 	mkdir -p $(DESTDIR)$(mandir)/man1
++-	for f in $(IPROGS); do cp $$f $(DESTDIR)$(bindir); done
+++	for f in $(IPROGS); do cp $$f$(BINEXT) $(DESTDIR)$(bindir); done
++ 	for f in $(ILIBS); do cp $$f $(DESTDIR)$(libdir); done
++ 	for f in $(IHDRS); do cp $$f $(DESTDIR)$(includedir); done
++ 	for f in $(IDOCS); do cp $$f $(DESTDIR)$(mandir)/man1; done
+diff --git a/pkgs/development/libraries/lmdb/default.nix b/pkgs/development/libraries/lmdb/default.nix
+index 0a3515db2622..a8b5da5b56da 100644
+--- a/pkgs/development/libraries/lmdb/default.nix
++++ b/pkgs/development/libraries/lmdb/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitLab }:
++{ lib, stdenv, fetchFromGitLab, windows }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "lmdb";
+@@ -14,17 +14,20 @@ stdenv.mkDerivation rec {
+ 
+   postUnpack = "sourceRoot=\${sourceRoot}/libraries/liblmdb";
+ 
+-  patches = [ ./hardcoded-compiler.patch ];
++  patches = [ ./hardcoded-compiler.patch ./bin-ext.patch ];
+   patchFlags = [ "-p3" ];
+ 
+   outputs = [ "bin" "out" "dev" ];
+ 
++  buildInputs = lib.optional stdenv.hostPlatform.isWindows windows.pthreads;
++
+   makeFlags = [
+     "prefix=$(out)"
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "AR=${stdenv.cc.targetPrefix}ar"
+   ]
+-    ++ lib.optional stdenv.isDarwin "LDFLAGS=-Wl,-install_name,$(out)/lib/liblmdb.so";
++    ++ lib.optional stdenv.isDarwin "LDFLAGS=-Wl,-install_name,$(out)/lib/liblmdb.so"
++    ++ lib.optionals stdenv.hostPlatform.isWindows [ "SOEXT=.dll" "BINEXT=.exe" ];
+ 
+   doCheck = true;
+   checkTarget = "test";
