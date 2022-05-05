@@ -1,25 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyahocorasick: 1.4.1 -> 1.4.4
-Date: Thu, 05 May 2022 22:06:15 +0000
-Message-ID: <171720.c1119087935@nixpkgs.nixlore.dev>
-In-Reply-To: <171720@nixpkgs.nixlore.dev>
-References: <171720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: chown user:group instead of user.group to fix warnings from coreutils 9.1
+Date: Thu, 05 May 2022 22:07:06 +0000
+Message-ID: <171703.c1119088477@nixpkgs.nixlore.dev>
+In-Reply-To: <171703@nixpkgs.nixlore.dev>
+References: <171703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171720#issuecomment-1119087935
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171703#issuecomment-1119088477
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171720` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- checkov
-- detect-secrets (python39Packages.detect-secrets)
-- python310Packages.detect-secrets
-- python310Packages.pyahocorasick
-- python310Packages.scancode-toolkit
-- python39Packages.pyahocorasick
-- python39Packages.scancode-toolkit
+@Mindavi I changed this to target master, does that help?
