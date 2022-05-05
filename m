@@ -1,42 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building singularity container very slow
-Date: Thu, 05 May 2022 04:38:17 +0000
-Message-ID: <171551.c1118152656@nixpkgs.nixlore.dev>
-In-Reply-To: <171551@nixpkgs.nixlore.dev>
-References: <171551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: 2022-04-11 -> 2022-05-02
+Date: Thu, 05 May 2022 05:32:36 +0000
+Message-ID: <171464.rc865564615@nixpkgs.nixlore.dev>
+In-Reply-To: <171464.patch.d9609b37fc65@nixpkgs.nixlore.dev>
+References: <171464@nixpkgs.nixlore.dev> <171464.patch.d9609b37fc65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171551#issuecomment-1118152656
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171464#discussion_r865564615
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, the following is running quickly for me:
+> diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
+> @@ -11,14 +11,14 @@
+> [...]
+>    pname = "rust-analyzer-unwrapped";
+> -  version = "2022-04-11";
+> -  cargoSha256 = "sha256-pc8S+5g67vN9170ABiHGe1t4Go0F63UiOeLd71USYCI=";
+> +  version = "2022-05-02";
+> +  cargoSha256 = "sha256-uZCUruIBTNTKYWYb8xQgJ6FsKlRi+Sh5n7m7aVk+hHQ=";
+>  
+>    src = fetchFromGitHub {
+>      owner = "rust-analyzer";
 
-```
-with import (builtins.getFlake "github:nixos/nixpkgs") {};
-with pkgs.singularity-tools;
-
-buildImage {
-  name = "test-container";
-  runScript = "#!${stdenv.shell}\nexec /bin/sh $@";
-  runAsRoot = ''
-     #!${stdenv.shell}
-     ${dockerTools.shadowSetup}
-  '';
-  diskSize = 1024*20;
-  memSize = 1024*8;
-  contents = [];
-}
-```
-
-```
-sh-5.1$ time nix build -f test.nix
-
-real	0m11.287s
-user	0m0.646s
-sys	0m0.191s
-```
-
-I'll try an ubuntu machine and see what happens.
+Should this also be updated?
