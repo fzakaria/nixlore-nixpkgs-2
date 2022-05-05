@@ -1,45 +1,116 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.widgetsnbextension: patch out unnecessary dependency
-Date: Thu, 05 May 2022 23:07:25 +0000
-Message-ID: <171735.patch.de161602c591@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.nbconvert: clean up
+Date: Thu, 05 May 2022 23:07:26 +0000
+Message-ID: <171735.patch.a081afe9e978@nixpkgs.nixlore.dev>
 In-Reply-To: <171735@nixpkgs.nixlore.dev>
 References: <171735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171735/commits/de161602c5913f3852afc2d71bbadd25e74f9ef6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171735/commits/a081afe9e978a09ec99219cf704ff3082dc45313
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/widgetsnbextension/default.nix     | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ .../python-modules/nbconvert/default.nix      | 65 +++++++++----------
+ 1 file changed, 30 insertions(+), 35 deletions(-)
 
-diff --git a/pkgs/development/python-modules/widgetsnbextension/default.nix b/pkgs/development/python-modules/widgetsnbextension/default.nix
-index 5b4f535563c2..563e792850d5 100644
---- a/pkgs/development/python-modules/widgetsnbextension/default.nix
-+++ b/pkgs/development/python-modules/widgetsnbextension/default.nix
-@@ -8,13 +8,20 @@
+diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
+index 69aa660f1425..9b85586f7d9b 100644
+--- a/pkgs/development/python-modules/nbconvert/default.nix
++++ b/pkgs/development/python-modules/nbconvert/default.nix
+@@ -1,25 +1,19 @@
+-{ lib
++{ beautifulsoup4
++, bleach
+ , buildPythonPackage
++, defusedxml
+ , fetchPypi
+-, pytestCheckHook
+-, glibcLocales
+-, entrypoints
+-, bleach
+-, mistune
+-, nbclient
++, ipywidgets
+ , jinja2
+-, pygments
+-, traitlets
+-, jupyter_core
+ , jupyterlab-pygments
+-, nbformat
+-, ipykernel
++, lib
++, markupsafe
++, mistune
++, nbclient
+ , pandocfilters
+-, tornado
+-, jupyter-client
+-, defusedxml
++, pyppeteer
++, pytestCheckHook
+ , tinycss2
+-, beautifulsoup4
+ }:
+ 
  buildPythonPackage rec {
-   pname = "widgetsnbextension";
-   version = "3.6.0";
-+  format = "setuptools";
+@@ -42,37 +36,38 @@ buildPythonPackage rec {
+     substituteAllInPlace ./nbconvert/exporters/templateexporter.py
+   '';
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-6Ep6n8ubrz1XEG4YSnOJqPjrk1v3QaXrnWCqGMwCmoA=";
-+    hash = "sha256-6Ep6n8ubrz1XEG4YSnOJqPjrk1v3QaXrnWCqGMwCmoA=";
-   };
+-  checkInputs = [ pytestCheckHook glibcLocales ];
+-
+   propagatedBuildInputs = [
+-    entrypoints bleach mistune jinja2 pygments traitlets
+-    jupyter_core nbformat ipykernel pandocfilters tornado jupyter-client
+-    defusedxml tinycss2 beautifulsoup4
+-    nbclient
++    beautifulsoup4
++    bleach
++    defusedxml
++    jinja2
+     jupyterlab-pygments
++    markupsafe
++    mistune
++    nbclient
++    pandocfilters
++    tinycss2
+   ];
  
--  propagatedBuildInputs = [ notebook ];
-+  # setup.py claims to require notebook, but the source doesn't have any imports
-+  # in it.
-+  postPatch = ''
-+    substituteInPlace setup.py --replace "'notebook>=4.4.1'," ""
-+  '';
-+
-+  propagatedBuildInputs = [ ];
+-  # disable preprocessor tests for ipython 7
+-  # see issue https://github.com/jupyter/nbconvert/issues/898
+   preCheck = ''
+-    export LC_ALL=en_US.UTF-8
+-    HOME=$(mktemp -d)
++    export HOME=$(mktemp -d)
+   '';
  
-   # No tests in archive
-   doCheck = false;
+-  pytestFlagsArray = [
+-    "--ignore=nbconvert/preprocessors/tests/test_execute.py"
+-    # can't resolve template paths within sandbox
+-    "--ignore=nbconvert/tests/base.py"
+-    "--ignore=nbconvert/tests/test_nbconvertapp.py"
++  checkInputs = [
++    ipywidgets
++    pyppeteer
++    pytestCheckHook
+   ];
+ 
++  pytestFlagsArray = [
++    # DeprecationWarning: Support for bleach <5 will be removed in a future version of nbconvert
++    "-W ignore::DeprecationWarning"
++  ];
+ 
+   disabledTests = [
++    # Attempts network access (Failed to establish a new connection: [Errno -3] Temporary failure in name resolution)
+     "test_export"
+-    "test_webpdf_without_chromium"
+-    #"test_cell_tag_output"
+-    #"test_convert_from_stdin"
+-    #"test_convert_full_qualified_name"
++    "test_webpdf_with_chromium"
+   ];
+ 
+   # Some of the tests use localhost networking.
