@@ -1,48 +1,43 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libXdmcp-1.1.3: No such file or directory
-Date: Thu, 05 May 2022 20:32:41 +0000
-Message-ID: <171707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calamares: 3.2.56 -> 3.2.57
+Date: Thu, 05 May 2022 20:34:29 +0000
+Message-ID: <171708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171707
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171708
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix build ".#xorg.libxcb" --rebuild
-note: keeping build directory '/tmp/nix-build-libxcb-1.14.drv-0'
-error: getting status of '/nix/store/6bypkn73z1qbvwc7c0l76gvxlgfrhqs6-libXdmcp-1.1.3': No such file or directory
-```
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. do something weird with `nix build ".#xorg.libXfixes" --option substitute false`
-2. run `nix build ".#xorg.libxcb" --rebuild`
+Update calamares
 
+###### Things done
 
+Updated calamares and remove patch that was adopted upstream: https://github.com/calamares/calamares/pull/1932
 
-```
-$ nix build ".#xorg.libXdmcp" && ls -l result
-result@ ⇒ /nix/store/6bypkn73z1qbvwc7c0l76gvxlgfrhqs6-libXdmcp-1.1.3
-```
-
-```
-$ nix build ".#xorg.libXdmcp.dev"
-$ nix path-info -rsSh ./result-dev | LC_ALL=C sort -hk3
-/nix/store/ik4qlj53grwmg7avzrfrn34bjf6a30ch-libunistring-1.0  	  1.7M	  1.7M
-/nix/store/w3zngkrag7vnm7v1q8vnqb71q6a1w8gn-libidn2-2.3.2     	254.1K	  2.0M
-/nix/store/6bypkn73z1qbvwc7c0l76gvxlgfrhqs6-libXdmcp-1.1.3    	 31.6K	 31.2M
-/nix/store/h9xf7z0g2d016ml666r9ppjgizplixm9-libXdmcp-1.1.3-dev	  8.2K	 31.2M
-/nix/store/m4g6lswi75b739cpdx8wfxlfmcazyks9-glibc-2.34-115    	 29.2M	 31.2M
-
-$ nix why-depends $(chase result-dev) /nix/store/6bypkn73z1qbvwc7c0l76gvxlgfrhqs6-libXdmcp-1.1.3 --all --precise
-/nix/store/h9xf7z0g2d016ml666r9ppjgizplixm9-libXdmcp-1.1.3-dev
-└───lib/pkgconfig/xdmcp.pc: …prefix=/nix/store/6bypkn73z1qbvwc7c0l76gvxlgfrhqs6-libXdmcp-1.1.3.exec_prefix=${pr…
-    nix-support/propagated-build-inputs: … /nix/store/6bypkn73z1qbvwc7c0l76gvxlgfrhqs6-libXdmcp-1.1.3…
-    → /nix/store/6bypkn73z1qbvwc7c0l76gvxlgfrhqs6-libXdmcp-1.1.3
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/171707
+GitHub: https://github.com/NixOS/nixpkgs/pull/171708
+base-commit: 6e28e9bdbda02088aafa127b195575e898242ea0
