@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lookatme: remove
-Date: Thu, 05 May 2022 06:15:10 +0000
-Message-ID: <170162.merged.1651731310@nixpkgs.nixlore.dev>
-In-Reply-To: <170162@nixpkgs.nixlore.dev>
-References: <170162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] ocaml-lsp update
+Date: Thu, 05 May 2022 07:17:51 +0000
+Message-ID: <170142.c1118244607@nixpkgs.nixlore.dev>
+In-Reply-To: <170142@nixpkgs.nixlore.dev>
+References: <170142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170162
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170142#issuecomment-1118244607
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44667be7b0a2b3246da59702f0751a3be4dc77f3.
+What do you mean by missed? Honestly I won't have time to fix it soon, anyway.
