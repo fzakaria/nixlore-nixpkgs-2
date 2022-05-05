@@ -1,54 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] wapiti: update propagatedBuildInputs
-Date: Thu, 05 May 2022 06:28:17 +0000
-Message-ID: <171627.patch.62793de6f40f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.httpx-socks: specify extras-require
+Date: Thu, 05 May 2022 06:28:18 +0000
+Message-ID: <171627.patch.a35b375a9c3f@nixpkgs.nixlore.dev>
 In-Reply-To: <171627@nixpkgs.nixlore.dev>
 References: <171627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171627/commits/62793de6f40f3ef3643565a36eea91fad6aec598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171627/commits/a35b375a9c3fb4d09188e5be1483c26268af23f8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/wapiti/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ .../python-modules/httpx-socks/default.nix            | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/security/wapiti/default.nix b/pkgs/tools/security/wapiti/default.nix
-index 4fb28559483d..3c6e446df4d1 100644
---- a/pkgs/tools/security/wapiti/default.nix
-+++ b/pkgs/tools/security/wapiti/default.nix
-@@ -29,20 +29,18 @@ python3.pkgs.buildPythonApplication rec {
-     dnspython
-     httpcore
+diff --git a/pkgs/development/python-modules/httpx-socks/default.nix b/pkgs/development/python-modules/httpx-socks/default.nix
+index e45e6a85487a..3bfbf2327f21 100644
+--- a/pkgs/development/python-modules/httpx-socks/default.nix
++++ b/pkgs/development/python-modules/httpx-socks/default.nix
+@@ -33,15 +33,16 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [
+-    async-timeout
+-    curio
+-    httpcore
      httpx
--    httpx-ntlm
--    httpx-socks
-     humanize
-     loguru
-     Mako
-     markupsafe
--    pysocks
-     six
-     sqlalchemy
-     tld
-     yaswfp
-   ] ++ lib.optionals (python3.pythonOlder "3.8") [
-     importlib-metadata
--  ];
-+  ] ++ httpx.extras-require.brotli
-+    ++ httpx.extras-require.socks;
++    httpcore
+     python-socks
+-    sniffio
+-    trio
+   ];
  
-   checkInputs = with python3.pkgs; [
-     respx
-@@ -52,8 +50,6 @@ python3.pkgs.buildPythonApplication rec {
- 
-   postPatch = ''
-     # Ignore pinned versions
--    substituteInPlace setup.py \
--      --replace "httpx-socks[asyncio] == 0.6.0" "httpx-socks[asyncio]"
-     sed -i -e "s/==[0-9.]*//;s/>=[0-9.]*//" setup.py
-     substituteInPlace setup.cfg \
-       --replace " --cov --cov-report=xml" ""
++  passthru.extras-require = {
++    asyncio = [ async-timeout ];
++    trio = [ trio ];
++  };
++
+   checkInputs = [
+     flask
+     hypercorn
