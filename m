@@ -1,42 +1,38 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jabcode: unstable-2020-05-13 -> unstable-2021-02-16
-Date: Thu, 05 May 2022 15:49:01 +0000
-Message-ID: <171676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jabcode: unstable-2020-05-13 -> unstable-2021-02-16
+Date: Thu, 05 May 2022 15:49:02 +0000
+Message-ID: <171676.patch.d6b756dec558@nixpkgs.nixlore.dev>
+In-Reply-To: <171676@nixpkgs.nixlore.dev>
+References: <171676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171676/commits/d6b756dec558672fca372b1e261ed0e813c1091d
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171676
-base-commit: 38c709720f2864e30beeeddd499b4d3f2930b174
+ pkgs/development/libraries/jabcode/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/jabcode/default.nix b/pkgs/development/libraries/jabcode/default.nix
+index 489b44a4e5c4..bc4df3f99ba5 100644
+--- a/pkgs/development/libraries/jabcode/default.nix
++++ b/pkgs/development/libraries/jabcode/default.nix
+@@ -16,12 +16,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "jabcode-${subproject}";
+-  version = "unstable-2020-05-13";
++  version = "unstable-2021-02-16";
+   src = fetchFromGitHub {
+     repo = "jabcode";
+     owner = "jabcode";
+-    rev = "a7c25d4f248078f257b014e31c791bfcfcd083e1";
+-    sha256 = "1c4cv9b0d7r4bxzkwzdv9h651ziq822iya6fbyizm57n1nzdkk4s";
++    rev = "e342b647525fa294127930d836b54a6b21957cdc";
++    sha256 = "04ngw5aa43q7kxfn1v8drmir2i2qakvq0ni0lgf0zw8150mww52x";
+   };
+ 
+   nativeBuildInputs =
