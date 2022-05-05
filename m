@@ -1,59 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecdsautils: 0.4.0 -> 0.4.1
-Date: Thu, 05 May 2022 16:09:37 +0000
-Message-ID: <171677.patch.974603c931d7@nixpkgs.nixlore.dev>
-In-Reply-To: <171677@nixpkgs.nixlore.dev>
-References: <171677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nbclient: run tests
+Date: Thu, 05 May 2022 16:09:58 +0000
+Message-ID: <171591.rc866081685@nixpkgs.nixlore.dev>
+In-Reply-To: <171591.rc865502712@nixpkgs.nixlore.dev>
+References: <171591@nixpkgs.nixlore.dev> <171591.rc865502712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171677/commits/974603c931d773dcfb8acf2e355ed8dceeb28e94
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171591#discussion_r866081685
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes psychic papers vulnerability in signature verification.
+> diff --git a/pkgs/development/python-modules/nbclient/default.nix b/pkgs/development/python-modules/nbclient/default.nix
+> @@ -1,9 +1,19 @@
+> [...]
+> +, pytestCheckHook
+> +, xmltodict
+> +, nbconvert
+> +, ipywidgets
+>  }:
+>  
+> -buildPythonPackage rec {
+> +let nbclient = buildPythonPackage rec {
 
-https://github.com/freifunk-gluon/ecdsautils/security/advisories/GHSA-qhcg-9ffp-78pw
-
-Fixes: CVE-2022-24884
----
- pkgs/tools/security/ecdsautils/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/tools/security/ecdsautils/default.nix b/pkgs/tools/security/ecdsautils/default.nix
-index 6bdac96811a0..0a43260eb831 100644
---- a/pkgs/tools/security/ecdsautils/default.nix
-+++ b/pkgs/tools/security/ecdsautils/default.nix
-@@ -1,14 +1,17 @@
- { lib, stdenv, pkgs }:
- 
--stdenv.mkDerivation {
--  version = "0.4.0";
-+let
-   pname = "ecdsautils";
-+  version = "0.4.1";
-+in
-+stdenv.mkDerivation {
-+  inherit pname version;
- 
-   src = pkgs.fetchFromGitHub {
-     owner = "freifunk-gluon";
--    repo = "ecdsautils";
--    rev = "07538893fb6c2a9539678c45f9dbbf1e4f222b46";
--    sha256 = "18sr8x3qiw8s9l5pfi7r9i3ayplz4jqdml75ga9y933vj7vs0k4d";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-dv0guQTmot5UO1GkMgzvD6uJFyum5kV89LI3xWS1DZA=";
-   };
- 
-   nativeBuildInputs = with pkgs; [ cmake pkg-config doxygen ];
-@@ -16,7 +19,7 @@ stdenv.mkDerivation {
- 
-   meta = with lib; {
-     description = "Tiny collection of programs used for ECDSA (keygen, sign, verify)";
--    homepage = "https://github.com/tcatm/ecdsautils/";
-+    homepage = "https://github.com/freifunk-gluon/ecdsautils/";
-     license = with licenses; [ mit bsd2 ];
-     maintainers = with maintainers; [ ];
-     platforms = platforms.unix;
+And I didn't know how to get the package attribute. Just oldAttr maybe?
