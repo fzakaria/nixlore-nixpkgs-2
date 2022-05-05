@@ -1,29 +1,21 @@
-From: "khrj" <khrj@users.noreply.github.com>
+From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bootstrap-studio: init at 6.0.1
-Date: Thu, 05 May 2022 11:59:28 +0000
-Message-ID: <171290.rc865827789@nixpkgs.nixlore.dev>
-In-Reply-To: <171290.rc865573651@nixpkgs.nixlore.dev>
-References: <171290@nixpkgs.nixlore.dev> <171290.rc865573651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linphone: Cleanup dependencies
+Date: Thu, 05 May 2022 12:03:34 +0000
+Message-ID: <171368.c1118469067@nixpkgs.nixlore.dev>
+In-Reply-To: <171368@nixpkgs.nixlore.dev>
+References: <171368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171290#discussion_r865827789
-X-GitHub-Login: khrj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171368#issuecomment-1118469067
+X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/bootstrap-studio/default.nix b/pkgs/development/web/bootstrap-studio/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://bootstrapstudio.io/releases/desktop/${version}/Bootstrap%20Studio.AppImage";
-> +    sha256 = "sha256-piRqIB/bCF0IBZfXdlXrc7gmPTIUDbk8xhP7X5ozyWg=";
-> +  };
-> +  appimageContents = appimageTools.extractType2 { inherit name src; };
-> +in
-> +appimageTools.wrapType2 {
-> +  inherit name src;
+> Do we lose any consistency checks by dropping tests?
 
-I'm not sure how that would work, wrapType2 only takes a name, src, and extraPkgs?
-![image](https://user-images.githubusercontent.com/44947946/166918488-4e087eb7-562c-4d9a-8b5c-4829930442eb.png)
-[Source](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/appimage/default.nix)
+I'm not sure what you mean by "consistency checks", but the `ENABLE_UNIT_TESTS` flag only adds the `tester` subdirectory to the compilation target. Meaning a `tester` executable is compiled, but otherwise doesn't affect the behaviour of the rest of the codebase. (This holds for all applicable projects: `liblinphone`, `belcard`, `lime`, and `mediastreamer2`)
+
+I've seen e.g. some Python derivations run tests when evaluated, and I see value in having tests run when building a package to catch packaging issues, but right now those test executables are not run, and so are just bloat. Maybe I could look into hooking them into the derivation, but I know a considerable part of our test suites are impure (they connect to a hosted SIP test server).
+
+So apart from compilation errors within the tests code (that would now not be included), I'd say "no": we are not losing any consistency checks.
