@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collectd: support cross compile
-Date: Thu, 05 May 2022 19:47:14 +0000
-Message-ID: <171672.c1118983556@nixpkgs.nixlore.dev>
-In-Reply-To: <171672@nixpkgs.nixlore.dev>
-References: <171672@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Some_applications_(blender,_zoom,_bespoke=E2=80=A6)_have_a_?= =?utf-8?q?part_of_the_screen_that_is_not_refreshing?=
+Date: Thu, 05 May 2022 19:48:15 +0000
+Message-ID: <171702.c1118984332@nixpkgs.nixlore.dev>
+In-Reply-To: <171702@nixpkgs.nixlore.dev>
+References: <171702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171672#issuecomment-1118983556
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171702#issuecomment-1118984332
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's acceptable to leave that for someone else to figure out if they're working on this.
+Here is a proof in video (see that I can still click in the parts of the screen that are frozen):
+
+https://user-images.githubusercontent.com/2164118/167013992-8f57ba2b-74e8-480e-8a72-bc29806463db.mp4
