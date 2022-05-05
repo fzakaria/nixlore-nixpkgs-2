@@ -1,97 +1,137 @@
 From: "Christian Schmid" <christian@schmid.nu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libdaq3: init at 3.0.9
-Date: Thu, 05 May 2022 10:47:18 +0000
-Message-ID: <171645.patch.1f3492c51a6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] snort3: init at 3.1.40.0
+Date: Thu, 05 May 2022 10:47:19 +0000
+Message-ID: <171645.patch.18dbccd8d312@nixpkgs.nixlore.dev>
 In-Reply-To: <171645@nixpkgs.nixlore.dev>
 References: <171645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171645/commits/1f3492c51a6d61d1f9cb66c7dccf5d8165c942b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171645/commits/18dbccd8d312f6d38dd385d92c4748f2c62fda96
 X-GitHub-Login: zzschmidc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/ids/libdaq3/default.nix        | 92 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/applications/networking/ids/libdaq3/default.nix
+ .../networking/ids/snort3/default.nix         | 138 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 140 insertions(+)
+ create mode 100644 pkgs/applications/networking/ids/snort3/default.nix
 
-diff --git a/pkgs/applications/networking/ids/libdaq3/default.nix b/pkgs/applications/networking/ids/libdaq3/default.nix
+diff --git a/pkgs/applications/networking/ids/snort3/default.nix b/pkgs/applications/networking/ids/snort3/default.nix
 new file mode 100644
-index 000000000000..b4ee3935d8bb
+index 000000000000..3f1ee7d2b02a
 --- /dev/null
-+++ b/pkgs/applications/networking/ids/libdaq3/default.nix
-@@ -0,0 +1,92 @@
-+{ lib
++++ b/pkgs/applications/networking/ids/snort3/default.nix
+@@ -0,0 +1,138 @@
++{ stdenv
++, lib
 +, clangStdenv
 +, fetchFromGitHub
-+, autoreconfHook
++, cmake
 +, flex
 +, bison
 +, pkg-config
-+, cmocka
-+, file
++, makeWrapper
++, cppcheck # for unit tests
++, cpputest # for unit tests
 +, writeScript
++, runCommand
++, snort3
 +
 +, doCheck ? false # tests fail
 +
-+# Optional dependencies
-+, withPcap ? true
-+, libpcap
-+, withNfq ? true
++# Mandatory dependencies
++, hwloc
++, libdaq3
++, libdnet
 +, libmnl
-+, libnfnetlink
-+, libnetfilter_queue
++, libpcap
++, libunwind
++, libuuid
++, luajit
++, openssl
++, pcre
++, xz
++, zlib
++
++# Optional dependencies
++, withTcmalloc ? true
++, gperftools
++, withTscClock ? false # build fails
++, withLargePcap ? false
++, withHyperscan ? !(stdenv.isAarch64)
++, hyperscan
++, withFlatbuffers ? true
++, flatbuffers
 +}:
 +
 +with lib;
 +
 +let
-+  pname = "libdaq3";
-+  version = "v3.0.9";
++  pname = "snort3";
++  version = "3.1.40.0";
 +
 +  optionalDeps = [
-+    { enabled = withPcap; deps = [ libpcap ]; } # modules: pcap, bpf, dump
-+    { enabled = withNfq; deps = [ libmnl libnfnetlink libnetfilter_queue ]; } # modules: nfq
++    { enabled = withTcmalloc; deps = [ gperftools ]; }
++    { enabled = withHyperscan; deps = [ hyperscan ]; }
++    { enabled = withFlatbuffers; deps = [ flatbuffers ]; }
 +  ];
++
 +in
 +clangStdenv.mkDerivation {
 +  inherit pname version;
 +
 +  src = fetchFromGitHub {
 +    owner = "snort3";
-+    repo = "libdaq";
++    repo = "snort3";
 +    rev = version;
-+    sha256 = "Vol0Qd6xtep7nZNwZbJyWvPv25XFiJOlxZ7MJVa+VA4=";
++    sha256 = "oG6wORRk3QE86Vw+3L66iAm/a3NVmKliEheDmyVI6mI=";
 +  };
 +
 +  nativeBuildInputs = [
-+    autoreconfHook
++    cmake
 +    flex
 +    bison
 +    pkg-config
++    makeWrapper
++    cppcheck
++    cpputest
 +  ];
 +
-+  checkInputs = [
-+    cmocka
-+  ];
-+
-+  buildInputs = concatMap (f: optionals f.enabled f.deps) (filter (f: f ? deps) optionalDeps);
-+
-+  preConfigure = ''
-+    patchShebangs ./configure
-+    substituteInPlace ./configure \
-+      --replace "/usr/bin/file" "${file}/bin/file"
-+  '';
-+
-+  preAutoreconf = "./bootstrap";
++  buildInputs = [
++    hwloc
++    libdaq3
++    libdnet
++    libmnl
++    libpcap
++    libunwind
++    libuuid
++    luajit
++    openssl
++    pcre
++    xz
++    zlib
++  ] ++ concatMap (f: optionals f.enabled f.deps) (filter (f: f ? deps) optionalDeps);
 +
 +  enableParallelBuilding = true;
 +
-+  fixupPhase = ''
-+    patchelf $out/bin/daqtest-static
++  cmakeFlags = [
++    "-DENABLE_UNIT_TESTS=ON"
++    "-DENABLE_HARDENED_BUILD=ON"
++    "-DENABLE_PIE=ON"
++
++    "-DDAQ_INCLUDE_DIR_HINT=${libdaq3}/includes"
++    "-DDAQ_LIBRARIES_DIR_HINT=${libdaq3}/lib"
++
++    "-DENABLE_TCMALLOC=${if withTcmalloc then "ON" else "OFF"}"
++    "-DENABLE_TSC_CLOCK=${if withTscClock then "ON" else "OFF"}"
++    "-DENABLE_LARGE_PCAP=${if withLargePcap then "ON" else "OFF"}"
++  ];
++
++  postInstall = ''
++    wrapProgram $out/bin/snort \
++      --add-flags "--daq-dir ${libdaq3}/lib/daq"
 +  '';
 +
 +  inherit doCheck;
@@ -103,13 +143,19 @@ index 000000000000..b4ee3935d8bb
 +
 +      set -euo pipefail
 +
-+      version=$(curl --silent "https://api.github.com/repos/snort3/libdaq/releases/latest" | jq -r .tag_name)
++      version=$(curl --silent "https://api.github.com/repos/snort3/snort3/releases/latest" | jq -r .tag_name)
 +      update-source-version "${pname}" "$version"
 +    '';
++    tests = {
++      # tests fail
++      #unitTests = runCommand "${pname}-unit-tests" { } ''
++      #  ${snort3}/bin/snort --catch-test all
++      #'';
++    };
 +  };
 +
 +  meta = {
-+    description = "Data AcQuisition library (DAQ), for packet I/O";
++    description = "Network intrusion prevention and detection system (IDS/IPS)";
 +    homepage = "https://www.snort.org";
 +    license = licenses.gpl2Only;
 +    maintainers = with maintainers; [ zzschmidc ];
@@ -117,15 +163,15 @@ index 000000000000..b4ee3935d8bb
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82f2c598389e..d42239a1a0c3 100644
+index d42239a1a0c3..4d07346e0aa6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19176,6 +19176,8 @@ with pkgs;
+@@ -10950,6 +10950,8 @@ with pkgs;
  
-   libdaemon = callPackage ../development/libraries/libdaemon { };
+   snort = callPackage ../applications/networking/ids/snort { };
  
-+  libdaq3 = callPackage ../applications/networking/ids/libdaq3 { };
++  snort3 = callPackage ../applications/networking/ids/snort3 { };
 +
-   libdatrie = callPackage ../development/libraries/libdatrie { };
- 
-   libdazzle = callPackage ../development/libraries/libdazzle { };
+   so = callPackage ../development/tools/so {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
