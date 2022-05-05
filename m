@@ -1,76 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] swaggerhole: init at 1.1
-Date: Thu, 05 May 2022 15:26:33 +0000
-Message-ID: <171673.patch.c505c32170f8@nixpkgs.nixlore.dev>
-In-Reply-To: <171673@nixpkgs.nixlore.dev>
-References: <171673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iwd: 1.26 -> 1.27
+Date: Thu, 05 May 2022 15:26:55 +0000
+Message-ID: <171674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171673/commits/c505c32170f8cadb4e17839400278174af173d88
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171674
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/swaggerhole/default.nix | 37 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/tools/security/swaggerhole/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/security/swaggerhole/default.nix b/pkgs/tools/security/swaggerhole/default.nix
-new file mode 100644
-index 000000000000..8455867b4be2
---- /dev/null
-+++ b/pkgs/tools/security/swaggerhole/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "swaggerhole";
-+  version = "1.1";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "Liodeus";
-+    repo = pname;
-+    # Source is not tagged at the moment, https://github.com/Liodeus/swaggerHole/issues/2
-+    rev = "14846406fbd0f145d71ad51c3b87f383e4afbc3b";
-+    hash = "sha256-3HmIpn1A86PXZRL+SqMdr84O16hW1mCUWHKnOVolmx8=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    requests
-+    whispers
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "swaggerhole"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Tool to searching for secret on swaggerhub";
-+    homepage = "https://github.com/Liodeus/swaggerHole";
-+    license = with licenses; [ gpl3Plus ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c95c4630db06..9faf0a0a2d1a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10597,6 +10597,8 @@ with pkgs;
- 
-   swagger-codegen3 = callPackage ../tools/networking/swagger-codegen3 { };
- 
-+  swaggerhole = callPackage ../tools/security/swaggerhole { };
-+
-   swapview = callPackage ../os-specific/linux/swapview { };
- 
-   swtpm = callPackage ../tools/security/swtpm { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171674
+base-commit: a394b5011267c68496d72c3d16b34ebfb27eb317
