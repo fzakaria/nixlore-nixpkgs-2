@@ -1,26 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-resource: 21.0.0 -> 21.1.0
-Date: Thu, 05 May 2022 15:46:52 +0000
-Message-ID: <171657.r963587960@nixpkgs.nixlore.dev>
-In-Reply-To: <171657@nixpkgs.nixlore.dev>
-References: <171657@nixpkgs.nixlore.dev>
+Subject: Add dump1090 webinterface support
+Date: Thu, 05 May 2022 15:47:34 +0000
+Message-ID: <171675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171657#pullrequestreview-963587960
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171675
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+Dump1090 supports a web interface with Lighttpd, but this package doesn't include it. It would be very nice to have.
 
-LGTM
+### Notify maintainers
+ @earldouglas
 
-Result of nixpkgs-review pr 171657 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.2-xanmod1, NixOS, 22.05 (Quokka), 22.05pre374583.cbe587c735b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0`
+ - channels(root): `"home-manager, nixos"`
+ - channels(quantmint): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
-- appdaemon
-- azure-cli
-- python310Packages.azure-mgmt-resource
-- python39Packages.azure-mgmt-resource
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171675
