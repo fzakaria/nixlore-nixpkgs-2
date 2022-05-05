@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coq propagate ocamlBuildInputs
-Date: Thu, 05 May 2022 16:21:04 +0000
-Message-ID: <161977.rc866092823@nixpkgs.nixlore.dev>
-In-Reply-To: <161977.patch.d8d318a54f4f@nixpkgs.nixlore.dev>
-References: <161977@nixpkgs.nixlore.dev> <161977.patch.d8d318a54f4f@nixpkgs.nixlore.dev>
+Date: Thu, 05 May 2022 16:25:50 +0000
+Message-ID: <161977.rc866098504@nixpkgs.nixlore.dev>
+In-Reply-To: <161977.rc866092823@nixpkgs.nixlore.dev>
+References: <161977@nixpkgs.nixlore.dev> <161977.rc866092823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161977#discussion_r866092823
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161977#discussion_r866098504
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = (with coq.ocamlPackages; [ cppo ocamlbuild ]);
 > +  propagatedBuildInputs = [ coq-ext-lib ];
 
-`ocamlbuild` is propagated for a purpose…
+should it be in `nativeBuildInputs` or `propagatedNativeBuildInputs` ?
