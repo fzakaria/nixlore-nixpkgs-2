@@ -1,39 +1,68 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.zipp: adopt, execute tests
-Date: Thu, 05 May 2022 23:51:16 +0000
-Message-ID: <171743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.func-timeout: init at 4.3.5
+Date: Thu, 05 May 2022 23:51:17 +0000
+Message-ID: <171743.patch.283500ede382@nixpkgs.nixlore.dev>
+In-Reply-To: <171743@nixpkgs.nixlore.dev>
+References: <171743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171743/commits/283500ede38216fd0ec331d552ab7bf2198252be
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171743
-base-commit: 730d96c6bdc437f488a1383c280a04f619e170d4
+ .../python-modules/func-timeout/default.nix   | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/func-timeout/default.nix
+
+diff --git a/pkgs/development/python-modules/func-timeout/default.nix b/pkgs/development/python-modules/func-timeout/default.nix
+new file mode 100644
+index 000000000000..f20f5dde8b4b
+--- /dev/null
++++ b/pkgs/development/python-modules/func-timeout/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "func-timeout";
++  version = "4.3.5";
++
++  src = fetchPypi {
++    pname = "func_timeout";
++    inherit version;
++    sha256 = "74cd3c428ec94f4edfba81f9b2f14904846d5ffccc27c92433b8b5939b5575dd";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "func_timeout" ];
++
++  meta = with lib; {
++    description = "Allows you to specify timeouts when calling any existing function. Also provides support for stoppable-threads";
++    homepage = "https://github.com/kata198/func_timeout";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 50ed104cbe80..52a7e7eb06fd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3215,6 +3215,8 @@ in {
+ 
+   ftputil = callPackage ../development/python-modules/ftputil { };
+ 
++  func-timeout = callPackage ../development/python-modules/func-timeout { };
++
+   funcparserlib = callPackage ../development/python-modules/funcparserlib { };
+ 
+   funcsigs = callPackage ../development/python-modules/funcsigs { };
