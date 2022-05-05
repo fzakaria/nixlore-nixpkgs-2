@@ -1,60 +1,20 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqrtr-glib: only enable gtk-doc when not cross-compiling
-Date: Thu, 05 May 2022 06:34:06 +0000
-Message-ID: <171628.patch.bf64063fc306@nixpkgs.nixlore.dev>
-In-Reply-To: <171628@nixpkgs.nixlore.dev>
-References: <171628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skytemple-rust: add Foundation library on darwin
+Date: Thu, 05 May 2022 06:36:53 +0000
+Message-ID: <171617.c1118221501@nixpkgs.nixlore.dev>
+In-Reply-To: <171617@nixpkgs.nixlore.dev>
+References: <171617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171628/commits/bf64063fc306010857fccbf84a584544351a4621
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171617#issuecomment-1118221501
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise this error is shown when cross-compiling:
+Result of `nixpkgs-review pr 171617` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-configure: WARNING:
-  You will not be able to create source packages with 'make dist'
-  because gtk-doc >= 1.0 is not found.
-checking for gtkdoc-check... gtkdoc-check.test
-checking for gtkdoc-check... /nix/store/c54j3jcj3cijg9kf54lcr94lsc09xd4r-gtk-doc-1.33.2/bin/gtkdoc-check
-checking for gtkdoc-rebase... /nix/store/c54j3jcj3cijg9kf54lcr94lsc09xd4r-gtk-doc-1.33.2/bin/gtkdoc-rebase
-checking for gtkdoc-mkpdf... /nix/store/c54j3jcj3cijg9kf54lcr94lsc09xd4r-gtk-doc-1.33.2/bin/gtkdoc-mkpdf
-checking whether to build gtk-doc documentation... yes
-configure: error:
-  You must have gtk-doc >= 1.0 installed to build documentation for
-  libqrtr-glib. Please install gtk-doc or disable building the
-  documentation by adding '--disable-gtk-doc' to './configure'.
+  2 packages built:
 
-Also enable strictDeps to prevent future issues.
----
- pkgs/development/libraries/libqrtr-glib/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libqrtr-glib/default.nix b/pkgs/development/libraries/libqrtr-glib/default.nix
-index 29097710a697..aefc61f1ccf7 100644
---- a/pkgs/development/libraries/libqrtr-glib/default.nix
-+++ b/pkgs/development/libraries/libqrtr-glib/default.nix
-@@ -20,6 +20,12 @@ stdenv.mkDerivation rec {
-     sha256 = "MNh5sq3m+PRh3vOmd3VdtcAji6v2iNXIPAOz5qvjXO4=";
-   };
- 
-+  strictDeps = true;
-+
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-     gobject-introspection
-@@ -32,7 +38,7 @@ stdenv.mkDerivation rec {
-     glib
-   ];
- 
--  configureFlags = [
-+  configureFlags = lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
-     "--enable-gtk-doc"
-   ];
- 
+- python310Packages.skytemple-rust
+- python39Packages.skytemple-rust
