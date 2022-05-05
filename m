@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btrfs-progs: 5.16.2 -> 5.17
-Date: Thu, 05 May 2022 21:33:11 +0000
-Message-ID: <171718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btrfs-progs: 5.16.2 -> 5.17
+Date: Thu, 05 May 2022 21:33:12 +0000
+Message-ID: <171718.patch.8e56de6925a2@nixpkgs.nixlore.dev>
+In-Reply-To: <171718@nixpkgs.nixlore.dev>
+References: <171718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171718/commits/8e56de6925a2c36dcef5c912da34d959049051f1
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,55 @@ Added trivial updater.
 Updated build-time doc dependencies from asciidoc to sphinx.
 
 Changes: https://github.com/kdave/btrfs-progs/blob/master/CHANGES
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171718
-base-commit: e237f3e459e5b2b180adff0f5b9d302e1edaf0c5
+ pkgs/tools/filesystems/btrfs-progs/default.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+index fad1944c4a0e..f9e5340802ed 100644
+--- a/pkgs/tools/filesystems/btrfs-progs/default.nix
++++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
+@@ -1,22 +1,24 @@
+ { lib, stdenv, fetchurl
+-, asciidoc, docbook_xml_dtd_45, docbook_xsl, libxslt, pkg-config, python3, xmlto
++, pkg-config, python3, sphinx
+ , zstd
+ , acl, attr, e2fsprogs, libuuid, lzo, udev, zlib
+ , runCommand, btrfs-progs
++, gitUpdater
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "btrfs-progs";
+-  version = "5.16.2";
++  version = "5.17";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
+-    sha256 = "sha256-npswOh0P2c6q8gTudMHI+h/VV5TiI9n+K8Yodey9U9I=";
++    sha256 = "sha256-Y7d4/kwrrRjjcdzljtNUiOCPWDkhNnRU/diFB6PQ2J4=";
+   };
+ 
+   nativeBuildInputs = [
+-    pkg-config asciidoc xmlto docbook_xml_dtd_45 docbook_xsl libxslt
++    pkg-config
+     python3 python3.pkgs.setuptools
++    sphinx
+   ];
+ 
+   buildInputs = [ acl attr e2fsprogs libuuid lzo python3 zlib zstd ] ++ lib.optionals stdenv.hostPlatform.isGnu [ udev ];
+@@ -47,6 +49,14 @@ stdenv.mkDerivation rec {
+       [ -e $out/success ]
+     '';
+   };
++
++  passthru.updateScript = gitUpdater {
++    inherit pname version;
++    # No nicer place to find latest release.
++    url = "https://github.com/kdave/btrfs-progs.git";
++    rev-prefix = "v";
++  };
++
+   meta = with lib; {
+     description = "Utilities for the btrfs filesystem";
+     homepage = "https://btrfs.wiki.kernel.org/";
