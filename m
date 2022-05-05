@@ -1,44 +1,48 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] illum: Prevent segfault when unplugging keyboards
-Date: Thu, 05 May 2022 20:37:07 +0000
-Message-ID: <171709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] illum: Prevent segfault when unplugging keyboards
+Date: Thu, 05 May 2022 20:37:08 +0000
+Message-ID: <171709.patch.404e681f0278@nixpkgs.nixlore.dev>
+In-Reply-To: <171709@nixpkgs.nixlore.dev>
+References: <171709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171709/commits/404e681f0278a4671524a701a288a4a4ef1eedd1
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-illum segfaults when unplugging keybords, see upstream issue [1]. The upstream PR [2] is still open.
+illum segfaults when unplugging keybords, see upstream issue [1]. The upstream
+PR [2] is still open.
 
 [1]: https://github.com/jmesmon/illum/issues/19
-[2]: https://github.com/jmesmon/illum/pulls/20
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[2]: https://github.com/jmesmon/illum/pull/20
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171709
-base-commit: 6e28e9bdbda02088aafa127b195575e898242ea0
+ pkgs/tools/system/illum/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/system/illum/default.nix b/pkgs/tools/system/illum/default.nix
+index ffa016cabfee..c9e87bef6214 100644
+--- a/pkgs/tools/system/illum/default.nix
++++ b/pkgs/tools/system/illum/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, ninja, libevdev, libev, udev }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, ninja, libevdev, libev, udev }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "illum";
+@@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "prevent-unplug-segfault"; # See https://github.com/jmesmon/illum/issues/19
++      url = "https://github.com/jmesmon/illum/commit/47b7cd60ee892379e5d854f79db343a54ae5a3cc.patch";
++      sha256 = "sha256-hIBBCIJXAt8wnZuyKye1RiEfOCelP3+4kcGrM43vFOE=";
++    })
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ ninja libevdev libev udev ];
+ 
