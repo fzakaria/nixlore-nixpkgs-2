@@ -1,44 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.httpx-socks: specify extras-require
-Date: Thu, 05 May 2022 06:28:18 +0000
-Message-ID: <171627.patch.a35b375a9c3f@nixpkgs.nixlore.dev>
-In-Reply-To: <171627@nixpkgs.nixlore.dev>
-References: <171627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "gcc: 11.2.0 -> 11.3.0" for aarch64-darwin
+Date: Thu, 05 May 2022 06:29:30 +0000
+Message-ID: <171611.rc865588229@nixpkgs.nixlore.dev>
+In-Reply-To: <171611.patch.ec87e38d65d4@nixpkgs.nixlore.dev>
+References: <171611@nixpkgs.nixlore.dev> <171611.patch.ec87e38d65d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171627/commits/a35b375a9c3fb4d09188e5be1483c26268af23f8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171611#discussion_r865588229
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/httpx-socks/default.nix            | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
+> @@ -52,7 +52,8 @@ with lib;
+>  with builtins;
+>  
+>  let majorVersion = "11";
+> -    version = "${majorVersion}.3.0";
 
-diff --git a/pkgs/development/python-modules/httpx-socks/default.nix b/pkgs/development/python-modules/httpx-socks/default.nix
-index e45e6a85487a..3bfbf2327f21 100644
---- a/pkgs/development/python-modules/httpx-socks/default.nix
-+++ b/pkgs/development/python-modules/httpx-socks/default.nix
-@@ -33,15 +33,16 @@ buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = [
--    async-timeout
--    curio
--    httpcore
-     httpx
-+    httpcore
-     python-socks
--    sniffio
--    trio
-   ];
- 
-+  passthru.extras-require = {
-+    asyncio = [ async-timeout ];
-+    trio = [ trio ];
-+  };
-+
-   checkInputs = [
-     flask
-     hypercorn
+Can you add a comment here as well on why older version is needed?
