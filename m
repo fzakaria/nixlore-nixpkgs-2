@@ -1,16 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "jameysharp" <jameysharp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update public-inbox to 1.8.0 and add systemd services
-Date: Wed, 04 May 2022 01:28:13 +0000
-Message-ID: <104457.c1116852272@nixpkgs.nixlore.dev>
-In-Reply-To: <104457@nixpkgs.nixlore.dev>
-References: <104457@nixpkgs.nixlore.dev>
+Subject: Re: Update minizinc, clean expression
+Date: Thu, 05 May 2022 00:04:01 +0000
+Message-ID: <104331.c1118037757@nixpkgs.nixlore.dev>
+In-Reply-To: <104331@nixpkgs.nixlore.dev>
+References: <104331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457#issuecomment-1116852272
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104331#issuecomment-1118037757
+X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [X] Revert `confinement.enable = true`, but keep supporting its enabling by the user.
-- [X] Started a discussion about the policy to follow regarding `systemd-confinement`.
+It looks to me like the problems mentioned in this issue were fixed in #112514. Is that correct, and can this issue be closed?
