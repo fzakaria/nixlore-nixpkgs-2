@@ -1,39 +1,87 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.python-lsp-black: 1.1.0 -> 1.2.1
-Date: Thu, 05 May 2022 20:21:24 +0000
-Message-ID: <171704.patch.6c6f0fab279c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.qstylizer: init at 0.2.1
+Date: Thu, 05 May 2022 20:21:25 +0000
+Message-ID: <171704.patch.e1f0a3849b28@nixpkgs.nixlore.dev>
 In-Reply-To: <171704@nixpkgs.nixlore.dev>
 References: <171704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171704/commits/6c6f0fab279c31c7b419f6bbc4ca1c7084c44b41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171704/commits/e1f0a3849b289a5990ac7a848aa065f88e25de2a
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Dependency of spyder.
 ---
- pkgs/development/python-modules/python-lsp-black/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/qstylizer/default.nix      | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qstylizer/default.nix
 
-diff --git a/pkgs/development/python-modules/python-lsp-black/default.nix b/pkgs/development/python-modules/python-lsp-black/default.nix
-index dbd51166a22c..d1d3c1d6bf27 100644
---- a/pkgs/development/python-modules/python-lsp-black/default.nix
-+++ b/pkgs/development/python-modules/python-lsp-black/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/qstylizer/default.nix b/pkgs/development/python-modules/qstylizer/default.nix
+new file mode 100644
+index 000000000000..768e5f7d007e
+--- /dev/null
++++ b/pkgs/development/python-modules/qstylizer/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, inflection
++, pbr
++, tinycss2
++, pytestCheckHook
++, pytest-mock
++}:
++
++buildPythonPackage rec {
++  pname = "qstylizer";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "blambright";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-iEMxBpS9gOPubd9O8zpVmR5B7+UZJFkPuOtikO1a9v0=";
++  };
++
++  nativeBuildInputs = [
++    pbr
++  ];
++
++  propagatedBuildInputs = [
++    inflection
++    tinycss2
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    pytest-mock
++  ];
++
++  preBuild = ''
++    export PBR_VERSION=${version}
++  '';
++
++  meta = with lib; {
++    description = "Qt stylesheet generation utility for PyQt/PySide ";
++    homepage = "https://github.com/blambright/qstylizer";
++    license = licenses.mit;
++    maintainers = with maintainers; [ drewrisinger ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8ebd87e812a1..2f2afd4d4bb9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8774,6 +8774,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "python-lsp-black";
--  version = "1.1.0";
-+  version = "1.2.1";
-   disabled = pythonOlder "3.6";
+   qscintilla = self.qscintilla-qt5;
  
-   src = fetchFromGitHub {
-     owner = "python-lsp";
-     repo = "python-lsp-black";
-     rev = "v${version}";
--    sha256 = "sha256-WIQf1oz3b1PLIcXfQsu4hQ58nfp7l3J7zkcWNT6RbUY=";
-+    sha256 = "sha256-qNA6Bj1VI0YEtRuvcMQZGWakQNNrJ2PqhozrLmQHPAg=";
-   };
++  qstylizer = callPackage ../development/python-modules/qstylizer { };
++
+   qt5reactor = callPackage ../development/python-modules/qt5reactor { };
  
-   checkInputs = [ pytestCheckHook ];
+   qtawesome = callPackage ../development/python-modules/qtawesome { };
