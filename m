@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oath-toolkit: Rename from oathToolkit to oath-toolkit
-Date: Thu, 05 May 2022 00:58:39 +0000
-Message-ID: <167108.merged.1651712319@nixpkgs.nixlore.dev>
-In-Reply-To: <167108@nixpkgs.nixlore.dev>
-References: <167108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd/nspawn: Add missing nspawn unit options
+Date: Thu, 05 May 2022 20:58:59 +0000
+Message-ID: <167208.merged.1651784339@nixpkgs.nixlore.dev>
+In-Reply-To: <167208@nixpkgs.nixlore.dev>
+References: <167208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167108
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167208
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b64a2d69ae54a6003e5af68ce02704834c2d5cd.
+Merged into master as 836c52e6258794e27faa4ae68e04c183cd4f1818.
