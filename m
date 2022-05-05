@@ -1,27 +1,29 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hopper: 4.5.29 -> 5.5.3; libffi_3_3: init
-Date: Thu, 05 May 2022 14:17:43 +0000
-Message-ID: <169857.rc865959395@nixpkgs.nixlore.dev>
-In-Reply-To: <169857.rc865579625@nixpkgs.nixlore.dev>
-References: <169857@nixpkgs.nixlore.dev> <169857.rc865579625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bats: improve package; move installCheck to passthru
+Date: Thu, 05 May 2022 17:21:15 +0000
+Message-ID: <170019.rc866145903@nixpkgs.nixlore.dev>
+In-Reply-To: <170019.rc865619093@nixpkgs.nixlore.dev>
+References: <170019@nixpkgs.nixlore.dev> <170019.rc865619093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169857#discussion_r865959395
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170019#discussion_r866145903
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libffi/3.3.nix b/pkgs/development/libraries/libffi/3.3.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
+> @@ -31,32 +37,99 @@ resholve.mkDerivation rec {
 > [...]
-> +      language.  The libffi library really only provides the lowest,
-> +      machine dependent layer of a fully featured foreign function
-> +      interface.  A layer must exist above libffi that handles type
-> +      conversions for values passed between the two languages.
-> +    '';
-> +    homepage = "http://sourceware.org/libffi/";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ matthewbauer ];
+> +    name = "${bats.name}-tests";
+> +    installCheckInputs = [
+> +      ncurses
+> +      parallel # skips some tests if it can't detect
+> +      flock # skips some tests if it can't detect
+> +      ps
+> +    ] ++ lib.optionals stdenv.isDarwin [ lsof ];
+> +    inherit doInstallCheck;
 
-Replaced with myself.
+This is one of the main points of the PR, so I'm inclined to push back on this without sources/reasoning. 
+
+While this approach is rare, I don't think it's unprecedented within nixpkgs. It's also roughly aligned with the WIP recommendations in https://github.com/NixOS/rfcs/pull/119/ (specifically https://github.com/NixOS/rfcs/pull/119/files#diff-d207098de17afa3aaea2ef0e420b2b1c674b257267828c11e40928351df3e368R46-R54).
