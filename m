@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeltachat: 1.78.0 -> 1.79.0
-Date: Thu, 05 May 2022 03:54:20 +0000
-Message-ID: <171443.c1118138404@nixpkgs.nixlore.dev>
-In-Reply-To: <171443@nixpkgs.nixlore.dev>
-References: <171443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modem-manager-gui: fix build with meson >= 0.61
+Date: Thu, 05 May 2022 04:33:58 +0000
+Message-ID: <171462.merged.1651725238@nixpkgs.nixlore.dev>
+In-Reply-To: <171462@nixpkgs.nixlore.dev>
+References: <171462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171443#issuecomment-1118138404
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171462
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada Do you use Delta Chat or how come you merged the last few PRs updating libdeltachat?
+Merged into master as 602292f93d610fd52e7fa61e30e283123cf38a72.
