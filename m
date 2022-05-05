@@ -1,19 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdb: 11.2 -> 12.1
-Date: Thu, 05 May 2022 19:39:50 +0000
-Message-ID: <171216.r963868384@nixpkgs.nixlore.dev>
-In-Reply-To: <171216@nixpkgs.nixlore.dev>
-References: <171216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdrkit: support cross compile
+Date: Thu, 05 May 2022 19:48:54 +0000
+Message-ID: <171470.c1118984895@nixpkgs.nixlore.dev>
+In-Reply-To: <171470@nixpkgs.nixlore.dev>
+References: <171470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171216#pullrequestreview-963868384
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171470#issuecomment-1118984895
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I did not find issues after building and testing this again on NixOS master.
-
-Reviewed-by: ivan <ivan@users.noreply.github.com>
+I wouldn't be happy if we ran qemu for this. Giving some answers that are _probably_ good is good enough, I think. One may always add exceptions for their platform if they run into issues.
