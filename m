@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Libsystem: Replace cpio with copyHierarchy
-Date: Thu, 05 May 2022 15:54:11 +0000
-Message-ID: <162255.c1118734162@nixpkgs.nixlore.dev>
-In-Reply-To: <162255@nixpkgs.nixlore.dev>
-References: <162255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages treewide: strictDeps all packages
+Date: Thu, 05 May 2022 17:55:32 +0000
+Message-ID: <162385.c1118883345@nixpkgs.nixlore.dev>
+In-Reply-To: <162385@nixpkgs.nixlore.dev>
+References: <162385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162255#issuecomment-1118734162
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162385#issuecomment-1118883345
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-feel free to ping me in the future if you have more darwin fixes.
+If you go this way, please also take out the change of default of strictDeps in buildDunePackage, as making it the default would make people run into https://github.com/NixOS/nixpkgs/issues/161570 by default.
