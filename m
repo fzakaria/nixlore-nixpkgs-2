@@ -1,34 +1,41 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libhandy: support cross-compilation
-Date: Thu, 05 May 2022 20:39:36 +0000
-Message-ID: <171711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libhandy: support cross-compilation
+Date: Thu, 05 May 2022 20:39:37 +0000
+Message-ID: <171711.patch.dd1e75a9b2cf@nixpkgs.nixlore.dev>
+In-Reply-To: <171711@nixpkgs.nixlore.dev>
+References: <171711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171711/commits/dd1e75a9b2cf03cb097a08de1242fb2d0006bc93
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Creating as draft since it depends on the gtk3 cross-compilation fixes.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross-compiled)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171711
-base-commit: 4908aa055a5204ebf95752b663f142cf9300f92e
+ pkgs/development/libraries/libhandy/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
+index 38e540efd4e9..e9367f30af35 100644
+--- a/pkgs/development/libraries/libhandy/default.nix
++++ b/pkgs/development/libraries/libhandy/default.nix
+@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
+   outputs = [
+     "out"
+     "dev"
++  ] ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
+     "devdoc"
+   ] ++ lib.optionals enableGlade [
+     "glade"
+@@ -69,8 +70,9 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   mesonFlags = [
+-    "-Dgtk_doc=true"
++    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
+     "-Dglade_catalog=${if enableGlade then "enabled" else "disabled"}"
++    "-Dintrospection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "enabled" else "disabled"}"
+   ];
+ 
+   # Uses define_variable in pkg-config, but we still need it to use the glade output
