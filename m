@@ -1,27 +1,15 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xpdf: 4.03 -> 4.04
-Date: Thu, 05 May 2022 05:19:10 +0000
-Message-ID: <170179.rc865560666@nixpkgs.nixlore.dev>
-In-Reply-To: <170179.rc865185533@nixpkgs.nixlore.dev>
-References: <170179@nixpkgs.nixlore.dev> <170179.rc865185533@nixpkgs.nixlore.dev>
+Date: Thu, 05 May 2022 05:20:05 +0000
+Message-ID: <170179.merged.1651728005@nixpkgs.nixlore.dev>
+In-Reply-To: <170179@nixpkgs.nixlore.dev>
+References: <170179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170179#discussion_r865560666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170179
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/xpdf/default.nix b/pkgs/applications/misc/xpdf/default.nix
-> @@ -12,11 +12,11 @@ assert enablePrinting -> cups != null;
-> [...]
->    pname = "xpdf";
-> -  version = "4.03";
-> +  version = "4.04";
->  
->    src = fetchzip {
->      url = "https://dl.xpdfreader.com/xpdf-${version}.tar.gz";
-> -    sha256 = "09yhvmh1vxjy763nnmawynygp5bh3j4i8ixqja64j11676yl77n6";
-> +    hash = "sha256-ujH9KDwFRjPIKwdMg79Mab9BfA2HooY5+2PESUgnGDY=";
-
-Ah ok. Nothing to do about it then.
+Merged into master as 6a3fa05aa8072ba00bf16c199d1101f7a350a375.
