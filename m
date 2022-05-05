@@ -1,61 +1,41 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spdk: build against old dpdk 21.11
-Date: Thu, 05 May 2022 11:08:41 +0000
-Message-ID: <171648.patch.6eba03800ef4@nixpkgs.nixlore.dev>
-In-Reply-To: <171648@nixpkgs.nixlore.dev>
-References: <171648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sift: add bash completion
+Date: Thu, 05 May 2022 11:09:30 +0000
+Message-ID: <171649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171648/commits/6eba03800ef47d9011d39a72a26ad0853fcacb05
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171649
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/spdk/default.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/spdk/default.nix b/pkgs/development/libraries/spdk/default.nix
-index e4884b85b4ae..23464990d869 100644
---- a/pkgs/development/libraries/spdk/default.nix
-+++ b/pkgs/development/libraries/spdk/default.nix
-@@ -10,9 +10,19 @@
- , libuuid
- , numactl
- , openssl
-+, fetchurl
- }:
- 
--stdenv.mkDerivation rec {
-+let
-+  # The old version has some CVEs howver they should not affect SPDK's usage of the framework: https://github.com/NixOS/nixpkgs/pull/171648#issuecomment-1121964568
-+  dpdk' = dpdk.overrideAttrs (old: rec {
-+    name = "dpdk-21.11";
-+    src = fetchurl {
-+      url = "https://fast.dpdk.org/rel/${name}.tar.xz";
-+      sha256 = "sha256-Mkbj7WjuKzaaXYviwGzxCKZp4Vf01Bxby7sha/Wr06E=";
-+    };
-+  });
-+in stdenv.mkDerivation rec {
-   pname = "spdk";
-   version = "21.10";
- 
-@@ -40,7 +50,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    cunit dpdk libaio libbsd libuuid numactl openssl ncurses
-+    cunit dpdk' libaio libbsd libuuid numactl openssl ncurses
-   ];
- 
-   postPatch = ''
-@@ -49,7 +59,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  configureFlags = [ "--with-dpdk=${dpdk}" ];
-+  configureFlags = [ "--with-dpdk=${dpdk'}" ];
- 
-   NIX_CFLAGS_COMPILE = "-mssse3"; # Necessary to compile.
-   # otherwise does not find strncpy when compiling
+Add bash completion files
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171649
+base-commit: c01480f0a32d8584e60f128b9c7fc6cb98d64ede
