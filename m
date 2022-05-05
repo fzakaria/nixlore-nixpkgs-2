@@ -1,15 +1,21 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrive: 2.4.16 -> 2.4.17
-Date: Thu, 05 May 2022 06:33:19 +0000
-Message-ID: <171489.merged.1651732399@nixpkgs.nixlore.dev>
-In-Reply-To: <171489@nixpkgs.nixlore.dev>
-References: <171489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sweethome3d: fix impurity
+Date: Thu, 05 May 2022 07:05:43 +0000
+Message-ID: <171480.r962929294@nixpkgs.nixlore.dev>
+In-Reply-To: <171480@nixpkgs.nixlore.dev>
+References: <171480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171489
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171480#pullrequestreview-962929294
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a51d04e450eb5fcdb31b39f9e4e4d694b89afcc.
+Approved.
+
+Extracting store references automatically is nice.
+
+Yeah, sounds like a new `fixupHook` would be useful for java packages (does not have to be a part of this PR). `find/grep` would probably turn into something  more robust (like considering `config.nix.storeDir`, or running external tool similar to `nix`'s `scanForReferences()`)
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
