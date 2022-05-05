@@ -1,60 +1,41 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skytemple-rust: add Foundation library on darwin
-Date: Thu, 05 May 2022 05:05:41 +0000
-Message-ID: <171617.patch.57ce8ad61ba3@nixpkgs.nixlore.dev>
-In-Reply-To: <171617@nixpkgs.nixlore.dev>
-References: <171617@nixpkgs.nixlore.dev>
+Subject: Unable to configure SHUTDOWN_TIMEOUT for libvirt-guests service
+Date: Thu, 05 May 2022 05:08:29 +0000
+Message-ID: <171618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171617/commits/57ce8ad61ba3d480f450591e8108b106080f41b9
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171618
+X-GitHub-Login: PAI5REECHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/skytemple-rust/default.nix         | 11 +++++++++--
- pkgs/top-level/python-packages.nix                    |  4 +++-
- 2 files changed, 12 insertions(+), 3 deletions(-)
+### Describe the bug
+[5 minutes](https://github.com/libvirt/libvirt/blob/b6bd6eabc0e865578b56244f249a141918fb8070/tools/libvirt-guests.sh.in#L36) is a rather long time to wait for guest VMs to shutdown. I'd like to configure my libvirt to reduce the graceful shutdown wait time but it currently isn't possible.
+https://github.com/NixOS/nixpkgs/blob/602292f93d610fd52e7fa61e30e283123cf38a72/pkgs/development/libraries/libvirt/default.nix#L320-L325
+https://github.com/NixOS/nixpkgs/blob/602292f93d610fd52e7fa61e30e283123cf38a72/nixos/modules/virtualisation/libvirtd.nix#L356-L357
 
-diff --git a/pkgs/development/python-modules/skytemple-rust/default.nix b/pkgs/development/python-modules/skytemple-rust/default.nix
-index f14bf9330c48..6066407dafd4 100644
---- a/pkgs/development/python-modules/skytemple-rust/default.nix
-+++ b/pkgs/development/python-modules/skytemple-rust/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, buildPythonPackage, fetchFromGitHub, libiconv, rustPlatform, setuptools-rust }:
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchFromGitHub
-+, libiconv
-+, Foundation
-+, rustPlatform
-+, setuptools-rust }:
- 
- buildPythonPackage rec {
-   pname = "skytemple-rust";
-@@ -17,7 +24,7 @@ buildPythonPackage rec {
-     sha256 = "sha256-lXPCxRbaqUC5EfyeBPtJDuGADYOA+DWMaOZRwXppP8E=";
-   };
- 
--  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
-+  buildInputs = lib.optionals stdenv.isDarwin [ libiconv Foundation ];
-   nativeBuildInputs = [ setuptools-rust ] ++ (with rustPlatform; [ cargoSetupHook rust.cargo rust.rustc ]);
- 
-   GETTEXT_SYSTEM = true;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 032349a2d49f..69ad72c7460a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9484,7 +9484,9 @@ in {
- 
-   skytemple-icons = callPackage ../development/python-modules/skytemple-icons { };
- 
--  skytemple-rust = callPackage ../development/python-modules/skytemple-rust { };
-+  skytemple-rust = callPackage ../development/python-modules/skytemple-rust {
-+    inherit (pkgs.darwin.apple_sdk.frameworks) Foundation;
-+  };
- 
-   skytemple-ssb-debugger = callPackage ../development/python-modules/skytemple-ssb-debugger { };
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Wait for libvirt guest to shutdown
+2. Takes 5 minutes
+
+### Expected behavior
+Ability to shorten the `SHUTDOWN_TIMEOUT` time
+
+### Notify maintainers
+@fpletz @globin @lovesegfault
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.1, NixOS, 22.05 (Quokka), 22.05.20220426.e10da1c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.0pre20220428_4bb111c`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171618
