@@ -1,31 +1,15 @@
-From: "Colton J. McCurdy" <mccurdyc22@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update installing-from-other-distro.section.md
-Date: Thu, 05 May 2022 11:50:37 +0000
-Message-ID: <171652.patch.594aac25ea0c@nixpkgs.nixlore.dev>
-In-Reply-To: <171652@nixpkgs.nixlore.dev>
-References: <171652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.12.9 -> 1.13.8
+Date: Thu, 05 May 2022 11:53:16 +0000
+Message-ID: <171583.merged.1651751596@nixpkgs.nixlore.dev>
+In-Reply-To: <171583@nixpkgs.nixlore.dev>
+References: <171583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171652/commits/594aac25ea0c4247b76f2400d1620150dbab9b0e
-X-GitHub-Login: mccurdyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171583
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/installation/installing-from-other-distro.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/doc/manual/installation/installing-from-other-distro.section.md b/nixos/doc/manual/installation/installing-from-other-distro.section.md
-index d9060eb89c37..fa8806f791d5 100644
---- a/nixos/doc/manual/installation/installing-from-other-distro.section.md
-+++ b/nixos/doc/manual/installation/installing-from-other-distro.section.md
-@@ -177,7 +177,7 @@ The first steps to all these are the same:
-     was probably single user):
- 
-     ```ShellSession
--    $ sudo chown -R 0.0 /nix
-+    $ sudo chown -R 0:0 /nix
-     ```
- 
- 1.  Set up the `/etc/NIXOS` and `/etc/NIXOS_LUSTRATE` files:
+Merged into master as 21dcccd97d28520d5d22fb545bcdcc72b2cffcd2.
