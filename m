@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages treewide: strictDeps all packages
-Date: Thu, 05 May 2022 07:50:35 +0000
-Message-ID: <162385.c1118266461@nixpkgs.nixlore.dev>
-In-Reply-To: <162385@nixpkgs.nixlore.dev>
-References: <162385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Libsystem: Replace cpio with copyHierarchy
+Date: Thu, 05 May 2022 13:41:13 +0000
+Message-ID: <162255.c1118568392@nixpkgs.nixlore.dev>
+In-Reply-To: <162255@nixpkgs.nixlore.dev>
+References: <162255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162385#issuecomment-1118266461
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162255#issuecomment-1118568392
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm in favor of splitting up and getting a first chunk without hacks in first.
+More reviews are always better of course but I think this should be ok. None of the failing builds really stand out to me, though it's very possible I'm missing something.
