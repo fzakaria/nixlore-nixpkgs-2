@@ -1,44 +1,97 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.pyrainbird: init at 0.4.3
-Date: Thu, 05 May 2022 14:44:36 +0000
-Message-ID: <171669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.pyrainbird: init at 0.4.3
+Date: Thu, 05 May 2022 14:44:37 +0000
+Message-ID: <171669.patch.d2905c6fbc33@nixpkgs.nixlore.dev>
+In-Reply-To: <171669@nixpkgs.nixlore.dev>
+References: <171669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171669/commits/d2905c6fbc337d752f57d65e2c9f32f3470fc477
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Module to interact with Rainbird controllers
-
-https://github.com/jbarrancos/pyrainbird
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171669
-base-commit: 73268cc1b4297b5c09d8bb74ba97dcddd04b5122
+ .../python-modules/pyrainbird/default.nix     | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyrainbird/default.nix
+
+diff --git a/pkgs/development/python-modules/pyrainbird/default.nix b/pkgs/development/python-modules/pyrainbird/default.nix
+new file mode 100644
+index 000000000000..74f0ed630a26
+--- /dev/null
++++ b/pkgs/development/python-modules/pyrainbird/default.nix
+@@ -0,0 +1,58 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, parameterized
++, pycryptodome
++, pytestCheckHook
++, pythonOlder
++, pyyaml
++, requests
++, responses
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "pyrainbird";
++  version = "0.4.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "jbarrancos";
++    repo = pname;
++    rev = version;
++    hash = "sha256-uRHknWvoPKPu3B5MbSEUlWqBKwAbNMwsgXuf6PZxhkU=";
++  };
++
++  propagatedBuildInputs = [
++    pycryptodome
++    pyyaml
++    requests
++    setuptools
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    parameterized
++    responses
++  ];
++
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "datetime" ""
++    substituteInPlace pytest.ini \
++      --replace "--cov=pyrainbird --cov-report=term-missing --pep8 --flakes --mccabe" ""
++  '';
++
++  pythonImportsCheck = [
++    "pyrainbird"
++  ];
++
++  meta = with lib; {
++    description = "Module to interact with Rainbird controllers";
++    homepage = "https://github.com/jbarrancos/pyrainbird/";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index df2df3a83338..2f82e8216664 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7701,6 +7701,8 @@ in {
+ 
+   py-radix = callPackage ../development/python-modules/py-radix { };
+ 
++  pyrainbird = callPackage ../development/python-modules/pyrainbird { };
++
+   pyramid_beaker = callPackage ../development/python-modules/pyramid_beaker { };
+ 
+   pyramid = callPackage ../development/python-modules/pyramid { };
