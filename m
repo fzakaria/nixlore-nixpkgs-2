@@ -1,17 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "gcc: 11.2.0 -> 11.3.0" for aarch64-darwin
-Date: Thu, 05 May 2022 19:41:17 +0000
-Message-ID: <171611.c1118979196@nixpkgs.nixlore.dev>
-In-Reply-To: <171611@nixpkgs.nixlore.dev>
-References: <171611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotierone: 1.8.4 -> 1.8.9
+Date: Thu, 05 May 2022 19:42:52 +0000
+Message-ID: <171698.c1118980371@nixpkgs.nixlore.dev>
+In-Reply-To: <171698@nixpkgs.nixlore.dev>
+References: <171698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171611#issuecomment-1118979196
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171698#issuecomment-1118980371
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86_64-darwin apparently also runs into some gcc11 issue now, though of a different kind: https://hydra.nixos.org/build/175546330
-
-so I wonder if we'll end up... just simplifying the condition of this PR.
+re: the ofborg-eval error, is referencing `Cargo.lock` from the source verboten for some reason?  and fetching it separately from github, sha256 and all, also?  if so, I have no idea what to do about this :shrug:
+(I mean I could just replicate it locally, but ugh)
