@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update some low-key fdo packages
-Date: Thu, 05 May 2022 14:34:27 +0000
-Message-ID: <171071.c1118630348@nixpkgs.nixlore.dev>
-In-Reply-To: <171071@nixpkgs.nixlore.dev>
-References: <171071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-utils: 3.26 -> 3.26.1
+Date: Thu, 05 May 2022 14:40:34 +0000
+Message-ID: <171323.r963476652@nixpkgs.nixlore.dev>
+In-Reply-To: <171323@nixpkgs.nixlore.dev>
+References: <171323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171071#issuecomment-1118630348
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171323#pullrequestreview-963476652
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted the commit that re-enabled the test for now.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
