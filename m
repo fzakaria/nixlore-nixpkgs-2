@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs-14_x: 14.19.1 -> 14.19.2
-Date: Thu, 05 May 2022 03:19:46 +0000
-Message-ID: <171593.merged.1651720786@nixpkgs.nixlore.dev>
-In-Reply-To: <171593@nixpkgs.nixlore.dev>
-References: <171593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spago: 0.20.8 -> 0.20.9
+Date: Thu, 05 May 2022 03:19:51 +0000
+Message-ID: <171604.c1118127223@nixpkgs.nixlore.dev>
+In-Reply-To: <171604@nixpkgs.nixlore.dev>
+References: <171604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171593
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171604#issuecomment-1118127223
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f6ae2b3b280f23b5a0ca5d152b4fcadd15b4a07.
+@ofborg build spago haskellPackages.spago
