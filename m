@@ -1,1474 +1,1203 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] treewide: add meta.mainProgram to many packages
-Date: Thu, 05 May 2022 02:25:01 +0000
-Message-ID: <171602.patch.16e15fa68f02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] treewide: add meta.mainProgram to some libraries
+Date: Thu, 05 May 2022 02:25:02 +0000
+Message-ID: <171602.patch.9e4be5322196@nixpkgs.nixlore.dev>
 In-Reply-To: <171602@nixpkgs.nixlore.dev>
 References: <171602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171602/commits/16e15fa68f0247d1ccc9bf94e2906097bcaa2d5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171602/commits/9e4be532219685cdd81e4db54f9fc061d250ba25
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+where a single bin is provided and someone might actually want to run it
 ---
- pkgs/applications/editors/oed/default.nix                 | 3 ++-
- pkgs/applications/editors/vscode/vscodium.nix             | 1 +
- pkgs/applications/emulators/commanderx16/emulator.nix     | 3 ++-
- pkgs/applications/misc/nanoblogger/default.nix            | 1 +
- pkgs/applications/misc/oil-buku/default.nix               | 3 ++-
- pkgs/applications/misc/taskwarrior/default.nix            | 1 +
- pkgs/applications/misc/translate-shell/default.nix        | 1 +
- pkgs/applications/misc/web-media-controller/default.nix   | 1 +
- pkgs/applications/networking/cluster/bosh-cli/default.nix | 1 +
- pkgs/applications/networking/cluster/fluxcd/default.nix   | 1 +
- pkgs/applications/networking/cluster/krelay/default.nix   | 1 +
- .../applications/networking/cluster/openshift/default.nix | 3 ++-
- pkgs/applications/networking/syncthing/default.nix        | 1 +
- pkgs/applications/office/todo.txt-cli/default.nix         | 1 +
- pkgs/applications/radio/kalibrate-rtl/default.nix         | 3 ++-
- pkgs/applications/radio/soapysdr/default.nix              | 1 +
- pkgs/applications/science/logic/abc/default.nix           | 3 ++-
- pkgs/applications/science/logic/key/default.nix           | 1 +
- pkgs/development/compilers/dotnet/build-dotnet.nix        | 7 ++++---
- pkgs/development/compilers/fstar/default.nix              | 5 +++--
- pkgs/development/compilers/jasmin-compiler/default.nix    | 3 ++-
- pkgs/development/compilers/vlang/default.nix              | 1 +
- pkgs/development/interpreters/kona/default.nix            | 1 +
- pkgs/development/interpreters/rakudo/moarvm.nix           | 3 ++-
- pkgs/development/tools/ammonite/default.nix               | 3 ++-
- .../tools/build-managers/gnumake/4.2/default.nix          | 8 ++++----
- pkgs/development/tools/build-managers/gnumake/default.nix | 8 ++++----
- pkgs/development/tools/build-managers/jam/ftjam.nix       | 3 ++-
- pkgs/development/tools/build-managers/samurai/default.nix | 3 ++-
- .../tools/build-managers/sbt-extras/default.nix           | 4 ++--
- pkgs/development/tools/buildkit/default.nix               | 1 +
- .../tools/continuous-integration/jenkins/default.nix      | 3 ++-
- pkgs/development/tools/dapr/cli/default.nix               | 3 ++-
- pkgs/development/tools/ent/default.nix                    | 3 ++-
- pkgs/development/tools/gnulib/default.nix                 | 3 ++-
- pkgs/development/tools/go-swag/default.nix                | 1 +
- pkgs/development/tools/goa/default.nix                    | 3 ++-
- pkgs/development/tools/jd-diff-patch/default.nix          | 1 +
- pkgs/development/tools/jmespath/default.nix               | 3 ++-
- pkgs/development/tools/kustomize/3.nix                    | 1 +
- .../tools/literate-programming/Literate/default.nix       | 3 ++-
- pkgs/development/tools/misc/chruby/default.nix            | 3 ++-
- pkgs/development/tools/misc/gnum4/default.nix             | 4 ++--
- pkgs/development/tools/misc/premake/default.nix           | 5 +++--
- pkgs/development/tools/misc/watson-ruby/default.nix       | 1 +
- pkgs/development/tools/rust/bindgen/unwrapped.nix         | 3 ++-
- pkgs/development/tools/rust/rust-analyzer/default.nix     | 1 +
- pkgs/development/tools/selenium/server/default.nix        | 3 ++-
- pkgs/development/web/lucky-cli/default.nix                | 4 ++--
- pkgs/development/web/shopify-cli/default.nix              | 3 ++-
- pkgs/games/bugdom/default.nix                             | 5 ++---
- pkgs/games/r2mod_cli/default.nix                          | 1 +
- pkgs/games/tcl2048/default.nix                            | 3 ++-
- pkgs/misc/openrussian-cli/default.nix                     | 3 ++-
- pkgs/misc/platformsh/default.nix                          | 3 ++-
- pkgs/misc/screensavers/pipes/default.nix                  | 3 ++-
- pkgs/servers/exhibitor/default.nix                        | 3 ++-
- pkgs/servers/gotify/default.nix                           | 1 +
- pkgs/servers/icingaweb2/default.nix                       | 3 ++-
- pkgs/servers/mail/opensmtpd/filter-rspamd.nix             | 3 ++-
- pkgs/servers/monitoring/prometheus/json-exporter.nix      | 1 +
- pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix | 1 +
- pkgs/servers/t-rex/default.nix                            | 1 +
- pkgs/servers/unifiedpush-common-proxies/default.nix       | 1 +
- pkgs/servers/web-apps/engelsystem/default.nix             | 3 ++-
- pkgs/servers/web-apps/lemmy/server.nix                    | 1 +
- pkgs/servers/web-apps/vikunja/api.nix                     | 1 +
- pkgs/shells/zsh/zplug/default.nix                         | 3 ++-
- pkgs/shells/zsh/zsh-history/default.nix                   | 5 +++--
- pkgs/tools/archivers/gnutar/default.nix                   | 4 ++--
- pkgs/tools/audio/glyr/default.nix                         | 3 ++-
- pkgs/tools/compression/xdelta/default.nix                 | 1 +
- pkgs/tools/compression/xdelta/unstable.nix                | 1 +
- pkgs/tools/misc/anystyle-cli/default.nix                  | 1 +
- pkgs/tools/misc/didyoumean/default.nix                    | 1 +
- pkgs/tools/misc/go.rice/default.nix                       | 3 ++-
- pkgs/tools/misc/graylog/default.nix                       | 3 ++-
- pkgs/tools/misc/mysql2pgsql/default.nix                   | 1 +
- pkgs/tools/misc/opentelemetry-collector/contrib.nix       | 5 +++--
- pkgs/tools/misc/wakatime/default.nix                      | 1 +
- pkgs/tools/misc/zsh-autoenv/default.nix                   | 1 +
- pkgs/tools/networking/obfs4/default.nix                   | 1 +
- pkgs/tools/networking/ooniprobe-cli/default.nix           | 1 +
- pkgs/tools/networking/samplicator/default.nix             | 1 +
- pkgs/tools/networking/slack-cli/default.nix               | 1 +
- pkgs/tools/networking/tinc/default.nix                    | 1 +
- pkgs/tools/nix/nixos-generators/default.nix               | 1 +
- pkgs/tools/security/bash-supergenpass/default.nix         | 5 +++--
- pkgs/tools/security/sequoia/default.nix                   | 1 +
- pkgs/tools/security/vault/vault-bin.nix                   | 5 +++--
- pkgs/tools/system/nkeys/default.nix                       | 1 +
- pkgs/tools/system/taskspooler/default.nix                 | 5 +++--
- pkgs/tools/text/discount/default.nix                      | 1 +
- pkgs/tools/text/replace/default.nix                       | 3 ++-
- 94 files changed, 157 insertions(+), 71 deletions(-)
+ pkgs/development/libraries/appstream/default.nix           | 3 ++-
+ pkgs/development/libraries/aribb25/default.nix             | 5 +++--
+ pkgs/development/libraries/audio/libsmf/default.nix        | 1 +
+ pkgs/development/libraries/aws-c-s3/default.nix            | 3 ++-
+ pkgs/development/libraries/boolstuff/default.nix           | 1 +
+ pkgs/development/libraries/capstone/default.nix            | 3 ++-
+ pkgs/development/libraries/check/default.nix               | 1 +
+ pkgs/development/libraries/faad2/default.nix               | 2 ++
+ pkgs/development/libraries/fcgi/default.nix                | 1 +
+ pkgs/development/libraries/flatbuffers/generic.nix         | 5 +++--
+ pkgs/development/libraries/gdk-pixbuf/default.nix          | 3 ++-
+ pkgs/development/libraries/gensio/default.nix              | 1 +
+ pkgs/development/libraries/glpk/default.nix                | 1 +
+ pkgs/development/libraries/keystone/default.nix            | 1 +
+ pkgs/development/libraries/ldns/default.nix                | 5 +++--
+ pkgs/development/libraries/libargon2/default.nix           | 1 +
+ pkgs/development/libraries/libaudec/default.nix            | 3 ++-
+ pkgs/development/libraries/libb64/default.nix              | 2 ++
+ pkgs/development/libraries/libbencodetools/default.nix     | 1 +
+ pkgs/development/libraries/libburn/default.nix             | 3 ++-
+ pkgs/development/libraries/libcddb/default.nix             | 1 +
+ pkgs/development/libraries/libcdio-paranoia/default.nix    | 5 +++--
+ pkgs/development/libraries/libcmis/default.nix             | 3 ++-
+ pkgs/development/libraries/libdc1394/default.nix           | 3 ++-
+ pkgs/development/libraries/libdigidoc/default.nix          | 3 ++-
+ pkgs/development/libraries/libeatmydata/default.nix        | 1 +
+ pkgs/development/libraries/libee/default.nix               | 5 +++--
+ pkgs/development/libraries/libexttextcat/default.nix       | 3 ++-
+ pkgs/development/libraries/libiconv/default.nix            | 1 +
+ pkgs/development/libraries/libirecovery/default.nix        | 5 +++--
+ pkgs/development/libraries/liblognorm/default.nix          | 3 ++-
+ pkgs/development/libraries/libmaxminddb/default.nix        | 3 ++-
+ pkgs/development/libraries/libnatpmp/default.nix           | 3 ++-
+ pkgs/development/libraries/libnotify/default.nix           | 7 ++++---
+ pkgs/development/libraries/libpostal/default.nix           | 1 +
+ pkgs/development/libraries/libpsl/default.nix              | 3 ++-
+ pkgs/development/libraries/libqalculate/default.nix        | 3 ++-
+ pkgs/development/libraries/libroxml/default.nix            | 5 +++--
+ pkgs/development/libraries/librsvg/default.nix             | 1 +
+ pkgs/development/libraries/librsync/default.nix            | 3 ++-
+ pkgs/development/libraries/libsecret/default.nix           | 1 +
+ pkgs/development/libraries/libshout/default.nix            | 1 +
+ pkgs/development/libraries/libu2f-host/default.nix         | 3 ++-
+ pkgs/development/libraries/libubox/default.nix             | 3 ++-
+ pkgs/development/libraries/libvmaf/default.nix             | 5 +++--
+ pkgs/development/libraries/libxkbcommon/default.nix        | 1 +
+ pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix | 1 +
+ pkgs/development/libraries/libxls/default.nix              | 3 ++-
+ pkgs/development/libraries/libykneomgr/default.nix         | 3 ++-
+ pkgs/development/libraries/matio/default.nix               | 5 +++--
+ pkgs/development/libraries/md4c/default.nix                | 3 ++-
+ pkgs/development/libraries/mongoc/default.nix              | 3 ++-
+ pkgs/development/libraries/nanomsg/default.nix             | 1 +
+ pkgs/development/libraries/ndpi/default.nix                | 1 +
+ pkgs/development/libraries/pe-parse/default.nix            | 3 ++-
+ pkgs/development/libraries/precice/default.nix             | 5 +++--
+ pkgs/development/libraries/proj-datumgrid/default.nix      | 3 ++-
+ pkgs/development/libraries/protobuf/generic-v3.nix         | 3 ++-
+ pkgs/development/libraries/rnnoise/default.nix             | 3 ++-
+ .../development/libraries/science/math/cliquer/default.nix | 5 +++--
+ .../development/libraries/science/math/flintqs/default.nix | 3 ++-
+ pkgs/development/libraries/serd/default.nix                | 3 ++-
+ pkgs/development/libraries/silgraphite/graphite2.nix       | 4 +++-
+ pkgs/development/libraries/slang/default.nix               | 1 +
+ pkgs/development/libraries/soundtouch/default.nix          | 3 ++-
+ pkgs/development/libraries/sqlite/tools.nix                | 6 ++++--
+ pkgs/development/libraries/stxxl/default.nix               | 1 +
+ pkgs/development/libraries/tecla/default.nix               | 4 ++--
+ pkgs/development/libraries/tre/default.nix                 | 3 ++-
+ pkgs/development/libraries/uriparser/default.nix           | 5 +++--
+ pkgs/development/libraries/xmlsec/default.nix              | 3 ++-
+ pkgs/development/libraries/zlog/default.nix                | 3 ++-
+ 72 files changed, 139 insertions(+), 64 deletions(-)
 
-diff --git a/pkgs/applications/editors/oed/default.nix b/pkgs/applications/editors/oed/default.nix
-index f4012220c50d..a17199c2ff6a 100644
---- a/pkgs/applications/editors/oed/default.nix
-+++ b/pkgs/applications/editors/oed/default.nix
-@@ -24,9 +24,10 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/development/libraries/appstream/default.nix b/pkgs/development/libraries/appstream/default.nix
+index 9b07697a6a9a..56268146c5db 100644
+--- a/pkgs/development/libraries/appstream/default.nix
++++ b/pkgs/development/libraries/appstream/default.nix
+@@ -93,14 +93,15 @@ stdenv.mkDerivation rec {
  
    meta = with lib; {
--    homepage = "https://github.com/ibara/oed";
-     description = "Portable ed editor from OpenBSD";
-+    homepage = "https://github.com/ibara/oed";
-     license = with licenses; [ bsd2 ];
-+    mainProgram = "ed";
+     description = "Software metadata handling library";
+-    homepage = "https://www.freedesktop.org/wiki/Distributions/AppStream/";
+     longDescription = ''
+       AppStream is a cross-distro effort for building Software-Center applications
+       and enhancing metadata provided by software components.  It provides
+       specifications for meta-information which is shipped by upstream projects and
+       can be consumed by other software.
+     '';
++    homepage = "https://www.freedesktop.org/wiki/Distributions/AppStream/";
+     license = licenses.lgpl21Plus;
++    mainProgram = "appstreamcli";
      platforms = platforms.unix;
    };
  }
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 41dfc3b11453..633688567aea 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -60,6 +60,7 @@ in
-       downloadPage = "https://github.com/VSCodium/vscodium/releases";
-       license = licenses.mit;
-       maintainers = with maintainers; [ synthetica turion bobby285271 ];
-+      mainProgram = "codium";
-       platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" "armv7l-linux" ];
-     };
-   }
-diff --git a/pkgs/applications/emulators/commanderx16/emulator.nix b/pkgs/applications/emulators/commanderx16/emulator.nix
-index d15c99d355bb..d070c86eef8c 100644
---- a/pkgs/applications/emulators/commanderx16/emulator.nix
-+++ b/pkgs/applications/emulators/commanderx16/emulator.nix
-@@ -29,10 +29,11 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/development/libraries/aribb25/default.nix b/pkgs/development/libraries/aribb25/default.nix
+index 3e171d757973..743850c5fdc3 100644
+--- a/pkgs/development/libraries/aribb25/default.nix
++++ b/pkgs/development/libraries/aribb25/default.nix
+@@ -48,10 +48,11 @@ stdenv.mkDerivation rec {
+     lib.optional stdenv.isDarwin "pcsclite_CFLAGS=-I${PCSC}/Library/Frameworks/PCSC.framework/Headers";
  
    meta = with lib; {
--    homepage = "https://www.commanderx16.com/forum/index.php?/home/";
-     description = "The official emulator of CommanderX16 8-bit computer";
-+    homepage = "https://www.commanderx16.com/forum/index.php?/home/";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ AndersonTorres ];
-+    mainProgram = "x16emu";
-     inherit (SDL2.meta) platforms;
-   };
- 
-diff --git a/pkgs/applications/misc/nanoblogger/default.nix b/pkgs/applications/misc/nanoblogger/default.nix
-index e8fa4d4fd379..0ae63d210e76 100644
---- a/pkgs/applications/misc/nanoblogger/default.nix
-+++ b/pkgs/applications/misc/nanoblogger/default.nix
-@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
-     description = "Small weblog engine written in Bash for the command line";
-     homepage = "http://nanoblogger.sourceforge.net/";
-     license = lib.licenses.gpl2;
-+    mainProgram = "nb";
-     platforms = lib.platforms.unix;
+-    homepage = "https://code.videolan.org/videolan/aribb25";
+     description = "Sample implementation of the ARIB STD-B25 standard";
+-    platforms = platforms.all;
++    homepage = "https://code.videolan.org/videolan/aribb25";
+     license = licenses.isc;
+     maintainers = with maintainers; [ midchildan ];
++    mainProgram = "b25";
++    platforms = platforms.all;
    };
  }
-diff --git a/pkgs/applications/misc/oil-buku/default.nix b/pkgs/applications/misc/oil-buku/default.nix
-index e0c054882886..5f895179f1f4 100644
---- a/pkgs/applications/misc/oil-buku/default.nix
-+++ b/pkgs/applications/misc/oil-buku/default.nix
-@@ -38,7 +38,8 @@ stdenvNoCC.mkDerivation rec {
-     description = "Search-as-you-type cli frontend for the buku bookmarks manager using peco";
-     homepage = "https://github.com/AndreiUlmeyda/oil";
-     license = licenses.gpl3Only;
+diff --git a/pkgs/development/libraries/audio/libsmf/default.nix b/pkgs/development/libraries/audio/libsmf/default.nix
+index b3e3a34973c0..6737d76538e0 100644
+--- a/pkgs/development/libraries/audio/libsmf/default.nix
++++ b/pkgs/development/libraries/audio/libsmf/default.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/stump/libsmf";
+     license = licenses.bsd2;
+     maintainers = [ maintainers.goibhniu ];
++    mainProgram = "smfsh";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/aws-c-s3/default.nix b/pkgs/development/libraries/aws-c-s3/default.nix
+index 2868e6b80b86..15bfe3bb9b92 100644
+--- a/pkgs/development/libraries/aws-c-s3/default.nix
++++ b/pkgs/development/libraries/aws-c-s3/default.nix
+@@ -44,7 +44,8 @@ stdenv.mkDerivation rec {
+     description = "C99 library implementation for communicating with the S3 service";
+     homepage = "https://github.com/awslabs/aws-c-s3";
+     license = licenses.asl20;
 -    platforms = platforms.unix;
-     maintainers = with maintainers; [ atila ];
-+    mainProgram = "oil";
+     maintainers = with maintainers; [ r-burns ];
++    mainProgram = "s3";
 +    platforms = platforms.unix;
    };
  }
-diff --git a/pkgs/applications/misc/taskwarrior/default.nix b/pkgs/applications/misc/taskwarrior/default.nix
-index 5a12380a4ff8..56baa1e9d822 100644
---- a/pkgs/applications/misc/taskwarrior/default.nix
-+++ b/pkgs/applications/misc/taskwarrior/default.nix
-@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://taskwarrior.org";
-     license = licenses.mit;
-     maintainers = with maintainers; [ marcweber oxalica ];
-+    mainProgram = "task";
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/applications/misc/translate-shell/default.nix b/pkgs/applications/misc/translate-shell/default.nix
-index be2ee1e7a851..e46f5d2b8c1d 100644
---- a/pkgs/applications/misc/translate-shell/default.nix
-+++ b/pkgs/applications/misc/translate-shell/default.nix
-@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
-     description = "Command-line translator using Google Translate, Bing Translator, Yandex.Translate, and Apertium";
-     license = licenses.unlicense;
-     maintainers = with maintainers; [ ebzzry infinisil ];
-+    mainProgram = "trans";
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/applications/misc/web-media-controller/default.nix b/pkgs/applications/misc/web-media-controller/default.nix
-index 7e0fbb999f5f..d2b5b924ea8c 100644
---- a/pkgs/applications/misc/web-media-controller/default.nix
-+++ b/pkgs/applications/misc/web-media-controller/default.nix
-@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
-     description = "MPRIS proxy for usage with 'Web Media Controller' web extension";
-     license = licenses.unlicense;
-     maintainers = with maintainers; [ doronbehar ];
-+    mainProgram = "web-media-controller";
-     platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/applications/networking/cluster/bosh-cli/default.nix b/pkgs/applications/networking/cluster/bosh-cli/default.nix
-index beedc41fa8ec..069307c41e91 100644
---- a/pkgs/applications/networking/cluster/bosh-cli/default.nix
-+++ b/pkgs/applications/networking/cluster/bosh-cli/default.nix
-@@ -39,5 +39,6 @@ buildGoModule rec {
-     changelog = "https://github.com/cloudfoundry/bosh-cli/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ris ];
-+    mainProgram = "bosh";
-   };
- }
-diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-index 3889082ec0c9..21e2f00c3e2f 100644
---- a/pkgs/applications/networking/cluster/fluxcd/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
-@@ -66,5 +66,6 @@ in buildGoModule rec {
-     homepage = "https://fluxcd.io";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ bryanasdev000 jlesquembre superherointj ];
-+    mainProgram = "flux";
-   };
- }
-diff --git a/pkgs/applications/networking/cluster/krelay/default.nix b/pkgs/applications/networking/cluster/krelay/default.nix
-index f0a9912ab914..16e9203bf9c3 100644
---- a/pkgs/applications/networking/cluster/krelay/default.nix
-+++ b/pkgs/applications/networking/cluster/krelay/default.nix
-@@ -27,5 +27,6 @@ buildGoModule rec {
-     changelog = "https://github.com/knight42/krelay/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ivankovnatsky ];
-+    mainProgram = "kubectl-relay";
-   };
- }
-diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
-index bab73c41f5f5..89bbd0cb7d6d 100644
---- a/pkgs/applications/networking/cluster/openshift/default.nix
-+++ b/pkgs/applications/networking/cluster/openshift/default.nix
-@@ -60,9 +60,10 @@ buildGoModule rec {
- 
-   meta = with lib; {
-     description = "Build, deploy, and manage your applications with Docker and Kubernetes";
--    license = licenses.asl20;
-     homepage = "http://www.openshift.org";
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ offline bachp moretea stehessel ];
-+    mainProgram = "oc";
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index e4088c3c460e..9c50cb28ec13 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -45,6 +45,7 @@ let
-         changelog = "https://github.com/syncthing/syncthing/releases/tag/v${version}";
-         license = licenses.mpl20;
-         maintainers = with maintainers; [ joko peterhoeg andrew-d ];
-+        mainProgram = target;
-         platforms = platforms.unix;
-       };
-     };
-diff --git a/pkgs/applications/office/todo.txt-cli/default.nix b/pkgs/applications/office/todo.txt-cli/default.nix
-index 0e06cf2f65a1..fbeea8399627 100644
---- a/pkgs/applications/office/todo.txt-cli/default.nix
-+++ b/pkgs/applications/office/todo.txt-cli/default.nix
-@@ -23,6 +23,7 @@ in stdenv.mkDerivation {
-     description = "Simple plaintext todo list manager";
-     homepage = "http://todotxt.com";
-     license = lib.licenses.gpl3;
-+    mainProgram = "todo.sh";
+diff --git a/pkgs/development/libraries/boolstuff/default.nix b/pkgs/development/libraries/boolstuff/default.nix
+index c7520ff783e5..b49355f60e93 100644
+--- a/pkgs/development/libraries/boolstuff/default.nix
++++ b/pkgs/development/libraries/boolstuff/default.nix
+@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
+     homepage = "http://perso.b2b2c.ca/~sarrazip/dev/boolstuff.html";
+     license = "GPL";
+     maintainers = [ lib.maintainers.marcweber ];
++    mainProgram = "booldnf";
      platforms = lib.platforms.all;
    };
  }
-diff --git a/pkgs/applications/radio/kalibrate-rtl/default.nix b/pkgs/applications/radio/kalibrate-rtl/default.nix
-index eb5937bbc3c3..b463faa4a255 100644
---- a/pkgs/applications/radio/kalibrate-rtl/default.nix
-+++ b/pkgs/applications/radio/kalibrate-rtl/default.nix
-@@ -26,7 +26,8 @@ stdenv.mkDerivation {
-     '';
-     homepage = "https://github.com/steve-m/kalibrate-rtl";
-     license = licenses.bsd2;
--    platforms = platforms.linux ++ platforms.darwin;
-     maintainers = with maintainers; [ bjornfor viraptor ];
-+    mainProgram = "kal";
-+    platforms = platforms.linux ++ platforms.darwin;
+diff --git a/pkgs/development/libraries/capstone/default.nix b/pkgs/development/libraries/capstone/default.nix
+index adc52da1e560..6f5a8e340ad6 100644
+--- a/pkgs/development/libraries/capstone/default.nix
++++ b/pkgs/development/libraries/capstone/default.nix
+@@ -39,7 +39,8 @@ stdenv.mkDerivation rec {
+     description = "Advanced disassembly library";
+     homepage    = "http://www.capstone-engine.org";
+     license     = lib.licenses.bsd3;
+-    platforms   = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ thoughtpolice ris ];
++    mainProgram = "cstool";
++    platforms   = lib.platforms.unix;
    };
  }
-diff --git a/pkgs/applications/radio/soapysdr/default.nix b/pkgs/applications/radio/soapysdr/default.nix
-index 79dcab19acb4..4875a4818f8d 100644
---- a/pkgs/applications/radio/soapysdr/default.nix
-+++ b/pkgs/applications/radio/soapysdr/default.nix
-@@ -51,6 +51,7 @@ in stdenv.mkDerivation {
-     description = "Vendor and platform neutral SDR support library";
-     license = licenses.boost;
-     maintainers = with maintainers; [ markuskowa ];
-+    mainProgram = "SoapySDRUtil";
+diff --git a/pkgs/development/libraries/check/default.nix b/pkgs/development/libraries/check/default.nix
+index 37bde1caf437..8add9c623470 100644
+--- a/pkgs/development/libraries/check/default.nix
++++ b/pkgs/development/libraries/check/default.nix
+@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://libcheck.github.io/check/";
+ 
+     license = licenses.lgpl2Plus;
++    mainProgram = "checkmk";
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/faad2/default.nix b/pkgs/development/libraries/faad2/default.nix
+index 396acbc1bdf2..8b1757ed5634 100644
+--- a/pkgs/development/libraries/faad2/default.nix
++++ b/pkgs/development/libraries/faad2/default.nix
+@@ -21,8 +21,10 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "An open source MPEG-4 and MPEG-2 AAC decoder";
++    homepage = "https://sourceforge.net/projects/faac/";
+     license     = licenses.gpl2Plus;
+     maintainers = with maintainers; [ codyopel ];
++    mainProgram = "faad";
+     platforms   = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/fcgi/default.nix b/pkgs/development/libraries/fcgi/default.nix
+index 434d445ceb48..5c7f0c44f91c 100644
+--- a/pkgs/development/libraries/fcgi/default.nix
++++ b/pkgs/development/libraries/fcgi/default.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+     description = "A language independent, scalable, open extension to CG";
+     homepage = "https://fastcgi-archives.github.io/"; # Formerly http://www.fastcgi.com/
+     license = "FastCGI see LICENSE.TERMS";
++    mainProgram = "cgi-fcgi";
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/flatbuffers/generic.nix b/pkgs/development/libraries/flatbuffers/generic.nix
+index 1cdfb4b9c870..c06dad87d959 100644
+--- a/pkgs/development/libraries/flatbuffers/generic.nix
++++ b/pkgs/development/libraries/flatbuffers/generic.nix
+@@ -38,9 +38,10 @@ stdenv.mkDerivation rec {
+       access serialized data without unpacking/parsing it first, while still
+       having great forwards/backwards compatibility.
+     '';
+-    maintainers = [ maintainers.teh ];
++    homepage = "https://google.github.io/flatbuffers/";
+     license = licenses.asl20;
++    maintainers = [ maintainers.teh ];
++    mainProgram = "flatc";
+     platforms = platforms.unix;
+-    homepage = "https://google.github.io/flatbuffers/";
+   };
+ }
+diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
+index 1e9c881ae8ce..cbed6a62a3c5 100644
+--- a/pkgs/development/libraries/gdk-pixbuf/default.nix
++++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
+@@ -149,8 +149,9 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A library for image loading and manipulation";
+     homepage = "https://gitlab.gnome.org/GNOME/gdk-pixbuf";
+-    maintainers = [ maintainers.eelco ] ++ teams.gnome.members;
+     license = licenses.lgpl21Plus;
++    maintainers = [ maintainers.eelco ] ++ teams.gnome.members;
++    mainProgram = "gdk-pixbuf-thumbnailer";
      platforms = platforms.unix;
    };
  }
-diff --git a/pkgs/applications/science/logic/abc/default.nix b/pkgs/applications/science/logic/abc/default.nix
-index 20c33f0fbae5..4e808dd8f19e 100644
---- a/pkgs/applications/science/logic/abc/default.nix
-+++ b/pkgs/applications/science/logic/abc/default.nix
-@@ -25,7 +25,8 @@ stdenv.mkDerivation rec {
-     description = "A tool for squential logic synthesis and formal verification";
-     homepage    = "https://people.eecs.berkeley.edu/~alanmi/abc";
-     license     = licenses.mit;
--    platforms   = platforms.unix;
-     maintainers = with maintainers; [ thoughtpolice ];
-+    mainProgram = "abc";
-+    platforms   = platforms.unix;
+diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
+index 84d54b3bc35e..48e2d4fd8fb3 100644
+--- a/pkgs/development/libraries/gensio/default.nix
++++ b/pkgs/development/libraries/gensio/default.nix
+@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://sourceforge.net/projects/ser2net/";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ emantor ];
++    mainProgram = "gensiot";
+     platforms = platforms.unix;
    };
  }
-diff --git a/pkgs/applications/science/logic/key/default.nix b/pkgs/applications/science/logic/key/default.nix
-index aee1a9c63f8f..5a48abfc4aa4 100644
---- a/pkgs/applications/science/logic/key/default.nix
-+++ b/pkgs/applications/science/logic/key/default.nix
-@@ -115,6 +115,7 @@ in stdenv.mkDerivation rec {
-     '';
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ fgaz ];
-+    mainProgram = executable-name;
+diff --git a/pkgs/development/libraries/glpk/default.nix b/pkgs/development/libraries/glpk/default.nix
+index a46c84844e89..7551c15649e6 100644
+--- a/pkgs/development/libraries/glpk/default.nix
++++ b/pkgs/development/libraries/glpk/default.nix
+@@ -73,6 +73,7 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+ 
+     maintainers = with maintainers; [ bjg ] ++ teams.sage.members;
++    mainProgram = "glpsol";
      platforms = platforms.all;
    };
  }
-diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
-index bfc2ab7f9b05..4a30107bbeca 100644
---- a/pkgs/development/compilers/dotnet/build-dotnet.nix
-+++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
-@@ -87,10 +87,11 @@ in stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/development/libraries/keystone/default.nix b/pkgs/development/libraries/keystone/default.nix
+index 70864bcf24a9..0bb979f7a550 100644
+--- a/pkgs/development/libraries/keystone/default.nix
++++ b/pkgs/development/libraries/keystone/default.nix
+@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.keystone-engine.org";
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ luc65r ];
++    mainProgram = "kstool";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/ldns/default.nix b/pkgs/development/libraries/ldns/default.nix
+index 1ccb0e41e708..6712d7c6d3c0 100644
+--- a/pkgs/development/libraries/ldns/default.nix
++++ b/pkgs/development/libraries/ldns/default.nix
+@@ -42,9 +42,10 @@ stdenv.mkDerivation rec {
  
    meta = with lib; {
--    homepage = "https://dotnet.github.io/";
-     description = builtins.getAttr type descriptions;
--    platforms = builtins.attrNames srcs;
--    maintainers = with maintainers; [ kuznero ];
-+    homepage = "https://dotnet.github.io/";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ kuznero ];
-+    mainProgram = "dotnet";
-+    platforms = builtins.attrNames srcs;
-   };
- }
-diff --git a/pkgs/development/compilers/fstar/default.nix b/pkgs/development/compilers/fstar/default.nix
-index fc0f50d0797f..eb81efe2de0c 100644
---- a/pkgs/development/compilers/fstar/default.nix
-+++ b/pkgs/development/compilers/fstar/default.nix
-@@ -64,9 +64,10 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "ML-like functional programming language aimed at program verification";
-     homepage = "https://www.fstar-lang.org";
--    license = licenses.asl20;
-     changelog = "https://github.com/FStarLang/FStar/raw/v${version}/CHANGES.md";
--    platforms = with platforms; darwin ++ linux;
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ gebner pnmadelaine ];
-+    mainProgram = "fstar.exe";
-+    platforms = with platforms; darwin ++ linux;
-   };
- }
-diff --git a/pkgs/development/compilers/jasmin-compiler/default.nix b/pkgs/development/compilers/jasmin-compiler/default.nix
-index 7642ae4aff26..dbacda5c4798 100644
---- a/pkgs/development/compilers/jasmin-compiler/default.nix
-+++ b/pkgs/development/compilers/jasmin-compiler/default.nix
-@@ -34,8 +34,9 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "A workbench for high-assurance and high-speed cryptography";
-     homepage = "https://github.com/jasmin-lang/jasmin/";
--    platforms = lib.platforms.all;
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.vbgl ];
-+    mainProgram = "jasminc";
-+    platforms = lib.platforms.all;
-   };
- }
-diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
-index 0c24e67123c6..065e4462f2ef 100644
---- a/pkgs/development/compilers/vlang/default.nix
-+++ b/pkgs/development/compilers/vlang/default.nix
-@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
-     description = "Simple, fast, safe, compiled language for developing maintainable software";
-     license = licenses.mit;
-     maintainers = with maintainers; [ Madouura ];
-+    mainProgram = "v";
-     platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/development/interpreters/kona/default.nix b/pkgs/development/interpreters/kona/default.nix
-index 24e10eb7306a..cfc1c12d1923 100644
---- a/pkgs/development/interpreters/kona/default.nix
-+++ b/pkgs/development/interpreters/kona/default.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
-     description = "An interpreter of K, APL-like programming language";
-     homepage = "https://github.com/kevinlawler/kona/";
-     maintainers = with maintainers; [ raskin ];
-+    mainProgram = "k";
-     platforms = platforms.all;
-     license = licenses.isc;
-   };
-diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
-index 6ecc3ad60536..08c225603eb3 100644
---- a/pkgs/development/interpreters/rakudo/moarvm.nix
-+++ b/pkgs/development/interpreters/rakudo/moarvm.nix
-@@ -35,7 +35,8 @@ stdenv.mkDerivation rec {
-     description = "VM with adaptive optimization and JIT compilation, built for Rakudo";
-     homepage = "https://moarvm.org";
-     license = licenses.artistic2;
+     description = "Library with the aim of simplifying DNS programming in C";
+-    license = licenses.bsd3;
+     homepage = "http://www.nlnetlabs.nl/projects/ldns/";
 -    platforms = platforms.unix;
-     maintainers = with maintainers; [ thoughtpolice vrthra sgo ];
-+    mainProgram = "moar";
++    license = licenses.bsd3;
+     maintainers = with maintainers; [ dtzWill ];
++    mainProgram = "drill";
 +    platforms = platforms.unix;
    };
  }
-diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
-index efeaf9df5075..7d9dbe6f393d 100644
---- a/pkgs/development/tools/ammonite/default.nix
-+++ b/pkgs/development/tools/ammonite/default.nix
-@@ -76,8 +76,9 @@ let
-         '';
-         homepage = "https://github.com/com-lihaoyi/Ammonite";
-         license = licenses.mit;
--        platforms = platforms.all;
-         maintainers = [ maintainers.nequissimus ];
-+        mainProgram = "amm";
-+        platforms = platforms.all;
-       };
-     };
- in {
-diff --git a/pkgs/development/tools/build-managers/gnumake/4.2/default.nix b/pkgs/development/tools/build-managers/gnumake/4.2/default.nix
-index 7d56e55ebdb3..21e9abd04f20 100644
---- a/pkgs/development/tools/build-managers/gnumake/4.2/default.nix
-+++ b/pkgs/development/tools/build-managers/gnumake/4.2/default.nix
-@@ -40,10 +40,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "man" "info" ];
- 
-   meta = with lib; {
--    homepage = "https://www.gnu.org/software/make/";
-     description = "A tool to control the generation of non-source files from sources";
--    license = licenses.gpl3Plus;
--
-     longDescription = ''
-       Make is a tool which controls the generation of executables and
-       other non-source files of a program from the program's source files.
-@@ -54,8 +51,11 @@ stdenv.mkDerivation rec {
-       should write a makefile for it, so that it is possible to use Make
-       to build and install the program.
-     '';
-+    homepage = "https://www.gnu.org/software/make/";
- 
--    platforms = platforms.all;
-+    license = licenses.gpl3Plus;
-     maintainers = [ maintainers.vrthra ];
-+    mainProgram = "make";
-+    platforms = platforms.all;
+diff --git a/pkgs/development/libraries/libargon2/default.nix b/pkgs/development/libraries/libargon2/default.nix
+index eb8e6333d419..19ca4fab4013 100644
+--- a/pkgs/development/libraries/libargon2/default.nix
++++ b/pkgs/development/libraries/libargon2/default.nix
+@@ -43,6 +43,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.argon2.com/";
+     license = with licenses; [ asl20 cc0 ];
+     maintainers = with maintainers; [ taeer olynch ];
++    mainProgram = "argon2";
+     platforms = platforms.linux ++ platforms.darwin;
    };
  }
-diff --git a/pkgs/development/tools/build-managers/gnumake/default.nix b/pkgs/development/tools/build-managers/gnumake/default.nix
-index 183548f5e31b..7c4b0ad4650e 100644
---- a/pkgs/development/tools/build-managers/gnumake/default.nix
-+++ b/pkgs/development/tools/build-managers/gnumake/default.nix
-@@ -37,10 +37,7 @@ stdenv.mkDerivation rec {
-   separateDebugInfo = true;
+diff --git a/pkgs/development/libraries/libaudec/default.nix b/pkgs/development/libraries/libaudec/default.nix
+index 78e4b5cfa404..5340f62a32ed 100644
+--- a/pkgs/development/libraries/libaudec/default.nix
++++ b/pkgs/development/libraries/libaudec/default.nix
+@@ -18,9 +18,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ meson ninja pkg-config ];
  
    meta = with lib; {
--    homepage = "https://www.gnu.org/software/make/";
-     description = "A tool to control the generation of non-source files from sources";
--    license = licenses.gpl3Plus;
--
-     longDescription = ''
-       Make is a tool which controls the generation of executables and
-       other non-source files of a program from the program's source files.
-@@ -51,8 +48,11 @@ stdenv.mkDerivation rec {
-       should write a makefile for it, so that it is possible to use Make
-       to build and install the program.
-     '';
-+    homepage = "https://www.gnu.org/software/make/";
- 
--    platforms = platforms.all;
-+    license = licenses.gpl3Plus;
-     maintainers = [ maintainers.vrthra ];
-+    mainProgram = "make";
-+    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/development/tools/build-managers/jam/ftjam.nix b/pkgs/development/tools/build-managers/jam/ftjam.nix
-index 6007b67f148b..1f106401c0d1 100644
---- a/pkgs/development/tools/build-managers/jam/ftjam.nix
-+++ b/pkgs/development/tools/build-managers/jam/ftjam.nix
-@@ -42,10 +42,11 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
--    homepage = "https://freetype.org/jam/";
-     description = "Freetype's enhanced, backwards-compatible Jam clone";
-+    homepage = "https://freetype.org/jam/";
-     license = licenses.free;
-     maintainers = with maintainers; [ AndersonTorres ];
-+    mainProgram = "jam";
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/development/tools/build-managers/samurai/default.nix b/pkgs/development/tools/build-managers/samurai/default.nix
-index b13762d63b16..675160751d1e 100644
---- a/pkgs/development/tools/build-managers/samurai/default.nix
-+++ b/pkgs/development/tools/build-managers/samurai/default.nix
-@@ -35,7 +35,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/michaelforney/samurai";
-     description = "ninja-compatible build tool written in C";
-     longDescription = ''
-       samurai is a ninja-compatible build tool with a focus on simplicity,
-@@ -50,8 +49,10 @@ stdenv.mkDerivation rec {
-       .ninja_deps as the original ninja tool, currently version 5 and 4
-       respectively.
-     '';
-+    homepage = "https://github.com/michaelforney/samurai";
-     license = with licenses; [ mit asl20 ]; # see LICENSE
-     maintainers = with maintainers; [ dtzWill AndersonTorres ];
-+    mainProgram = "samu";
+-    homepage = "https://www.zrythm.org";
+     description = "A library for reading and resampling audio files";
++    homepage = "https://www.zrythm.org";
+     license = licenses.agpl3Plus;
++    mainProgram = "audec";
      platforms = platforms.all;
    };
  }
-diff --git a/pkgs/development/tools/build-managers/sbt-extras/default.nix b/pkgs/development/tools/build-managers/sbt-extras/default.nix
-index 267702763722..fa59649dd239 100644
---- a/pkgs/development/tools/build-managers/sbt-extras/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt-extras/default.nix
-@@ -67,11 +67,11 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/development/libraries/libb64/default.nix b/pkgs/development/libraries/libb64/default.nix
+index 987a36cd79fe..88bc059892cf 100644
+--- a/pkgs/development/libraries/libb64/default.nix
++++ b/pkgs/development/libraries/libb64/default.nix
+@@ -36,7 +36,9 @@ stdenv.mkDerivation rec {
  
    meta = {
--    description =
--      "A more featureful runner for sbt, the simple/scala/standard build tool";
-+    description = "A more featureful runner for sbt, the simple/scala/standard build tool";
-     homepage = "https://github.com/paulp/sbt-extras";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ nequissimus puffnfresh ];
-+    mainProgram = "sbt";
+     description = "ANSI C routines for fast base64 encoding/decoding";
++    homepage = "https://github.com/libb64/libb64";
+     license = lib.licenses.publicDomain;
++    mainProgram = "base64";
      platforms = lib.platforms.unix;
    };
  }
-diff --git a/pkgs/development/tools/buildkit/default.nix b/pkgs/development/tools/buildkit/default.nix
-index 9244a80672ed..88f8846a47b3 100644
---- a/pkgs/development/tools/buildkit/default.nix
-+++ b/pkgs/development/tools/buildkit/default.nix
-@@ -24,5 +24,6 @@ buildGoModule rec {
-     homepage = "https://github.com/moby/buildkit";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ vdemeester marsam ];
-+    mainProgram = "buildctl";
+diff --git a/pkgs/development/libraries/libbencodetools/default.nix b/pkgs/development/libraries/libbencodetools/default.nix
+index b8150a90f683..42e6fb9f4ede 100644
+--- a/pkgs/development/libraries/libbencodetools/default.nix
++++ b/pkgs/development/libraries/libbencodetools/default.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://gitlab.com/heikkiorsila/bencodetools";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ OPNA2608 ];
++    mainProgram = "bencat";
+     platforms = platforms.unix;
    };
  }
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index 5c95c99814df..e3562282afb3 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -69,7 +69,8 @@ stdenv.mkDerivation rec {
-     description = "An extendable open source continuous integration server";
-     homepage = "https://jenkins-ci.org";
-     license = licenses.mit;
+diff --git a/pkgs/development/libraries/libburn/default.nix b/pkgs/development/libraries/libburn/default.nix
+index f9b6538027d6..ba24182ade80 100644
+--- a/pkgs/development/libraries/libburn/default.nix
++++ b/pkgs/development/libraries/libburn/default.nix
+@@ -10,10 +10,11 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "http://libburnia-project.org/";
+     description = "A library by which preformatted data get onto optical media: CD, DVD, BD (Blu-Ray)";
++    homepage = "http://libburnia-project.org/";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ abbradar vrthra ];
++    mainProgram = "cdrskin";
+     platforms = with platforms; unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/libcddb/default.nix b/pkgs/development/libraries/libcddb/default.nix
+index bf20211ee60a..4848f5fcc265 100644
+--- a/pkgs/development/libraries/libcddb/default.nix
++++ b/pkgs/development/libraries/libcddb/default.nix
+@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
+     description = "C library to access data on a CDDB server (freedb.org)";
+     homepage = "http://libcddb.sourceforge.net/";
+     license = licenses.lgpl2Plus;
++    mainProgram = "cddb_query";
+     platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
+diff --git a/pkgs/development/libraries/libcdio-paranoia/default.nix b/pkgs/development/libraries/libcdio-paranoia/default.nix
+index 999c04504898..36b591b0605b 100644
+--- a/pkgs/development/libraries/libcdio-paranoia/default.nix
++++ b/pkgs/development/libraries/libcdio-paranoia/default.nix
+@@ -28,9 +28,10 @@ stdenv.mkDerivation rec {
+       This is a port of xiph.org's cdda paranoia to use libcdio for CDROM
+       access. By doing this, cdparanoia runs on platforms other than GNU/Linux.
+     '';
+-    license = licenses.gpl3;
+     homepage = "https://github.com/rocky/libcdio-paranoia";
+-    platforms = platforms.linux ++ platforms.darwin;
++    license = licenses.gpl3;
+     maintainers = [ ];
++    mainProgram = "cd-paranoia";
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
+diff --git a/pkgs/development/libraries/libcmis/default.nix b/pkgs/development/libraries/libcmis/default.nix
+index 2898c9a1c835..f5a9974f3bcf 100644
+--- a/pkgs/development/libraries/libcmis/default.nix
++++ b/pkgs/development/libraries/libcmis/default.nix
+@@ -25,8 +25,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "C++ client library for the CMIS interface";
+-    homepage = "https://sourceforge.net/projects/libcmis/";
++    homepage = "https://github.com/tdf/libcmis";
+     license = licenses.gpl2;
++    mainProgram = "cmis-client";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/libdc1394/default.nix b/pkgs/development/libraries/libdc1394/default.nix
+index a666eb3a650b..379f5397ec04 100644
+--- a/pkgs/development/libraries/libdc1394/default.nix
++++ b/pkgs/development/libraries/libdc1394/default.nix
+@@ -15,10 +15,11 @@ stdenv.mkDerivation rec {
+     ++ lib.optional stdenv.isDarwin CoreServices;
+ 
+   meta = with lib; {
+-    homepage = "https://sourceforge.net/projects/libdc1394/";
+     description = "Capture and control API for IIDC compliant cameras";
++    homepage = "https://sourceforge.net/projects/libdc1394/";
+     license = licenses.lgpl21Plus;
+     maintainers = [ maintainers.viric ];
++    mainProgram = "dc1394_reset_bus";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/libdigidoc/default.nix b/pkgs/development/libraries/libdigidoc/default.nix
+index 7ee268e4e7d9..a639b4b32947 100644
+--- a/pkgs/development/libraries/libdigidoc/default.nix
++++ b/pkgs/development/libraries/libdigidoc/default.nix
+@@ -21,7 +21,8 @@ stdenv.mkDerivation rec {
+     description = "Library for creating DigiDoc signature files";
+     homepage = "https://github.com/open-eid/libdigidoc";
+     license = licenses.lgpl2;
+-    platforms = platforms.unix;
+     maintainers = [ maintainers.jagajaga ];
++    mainProgram = "cdigidoc";
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/libeatmydata/default.nix b/pkgs/development/libraries/libeatmydata/default.nix
+index 70fab2da5688..3a3abdc5e9ac 100644
+--- a/pkgs/development/libraries/libeatmydata/default.nix
++++ b/pkgs/development/libraries/libeatmydata/default.nix
+@@ -36,6 +36,7 @@ stdenv.mkDerivation rec {
+     description = "Small LD_PRELOAD library to disable fsync and friends";
+     homepage = "https://www.flamingspork.com/projects/libeatmydata/";
+     license = licenses.gpl3Plus;
++    mainProgram = "eatmydata";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/libee/default.nix b/pkgs/development/libraries/libee/default.nix
+index ae0529718259..1269f6f0eff3 100644
+--- a/pkgs/development/libraries/libee/default.nix
++++ b/pkgs/development/libraries/libee/default.nix
+@@ -12,9 +12,10 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libestr];
+ 
+   meta = {
+-    homepage = "http://www.libee.org/";
+     description = "An Event Expression Library inspired by CEE";
+-    platforms = lib.platforms.unix;
++    homepage = "http://www.libee.org/";
+     license = lib.licenses.lgpl21Plus;
++    mainProgram = "libee-convert";
++    platforms = lib.platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/libexttextcat/default.nix b/pkgs/development/libraries/libexttextcat/default.nix
+index c315379d92c7..39369c5c3b6b 100644
+--- a/pkgs/development/libraries/libexttextcat/default.nix
++++ b/pkgs/development/libraries/libexttextcat/default.nix
+@@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "An N-Gram-Based Text Categorization library primarily intended for language guessing";
+     homepage = "https://wiki.documentfoundation.org/Libexttextcat";
 -    platforms = platforms.all;
-     maintainers = with maintainers; [ coconnor fpletz earldouglas nequissimus ];
-+    mainProgram = "jenkins-cli";
+     license = licenses.bsd3;
++    mainProgram = "createfp";
 +    platforms = platforms.all;
    };
  }
-diff --git a/pkgs/development/tools/dapr/cli/default.nix b/pkgs/development/tools/dapr/cli/default.nix
-index 96b86719e6c8..d0d32de0ce13 100644
---- a/pkgs/development/tools/dapr/cli/default.nix
-+++ b/pkgs/development/tools/dapr/cli/default.nix
-@@ -28,9 +28,10 @@ buildGoModule rec {
-   '';
+diff --git a/pkgs/development/libraries/libiconv/default.nix b/pkgs/development/libraries/libiconv/default.nix
+index 35d01cd3e820..5be5ecfd82e4 100644
+--- a/pkgs/development/libraries/libiconv/default.nix
++++ b/pkgs/development/libraries/libiconv/default.nix
+@@ -50,6 +50,7 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.lgpl2Plus;
+ 
+     maintainers = [ ];
++    mainProgram = "iconv";
+ 
+     # This library is not needed on GNU platforms.
+     hydraPlatforms = with lib.platforms; cygwin ++ darwin ++ freebsd;
+diff --git a/pkgs/development/libraries/libirecovery/default.nix b/pkgs/development/libraries/libirecovery/default.nix
+index 6a2f926d79ef..c10d46577ff6 100644
+--- a/pkgs/development/libraries/libirecovery/default.nix
++++ b/pkgs/development/libraries/libirecovery/default.nix
+@@ -39,16 +39,17 @@ stdenv.mkDerivation rec {
+   ];
  
    meta = with lib; {
--    homepage = "https://dapr.io";
-     description = "A CLI for managing Dapr, the distributed application runtime";
-+    homepage = "https://dapr.io";
-     license = licenses.mit;
-     maintainers = with maintainers; [ lucperkins ];
-+    mainProgram = "dapr";
-   };
- }
-diff --git a/pkgs/development/tools/ent/default.nix b/pkgs/development/tools/ent/default.nix
-index 79470814ada0..c9ed951d5960 100644
---- a/pkgs/development/tools/ent/default.nix
-+++ b/pkgs/development/tools/ent/default.nix
-@@ -31,10 +31,11 @@ buildGoModule rec {
- 
-   meta = with lib; {
-     description = "An entity framework for Go";
-+    homepage = "https://entgo.io/";
-     downloadPage = "https://github.com/ent/ent";
-     license = licenses.asl20;
--    homepage = "https://entgo.io/";
-     maintainers = with maintainers; [ superherointj ];
-+    mainProgram = "ent";
-   };
- }
- 
-diff --git a/pkgs/development/tools/gnulib/default.nix b/pkgs/development/tools/gnulib/default.nix
-index 708cdb511a84..afc91cb60309 100644
---- a/pkgs/development/tools/gnulib/default.nix
-+++ b/pkgs/development/tools/gnulib/default.nix
-@@ -27,9 +27,10 @@ stdenv.mkDerivation {
-   dontFixup = true;
- 
-   meta = with lib; {
--    homepage = "https://www.gnu.org/software/gnulib/";
-     description = "Central location for code to be shared among GNU packages";
-+    homepage = "https://www.gnu.org/software/gnulib/";
-     license = licenses.gpl3Plus;
-+    mainProgram = "gnulib-tool";
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/development/tools/go-swag/default.nix b/pkgs/development/tools/go-swag/default.nix
-index 8c340b2ccf6c..9f53c7020140 100644
---- a/pkgs/development/tools/go-swag/default.nix
-+++ b/pkgs/development/tools/go-swag/default.nix
-@@ -20,5 +20,6 @@ buildGoModule rec {
-     homepage = "https://github.com/swaggo/swag";
-     license = licenses.mit;
-     maintainers = with maintainers; [ stephenwithph ];
-+    mainProgram = "swag";
-   };
- }
-diff --git a/pkgs/development/tools/goa/default.nix b/pkgs/development/tools/goa/default.nix
-index 56b47bd8c601..4290d1501ebf 100644
---- a/pkgs/development/tools/goa/default.nix
-+++ b/pkgs/development/tools/goa/default.nix
-@@ -17,9 +17,10 @@ buildGoPackage rec {
-   goDeps = ./deps.nix;
- 
-   meta = with lib; {
--    homepage = "https://goa.design";
-     description = "A framework for building microservices in Go using a unique design-first approach";
-+    homepage = "https://goa.design";
-     license = licenses.mit;
-     maintainers = [ maintainers.rushmorem ];
-+    mainProgram = "goagen";
-   };
- }
-diff --git a/pkgs/development/tools/jd-diff-patch/default.nix b/pkgs/development/tools/jd-diff-patch/default.nix
-index 96fd79d62fc6..26c9eeedacd7 100644
---- a/pkgs/development/tools/jd-diff-patch/default.nix
-+++ b/pkgs/development/tools/jd-diff-patch/default.nix
-@@ -23,5 +23,6 @@ buildGoModule rec {
-     homepage = "https://github.com/josephburnett/jd";
-     license = licenses.mit;
-     maintainers = with maintainers; [ bryanasdev000 blaggacao ];
-+    mainProgram = "jd";
-   };
- }
-diff --git a/pkgs/development/tools/jmespath/default.nix b/pkgs/development/tools/jmespath/default.nix
-index 5abbf71e7f41..c9510a35d10f 100644
---- a/pkgs/development/tools/jmespath/default.nix
-+++ b/pkgs/development/tools/jmespath/default.nix
-@@ -16,7 +16,8 @@ buildGoPackage rec {
-   meta = with lib; {
-     description = "A JMESPath implementation in Go";
-     homepage = "https://github.com/jmespath/go-jmespath";
--    maintainers = with maintainers; [ cransom ];
-     license = licenses.asl20;
-+    maintainers = with maintainers; [ cransom ];
-+    mainProgram = "jpgo";
-   };
- }
-diff --git a/pkgs/development/tools/kustomize/3.nix b/pkgs/development/tools/kustomize/3.nix
-index aa99256faa84..d9eb6ce298ec 100644
---- a/pkgs/development/tools/kustomize/3.nix
-+++ b/pkgs/development/tools/kustomize/3.nix
-@@ -36,5 +36,6 @@ buildGoModule rec {
-     homepage = "https://github.com/kubernetes-sigs/kustomize";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ carlosdagos vdemeester zaninime Chili-Man saschagrunert ];
-+    mainProgram = "kustomize";
-   };
- }
-diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
-index 1582ca874026..1a71b9bc857f 100644
---- a/pkgs/development/tools/literate-programming/Literate/default.nix
-+++ b/pkgs/development/tools/literate-programming/Literate/default.nix
-@@ -18,8 +18,9 @@ stdenv.mkDerivation {
- 
-   meta = with lib; {
-     description = "A literate programming tool for any language";
--    homepage    = "http://literate.zbyedidia.webfactional.com/";
-+    homepage = "https://zyedidia.github.io/literate/";
-     license = licenses.mit;
-+    mainProgram = "lit";
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/development/tools/misc/chruby/default.nix b/pkgs/development/tools/misc/chruby/default.nix
-index 1aef6d52075f..cbe223513272 100644
---- a/pkgs/development/tools/misc/chruby/default.nix
-+++ b/pkgs/development/tools/misc/chruby/default.nix
-@@ -37,7 +37,8 @@ in stdenv.mkDerivation rec {
-     description = "Changes the current Ruby";
-     homepage = "https://github.com/postmodern/chruby";
-     license = licenses.mit;
--    platforms = platforms.unix;
-     maintainers = with maintainers; [ cstrahan ];
-+    mainProgram = "chruby-exec";
-+    platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/development/tools/misc/gnum4/default.nix b/pkgs/development/tools/misc/gnum4/default.nix
-index 806625934d95..e0f71b2b3c31 100644
---- a/pkgs/development/tools/misc/gnum4/default.nix
-+++ b/pkgs/development/tools/misc/gnum4/default.nix
-@@ -19,9 +19,7 @@ stdenv.mkDerivation rec {
-   configureFlags = [ "--with-syscmd-shell=${stdenv.shell}" ];
- 
-   meta = {
--    homepage = "https://www.gnu.org/software/m4/";
-     description = "GNU M4, a macro processor";
--
+-    homepage = "https://github.com/libimobiledevice/libirecovery";
+     description = "Library and utility to talk to iBoot/iBSS via USB on Mac OS X, Windows, and Linux";
      longDescription = ''
-       GNU M4 is an implementation of the traditional Unix macro
-       processor.  It is mostly SVR4 compatible although it has some
-@@ -38,8 +36,10 @@ stdenv.mkDerivation rec {
-       recursion etc...  m4 can be used either as a front-end to a
-       compiler or as a macro processor in its own right.
+       libirecovery is a cross-platform library which implements communication to
+       iBoot/iBSS found on Apple's iOS devices via USB. A command-line utility is also
+       provided.
      '';
-+    homepage = "https://www.gnu.org/software/m4/";
- 
-     license = lib.licenses.gpl3Plus;
-+    mainProgram = "m4";
-     platforms = lib.platforms.unix ++ lib.platforms.windows;
-   };
- 
-diff --git a/pkgs/development/tools/misc/premake/default.nix b/pkgs/development/tools/misc/premake/default.nix
-index 35c651f4a18c..e3c4aef87bd3 100644
---- a/pkgs/development/tools/misc/premake/default.nix
-+++ b/pkgs/development/tools/misc/premake/default.nix
-@@ -23,10 +23,11 @@ stdenv.mkDerivation rec {
-   setupHook = ./setup-hook.sh;
- 
-   meta = with lib; {
--    homepage = "https://premake.github.io/";
-     description = "A simple build configuration and project generation tool using lua";
-+    homepage = "https://premake.github.io/";
-     license = lib.licenses.bsd3;
--    platforms = platforms.unix;
-     maintainers = [ maintainers.bjornfor ];
-+    mainProgram = "premake4";
-+    platforms = platforms.unix;
++    homepage = "https://github.com/libimobiledevice/libirecovery";
+     license = licenses.lgpl21;
++    maintainers = with maintainers; [ nh2 ];
++    mainProgram = "irecovery";
+     # Upstream description says it works on more platforms, but packager hasn't tried that yet
+     platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ nh2 ];
    };
  }
-diff --git a/pkgs/development/tools/misc/watson-ruby/default.nix b/pkgs/development/tools/misc/watson-ruby/default.nix
-index 4d17680471d2..eb6c8bd76199 100644
---- a/pkgs/development/tools/misc/watson-ruby/default.nix
-+++ b/pkgs/development/tools/misc/watson-ruby/default.nix
-@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
-     homepage    = "https://goosecode.com/watson/";
-     license     = with licenses; mit;
-     maintainers = with maintainers; [ robertodr nicknovitski ];
-+    mainProgram = "watson";
-     platforms   = platforms.unix;
-   };
- }
-diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-index f77e2feb4ff3..458b4a10c8d0 100644
---- a/pkgs/development/tools/rust/bindgen/unwrapped.nix
-+++ b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-@@ -46,7 +46,8 @@ in rustPlatform.buildRustPackage rec {
-     '';
-     homepage = "https://github.com/rust-lang/rust-bindgen";
-     license = with licenses; [ bsd3 ];
--    platforms = platforms.unix;
-     maintainers = with maintainers; [ johntitor ralith ];
-+    mainProgram = "bindgen";
-+    platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-index 92d731c79b55..7b2493ba9854 100644
---- a/pkgs/development/tools/rust/rust-analyzer/default.nix
-+++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
-@@ -61,5 +61,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://rust-analyzer.github.io";
-     license = with licenses; [ mit asl20 ];
-     maintainers = with maintainers; [ oxalica ];
-+    mainProgram = "rust-analyzer";
-   };
- }
-diff --git a/pkgs/development/tools/selenium/server/default.nix b/pkgs/development/tools/selenium/server/default.nix
-index 61959b98b4cc..943d6b60b60d 100644
---- a/pkgs/development/tools/selenium/server/default.nix
-+++ b/pkgs/development/tools/selenium/server/default.nix
-@@ -33,8 +33,9 @@ in stdenv.mkDerivation rec {
-   meta = {
-     homepage = "http://www.seleniumhq.org/";
-     description = "Selenium Server for remote WebDriver";
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ coconnor offline ];
-+    mainProgram = "selenium-server";
-     platforms = platforms.all;
--    license = licenses.asl20;
-   };
- }
-diff --git a/pkgs/development/web/lucky-cli/default.nix b/pkgs/development/web/lucky-cli/default.nix
-index a87892c5f147..3d2901bc9ace 100644
---- a/pkgs/development/web/lucky-cli/default.nix
-+++ b/pkgs/development/web/lucky-cli/default.nix
-@@ -33,11 +33,11 @@ crystal.buildCrystalPackage rec {
-   '';
+diff --git a/pkgs/development/libraries/liblognorm/default.nix b/pkgs/development/libraries/liblognorm/default.nix
+index af4190f96833..184d9932eb28 100644
+--- a/pkgs/development/libraries/liblognorm/default.nix
++++ b/pkgs/development/libraries/liblognorm/default.nix
+@@ -15,9 +15,10 @@ stdenv.mkDerivation rec {
+   configureFlags = [ "--enable-regexp" ];
  
    meta = with lib; {
--    description =
--      "A Crystal library for creating and running tasks. Also generates Lucky projects";
-+    description = "A Crystal library for creating and running tasks. Also generates Lucky projects";
-     homepage = "https://luckyframework.org/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ peterhoeg ];
-+    mainProgram = "lucky";
-     platforms = platforms.unix;
-     broken = lib.versionOlder crystal.version "0.35.1";
-   };
-diff --git a/pkgs/development/web/shopify-cli/default.nix b/pkgs/development/web/shopify-cli/default.nix
-index a3ec7ff3f318..e6f164f2bca2 100644
---- a/pkgs/development/web/shopify-cli/default.nix
-+++ b/pkgs/development/web/shopify-cli/default.nix
-@@ -27,8 +27,9 @@ stdenv.mkDerivation rec {
-     description = "CLI which helps you build against the Shopify platform faster";
-     homepage    = "https://github.com/Shopify/shopify-cli";
-     license     = licenses.mit;
--    platforms = ruby.meta.platforms;
-     maintainers = with maintainers; [ onny ];
-+    mainProgram = "shopify";
-+    platforms = ruby.meta.platforms;
-   };
- }
- 
-diff --git a/pkgs/games/bugdom/default.nix b/pkgs/games/bugdom/default.nix
-index c5170c9845cc..fd8935594696 100644
---- a/pkgs/games/bugdom/default.nix
-+++ b/pkgs/games/bugdom/default.nix
-@@ -57,10 +57,9 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A port of Bugdom, a 1999 Macintosh game by Pangea Software, for modern operating systems";
-     homepage = "https://github.com/jorio/Bugdom";
--    license = with licenses; [
--      cc-by-sa-40
--    ];
-+    license = with licenses; [ cc-by-sa-40 ];
-     maintainers = with maintainers; [ lux ];
-+    mainProgram = "Bugdom";
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/games/r2mod_cli/default.nix b/pkgs/games/r2mod_cli/default.nix
-index 607a53579c7e..eb1dd25811aa 100644
---- a/pkgs/games/r2mod_cli/default.nix
-+++ b/pkgs/games/r2mod_cli/default.nix
-@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/foldex/r2mod_cli";
-     license = licenses.gpl3Only;
-     maintainers = [ maintainers.reedrw ];
-+    mainProgram = "r2mod";
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/games/tcl2048/default.nix b/pkgs/games/tcl2048/default.nix
-index b2796225a6c7..b74d3630e0e6 100644
---- a/pkgs/games/tcl2048/default.nix
-+++ b/pkgs/games/tcl2048/default.nix
-@@ -21,7 +21,8 @@ tcl.mkTclDerivation rec {
-     homepage = "https://github.com/dbohdan/2048.tcl";
-     description = "The game of 2048 implemented in Tcl";
-     license = lib.licenses.mit;
--    platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ dbohdan ];
-+    mainProgram = "2048";
-+    platforms = lib.platforms.all;
-   };
- }
-diff --git a/pkgs/misc/openrussian-cli/default.nix b/pkgs/misc/openrussian-cli/default.nix
-index e7b3d1c496d4..e6e089e88612 100644
---- a/pkgs/misc/openrussian-cli/default.nix
-+++ b/pkgs/misc/openrussian-cli/default.nix
-@@ -49,10 +49,11 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    homepage    = "https://github.com/rhaberkorn/openrussian-cli";
-     description = "Offline Console Russian Dictionary (based on openrussian.org)";
-+    homepage    = "https://github.com/rhaberkorn/openrussian-cli";
-     license     = with licenses; [ gpl3Only mit cc-by-sa-40 ];
-     maintainers = with maintainers; [ zane ];
-+    mainProgram = "openrussian";
-     platforms   = platforms.unix;
-   };
- }
-diff --git a/pkgs/misc/platformsh/default.nix b/pkgs/misc/platformsh/default.nix
-index 9c0410b47380..64b9168fee48 100644
---- a/pkgs/misc/platformsh/default.nix
-+++ b/pkgs/misc/platformsh/default.nix
-@@ -42,9 +42,10 @@ stdenv.mkDerivation {
- 
-   meta = with lib; {
-     description = "The unified tool for managing your Platform.sh services from the command line.";
--    license = licenses.mit;
-     homepage = "https://github.com/platformsh/platformsh-cli";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ shyim ];
-+    mainProgram = "platform";
+-    homepage = "https://www.liblognorm.com/";
+     description = "Help to make sense out of syslog data, or, actually, any event data that is present in text form";
++    homepage = "https://www.liblognorm.com/";
+     license = licenses.lgpl21;
++    mainProgram = "lognormalizer";
      platforms = platforms.all;
    };
  }
-diff --git a/pkgs/misc/screensavers/pipes/default.nix b/pkgs/misc/screensavers/pipes/default.nix
-index 996260187506..bbabd02f4751 100644
---- a/pkgs/misc/screensavers/pipes/default.nix
-+++ b/pkgs/misc/screensavers/pipes/default.nix
+diff --git a/pkgs/development/libraries/libmaxminddb/default.nix b/pkgs/development/libraries/libmaxminddb/default.nix
+index 1c15519aaff9..855296bddb45 100644
+--- a/pkgs/development/libraries/libmaxminddb/default.nix
++++ b/pkgs/development/libraries/libmaxminddb/default.nix
+@@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
+     description = "C library for working with MaxMind geolocation DB files";
+     homepage = "https://github.com/maxmind/libmaxminddb";
+     license = licenses.asl20;
+-    platforms = platforms.all;
+     maintainers = [ maintainers.vcunat ];
++    mainProgram = "mmdblookup";
++    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/libnatpmp/default.nix b/pkgs/development/libraries/libnatpmp/default.nix
+index 54177ad559d6..f718170fc76c 100644
+--- a/pkgs/development/libraries/libnatpmp/default.nix
++++ b/pkgs/development/libraries/libnatpmp/default.nix
 @@ -22,10 +22,11 @@ stdenv.mkDerivation rec {
    '';
  
    meta = with lib; {
--    homepage = "https://github.com/pipeseroni/pipes.sh";
-     description = "Animated pipes terminal screensaver";
-+    homepage = "https://github.com/pipeseroni/pipes.sh";
-     license = licenses.mit;
-     maintainers = [ maintainers.matthiasbeyer ];
-+    mainProgram = "pipes.sh";
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/servers/exhibitor/default.nix b/pkgs/servers/exhibitor/default.nix
-index 5636f51a1699..875a2fa2c1fd 100644
---- a/pkgs/servers/exhibitor/default.nix
-+++ b/pkgs/servers/exhibitor/default.nix
-@@ -37,9 +37,10 @@ stdenv.mkDerivation rec {
-       mvn package --offline -Dmaven.repo.local=$(cp -dpR ${fetchedMavenDeps}/.m2 ./ && chmod +w -R .m2 && pwd)/.m2
-   '';
-   meta = with lib; {
--    homepage = "https://github.com/soabase/exhibitor";
-     description = "ZooKeeper co-process for instance monitoring, backup/recovery, cleanup and visualization";
-+    homepage = "https://github.com/soabase/exhibitor";
-     license = licenses.asl20;
-+    mainProgram = "startExhibitor.sh";
-     platforms = platforms.unix;
-   };
- 
-diff --git a/pkgs/servers/gotify/default.nix b/pkgs/servers/gotify/default.nix
-index 8f3739b4ebfb..3df2d833e0ba 100644
---- a/pkgs/servers/gotify/default.nix
-+++ b/pkgs/servers/gotify/default.nix
-@@ -54,6 +54,7 @@ buildGoModule rec {
-     homepage = "https://gotify.net";
-     license = licenses.mit;
-     maintainers = with maintainers; [ doronbehar ];
-+    mainProgram = "server";
-   };
- 
- }
-diff --git a/pkgs/servers/icingaweb2/default.nix b/pkgs/servers/icingaweb2/default.nix
-index 651c73988682..e02b54e9eef2 100644
---- a/pkgs/servers/icingaweb2/default.nix
-+++ b/pkgs/servers/icingaweb2/default.nix
-@@ -29,7 +29,8 @@ stdenvNoCC.mkDerivation rec {
-     '';
-     homepage = "https://www.icinga.com/products/icinga-web-2/";
-     license = licenses.gpl2Only;
--    platforms = platforms.all;
-     maintainers = with maintainers; [ das_j ];
-+    mainProgram = "icingacli";
-+    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/servers/mail/opensmtpd/filter-rspamd.nix b/pkgs/servers/mail/opensmtpd/filter-rspamd.nix
-index 62b01cf9266c..bda3f1cda4c4 100644
---- a/pkgs/servers/mail/opensmtpd/filter-rspamd.nix
-+++ b/pkgs/servers/mail/opensmtpd/filter-rspamd.nix
-@@ -22,9 +22,10 @@ buildGoModule rec {
-   };
- 
-   meta = with lib; {
--    homepage = "https://github.com/poolpOrg/filter-rspamd";
-     description = "OpenSMTPD filter integration for the Rspamd daemon";
-+    homepage = "https://github.com/poolpOrg/filter-rspamd";
-     license = licenses.isc;
-     maintainers = with maintainers; [ Flakebi ];
-+    mainProgram = "filter-rspamd";
-   };
- }
-diff --git a/pkgs/servers/monitoring/prometheus/json-exporter.nix b/pkgs/servers/monitoring/prometheus/json-exporter.nix
-index 6d63c6b1d668..904b2182dbe6 100644
---- a/pkgs/servers/monitoring/prometheus/json-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/json-exporter.nix
-@@ -20,5 +20,6 @@ buildGoModule rec {
-     homepage = "https://github.com/prometheus-community/json_exporter";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ willibutz ];
-+    mainProgram = "json_exporter";
-   };
- }
-diff --git a/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix b/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
-index 386e49594d24..748e135b6343 100644
---- a/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
-@@ -20,6 +20,7 @@ buildGoModule rec {
-     homepage = "https://github.com/xperimental/nextcloud-exporter";
-     license = licenses.mit;
-     maintainers = with maintainers; [ willibutz ];
-+    mainProgram = "nextcloud-exporter";
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/servers/t-rex/default.nix b/pkgs/servers/t-rex/default.nix
-index 551282b60586..fb132da85876 100644
---- a/pkgs/servers/t-rex/default.nix
-+++ b/pkgs/servers/t-rex/default.nix
-@@ -23,6 +23,7 @@ rustPlatform.buildRustPackage rec {
-     changelog = "https://github.com/t-rex-tileserver/t-rex/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ sikmir ];
-+    mainProgram = "t_rex";
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/servers/unifiedpush-common-proxies/default.nix b/pkgs/servers/unifiedpush-common-proxies/default.nix
-index b969902b253c..4c41a7c9fde4 100644
---- a/pkgs/servers/unifiedpush-common-proxies/default.nix
-+++ b/pkgs/servers/unifiedpush-common-proxies/default.nix
-@@ -21,5 +21,6 @@ buildGoModule rec {
-     homepage = "https://github.com/UnifiedPush/common-proxies";
-     license = licenses.mit;
-     maintainers = with maintainers; [ yuka ];
-+    mainProgram = "up_rewrite";
-   };
- }
-diff --git a/pkgs/servers/web-apps/engelsystem/default.nix b/pkgs/servers/web-apps/engelsystem/default.nix
-index 22abbdac08ce..d154b1cee11c 100644
---- a/pkgs/servers/web-apps/engelsystem/default.nix
-+++ b/pkgs/servers/web-apps/engelsystem/default.nix
-@@ -42,9 +42,10 @@ in stdenv.mkDerivation rec {
-   meta = with lib; {
-     description =
-       "Coordinate your volunteers in teams, assign them to work shifts or let them decide for themselves when and where they want to help with what";
--    license = licenses.gpl2;
-     homepage = "https://engelsystem.de";
-+    license = licenses.gpl2;
-     maintainers = with maintainers; [ kloenk ];
-+    mainProgram = "migrate";
+-    homepage = "http://miniupnp.free.fr/libnatpmp.html";
+     description = "NAT-PMP client";
++    homepage = "http://miniupnp.free.fr/libnatpmp.html";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ orivej ];
++    mainProgram = "natpmpc";
      platforms = platforms.all;
    };
  }
-diff --git a/pkgs/servers/web-apps/lemmy/server.nix b/pkgs/servers/web-apps/lemmy/server.nix
-index 843e6f711654..5526d8fe31f3 100644
---- a/pkgs/servers/web-apps/lemmy/server.nix
-+++ b/pkgs/servers/web-apps/lemmy/server.nix
-@@ -46,5 +46,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://join-lemmy.org/";
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [ happysalada ];
-+    mainProgram = "lemmy_server";
+diff --git a/pkgs/development/libraries/libnotify/default.nix b/pkgs/development/libraries/libnotify/default.nix
+index d3b857d76739..eb89fa124c41 100644
+--- a/pkgs/development/libraries/libnotify/default.nix
++++ b/pkgs/development/libraries/libnotify/default.nix
+@@ -61,10 +61,11 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://gitlab.gnome.org/GNOME/libnotify";
+     description = "A library that sends desktop notifications to a notification daemon";
+-    platforms = platforms.unix;
+-    maintainers = teams.gnome.members;
++    homepage = "https://gitlab.gnome.org/GNOME/libnotify";
+     license = licenses.lgpl21;
++    maintainers = teams.gnome.members;
++    mainProgram = "notify-send";
++    platforms = platforms.unix;
    };
  }
-diff --git a/pkgs/servers/web-apps/vikunja/api.nix b/pkgs/servers/web-apps/vikunja/api.nix
-index 2917c0e24008..5d01868725a8 100644
---- a/pkgs/servers/web-apps/vikunja/api.nix
-+++ b/pkgs/servers/web-apps/vikunja/api.nix
-@@ -52,6 +52,7 @@ buildGoModule rec {
-     homepage = "https://vikunja.io/";
-     license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [ em0lar ];
-+    mainProgram = "vikunja";
-     platforms = lib.platforms.all;
-   };
- }
-diff --git a/pkgs/shells/zsh/zplug/default.nix b/pkgs/shells/zsh/zplug/default.nix
-index d35eb345dda9..0660bbe7e7b1 100644
---- a/pkgs/shells/zsh/zplug/default.nix
-+++ b/pkgs/shells/zsh/zplug/default.nix
-@@ -24,7 +24,8 @@ stdenv.mkDerivation rec {
-     description = "A next-generation plugin manager for zsh";
-     homepage = "https://github.com/zplug/zplug";
+diff --git a/pkgs/development/libraries/libpostal/default.nix b/pkgs/development/libraries/libpostal/default.nix
+index 6b616a61d517..30c7af9ccc56 100644
+--- a/pkgs/development/libraries/libpostal/default.nix
++++ b/pkgs/development/libraries/libpostal/default.nix
+@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/openvenues/libpostal";
      license = licenses.mit;
+     maintainers = [ maintainers.Thra11 ];
++    mainProgram = "libpostal_data";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
+index 0a710d648fbf..fc85f5375918 100644
+--- a/pkgs/development/libraries/libpsl/default.nix
++++ b/pkgs/development/libraries/libpsl/default.nix
+@@ -85,7 +85,8 @@ in stdenv.mkDerivation rec {
+     homepage = "https://rockdaboot.github.io/libpsl/";
+     changelog = "https://raw.githubusercontent.com/rockdaboot/${pname}/${pname}-${version}/NEWS";
+     license = licenses.mit;
+-    platforms = platforms.unix;
+     maintainers = [ maintainers.c0bw3b ];
++    mainProgram = "psl";
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
+index ddaa6ae3e1d4..afc2313df7a3 100644
+--- a/pkgs/development/libraries/libqalculate/default.nix
++++ b/pkgs/development/libraries/libqalculate/default.nix
+@@ -41,8 +41,9 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "An advanced calculator library";
+     homepage = "http://qalculate.github.io";
+-    maintainers = with maintainers; [ gebner doronbehar ];
+     license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ gebner doronbehar ];
++    mainProgram = "qalc";
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/libroxml/default.nix b/pkgs/development/libraries/libroxml/default.nix
+index 71d78a8b8e59..647e4c188a05 100644
+--- a/pkgs/development/libraries/libroxml/default.nix
++++ b/pkgs/development/libraries/libroxml/default.nix
+@@ -10,10 +10,11 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://www.libroxml.net/";
+     description = "This library is minimum, easy-to-use, C implementation for xml file parsing";
++    homepage = "https://www.libroxml.net/";
+     license = licenses.lgpl3;
+-    platforms = platforms.unix;
+     maintainers = with maintainers; [ mpickering ];
++    mainProgram = "roxml";
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index b09354413841..6ef67af4b194 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -146,6 +146,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://wiki.gnome.org/Projects/LibRsvg";
+     license = licenses.lgpl2Plus;
+     maintainers = teams.gnome.members;
++    mainProgram = "rsvg-convert";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/librsync/default.nix b/pkgs/development/libraries/librsync/default.nix
+index a0248e774b7d..0594e9e6e20b 100644
+--- a/pkgs/development/libraries/librsync/default.nix
++++ b/pkgs/development/libraries/librsync/default.nix
+@@ -17,9 +17,10 @@ stdenv.mkDerivation rec {
+   dontStrip = stdenv.hostPlatform != stdenv.buildPlatform;
+ 
+   meta = with lib; {
++    description = "Implementation of the rsync remote-delta algorithm";
+     homepage = "http://librsync.sourceforge.net/";
+     license = licenses.lgpl2Plus;
+-    description = "Implementation of the rsync remote-delta algorithm";
++    mainProgram = "rdiff";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index 95e2c69e4c7b..b04012cec28b 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -110,6 +110,7 @@ stdenv.mkDerivation rec {
+     description = "A library for storing and retrieving passwords and other secrets";
+     homepage = "https://wiki.gnome.org/Projects/Libsecret";
+     license = lib.licenses.lgpl21Plus;
++    mainProgram = "secret-tool";
+     inherit (glib.meta) platforms maintainers;
+   };
+ }
+diff --git a/pkgs/development/libraries/libshout/default.nix b/pkgs/development/libraries/libshout/default.nix
+index e231fb0ed6ee..07025b26eea0 100644
+--- a/pkgs/development/libraries/libshout/default.nix
++++ b/pkgs/development/libraries/libshout/default.nix
+@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.icecast.org";
+     license = lib.licenses.gpl2;
+     maintainers = with lib.maintainers; [ jcumming ];
++    mainProgram = "shout";
+     platforms = with lib.platforms; unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/libu2f-host/default.nix b/pkgs/development/libraries/libu2f-host/default.nix
+index 3be758c906f1..9acbaa479063 100644
+--- a/pkgs/development/libraries/libu2f-host/default.nix
++++ b/pkgs/development/libraries/libu2f-host/default.nix
+@@ -24,9 +24,10 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   meta = with lib; {
+-    homepage = "https://developers.yubico.com/libu2f-host";
+     description = "A C library and command-line tool that implements the host-side of the U2F protocol";
++    homepage = "https://developers.yubico.com/libu2f-host";
+     license = with licenses; [ gpl3Plus lgpl21Plus ];
++    mainProgram = "u2f-host";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/libubox/default.nix b/pkgs/development/libraries/libubox/default.nix
+index 9261d1b81bac..bb49ad4472cf 100644
+--- a/pkgs/development/libraries/libubox/default.nix
++++ b/pkgs/development/libraries/libubox/default.nix
+@@ -19,7 +19,8 @@ stdenv.mkDerivation {
+     description = "C utility functions for OpenWrt";
+     homepage = "https://git.openwrt.org/?p=project/libubox.git;a=summary";
+     license = licenses.isc;
 -    platforms = platforms.all;
-     maintainers = [ maintainers.s1341 ];
-+    mainProgram = "zplug-env";
+     maintainers = with maintainers; [ fpletz ];
++    mainProgram = "jshn";
 +    platforms = platforms.all;
    };
  }
-diff --git a/pkgs/shells/zsh/zsh-history/default.nix b/pkgs/shells/zsh/zsh-history/default.nix
-index be5c66505577..9f88d972e7d2 100644
---- a/pkgs/shells/zsh/zsh-history/default.nix
-+++ b/pkgs/shells/zsh/zsh-history/default.nix
-@@ -25,10 +25,11 @@ buildGoModule rec {
+diff --git a/pkgs/development/libraries/libvmaf/default.nix b/pkgs/development/libraries/libvmaf/default.nix
+index a58f816e8afa..e7add08871a6 100644
+--- a/pkgs/development/libraries/libvmaf/default.nix
++++ b/pkgs/development/libraries/libvmaf/default.nix
+@@ -21,12 +21,13 @@ stdenv.mkDerivation rec {
+   doCheck = false;
  
    meta = with lib; {
-     description = "A CLI to provide enhanced history for your ZSH shell";
--    license = licenses.mit;
-     homepage = "https://github.com/b4b4r07/history";
+-    homepage = "https://github.com/Netflix/vmaf";
+     description = "Perceptual video quality assessment based on multi-method fusion (VMAF)";
++    homepage = "https://github.com/Netflix/vmaf";
+     changelog = "https://github.com/Netflix/vmaf/raw/v${version}/CHANGELOG.md";
 -    platforms = platforms.unix;
-+    license = licenses.mit;
-     maintainers = with maintainers; [ ];
-+    mainProgram = "history";
+     license = licenses.bsd2Patent;
+     maintainers = [ maintainers.cfsmp3 maintainers.marsam ];
++    mainProgram = "vmaf";
 +    platforms = platforms.unix;
    };
  
-   passthru.tests = {
-diff --git a/pkgs/tools/archivers/gnutar/default.nix b/pkgs/tools/archivers/gnutar/default.nix
-index fcc92e673a55..9be1ea7f4d44 100644
---- a/pkgs/tools/archivers/gnutar/default.nix
-+++ b/pkgs/tools/archivers/gnutar/default.nix
-@@ -45,9 +45,7 @@ stdenv.mkDerivation rec {
-   doInstallCheck = false; # fails
- 
-   meta = {
--    homepage = "https://www.gnu.org/software/tar/";
-     description = "GNU implementation of the `tar' archiver";
--
-     longDescription = ''
-       The Tar program provides the ability to create tar archives, as
-       well as various other kinds of manipulation.  For example, you
-@@ -62,10 +60,12 @@ stdenv.mkDerivation rec {
-       pipes), it can even access remote devices or files (as
-       archives).
-     '';
-+    homepage = "https://www.gnu.org/software/tar/";
- 
-     license = lib.licenses.gpl3Plus;
- 
-     maintainers = [ ];
-+    mainProgram = "tar";
-     platforms = lib.platforms.all;
- 
-     priority = 10;
-diff --git a/pkgs/tools/audio/glyr/default.nix b/pkgs/tools/audio/glyr/default.nix
-index 60585c3b3541..0f13addfcd92 100644
---- a/pkgs/tools/audio/glyr/default.nix
-+++ b/pkgs/tools/audio/glyr/default.nix
-@@ -16,10 +16,11 @@ stdenv.mkDerivation rec {
-   buildInputs = [ sqlite glib curl ];
- 
-   meta = with lib; {
--    license = licenses.lgpl3;
-     description = "A music related metadata searchengine";
-     homepage = "https://github.com/sahib/glyr";
-+    license = licenses.lgpl3;
-     maintainers = [ maintainers.sternenseemann ];
-+    mainProgram = "glyrc";
-     platforms = platforms.unix;
+ }
+diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+index 7bcc62af6ec8..5c632009beef 100644
+--- a/pkgs/development/libraries/libxkbcommon/default.nix
++++ b/pkgs/development/libraries/libxkbcommon/default.nix
+@@ -61,6 +61,7 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/xkbcommon/libxkbcommon/blob/xkbcommon-${version}/NEWS";
+     license = licenses.mit;
+     maintainers = with maintainers; [ primeos ttuegel ];
++    mainProgram = "xkbcli";
+     platforms = with platforms; unix;
    };
  }
-diff --git a/pkgs/tools/compression/xdelta/default.nix b/pkgs/tools/compression/xdelta/default.nix
-index fbaab91d0931..27d0141ff75b 100644
---- a/pkgs/tools/compression/xdelta/default.nix
-+++ b/pkgs/tools/compression/xdelta/default.nix
-@@ -56,6 +56,7 @@ in stdenv.mkDerivation rec {
-     '';
-     homepage = "http://xdelta.org/";
-     license = licenses.gpl2Plus;
-+    mainProgram = "xdelta3";
-     platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix b/pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix
+index 539fca7456ba..6578a86e35b1 100644
+--- a/pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix
++++ b/pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix
+@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://xkbcommon.org";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ttuegel ];
++    mainProgram = "xkbcli";
+     platforms = with platforms; unix;
    };
  }
-diff --git a/pkgs/tools/compression/xdelta/unstable.nix b/pkgs/tools/compression/xdelta/unstable.nix
-index 03366e5b1ce3..2ac8398dbc2d 100644
---- a/pkgs/tools/compression/xdelta/unstable.nix
-+++ b/pkgs/tools/compression/xdelta/unstable.nix
-@@ -60,6 +60,7 @@ in stdenv.mkDerivation rec {
-     '';
-     homepage = "http://xdelta.org/";
-     license = licenses.gpl2Plus;
-+    mainProgram = "xdelta3";
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/tools/misc/anystyle-cli/default.nix b/pkgs/tools/misc/anystyle-cli/default.nix
-index 379ed14f8ef6..beebae6542b9 100644
---- a/pkgs/tools/misc/anystyle-cli/default.nix
-+++ b/pkgs/tools/misc/anystyle-cli/default.nix
-@@ -38,6 +38,7 @@ buildRubyGem rec {
-     homepage    = "https://anystyle.io/";
-     license     = licenses.bsd2;
-     maintainers = with maintainers; [ shamilton ];
-+    mainProgram = "anystyle";
-     platforms   = platforms.unix;
-   };
- }
-diff --git a/pkgs/tools/misc/didyoumean/default.nix b/pkgs/tools/misc/didyoumean/default.nix
-index cd7b8270a1a9..3839d117afd0 100644
---- a/pkgs/tools/misc/didyoumean/default.nix
-+++ b/pkgs/tools/misc/didyoumean/default.nix
-@@ -28,5 +28,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/hisbaan/didyoumean";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ evanjs ];
-+    mainProgram = "dym";
-   };
- }
-diff --git a/pkgs/tools/misc/go.rice/default.nix b/pkgs/tools/misc/go.rice/default.nix
-index 771f3493157c..e608ad121cca 100644
---- a/pkgs/tools/misc/go.rice/default.nix
-+++ b/pkgs/tools/misc/go.rice/default.nix
-@@ -16,9 +16,10 @@ buildGoModule rec {
-   subPackages = [ "." "rice" ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/GeertJohan/go.rice";
-     description = "A Go package that makes working with resources such as html, js, css, images, templates very easy";
-+    homepage = "https://github.com/GeertJohan/go.rice";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ blaggacao ];
-+    mainProgram = "rice";
-   };
- }
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index 1480f099f9f5..5db9e8f00fb2 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
+diff --git a/pkgs/development/libraries/libxls/default.nix b/pkgs/development/libraries/libxls/default.nix
+index 43c96027d08b..8ba48e15f226 100644
+--- a/pkgs/development/libraries/libxls/default.nix
++++ b/pkgs/development/libraries/libxls/default.nix
 @@ -27,7 +27,8 @@ stdenv.mkDerivation rec {
-     description = "Open source log management solution";
-     homepage    = "https://www.graylog.org/";
-     license     = licenses.gpl3;
--    platforms   = platforms.unix;
-     maintainers = [ maintainers.fadenb ];
-+    mainProgram = "graylogctl";
-+    platforms   = platforms.unix;
+     description = "Extract Cell Data From Excel xls files";
+     homepage = "https://github.com/libxls/libxls";
+     license = licenses.bsd2;
+-    platforms = platforms.unix;
+     maintainers = with maintainers; [ abbradar ];
++    mainProgram = "xls2csv";
++    platforms = platforms.unix;
    };
  }
-diff --git a/pkgs/tools/misc/mysql2pgsql/default.nix b/pkgs/tools/misc/mysql2pgsql/default.nix
-index 680e37387683..d3e24c559849 100644
---- a/pkgs/tools/misc/mysql2pgsql/default.nix
-+++ b/pkgs/tools/misc/mysql2pgsql/default.nix
-@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
-     description = "Convert MySQL dump files to PostgreSQL-loadable files";
-     homepage = "https://pgfoundry.org/projects/mysql2pgsql/";
-     license = lib.licenses.bsdOriginal;
-+    mainProgram = "mysql2psql";
-     platforms = lib.platforms.unix;
-   };
- }
-diff --git a/pkgs/tools/misc/opentelemetry-collector/contrib.nix b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-index 384c448e1d93..e158f1c3f44a 100644
---- a/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-@@ -31,8 +31,6 @@ buildGoModule rec {
+diff --git a/pkgs/development/libraries/libykneomgr/default.nix b/pkgs/development/libraries/libykneomgr/default.nix
+index 7f314410667f..d0fc1cfd9fbd 100644
+--- a/pkgs/development/libraries/libykneomgr/default.nix
++++ b/pkgs/development/libraries/libykneomgr/default.nix
+@@ -17,9 +17,10 @@ stdenv.mkDerivation rec {
    ];
  
    meta = with lib; {
--    homepage = "https://github.com/open-telemetry/opentelemetry-collector-contrib";
--    changelog = "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v${version}/CHANGELOG.md";
-     description = "OpenTelemetry Collector superset with additional community collectors";
-     longDescription = ''
-       The OpenTelemetry Collector offers a vendor-agnostic implementation on how
-@@ -44,7 +42,10 @@ buildGoModule rec {
-       components that are only useful to a relatively small number of users and
-       is multiple times larger as a result.
-     '';
-+    homepage = "https://github.com/open-telemetry/opentelemetry-collector-contrib";
-+    changelog = "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v${version}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ uri-canva jk ];
-+    mainProgram = "otelcontribcol";
-   };
- }
-diff --git a/pkgs/tools/misc/wakatime/default.nix b/pkgs/tools/misc/wakatime/default.nix
-index de746f39b477..26a80c6a6591 100644
---- a/pkgs/tools/misc/wakatime/default.nix
-+++ b/pkgs/tools/misc/wakatime/default.nix
-@@ -23,5 +23,6 @@ buildGoModule rec {
-       to install the wakatime CLI interface manually.
-     '';
+-    homepage = "https://developers.yubico.com/libykneomgr";
+     description = "A C library to interact with the CCID-part of the Yubikey NEO";
++    homepage = "https://developers.yubico.com/libykneomgr";
      license = licenses.bsd3;
-+    mainProgram = "wakatime-cli";
-   };
- }
-diff --git a/pkgs/tools/misc/zsh-autoenv/default.nix b/pkgs/tools/misc/zsh-autoenv/default.nix
-index 51cfda5e0aa1..d16410c31538 100644
---- a/pkgs/tools/misc/zsh-autoenv/default.nix
-+++ b/pkgs/tools/misc/zsh-autoenv/default.nix
-@@ -35,6 +35,7 @@ stdenv.mkDerivation {
-       variables (overwriting and restoring).
-     '';
-     homepage = "https://github.com/Tarrasch/zsh-autoenv";
-+    mainProgram = "zsh-autoenv-share";
-     platforms = lib.platforms.all;
-   };
- }
-diff --git a/pkgs/tools/networking/obfs4/default.nix b/pkgs/tools/networking/obfs4/default.nix
-index 64e601c375c6..d279f0617375 100644
---- a/pkgs/tools/networking/obfs4/default.nix
-+++ b/pkgs/tools/networking/obfs4/default.nix
-@@ -16,5 +16,6 @@ buildGoModule rec {
-     description = "A pluggable transport proxy";
-     homepage = "https://www.torproject.org/projects/obfsproxy";
-     maintainers = with maintainers; [ thoughtpolice ];
-+    mainProgram = "obfs4proxy";
-   };
- }
-diff --git a/pkgs/tools/networking/ooniprobe-cli/default.nix b/pkgs/tools/networking/ooniprobe-cli/default.nix
-index b6feafb4a003..01c5b6376765 100644
---- a/pkgs/tools/networking/ooniprobe-cli/default.nix
-+++ b/pkgs/tools/networking/ooniprobe-cli/default.nix
-@@ -23,5 +23,6 @@ buildGoModule rec {
-     homepage = "https://ooni.org/install/cli";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ dotlambda ];
-+    mainProgram = "ooniprobe";
-   };
- }
-diff --git a/pkgs/tools/networking/samplicator/default.nix b/pkgs/tools/networking/samplicator/default.nix
-index 44546465d9ee..158cac0a734b 100644
---- a/pkgs/tools/networking/samplicator/default.nix
-+++ b/pkgs/tools/networking/samplicator/default.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
-     description = "Send copies of (UDP) datagrams to multiple receivers";
-     homepage = "https://github.com/sleinen/samplicator/";
-     license = lib.licenses.gpl2Plus;
-+    mainProgram = "samplicate";
-     platforms = lib.platforms.unix;
-   };
- }
-diff --git a/pkgs/tools/networking/slack-cli/default.nix b/pkgs/tools/networking/slack-cli/default.nix
-index 25e426dc43e3..ed6a817058cd 100644
---- a/pkgs/tools/networking/slack-cli/default.nix
-+++ b/pkgs/tools/networking/slack-cli/default.nix
-@@ -44,6 +44,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.qyliss ];
-+    mainProgram = "slack";
-     platforms = lib.platforms.unix;
-   };
- }
-diff --git a/pkgs/tools/networking/tinc/default.nix b/pkgs/tools/networking/tinc/default.nix
-index 2387c903a9b0..2ca679b16c85 100644
---- a/pkgs/tools/networking/tinc/default.nix
-+++ b/pkgs/tools/networking/tinc/default.nix
-@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage="http://www.tinc-vpn.org/";
-     license = lib.licenses.gpl2Plus;
-+    mainProgram = "tincd";
-     platforms = lib.platforms.unix;
-   };
- }
-diff --git a/pkgs/tools/nix/nixos-generators/default.nix b/pkgs/tools/nix/nixos-generators/default.nix
-index e20f36b1ef99..a33833a230d5 100644
---- a/pkgs/tools/nix/nixos-generators/default.nix
-+++ b/pkgs/tools/nix/nixos-generators/default.nix
-@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
-     homepage    = "https://github.com/nix-community/nixos-generators";
-     license     = licenses.mit;
-     maintainers = with maintainers; [ lassulus ];
-+    mainProgram = "nixos-generate";
-     platforms   = platforms.unix;
-   };
- }
-diff --git a/pkgs/tools/security/bash-supergenpass/default.nix b/pkgs/tools/security/bash-supergenpass/default.nix
-index ba80734e5cf8..ae831bf86753 100644
---- a/pkgs/tools/security/bash-supergenpass/default.nix
-+++ b/pkgs/tools/security/bash-supergenpass/default.nix
-@@ -40,9 +40,10 @@ stdenv.mkDerivation {
- 
-       supergenpass will ask for your master password interactively, and it will not be displayed on your terminal.
-     '';
-+    homepage = "https://github.com/lanzz/bash-supergenpass";
-     license = licenses.mit;
--    platforms = platforms.all;
-     maintainers = with maintainers; [ fgaz ];
--    homepage = "https://github.com/lanzz/bash-supergenpass";
-+    mainProgram = "supergenpass";
-+    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
-index 4803430018ed..50477cf92f0d 100644
---- a/pkgs/tools/security/sequoia/default.nix
-+++ b/pkgs/tools/security/sequoia/default.nix
-@@ -95,5 +95,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://sequoia-pgp.org/";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ minijackson doronbehar ];
-+    mainProgram = "sq";
-   };
- }
-diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
-index 048d06f20043..d1a26f257249 100644
---- a/pkgs/tools/security/vault/vault-bin.nix
-+++ b/pkgs/tools/security/vault/vault-bin.nix
-@@ -52,10 +52,11 @@ stdenv.mkDerivation rec {
-   passthru.updateScript = ./update-bin.sh;
- 
-   meta = with lib; {
--    homepage = "https://www.vaultproject.io";
-     description = "A tool for managing secrets, this binary includes the UI";
--    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "aarch64-darwin" "aarch64-linux" ];
-+    homepage = "https://www.vaultproject.io";
-     license = licenses.mpl20;
-     maintainers = with maintainers; teams.serokell.members ++ [ offline psyanticy Chili-Man techknowlogick ];
-+    mainProgram = "vault";
-+    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "aarch64-darwin" "aarch64-linux" ];
-   };
- }
-diff --git a/pkgs/tools/system/nkeys/default.nix b/pkgs/tools/system/nkeys/default.nix
-index 05d2d853b248..4693763a89c6 100644
---- a/pkgs/tools/system/nkeys/default.nix
-+++ b/pkgs/tools/system/nkeys/default.nix
-@@ -21,5 +21,6 @@ buildGoModule rec {
-     homepage = "https://github.com/nats-io/nkeys";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "nk";
-   };
- }
-diff --git a/pkgs/tools/system/taskspooler/default.nix b/pkgs/tools/system/taskspooler/default.nix
-index 9899a9fb3f64..269259547781 100644
---- a/pkgs/tools/system/taskspooler/default.nix
-+++ b/pkgs/tools/system/taskspooler/default.nix
-@@ -23,9 +23,10 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Simple single node task scheduler";
--    license = licenses.gpl2Plus;
-     homepage = "https://vicerveza.homeunix.net/~viric/wsgi-bin/hgweb.wsgi/ts";
--    platforms = platforms.unix;
-+    license = licenses.gpl2Plus;
-     maintainers = [ maintainers.sheepforce ];
-+    mainProgram = "ts";
-+    platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/tools/text/discount/default.nix b/pkgs/tools/text/discount/default.nix
-index dd03bcfa6a35..44d50c0c9634 100644
---- a/pkgs/tools/text/discount/default.nix
-+++ b/pkgs/tools/text/discount/default.nix
-@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.pell.portland.or.us/~orc/Code/discount/";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ shell ];
-+    mainProgram = "markdown";
++    mainProgram = "ykneomgr";
      platforms = platforms.unix;
    };
  }
-diff --git a/pkgs/tools/text/replace/default.nix b/pkgs/tools/text/replace/default.nix
-index 058c2ba3daa5..62b83636b37c 100644
---- a/pkgs/tools/text/replace/default.nix
-+++ b/pkgs/tools/text/replace/default.nix
-@@ -27,8 +27,9 @@ stdenv.mkDerivation rec {
-   patches = [./malloc.patch];
+diff --git a/pkgs/development/libraries/matio/default.nix b/pkgs/development/libraries/matio/default.nix
+index 7a227e57560d..1805de0264ce 100644
+--- a/pkgs/development/libraries/matio/default.nix
++++ b/pkgs/development/libraries/matio/default.nix
+@@ -9,9 +9,10 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A C library for reading and writing Matlab MAT files";
++    homepage = "http://matio.sourceforge.net/";
+     license = licenses.bsd2;
+-    platforms = platforms.all;
+     maintainers = [ maintainers.vbgl ];
+-    homepage = "http://matio.sourceforge.net/";
++    mainProgram = "matdump";
++    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/md4c/default.nix b/pkgs/development/libraries/md4c/default.nix
+index 2ad77b2d2fd8..6504d99af3e9 100644
+--- a/pkgs/development/libraries/md4c/default.nix
++++ b/pkgs/development/libraries/md4c/default.nix
+@@ -29,7 +29,6 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/mity/md4c";
+     description = "Markdown parser made in C";
+     longDescription = ''
+       MD4C is Markdown parser implementation in C, with the following features:
+@@ -58,8 +57,10 @@ stdenv.mkDerivation rec {
+         "Unicode"). See more details below.
+       - Permissive license: MD4C is available under the MIT license.
+     '';
++    homepage = "https://github.com/mity/md4c";
+     license = licenses.mit;
+     maintainers = with maintainers; [ AndersonTorres ];
++    mainProgram = "md2html";
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/mongoc/default.nix b/pkgs/development/libraries/mongoc/default.nix
+index e9779cf0a054..8b5753b3aca9 100644
+--- a/pkgs/development/libraries/mongoc/default.nix
++++ b/pkgs/development/libraries/mongoc/default.nix
+@@ -19,8 +19,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "The official C client library for MongoDB";
+-    homepage = "https://github.com/mongodb/mongo-c-driver";
++    homepage = "http://mongoc.org";
+     license = licenses.asl20;
++    mainProgram = "mongoc-stat";
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/nanomsg/default.nix b/pkgs/development/libraries/nanomsg/default.nix
+index 49a93abd7fb0..2bc86edef70a 100644
+--- a/pkgs/development/libraries/nanomsg/default.nix
++++ b/pkgs/development/libraries/nanomsg/default.nix
+@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+     description= "Socket library that provides several common communication patterns";
+     homepage = "https://nanomsg.org/";
+     license = licenses.mit;
++    mainProgram = "nanocat";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/ndpi/default.nix b/pkgs/development/libraries/ndpi/default.nix
+index 2e8a997299f1..b798320c6913 100644
+--- a/pkgs/development/libraries/ndpi/default.nix
++++ b/pkgs/development/libraries/ndpi/default.nix
+@@ -36,6 +36,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.ntop.org/products/deep-packet-inspection/ndpi/";
+     license = with licenses; [ lgpl3Plus bsd3 ];
+     maintainers = with maintainers; [ takikawa ];
++    mainProgram = "ndpiReader";
+     platforms = with platforms; unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/pe-parse/default.nix b/pkgs/development/libraries/pe-parse/default.nix
+index 445188bd0d9b..76ee7febfe7d 100644
+--- a/pkgs/development/libraries/pe-parse/default.nix
++++ b/pkgs/development/libraries/pe-parse/default.nix
+@@ -22,7 +22,8 @@ stdenv.mkDerivation rec {
+     description = "A principled, lightweight parser for Windows portable executable files";
+     homepage = "https://github.com/trailofbits/pe-parse";
+     license = licenses.mit;
+-    platforms = platforms.unix;
+     maintainers = with maintainers; [ arturcygan ];
++    mainProgram = "dump-pe";
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/precice/default.nix b/pkgs/development/libraries/precice/default.nix
+index ba35a55d9207..e700a5f9f11b 100644
+--- a/pkgs/development/libraries/precice/default.nix
++++ b/pkgs/development/libraries/precice/default.nix
+@@ -25,10 +25,11 @@ stdenv.mkDerivation rec {
  
    meta = {
--    homepage = "https://replace.richardlloyd.org.uk/";
-     description = "A tool to replace verbatim strings";
-+    homepage = "https://replace.richardlloyd.org.uk/";
-+    mainProgram = "replace-literal";
+     description = "preCICE stands for Precise Code Interaction Coupling Environment";
+-    license = with lib.licenses; [ gpl3 ];
+     homepage = "https://precice.org/";
+-    platforms = lib.platforms.unix;
++    license = with lib.licenses; [ gpl3 ];
+     maintainers = with lib.maintainers; [ Scriptkiddi ];
++    mainProgram = "binprecice";
++    platforms = lib.platforms.unix;
+   };
+ }
+ 
+diff --git a/pkgs/development/libraries/proj-datumgrid/default.nix b/pkgs/development/libraries/proj-datumgrid/default.nix
+index 8251a17a83c6..2593c04fa158 100644
+--- a/pkgs/development/libraries/proj-datumgrid/default.nix
++++ b/pkgs/development/libraries/proj-datumgrid/default.nix
+@@ -26,7 +26,8 @@ stdenv.mkDerivation rec {
+     description = "Repository for proj datum grids";
+     homepage = "https://proj4.org";
+     license = licenses.mit;
+-    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ ];
++    mainProgram = "nad2bin";
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
+diff --git a/pkgs/development/libraries/protobuf/generic-v3.nix b/pkgs/development/libraries/protobuf/generic-v3.nix
+index 6867940d1f23..130f681d8496 100644
+--- a/pkgs/development/libraries/protobuf/generic-v3.nix
++++ b/pkgs/development/libraries/protobuf/generic-v3.nix
+@@ -48,9 +48,10 @@ mkProtobufDerivation = buildProtobuf: stdenv: stdenv.mkDerivation {
+         yet extensible format. Google uses Protocol Buffers for almost all of
+         its internal RPC protocols and file formats.
+       '';
++    homepage = "https://developers.google.com/protocol-buffers/";
+     license = lib.licenses.bsd3;
++    mainProgram = "protoc";
+     platforms = lib.platforms.unix;
+-    homepage = "https://developers.google.com/protocol-buffers/";
+   };
+ 
+   passthru.version = version;
+diff --git a/pkgs/development/libraries/rnnoise/default.nix b/pkgs/development/libraries/rnnoise/default.nix
+index ad587f0f5839..af4fcf30153c 100644
+--- a/pkgs/development/libraries/rnnoise/default.nix
++++ b/pkgs/development/libraries/rnnoise/default.nix
+@@ -18,10 +18,11 @@ stdenv.mkDerivation (rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://people.xiph.org/~jm/demo/rnnoise/";
+     description = "Recurrent neural network for audio noise reduction";
++    homepage = "https://people.xiph.org/~jm/demo/rnnoise/";
+     license = licenses.bsd3;
+     maintainers = [ maintainers.nh2 ];
++    mainProgram = "rnnoise_demo";
+     platforms = platforms.all;
+   };
+ })
+diff --git a/pkgs/development/libraries/science/math/cliquer/default.nix b/pkgs/development/libraries/science/math/cliquer/default.nix
+index 0d8bafffb44f..fd89ede1efb9 100644
+--- a/pkgs/development/libraries/science/math/cliquer/default.nix
++++ b/pkgs/development/libraries/science/math/cliquer/default.nix
+@@ -22,8 +22,6 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://users.aalto.fi/~pat/cliquer.html";
+-    downloadPage = src.meta.homepage; # autocliquer
+     description = "Routines for clique searching";
+     longDescription = ''
+       Cliquer is a set of C routines for finding cliques in an arbitrary weighted graph.
+@@ -31,8 +29,11 @@ stdenv.mkDerivation rec {
+       It is designed with the aim of being efficient while still being flexible and
+       easy to use.
+     '';
++    homepage = "https://users.aalto.fi/~pat/cliquer.html";
++    downloadPage = src.meta.homepage; # autocliquer
+     license = licenses.gpl2Plus;
+     maintainers = teams.sage.members;
++    mainProgram = "cl";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/science/math/flintqs/default.nix b/pkgs/development/libraries/science/math/flintqs/default.nix
+index c956eae4f710..c5426ed67fc7 100644
+--- a/pkgs/development/libraries/science/math/flintqs/default.nix
++++ b/pkgs/development/libraries/science/math/flintqs/default.nix
+@@ -30,10 +30,11 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/sagemath/FlintQS";
+     description = "Highly optimized multi-polynomial quadratic sieve for integer factorization";
++    homepage = "https://github.com/sagemath/FlintQS";
+     license = with licenses; [ gpl2 ];
+     maintainers = teams.sage.members;
++    mainProgram = "QuadraticSieve";
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/serd/default.nix b/pkgs/development/libraries/serd/default.nix
+index 82237ef14341..1a1f3475c353 100644
+--- a/pkgs/development/libraries/serd/default.nix
++++ b/pkgs/development/libraries/serd/default.nix
+@@ -14,10 +14,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config python3 wafHook ];
+ 
+   meta = with lib; {
+-    homepage = "http://drobilla.net/software/serd";
+     description = "A lightweight C library for RDF syntax which supports reading and writing Turtle and NTriples";
++    homepage = "http://drobilla.net/software/serd";
+     license = licenses.mit;
+     maintainers = [ maintainers.goibhniu ];
++    mainProgram = "serdi";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
+index ea1bb4936834..9255889c6943 100644
+--- a/pkgs/development/libraries/silgraphite/graphite2.nix
++++ b/pkgs/development/libraries/silgraphite/graphite2.nix
+@@ -44,8 +44,10 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "An advanced font engine";
++    homepage = "https://graphite.sil.org/";
++    license = licenses.lgpl21;
+     maintainers = [ maintainers.raskin ];
++    mainProgram = "gr2fonttest";
+     platforms = platforms.unix;
+-    license = licenses.lgpl21;
+   };
+ }
+diff --git a/pkgs/development/libraries/slang/default.nix b/pkgs/development/libraries/slang/default.nix
+index fe32076858a9..53d69a7e549d 100644
+--- a/pkgs/development/libraries/slang/default.nix
++++ b/pkgs/development/libraries/slang/default.nix
+@@ -84,6 +84,7 @@ stdenv.mkDerivation rec {
+     homepage = "http://www.jedsoft.org/slang/";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
++    mainProgram = "slsh";
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/soundtouch/default.nix b/pkgs/development/libraries/soundtouch/default.nix
+index b29095f7e199..b03a7cc07228 100644
+--- a/pkgs/development/libraries/soundtouch/default.nix
++++ b/pkgs/development/libraries/soundtouch/default.nix
+@@ -21,7 +21,8 @@ stdenv.mkDerivation rec {
+     description = "A program and library for changing the tempo, pitch and playback rate of audio";
+     homepage = "https://www.surina.net/soundtouch/";
+     license = licenses.lgpl21Plus;
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ orivej ];
++    mainProgram = "soundstretch";
++    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
+index ebb887ffa017..73ce1c35f505 100644
+--- a/pkgs/development/libraries/sqlite/tools.nix
++++ b/pkgs/development/libraries/sqlite/tools.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   archiveVersion = import ./archive-version.nix lib;
+-  mkTool = { pname, makeTarget, description, homepage }: stdenv.mkDerivation rec {
++  mkTool = { pname, makeTarget, description, homepage, mainProgram }: stdenv.mkDerivation rec {
+     inherit pname;
+     version = "3.38.2";
+ 
+@@ -20,7 +20,7 @@ let
+     installPhase = "install -Dt $out/bin ${makeTarget}";
+ 
+     meta = with lib; {
+-      inherit description homepage;
++      inherit description homepage mainProgram;
+       downloadPage = "http://sqlite.org/download.html";
+       license = licenses.publicDomain;
+       maintainers = with maintainers; [ johnazoidberg ];
+@@ -34,11 +34,13 @@ in
+     makeTarget = "sqldiff";
+     description = "A tool that displays the differences between SQLite databases";
+     homepage = "https://www.sqlite.org/sqldiff.html";
++    mainProgram = "sqldiff";
+   };
+   sqlite-analyzer = mkTool {
+     pname = "sqlite-analyzer";
+     makeTarget = "sqlite3_analyzer";
+     description = "A tool that shows statistics about SQLite databases";
+     homepage = "https://www.sqlite.org/sqlanalyze.html";
++    mainProgram = "sqlite3_analyzer";
+   };
+ }
+diff --git a/pkgs/development/libraries/stxxl/default.nix b/pkgs/development/libraries/stxxl/default.nix
+index 391424ee2c93..499532092f02 100644
+--- a/pkgs/development/libraries/stxxl/default.nix
++++ b/pkgs/development/libraries/stxxl/default.nix
+@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/stxxl/stxxl";
+     license = licenses.boost;
+     maintainers = with maintainers; [ ];
++    mainProgram = "stxxl_tool";
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/tecla/default.nix b/pkgs/development/libraries/tecla/default.nix
+index 11918d76da6c..7163f24815c5 100644
+--- a/pkgs/development/libraries/tecla/default.nix
++++ b/pkgs/development/libraries/tecla/default.nix
+@@ -15,10 +15,10 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
+-    homepage = "https://www.astro.caltech.edu/~mcs/tecla/";
+     description = "Command-line editing library";
++    homepage = "https://www.astro.caltech.edu/~mcs/tecla/";
+     license = "as-is";
+-
++    mainProgram = "enhance";
      platforms = lib.platforms.unix;
    };
+ }
+diff --git a/pkgs/development/libraries/tre/default.nix b/pkgs/development/libraries/tre/default.nix
+index 9ac026ee94b8..8cd0faf48673 100644
+--- a/pkgs/development/libraries/tre/default.nix
++++ b/pkgs/development/libraries/tre/default.nix
+@@ -18,7 +18,8 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Lightweight and robust POSIX compliant regexp matching library";
+     homepage = "https://laurikari.net/tre/";
+-    platforms = lib.platforms.unix;
+     license = lib.licenses.bsd2;
++    mainProgram = "agrep";
++    platforms = lib.platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/uriparser/default.nix b/pkgs/development/libraries/uriparser/default.nix
+index 28eea0525176..c39fdb03e896 100644
+--- a/pkgs/development/libraries/uriparser/default.nix
++++ b/pkgs/development/libraries/uriparser/default.nix
+@@ -20,14 +20,15 @@ stdenv.mkDerivation rec {
+   doCheck = stdenv.buildPlatform == stdenv.hostPlatform;
+ 
+   meta = with lib; {
+-    homepage = "https://uriparser.github.io/";
+     description = "Strictly RFC 3986 compliant URI parsing library";
+     longDescription = ''
+       uriparser is a strictly RFC 3986 compliant URI parsing and handling library written in C.
+       API documentation is available on uriparser website.
+     '';
++    homepage = "https://uriparser.github.io/";
+     license = licenses.bsd3;
+-    platforms = platforms.unix;
+     maintainers = with maintainers; [ bosu ];
++    mainProgram = "uriparse";
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/libraries/xmlsec/default.nix b/pkgs/development/libraries/xmlsec/default.nix
+index 5f2557514804..187e6900aa07 100644
+--- a/pkgs/development/libraries/xmlsec/default.nix
++++ b/pkgs/development/libraries/xmlsec/default.nix
+@@ -68,10 +68,11 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
++    description = "XML Security Library in C based on libxml2";
+     homepage = "http://www.aleksey.com/xmlsec";
+     downloadPage = "https://www.aleksey.com/xmlsec/download.html";
+-    description = "XML Security Library in C based on libxml2";
+     license = lib.licenses.mit;
++    mainProgram = "xmlsec1";
+     platforms = with lib.platforms; linux ++ darwin;
+   };
+ }
+diff --git a/pkgs/development/libraries/zlog/default.nix b/pkgs/development/libraries/zlog/default.nix
+index b115cf7b675b..99163ae5dc6c 100644
+--- a/pkgs/development/libraries/zlog/default.nix
++++ b/pkgs/development/libraries/zlog/default.nix
+@@ -17,8 +17,9 @@ stdenv.mkDerivation rec {
+     description= "Reliable, high-performance, thread safe, flexible, clear-model, pure C logging library";
+     homepage = "https://hardysimpson.github.io/zlog/";
+     license = licenses.lgpl21;
+-    platforms = platforms.unix;
+     maintainers = [ maintainers.matthiasbeyer ];
++    mainProgram = "zlog-chk-conf";
++    platforms = platforms.unix;
+   };
+ 
  }
