@@ -1,46 +1,85 @@
-From: "dpausp" <dpausp@users.noreply.github.com>
+From: "Tobias dpausp" <dpausp@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] myst-docutils: init at 0.17.2
-Date: Thu, 05 May 2022 20:38:34 +0000
-Message-ID: <171710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] myst-docutils: init at 0.17.2
+Date: Thu, 05 May 2022 20:38:35 +0000
+Message-ID: <171710.patch.62d9de5ae562@nixpkgs.nixlore.dev>
+In-Reply-To: <171710@nixpkgs.nixlore.dev>
+References: <171710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171710/commits/62d9de5ae5626e2590fe4e6a4fab845dc12d526a
 X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add python package myst-docutils which is works on Python 3.8-3.10. MyST is a rich and extensible flavor of Markdown meant for technical documentation and publishing.
-
-myst-docutils is identical to myst-parser but without the Sphinx build dependency. The package provides standalone executables to generate various output formats using docutils and can be used as parser for Sphinx.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-    - Python import check
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Also tested with Sphinx and checked if HTML output maches the expectations.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171710
-base-commit: 0f234e382c6f3dedf686910c6424ea20ef4234d7
+ .../python-modules/myst-docutils/default.nix  | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/myst-docutils/default.nix
+
+diff --git a/pkgs/development/python-modules/myst-docutils/default.nix b/pkgs/development/python-modules/myst-docutils/default.nix
+new file mode 100644
+index 000000000000..5897573c8007
+--- /dev/null
++++ b/pkgs/development/python-modules/myst-docutils/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, docutils
++, fetchPypi
++, flit-core
++, jinja2
++, markdown-it-py
++, mdit-py-plugins
++, pythonOlder
++, pyyaml
++, typing-extensions
++}:
++
++buildPythonPackage rec {
++  pname = "myst-docutils";
++  version = "0.17.2";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-Of3AVM0OsspcmvRAEXbfu2+V3ju6yqb2sFBexkbmNIU=";
++  };
++
++  nativeBuildInputs = [
++    flit-core
++  ];
++
++  propagatedBuildInputs = [
++    docutils
++    jinja2
++    markdown-it-py
++    mdit-py-plugins
++    pyyaml
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [ "myst_parser" ];
++
++  meta = with lib; {
++    description = "An extended commonmark compliant parser, with bridges to docutils/sphinx.";
++    homepage = "https://github.com/executablebooks/MyST-Parser";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dpausp ];
++    broken = pythonOlder "3.8"; # dependency networkx requires 3.8
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 16c87e27223f..763829902876 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5479,6 +5479,8 @@ in {
+ 
+   mysql-connector = callPackage ../development/python-modules/mysql-connector { };
+ 
++  myst-docutils = callPackage ../development/python-modules/myst-docutils { };
++
+   nad-receiver = callPackage ../development/python-modules/nad-receiver { };
+ 
+   nagiosplugin = callPackage ../development/python-modules/nagiosplugin { };
