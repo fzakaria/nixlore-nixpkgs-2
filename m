@@ -1,38 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goocanvas2: switch to python3
-Date: Thu, 05 May 2022 19:31:57 +0000
-Message-ID: <169638.c1118972519@nixpkgs.nixlore.dev>
-In-Reply-To: <169638@nixpkgs.nixlore.dev>
-References: <169638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bats: improve package; move installCheck to passthru
+Date: Thu, 05 May 2022 20:23:30 +0000
+Message-ID: <170019.rc866285282@nixpkgs.nixlore.dev>
+In-Reply-To: <170019.rc865619093@nixpkgs.nixlore.dev>
+References: <170019@nixpkgs.nixlore.dev> <170019.rc865619093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169638#issuecomment-1118972519
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170019#discussion_r866285282
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
+> @@ -31,32 +37,99 @@ resholve.mkDerivation rec {
+> [...]
+> +    name = "${bats.name}-tests";
+> +    installCheckInputs = [
+> +      ncurses
+> +      parallel # skips some tests if it can't detect
+> +      flock # skips some tests if it can't detect
+> +      ps
+> +    ] ++ lib.optionals stdenv.isDarwin [ lsof ];
+> +    inherit doInstallCheck;
 
-  1 package marked as broken and skipped:
-
-- ocrfeeder
-
-  16 packages built:
-
-- etherape
-- glom
-- gnome-inform7
-- goocanvas2
-- goocanvasmm2
-- gpredict
-- gscan2pdf
-- pdf-quench
-- perl532Packages.GooCanvas2
-- perl532Packages.GooCanvas2CairoTypes
-- perl534Packages.GooCanvas2
-- perl534Packages.GooCanvas2CairoTypes
-- python310Packages.goocalendar
-- python39Packages.goocalendar
-- shutter
-- tryton
+I mean like https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/sortedcontainers/default.nix#L27-L29
