@@ -1,13 +1,13 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qt6: init at 6.3.0
-Date: Thu, 05 May 2022 07:23:48 +0000
-Message-ID: <169296.rc865619005@nixpkgs.nixlore.dev>
+Date: Thu, 05 May 2022 08:20:34 +0000
+Message-ID: <169296.rc865661033@nixpkgs.nixlore.dev>
 In-Reply-To: <169296.rc865347570@nixpkgs.nixlore.dev>
 References: <169296@nixpkgs.nixlore.dev> <169296.rc865347570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#discussion_r865619005
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#discussion_r865661033
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            ++ lib.optional stdenv.isLinux self.qtwayland.dev;
 > +        } ../qt-5/hooks/wrap-qt-apps-hook.sh;
 
-just copy to `qt-6/hooks/wrap-qt-apps-hook.sh`?
-see also qt-5/README.md
-
-> ## Major Updates
-> 
-> Let `$major` be the new major version number, e.g. `5.10`.
-> 
-> 1. Copy the subdirectory from the previous major version to `$major`.
+But we have no intention to support multiple versions of qt6 as previously discussed, and have a bunch of duplicated files in nixpkgs is not the best thing I could imagine.
