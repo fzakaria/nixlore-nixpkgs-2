@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-aws-s3-exporter: 0.4.1 -> 0.5.0
-Date: Wed, 04 May 2022 23:55:03 +0000
-Message-ID: <171334.merged.1651708503@nixpkgs.nixlore.dev>
-In-Reply-To: <171334@nixpkgs.nixlore.dev>
-References: <171334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-modules/packages: Improve `checkFlags` handling
+Date: Thu, 05 May 2022 00:52:27 +0000
+Message-ID: <171177.merged.1651711947@nixpkgs.nixlore.dev>
+In-Reply-To: <171177@nixpkgs.nixlore.dev>
+References: <171177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171334
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171177
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9344233ab1cea59c3461c5cedde6a08abb89e6ea.
+Merged into staging as 361139c574ab2a37c46cd705fac90ada130ea139.
