@@ -1,15 +1,30 @@
-From: "f-f" <f-f@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spago: 0.20.8 -> 0.20.9
+Subject: Re: [PATCH 0/1] nano: 6.2 -> 6.3
 Date: Thu, 05 May 2022 09:42:30 +0000
-Message-ID: <171604.c1118363612@nixpkgs.nixlore.dev>
-In-Reply-To: <171604@nixpkgs.nixlore.dev>
-References: <171604@nixpkgs.nixlore.dev>
+Message-ID: <171639.c1118363607@nixpkgs.nixlore.dev>
+In-Reply-To: <171639@nixpkgs.nixlore.dev>
+References: <171639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171604#issuecomment-1118363612
-X-GitHub-Login: f-f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171639#issuecomment-1118363607
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout oh wow. I'd love to publish a statically compiled binary for Linux - is there a quick/simple way to do this on Spago's CI? (I guess a Nix build, which would probably require a whole lot of `cabal2nix`, and probably a proper cache, etc?)
+Result of `nixpkgs-review pr 171639` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- cabal2nix
+- crip
+- cvs
+- cvs-fast-export
+- cvs2svn
+- cvsps
+- cvsq
+- dep2nix
+- nano
+- nix-prefetch-cvs
+- nix-prefetch-scripts
+- nix-update-source
