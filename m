@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-msi: update propagatedBuildInputs
-Date: Thu, 05 May 2022 16:28:27 +0000
-Message-ID: <171343.merged.1651768107@nixpkgs.nixlore.dev>
-In-Reply-To: <171343@nixpkgs.nixlore.dev>
-References: <171343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaynotificationcenter: 0.3 -> 0.5
+Date: Thu, 05 May 2022 17:24:56 +0000
+Message-ID: <171143.c1118858015@nixpkgs.nixlore.dev>
+In-Reply-To: <171143@nixpkgs.nixlore.dev>
+References: <171143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171343
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171143#issuecomment-1118858015
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9af7f009d1dbe89a9df5421c0d28ffcd661b1beb.
+Result of `nixpkgs-review pr 171143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- swaynotificationcenter
