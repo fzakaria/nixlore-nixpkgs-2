@@ -1,21 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elasticsearch-curator: 5.8.1 -> 5.8.4
-Date: Thu, 05 May 2022 15:55:24 +0000
-Message-ID: <171612.c1118735619@nixpkgs.nixlore.dev>
-In-Reply-To: <171612@nixpkgs.nixlore.dev>
-References: <171612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sjcl: init at 0.2.1
+Date: Thu, 05 May 2022 15:57:21 +0000
+Message-ID: <171658.rc866069982@nixpkgs.nixlore.dev>
+In-Reply-To: <171658.patch.7f5d5228a9f4@nixpkgs.nixlore.dev>
+References: <171658@nixpkgs.nixlore.dev> <171658.patch.7f5d5228a9f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171612#issuecomment-1118735619
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171658#discussion_r866069982
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171612` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/sjcl/default.nix b/pkgs/development/python-modules/sjcl/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  format = "setuptools";
+> +
+> +  # PyPi release is missing tests
+> +  src = fetchFromGitHub {
+> +    owner = "berlincode";
+> +    repo = pname;
+> +    # commit from: 2018-08-16
 
-  3 packages built:
-
-- elasticsearch-curator
-- python310Packages.requests-aws4auth
-- python39Packages.requests-aws4auth
+Probably better to explain here that there are not tags on git.
