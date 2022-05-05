@@ -1,24 +1,15 @@
-From: "hello-smile6" <hello-smile6@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: newuidmap
-Date: Thu, 05 May 2022 23:12:06 +0000
-Message-ID: <171737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dpdk: 21.11 -> 22.03
+Date: Thu, 05 May 2022 23:12:40 +0000
+Message-ID: <171648.c1119129494@nixpkgs.nixlore.dev>
+In-Reply-To: <171648@nixpkgs.nixlore.dev>
+References: <171648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171737
-X-GitHub-Login: hello-smile6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171648#issuecomment-1119129494
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A program which happens to be a dependency of Docker in rootless mode.
-
-**Metadata**
-
-* homepage URL: unknown
-* source URL: unknown
-* license: unknown
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/171737
+No nixos tests for this :cry:
