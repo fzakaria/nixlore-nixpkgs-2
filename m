@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: 100.0-1 -> 100.0-2
-Date: Thu, 05 May 2022 14:47:22 +0000
-Message-ID: <171664.merged.1651762042@nixpkgs.nixlore.dev>
-In-Reply-To: <171664@nixpkgs.nixlore.dev>
-References: <171664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyrainbird: init at 0.4.3
+Date: Thu, 05 May 2022 14:51:29 +0000
+Message-ID: <171669.c1118651203@nixpkgs.nixlore.dev>
+In-Reply-To: <171669@nixpkgs.nixlore.dev>
+References: <171669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171664
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171669#issuecomment-1118651203
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 947149b8bbf4674d2a87a82ba8b52a2b0996ab4a.
+Result of `nixpkgs-review pr 171669` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.pyrainbird
+- python39Packages.pyrainbird
