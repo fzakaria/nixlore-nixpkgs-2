@@ -1,27 +1,21 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] intel-compute-runtime: 21.42.21270 -> 22.17.23034
-Date: Thu, 05 May 2022 21:11:41 +0000
-Message-ID: <171656.rc866317744@nixpkgs.nixlore.dev>
-In-Reply-To: <171656.patch.4b227488a13f@nixpkgs.nixlore.dev>
-References: <171656@nixpkgs.nixlore.dev> <171656.patch.4b227488a13f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nettigo-air-monitor: 1.2.2 -> 1.2.3
+Date: Thu, 05 May 2022 21:16:14 +0000
+Message-ID: <171714.c1119053119@nixpkgs.nixlore.dev>
+In-Reply-To: <171714@nixpkgs.nixlore.dev>
+References: <171714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171656#discussion_r866317744
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171714#issuecomment-1119053119
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
-> @@ -52,6 +54,21 @@ stdenv.mkDerivation rec {
-> [...]
-> +                      '${spirv-tools}' \
-> +            --replace 'SPIRV-Headers_INCLUDE_DIR "/usr/include"' \
-> +                      'SPIRV-Headers_INCLUDE_DIR "${spirv-headers}/include"' \
-> +            --replace 'set_target_properties(SPIRV-Tools' \
-> +                      'set_target_properties(SPIRV-Tools-shared' \
-> +            --replace 'IGC_BUILD__PROJ__SPIRV-Tools SPIRV-Tools' \
-> +                      'IGC_BUILD__PROJ__SPIRV-Tools SPIRV-Tools-shared'
-> +          substituteInPlace ./IGC/AdaptorOCL/igc-opencl.pc.in \
+Result of `nixpkgs-review pr 171714` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Nitpick: Indentation is different from above.
+  3 packages built:
+
+- home-assistant-component-tests.nam
+- python310Packages.nettigo-air-monitor
+- python39Packages.nettigo-air-monitor
