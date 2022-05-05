@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.peaqevcore: 0.0.21 -> 0.0.22
-Date: Thu, 05 May 2022 03:40:41 +0000
-Message-ID: <171607.patch.cda4885ff84f@nixpkgs.nixlore.dev>
-In-Reply-To: <171607@nixpkgs.nixlore.dev>
-References: <171607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grpc: 1.45.2 -> 1.46.0
+Date: Thu, 05 May 2022 03:47:36 +0000
+Message-ID: <171605.closed.1651722456@nixpkgs.nixlore.dev>
+In-Reply-To: <171605@nixpkgs.nixlore.dev>
+References: <171605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171607/commits/cda4885ff84f8ae8dbd0b1dd453ce33d159701a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171605
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/peaqevcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/peaqevcore/default.nix b/pkgs/development/python-modules/peaqevcore/default.nix
-index e98122d2f399..c24886d7101c 100644
---- a/pkgs/development/python-modules/peaqevcore/default.nix
-+++ b/pkgs/development/python-modules/peaqevcore/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "peaqevcore";
--  version = "0.0.21";
-+  version = "0.0.22";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NTwLo/RtwSf3a43dAv8EK1NWuCsVjL+8+KozjvaPUm4=";
-+    hash = "sha256-ye8evqkOy08wHYohVOpXB2pfPN/vsK9GnPnL/nbVZU0=";
-   };
- 
-   postPatch = ''
+Closed without merging.
