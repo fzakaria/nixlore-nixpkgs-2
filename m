@@ -1,15 +1,25 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spyder broken on 21.11
-Date: Thu, 05 May 2022 15:31:10 +0000
-Message-ID: <171613.c1118702702@nixpkgs.nixlore.dev>
-In-Reply-To: <171613@nixpkgs.nixlore.dev>
-References: <171613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.impacket: 0.9.24 -> 0.10.0
+Date: Thu, 05 May 2022 15:31:31 +0000
+Message-ID: <171644.c1118703130@nixpkgs.nixlore.dev>
+In-Reply-To: <171644@nixpkgs.nixlore.dev>
+References: <171644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171613#issuecomment-1118702702
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171644#issuecomment-1118703130
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pinging maintainer @gebner
+Result of `nixpkgs-review pr 171644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- certipy
+- enum4linux-ng
+- kerbrute
+- python310Packages.impacket
+- python310Packages.lsassy
+- python39Packages.impacket
+- python39Packages.lsassy
