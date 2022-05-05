@@ -1,44 +1,51 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spago: 0.20.8 -> 0.20.9
-Date: Thu, 05 May 2022 03:19:14 +0000
-Message-ID: <171604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spago: 0.20.8 -> 0.20.9
+Date: Thu, 05 May 2022 03:19:15 +0000
+Message-ID: <171604.patch.b8cc5a1131c7@nixpkgs.nixlore.dev>
+In-Reply-To: <171604@nixpkgs.nixlore.dev>
+References: <171604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171604/commits/b8cc5a1131c79781a91d3c1c194c2284087596ee
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update `spago` from 0.20.8 to 0.20.9:
-<https://github.com/purescript/spago/blob/d16d4914200783fbd820ba89dbdf67270454faf5/CHANGELOG.md#0209---2022-05-03>
-
-cc @f-f
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171604
-base-commit: e319538a91d946eb38bb6044cf2acf987f5253df
+ pkgs/development/tools/purescript/spago/spago.nix | 6 +++---
+ pkgs/development/tools/purescript/spago/update.sh | 5 ++++-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/purescript/spago/spago.nix b/pkgs/development/tools/purescript/spago/spago.nix
+index b5cc43a67247..e3636e16f58c 100644
+--- a/pkgs/development/tools/purescript/spago/spago.nix
++++ b/pkgs/development/tools/purescript/spago/spago.nix
+@@ -14,11 +14,11 @@
+ }:
+ mkDerivation {
+   pname = "spago";
+-  version = "0.20.8";
++  version = "0.20.9";
+   src = fetchgit {
+     url = "https://github.com/purescript/spago.git";
+-    sha256 = "0lakss2pg5kwbxqsmvzgkcc70l6j40cj9rarhkpcf0kxw98bb5x0";
+-    rev = "744bdbbefc538750d4c36888ee53dc5d336314c4";
++    sha256 = "00vdqg7vaw3d9zwh47886lw9fhhlwjagzhaj3aqz4xm92pjavhih";
++    rev = "d16d4914200783fbd820ba89dbdf67270454faf5";
+     fetchSubmodules = true;
+   };
+   isLibrary = true;
+diff --git a/pkgs/development/tools/purescript/spago/update.sh b/pkgs/development/tools/purescript/spago/update.sh
+index 12595885df3c..b97b0fe94a9c 100755
+--- a/pkgs/development/tools/purescript/spago/update.sh
++++ b/pkgs/development/tools/purescript/spago/update.sh
+@@ -33,4 +33,7 @@ cabal2nix --revision "$new_version" "https://github.com/purescript/spago.git" >>
+ # TODO: This should ideally also automatically update the docsSearchVersion
+ # from pkgs/development/haskell/configuration-nix.nix.
+ 
+-echo "Finished."
++echo
++echo "Finished.  Make sure you run the following commands to confirm Spago builds correctly:"
++echo ' - `nix build -L -f ./. spago`'
++echo ' - `sudo nix build -L -f ./. spago.passthru.tests --option sandbox relaxed`'
