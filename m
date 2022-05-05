@@ -1,40 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: support notify_events component
-Date: Thu, 05 May 2022 23:29:56 +0000
-Message-ID: <171740.patch.afbca20c7032@nixpkgs.nixlore.dev>
-In-Reply-To: <171740@nixpkgs.nixlore.dev>
-References: <171740@nixpkgs.nixlore.dev>
+Subject: Re: libXdmcp-1.1.3: No such file or directory
+Date: Thu, 05 May 2022 23:31:39 +0000
+Message-ID: <171707.c1119137869@nixpkgs.nixlore.dev>
+In-Reply-To: <171707@nixpkgs.nixlore.dev>
+References: <171707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171740/commits/afbca20c70327650df050260f4fbedaec466b4c8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171707#issuecomment-1119137869
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 3ffb7594cd05..fab9ea39dcca 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -1791,7 +1791,8 @@
-     "notify" = ps: with ps; [
-     ];
-     "notify_events" = ps: with ps; [
--    ]; # missing inputs: notify-events
-+      notify-events
-+    ];
-     "notion" = ps: with ps; [
-       aionotion
-     ];
-@@ -3505,6 +3506,7 @@
-     "nina"
-     "no_ip"
-     "notify"
-+    "notify_events"
-     "notion"
-     "nsw_rural_fire_service_feed"
-     "nuki"
+```
+$ sudo nix-store --verify --check-contents --repair
+reading the Nix store...
+checking path existence...
+path '/nix/store/49l9zvr2gzb3nnh3jh5snr5bx3wcc75m-gmp-with-cxx-6.2.1' disappeared, but it still has valid referrers!
+copying path '/nix/store/49l9zvr2gzb3nnh3jh5snr5bx3wcc75m-gmp-with-cxx-6.2.1' from 'https://cache.nixos.org'...
+path '/nix/store/6bypkn73z1qbvwc7c0l76gvxlgfrhqs6-libXdmcp-1.1.3' disappeared, but it still has valid referrers!
+copying path '/nix/store/6bypkn73z1qbvwc7c0l76gvxlgfrhqs6-libXdmcp-1.1.3' from 'https://cache.nixos.org'...
+path '/nix/store/ambcd7zgcw8g1i3kx9wrgcw4dj5jhlyz-json-c-0.15' disappeared, but it still has valid referrers!
+copying path '/nix/store/ambcd7zgcw8g1i3kx9wrgcw4dj5jhlyz-json-c-0.15' from 'https://cache.nixos.org'...
+path '/nix/store/disz7921j2cly1d6259g7vr9n0qf0n8a-icu4c-70.1' disappeared, but it still has valid referrers!
+copying path '/nix/store/disz7921j2cly1d6259g7vr9n0qf0n8a-icu4c-70.1' from 'https://cache.nixos.org'...
+```
