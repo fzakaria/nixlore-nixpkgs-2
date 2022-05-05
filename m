@@ -1,17 +1,15 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mitmproxy: checks fail while building
-Date: Thu, 05 May 2022 12:42:44 +0000
-Message-ID: <170902.c1118501033@nixpkgs.nixlore.dev>
-In-Reply-To: <170902@nixpkgs.nixlore.dev>
-References: <170902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.68.1 -> 0.69
+Date: Thu, 05 May 2022 17:41:14 +0000
+Message-ID: <170831.merged.1651772474@nixpkgs.nixlore.dev>
+In-Reply-To: <170831@nixpkgs.nixlore.dev>
+References: <170831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170902#issuecomment-1118501033
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170831
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be a `pyOpenSSL` issue: https://github.com/pyca/pyopenssl/issues/873
-
-Interestingly, installing the Homebrew version does work. From the issue linked, it seems that upgrading Python to 3.10 might work.
+Merged into master as f09f23e9e509a0ff32388df9914f7704e8065f14.
