@@ -1,32 +1,39 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] doc: remove python-language-server from manual
-Date: Thu, 05 May 2022 20:21:23 +0000
-Message-ID: <171704.patch.5bc4b3088a10@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.python-lsp-black: 1.1.0 -> 1.2.1
+Date: Thu, 05 May 2022 20:21:24 +0000
+Message-ID: <171704.patch.6c6f0fab279c@nixpkgs.nixlore.dev>
 In-Reply-To: <171704@nixpkgs.nixlore.dev>
 References: <171704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171704/commits/5bc4b3088a10dd5227ceb141b5352a194f037cd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171704/commits/6c6f0fab279c31c7b419f6bbc4ca1c7084c44b41
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.python-language-server is no longer maintained (broken), so it shouldn't be an example.
 ---
- doc/languages-frameworks/python.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/python-lsp-black/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 693ea016e0a5..fe28f94c069d 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -288,7 +288,7 @@ self: super: {
-         ps: with ps; [
-           pyflakes
-           pytest
--          python-language-server
-+          black
-         ]
-       ))
+diff --git a/pkgs/development/python-modules/python-lsp-black/default.nix b/pkgs/development/python-modules/python-lsp-black/default.nix
+index dbd51166a22c..d1d3c1d6bf27 100644
+--- a/pkgs/development/python-modules/python-lsp-black/default.nix
++++ b/pkgs/development/python-modules/python-lsp-black/default.nix
+@@ -9,14 +9,14 @@
  
+ buildPythonPackage rec {
+   pname = "python-lsp-black";
+-  version = "1.1.0";
++  version = "1.2.1";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "python-lsp";
+     repo = "python-lsp-black";
+     rev = "v${version}";
+-    sha256 = "sha256-WIQf1oz3b1PLIcXfQsu4hQ58nfp7l3J7zkcWNT6RbUY=";
++    sha256 = "sha256-qNA6Bj1VI0YEtRuvcMQZGWakQNNrJ2PqhozrLmQHPAg=";
+   };
+ 
+   checkInputs = [ pytestCheckHook ];
