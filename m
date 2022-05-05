@@ -1,20 +1,19 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] skytemple-rust: add Foundation library on darwin
-Date: Thu, 05 May 2022 05:20:26 +0000
-Message-ID: <171617.c1118181768@nixpkgs.nixlore.dev>
+Date: Thu, 05 May 2022 05:25:01 +0000
+Message-ID: <171617.r962864332@nixpkgs.nixlore.dev>
 In-Reply-To: <171617@nixpkgs.nixlore.dev>
 References: <171617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171617#issuecomment-1118181768
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171617#pullrequestreview-962864332
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171617` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Didn't test this change, but it looks fine. If it builds on ofborg, there isn't anything else to test really because `skytemple` package doesn't support macOS anyway.
 
-- python310Packages.skytemple-rust
-- python39Packages.skytemple-rust
+Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
