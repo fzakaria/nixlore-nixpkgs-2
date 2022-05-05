@@ -1,42 +1,32 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "ilkecan" <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustCrate: set meta.mainProgram to crateName
-Date: Thu, 05 May 2022 14:41:39 +0000
-Message-ID: <171668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustCrate: set meta.mainProgram to crateName
+Date: Thu, 05 May 2022 14:41:40 +0000
+Message-ID: <171668.patch.d6bd313f0788@nixpkgs.nixlore.dev>
+In-Reply-To: <171668@nixpkgs.nixlore.dev>
+References: <171668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171668/commits/d6bd313f07889bdeb9aefd95a7bcdb4cbb108fda
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-According to https://doc.rust-lang.org/cargo/reference/cargo-targets.html#binaries, `crateName` is the correct value for `mainProgram`.
-
-Closes: https://github.com/kolloch/crate2nix/issues/189
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171668
-base-commit: 73268cc1b4297b5c09d8bb74ba97dcddd04b5122
+ pkgs/build-support/rust/build-rust-crate/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
+index eea1e3baeeca..e122871f8f5a 100644
+--- a/pkgs/build-support/rust/build-rust-crate/default.nix
++++ b/pkgs/build-support/rust/build-rust-crate/default.nix
+@@ -346,6 +346,9 @@ crate_: lib.makeOverridable
+       outputs = if buildTests then [ "out" ] else [ "out" "lib" ];
+       outputDev = if buildTests then [ "out" ] else [ "lib" ];
+ 
++      meta = {
++        mainProgram = crateName;
++      };
+     } // extraDerivationAttrs
+     )
+   )
