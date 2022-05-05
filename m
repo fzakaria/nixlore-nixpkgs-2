@@ -1,53 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.intbitset: fix license
-Date: Thu, 05 May 2022 08:15:25 +0000
-Message-ID: <171635.patch.0f5df81ddb36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.scancode-toolkit: relax intbitset constraint
+Date: Thu, 05 May 2022 08:15:26 +0000
+Message-ID: <171635.patch.58ec9c11ed1a@nixpkgs.nixlore.dev>
 In-Reply-To: <171635@nixpkgs.nixlore.dev>
 References: <171635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171635/commits/0f5df81ddb3669a6beede8987c583749a49fceba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171635/commits/58ec9c11ed1af8ced8eca964fbc195dd802d0618
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on older Python releases
 ---
- pkgs/development/python-modules/intbitset/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/scancode-toolkit/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/intbitset/default.nix b/pkgs/development/python-modules/intbitset/default.nix
-index 9cedf7c4d284..f6459c13e706 100644
---- a/pkgs/development/python-modules/intbitset/default.nix
-+++ b/pkgs/development/python-modules/intbitset/default.nix
-@@ -2,6 +2,7 @@
- , fetchPypi
- , buildPythonPackage
- , pytestCheckHook
-+, pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/scancode-toolkit/default.nix b/pkgs/development/python-modules/scancode-toolkit/default.nix
+index a5fdf3d547ed..2c12019e9ac7 100644
+--- a/pkgs/development/python-modules/scancode-toolkit/default.nix
++++ b/pkgs/development/python-modules/scancode-toolkit/default.nix
+@@ -64,7 +64,7 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -9,9 +10,11 @@ buildPythonPackage rec {
-   version = "3.0.1";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-8ebQPGcpkioiPFGEnfZbnpFuYlrvuRF4Tn+azUwgfVM=";
-+    hash = "sha256-8ebQPGcpkioiPFGEnfZbnpFuYlrvuRF4Tn+azUwgfVM=";
+-    sha256 = "sha256-UYQf+cBi2FmyZxIbQJo7vLjPuoePIMC8FugvoG1Ebj0=";
++    hash = "sha256-UYQf+cBi2FmyZxIbQJo7vLjPuoePIMC8FugvoG1Ebj0=";
    };
  
-   checkInputs = [
-@@ -25,7 +28,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "C-based extension implementing fast integer bit sets";
-     homepage = "https://github.com/inveniosoftware/intbitset";
--    license = licenses.lgpl3Only;
-+    license = licenses.lgpl3Plus;
-     maintainers = teams.determinatesystems.members;
-   };
- }
+   dontConfigure = true;
+@@ -134,7 +134,8 @@ buildPythonPackage rec {
+       --replace "pdfminer.six >= 20200101" "pdfminer.six" \
+       --replace "pluggy >= 0.12.0, < 1.0" "pluggy" \
+       --replace "pygmars >= 0.7.0" "pygmars" \
+-      --replace "license_expression >= 21.6.14" "license_expression"
++      --replace "license_expression >= 21.6.14" "license_expression" \
++      --replace "intbitset >= 2.3.0,  < 3.0" "intbitset"
+   '';
+ 
+   # Importing scancode needs a writeable home, and preCheck happens in between
