@@ -1,21 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update some low-key fdo packages
-Date: Thu, 05 May 2022 15:49:57 +0000
-Message-ID: <171071.r963592348@nixpkgs.nixlore.dev>
-In-Reply-To: <171071@nixpkgs.nixlore.dev>
-References: <171071@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-settings terminated by signal SIGSEGV
+Date: Thu, 05 May 2022 16:02:41 +0000
+Message-ID: <171361.c1118743938@nixpkgs.nixlore.dev>
+In-Reply-To: <171361@nixpkgs.nixlore.dev>
+References: <171361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171071#pullrequestreview-963592348
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171361#issuecomment-1118743938
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`libEGL` is responsible for leading the egl vendor implementation and `nvidia-settings` should load the `libglvnd` version since it is a required dependency of the `libnvidia-gtk*` libraries.
 
-Thanks for commenting on this upstream, I didn't have time to finish up anywhere but here this morning.
-
-All looks good to me now.
-
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+Could you run `LD_DEBUG=libs nvidia-settings 2> ld_out.txt` and see what version of `libEGL` gets loaded?
