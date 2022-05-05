@@ -1,56 +1,194 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages from `nodePackages_latest` don't result in executables in $PATH.
-Date: Mon, 25 Apr 2022 19:20:57 +0000
-Message-ID: <145432.c1108948247@nixpkgs.nixlore.dev>
-In-Reply-To: <145432@nixpkgs.nixlore.dev>
-References: <145432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patool: fix the non-use of hard-coded binary
+Date: Thu, 05 May 2022 17:00:46 +0000
+Message-ID: <145130.c1118837913@nixpkgs.nixlore.dev>
+In-Reply-To: <145130@nixpkgs.nixlore.dev>
+References: <145130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145432#issuecomment-1108948247
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145130#issuecomment-1118837913
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CMCDragonkai I’m sure. `master` has 1.9.0 with some patches, see this override:
+please verify that the following is correct
 
-https://github.com/NixOS/nixpkgs/blob/87d34a6b8982e901b8e50096b8e79ebc0e66cda0/pkgs/development/node-packages/default.nix#L251-L294
+```bash
+[nix-shell:~/.cache/nixpkgs-review/pr-145130]$ PATH="" /nix/store/rx6a33kkr6qj05rjx0c3ss0xa327j07x-python3.9-pat[89/310]
+/bin/patool formats
+Archive programs of patool 1.12
+Archive programs are searched in the following directories:
+/nix/store/33hlmb4afkk7l2fapfik80m6yknjxq10-python3-3.9.12/bin:/nix/store/rx6a33kkr6qj05rjx0c3ss0xa327j07x-python3.9-pat
+ool-1.12/bin
 
-It is easy to verify that 1.9.0 is equally affected without relying on nixpkgs:
-
-```console
-$ echo `["yarn"]` > node-packages.json
-
-$ npx node2nix@1.9.0 --version
-Need to install the following packages:
-  node2nix@1.9.0
-Ok to proceed? (y) y
-node2nix 1.9.0
-
-$ npx node2nix@1.9.0 --pkg-name nodejs-16_x --input node-packages.json 
-info attempt registry request try #1 at 12:10:57 PM
-http request GET https://registry.npmjs.org/yarn
-http 200 https://registry.npmjs.org/yarn
-
-$ nix-build -A yarn
-…
-
-$ ls result/
-lib
-
-$ npx node2nix@1.9.0 --pkg-name nodejs-14_x --input node-packages.json 
-info attempt registry request try #1 at 12:14:27 PM
-http request GET https://registry.npmjs.org/yarn
-http 200 https://registry.npmjs.org/yarn
-
-$ nix-build -A yarn
-…
-
-$ ls result/
-bin  lib
-
-```
-
-Same results with 1.9.0, 1.10.0, and 1.11.0. It really is a difference between `--pkg-name nodejs-14_x` and `--pkg-name nodejs-16_x`, not a difference between node2nix versions.
-
-In nixpkgs, it’s the difference between `nodePackages` and `nodePackages_latest` for the same reason, because `nodePackages` is defined with `.override { nodejs = nodejs-14_x; }`, while `nodePackages_latest` gets `nodejs_latest` which is `nodejs-16_x`.
+7z files:
+       list: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z (rar archives not supported)
+    extract: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z (rar archives not supported)
+       test: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z (rar archives not supported)
+     create: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z (rar archives not supported)
+ace files:
+       list: - (no program found; install unace)
+    extract: - (no program found; install unace)
+       test: - (no program found; install unace)
+     create: - (not supported)
+adf files:
+       list: - (no program found; install unadf)
+    extract: - (no program found; install unadf)
+       test: - (no program found; install unadf)
+     create: - (not supported)
+alzip files:
+       list: - (no program found; install unalz)
+    extract: - (no program found; install unalz)
+       test: - (no program found; install unalz)
+     create: - (not supported)
+ape files:
+       list: py_echo
+    extract: - (no program found; install mac)
+       test: - (no program found; install mac)
+     create: - (no program found; install mac)
+ar files:
+       list: - (no program found; install ar)
+    extract: - (no program found; install ar)
+       test: - (no program found; install ar)
+     create: - (no program found; install ar)
+arc files:
+       list: - (no program found; install arc)
+    extract: - (no program found; install arc)
+       test: - (no program found; install arc)
+     create: - (no program found; install arc)
+arj files:
+       list: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+    extract: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+       test: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z     create: - (no program found; install arj)
+bzip2 files:       list: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+    extract: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z       test: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+     create: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7zcab files:
+       list: /nix/store/gjy43l9sp02819yzfcf5g0maarah8jvc-cabextract-1.9.1/bin/cabextract
+    extract: /nix/store/gjy43l9sp02819yzfcf5g0maarah8jvc-cabextract-1.9.1/bin/cabextract
+       test: /nix/store/gjy43l9sp02819yzfcf5g0maarah8jvc-cabextract-1.9.1/bin/cabextract
+     create: - (no program found; install lcab)
+chm files:
+       list: - (not supported)
+    extract: - (no program found; install archmage or extract_chmLib)
+       test: - (no program found; install archmage)
+     create: - (not supported)
+compress files:
+       list: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+    extract: /nix/store/13y9c8f2jxwmszbnlp86qrzb1bvyl95a-gzip-1.12/bin/gzip
+       test: /nix/store/13y9c8f2jxwmszbnlp86qrzb1bvyl95a-gzip-1.12/bin/gzip
+     create: - (no program found; install compress)
+cpio files:
+       list: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+    extract: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+       test: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+     create: - (no program found; install cpio or bsdcpio)
+deb files:
+       list: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+    extract: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+       test: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+     create: - (not supported)
+dms files:
+       list: - (no program found; install xdms)
+    extract: - (no program found; install xdms)
+       test: - (no program found; install xdms)
+     create: - (not supported)
+flac files:
+       list: py_echo
+    extract: - (no program found; install flac)
+       test: - (no program found; install flac)
+     create: - (no program found; install flac)
+gzip files:
+       list: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+    extract: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+       test: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+     create: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+iso files:
+       list: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+       extract: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+       test: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+     create: - (no program found; install genisoimage)
+lrzip files:
+       list: py_echo
+    extract: - (no program found; install lrzip)
+       test: - (no program found; install lrzip)
+     create: - (no program found; install lrzip)
+lzh files:
+       list: - (no program found; install lha)
+    extract: - (no program found; install lha)
+       test: - (no program found; install lha)
+     create: - (no program found; install lha)
+lzip files:
+       list: py_echo
+    extract: /nix/store/ygmnlmf8hwsdm2pgf27rpm1b5lvhzra7-lzip-1.22/bin/lzip
+       test: /nix/store/ygmnlmf8hwsdm2pgf27rpm1b5lvhzra7-lzip-1.22/bin/lzip
+     create: /nix/store/ygmnlmf8hwsdm2pgf27rpm1b5lvhzra7-lzip-1.22/bin/lzip
+lzma files:
+       list: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+    extract: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+       test: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+     create: /nix/store/0fnnx443l6107v99719vd9n04wrznmas-xz-5.2.5-bin/bin/lzma
+lzop files:
+       list: - (no program found; install lzop)
+    extract: - (no program found; install lzop)
+       test: - (no program found; install lzop)
+     create: - (no program found; install lzop)
+rar files:
+       list: - (no program found; install rar)
+    extract: - (no program found; install rar)
+       test: - (no program found; install rar)
+     create: - (no program found; install rar)
+rpm files:
+       list: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+    extract: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+       test: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+     create: - (not supported)
+rzip files:
+       list: py_echo
+    extract: - (no program found; install rzip)
+       test: - (not supported)
+     create: - (no program found; install rzip)
+shar files:
+       list: - (not supported)
+    extract: - (no program found; install unshar)
+       test: - (not supported)
+     create: - (no program found; install shar)
+shn files:
+       list: py_echo
+    extract: - (no program found; install shorten)
+       test: - (not supported)
+     create: - (no program found; install shorten)
+tar files:
+       list: /nix/store/7dc5r0a6xy7mglbi57hmhvcwm1nqjwiz-gnutar-1.34/bin/tar (supported compressions: bzip2, gzip, lzip,
+ lzma, xz)
+    extract: /nix/store/7dc5r0a6xy7mglbi57hmhvcwm1nqjwiz-gnutar-1.34/bin/tar (supported compressions: bzip2, gzip, lzip,
+ lzma, xz)
+       test: /nix/store/7dc5r0a6xy7mglbi57hmhvcwm1nqjwiz-gnutar-1.34/bin/tar (supported compressions: bzip2, gzip, lzip,
+ lzma, xz)
+     create: /nix/store/7dc5r0a6xy7mglbi57hmhvcwm1nqjwiz-gnutar-1.34/bin/tar (supported compressions: bzip2, gzip, lzip,
+ lzma, xz)
+vhd files:
+       list: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+    extract: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+       test: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+     create: - (not supported)
+xz files:
+       list: /nix/store/0fnnx443l6107v99719vd9n04wrznmas-xz-5.2.5-bin/bin/xz
+    extract: /nix/store/0fnnx443l6107v99719vd9n04wrznmas-xz-5.2.5-bin/bin/xz
+       test: /nix/store/0fnnx443l6107v99719vd9n04wrznmas-xz-5.2.5-bin/bin/xz
+     create: /nix/store/0fnnx443l6107v99719vd9n04wrznmas-xz-5.2.5-bin/bin/xz
+zip files:
+       list: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+    extract: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+       test: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+     create: /nix/store/zbblc1dskij305ff4bn1n5fbminx87h6-p7zip-17.04/bin/7z
+zoo files:
+       list: - (no program found; install zoo)
+    extract: - (no program found; install zoo)
+       test: - (no program found; install zoo)
+     create: - (no program found; install zoo)
+zpaq files:
+       list: /nix/store/9g82129l56ygx1qwgi13hr7yxdp2ri0i-zpaq-7.15/bin/zpaq
+    extract: /nix/store/9g82129l56ygx1qwgi13hr7yxdp2ri0i-zpaq-7.15/bin/zpaq
+       test: /nix/store/9g82129l56ygx1qwgi13hr7yxdp2ri0i-zpaq-7.15/bin/zpaq
+     create: /nix/store/9g82129l56ygx1qwgi13hr7yxdp2ri0i-zpaq-7.15/bin/zpaq
