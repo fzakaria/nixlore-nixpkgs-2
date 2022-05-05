@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hopper: 4.5.29 -> 5.5.3; libffi_3_3: init
-Date: Thu, 05 May 2022 06:10:15 +0000
-Message-ID: <169857.r962890315@nixpkgs.nixlore.dev>
-In-Reply-To: <169857@nixpkgs.nixlore.dev>
-References: <169857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bats: improve package; move installCheck to passthru
+Date: Thu, 05 May 2022 07:23:56 +0000
+Message-ID: <170019.rc865619093@nixpkgs.nixlore.dev>
+In-Reply-To: <170019.patch.a60c1dbb5135@nixpkgs.nixlore.dev>
+References: <170019@nixpkgs.nixlore.dev> <170019.patch.a60c1dbb5135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169857#pullrequestreview-962890315
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170019#discussion_r865619093
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some small comments, overall LGTM
+> diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
+> @@ -31,32 +37,99 @@ resholve.mkDerivation rec {
+> [...]
+> +    name = "${bats.name}-tests";
+> +    installCheckInputs = [
+> +      ncurses
+> +      parallel # skips some tests if it can't detect
+> +      flock # skips some tests if it can't detect
+> +      ps
+> +    ] ++ lib.optionals stdenv.isDarwin [ lsof ];
+> +    inherit doInstallCheck;
+
+All of this should not be in passtruh and only doCheck rule be overwritten.
