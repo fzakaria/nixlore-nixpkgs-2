@@ -1,50 +1,30 @@
 From: "winny-" <winny-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: latencytop (on NixOS) fails with `sh: line 1: /bin/mount: No such file or directory`
-Date: Thu, 05 May 2022 04:09:54 +0000
-Message-ID: <171609@nixpkgs.nixlore.dev>
+Subject: Packaging Request - xwrits
+Date: Thu, 05 May 2022 04:15:13 +0000
+Message-ID: <171610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171610
 X-GitHub-Login: winny-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When launching `latencytop` on NixOS one gets this error:
-```
-sh: line 1: /bin/mount: No such file or directory
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-shell -p latencytop --command latency`
-2. Observe the error message from a NixOS host system.
+**xwrits**
 
-### Expected behavior
-A clear and concise description of what you expected to happen.
+![banner](https://user-images.githubusercontent.com/3893828/166862832-3fd93448-d5e6-4bb8-be6d-1dc5b7bd3014.gif)
 
-### Screenshots
-![image](https://user-images.githubusercontent.com/3893828/166862336-ec1781be-d562-4ab4-a32a-9bf12f108ff1.png)
+From the website:
 
-### Additional context
-Add any other context about the problem here.
+> Xwrits reminds you to take wrist breaks, which will hopefully help you prevent repetitive stress injury. It pops up an X window when you should rest; you click on that window, then take a break.
 
-### Notify maintainers
 
-@viric
+**Metadata**
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[winston@conficker:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.113, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.337329.fd43ce017d4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+* homepage URL: https://www.lcdf.org/xwrits/
+* source URL: https://www.lcdf.org/xwrits/xwrits-2.26.tar.gz
+* license: gpl v2
+* platforms: any unix-like with x11
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/171609
+GitHub: https://github.com/NixOS/nixpkgs/issues/171610
