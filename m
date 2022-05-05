@@ -1,15 +1,160 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Reduce netboot image
-Date: Thu, 05 May 2022 22:49:51 +0000
-Message-ID: <171666.c1119110873@nixpkgs.nixlore.dev>
-In-Reply-To: <171666@nixpkgs.nixlore.dev>
-References: <171666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.nbclient: fix tests
+Date: Thu, 05 May 2022 22:56:33 +0000
+Message-ID: <171712.c1119113721@nixpkgs.nixlore.dev>
+In-Reply-To: <171712@nixpkgs.nixlore.dev>
+References: <171712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171666#issuecomment-1119110873
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171712#issuecomment-1119113721
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is causing a mass rebuild of everything and probably has more than this one eval error. Please take a look which doc output are pretty big (maybe 10+ MB) and do targeted extra outputs.
+Result of `nixpkgs-review pr 171712` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  22 packages failed to build:
+
+- python310Packages.atomman
+- python310Packages.augmax
+- python310Packages.batchspawner
+- python310Packages.dockerspawner
+- python310Packages.einops
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.oauthenticator
+- python310Packages.pydeck
+- python39Packages.atomman
+- python39Packages.augmax
+- python39Packages.einops
+- python39Packages.elegy
+- python39Packages.modeled
+- python39Packages.phik
+- python39Packages.pydeck
+- python39Packages.robotframework-tools
+- python39Packages.treex
+- streamlit
+- wolfram-notebook
+
+  117 packages built:
+
+- ihaskell
+- jupyter
+- openai (python39Packages.openai)
+- opsdroid
+- python310Packages.Nikola
+- python310Packages.Pweave
+- python310Packages.ansible-kernel
+- python310Packages.cufflinks
+- python310Packages.folium
+- python310Packages.ipydatawidgets
+- python310Packages.ipympl
+- python310Packages.ipyvue
+- python310Packages.ipyvuetify
+- python310Packages.ipywidgets
+- python310Packages.jupyter
+- python310Packages.jupyter-lsp
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyter-sphinx
+- python310Packages.jupyter_server
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab_launcher
+- python310Packages.jupyterlab_server
+- python310Packages.jupytext
+- python310Packages.kmapper
+- python310Packages.lightparam
+- python310Packages.livelossplot
+- python310Packages.nbclassic
+- python310Packages.nbclient
+- python310Packages.nbconflux
+- python310Packages.nbconvert
+- python310Packages.nbdime
+- python310Packages.nbsmoke
+- python310Packages.nbsphinx
+- python310Packages.nix-kernel
+- python310Packages.notebook
+- python310Packages.notedown
+- python310Packages.osmnx
+- python310Packages.papermill
+- python310Packages.potentials
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-terra
+- python310Packages.vega
+- python310Packages.widgetsnbextension
+- python39Packages.Nikola
+- python39Packages.Pweave
+- python39Packages.ansible-kernel
+- python39Packages.batchspawner
+- python39Packages.cufflinks
+- python39Packages.datashader
+- python39Packages.dockerspawner
+- python39Packages.folium
+- python39Packages.ipydatawidgets
+- python39Packages.ipympl
+- python39Packages.ipyvue
+- python39Packages.ipyvuetify
+- python39Packages.ipywidgets
+- python39Packages.jupyter
+- python39Packages.jupyter-lsp
+- python39Packages.jupyter-server-mathjax
+- python39Packages.jupyter-sphinx
+- python39Packages.jupyter_server
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab-git
+- python39Packages.jupyterlab-lsp
+- python39Packages.jupyterlab_launcher
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.kmapper
+- python39Packages.lightparam
+- python39Packages.livelossplot
+- python39Packages.moretools
+- python39Packages.nbclassic
+- python39Packages.nbclient
+- python39Packages.nbconflux
+- python39Packages.nbconvert
+- python39Packages.nbdime
+- python39Packages.nbsmoke
+- python39Packages.nbsphinx
+- python39Packages.nix-kernel
+- python39Packages.notebook
+- python39Packages.notedown
+- python39Packages.oauthenticator
+- python39Packages.osmnx
+- python39Packages.papermill
+- python39Packages.potentials
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-finance
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-machine-learning
+- python39Packages.qiskit-nature
+- python39Packages.qiskit-optimization
+- python39Packages.qiskit-terra
+- python39Packages.scikit-tda
+- python39Packages.spacy
+- python39Packages.spacy-loggers
+- python39Packages.spacy-transformers
+- python39Packages.stytra
+- python39Packages.textacy
+- python39Packages.vega
+- python39Packages.wandb
+- python39Packages.widgetsnbextension
+- python39Packages.zetup
+- sage
+- sageWithDoc
