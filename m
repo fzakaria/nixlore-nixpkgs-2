@@ -1,76 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.meater-python: init at 0.0.8
-Date: Thu, 05 May 2022 06:53:21 +0000
-Message-ID: <171630.patch.a2c236d7ef08@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component-packages
+Date: Thu, 05 May 2022 06:53:22 +0000
+Message-ID: <171630.patch.6f960f08b54f@nixpkgs.nixlore.dev>
 In-Reply-To: <171630@nixpkgs.nixlore.dev>
 References: <171630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171630/commits/a2c236d7ef082f82076215dab20ff981e862ea34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171630/commits/6f960f08b54ff10b818a868511a9b0ea9af29913
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/meater-python/default.nix  | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/meater-python/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/meater-python/default.nix b/pkgs/development/python-modules/meater-python/default.nix
-new file mode 100644
-index 000000000000..219af570dfe8
---- /dev/null
-+++ b/pkgs/development/python-modules/meater-python/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, aiohttp
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "meater-python";
-+  version = "0.0.8";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-86XJmKOc2MCyU9v0UAZsPCUL/kAXywOlQOIHaykNF1o=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 707740cd4a4c..ebd4dcc73b77 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -1516,7 +1516,8 @@
+       pymazda
+     ];
+     "meater" = ps: with ps; [
+-    ]; # missing inputs: meater-python
++      meater-python
++    ];
+     "media_extractor" = ps: with ps; [
+       aiohttp-cors
+       youtube-dl-light
+@@ -3451,6 +3452,7 @@
+     "manual_mqtt"
+     "maxcube"
+     "mazda"
 +    "meater"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library for the Apption Labs Meater cooking probe";
-+    homepage = "https://github.com/Sotolotl/meater-python";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 894e7f1da5de..df2df3a83338 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5167,6 +5167,8 @@ in {
- 
-   measurement = callPackage ../development/python-modules/measurement { };
- 
-+  meater-python = callPackage ../development/python-modules/meater-python { };
-+
-   mecab-python3 = callPackage ../development/python-modules/mecab-python3 { };
- 
-   mechanicalsoup = callPackage ../development/python-modules/mechanicalsoup { };
+     "media_player"
+     "media_source"
+     "melcloud"
