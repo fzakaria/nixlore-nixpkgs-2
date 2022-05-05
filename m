@@ -1,39 +1,87 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: support qnap component
-Date: Thu, 05 May 2022 21:59:54 +0000
-Message-ID: <171724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.qnapstats: init at 0.4.0
+Date: Thu, 05 May 2022 21:59:55 +0000
+Message-ID: <171724.patch.09c5faf7b53a@nixpkgs.nixlore.dev>
+In-Reply-To: <171724@nixpkgs.nixlore.dev>
+References: <171724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171724/commits/09c5faf7b53a0d0b2dfb0714e77a062b32f02955
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171724
-base-commit: a72b8e7876e185f6b2a4d1ab28900b2956ade8a6
+ .../python-modules/qnapstats/default.nix      | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qnapstats/default.nix
+
+diff --git a/pkgs/development/python-modules/qnapstats/default.nix b/pkgs/development/python-modules/qnapstats/default.nix
+new file mode 100644
+index 000000000000..2eeb4e81d28e
+--- /dev/null
++++ b/pkgs/development/python-modules/qnapstats/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++, xmltodict
++, responses
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "qnapstats";
++  version = "0.4.0";
++
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "colinodell";
++    repo = "python-qnapstats";
++    rev = version;
++    hash = "sha256-Tzi2QG1Xw12fLVfV49SPJKdz5VdJ4hQMuCHH8gxcOBE=";
++  };
++
++  propagatedBuildInputs = [
++    requests
++    xmltodict
++  ];
++
++  checkInputs = [
++    responses
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    ${python.interpreter} tests/test-models.py
++
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "qnapstats" ];
++
++  meta = {
++    description = "Python API for obtaining QNAP NAS system stats";
++    homepage = "https://github.com/colinodell/python-qnapstats";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8ebd87e812a1..3bb1b36c86f7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8762,6 +8762,8 @@ in {
+ 
+   qnap-qsw = callPackage ../development/python-modules/qnap-qsw{ };
+ 
++  qnapstats = callPackage ../development/python-modules/qnapstats { };
++
+   qrcode = callPackage ../development/python-modules/qrcode { };
+ 
+   qreactor = callPackage ../development/python-modules/qreactor { };
