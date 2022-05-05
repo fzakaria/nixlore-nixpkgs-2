@@ -1,25 +1,30 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timeular: 4.7.1 -> 4.8.0
-Date: Thu, 05 May 2022 18:26:26 +0000
-Message-ID: <171693.rc866197104@nixpkgs.nixlore.dev>
-In-Reply-To: <171693.rc866190425@nixpkgs.nixlore.dev>
-References: <171693@nixpkgs.nixlore.dev> <171693.rc866190425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gittyup: init at 1.1.0
+Date: Thu, 05 May 2022 18:31:01 +0000
+Message-ID: <171694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171693#discussion_r866197104
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171694
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/timeular/default.nix b/pkgs/applications/office/timeular/default.nix
-> @@ -7,13 +7,13 @@
->  }:
->  
->  let
-> -  version = "4.7.1";
-> +  version = "4.8.0";
->    pname = "timeular";
->    name = "${pname}-${version}";
+###### Description of changes
+[Gittyup](https://github.com/Murmele/Gittyup) is a graphical Git client designed to help you understand and manage your source code history.
 
-you have to remove the references to it and then instead inherit pname and version
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171694
+base-commit: e1ea45bace484abde75f456fbe997df222a58e08
