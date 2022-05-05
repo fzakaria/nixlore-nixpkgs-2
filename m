@@ -1,48 +1,41 @@
-From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd-boot fails with USB storage devices attached (Buffer Too Small)
-Date: Thu, 05 May 2022 06:10:45 +0000
-Message-ID: <171625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: 381.0.0 -> 384.0.1
+Date: Thu, 05 May 2022 06:13:00 +0000
+Message-ID: <171626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171625
-X-GitHub-Login: PAI5REECHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171626
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I have a Raspberry Pi Pico connected to my computer. Whenever I boot my machine with it connected it fails with:
-```
-EFI stub: Loaded initrd from command line option
-EFI stub: ERROR: exit_boot() failed!
-EFI stub: ERROR: efi_main() failed!
-Failed to execute NixOS (Generation 18 NixOS 22.05.20220426.e10da1c, Linux Kernel 5.17.1, Built on 2022-04-30) (\efi\nixos\vlmmyb9ji2fxnqzfmd0rmzvpfn21j9ny-linux-5.17.1-bzImage.efi): Buffer Too Small
-```
-This also happened with a USB flashdrive before so I'm assuming it has something to do with USB storage devices.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Keep Raspberry Pi Pico connected to computer and boot
-2. Enter latest boot entry and observe error
+Package update: [Changelog 384.0.1](https://cloud.google.com/sdk/docs/release-notes#38401_2022-05-05)
 
-### Expected behavior
-Should be able to boot without any issue or having to temporarily unconnect the Raspberry Pi Pico
+###### Things done
 
-### Additional context
-If I unplug the Raspberry Pi Pico and boot then plug it back in after the boot sequence starts it works fine (which I've been having to do every time I turn my computer on). At first I didn't know why I couldn't boot, I figured out it had to do with attached USB devices once I read this: https://bbs.archlinux.org/viewtopic.php?id=275588#p2031700
-
-### Notify maintainers
-@flokli @kloenk @mic92
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.1, NixOS, 22.05 (Quokka), 22.05.20220426.e10da1c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.9.0pre20220428_4bb111c`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/171625
+GitHub: https://github.com/NixOS/nixpkgs/pull/171626
+base-commit: 39cdd05c72d14bb532e2ae27c27df726e4ad294d
