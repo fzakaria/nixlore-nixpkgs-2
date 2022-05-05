@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 98.0.1108.56 -> 100.0.1185.44
-Date: Thu, 05 May 2022 09:31:41 +0000
-Message-ID: <169515.merged.1651743101@nixpkgs.nixlore.dev>
-In-Reply-To: <169515@nixpkgs.nixlore.dev>
-References: <169515@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs podman and qemu on darwin don't play well together
+Date: Thu, 05 May 2022 11:39:59 +0000
+Message-ID: <169118.c1118451893@nixpkgs.nixlore.dev>
+In-Reply-To: <169118@nixpkgs.nixlore.dev>
+References: <169118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169515
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169118#issuecomment-1118451893
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bd62b75f7253fbbd67cc978d1794eac9775b411.
+You've probably seen it, just to link it: https://github.com/containers/podman/issues/12379#issuecomment-1005455529.
