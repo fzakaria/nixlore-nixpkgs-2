@@ -1,15 +1,15 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exaile: add python3 to PATH
-Date: Wed, 04 May 2022 22:14:00 +0000
-Message-ID: <169494.c1117983954@nixpkgs.nixlore.dev>
-In-Reply-To: <169494@nixpkgs.nixlore.dev>
-References: <169494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6: init at 6.3.0
+Date: Thu, 05 May 2022 01:42:26 +0000
+Message-ID: <169296.c1118087403@nixpkgs.nixlore.dev>
+In-Reply-To: <169296@nixpkgs.nixlore.dev>
+References: <169296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169494#issuecomment-1117983954
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169296#issuecomment-1118087403
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I'm on a different and significantly more stripped down machine than I was originally and I'm facing the same problem, so there are definitely more deps needed here.
+@milahu Did you test the Darwin specific expressions? If not I'd like to also remove them from this PR to further clean things up. Nor do I have the machine to test or debug them either.
