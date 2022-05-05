@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: chown user:group instead of user.group to fix warnings from coreutils 9.1
-Date: Thu, 05 May 2022 20:46:16 +0000
-Message-ID: <171703.c1119031913@nixpkgs.nixlore.dev>
-In-Reply-To: <171703@nixpkgs.nixlore.dev>
-References: <171703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "gcc: 11.2.0 -> 11.3.0" for aarch64-darwin
+Date: Thu, 05 May 2022 20:48:28 +0000
+Message-ID: <171611.merged.1651783708@nixpkgs.nixlore.dev>
+In-Reply-To: <171611@nixpkgs.nixlore.dev>
+References: <171611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171703#issuecomment-1119031913
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171611
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doesn't need to target staging
+Merged into staging-next as a97b262ba614b2ee8379a08490d160d8e83a3528.
