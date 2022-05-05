@@ -1,41 +1,75 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python39Packages.ipywidgets: use pytestCheckHook and general cleanup
-Date: Thu, 05 May 2022 06:01:02 +0000
-Message-ID: <171624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python39Packages.ipywidgets: use pytestCheckHook and general cleanup
+Date: Thu, 05 May 2022 06:01:03 +0000
+Message-ID: <171624.patch.fbccf6ead2e0@nixpkgs.nixlore.dev>
+In-Reply-To: <171624@nixpkgs.nixlore.dev>
+References: <171624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171624/commits/fbccf6ead2e02e188daaa5a52bc98da4dc7679ea
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Modernizes the derivation a bit, including the use of `pytestCheckHook`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171624
-base-commit: 18fc18ca31d4d9dc8c507623c0a9506cd06bec88
+ .../python-modules/ipywidgets/default.nix     | 26 +++++++------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ipywidgets/default.nix b/pkgs/development/python-modules/ipywidgets/default.nix
+index b33ec2759b56..8894fbaf21ff 100644
+--- a/pkgs/development/python-modules/ipywidgets/default.nix
++++ b/pkgs/development/python-modules/ipywidgets/default.nix
+@@ -1,43 +1,35 @@
+-{ lib
+-, buildPythonPackage
++{ buildPythonPackage
+ , fetchPypi
+-, python
+-, nose
+-, pytest
+-, mock
+-, ipython
+ , ipykernel
++, ipython
+ , jupyterlab-widgets
++, lib
++, nbformat
++, pytestCheckHook
+ , traitlets
+-, notebook
+ , widgetsnbextension
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ipywidgets";
+   version = "7.7.0";
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-q0pVloVaiLg3YZIcdocH1l5YRwaBObwXKd3+g0cDVCo=";
++    hash = "sha256-q0pVloVaiLg3YZIcdocH1l5YRwaBObwXKd3+g0cDVCo=";
+   };
+ 
+-  # Tests are not distributed
+-  # doCheck = false;
+-
+-  buildInputs = [ nose pytest mock ];
+   propagatedBuildInputs = [
+     ipython
+     ipykernel
+     jupyterlab-widgets
+     traitlets
+-    notebook
++    nbformat
+     widgetsnbextension
+   ];
+ 
+-  checkPhase = ''
+-    ${python.interpreter} -m unittest discover
+-  '';
++  checkInputs = [ pytestCheckHook ];
+ 
+   meta = {
+     description = "IPython HTML widgets for Jupyter";
