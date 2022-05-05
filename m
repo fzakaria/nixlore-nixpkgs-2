@@ -1,19 +1,20 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: use mktemp instead of TMPDIR
-Date: Thu, 05 May 2022 18:37:43 +0000
-Message-ID: <171685.r963798907@nixpkgs.nixlore.dev>
-In-Reply-To: <171685@nixpkgs.nixlore.dev>
-References: <171685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] wiki-js: 2.5.277 -> 2.5.279
+Date: Thu, 05 May 2022 18:58:42 +0000
+Message-ID: <171696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171685#pullrequestreview-963798907
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171696
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #170994.
 
-LGTM
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: 9999years <9999years@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171696
+base-commit: e04461d88eb13610acbff224c2590f49cf9f193b
