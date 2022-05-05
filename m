@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nss: refactor into latest and esr
-Date: Tue, 03 May 2022 14:52:04 +0000
-Message-ID: <164511.c1116192741@nixpkgs.nixlore.dev>
-In-Reply-To: <164511@nixpkgs.nixlore.dev>
-References: <164511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshcentral: 0.9.98 -> 0.9.98
+Date: Thu, 05 May 2022 10:26:21 +0000
+Message-ID: <164212.c1118397756@nixpkgs.nixlore.dev>
+In-Reply-To: <164212@nixpkgs.nixlore.dev>
+References: <164212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164511#issuecomment-1116192741
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164212#issuecomment-1118397756
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump reinstated in #171332 and bumped further to 3.78.
+there seem to be new releases, so i guess we close this to let the bot open a pr for the new version?
