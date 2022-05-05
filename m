@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plymouth: Add systemd stage 1 support
-Date: Thu, 05 May 2022 21:49:27 +0000
-Message-ID: <170136.merged.1651787367@nixpkgs.nixlore.dev>
-In-Reply-To: <170136@nixpkgs.nixlore.dev>
-References: <170136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.zwave-js-server-python: 0.35.3 -> 0.36.0
+Date: Thu, 05 May 2022 22:30:59 +0000
+Message-ID: <170084.closed.1651789859@nixpkgs.nixlore.dev>
+In-Reply-To: <170084@nixpkgs.nixlore.dev>
+References: <170084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170136
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170084
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4ad7519efa4d55d9a5fb07e68ee4cb5bc169321.
+Closed without merging.
