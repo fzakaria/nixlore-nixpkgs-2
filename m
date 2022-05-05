@@ -1,23 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some plugins for haskell-language-server 8.10.7 are missing
-Date: Thu, 05 May 2022 10:20:31 +0000
-Message-ID: <168064.c1118393359@nixpkgs.nixlore.dev>
-In-Reply-To: <168064@nixpkgs.nixlore.dev>
-References: <168064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] go1.16: remove
+Date: Thu, 05 May 2022 10:27:28 +0000
+Message-ID: <168480.c1118398642@nixpkgs.nixlore.dev>
+In-Reply-To: <168480@nixpkgs.nixlore.dev>
+References: <168480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168064#issuecomment-1118393359
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168480#issuecomment-1118398642
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we enable stylish-haskell conditionally on ghc-9, where it seems to be available?
+> In the second case I could write a stub to replace them, which prints some text, explaining the situation.
 
-Not at the moment it seems, HLS only supports it for GHC < 9:
-```
-common stylishHaskell
-  if flag(stylishHaskell) && (impl(ghc < 9.0.1) || flag(ignore-plugins-ghc-bounds))
-    build-depends: hls-stylish-haskell-plugin ^>= 1.0
-    cpp-options: -DstylishHaskell
-```
+@Luflosi can you go ahead and do that? go1.16 is EOL and I'd very much like to see it removed before branch-off.
