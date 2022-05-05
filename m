@@ -1,29 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyahocorasick: 1.4.1 -> 1.4.4
-Date: Thu, 05 May 2022 22:13:58 +0000
-Message-ID: <171720.r964008387@nixpkgs.nixlore.dev>
-In-Reply-To: <171720@nixpkgs.nixlore.dev>
-References: <171720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] intel-compute-runtime: 21.42.21270 -> 22.17.23034
+Date: Thu, 05 May 2022 22:14:30 +0000
+Message-ID: <171656.r963873845@nixpkgs.nixlore.dev>
+In-Reply-To: <171656@nixpkgs.nixlore.dev>
+References: <171656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171720#pullrequestreview-964008387
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171656#pullrequestreview-963873845
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This works for me. I have a few minor comments below.
 
-LGTM
-
-Result of nixpkgs-review pr 171720 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
-
-- checkov
-- detect-secrets (python39Packages.detect-secrets)
-- python310Packages.detect-secrets
-- python310Packages.pyahocorasick
-- python310Packages.scancode-toolkit
-- python39Packages.pyahocorasick
-- python39Packages.scancode-toolkit
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+(aaah, too late :-)
