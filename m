@@ -1,17 +1,15 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "gcc: 11.2.0 -> 11.3.0" for aarch64-darwin
-Date: Thu, 05 May 2022 16:32:32 +0000
-Message-ID: <171611.r963657884@nixpkgs.nixlore.dev>
-In-Reply-To: <171611@nixpkgs.nixlore.dev>
-References: <171611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: 6.1.1 -> 6.1.2
+Date: Thu, 05 May 2022 16:37:57 +0000
+Message-ID: <171565.c1118792177@nixpkgs.nixlore.dev>
+In-Reply-To: <171565@nixpkgs.nixlore.dev>
+References: <171565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171611#pullrequestreview-963657884
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171565#issuecomment-1118792177
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: starcraft66 <starcraft66@users.noreply.github.com>
+New test failure: https://bz.mercurial-scm.org/show_bug.cgi?id=6696
