@@ -1,32 +1,35 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] R: unpin JDK
-Date: Thu, 05 May 2022 01:28:48 +0000
-Message-ID: <171597.patch.51986f995e31@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] rPackages.Rhdf5lib: propagate hdf5 dependency
+Date: Thu, 05 May 2022 01:28:49 +0000
+Message-ID: <171597.patch.42caad601b9d@nixpkgs.nixlore.dev>
 In-Reply-To: <171597@nixpkgs.nixlore.dev>
 References: <171597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171597/commits/51986f995e31fb99a5a98469fdee17b86106f760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171597/commits/42caad601b9d6073bbb57d4a6846c5cc3c338dac
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JDK was pinned at JDK 8, causing stalling issues with downstream
-rPackages (rJava and dependees).
+Packages that depend on Rhdf5lib also require the dev hdf5 outputs
+for correct functionality.
 ---
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/r-modules/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a2c376d55d25..6582b4818a7b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21380,7 +21380,6 @@ with pkgs;
-     withRecommendedPackages = false;
-     inherit (darwin.apple_sdk.frameworks) Cocoa Foundation;
-     inherit (darwin) libobjc;
--    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-   };
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 399370167762..96eb2364d3f6 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1296,6 +1296,10 @@ let
+       RGL_USE_NULL = "true";
+     });
  
-   rWrapper = callPackage ../development/r-modules/wrapper.nix {
++    Rhdf5lib = old.Rhdf5lib.overrideDerivation (attrs: {
++      propagatedBuildInputs = attrs.propagatedBuildInputs ++ [ pkgs.hdf5.dev ];
++    });
++
+     RNifti = old.RNifti.overrideDerivation (attrs: {
+       patches = [ ./patches/RNifti.patch ];
+     });
