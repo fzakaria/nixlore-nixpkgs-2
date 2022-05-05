@@ -1,73 +1,47 @@
-From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] directx-shader-compiler: 1.6.2106 -> 1.6.2112
-Date: Thu, 05 May 2022 16:22:42 +0000
-Message-ID: <171679.patch.7655d19fc223@nixpkgs.nixlore.dev>
-In-Reply-To: <171679@nixpkgs.nixlore.dev>
-References: <171679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zfs: introduce option to control hibernation
+Date: Thu, 05 May 2022 16:24:32 +0000
+Message-ID: <171680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171679/commits/7655d19fc2235edbc583183218b9ba8a2eff481d
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171680
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The glibc update broke compiling dxc. Update and fix compilation.
+###### Description of changes
 
-- Use ninja because it's faster and fixes compilation (uhm, yes, no idea
-  why)
-- Remove the comment about using submodules only for .git, they are
-  actually used for SPIR-V
-- The way default CMake flags are passed changed
-- Add myself as maintainer
+This should close https://github.com/NixOS/nixpkgs/issues/106093.
+
+Since ZFS is not hibernation friendly at the moment (see https://github.com/openzfs/zfs/issues/260) I think disabling hibernation by default is a safe measure to prevent data loss.
+
+Kernel doc for this param https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/kernel-parameters.txt#L3559.
+
+Since this is a breaking change, I have added a observation on release notes for 22.11.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../directx-shader-compiler/default.nix       | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/tools/graphics/directx-shader-compiler/default.nix b/pkgs/tools/graphics/directx-shader-compiler/default.nix
-index 5baedaab11ee..bfc87f20bb8f 100644
---- a/pkgs/tools/graphics/directx-shader-compiler/default.nix
-+++ b/pkgs/tools/graphics/directx-shader-compiler/default.nix
-@@ -1,8 +1,8 @@
--{ lib, stdenv, fetchFromGitHub, cmake, python3, git }:
-+{ lib, stdenv, fetchFromGitHub, cmake, ninja, python3, git }:
- 
- stdenv.mkDerivation rec {
-   pname = "directx-shader-compiler";
--  version = "1.6.2106";
-+  version = "1.6.2112";
- 
-   # Put headers in dev, there are lot of them which aren't necessary for
-   # using the compiler binary.
-@@ -12,20 +12,13 @@ stdenv.mkDerivation rec {
-     owner = "microsoft";
-     repo = "DirectXShaderCompiler";
-     rev = "v${version}";
--    sha256 = "6kQgAESYiQ06LkiGTfDBYwd/ORLSm1W+BcO+OUp4yXY=";
--    # We rely on the side effect of leaving the .git directory here for the
--    # version-grabbing functionality of the build system.
-+    hash = "sha256-+oh7oWJCE0CLehnqpE2J9aIfMFbtfLAKwI9ETmCg/TA=";
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ cmake git python3 ];
-+  nativeBuildInputs = [ cmake git ninja python3 ];
- 
--  configurePhase = ''
--    # Requires some additional flags to cmake from a file in the repo
--    additionalCMakeFlags=$(< utils/cmake-predefined-config-params)
--    cmakeFlags="$additionalCMakeFlags''${cmakeFlags:+ $cmakeFlags}"
--    cmakeConfigurePhase
--  '';
-+  cmakeFlags = [ "-C../cmake/caches/PredefinedParams.cmake" ];
- 
-   # The default install target installs heaps of LLVM stuff.
-   #
-@@ -45,6 +38,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/microsoft/DirectXShaderCompiler";
-     platforms = with platforms; linux ++ darwin;
-     license = licenses.ncsa;
--    maintainers = with maintainers; [ expipiplus1 ];
-+    maintainers = with maintainers; [ expipiplus1 Flakebi ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/171680
+base-commit: e9dd45e8c0e08b2bfec7bfb426117ca21020cafa
