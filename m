@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meld: Fix view not rendering with adwaita-icon-theme 42 due to removed icons
-Date: Thu, 05 May 2022 22:48:26 +0000
-Message-ID: <171273.merged.1651790906@nixpkgs.nixlore.dev>
-In-Reply-To: <171273@nixpkgs.nixlore.dev>
-References: <171273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.hy: 1.0a3 -> 1.0a4; hy: replace it with python3Packages.hy; hyrule: init at 0.1
+Date: Thu, 05 May 2022 22:55:57 +0000
+Message-ID: <171432.r964032060@nixpkgs.nixlore.dev>
+In-Reply-To: <171432@nixpkgs.nixlore.dev>
+References: <171432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171273
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171432#pullrequestreview-964032060
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e7cc37ca46b7e6daa477f8ccdd460797a5182d9.
+Approved.
+
+LGTM
+
+Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
