@@ -1,15 +1,28 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] R 4.2.0
-Date: Thu, 05 May 2022 18:17:02 +0000
-Message-ID: <171597.c1118904299@nixpkgs.nixlore.dev>
-In-Reply-To: <171597@nixpkgs.nixlore.dev>
-References: <171597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timeular: 4.7.1 -> 4.8.0
+Date: Thu, 05 May 2022 18:18:29 +0000
+Message-ID: <171693.rc866190425@nixpkgs.nixlore.dev>
+In-Reply-To: <171693.patch.27194d6afb0d@nixpkgs.nixlore.dev>
+References: <171693@nixpkgs.nixlore.dev> <171693.patch.27194d6afb0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171597#issuecomment-1118904299
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171693#discussion_r866190425
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A lot of the new failures seem to be timeouts (hitting Hydra's 2hr limit!), meaning that we should probably look for a root cause before the next mass rebuild.
+> diff --git a/pkgs/applications/office/timeular/default.nix b/pkgs/applications/office/timeular/default.nix
+> @@ -7,13 +7,13 @@
+>  }:
+>  
+>  let
+> -  version = "4.7.1";
+> +  version = "4.8.0";
+>    pname = "timeular";
+>    name = "${pname}-${version}";
+
+```suggestion
+```
+
+you should just be able to inherit them both
