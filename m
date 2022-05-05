@@ -1,28 +1,40 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] intel-compute-runtime: 21.42.21270 -> 22.17.23034
-Date: Thu, 05 May 2022 22:02:07 +0000
-Message-ID: <171656.rc866346987@nixpkgs.nixlore.dev>
-In-Reply-To: <171656.patch.4b227488a13f@nixpkgs.nixlore.dev>
-References: <171656@nixpkgs.nixlore.dev> <171656.patch.4b227488a13f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pre-commit: 2.18.1 -> 2.19.0
+Date: Thu, 05 May 2022 22:03:53 +0000
+Message-ID: <171725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171656#discussion_r866346987
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171725
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
-> @@ -64,7 +81,9 @@ stdenv.mkDerivation rec {
->    '';
->  
->    cmakeFlags = [
-> +    "-Wno-dev"
->      "-DVC_INTRINSICS_SRC=${vc_intrinsics_src}"
-> +    "-DIGC_OPTION__SPIRV_TOOLS_MODE=Prebuilds"
->      "-DINSTALL_SPIRVDLL=0"
+###### Description of changes
+https://github.com/pre-commit/pre-commit/releases/tag/v2.19.0
 
-CMake Warning:
-  Manually-specified variables were not used by the project:
-    ...
-    INSTALL_SPIRVDLL
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171725
+base-commit: 5ddae4097c18875b36119833467cdd8a30931815
