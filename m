@@ -1,34 +1,24 @@
-From: "Dmitry Bogatov" <github-v1@kaction.cc>
+From: "jmercouris" <jmercouris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/development/python-modules/sphinx-better-theme/default.nix
-Date: Thu, 05 May 2022 00:31:05 +0000
-Message-ID: <171595.patch.3636e3fabe5f@nixpkgs.nixlore.dev>
-In-Reply-To: <171595@nixpkgs.nixlore.dev>
-References: <171595@nixpkgs.nixlore.dev>
+Subject: Kalendar
+Date: Thu, 05 May 2022 00:43:45 +0000
+Message-ID: <171596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171595/commits/3636e3fabe5f5b9a91dded0c9f9873b49f6c04af
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171596
+X-GitHub-Login: jmercouris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- .../development/python-modules/sphinx-better-theme/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+**Project description**
+Kalendar is a KDE calendar.
 
-diff --git a/pkgs/development/python-modules/sphinx-better-theme/default.nix b/pkgs/development/python-modules/sphinx-better-theme/default.nix
-index b71e0422a2e1..8227eca47d84 100644
---- a/pkgs/development/python-modules/sphinx-better-theme/default.nix
-+++ b/pkgs/development/python-modules/sphinx-better-theme/default.nix
-@@ -11,8 +11,9 @@ buildPythonPackage rec {
-     rev = "v${version}";
-     sha256 = "07lhfmsjcfzcchsjzh6kxdq5s47j2a6lb5wv3m1kmv2hcm3gvddh";
-   };
--  propagatedBuildInputs = [ ];
-+
-   nativeBuildInputs = [ sphinxHook ];
-+
-   pythonImportsCheck = [ "better" ];
- 
-   meta = with lib; {
+**Metadata**
+
+* homepage URL: https://apps.kde.org/kalendar/
+* source URL: https://github.com/KDE/kalendar
+* license: gpl3+
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171596
