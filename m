@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 14.10.1 -> 14.10.2
-Date: Fri, 06 May 2022 11:40:00 +0000
-Message-ID: <171801.merged.1651837200@nixpkgs.nixlore.dev>
-In-Reply-To: <171801@nixpkgs.nixlore.dev>
-References: <171801@nixpkgs.nixlore.dev>
+Subject: Re: allowUnfree is broken
+Date: Fri, 06 May 2022 11:42:59 +0000
+Message-ID: <171810.c1119528929@nixpkgs.nixlore.dev>
+In-Reply-To: <171810@nixpkgs.nixlore.dev>
+References: <171810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171801
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171810#issuecomment-1119528929
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as defb285c96a521555d48e8757bc482f71e8dd12f.
+Thanks for missing `allowUnfreePredicate`, so that one still works :)
