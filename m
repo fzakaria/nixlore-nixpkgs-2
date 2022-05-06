@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rickhull" <rickhull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add pythonPackages.csv-diff and dependencies
-Date: Fri, 06 May 2022 12:11:28 +0000
-Message-ID: <146990.r964561745@nixpkgs.nixlore.dev>
-In-Reply-To: <146990@nixpkgs.nixlore.dev>
-References: <146990@nixpkgs.nixlore.dev>
+Subject: Re: rubyPackages.rmagick fails to install
+Date: Fri, 06 May 2022 13:05:51 +0000
+Message-ID: <146987.c1119596805@nixpkgs.nixlore.dev>
+In-Reply-To: <146987@nixpkgs.nixlore.dev>
+References: <146987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146990#pullrequestreview-964561745
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146987#issuecomment-1119596805
+X-GitHub-Login: rickhull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> `extconf.rb:219:in ``': No such file or directory - file (Errno::ENOENT)`
+
+I'd guess the nixpkg `file` is missing from the the `buildInputs`, maybe here:
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/ruby-modules/gem-config/default.nix#L546
