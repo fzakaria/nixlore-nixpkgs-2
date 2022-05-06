@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.limits: fix input tarball non-reproducibility
-Date: Fri, 06 May 2022 16:38:58 +0000
-Message-ID: <171832.c1119800947@nixpkgs.nixlore.dev>
+Date: Fri, 06 May 2022 16:40:33 +0000
+Message-ID: <171832.c1119802051@nixpkgs.nixlore.dev>
 In-Reply-To: <171832@nixpkgs.nixlore.dev>
 References: <171832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171832#issuecomment-1119800947
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171832#issuecomment-1119802051
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/84312
+Interesting, thank you! I didn't know about this quirk.
