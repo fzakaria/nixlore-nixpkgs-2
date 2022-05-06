@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [21.11] llvmPackages_14: 14.0.0rc1 -> 14.0.1
-Date: Fri, 06 May 2022 19:28:34 +0000
-Message-ID: <171556.merged.1651865314@nixpkgs.nixlore.dev>
-In-Reply-To: <171556@nixpkgs.nixlore.dev>
-References: <171556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-watcom-v2-unwrapped: unstable-2022-05-03 -> unstable-2022-05-04
+Date: Fri, 06 May 2022 19:46:30 +0000
+Message-ID: <171786.merged.1651866390@nixpkgs.nixlore.dev>
+In-Reply-To: <171786@nixpkgs.nixlore.dev>
+References: <171786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171556
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171786
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as ad667404474314806d8071eec4c8ec0db95c17e4.
+Merged into master as b43810f533d9c904ee2ecf39bf116872df3fe09b.
