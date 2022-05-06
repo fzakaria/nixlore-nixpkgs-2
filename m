@@ -1,44 +1,40 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.perl: fix build
-Date: Fri, 06 May 2022 19:48:44 +0000
-Message-ID: <171854.patch.4761e5037253@nixpkgs.nixlore.dev>
-In-Reply-To: <171854@nixpkgs.nixlore.dev>
-References: <171854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prosody: support mod_http_file_share
+Date: Fri, 06 May 2022 20:02:51 +0000
+Message-ID: <171855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171854/commits/4761e5037253e22d47b389ebbb318d355db6bd80
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171855
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This perl-cross upgrade brings in a single new commit, by me, that
-fixes the pkgsStatic.perl build.
+###### Motivation for this change
+Add some support for [mod_http_file_share](https://prosody.im/doc/modules/mod_http_file_share) available with the new [prosody 0.12.0](https://prosody.im/doc/release/0.12.0). It's not at feature-parity with the old [mod_http_upload](https://modules.prosody.im/mod_http_upload), hence this proposal introduces a new `httpFileShare` group of options. `freeformType` is used for extensibility and we may want to type some options later on.
 
-Fixes: d1adf502779 ("perl: use pkgs.zlib instead of bundled zlib")
+###### Things done
+- [X] Add option `services.prosody.httpFileShare`
+- [X] Add an entry in `httpDiscoItems` for cases where the domain is not a sub-domain of the main domain.
+- [X] Fix `xmppComplianceSuite` assertion.
+- [X] Document that `httpUploadPath` is only for `mod_http_upload` (`mod_http_file_share` stores in `/var/lib/prosody/<escaped-component-name>/`)
+- [X] Tested only on my own prosody server and Gajim.
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/interpreters/perl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index 9c3c34c73aad..5d6e8e025076 100644
---- a/pkgs/development/interpreters/perl/default.nix
-+++ b/pkgs/development/interpreters/perl/default.nix
-@@ -197,14 +197,14 @@ let
-       priority = 6; # in `buildEnv' (including the one inside `perl.withPackages') the library files will have priority over files in `perl`
-     };
-   } // optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) rec {
--    crossVersion = "1.3.7"; # Mar 15, 2022
-+    crossVersion = "31dac3e264a7f1f53dbf49570771123ebd514055"; # May 03, 2022
- 
-     perl-cross-src = fetchFromGitHub {
--      name = "perl-cross-${crossVersion}";
-+      name = "perl-cross-unstable-${crossVersion}";
-       owner = "arsv";
-       repo = "perl-cross";
-       rev = crossVersion;
--      sha256 = "sha256-F7Vi3RAgIE/3NPlbD5zQ3Q8Ex9ddXTC4zoCRaOxXK0A=";
-+      sha256 = "sha256-5hLUP34WwTFRsG0o8zSJm8WM3WfBAhHeYrrQF2MtMKc=";
-     };
- 
-     depsBuildBuild = [ buildPackages.stdenv.cc makeWrapper ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/171855
+base-commit: 50b636da4a71664532583c800209e7a9e88c9e36
