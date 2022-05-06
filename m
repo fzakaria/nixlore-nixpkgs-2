@@ -1,77 +1,99 @@
-From: "Arjan Schrijver" <github@anymore.nl>
+From: "RasmusRendal" <RasmusRendal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pls: init at 4.0.3
-Date: Fri, 06 May 2022 12:22:57 +0000
-Message-ID: <171814.patch.fd33656e3d31@nixpkgs.nixlore.dev>
-In-Reply-To: <171814@nixpkgs.nixlore.dev>
-References: <171814@nixpkgs.nixlore.dev>
+Subject: gnum4: Does not build with mingwW64
+Date: Fri, 06 May 2022 12:25:45 +0000
+Message-ID: <171815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171814/commits/fd33656e3d31f83bb40cb7e2ad4238a5dda74d55
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171815
+X-GitHub-Login: RasmusRendal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pls/default.nix | 38 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/tools/misc/pls/default.nix
+### Describe the bug
+When I try and build gnu M4 with the mingwW64 toolchain, I get the following error:
+```
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(fopen.o): in function `memcpy':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:202: undefined reference to `__memcpy_chk'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(setlocale.o): in function `memcpy':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:202: undefined reference to `__memcpy_chk'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: /nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:202: undefined reference to `__memcpy_chk'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: /nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:202: undefined reference to `__memcpy_chk'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(strerror.o): in function `memcpy':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:202: undefined reference to `__memcpy_chk'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(strerror.o): in function `sprintf':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/stdio.h:386: undefined reference to `__chk_fail'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(localcharset.o): in function `strcpy':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:228: undefined reference to `__strcpy_chk'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(localcharset.o): in function `sprintf':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/stdio.h:386: undefined reference to `__chk_fail'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(localename.o): in function `strcpy':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:228: undefined reference to `__strcpy_chk'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(nl_langinfo.o): in function `strcpy':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:228: undefined reference to `__strcpy_chk'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(nl_langinfo.o): in function `memmove':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:214: undefined reference to `__memmove_chk'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(nl_langinfo.o): in function `strcpy':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:228: undefined reference to `__strcpy_chk'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: /nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:228: undefined reference to `__strcpy_chk'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(nl_langinfo.o): in function `sprintf':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/stdio.h:386: undefined reference to `__chk_fail'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(nl_langinfo.o): in function `memcpy':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:202: undefined reference to `__memcpy_chk'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(vasnprintf.o): in function `sprintf':
+/nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/stdio.h:386: undefined reference to `__chk_fail'
+/nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: /nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/stdio.h:386: undefined reference to `__chk_fail'
+collect2: error: ld returned 1 exit status
+make[2]: *** [Makefile:2015: m4.exe] Error 1
+make[2]: Leaving directory '/build/m4-1.4.19/src'
+make[1]: *** [Makefile:2018: all-recursive] Error 1
+make[1]: Leaving directory '/build/m4-1.4.19'
+make: *** [Makefile:1974: all] Error 2
+error: builder for '/nix/store/54sinkm3r9xi2h4vzg48di18wz739yb0-gnum4-x86_64-w64-mingw32-1.4.19.drv' failed with exit code 2;
+       last 10 log lines:
+       > /nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/string.h:202: undefined reference to `__memcpy_chk'
+       > /nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: ../lib/libm4.a(vasnprintf.o): in function `sprintf':
+       > /nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/stdio.h:386: undefined reference to `__chk_fail'
+       > /nix/store/adb9g876bb4yz4bh4maps9gnzq8d5mkz-x86_64-w64-mingw32-binutils-2.35.2/bin/x86_64-w64-mingw32-ld: /nix/store/w6fy7c8qj11s2k06mbdhj3cq580dydnl-x86_64-w64-mingw32-stage-final-gcc-debug-10.3.0/x86_64-w64-mingw32/sys-include/stdio.h:386: undefined reference to `__chk_fail'
+       > collect2: error: ld returned 1 exit status
+       > make[2]: *** [Makefile:2015: m4.exe] Error 1
+       > make[2]: Leaving directory '/build/m4-1.4.19/src'
+       > make[1]: *** [Makefile:2018: all-recursive] Error 1
+       > make[1]: Leaving directory '/build/m4-1.4.19'
+       > make: *** [Makefile:1974: all] Error 2
+       For full logs, run 'nix log /nix/store/54sinkm3r9xi2h4vzg48di18wz739yb0-gnum4-x86_64-w64-mingw32-1.4.19.drv'.
+```
+### Steps To Reproduce
+Run the command `nix-build '<nixpkgs>' -A pkgsCross.mingwW64.gnum4`
 
-diff --git a/pkgs/tools/misc/pls/default.nix b/pkgs/tools/misc/pls/default.nix
-new file mode 100644
-index 000000000000..c9cb7e98bc02
---- /dev/null
-+++ b/pkgs/tools/misc/pls/default.nix
-@@ -0,0 +1,38 @@
-+{ lib, python3, fetchFromGitHub }:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "pls";
-+  version = "4.0.3";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "dhruvkb";
-+    repo = "pls";
-+    rev = version;
-+    sha256 = "sha256-cVTIWSOx3FwF3QPak3eIIIgQ1O9JF5e5ILpcHQ4qI6k=";
-+  };
-+
-+  nativeBuildInputs = [ python3.pkgs.poetry-core ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    pyyaml
-+    rich
-+  ];
-+
-+  checkInputs = with python3.pkgs; [
-+    freezegun
-+    jsonschema
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [ "tests/" "--ignore=tests/e2e" ];
-+
-+  pythonImportsCheck = [ "pls" ];
-+
-+  meta = with lib; {
-+    homepage = "https://dhruvkb.github.io/pls/";
-+    description = "Prettier and powerful ls";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ arjan-s ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 377656e0d2f8..e1c2d0cab37b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9401,6 +9401,8 @@ with pkgs;
- 
-   plowshare = callPackage ../tools/misc/plowshare { };
- 
-+  pls = callPackage ../tools/misc/pls { };
-+
-   pm2 = nodePackages.pm2;
- 
-   pngcheck = callPackage ../tools/graphics/pngcheck { };
+### Additional context
+The override:
+```nix
+gnum4 = super.gnum4.overrideAttrs (oldAttrs: rec {
+  configureFlags = oldAttrs.configureFlags ++ [ "CFLAGS=-fno-stack-protector" ];
+});
+```
+makes it build, but I don't know if it's the correct fix.
+
+### Notify maintainers
+
+@toonn
+@KAction
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.5, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `"nixos-21.11.337381.d4191fe35cb, nixos-unstable-22.05pre365028.710fed5a248"`
+ - channels(rendal): `"home-manager-21.11, nixos-unstable-22.05pre356435.7f9b6e2babf"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171815
