@@ -1,40 +1,77 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Arjan Schrijver" <github@anymore.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pls: init at 4.0.3
-Date: Fri, 06 May 2022 12:22:56 +0000
-Message-ID: <171814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pls: init at 4.0.3
+Date: Fri, 06 May 2022 12:22:57 +0000
+Message-ID: <171814.patch.fd33656e3d31@nixpkgs.nixlore.dev>
+In-Reply-To: <171814@nixpkgs.nixlore.dev>
+References: <171814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171814/commits/fd33656e3d31f83bb40cb7e2ad4238a5dda74d55
 X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add new package [pls](https://dhruvkb.github.io/pls/).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171814
-base-commit: 964a472f414339b48417563cc81fcea4394d07fd
+ pkgs/tools/misc/pls/default.nix | 38 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/tools/misc/pls/default.nix
+
+diff --git a/pkgs/tools/misc/pls/default.nix b/pkgs/tools/misc/pls/default.nix
+new file mode 100644
+index 000000000000..c9cb7e98bc02
+--- /dev/null
++++ b/pkgs/tools/misc/pls/default.nix
+@@ -0,0 +1,38 @@
++{ lib, python3, fetchFromGitHub }:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "pls";
++  version = "4.0.3";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "dhruvkb";
++    repo = "pls";
++    rev = version;
++    sha256 = "sha256-cVTIWSOx3FwF3QPak3eIIIgQ1O9JF5e5ILpcHQ4qI6k=";
++  };
++
++  nativeBuildInputs = [ python3.pkgs.poetry-core ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pyyaml
++    rich
++  ];
++
++  checkInputs = with python3.pkgs; [
++    freezegun
++    jsonschema
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [ "tests/" "--ignore=tests/e2e" ];
++
++  pythonImportsCheck = [ "pls" ];
++
++  meta = with lib; {
++    homepage = "https://dhruvkb.github.io/pls/";
++    description = "Prettier and powerful ls";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ arjan-s ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 377656e0d2f8..e1c2d0cab37b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9401,6 +9401,8 @@ with pkgs;
+ 
+   plowshare = callPackage ../tools/misc/plowshare { };
+ 
++  pls = callPackage ../tools/misc/pls { };
++
+   pm2 = nodePackages.pm2;
+ 
+   pngcheck = callPackage ../tools/graphics/pngcheck { };
