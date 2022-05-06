@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RasmusRendal" <RasmusRendal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init r53-ddns at 1.0.1
-Date: Wed, 04 May 2022 00:12:05 +0000
-Message-ID: <163220.c1116784545@nixpkgs.nixlore.dev>
-In-Reply-To: <163220@nixpkgs.nixlore.dev>
-References: <163220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xxHash: Build with cmake and allow all platforms
+Date: Fri, 06 May 2022 12:28:59 +0000
+Message-ID: <163279.c1119564567@nixpkgs.nixlore.dev>
+In-Reply-To: <163279@nixpkgs.nixlore.dev>
+References: <163279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163220#issuecomment-1116784545
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163279#issuecomment-1119564567
+X-GitHub-Login: RasmusRendal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both solutions would be fine.
+@orivej, did you see this?
