@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sov: init at 0.63
-Date: Fri, 06 May 2022 16:27:34 +0000
-Message-ID: <170459.c1119791533@nixpkgs.nixlore.dev>
-In-Reply-To: <170459@nixpkgs.nixlore.dev>
-References: <170459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.24.4 -> 0.25.0
+Date: Fri, 06 May 2022 18:12:07 +0000
+Message-ID: <170545.c1119867080@nixpkgs.nixlore.dev>
+In-Reply-To: <170545@nixpkgs.nixlore.dev>
+References: <170545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170459#issuecomment-1119791533
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170545#issuecomment-1119867080
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've tried to build this again using `nightly` as the source version and it's still failing for the same reasons.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/13
+I'm out of ideas, and don't have the time to do a deep dive to learn more about the Kitty code base to actually identify the issue here.
+
+If folks have ideas/suggestions, I'm happy to try implement them to get his building, but I'm no longer actively trying to find a solution.
