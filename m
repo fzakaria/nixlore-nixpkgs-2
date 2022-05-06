@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnote: 0.4.0 -> 0.5.0-hotfix-2
-Date: Fri, 06 May 2022 13:17:17 +0000
-Message-ID: <171757.merged.1651843037@nixpkgs.nixlore.dev>
-In-Reply-To: <171757@nixpkgs.nixlore.dev>
-References: <171757@nixpkgs.nixlore.dev>
+Subject: Re: Tor Browser currently broken
+Date: Fri, 06 May 2022 13:23:42 +0000
+Message-ID: <171559.c1119618688@nixpkgs.nixlore.dev>
+In-Reply-To: <171559@nixpkgs.nixlore.dev>
+References: <171559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171757
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171559#issuecomment-1119618688
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c767cecaad04e177355a139760ac5a59ca26c4dd.
+https://github.com/NixOS/nixpkgs/pull/171820
