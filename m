@@ -1,19 +1,15 @@
-From: "dancek" <dancek@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] illum: Prevent segfault when unplugging keyboards
-Date: Fri, 06 May 2022 10:17:28 +0000
-Message-ID: <171709.r964451984@nixpkgs.nixlore.dev>
-In-Reply-To: <171709@nixpkgs.nixlore.dev>
-References: <171709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix and update alfaview to 8.43.0
+Date: Fri, 06 May 2022 10:18:14 +0000
+Message-ID: <171772.merged.1651832294@nixpkgs.nixlore.dev>
+In-Reply-To: <171772@nixpkgs.nixlore.dev>
+References: <171772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171709#pullrequestreview-964451984
-X-GitHub-Login: dancek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171772
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me (I didn't test it, though).
-
-Reviewed-by: dancek <dancek@users.noreply.github.com>
+Merged into master as 6f33598b7e456db6a5ca207297aa99a76e615075.
