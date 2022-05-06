@@ -1,17 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium: 0.50.3 -> 0.51.2
-Date: Fri, 06 May 2022 15:16:23 +0000
-Message-ID: <171539.c1119729920@nixpkgs.nixlore.dev>
-In-Reply-To: <171539@nixpkgs.nixlore.dev>
-References: <171539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Add mingwW64-llvm cross-system.
+Date: Fri, 06 May 2022 15:27:22 +0000
+Message-ID: <171418.c1119740298@nixpkgs.nixlore.dev>
+In-Reply-To: <171418@nixpkgs.nixlore.dev>
+References: <171418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171539#issuecomment-1119729920
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171418#issuecomment-1119740298
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build trilium-server
-@ofborg build trilium-desktop
-@ofborg test trilium-server
+Back on staging, needed to patch libtool
