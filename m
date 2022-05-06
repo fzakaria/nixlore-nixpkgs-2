@@ -1,69 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.pylint-django: 2.5.2 -> 2.5.3
-Date: Fri, 06 May 2022 21:15:01 +0000
-Message-ID: <171866.patch.d5681e0473cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] prospector: 1.5.1 -> 1.7.7
+Date: Fri, 06 May 2022 21:15:02 +0000
+Message-ID: <171866.patch.47bed4ae046a@nixpkgs.nixlore.dev>
 In-Reply-To: <171866@nixpkgs.nixlore.dev>
 References: <171866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171866/commits/d5681e0473cf43eb452185060fa7870ebfc2f53c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171866/commits/47bed4ae046a397b06318cc6ca2cfdfdf0bd7b06
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylint-django/default.nix        | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/tools/prospector/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint-django/default.nix b/pkgs/development/python-modules/pylint-django/default.nix
-index 61d49bd3ba0d..ca26f11ccb3b 100644
---- a/pkgs/development/python-modules/pylint-django/default.nix
-+++ b/pkgs/development/python-modules/pylint-django/default.nix
-@@ -1,24 +1,25 @@
- { lib
- , buildPythonPackage
--, coverage
- , django
- , factory_boy
- , fetchFromGitHub
--, isPy3k
- , pylint-plugin-utils
- , pytestCheckHook
-+, pythonOlder
- }:
+diff --git a/pkgs/development/tools/prospector/default.nix b/pkgs/development/tools/prospector/default.nix
+index 2f58737637f6..0d6e5de4cfe5 100644
+--- a/pkgs/development/tools/prospector/default.nix
++++ b/pkgs/development/tools/prospector/default.nix
+@@ -11,20 +11,22 @@ with python3.pkgs;
  
- buildPythonPackage rec {
-   pname = "pylint-django";
--  version = "2.5.2";
--  disabled = !isPy3k;
-+  version = "2.5.3";
-+  format = "setuptools";
+ buildPythonApplication rec {
+   pname = "prospector";
+-  version = "1.5.1";
++  version = "1.7.7";
+   format = "pyproject";
 +
-+  disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.6.1";
  
-   src = fetchFromGitHub {
+   src = pkgs.fetchFromGitHub {
      owner = "PyCQA";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-VgGdV1T154LauclGo6jpLPUrYn5vTOWwvO4IXQ9se7c=";
-+    hash = "sha256-5xEXjNMkOetRM9NDz0S4DsC6v39YQi34s2s+Fs56hYU=";
+     rev = version;
+-    sha256 = "17f822cxrvcvnrzdx1a9fyi9afljq80b6g6z1k2bqa1vs21gwv7l";
++    hash = "sha256-sbPZmVeJtNphtjuZEfKcUgty9bJ3E/2Ya9RuX3u/XEs=";
    };
  
-   propagatedBuildInputs = [
-@@ -27,7 +28,6 @@ buildPythonPackage rec {
-   ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'pep8-naming = ">=0.3.3,<=0.10.0"' 'pep8-naming = "*"'
++      --replace 'pep8-naming = ">=0.3.3,<=0.10.0"' 'pep8-naming = "*"' \
++      --replace 'mccabe = "^0.6.0"' 'mccabe = "*"'
+   '';
  
-   checkInputs = [
--    coverage
-     factory_boy
-     pytestCheckHook
-   ];
-@@ -38,6 +38,7 @@ buildPythonPackage rec {
-     "external_factory_boy_noerror"
-     "func_noerror_foreign_key_attributes"
-     "func_noerror_foreign_key_key_cls_unbound"
-+    "test_everything"
-   ];
- 
-   pythonImportsCheck = [
+   nativeBuildInputs = [
+@@ -61,9 +63,7 @@ buildPythonApplication rec {
+   meta = with lib; {
+     description = "Tool to analyse Python code and output information about errors, potential problems, convention violations and complexity";
+     homepage = "https://github.com/PyCQA/prospector";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [
+-      kamadorueda
+-    ];
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ kamadorueda ];
+   };
+ }
