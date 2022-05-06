@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pleroma: 2.4.2 -> 2.4.3
-Date: Fri, 06 May 2022 10:41:07 +0000
-Message-ID: <171788.merged.1651833667@nixpkgs.nixlore.dev>
-In-Reply-To: <171788@nixpkgs.nixlore.dev>
-References: <171788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] ecdsautils: 0.4.0 -> 0.4.1
+Date: Fri, 06 May 2022 11:20:21 +0000
+Message-ID: <171684.merged.1651836021@nixpkgs.nixlore.dev>
+In-Reply-To: <171684@nixpkgs.nixlore.dev>
+References: <171684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171788
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171684
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 723af2912bdf290dc094736a11f495fbac978f5a.
+Merged into release-21.11 as 8ec49a8e2c93ffeac0e52850069e8ea7029107ad.
