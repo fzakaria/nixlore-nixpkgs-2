@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: warn if strict reverse path filtering is in use.
-Date: Fri, 06 May 2022 21:21:50 +0000
-Message-ID: <170851.merged.1651872110@nixpkgs.nixlore.dev>
-In-Reply-To: <170851@nixpkgs.nixlore.dev>
-References: <170851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wine{Unstable,Staging}: 7.4 -> 7.8; winetricks: 20210825 -> 20220411
+Date: Fri, 06 May 2022 21:32:36 +0000
+Message-ID: <170943.c1120022937@nixpkgs.nixlore.dev>
+In-Reply-To: <170943@nixpkgs.nixlore.dev>
+References: <170943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170851
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170943#issuecomment-1120022937
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d21ebc62bf8029fd75fc6dbc61a1683297440197.
+Still trying to find out how/when/why we lost the ability to parallel build...
