@@ -1,31 +1,20 @@
-From: "ckie" <git-525ff67@ckie.dev>
+From: "robockie" <robockie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] polybar: add ckie to maintainers
-Date: Fri, 06 May 2022 20:54:05 +0000
-Message-ID: <171860.patch.8a5fcd583fd1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polybar: 3.6.2 -> 3.6.3
+Date: Fri, 06 May 2022 20:57:46 +0000
+Message-ID: <171860.c1120002804@nixpkgs.nixlore.dev>
 In-Reply-To: <171860@nixpkgs.nixlore.dev>
 References: <171860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171860/commits/8a5fcd583fd14ebbcd6654fbcbd35ec14aa96a28
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171860#issuecomment-1120002804
+X-GitHub-Login: robockie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/polybar/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 171860` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
-index ab99adbc4874..b670f85f7a60 100644
---- a/pkgs/applications/misc/polybar/default.nix
-+++ b/pkgs/applications/misc/polybar/default.nix
-@@ -120,7 +120,7 @@ stdenv.mkDerivation rec {
-       having a black belt in shell scripting.
-     '';
-     license = licenses.mit;
--    maintainers = with maintainers; [ afldcr Br1ght0ne fortuneteller2k ];
-+    maintainers = with maintainers; [ afldcr Br1ght0ne fortuneteller2k ckie ];
-     platforms = platforms.linux;
-   };
- }
+  2 packages built:
+
+- polybar
+- polybarFull
