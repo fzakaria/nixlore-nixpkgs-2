@@ -1,349 +1,200 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nodePackages: update/cleanup documentation
-Date: Fri, 06 May 2022 21:09:18 +0000
-Message-ID: <171863.patch.ef3ed931d2ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nodePackages: get more packages building
+Date: Fri, 06 May 2022 21:09:19 +0000
+Message-ID: <171863.patch.628a10754652@nixpkgs.nixlore.dev>
 In-Reply-To: <171863@nixpkgs.nixlore.dev>
 References: <171863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863/commits/ef3ed931d2efd8a891f54bb4ea6e0beda4858503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863/commits/628a1075465207360a555953f1da729bc1b96a04
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../javascript.section.md                     | 185 +++++++++---------
- 1 file changed, 91 insertions(+), 94 deletions(-)
+Packages that now build:
+* "@electron-forge/cli
+* "@hyperspace/cli"/hyperspace-cli
+* "@medable/mdctl-cli"
+* thelounge-plugin-giphy
+* vega-cli
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 817317804923..19e31ea69026 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -8,19 +8,16 @@ The various tools available will be listed in the [tools-overview](#javascript-t
+Also move `pkgs.makeWrapper` from `buildInputs` to `nativeBuildInputs`
+in overrides.
+---
+ pkgs/development/node-packages/overrides.nix | 85 ++++++++++----------
+ 1 file changed, 43 insertions(+), 42 deletions(-)
+
+diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+index f4d70e4f9b1e..7ddb3448601f 100644
+--- a/pkgs/development/node-packages/overrides.nix
++++ b/pkgs/development/node-packages/overrides.nix
+@@ -23,8 +23,32 @@ final: prev: {
+   };
  
- ## Getting unstuck / finding code examples
+   "@electron-forge/cli" = prev."@electron-forge/cli".override {
+-    buildInputs = [ final.node-pre-gyp final.rimraf ];
++    buildInputs = [ final.node-gyp-build ];
++  };
++
++  "@hyperspace/cli" = prev."@hyperspace/cli".override {
++    nativeBuildInputs = [ pkgs.makeWrapper ];
++    buildInputs = [ final.node-gyp-build ];
++    postInstall = ''wrapProgram "$out/bin/hyp" --prefix PATH : ${ lib.makeBinPath [ nodejs ] }'';
+   };
++  hyperspace-cli = final."@hyperspace/cli";
++
++  "@medable/mdctl-cli" = prev."@medable/mdctl-cli".override {
++    nativeBuildInputs = with pkgs; with darwin.apple_sdk.frameworks; [
++      glib
++      libsecret
++      pkg-config
++    ] ++ lib.optionals stdenv.isDarwin [
++      AppKit
++      Security
++    ];
++    buildInputs = [
++      final.node-gyp-build
++      final.node-pre-gyp
++      nodejs
++    ];
++  };
++  mdctl-cli = final."@medable/mdctl-cli";
  
--If you find you are lacking inspiration for packing javascript applications, the links below might prove useful.
--Searching online for prior art can be helpful if you are running into solved problems.
-+If you find you are lacking inspiration for packing javascript applications, the links below might prove useful. Searching online for prior art can be helpful if you are running into solved problems.
+   autoprefixer = prev.autoprefixer.override {
+     nativeBuildInputs = [ pkgs.makeWrapper ];
+@@ -54,7 +78,7 @@ final: prev: {
+   };
  
- ### Github
+   bower2nix = prev.bower2nix.override {
+-    buildInputs = [ pkgs.makeWrapper ];
++    nativeBuildInputs = [ pkgs.makeWrapper ];
+     postInstall = ''
+       for prog in bower2nix fetch-bower; do
+         wrapProgram "$out/bin/$prog" --prefix PATH : ${lib.makeBinPath [ pkgs.git pkgs.nix ]}
+@@ -128,21 +152,6 @@ final: prev: {
+     buildInputs = [ final.node-gyp-build pkgs.unbound ];
+   };
  
- - Searching Nix files for `mkYarnPackage`: <https://github.com/search?q=mkYarnPackage+language%3ANix&type=code>
+-  hyperspace-cli = prev."@hyperspace/cli".override {
+-    nativeBuildInputs = with pkgs; [
+-      makeWrapper
+-      libtool
+-      autoconf
+-      automake
+-    ];
+-    buildInputs = [ final.node-gyp-build nodejs ];
+-    postInstall = ''
+-      wrapProgram "$out/bin/hyp" --prefix PATH : ${
+-        lib.makeBinPath [ nodejs ]
+-      }
+-    '';
+-  };
 -
- - Searching just `flake.nix` files for `mkYarnPackage`: <https://github.com/search?q=mkYarnPackage+filename%3Aflake.nix&type=code>
+   ijavascript = prev.ijavascript.override (oldAttrs: {
+     preRebuild = ''
+       export NPM_CONFIG_ZMQ_EXTERNAL=true
+@@ -188,7 +197,7 @@ final: prev: {
+   };
  
- ### Gitlab
+   makam =  prev.makam.override {
+-    buildInputs = [ nodejs pkgs.makeWrapper ];
++    nativeBuildInputs = [ pkgs.makeWrapper ];
+     postFixup = ''
+       wrapProgram "$out/bin/makam" --prefix PATH : ${lib.makeBinPath [ nodejs ]}
+       ${
+@@ -212,22 +221,6 @@ final: prev: {
+     '';
+   };
  
- - Searching Nix files for `mkYarnPackage`: <https://gitlab.com/search?scope=blobs&search=mkYarnPackage+extension%3Anix>
+-  mdctl-cli = prev."@medable/mdctl-cli".override {
+-    nativeBuildInputs = with pkgs; with darwin.apple_sdk.frameworks; [
+-      glib
+-      libsecret
+-      pkg-config
+-    ] ++ lib.optionals stdenv.isDarwin [
+-      AppKit
+-      Security
+-    ];
+-    buildInputs = [
+-      final.node-gyp-build
+-      final.node-pre-gyp
+-      nodejs
+-    ];
+-  };
 -
- - Searching just `flake.nix` files for `mkYarnPackage`: <https://gitlab.com/search?scope=blobs&search=mkYarnPackage+filename%3Aflake.nix>
+   mermaid-cli = prev."@mermaid-js/mermaid-cli".override (
+   if stdenv.isDarwin
+   then {}
+@@ -271,7 +264,7 @@ final: prev: {
+   };
  
- ## Tools overview {#javascript-tools-overview}
-@@ -35,109 +32,107 @@ It is often not documented which node version is used upstream, but if it is, tr
+   node2nix = prev.node2nix.override {
+-    buildInputs = [ pkgs.makeWrapper ];
++    nativeBuildInputs = [ pkgs.makeWrapper ];
+     # We need to use master because of a fix that replaces git:// url to https://.
+     src = fetchFromGitHub {
+       owner = "svanderburg";
+@@ -437,6 +430,10 @@ final: prev: {
+     nativeBuildInputs = [ final.node-pre-gyp ];
+   };
  
- This can be a problem if upstream is using the latest and greatest and you are trying to use an earlier version of node. Some cryptic errors regarding V8 may appear.
- 
--An exception to this:
--
- ### Try to respect the package manager originally used by upstream (and use the upstream lock file) {#javascript-upstream-package-manager}
- 
- A lock file (package-lock.json, yarn.lock...) is supposed to make reproducible installations of node_modules for each tool.
- 
- Guidelines of package managers, recommend to commit those lock files to the repos. If a particular lock file is present, it is a strong indication of which package manager is used upstream.
- 
--It's better to try to use a nix tool that understand the lock file. Using a different tool might give you hard to understand error because different packages have been installed. An example of problems that could arise can be found [here](https://github.com/NixOS/nixpkgs/pull/126629). Upstream uses npm, but this is an attempt to package it with yarn2nix (that uses yarn.lock)
-+It's better to try to use a Nix tool that understand the lock file. Using a different tool might give you hard to understand error because different packages have been installed. An example of problems that could arise can be found [here](https://github.com/NixOS/nixpkgs/pull/126629). Upstream use NPM, but this is an attempt to package it with `yarn2nix` (that uses yarn.lock).
- 
- Using a different tool forces to commit a lock file to the repository. Those files are fairly large, so when packaging for nixpkgs, this approach does not scale well.
- 
- Exceptions to this rule are:
- 
--- when you encounter one of the bugs from a nix tool. In each of the tool specific instructions, known problems will be detailed. If you have a problem with a particular tool, then it's best to try another tool, even if this means you will have to recreate a lock file and commit it to nixpkgs. In general yarn2nix has less known problems and so a simple search in nixpkgs will reveal many yarn.lock files committed
--- Some lock files contain particular version of a package that has been pulled off npm for some reason. In that case, you can recreate upstream lock (by removing the original and `npm install`, `yarn`, ...) and commit this to nixpkgs.
--- The only tool that supports workspaces (a feature of npm that helps manage sub-directories with different package.json from a single top level package.json) is yarn2nix. If upstream has workspaces you should try yarn2nix.
-+- When you encounter one of the bugs from a Nix tool. In each of the tool specific instructions, known problems will be detailed. If you have a problem with a particular tool, then it's best to try another tool, even if this means you will have to recreate a lock file and commit it to nixpkgs. In general `yarn2nix` has less known problems and so a simple search in nixpkgs will reveal many yarn.lock files committed.
-+- Some lock files contain particular version of a package that has been pulled off NPM for some reason. In that case, you can recreate upstream lock (by removing the original and `npm install`, `yarn`, ...) and commit this to nixpkgs.
-+- The only tool that supports workspaces (a feature of NPM that helps manage sub-directories with different package.json from a single top level package.json) is `yarn2nix`. If upstream has workspaces you should try `yarn2nix`.
- 
- ### Try to use upstream package.json {#javascript-upstream-package-json}
- 
--Exceptions to this rule are
-+Exceptions to this rule are:
- 
--- Sometimes the upstream repo assumes some dependencies be installed globally. In that case you can add them manually to the upstream package.json (`yarn add xxx` or `npm install xxx`, ...). Dependencies that are installed locally can be executed with `npx` for cli tools. (e.g. `npx postcss ...`, this is how you can call those dependencies in the phases).
--- Sometimes there is a version conflict between some dependency requirements. In that case you can fix a version (by removing the `^`).
--- Sometimes the script defined in the package.json does not work as is. Some scripts for example use cli tools that might not be available, or cd in directory with a different package.json (for workspaces notably). In that case, it's perfectly fine to look at what the particular script is doing and break this down in the phases. In the build script you can see `build:*` calling in turns several other build scripts like `build:ui` or `build:server`. If one of those fails, you can try to separate those into:
-+- Sometimes the upstream repo assumes some dependencies be installed globally. In that case you can add them manually to the upstream package.json (`yarn add xxx` or `npm install xxx`, ...). Dependencies that are installed locally can be executed with `npx` for CLI tools. (e.g. `npx postcss ...`, this is how you can call those dependencies in the phases).
-+- Sometimes there is a version conflict between some dependency requirements. In that case you can fix a version by removing the `^`.
-+- Sometimes the script defined in the package.json does not work as is. Some scripts for example use CLI tools that might not be available, or cd in directory with a different package.json (for workspaces notably). In that case, it's perfectly fine to look at what the particular script is doing and break this down in the phases. In the build script you can see `build:*` calling in turns several other build scripts like `build:ui` or `build:server`. If one of those fails, you can try to separate those into,
- 
--```Shell
--yarn build:ui
--yarn build:server
--# OR
--npm run build:ui
--npm run build:server
--```
-+  ```sh
-+  yarn build:ui
-+  yarn build:server
-+  # OR
-+  npm run build:ui
-+  npm run build:server
-+  ```
- 
--when you need to override a package.json. It's nice to use the one from the upstream src and do some explicit override. Here is an example.
-+  when you need to override a package.json. It's nice to use the one from the upstream source and do some explicit override. Here is an example:
- 
--```nix
--patchedPackageJSON = final.runCommand "package.json" { } ''
--  ${jq}/bin/jq '.version = "0.4.0" |
--    .devDependencies."@jsdoc/cli" = "^0.2.5"
--    ${sonar-src}/package.json > $out
--'';
--```
-+  ```nix
-+  patchedPackageJSON = final.runCommand "package.json" { } ''
-+    ${jq}/bin/jq '.version = "0.4.0" |
-+      .devDependencies."@jsdoc/cli" = "^0.2.5"
-+      ${sonar-src}/package.json > $out
-+  '';
-+  ```
- 
--you will still need to commit the modified version of the lock files, but at least the overrides are explicit for everyone to see.
-+  You will still need to commit the modified version of the lock files, but at least the overrides are explicit for everyone to see.
- 
- ### Using node_modules directly {#javascript-using-node_modules}
- 
--each tool has an abstraction to just build the node_modules (dependencies) directory. you can always use the stdenv.mkDerivation with the node_modules to build the package (symlink the node_modules directory and then use the package build command). the node_modules abstraction can be also used to build some web framework frontends. For an example of this see how [plausible](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/web-apps/plausible/default.nix) is built. mkYarnModules to make the derivation containing node_modules. Then when building the frontend you can just symlink the node_modules directory
-+Each tool has an abstraction to just build the node_modules (dependencies) directory. You can always use the `stdenv.mkDerivation` with the node_modules to build the package (symlink the node_modules directory and then use the package build command). The node_modules abstraction can be also used to build some web framework frontends. For an example of this see how [plausible](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/web-apps/plausible/default.nix) is built. `mkYarnModules` to make the derivation containing node_modules. Then when building the frontend you can just symlink the node_modules directory.
- 
- ## Javascript packages inside nixpkgs {#javascript-packages-nixpkgs}
- 
--The `pkgs/development/node-packages` folder contains a generated collection of
--[NPM packages](https://npmjs.com/) that can be installed with the Nix package
--manager.
-+The [pkgs/development/node-packages](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages) folder contains a generated collection of [NPM packages](https://npmjs.com/) that can be installed with the Nix package manager.
- 
--As a rule of thumb, the package set should only provide _end user_ software
--packages, such as command-line utilities. Libraries should only be added to the
--package set if there is a non-NPM package that requires it.
-+As a rule of thumb, the package set should only provide _end user_ software packages, such as command-line utilities. Libraries should only be added to the package set if there is a non-NPM package that requires it.
- 
--When it is desired to use NPM libraries in a development project, use the
--`node2nix` generator directly on the `package.json` configuration file of the
--project.
-+When it is desired to use NPM libraries in a development project, use the `node2nix` generator directly on the `package.json` configuration file of the project.
- 
--The package set provides support for the official stable Node.js versions.
--The latest stable LTS release in `nodePackages`, as well as the latest stable
--Current release in `nodePackages_latest`.
-+The package set provides support for the official stable Node.js versions. The latest stable LTS release in `nodePackages`, as well as the latest stable current release in `nodePackages_latest`.
- 
--If your package uses native addons, you need to examine what kind of native
--build system it uses. Here are some examples:
-+If your package uses native addons, you need to examine what kind of native build system it uses. Here are some examples:
- 
- - `node-gyp`
- - `node-gyp-builder`
- - `node-pre-gyp`
- 
--After you have identified the correct system, you need to override your package
--expression while adding in build system as a build input. For example, `dat`
--requires `node-gyp-build`, so [we override](https://github.com/NixOS/nixpkgs/blob/32f5e5da4a1b3f0595527f5195ac3a91451e9b56/pkgs/development/node-packages/default.nix#L37-L40) its expression in [`default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/default.nix):
-+After you have identified the correct system, you need to override your package expression while adding in build system as a build input. For example, `dat` requires `node-gyp-build`, so we override its expression in [pkgs/development/node-packages/overrides.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/overrides.nix):
- 
- ```nix
--    dat = super.dat.override {
--      buildInputs = [ self.node-gyp-build pkgs.libtool pkgs.autoconf pkgs.automake ];
--      meta.broken = since "12";
--    };
-+    dat = prev.dat.override (oldAttrs: {
-+      buildInputs = [ final.node-gyp-build pkgs.libtool pkgs.autoconf pkgs.automake ];
-+      meta = oldAttrs.meta // { broken = since "12"; };
-+    });
- ```
- 
- ### Adding and Updating Javascript packages in nixpkgs
- 
- To add a package from NPM to nixpkgs:
- 
--1. Modify `pkgs/development/node-packages/node-packages.json` to add, update
--    or remove package entries to have it included in `nodePackages` and
--    `nodePackages_latest`.
--2. Run the script: `./pkgs/development/node-packages/generate.sh`.
-+1. Modify [pkgs/development/node-packages/node-packages.json](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/node-packages.json) to add, update or remove package entries to have it included in `nodePackages` and `nodePackages_latest`.
-+2. Run the script:
++  thelounge-plugin-giphy = prev.thelounge-plugin-giphy.override {
++    nativeBuildInputs = [ final.node-pre-gyp ];
++  };
 +
-+   ```sh
-+   ./pkgs/development/node-packages/generate.sh
-+   ```
-+
- 3. Build your new package to test your changes:
--    `cd /path/to/nixpkgs && nix-build -A nodePackages.<new-or-updated-package>`.
--    To build against the latest stable Current Node.js version (e.g. 14.x):
--    `nix-build -A nodePackages_latest.<new-or-updated-package>`
--4. Add and commit all modified and generated files.
+   thelounge-theme-flat-blue = prev.thelounge-theme-flat-blue.override {
+     nativeBuildInputs = [ final.node-pre-gyp ];
+   };
+@@ -452,21 +449,21 @@ final: prev: {
+     '';
+   };
  
--For more information about the generation process, consult the
--[README.md](https://github.com/svanderburg/node2nix) file of the `node2nix`
--tool.
-+   ```sh
-+   nix-build -A nodePackages.<new-or-updated-package>
-+   ```
-+
-+    To build against the latest stable Current Node.js version (e.g. 18.x):
-+
-+    ```sh
-+    nix-build -A nodePackages_latest.<new-or-updated-package>
-+    ```
-+
-+    If the package doesn't build, you may need to add an override as explained above.
-+4. If the package's name doesn't match any of the executables it provides, add an entry in [pkgs/development/node-packages/main-programs.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/main-programs.nix). This will be the case for all scoped packages, e.g., `@angular/cli`.
-+5. Add and commit all modified and generated files.
-+
-+For more information about the generation process, consult the [README.md](https://github.com/svanderburg/node2nix) file of the `node2nix` tool.
+-  ts-node = prev.ts-node.override (oldAttrs: {
+-    buildInputs = oldAttrs.buildInputs ++ [ pkgs.makeWrapper ];
++  ts-node = prev.ts-node.override {
++    nativeBuildInputs = [ pkgs.makeWrapper ];
+     postInstall = ''
+       wrapProgram "$out/bin/ts-node" \
+       --prefix NODE_PATH : ${final.typescript}/lib/node_modules
+     '';
+-  });
++  };
  
- To update NPM packages in nixpkgs, run the same `generate.sh` script:
+-  tsun = prev.tsun.override (oldAttrs: {
+-    buildInputs = oldAttrs.buildInputs ++ [ pkgs.makeWrapper ];
++  tsun = prev.tsun.override {
++    nativeBuildInputs = [ pkgs.makeWrapper ];
+     postInstall = ''
+       wrapProgram "$out/bin/tsun" \
+       --prefix NODE_PATH : ${final.typescript}/lib/node_modules
+     '';
+-  });
++  };
  
-@@ -148,10 +143,11 @@ To update NPM packages in nixpkgs, run the same `generate.sh` script:
- #### Git protocol error
+   typescript-language-server = prev.typescript-language-server.override {
+     nativeBuildInputs = [ pkgs.makeWrapper ];
+@@ -483,11 +480,13 @@ final: prev: {
+   vega-cli = prev.vega-cli.override {
+     nativeBuildInputs = [ pkgs.pkg-config ];
+     buildInputs = with pkgs; [
+-      prev.node-pre-gyp
++      final.node-pre-gyp
+       pixman
+       cairo
+       pango
+       libjpeg
++    ] ++ lib.optionals stdenv.isDarwin [
++      darwin.apple_sdk.frameworks.CoreText
+     ];
+   };
  
- Some packages may have Git dependencies from GitHub specified with `git://`.
--GitHub has
--[disabled unecrypted Git connections](https://github.blog/2021-09-01-improving-git-protocol-security-github/#no-more-unauthenticated-git),
--so you may see the following error when running the generate script:
--`The unauthenticated git protocol on port 9418 is no longer supported`.
-+GitHub has [disabled unecrypted Git connections](https://github.blog/2021-09-01-improving-git-protocol-security-github/#no-more-unauthenticated-git), so you may see the following error when running the generate script:
-+
-+```
-+The unauthenticated git protocol on port 9418 is no longer supported
-+```
+@@ -515,6 +514,8 @@ final: prev: {
+       pixman
+       cairo
+       pango
++    ] ++ lib.optionals stdenv.isDarwin [
++      darwin.apple_sdk.frameworks.CoreText
+     ];
+   };
  
- Use the following Git configuration to resolve the issue:
- 
-@@ -165,34 +161,33 @@ git config --global url."https://github.com/".insteadOf git://github.com/
- 
- #### Preparation {#javascript-node2nix-preparation}
- 
--you will need to generate a nix expression for the dependencies
-+You will need to generate a Nix expression for the dependencies. Don't forget the `-l package-lock.json` if there is a lock file. Most probably you will need the `--development` to include the `devDependencies`
- 
--- don't forget the `-l package-lock.json` if there is a lock file
--- Most probably you will need the `--development` to include the `devDependencies`
--
--so the command will most likely be
--`node2nix --development -l package-lock.json`
-+So the command will most likely be:
-+```sh
-+node2nix --development -l package-lock.json
-+```
- 
--[link to the doc in the repo](https://github.com/svanderburg/node2nix)
-+See `node2nix` [docs](https://github.com/svanderburg/node2nix) for more info.
- 
- #### Pitfalls {#javascript-node2nix-pitfalls}
- 
--- if upstream package.json does not have a "version" attribute, node2nix will crash. You will need to add it like shown in [the package.json section](#javascript-upstream-package-json)
--- node2nix has some [bugs](https://github.com/svanderburg/node2nix/issues/238). related to working with lock files from npm distributed with nodejs-16_x
--- node2nix does not like missing packages from npm. If you see something like `Cannot resolve version: vue-loader-v16@undefined` then you might want to try another tool. The package might have been pulled off of npm.
-+- If upstream package.json does not have a "version" attribute, `node2nix` will crash. You will need to add it like shown in [the package.json section](#javascript-upstream-package-json).
-+- `node2nix` has some [bugs](https://github.com/svanderburg/node2nix/issues/238) related to working with lock files from NPM distributed with `nodejs-16_x`.
-+- `node2nix` does not like missing packages from NPM. If you see something like `Cannot resolve version: vue-loader-v16@undefined` then you might want to try another tool. The package might have been pulled off of NPM.
- 
- ### yarn2nix {#javascript-yarn2nix}
- 
- #### Preparation {#javascript-yarn2nix-preparation}
- 
--you will need at least a yarn.lock and yarn.nix file
-+You will need at least a yarn.lock and yarn.nix file.
- 
--- generate a yarn.lock in upstream if it is not already there
--- `yarn2nix > yarn.nix` will generate the dependencies in a nix format
-+- Generate a yarn.lock in upstream if it is not already there.
-+- `yarn2nix > yarn.nix` will generate the dependencies in a Nix format.
- 
- #### mkYarnPackage {#javascript-yarn2nix-mkYarnPackage}
- 
--this will by default try to generate a binary. For package only generating static assets (Svelte, Vue, React...), you will need to explicitly override the build step with your instructions. It's important to use the `--offline` flag. For example if you script is `"build": "something"` in package.json use
-+This will by default try to generate a binary. For package only generating static assets (Svelte, Vue, React...), you will need to explicitly override the build step with your instructions. It's important to use the `--offline` flag. For example if you script is `"build": "something"` in package.json use:
- 
- ```nix
- buildPhase = ''
-@@ -200,14 +195,13 @@ buildPhase = ''
- '';
- ```
- 
--The dist phase is also trying to build a binary, the only way to override it is with
-+The dist phase is also trying to build a binary, the only way to override it is with:
- 
- ```nix
- distPhase = "true";
- ```
- 
--the configure phase can sometimes fail because it tries to be too clever.
--One common override is
-+The configure phase can sometimes fail because it tries to be too clever. One common override is:
- 
- ```nix
- configurePhase = "ln -s $node_modules node_modules";
-@@ -215,13 +209,17 @@ configurePhase = "ln -s $node_modules node_modules";
- 
- #### mkYarnModules {#javascript-yarn2nix-mkYarnModules}
- 
--this will generate a derivation including the node_modules. If you have to build a derivation for an integrated web framework (rails, phoenix..), this is probably the easiest way. [Plausible](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/web-apps/plausible/default.nix#L39) offers a good example of how to do this.
-+This will generate a derivation including the node_modules. If you have to build a derivation for an integrated web framework (rails, phoenix..), this is probably the easiest way. [Plausible](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/web-apps/plausible/default.nix#L39) offers a good example of how to do this.
- 
- #### Overriding dependency behavior
- 
- In the `mkYarnPackage` record the property `pkgConfig` can be used to override packages when you encounter problems building.
- 
--For instance, say your package is throwing errors when trying to invoke node-sass: `ENOENT: no such file or directory, scandir '/build/source/node_modules/node-sass/vendor'`
-+For instance, say your package is throwing errors when trying to invoke node-sass:
-+
-+```
-+ENOENT: no such file or directory, scandir '/build/source/node_modules/node-sass/vendor'
-+```
- 
- To fix this we will specify different versions of build inputs to use, as well as some post install steps to get the software built the way we want:
- 
-@@ -241,9 +239,8 @@ mkYarnPackage rec {
- 
- #### Pitfalls {#javascript-yarn2nix-pitfalls}
- 
--- if version is missing from upstream package.json, yarn will silently install nothing. In that case, you will need to override package.json as shown in the [package.json section](#javascript-upstream-package-json)
--
--- having trouble with node-gyp? Try adding these lines to the `yarnPreBuild` steps:
-+- If version is missing from upstream package.json, yarn will silently install nothing. In that case, you will need to override package.json as shown in the [package.json section](#javascript-upstream-package-json)
-+- Having trouble with `node-gyp`? Try adding these lines to the `yarnPreBuild` steps:
- 
-   ```nix
-   yarnPreBuild = ''
-@@ -259,20 +256,20 @@ mkYarnPackage rec {
- 
- ## Outside of nixpkgs {#javascript-outside-nixpkgs}
- 
--There are some other options available that can't be used inside nixpkgs. Those other options are written in nix. Importing them in nixpkgs will require moving the source code into nixpkgs. Using [Import From Derivation](https://nixos.wiki/wiki/Import_From_Derivation) is not allowed in hydra at present. If you are packaging something outside nixpkgs, those can be considered
-+There are some other options available that can't be used inside nixpkgs. Those other options are written in Nix. Importing them in nixpkgs will require moving the source code into nixpkgs. Using [Import From Derivation](https://nixos.wiki/wiki/Import_From_Derivation) is not allowed in Hydra at present. If you are packaging something outside nixpkgs, those can be considered
- 
- ### npmlock2nix {#javascript-npmlock2nix}
- 
--[npmlock2nix](https://github.com/nix-community/npmlock2nix) aims at building node_modules without code generation. It hasn't reached v1 yet, the api might be subject to change.
-+[npmlock2nix](https://github.com/nix-community/npmlock2nix) aims at building node_modules without code generation. It hasn't reached v1 yet, the API might be subject to change.
- 
- #### Pitfalls {#javascript-npmlock2nix-pitfalls}
- 
--- there are some [problems with npm v7](https://github.com/tweag/npmlock2nix/issues/45).
-+There are some [problems with npm v7](https://github.com/tweag/npmlock2nix/issues/45).
- 
- ### nix-npm-buildpackage {#javascript-nix-npm-buildpackage}
- 
--[nix-npm-buildpackage](https://github.com/serokell/nix-npm-buildpackage) aims at building node_modules without code generation. It hasn't reached v1 yet, the api might change. It supports both package-lock.json and yarn.lock.
-+[nix-npm-buildpackage](https://github.com/serokell/nix-npm-buildpackage) aims at building node_modules without code generation. It hasn't reached v1 yet, the API might change. It supports both package-lock.json and yarn.lock.
- 
- #### Pitfalls {#javascript-nix-npm-buildpackage-pitfalls}
- 
--- there are some [problems with npm v7](https://github.com/serokell/nix-npm-buildpackage/issues/33).
-+There are some [problems with npm v7](https://github.com/serokell/nix-npm-buildpackage/issues/33).
