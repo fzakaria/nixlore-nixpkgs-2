@@ -1,41 +1,40 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] n8n: reenable tests
-Date: Fri, 06 May 2022 14:11:00 +0000
-Message-ID: <171824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n8n: reenable tests
+Date: Fri, 06 May 2022 14:11:01 +0000
+Message-ID: <171824.patch.88ddf6afab40@nixpkgs.nixlore.dev>
+In-Reply-To: <171824@nixpkgs.nixlore.dev>
+References: <171824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171824/commits/88ddf6afab40a614ced19f55bb4f6f64a40c0d2f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-~~im dum~~
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171824
-base-commit: 46e402fc6e4c403f29d793bdda5d5ed4313bcf69
+ pkgs/applications/networking/n8n/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/n8n/default.nix b/pkgs/applications/networking/n8n/default.nix
+index 864038836312..84ac952846f3 100644
+--- a/pkgs/applications/networking/n8n/default.nix
++++ b/pkgs/applications/networking/n8n/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, nodejs-16_x, stdenv, lib }:
++{ pkgs, nodejs-16_x, stdenv, lib, nixosTests }:
+ 
+ let
+   nodePackages = import ./node-composition.nix {
+@@ -18,7 +18,10 @@ nodePackages.n8n.override {
+     ln -s $out/lib/node_modules/n8n/bin/n8n $out/bin/n8n
+   '';
+ 
+-  passthru.updateScript = ./generate-dependencies.sh;
++  passthru = {
++    updateScript = ./generate-dependencies.sh;
++    tests = nixosTests.n8n;
++  };
+ 
+   meta = with lib; {
+     description = "Free and open fair-code licensed node based Workflow Automation Tool";
