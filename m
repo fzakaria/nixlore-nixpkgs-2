@@ -1,12 +1,12 @@
 From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib: add forSystems
-Date: Fri, 06 May 2022 22:39:25 +0000
-Message-ID: <171864.rc867252573@nixpkgs.nixlore.dev>
+Date: Fri, 06 May 2022 22:40:25 +0000
+Message-ID: <171864.rc867252906@nixpkgs.nixlore.dev>
 In-Reply-To: <171864.rc867248959@nixpkgs.nixlore.dev>
 References: <171864@nixpkgs.nixlore.dev> <171864.rc867248959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171864#discussion_r867252573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171864#discussion_r867252906
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  */
 > +  forSystems = systems: flake: f:
 
-That is true, I will rename it.
+Fixed!
