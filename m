@@ -1,35 +1,27 @@
-From: "marcosrdac" <marcosrdac@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] warp-lang: init at 0.2.0
-Date: Fri, 06 May 2022 22:36:34 +0000
-Message-ID: <171873.rc867251639@nixpkgs.nixlore.dev>
-In-Reply-To: <171873.patch.a3e707f7be61@nixpkgs.nixlore.dev>
-References: <171873@nixpkgs.nixlore.dev> <171873.patch.a3e707f7be61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add forSystems
+Date: Fri, 06 May 2022 22:38:32 +0000
+Message-ID: <171864.rc867252327@nixpkgs.nixlore.dev>
+In-Reply-To: <171864.rc867247856@nixpkgs.nixlore.dev>
+References: <171864@nixpkgs.nixlore.dev> <171864.rc867247856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171873#discussion_r867251639
-X-GitHub-Login: marcosrdac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171864#discussion_r867252327
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/warp-lang/default.nix b/pkgs/development/python-modules/warp-lang/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/lib/flakes.nix b/lib/flakes.nix
+> @@ -19,4 +19,24 @@ rec {
 > [...]
-> +    sha256 = "sha256-htcUS/qPqL2eyT7c+rnE/SQPR7mAVwf/F2OlDtJVMs8=";
-> +  };
+> +    nixpkgs from a given flake. The system architecture string for each set is
+> +    available via the 'system' argument. The instantiated nixpkgs set is available
+> +    via the 'pkgs' argument.
 > +
-> +  propagatedBuildInputs = [ cudatoolkit numpy ];
-> +  pythonImportsCheck = [ "warp" ];
+> +    Type: forSystems :: [String] -> Flake -> ( String -> AttrSet -> t ) -> AttrSet
 > +
-> +  # Needs CUDA device at runtime to run the tests
-> +  doCheck = false;
+> +    Example:
+> +      nixpkgs.lib.forSystems
 
-I tried to run the tests for warp, but during the nix build it  yields:
-
-```
-running build_ext
-error: libstdc++.so.6: cannot open shared object file: No such file or directory
-/build/warp-lang-0.2.0/warp/types.py:13: UserWarning: The NumPy module was reloaded (imported a second time). This can in some cases result in small but subtle issues and is discouraged.
-  import numpy as np
-error: builder for '/nix/store/zqqh4vg2x6wfag9ink4vhjhpwzzpxn6w-python3.9-warp-lang-0.2.0.drv' failed with exit code 1
-```
+For me, this is about readability. The simplification you've provided whilst equivalent, is less readable, in my view. Since it is not a function with a name, or arguments with names that explain things in code.
