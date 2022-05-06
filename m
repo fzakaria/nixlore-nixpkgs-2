@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtctl: init at 0.52.0
-Date: Fri, 06 May 2022 23:12:54 +0000
-Message-ID: <171734.rc867261391@nixpkgs.nixlore.dev>
-In-Reply-To: <171734.rc867002652@nixpkgs.nixlore.dev>
-References: <171734@nixpkgs.nixlore.dev> <171734.rc867002652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.proglog: 0.1.9 -> 0.1.10
+Date: Fri, 06 May 2022 23:34:56 +0000
+Message-ID: <171774.merged.1651880096@nixpkgs.nixlore.dev>
+In-Reply-To: <171774@nixpkgs.nixlore.dev>
+References: <171774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171734#discussion_r867261391
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171774
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1203,6 +1203,8 @@ with pkgs;
->  
->    ventoy-bin = callPackage ../tools/cd-dvd/ventoy-bin { };
->  
-> +  virtctl = callPackage ../tools/virtualization/kubevirt/virtctl.nix { };
-
-Oh, right. Makes sense.
+Merged into master as 1aac75dc94dc9a822e61a507275497c0c2522a43.
