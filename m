@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coq propagate ocamlBuildInputs
-Date: Fri, 06 May 2022 07:40:44 +0000
-Message-ID: <161977.rc866567854@nixpkgs.nixlore.dev>
+Date: Fri, 06 May 2022 07:48:08 +0000
+Message-ID: <161977.rc866573238@nixpkgs.nixlore.dev>
 In-Reply-To: <161977.rc866092823@nixpkgs.nixlore.dev>
 References: <161977@nixpkgs.nixlore.dev> <161977.rc866092823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161977#discussion_r866567854
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161977#discussion_r866573238
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = (with coq.ocamlPackages; [ cppo ocamlbuild ]);
 > +  propagatedBuildInputs = [ coq-ext-lib ];
 
-`propagatedBuildInputs`
+`ocamlbuild` is (mainly) used as an executable and should therefore be `propagatedNativeBuildInputs` I think?
