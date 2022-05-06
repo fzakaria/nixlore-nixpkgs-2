@@ -1,31 +1,31 @@
-From: "Ellie Hermaszewska" <git@monoid.al>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] haskellPackages.git-annex: update hash
-Date: Fri, 06 May 2022 04:08:00 +0000
-Message-ID: <171763.patch.440710cb693b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] haskellPackages: update note about dhall in stackage
+Date: Fri, 06 May 2022 04:08:01 +0000
+Message-ID: <171763.patch.9bd212eaf0e1@nixpkgs.nixlore.dev>
 In-Reply-To: <171763@nixpkgs.nixlore.dev>
 References: <171763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171763/commits/440710cb693b51e7ca76d434d44f6a74b6516d27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171763/commits/9bd212eaf0e11b9802dd2e7bea41152cd1d985a0
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 06b394bbe5ec..38ed06e44ce7 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -99,7 +99,7 @@ self: super: {
-       name = "git-annex-${super.git-annex.version}-src";
-       url = "git://git-annex.branchable.com/";
-       rev = "refs/tags/" + super.git-annex.version;
--      sha256 = "066gs2lkkiz9z9n6rjg33wmgi04qmn6xpnx86j0x3d56r1110id4";
-+      sha256 = "sha256-NYe34bsq2v0rlmcSMgYvU9ec94meXFFJoWo0sIjX/bY=";
-       # delete android and Android directories which cause issues on
-       # darwin (case insensitive directory). Since we don't need them
-       # during the build process, we can delete it to prevent a hash
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index a444cdcd63fe..15f86f4defe4 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -83,7 +83,7 @@ default-package-overrides:
+   - hnix < 0.15
+   # needs http-client >= 0.7.11 which isn't part of Stackage LTS 18
+   - http-client-restricted < 0.0.5
+-  # Needs dhall 1.41.*, Stackage Nightly has 1.40
++  # Needs dhall 1.41.*, Stackage LTS 19 has 1.40
+   - dhall-nix < 1.1.24
+ 
+ extra-packages:
