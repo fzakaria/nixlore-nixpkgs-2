@@ -1,15 +1,29 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ngiger" <ngiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New GCC packaging -- separating compilers from runtime libraries
-Date: Sat, 30 Apr 2022 09:24:21 +0000
-Message-ID: <132340.c1113956515@nixpkgs.nixlore.dev>
-In-Reply-To: <132340@nixpkgs.nixlore.dev>
-References: <132340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] UHK-agent: Support for Ultimate Hacking Keyboard udev-rules and configuration application
+Date: Fri, 06 May 2022 13:20:41 +0000
+Message-ID: <132420.rc866822457@nixpkgs.nixlore.dev>
+In-Reply-To: <132420.rc790349797@nixpkgs.nixlore.dev>
+References: <132420@nixpkgs.nixlore.dev> <132420.rc790349797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132340#issuecomment-1113956515
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132420#discussion_r866822457
+X-GitHub-Login: ngiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/pkgs/os-specific/linux/uhk-agent/default.nix b/pkgs/os-specific/linux/uhk-agent/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  };
+> +
+> +  appimageContents = appimageTools.extract {
+> +    name = "${pname}-${version}";
+> +    inherit src;
+> +  };
+> +in appimageTools.wrapType2 {
+> +  inherit pname src name;
+
+I added the version to the meta attributes of uhk-agent. Now I can set `version = uhk-agent.meta.version;` in uhk-udev-rules/default.nix.
+
+Hope this this okay for your.
