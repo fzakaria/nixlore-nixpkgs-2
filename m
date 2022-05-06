@@ -1,19 +1,35 @@
-From: "lambdadog" <lambdadog@users.noreply.github.com>
+From: "marcosrdac" <marcosrdac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Disable beam VM distributed features
-Date: Fri, 06 May 2022 22:35:58 +0000
-Message-ID: <171853.c1120057059@nixpkgs.nixlore.dev>
-In-Reply-To: <171853@nixpkgs.nixlore.dev>
-References: <171853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] warp-lang: init at 0.2.0
+Date: Fri, 06 May 2022 22:36:34 +0000
+Message-ID: <171873.rc867251639@nixpkgs.nixlore.dev>
+In-Reply-To: <171873.patch.a3e707f7be61@nixpkgs.nixlore.dev>
+References: <171873@nixpkgs.nixlore.dev> <171873.patch.a3e707f7be61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171853#issuecomment-1120057059
-X-GitHub-Login: lambdadog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171873#discussion_r867251639
+X-GitHub-Login: marcosrdac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel this should be partially merged with my proposal. There are cases when one might wish to use BEAM distribution features with NixOS services. It may be valuable to add a `cookieFilePath` flag to the services (null or string path) that is null by default but allows providing a path if distribution features are desired.
+> diff --git a/pkgs/development/python-modules/warp-lang/default.nix b/pkgs/development/python-modules/warp-lang/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    sha256 = "sha256-htcUS/qPqL2eyT7c+rnE/SQPR7mAVwf/F2OlDtJVMs8=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ cudatoolkit numpy ];
+> +  pythonImportsCheck = [ "warp" ];
+> +
+> +  # Needs CUDA device at runtime to run the tests
+> +  doCheck = false;
 
-If I'm being honest, it may be more valuable to wait for my PR (with `RELEASE_DISTRIBUTION` setting added to it) and simply have this behavior depend on that that, rather than implementing this behavior into every BEAM service individually which is always prone to errors with new contributions, although it means that I may want to have the mixRelease builder generate two derivations (one which is simply a wrapper on top of the other) to avoid having to rebuild the entire app based on the flag.
+I tried to run the tests for warp, but during the nix build it  yields:
 
-I may simplify my proposal and just put the onus of setting `RELEASE_COOKIE` on the user at runtime (error and exit in the wrapper if it is not set) rather than having the path be hardcoded into the derivation if distribution is enabled. This would also avoid the possibility of leaving it enabled when users implement new BEAM services which I mentioned the methodology in this PR being prone to.
+```
+running build_ext
+error: libstdc++.so.6: cannot open shared object file: No such file or directory
+/build/warp-lang-0.2.0/warp/types.py:13: UserWarning: The NumPy module was reloaded (imported a second time). This can in some cases result in small but subtle issues and is discouraged.
+  import numpy as np
+error: builder for '/nix/store/zqqh4vg2x6wfag9ink4vhjhpwzzpxn6w-python3.9-warp-lang-0.2.0.drv' failed with exit code 1
+```
