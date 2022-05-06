@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.httpie-ntlm: init at 1.0.2
-Date: Thu, 05 May 2022 20:24:26 +0000
-Message-ID: <169302.r963915637@nixpkgs.nixlore.dev>
-In-Reply-To: <169302@nixpkgs.nixlore.dev>
-References: <169302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Pgadmin update 6.8, fix build breakage on master
+Date: Fri, 06 May 2022 07:13:14 +0000
+Message-ID: <169370.c1119324603@nixpkgs.nixlore.dev>
+In-Reply-To: <169370@nixpkgs.nixlore.dev>
+References: <169370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169302#pullrequestreview-963915637
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169370#issuecomment-1119324603
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/pgadmin4-fails-to-start/19004/4
