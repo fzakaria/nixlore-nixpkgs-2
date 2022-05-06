@@ -1,15 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "NULLx76" <NULLx76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pleroma: 2.4.2 -> 2.4.3
-Date: Fri, 06 May 2022 15:23:08 +0000
-Message-ID: <171788.c1119736114@nixpkgs.nixlore.dev>
-In-Reply-To: <171788@nixpkgs.nixlore.dev>
-References: <171788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dieharder: init at 3.31.1
+Date: Fri, 06 May 2022 15:26:26 +0000
+Message-ID: <171779.c1119739431@nixpkgs.nixlore.dev>
+In-Reply-To: <171779@nixpkgs.nixlore.dev>
+References: <171779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171788#issuecomment-1119736114
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171779#issuecomment-1119739431
+X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Result of `nixpkgs-review pr 171779` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dieharder
