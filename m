@@ -1,128 +1,178 @@
 From: "Felix Krause" <contact@flyx.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] seafdav: init at 9.0.7
-Date: Fri, 06 May 2022 23:14:42 +0000
-Message-ID: <171878.patch.6fa5ee6a4d42@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/seafile: support running WebDAV extension
+Date: Fri, 06 May 2022 23:14:43 +0000
+Message-ID: <171878.patch.1882cdb252c4@nixpkgs.nixlore.dev>
 In-Reply-To: <171878@nixpkgs.nixlore.dev>
 References: <171878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171878/commits/6fa5ee6a4d420f7c8d8c74f49c0cfb6f42d35a3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171878/commits/1882cdb252c46d08d7c6fc06dbfa382ccfd6a5cf
 X-GitHub-Login: flyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WebDAV extension for Seafile server.
-Package adds a WSGI application for easy deployment, which is
-lacking from upstream sources.
+Added option to start the optional WebDAV service alongside a
+Seafile server. Added options for configuring the WebDAV service.
+Added subtests for WebDAV server to Seafile test.
 ---
- .../networking/seafdav/default.nix            | 54 +++++++++++++++++++
- .../networking/seafdav/seafdav.py             | 24 +++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 80 insertions(+)
- create mode 100644 pkgs/applications/networking/seafdav/default.nix
- create mode 100644 pkgs/applications/networking/seafdav/seafdav.py
+ nixos/modules/services/networking/seafile.nix | 85 +++++++++++++++++++
+ nixos/tests/seafile.nix                       | 15 ++++
+ 2 files changed, 100 insertions(+)
 
-diff --git a/pkgs/applications/networking/seafdav/default.nix b/pkgs/applications/networking/seafdav/default.nix
-new file mode 100644
-index 000000000000..2b576e7ca01e
---- /dev/null
-+++ b/pkgs/applications/networking/seafdav/default.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+, makeWrapper
-+}:
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "seafdav";
-+  version = "9.0.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "haiwen";
-+    repo = "seafdav";
-+    rev = "v${version}-server";
-+    sha256 = "0jdspxz9cakpx0vipqsqf02llz3w02fjid3kff0kclz9apmyvx55";
-+  };
-+
-+  dontBuild = true; # $out will contain Python sources, no build necessary
-+
-+  doCheck = false; # disabled because it requires a ccnet environment
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    defusedxml
-+    future
-+    jinja2
-+    json5
-+    pysearpc
-+    python-pam
-+    pyyaml
-+    six
-+    lxml
-+    seaserv
-+    seafobj
-+    sqlalchemy
-+    gunicorn
-+  ];
-+
-+  installPhase = ''
-+    cp -dr --no-preserve='ownership' . $out/
-+    cp ${./seafdav.py} $out/seafdav.py
-+  '';
-+
-+  passthru = {
-+    python = python3;
-+    pythonPath = python3.pkgs.makePythonPath propagatedBuildInputs;
-+  };
-+
-+  meta = with lib; {
-+    description = "Seafile WebDAV Server";
-+    homepage = "https://github.com/haiwen/seafdav";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ flyx ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/applications/networking/seafdav/seafdav.py b/pkgs/applications/networking/seafdav/seafdav.py
-new file mode 100644
-index 000000000000..a07128b804af
---- /dev/null
-+++ b/pkgs/applications/networking/seafdav/seafdav.py
-@@ -0,0 +1,24 @@
-+# This is a WSGI application that can be run via GUnicorn.
-+#
-+# It is unclear why Seafile does not provide this script with seafdav,
-+# when a similar script does exist for seahub. The existing server_cli
-+# script is not as flexible since it is a Python script that launches
-+# GUnicorn (or other WSGI servers) instead of being a consumable
-+# WSGI application. For example, server_cli isn't able to bind to a
-+# unix socket.
-+
-+from wsgidav.default_conf import DEFAULT_CONFIG
-+from wsgidav.wsgidav_app import WsgiDAVApp
-+from wsgidav.server.server_cli import _loadSeafileSettings
-+
-+import copy, logging
-+
-+config = copy.deepcopy(DEFAULT_CONFIG)
-+
-+logging.info("share_name = %s", config.get("share_name"))
-+
-+# gets us data from seafdav.conf,
-+# and sets up the general Seafile configuration.
-+_loadSeafileSettings(config)
-+
-+application = WsgiDAVApp(config)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9109de155553..bc1a488028a2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30300,6 +30300,8 @@ with pkgs;
-   scribus_1_5 = libsForQt5.callPackage ../applications/office/scribus/default.nix { };
-   scribus = scribus_1_5;
+diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+index d9617952ea59..2eb3fbd3c39e 100644
+--- a/nixos/modules/services/networking/seafile.nix
++++ b/nixos/modules/services/networking/seafile.nix
+@@ -27,6 +27,17 @@ let
+     ${cfg.seahubExtraConf}
+   '';
  
-+  seafdav = callPackage ../applications/networking/seafdav { };
++  # Most official settings are irrelevant since seafdav is run via Gunicorn
++  # as WSGI application. Thus Gunicorn params are given inline.
++  # Only the share_name is actually consumed by seafdav itself. `enabled`
++  # is set simply to avoid confusion; seafdav doesn't act upon it.
++  seafdavConf = settingsFormat.generate "seafdav.conf" {
++    WEBDAV = {
++      enabled = cfg.webdav.enable;
++      share_name = cfg.webdav.shareName;
++    };
++  };
 +
-   seafile-client = libsForQt5.callPackage ../applications/networking/seafile-client { };
+   seafRoot = "/var/lib/seafile"; # hardcode it due to dynamicuser
+   ccnetDir = "${seafRoot}/ccnet";
+   dataDir = "${seafRoot}/data";
+@@ -137,6 +148,42 @@ in {
+         for all available options.
+       '';
+     };
++
++    webdav = mkOption {
++      type = types.submodule {
++        options = {
++          enable = mkEnableOption "Seafile WebDAV Extension";
++          shareName = mkOption {
++            type = types.str;
++            default = "/";
++            example = "/webdav";
++            description = ''
++              Public path in URI under which the WebDAV server can be reached.
++            '';
++          };
++          workers = mkOption {
++            type = types.int;
++            default = 5;
++            example = 10;
++            description = ''
++              The number of gunicorn worker processes for handling requests.
++            '';
++          };
++          timeout = mkOption {
++            type = types.int;
++            default = 1200;
++            example = 920;
++            description = ''
++              Timeout for gunicorn in seconds. Affects large file uploads.
++            '';
++          };
++        };
++      };
++      default = { };
++      description = ''
++        Optional WebDAV extension.
++      '';
++    };
+   };
  
-   seahub = callPackage ../applications/networking/seahub { };
+   ###### Implementation
+@@ -146,6 +193,7 @@ in {
+     environment.etc."seafile/ccnet.conf".source = ccnetConf;
+     environment.etc."seafile/seafile.conf".source = seafileConf;
+     environment.etc."seafile/seahub_settings.py".source = seahubSettings;
++    environment.etc."seafile/seafdav.conf".source = seafdavConf;
+ 
+     systemd.targets.seafile = {
+       wantedBy = [ "multi-user.target" ];
+@@ -292,6 +340,43 @@ in {
+           fi
+         '';
+       };
++
++      seafdav = mkIf cfg.webdav.enable {
++        description = "Seafile WebDAV Extension";
++        wantedBy = [ "seafile.target" ];
++        partOf = [ "seafile.target" ];
++        after = [ "network.target" "seaf-server.service" ];
++        requires = [ "seaf-server.service" ];
++        restartTriggers = [ seahubSettings ];
++        environment = {
++          # needs /etc/seafile to access seahub_settings.py
++          PYTHONPATH = "${pkgs.seafdav.pythonPath}:${pkgs.seafdav}:/etc/seafile";
++          CCNET_CONF_DIR = ccnetDir;
++          SEAFILE_CONF_DIR = dataDir;
++          SEAFILE_CENTRAL_CONF_DIR = "/etc/seafile";
++          SEAFILE_RPC_PIPE_PATH = "/run/seafile";
++          SEAHUB_LOG_DIR = "/var/log/seafile";
++          SEAFDAV_CONF = "/etc/seafile/seafdav.conf";
++        };
++        serviceConfig = securityOptions // {
++          User = "seafile";
++          Group = "seafile";
++          DynamicUser = true;
++          RuntimeDirectory = "seafdav";
++          StateDirectory = "seafile";
++          LogsDirectory = "seafile";
++          ConfigurationDirectory = "seafile";
++          ExecStart = ''
++            ${pkgs.seafdav.python.pkgs.gunicorn}/bin/gunicorn seafdav:application \
++            --name seafdav \
++            --workers ${toString cfg.webdav.workers} \
++            --log-level=info \
++            --preload \
++            --timeout=${toString cfg.webdav.timeout} \
++            --bind unix:/run/seafdav/gunicorn.sock
++           '';
++        };
++      };
+     };
+   };
+ }
+diff --git a/nixos/tests/seafile.nix b/nixos/tests/seafile.nix
+index 6eec8b1fbe55..c1fcea071e15 100644
+--- a/nixos/tests/seafile.nix
++++ b/nixos/tests/seafile.nix
+@@ -16,6 +16,10 @@ import ./make-test-python.nix ({ pkgs, ... }:
+           ccnetSettings.General.SERVICE_URL = "http://server";
+           adminEmail = "admin@example.com";
+           initialAdminPassword = "seafile_password";
++          webdav = {
++            enable = true;
++            shareName = "/webdav";
++          };
+         };
+         services.nginx = {
+           enable = true;
+@@ -33,6 +37,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
+                 proxy_http_version 1.1;
+               '';
+             };
++            locations."/webdav".proxyPass = "http://unix:/run/seafdav/gunicorn.sock:/webdav";
+           };
+         };
+         networking.firewall = { allowedTCPPorts = [ 80 ]; };
+@@ -117,5 +122,15 @@ import ./make-test-python.nix ({ pkgs, ... }:
+           client2.succeed("ls -la test01 >&2")
+ 
+           client2.succeed('[ `cat test01/first_file` = "bla" ]')
++
++      with subtest("start webdav-server"):
++          server.wait_for_unit("seafdav.service")
++          server.wait_for_file("/run/seafdav/gunicorn.sock")
++
++      with subtest("webdav download file"):
++          client2.succeed(
++            "curl http://server/webdav/test01/first_file -u admin\@example.com -p seafile_password -o first_file.webdav"
++          )
++          client2.succeed('[ `cat first_file.webdav` = "bla" ]')
+     '';
+   })
