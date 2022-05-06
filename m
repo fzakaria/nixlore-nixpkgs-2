@@ -1,40 +1,41 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_metals:_0.11.4_=E2=86=92_0.11.5?=
-Date: Fri, 06 May 2022 18:39:12 +0000
-Message-ID: <171847.patch.b45b15cddd1f@nixpkgs.nixlore.dev>
-In-Reply-To: <171847@nixpkgs.nixlore.dev>
-References: <171847@nixpkgs.nixlore.dev>
+Subject: espanso missing setxkbmap as a runtime depdency
+Date: Fri, 06 May 2022 19:15:48 +0000
+Message-ID: <171848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171847/commits/b45b15cddd1fa636aaf61d58954f3b8981cd794c
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171848
+X-GitHub-Login: PAI5REECHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/metals/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The `espanso` package/NixOS service module is missing `setxkbmap` as a runtime depdency which is causing a lot of log spam
 
-diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
-index b7e8eca1b831..4281a1d9e391 100644
---- a/pkgs/development/tools/metals/default.nix
-+++ b/pkgs/development/tools/metals/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metals";
--  version = "0.11.4";
-+  version = "0.11.5";
- 
-   deps = stdenv.mkDerivation {
-     name = "${pname}-deps-${version}";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash     = "sha256-ZHl+uqYTSMEMR1CSo0btxEn/NQz7MNwh4JISm2L5B3Y=";
-+    outputHash     = "sha256-kw+8688E1b7XjEb7AqOExSVu88NqPprKaCuINWqL2wk=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper setJavaClassPath ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set `services.espanso.enable = true;`
+2. Observe journal logs:
+```
+unable to retrieve current keyboard layout with 'setxkbmap': No such file or directory (os error 2)
+```
+
+### Expected behavior
+`setxkbmap` should be provided as a runtime dependency to espanso
+
+### Notify maintainers
+@kimat
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.1, NixOS, 22.05 (Quokka), 22.05.20220505.c777cdf`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.0pre20220505_f4102de`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171848
