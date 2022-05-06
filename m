@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: add glibc to PATH.
-Date: Fri, 06 May 2022 01:10:01 +0000
-Message-ID: <171747.merged.1651799401@nixpkgs.nixlore.dev>
-In-Reply-To: <171747@nixpkgs.nixlore.dev>
-References: <171747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] intel-graphics-compiler: follow-ups
+Date: Fri, 06 May 2022 01:12:34 +0000
+Message-ID: <171731.merged.1651799554@nixpkgs.nixlore.dev>
+In-Reply-To: <171731@nixpkgs.nixlore.dev>
+References: <171731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171747
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171731
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9e7f61c720755282a45314723295aec9b8fdac4.
+Merged into master as 764bba5aae03a6ec0b1818abfb0c96b626730e04.
