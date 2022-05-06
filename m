@@ -1,23 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoconf213: add 'm4' to nativeBuildInputs (strictDeps = true)
-Date: Fri, 06 May 2022 22:08:32 +0000
-Message-ID: <171861.rc867242735@nixpkgs.nixlore.dev>
-In-Reply-To: <171861.rc867230801@nixpkgs.nixlore.dev>
-References: <171861@nixpkgs.nixlore.dev> <171861.rc867230801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cidrgrep: Init at unstable-2020-11-17
+Date: Fri, 06 May 2022 22:16:20 +0000
+Message-ID: <171868.rc867245418@nixpkgs.nixlore.dev>
+In-Reply-To: <171868.patch.11af4a331fa7@nixpkgs.nixlore.dev>
+References: <171868@nixpkgs.nixlore.dev> <171868.patch.11af4a331fa7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171861#discussion_r867242735
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171868#discussion_r867245418
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/autoconf/2.13.nix b/pkgs/development/tools/misc/autoconf/2.13.nix
-> @@ -9,6 +9,7 @@ stdenv.mkDerivation rec {
->      sha256 = "07krzl4czczdsgzrrw9fiqx35xcf32naf751khg821g5pqv12qgh";
->    };
->  
-> +  nativeBuildInputs = [ m4 ];
->    buildInputs = [ m4 perl ];
+> diff --git a/pkgs/tools/text/cidrgrep/default.nix b/pkgs/tools/text/cidrgrep/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  vendorSha256 = "sha256:0sjjj9z1dhilhpc8pq4154czrb79z9cm044jvn75kxcjv6v5l2m5";
+> +
+> +  postInstall = ''
+> +    mv $out/bin/cmd $out/bin/cidrgrep
+> +  '';
+> +
+> +  meta = {
+> +    description = "Like grep but for IPv4 CIDRs";
 
-Moved both `m4` and `perl` to `nativeBuildInputs`. `diffoscope` says there is no output difference.
+:cry:
