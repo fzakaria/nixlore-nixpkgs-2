@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wine{Unstable,Staging}: 7.4 -> 7.8; winetricks: 20210825 -> 20220411
-Date: Fri, 06 May 2022 21:32:36 +0000
-Message-ID: <170943.c1120022937@nixpkgs.nixlore.dev>
-In-Reply-To: <170943@nixpkgs.nixlore.dev>
-References: <170943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: Add loadLatestSave
+Date: Fri, 06 May 2022 23:14:08 +0000
+Message-ID: <170912.merged.1651878848@nixpkgs.nixlore.dev>
+In-Reply-To: <170912@nixpkgs.nixlore.dev>
+References: <170912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170943#issuecomment-1120022937
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170912
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still trying to find out how/when/why we lost the ability to parallel build...
+Merged into master as 72565373a489ea0df2953955f89c7cbbab3ea2a6.
