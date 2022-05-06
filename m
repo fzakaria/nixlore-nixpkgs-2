@@ -1,41 +1,59 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pleroma: 2.4.2 -> 2.4.3
-Date: Fri, 06 May 2022 09:09:56 +0000
-Message-ID: <171788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pleroma: 2.4.2 -> 2.4.3
+Date: Fri, 06 May 2022 09:09:57 +0000
+Message-ID: <171788.patch.67e58c713711@nixpkgs.nixlore.dev>
+In-Reply-To: <171788@nixpkgs.nixlore.dev>
+References: <171788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171788/commits/67e58c7137112bcafbd009e4770346be3bdad576
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://pleroma.social/announcements/2022/05/06/pleroma-security-release-2.4.3/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171788
-base-commit: ddc256747993d1ca2c046348e956203cc658d668
+ pkgs/servers/pleroma/default.nix | 4 ++--
+ pkgs/servers/pleroma/mix.nix     | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/pleroma/default.nix b/pkgs/servers/pleroma/default.nix
+index dd4025a76c09..d0367e2571a5 100644
+--- a/pkgs/servers/pleroma/default.nix
++++ b/pkgs/servers/pleroma/default.nix
+@@ -8,14 +8,14 @@
+ 
+ beamPackages.mixRelease rec {
+   pname = "pleroma";
+-  version = "2.4.2";
++  version = "2.4.3";
+ 
+   src = fetchFromGitLab {
+     domain = "git.pleroma.social";
+     owner = "pleroma";
+     repo = "pleroma";
+     rev = "v${version}";
+-    sha256 = "sha256-RcqqNNNCR4cxETUCyjChkpq+cQ1QzNOHHzdqBLtOc6g=";
++    sha256 = "sha256-x8j/2Eot/EEHsedgZntB5MPxlYMNDlFyZtmiMdhcS7U=";
+   };
+ 
+   preFixup = if (cookieFile != null) then ''
+diff --git a/pkgs/servers/pleroma/mix.nix b/pkgs/servers/pleroma/mix.nix
+index 31ab20c29409..9c512889531c 100644
+--- a/pkgs/servers/pleroma/mix.nix
++++ b/pkgs/servers/pleroma/mix.nix
+@@ -1375,12 +1375,12 @@ let
+ 
+     sweet_xml = buildMix rec {
+       name = "sweet_xml";
+-      version = "0.6.6";
++      version = "0.7.2";
+ 
+       src = fetchHex {
+         pkg = "${name}";
+         version = "${version}";
+-        sha256 = "0wrm3wx1c4wg8xj8lx1pg9xdpxhsbbry71l3kwgsizwjz1cc87if";
++        sha256 = "sha256-aJTmihIPRUU02ZBF6jMl93QOpxJgvDFfguKXMdVwpug=";
+       };
+ 
+       beamDeps = [];
