@@ -1,28 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] UHK-agent: Support for Ultimate Hacking Keyboard udev-rules and configuration application
-Date: Fri, 06 May 2022 16:41:24 +0000
-Message-ID: <132420.rc866998809@nixpkgs.nixlore.dev>
-In-Reply-To: <132420.patch.6d38891b42fe@nixpkgs.nixlore.dev>
-References: <132420@nixpkgs.nixlore.dev> <132420.patch.6d38891b42fe@nixpkgs.nixlore.dev>
+Date: Fri, 06 May 2022 16:41:52 +0000
+Message-ID: <132420.rc866999108@nixpkgs.nixlore.dev>
+In-Reply-To: <132420.patch.4743a88f12c6@nixpkgs.nixlore.dev>
+References: <132420@nixpkgs.nixlore.dev> <132420.patch.4743a88f12c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132420#discussion_r866998809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132420#discussion_r866999108
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/uhk-agent/default.nix b/pkgs/os-specific/linux/uhk-agent/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    cp -r ${appimageContents}/usr/share/icons $out/share
-> +  '';
+> diff --git a/pkgs/os-specific/linux/uhk-udev-rules/default.nix b/pkgs/os-specific/linux/uhk-udev-rules/default.nix
+> @@ -0,0 +1,19 @@
+> +{ lib, stdenv, uhk-agent }:
 > +
-> +  meta = with lib; {
-> +    description = "Agent is the configuration application of the Ultimate Hacking Keyboard";
-> +    homepage = "https://github.com/UltimateHackingKeyboard/agent";
-> +    license = licenses.unfreeRedistributable;
-> +    version = version;
+> +stdenv.mkDerivation {
+> +  pname = "uhk-udev-rules";
+> +  version = uhk-agent.meta.version;
 
 ```suggestion
+  inherit (uhk-agent)version;
+
 ```
