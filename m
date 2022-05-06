@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: check cargoSha256 in update script
-Date: Thu, 05 May 2022 23:14:23 +0000
-Message-ID: <162815.rc866385920@nixpkgs.nixlore.dev>
-In-Reply-To: <162815.patch.1b2c2c0219c8@nixpkgs.nixlore.dev>
-References: <162815@nixpkgs.nixlore.dev> <162815.patch.1b2c2c0219c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] SPIRV-LLVM-Translator: Add llvm-spirv tool; libclc: 11.0.1 -> 12.0.1
+Date: Fri, 06 May 2022 11:28:12 +0000
+Message-ID: <162603.c1119517934@nixpkgs.nixlore.dev>
+In-Reply-To: <162603@nixpkgs.nixlore.dev>
+References: <162603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162815#discussion_r866385920
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162603#issuecomment-1119517934
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
-> @@ -109,10 +118,86 @@ def plugin2nix(self, pdesc: PluginDesc, plugin: pluginupdate.Plugin) -> str:
-> [...]
-> +        if len(stack) == 0:
-> +            last_plugins_line = line_num
-> +            break
-> +
-> +    plugins = overrides[first_plugins_line:last_plugins_line]
-> +
-> +    plugin_def_lines = {
-> +        line for line in plugins if re.search(r"^\s\s[a-zA-Z0-9-_]*\s=", line)
+I direct pushed https://github.com/NixOS/nixpkgs/commit/5ee3e9f434e1cb1263c331e95d0b3d3bb384e3ec to staging to fix the eval, sorry I did not really read the changes here, please take a look at  #171784, thanks!
 
-That is not quite right. There can also be two == or none I think.
+```
+attribute 'makeFlags' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-5/pkgs/development/compilers/spirv-llvm-translator/default.nix:40:3 already defined at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-5/pkgs/development/compilers/spirv-llvm-translator/default.nix:28:3
+```
