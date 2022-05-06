@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tailscale: warn if strict reverse path filtering is in use.
-Date: Fri, 06 May 2022 01:14:40 +0000
-Message-ID: <170851.rc866424765@nixpkgs.nixlore.dev>
-In-Reply-To: <170851@nixpkgs.nixlore.dev>
-References: <170851@nixpkgs.nixlore.dev>
+Date: Fri, 06 May 2022 01:16:58 +0000
+Message-ID: <170851.rc866425399@nixpkgs.nixlore.dev>
+In-Reply-To: <170851.rc866424765@nixpkgs.nixlore.dev>
+References: <170851@nixpkgs.nixlore.dev> <170851.rc866424765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170851#discussion_r866424765
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170851#discussion_r866425399
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- The `services.tailscale` module now warns that some of its optional
 
-We don't really need this entry, the changelog is already to long. People that are affected by this will see the warning and things where already half broken for a longer time before.
+Removed. Honestly I only added it because the PR checklist asked if there were any notable changes that should go in the relnotes.
