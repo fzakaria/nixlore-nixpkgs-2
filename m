@@ -1,62 +1,42 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: add forSystems
-Date: Fri, 06 May 2022 21:11:14 +0000
-Message-ID: <171864.patch.9fb363623b32@nixpkgs.nixlore.dev>
-In-Reply-To: <171864@nixpkgs.nixlore.dev>
-References: <171864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] catclock: 2015-10-04 -> 2021-11-15
+Date: Fri, 06 May 2022 21:13:07 +0000
+Message-ID: <171865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171864/commits/9fb363623b3290a463497a1de4c5e53ba976cf3b
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171865
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Justin Restivo <justin@restivo.me>
----
- lib/default.nix |  2 +-
- lib/flakes.nix  | 20 ++++++++++++++++++++
- 2 files changed, 21 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/lib/default.nix b/lib/default.nix
-index 22eb5440c282..73a5c07e529a 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -62,7 +62,7 @@ let
-     # linux kernel configuration
-     kernel = callLibs ./kernel.nix;
- 
--    inherit (self.flakes) callLocklessFlake;
-+    inherit (self.flakes) callLocklessFlake forSystems;
-     inherit (builtins) add addErrorContext attrNames concatLists
-       deepSeq elem elemAt filter genericClosure genList getAttr
-       hasAttr head isAttrs isBool isInt isList isString length
-diff --git a/lib/flakes.nix b/lib/flakes.nix
-index 4dc027b6c9b3..379e53f48b3e 100644
---- a/lib/flakes.nix
-+++ b/lib/flakes.nix
-@@ -19,4 +19,24 @@ rec {
-     in
-     self;
- 
-+  /* Generates an attrset for the given list of system strings and instantiates
-+    nixpkgs from a given flake. The system architecture string for each set is
-+    available via the 'system' argument. The instantiated nixpkgs set is available
-+    via the 'pkgs' argument.
-+
-+    Type: forSystems :: [String] -> Flake -> ( String -> AttrSet -> t ) -> AttrSet
-+
-+    Example:
-+      nixpkgs.lib.forSystems
-+        [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]
-+        (builtins.getFlake "github:nixos/nixpkgs")
-+        (system: pkgs: { x = pkgs.hello; })
-+
-+      The example will return:
-+        { aarch64-darwin = { ... }; aarcH64-linux = { ... }; x86_64-darwin = { ... }; x86_64-linux = { ... }; }
-+  */
-+  legacyPackagesForSystems = systems: flake: f:
-+    lib.genAttrs systems
-+    (system: f system flake.legacyPackages.${system});
-+
- }
+updated and executed on my x86_64-linux. 
+added an optional override for the tempo tracking feature though it's off by default.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171865
+base-commit: 837aaab11e01d9e6a52f6f4c62d91e0cbf1e5862
