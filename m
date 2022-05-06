@@ -1,90 +1,40 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Revert "gnome: fix compilation with gcc 11.3.0"
-Date: Fri, 06 May 2022 13:10:17 +0000
-Message-ID: <171819.patch.888c82fbba7c@nixpkgs.nixlore.dev>
-In-Reply-To: <171819@nixpkgs.nixlore.dev>
-References: <171819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: fix unbound variables
+Date: Fri, 06 May 2022 13:22:19 +0000
+Message-ID: <171820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171819/commits/888c82fbba7cf3016943d577e91bc0a71ab136bc
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171820
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 251ab5f3f61e2402833291d28ca6a19ec8839e2a.
+###### Description of changes
+Closes https://github.com/NixOS/nixpkgs/issues/171559
 
-Fixed by https://github.com/NixOS/nixpkgs/pull/171819 instead.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/desktops/gnome/apps/cheese/default.nix      | 2 --
- pkgs/desktops/gnome/apps/gnome-maps/default.nix  | 2 --
- pkgs/desktops/gnome/apps/gnome-music/default.nix | 2 --
- pkgs/desktops/gnome/core/gnome-shell/default.nix | 2 --
- pkgs/desktops/gnome/core/totem/default.nix       | 2 --
- 5 files changed, 10 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/apps/cheese/default.nix b/pkgs/desktops/gnome/apps/cheese/default.nix
-index 308a30dde29b..a6d70d162c08 100644
---- a/pkgs/desktops/gnome/apps/cheese/default.nix
-+++ b/pkgs/desktops/gnome/apps/cheese/default.nix
-@@ -80,8 +80,6 @@ stdenv.mkDerivation rec {
-     pipewire # PipeWire provides a gstreamer plugin for using PipeWire for video
-   ];
- 
--  NIX_CFLAGS_COMPILE = "-Wno-error=overlength-strings";
--
-   postPatch = ''
-     chmod +x meson_post_install.py
-     patchShebangs meson_post_install.py
-diff --git a/pkgs/desktops/gnome/apps/gnome-maps/default.nix b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
-index 1280c15f2130..a0d566c7ef9e 100644
---- a/pkgs/desktops/gnome/apps/gnome-maps/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
-@@ -69,8 +69,6 @@ stdenv.mkDerivation rec {
-     webkitgtk
-   ];
- 
--  NIX_CFLAGS_COMPILE = "-Wno-error=overlength-strings";
--
-   postPatch = ''
-     chmod +x meson_post_install.py # patchShebangs requires executable file
-     patchShebangs meson_post_install.py
-diff --git a/pkgs/desktops/gnome/apps/gnome-music/default.nix b/pkgs/desktops/gnome/apps/gnome-music/default.nix
-index 40f85b8a59c1..8d5f5e5f28dd 100644
---- a/pkgs/desktops/gnome/apps/gnome-music/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-music/default.nix
-@@ -76,8 +76,6 @@ python3.pkgs.buildPythonApplication rec {
-     gst-plugins-ugly
-   ]);
- 
--  NIX_CFLAGS_COMPILE = "-Wno-error=overlength-strings";
--
-   pythonPath = with python3.pkgs; [
-     pycairo
-     dbus-python
-diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-index 9d7e14898e28..1ad36f7e96b7 100644
---- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-@@ -175,8 +175,6 @@ stdenv.mkDerivation rec {
-     pythonEnv
-   ];
- 
--  NIX_CFLAGS_COMPILE = "-Wno-error=overlength-strings";
--
-   mesonFlags = [
-     "-Dgtk_doc=true"
-   ];
-diff --git a/pkgs/desktops/gnome/core/totem/default.nix b/pkgs/desktops/gnome/core/totem/default.nix
-index af64e40a6531..44e1319f8d4a 100644
---- a/pkgs/desktops/gnome/core/totem/default.nix
-+++ b/pkgs/desktops/gnome/core/totem/default.nix
-@@ -77,8 +77,6 @@ stdenv.mkDerivation rec {
-     xvfb-run
-   ];
- 
--  NIX_CFLAGS_COMPILE = "-Wno-error=overlength-strings";
--
-   mesonFlags = [
-     # TODO: https://github.com/NixOS/nixpkgs/issues/36468
-     "-Dc_args=-I${glib.dev}/include/gio-unix-2.0"
+GitHub: https://github.com/NixOS/nixpkgs/pull/171820
+base-commit: c767cecaad04e177355a139760ac5a59ca26c4dd
