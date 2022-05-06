@@ -1,36 +1,43 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autoconf213: move 'm4' and 'perl' to nativeBuildInputs (strictDeps = true)
-Date: Fri, 06 May 2022 21:08:07 +0000
-Message-ID: <171861.patch.42091a7b8b21@nixpkgs.nixlore.dev>
-In-Reply-To: <171861@nixpkgs.nixlore.dev>
-References: <171861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ovftool: init at 4.4.1
+Date: Fri, 06 May 2022 21:08:53 +0000
+Message-ID: <171862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171861/commits/42091a7b8b21f591bf7af5760b55b108348d3712
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171862
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `strictDeps = true` build fails as:
+###### Description of changes
 
-    $ nix build --impure --expr 'with import ./. {}; autoconf213.overrideAttrs (oa: { strictDeps = true;})'
-    Error: Autoconf requires GNU m4 1.1 or later
+Recovering `ovftool` which was removed on #150880 because of an old version of `openssl`, but now it is using `libressl` instead, based on #170454 fix for a similar issue.
+
+I was able to run `ovftool --lax my-vm.ova my-vm.ovf` successfully.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/misc/autoconf/2.13.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/misc/autoconf/2.13.nix b/pkgs/development/tools/misc/autoconf/2.13.nix
-index 4ff990ca0ed2..8fba52aa1fd9 100644
---- a/pkgs/development/tools/misc/autoconf/2.13.nix
-+++ b/pkgs/development/tools/misc/autoconf/2.13.nix
-@@ -9,7 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "07krzl4czczdsgzrrw9fiqx35xcf32naf751khg821g5pqv12qgh";
-   };
- 
--  buildInputs = [ m4 perl ];
-+  nativeBuildInputs = [ m4 perl ];
-+  strictDeps = true;
- 
-   doCheck = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/171862
+base-commit: 1391482b41a65d67fd2a5af3ac670264a0f6b2db
