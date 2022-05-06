@@ -1,36 +1,45 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mixRelease: create a predictable default cookie
-Date: Fri, 06 May 2022 19:38:59 +0000
-Message-ID: <171853.patch.f6753ca2c8a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/pleroma: disable erlang distributed features by default
+Date: Fri, 06 May 2022 19:39:00 +0000
+Message-ID: <171853.patch.4621d1290074@nixpkgs.nixlore.dev>
 In-Reply-To: <171853@nixpkgs.nixlore.dev>
 References: <171853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171853/commits/f6753ca2c8a1602b2749b033952196a866bbc3f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171853/commits/4621d129007448f7154df2a9c27c1e70a1766cc4
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/beam-modules/mix-release.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ nixos/modules/services/networking/pleroma.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
-index 0b7229a21b5a..d5ec77519232 100644
---- a/pkgs/development/beam-modules/mix-release.nix
-+++ b/pkgs/development/beam-modules/mix-release.nix
-@@ -95,12 +95,8 @@ stdenv.mkDerivation (overridable // {
-     if [ -e "$out/bin/${pname}.bat" ]; then # absent in special cases, i.e. elixir-ls
-       rm "$out/bin/${pname}.bat" # windows file
-     fi
--    # contains secrets and should not be in the nix store
--    # TODO document how to handle RELEASE_COOKIE
--    # secrets should not be in the nix store.
--    # This is only used for connecting multiple nodes
-     if [ -e $out/releases/COOKIE ]; then # absent in special cases, i.e. elixir-ls
--      rm $out/releases/COOKIE
-+      echo "NIXOS-$pname-$version" > $out/releases/COOKIE
-     fi
-     # removing unused erlang reference from resulting derivation to reduce
-     # closure size
+diff --git a/nixos/modules/services/networking/pleroma.nix b/nixos/modules/services/networking/pleroma.nix
+index 9b8382392c0a..427b5626fba0 100644
+--- a/nixos/modules/services/networking/pleroma.nix
++++ b/nixos/modules/services/networking/pleroma.nix
+@@ -100,7 +100,9 @@ in {
+       after = [ "network-online.target" "postgresql.service" ];
+       wantedBy = [ "multi-user.target" ];
+       restartTriggers = [ config.environment.etc."/pleroma/config.exs".source ];
+-      environment.RELEASE_COOKIE = "/var/lib/pleroma/.cookie";
++      # Don't bind a port for distribution features and don't start epmd
++      # If not set up very carefully these can be a security risk
++      environment.RELEASE_DISTRIBUTION = "none";
+       serviceConfig = {
+         User = cfg.user;
+         Group = cfg.group;
+@@ -118,11 +120,6 @@ in {
+         # Better be safe than sorry migration-wise.
+         ExecStartPre =
+           let preScript = pkgs.writers.writeBashBin "pleromaStartPre" ''
+-            if [ ! -f /var/lib/pleroma/.cookie ]
+-            then
+-              echo "Creating cookie file"
+-              dd if=/dev/urandom bs=1 count=16 | hexdump -e '16/1 "%02x"' > /var/lib/pleroma/.cookie
+-            fi
+             ${cfg.package}/bin/pleroma_ctl migrate
+           '';
+           in "${preScript}/bin/pleromaStartPre";
