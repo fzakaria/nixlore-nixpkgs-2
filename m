@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.django-debug-toolbar: 3.2.4 -> 3.4
-Date: Fri, 06 May 2022 16:33:37 +0000
-Message-ID: <171764.c1119796352@nixpkgs.nixlore.dev>
-In-Reply-To: <171764@nixpkgs.nixlore.dev>
-References: <171764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] R 4.2.0
+Date: Fri, 06 May 2022 16:33:42 +0000
+Message-ID: <171597.c1119796423@nixpkgs.nixlore.dev>
+In-Reply-To: <171597@nixpkgs.nixlore.dev>
+References: <171597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171764#issuecomment-1119796352
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171597#issuecomment-1119796423
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```bash
-error: builder for '/nix/store/rkziazqqjc9hs6jg14w903c2f91g9fj9-python3.9-django-debug-toolbar-3.4.drv' failed with exit code 1;
-       last 10 log lines:
-       >     await asyncio.create_task(task())
-       >   File "/build/source/tests/panels/test_sql.py", line 109, in task
-       >     await sync_to_async(sql_call)()
-       > AssertionError: SQLQueryTriggered not raised
-       >
-       > ----------------------------------------------------------------------
-       > Ran 138 tests in 2.778s
-       >
-       > FAILED (failures=1, skipped=13)
-       > Destroying test database for alias 'default'...
-       For full logs, run 'nix log /nix/store/rkziazqqjc9hs6jg14w903c2f91g9fj9-python3.9-django-debug-toolbar-3.4.drv'.
-```
+On my system (x64 NixOS), calling `.jinit` (which is called by  `.jpackage`) causes a CPU-bound indefinite hang, similar to https://github.com/s-u/rJava/issues/272 at the line `xr <- .External(RinitJVM, boot.classpath, parameters)`.
