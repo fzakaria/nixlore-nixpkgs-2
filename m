@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: use systemctl restart during activation.
-Date: Fri, 06 May 2022 01:09:01 +0000
-Message-ID: <170210.merged.1651799341@nixpkgs.nixlore.dev>
-In-Reply-To: <170210@nixpkgs.nixlore.dev>
-References: <170210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] noto-fonts: 2020-01-23 -> unstable-2022-04-25 and other changes
+Date: Fri, 06 May 2022 05:00:52 +0000
+Message-ID: <170355.rc866490744@nixpkgs.nixlore.dev>
+In-Reply-To: <170355.rc865750085@nixpkgs.nixlore.dev>
+References: <170355@nixpkgs.nixlore.dev> <170355.rc865750085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170355#discussion_r866490744
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5e30371bc637a843f1d1ce8fe678f6cff6b1e5e.
+> diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
+> @@ -11,32 +11,44 @@
+> [...]
+> +        sparseCheckout = ''
+> +          unhinted/otf
+> +          unhinted/variable-ttf
+> +        '';
+> +        hash = "sha256-7Jzo7402CiOcn2q++zbAzn2tP/y2x7QJuwjcP1NoyLQ=";
+>        };
+>  
+> +      analyzeScan = ./analyze_scan.py;
+
+It reads all the font information from fc-scan and figures out which fonts are included in the variable fonts and which aren't and need the OTF version.
