@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.hy: 1.0a3 -> 1.0a4; hy: replace it with python3Packages.hy; hyrule: init at 0.1
-Date: Fri, 06 May 2022 07:46:37 +0000
-Message-ID: <171432.merged.1651823197@nixpkgs.nixlore.dev>
-In-Reply-To: <171432@nixpkgs.nixlore.dev>
-References: <171432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python310Packages.angr: 9.2.1 -> 9.2.2
+Date: Fri, 06 May 2022 07:50:22 +0000
+Message-ID: <171525.merged.1651823422@nixpkgs.nixlore.dev>
+In-Reply-To: <171525@nixpkgs.nixlore.dev>
+References: <171525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171432
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171525
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfd06fd04dc83bbb7f44ab5a6d52c7eacdc3f55b.
+Merged into master as 517fc1294181af5b1244f3cfba1270a07496d876.
