@@ -1,45 +1,44 @@
-From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pleroma: fix release cookie generator
-Date: Fri, 06 May 2022 16:01:11 +0000
-Message-ID: <171831.patch.16054d7e54fc@nixpkgs.nixlore.dev>
-In-Reply-To: <171831@nixpkgs.nixlore.dev>
-References: <171831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.limits: fix input tarball non-reproducibility
+Date: Fri, 06 May 2022 16:05:58 +0000
+Message-ID: <171832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171831/commits/16054d7e54fca1067ef2cec8685129b0f671344f
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171832
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-b9cfbcafdf0ca9573de1cdc06137c020e70e44a8 introduced a bug: hexdump was
-not present in the path, we hence ended up generating empty release
-cookies. This is a security issue.
+###### Description of changes
 
-This issue was fixed part of 71d9048f72e4ec7afffbcd562f14d53714110522
-which has since been reverted by
-96aaf29234d4dd39d3fcd49452039269f4730f4f.
+Fixes regression from last bump (22f5d327101db), it looks like the
+release tarball was changed upstream.
 
-Re-introducing the cookie generation fix and forcing the rotation of
-the empty cookies.
+Tested: `nix-build . -A home-assistant` now passes on staging-next.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/networking/pleroma.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/networking/pleroma.nix b/nixos/modules/services/networking/pleroma.nix
-index 9b8382392c0a..43f9236e2ffe 100644
---- a/nixos/modules/services/networking/pleroma.nix
-+++ b/nixos/modules/services/networking/pleroma.nix
-@@ -118,10 +118,10 @@ in {
-         # Better be safe than sorry migration-wise.
-         ExecStartPre =
-           let preScript = pkgs.writers.writeBashBin "pleromaStartPre" ''
--            if [ ! -f /var/lib/pleroma/.cookie ]
-+            if [ ! -f /var/lib/pleroma/.cookie ] || [ ! -s /var/lib/pleroma/.cookie ]
-             then
-               echo "Creating cookie file"
--              dd if=/dev/urandom bs=1 count=16 | hexdump -e '16/1 "%02x"' > /var/lib/pleroma/.cookie
-+              dd if=/dev/urandom bs=1 count=16 | ${pkgs.hexdump}/bin/hexdump -e '16/1 "%02x"' > /var/lib/pleroma/.cookie
-             fi
-             ${cfg.package}/bin/pleroma_ctl migrate
-           '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/171832
+base-commit: 8ad52489e972c2fa8dbba5f9af5e13178973f2f4
