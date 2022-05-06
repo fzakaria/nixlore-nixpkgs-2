@@ -1,27 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coccinelle: 1.1.0 -> 1.1.1
-Date: Fri, 06 May 2022 14:51:27 +0000
-Message-ID: <171019.rc866906813@nixpkgs.nixlore.dev>
-In-Reply-To: <171019.rc862356981@nixpkgs.nixlore.dev>
-References: <171019@nixpkgs.nixlore.dev> <171019.rc862356981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: 1.18.1r132 -> 1.18.2r313
+Date: Fri, 06 May 2022 15:29:48 +0000
+Message-ID: <170901.c1119742538@nixpkgs.nixlore.dev>
+In-Reply-To: <170901@nixpkgs.nixlore.dev>
+References: <170901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171019#discussion_r866906813
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170901#issuecomment-1119742538
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coccinelle/default.nix b/pkgs/development/tools/misc/coccinelle/default.nix
-> @@ -1,21 +1,36 @@
-> [...]
->    pname = "coccinelle";
-> -  version = "1.1.0";
-> +  version = "1.1.1";
->  
-> -  src = fetchurl {
-> -    url = "https://coccinelle.gitlabpages.inria.fr/website/distrib/${pname}-${version}.tar.gz";
-> -    sha256 = "0k0x4qnxzj8fymkp6y9irggcah070hj7hxq8l6ddj8ccpmjbhnsb";
-> +  src = fetchFromGitHub {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-coccinelle/coccinelle#266
+https://discourse.nixos.org/t/prs-ready-for-review/3032/854
