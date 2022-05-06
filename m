@@ -1,44 +1,54 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.limits: fix input tarball non-reproducibility
-Date: Fri, 06 May 2022 16:05:58 +0000
-Message-ID: <171832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.limits: hack around versioneer non-reproducibility
+Date: Fri, 06 May 2022 16:05:59 +0000
+Message-ID: <171832.patch.6e0f386ae4e0@nixpkgs.nixlore.dev>
+In-Reply-To: <171832@nixpkgs.nixlore.dev>
+References: <171832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171832/commits/6e0f386ae4e04d29db0c31c0e073bf434ae1d587
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Context: #84312 documents that using .gitattributes on GitHub results in
+non-reproducible release tarballs. versioneer uses this to provide
+version numbers for Python libraries.
 
-Fixes regression from last bump (22f5d327101db), it looks like the
-release tarball was changed upstream.
-
-Tested: `nix-build . -A home-assistant` now passes on staging-next.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Hack around that issue by deleting the file containing substitutions in
+the fixed hash input derivation, and recreate the required info from the
+derivation's version info at patchPhase time.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171832
-base-commit: 8ad52489e972c2fa8dbba5f9af5e13178973f2f4
+ pkgs/development/python-modules/limits/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/limits/default.nix b/pkgs/development/python-modules/limits/default.nix
+index e99c23a79f4f..afc777e1d858 100644
+--- a/pkgs/development/python-modules/limits/default.nix
++++ b/pkgs/development/python-modules/limits/default.nix
+@@ -26,7 +26,13 @@ buildPythonPackage rec {
+     owner = "alisaifee";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-4Njai0LT72U9Ra4pgHU0ZjF9oZexbijUgLFYaZi/LgE=";
++    # Upstream uses versioneer, which relies on git attributes substitution.
++    # This leads to non-reproducible archives on github. Remove the substituted
++    # file here, and recreate it later based on our version info.
++    extraPostFetch = ''
++      rm "$out/limits/_version.py"
++    '';
++    hash = "sha256-ja+YbRHCcZ5tFnoofdR44jbkkdDroVUdKeDOt6yE0LI=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -53,6 +59,9 @@ buildPythonPackage rec {
+     # redis-py-cluster doesn't support redis > 4
+     substituteInPlace tests/conftest.py \
+       --replace "import rediscluster" ""
++
++    # Recreate _version.py, deleted at fetch time due to non-reproducibility.
++    echo 'def get_versions(): return {"version": "${version}"}' > limits/_version.py
+   '';
+ 
+   pythonImportsCheck = [
