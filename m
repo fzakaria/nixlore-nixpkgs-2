@@ -1,31 +1,17 @@
-From: "Devan Carpenter" <git@dvn.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] earthly: licenses.bsl11 => licenses.mpl20
-Date: Fri, 06 May 2022 16:10:46 +0000
-Message-ID: <171833.patch.c542fdab518a@nixpkgs.nixlore.dev>
-In-Reply-To: <171833@nixpkgs.nixlore.dev>
-References: <171833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.limits: fix input tarball non-reproducibility
+Date: Fri, 06 May 2022 16:10:48 +0000
+Message-ID: <171832.c1119777719@nixpkgs.nixlore.dev>
+In-Reply-To: <171832@nixpkgs.nixlore.dev>
+References: <171832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171833/commits/c542fdab518a2f7acfbafbe06cb8aa0d0a569608
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171832#issuecomment-1119777719
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/earthly/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> it looks like the release tarball was changed upstream.
 
-diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
-index 06b17c1ff1fd..5838f5e94b43 100644
---- a/pkgs/development/tools/earthly/default.nix
-+++ b/pkgs/development/tools/earthly/default.nix
-@@ -36,7 +36,7 @@ buildGoModule rec {
-     description = "Build automation for the container era";
-     homepage = "https://earthly.dev/";
-     changelog = "https://github.com/earthly/earthly/releases/tag/v${version}";
--    license = licenses.bsl11;
-+    license = licenses.mpl20;
-     maintainers = with maintainers; [ zoedsoupe ];
-   };
- }
+Can we please tell upstream that's not okay?
