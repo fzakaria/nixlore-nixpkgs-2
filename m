@@ -1,17 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Hydra updates
-Date: Fri, 06 May 2022 06:54:28 +0000
-Message-ID: <160202.c1119313299@nixpkgs.nixlore.dev>
-In-Reply-To: <160202@nixpkgs.nixlore.dev>
-References: <160202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flake: add Nixpkgs default arguments as input
+Date: Fri, 06 May 2022 23:07:12 +0000
+Message-ID: <160061.r965246546@nixpkgs.nixlore.dev>
+In-Reply-To: <160061@nixpkgs.nixlore.dev>
+References: <160061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160202#issuecomment-1119313299
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160061#pullrequestreview-965246546
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started rebasing: https://github.com/Mindavi/nixpkgs/tree/hydra-updates-2.
+Approved.
 
-Time's up for now, might look at this for a bit this evening.
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
