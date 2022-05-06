@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Pgadmin update 6.8, fix build breakage on master
-Date: Fri, 06 May 2022 07:13:14 +0000
-Message-ID: <169370.c1119324603@nixpkgs.nixlore.dev>
-In-Reply-To: <169370@nixpkgs.nixlore.dev>
-References: <169370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vis: add tre to buildInputs
+Date: Fri, 06 May 2022 09:51:27 +0000
+Message-ID: <169175.c1119445803@nixpkgs.nixlore.dev>
+In-Reply-To: <169175@nixpkgs.nixlore.dev>
+References: <169175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169370#issuecomment-1119324603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169175#issuecomment-1119445803
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/pgadmin4-fails-to-start/19004/4
+https://discourse.nixos.org/t/prs-ready-for-review/3032/853
