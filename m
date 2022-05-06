@@ -1,44 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ttp-templates: init at 0.1.3
-Date: Fri, 06 May 2022 07:58:29 +0000
-Message-ID: <171781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ttp-templates: init at 0.1.3
+Date: Fri, 06 May 2022 07:58:30 +0000
+Message-ID: <171781.patch.51512b35da1f@nixpkgs.nixlore.dev>
+In-Reply-To: <171781@nixpkgs.nixlore.dev>
+References: <171781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171781/commits/51512b35da1f86bfc0e6dafb3ef7f597fa1a9e1d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Template Text Parser Templates collections
-
-https://github.com/dmulyalin/ttp_templates
-
-Required by #171215
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171781
-base-commit: 517fc1294181af5b1244f3cfba1270a07496d876
+ .../python-modules/ttp-templates/default.nix  | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ttp-templates/default.nix
+
+diff --git a/pkgs/development/python-modules/ttp-templates/default.nix b/pkgs/development/python-modules/ttp-templates/default.nix
+new file mode 100644
+index 000000000000..46db94782be5
+--- /dev/null
++++ b/pkgs/development/python-modules/ttp-templates/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, netmiko
++, pytestCheckHook
++, python
++, pythonOlder
++, ttp
++}:
++
++buildPythonPackage rec {
++  pname = "ttp-templates";
++  version = "0.1.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "dmulyalin";
++    repo = "ttp_templates";
++    rev = version;
++    hash = "sha256-Qx+z/srYgD67FjXzYrc8xtA99n8shWK7yWj/r/ETN2U=";
++  };
++
++  propagatedBuildInputs = [
++    ttp
++  ];
++
++  checkInputs = [
++    netmiko
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "ttp_templates"
++  ];
++
++  pytestFlagsArray = [
++    # The other tests requires data which is no part of the source
++    "test/test_ttp_templates_methods.py"
++    "test/test_yang_openconfig_lldp.py"
++  ];
++
++  meta = with lib; {
++    description = "Template Text Parser Templates collections";
++    homepage = "https://github.com/dmulyalin/ttp_templates";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 16c87e27223f..ec1020743e04 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10357,6 +10357,8 @@ in {
+ 
+   ttp = callPackage ../development/python-modules/ttp { };
+ 
++  ttp-templates = callPackage ../development/python-modules/ttp-templates { };
++
+   tubes = callPackage ../development/python-modules/tubes { };
+ 
+   tunigo = callPackage ../development/python-modules/tunigo { };
