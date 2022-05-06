@@ -1,43 +1,225 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ovftool: init at 4.4.1
-Date: Fri, 06 May 2022 21:08:53 +0000
-Message-ID: <171862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ovftool: init at 4.4.1
+Date: Fri, 06 May 2022 21:08:54 +0000
+Message-ID: <171862.patch.b330818d6962@nixpkgs.nixlore.dev>
+In-Reply-To: <171862@nixpkgs.nixlore.dev>
+References: <171862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171862/commits/b330818d6962afbc202ee6b56314e611f95e2ae8
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Recovering `ovftool` which was removed on #150880 because of an old version of `openssl`, but now it is using `libressl` instead, based on #170454 fix for a similar issue.
-
-I was able to run `ovftool --lax my-vm.ova my-vm.ovf` successfully.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171862
-base-commit: 1391482b41a65d67fd2a5af3ac670264a0f6b2db
+ pkgs/tools/virtualization/ovftool/default.nix | 186 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 188 insertions(+)
+ create mode 100644 pkgs/tools/virtualization/ovftool/default.nix
+
+diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
+new file mode 100644
+index 000000000000..c4b4acdbb48d
+--- /dev/null
++++ b/pkgs/tools/virtualization/ovftool/default.nix
+@@ -0,0 +1,186 @@
++{ lib, stdenv, system ? builtins.currentSystem, ovftoolBundles ? {}
++, requireFile, buildFHSUserEnv, autoPatchelfHook, makeWrapper, unzip
++, glibc, c-ares, libressl, curl, expat, icu60, xercesc, zlib
++}:
++
++let
++  version = "4.4.1-16812187";
++
++  # FHS environment required to unpack ovftool on x86.
++  ovftoolX86Unpacker = buildFHSUserEnv rec {
++    name = "ovftool-unpacker";
++    targetPkgs = pkgs: [ pkgs.bash ];
++    multiPkgs = targetPkgs;
++    runScript = "bash";
++  };
++
++  # unpackPhase for i686 and x86_64 ovftool self-extracting bundles.
++  ovftoolX86UnpackPhase = ''
++    runHook preUnpack
++    # This is a self-extracting shell script and needs a FHS environment to run.
++    # In reality, it could be doing anything, which is bad for reproducibility.
++    # Our postUnpack uses nix-hash to verify the hash to prevent problems.
++    #
++    # Note that the Arch PKGBUILD at
++    # https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=vmware-ovftool
++    # appears to use xvfb-run - this hasn't been proven necessary so far.
++    #
++    cp ${ovftoolSource} ./ovftool.bundle
++    chmod +x ./ovftool.bundle
++    ${ovftoolX86Unpacker}/bin/ovftool-unpacker ./ovftool.bundle -x ovftool
++    rm ovftool.bundle
++    extracted=ovftool/vmware-ovftool/
++    if [ -d "$extracted" ]; then
++      # Move the directory we care about to ovftool/
++      mv "$extracted" .
++      rm -r ovftool
++      mv "$(basename -- "$extracted")" ovftool
++      echo "ovftool extracted successfully" >&2
++    else
++      echo "Could not find $extracted - are you sure this is ovftool?" >&2
++      rm -r ovftool
++      exit 1
++    fi
++    runHook postUnpack
++  '';
++
++  # unpackPhase for aarch64 .zip.
++  ovftoolAarch64UnpackPhase = ''
++    runHook preUnpack
++    unzip ${ovftoolSource}
++    extracted=ovftool/
++    if [ -d "$extracted" ]; then
++      echo "ovftool extracted successfully" >&2
++    else
++      echo "Could not find $extracted - are you sure this is ovftool?" >&2
++      exit 1
++    fi
++    runHook postUnpack
++  '';
++
++  # When the version is bumped, postUnpackHash will change
++  # for all these supported systems. Update it from the printed error on build.
++  #
++  # This is just a sanity check, since ovftool is a self-extracting bundle
++  # that could be doing absolutely anything on 2/3 of the supported platforms.
++  ovftoolSystems = {
++    "i686-linux" = {
++      filename = "VMware-ovftool-${version}-lin.i386.bundle";
++      sha256 = "0gx78g3s77mmpir7jbiskna10i6262ihal1ywivlb6xxxxbhqzwj";
++      unpackPhase = ovftoolX86UnpackPhase;
++      postUnpackHash = "1k8rp8ywhs0cl9aad37v1p0493bdvkxrsvwg5pgv2bhvjs4hqk7n";
++    };
++    "x86_64-linux" = {
++      filename = "VMware-ovftool-${version}-lin.x86_64.bundle";
++      sha256 = "1kp2bp4d9i8y7q25yqff2bn62mh292lws7b66lyn8ka9b35kvnzc";
++      unpackPhase = ovftoolX86UnpackPhase;
++      postUnpackHash = "0zvyakwi4iishqxxisihgh91bmdsfvj5vchm2c192hia03a143py";
++    };
++    "aarch64-linux" = {
++      filename = "VMware-ovftool-${version}-lin.aarch64.zip";
++      sha256 = "0all8bwv5p5adnzqvrly6nzmxmfpywvlbfr0finr4n100yv0v1xy";
++      unpackPhase = ovftoolAarch64UnpackPhase;
++      postUnpackHash = "16vyyzrmryi8b7mrd6nxnhywvvj2pw0ban4qfiqfahw763fn6971";
++    };
++  };
++
++  ovftoolSystem = if builtins.hasAttr system ovftoolSystems then
++                    ovftoolSystems.${system}
++                  else throw "System '${system}' is unsupported by ovftool";
++
++  ovftoolSource = if builtins.hasAttr system ovftoolBundles then
++                    ovftoolBundles.${system}
++                  else
++                    requireFile {
++                      name = ovftoolSystem.filename;
++                      url = "https://my.vmware.com/group/vmware/downloads/get-download?downloadGroup=OVFTOOL441";
++                      sha256 = ovftoolSystem.sha256;
++                    };
++in
++stdenv.mkDerivation rec {
++  pname = "ovftool";
++  inherit version;
++
++  src = ovftoolSource;
++
++  buildInputs = [
++    glibc
++    libressl
++    c-ares
++    (curl.override { openssl = libressl; })
++    expat
++    icu60
++    xercesc
++    zlib
++  ];
++
++  nativeBuildInputs = [ autoPatchelfHook makeWrapper unzip ];
++
++  sourceRoot = ".";
++
++  unpackPhase = ovftoolSystem.unpackPhase;
++
++  postUnpackHash = ovftoolSystem.postUnpackHash;
++
++  # Expects a directory named 'ovftool' containing the ovftool install.
++  # Based on https://aur.archlinux.org/packages/vmware-ovftool/
++  # with the addition of a libexec directory and a Nix-style binary wrapper.
++  installPhase = ''
++    runHook preInstall
++    if [ -d ovftool ]; then
++      # Ensure we're in the staging directory
++      cd ovftool
++    fi
++    # libraries
++    install -m 755 -d "$out/lib/${pname}"
++    # These all appear to be VMWare proprietary except for libgoogleurl.
++    # The rest of the libraries that the installer extracts are omitted here,
++    # and provided in buildInputs.
++    #
++    # FIXME: can we replace libgoogleurl? Possibly from Chromium?
++    #
++    install -m 644 -t "$out/lib/${pname}" \
++      libgoogleurl.so.59 \
++      libssoclient.so \
++      libvim-types.so libvmacore.so libvmomi.so
++    # ovftool specifically wants 1.0.2 but our libcrypto is named 1.0.0
++    ln -s "${lib.getLib libressl}/lib/libcrypto.so" \
++      "$out/lib/${pname}/libcrypto.so.1.0.2"
++    ln -s "${lib.getLib libressl}/lib/libssl.so" \
++      "$out/lib/${pname}/libssl.so.1.0.2"
++    # libexec
++    install -m 755 -d "$out/libexec/${pname}"
++    install -m 755 -t "$out/libexec/${pname}" ovftool.bin
++    install -m 644 -t "$out/libexec/${pname}" icudt44l.dat
++    # libexec resources
++    for subdir in "certs" "env" "env/en" "schemas/DMTF" "schemas/vmware"; do
++      install -m 755 -d "$out/libexec/${pname}/$subdir"
++      install -m 644 -t "$out/libexec/${pname}/$subdir" "$subdir"/*.*
++    done
++    # EULA/OSS files
++    install -m 755 -d "$out/share/licenses/${pname}"
++    install -m 644 -t "$out/share/licenses/${pname}" \
++      "vmware.eula" "vmware-eula.rtf" "open_source_licenses.txt"
++    # documentation files
++    install -m 755 -d "$out/share/doc/${pname}"
++    install -m 644 -t "$out/share/doc/${pname}" "README.txt"
++    # binary wrapper; note that LC_CTYPE is defaulted to en_US.UTF-8 by
++    # VMWare's wrapper script. We use C.UTF-8 instead.
++    install -m 755 -d "$out/bin"
++    makeWrapper "$out/libexec/${pname}/ovftool.bin" "$out/bin/ovftool" \
++      --set-default LC_CTYPE C.UTF-8 \
++      --prefix LD_LIBRARY_PATH : "$out/lib"
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    addAutoPatchelfSearchPath "$out/lib"
++  '';
++
++  meta = with lib; {
++    description = "VMWare tools for working with OVF, OVA, and VMX images";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ numinit wolfangaukang ];
++    platforms = builtins.attrNames ovftoolSystems;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 15f1f8b45a55..1b69ad59d6ca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9095,6 +9095,8 @@ with pkgs;
+ 
+   otpw = callPackage ../os-specific/linux/otpw { };
+ 
++  ovftool = callPackage ../tools/virtualization/ovftool { };
++
+   overcommit = callPackage ../development/tools/overcommit { };
+ 
+   overmind = callPackage ../applications/misc/overmind { };
