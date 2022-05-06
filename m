@@ -1,19 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Fri, 06 May 2022 07:12:20 +0000
-Message-ID: <161788.c1119324057@nixpkgs.nixlore.dev>
-In-Reply-To: <161788@nixpkgs.nixlore.dev>
-References: <161788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq propagate ocamlBuildInputs
+Date: Fri, 06 May 2022 07:40:44 +0000
+Message-ID: <161977.rc866567854@nixpkgs.nixlore.dev>
+In-Reply-To: <161977.rc866092823@nixpkgs.nixlore.dev>
+References: <161977@nixpkgs.nixlore.dev> <161977.rc866092823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1119324057
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161977#discussion_r866567854
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is now in the unstable channel and i was able to boot the gnome image.
+> diff --git a/pkgs/development/coq-modules/simple-io/default.nix b/pkgs/development/coq-modules/simple-io/default.nix
+> @@ -11,11 +11,9 @@ with lib; mkCoqDerivation {
+> [...]
+>    release."1.3.0".sha256 = "1yp7ca36jyl9kz35ghxig45x6cd0bny2bpmy058359p94wc617ax";
+> -  extraNativeBuildInputs = (with coq.ocamlPackages; [ cppo zarith ]);
+> -  propagatedBuildInputs = [ coq-ext-lib ]
+> -  ++ (with coq.ocamlPackages; [ ocaml ocamlbuild ]);
+> -
+>    mlPlugin = true;
+> +  nativeBuildInputs = (with coq.ocamlPackages; [ cppo ocamlbuild ]);
+> +  propagatedBuildInputs = [ coq-ext-lib ];
 
-I announced this achievement on my social media: https://chaos.social/@davidak/108253717600383941
-
-@dasJ i suggest to use my image for the release announcement post. I gave it a very permissive license, so media can use it too.
+`propagatedBuildInputs`
