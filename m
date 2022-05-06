@@ -1,25 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] haskellPackages: update stackage and hackage
-Date: Fri, 06 May 2022 14:18:55 +0000
-Message-ID: <171099.c1119674502@nixpkgs.nixlore.dev>
-In-Reply-To: <171099@nixpkgs.nixlore.dev>
-References: <171099@nixpkgs.nixlore.dev>
+Subject: Re: Fix sile for darwin platforms now that there is a makeBinaryWrapper solution
+Date: Fri, 06 May 2022 14:29:32 +0000
+Message-ID: <171473.c1119686009@nixpkgs.nixlore.dev>
+In-Reply-To: <171473@nixpkgs.nixlore.dev>
+References: <171473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171099#issuecomment-1119674502
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171473#issuecomment-1119686009
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NorfairKing We always (or at least almost always) immediately open a new PR after closing the current `haskell-updates` PR.  In fact we have a script that does it for us:
+> is it easy to toggle between the plaintext and binary versions ? I think the lua wrapping system is currently broken (at least some stuff is suboptimal) and I rely on the plaintext wrappers a lot to fix the issues.
+> 
+> I am ok with the idea but I need to learn about implications/how it affects the code. A PR would be nice
 
-https://github.com/NixOS/nixpkgs/blob/46e402fc6e4c403f29d793bdda5d5ed4313bcf69/maintainers/scripts/haskell/merge-and-open-pr.sh
+makeBinaryWrapper contains these lines in the binary which can be viewed just by opening it in vim for example
 
-The next PR is https://github.com/NixOS/nixpkgs/pull/171763.
+```
+# ------------------------------------------------------------------------------------
+# The C-code for this binary wrapper has been generated using the following command:
 
-If you want to get this PR in as quick as possible, then basically we need help fixing packages that have become broken by this hackage bump (or possibly due to other changes in the rest of Nixpkgs).
 
-You can find the Hydra status in https://hydra.nixos.org/jobset/nixpkgs/haskell-updates, and an easier-to-read build report at https://github.com/cdepillabout/nix-haskell-updates-status.
+makeCWrapper /nix/store/jp1y8aw7i87dxqp34wk9caxav179s8li-any-nix-shell-1.2.1/bin/.any-nix-shell-wrapped \
+    --inherit-argv0 \
+    --prefix 'PATH' ':' '/nix/store/jp1y8aw7i87dxqp34wk9caxav179s8li-any-nix-shell-1.2.1/bin'
 
-[At this very moment](https://github.com/cdepillabout/nix-haskell-updates-status/tree/e5c7cb1c0ad7f20e9b235db7679f694cb98c7d35), it appears there was some flakey failure on aarch64-linux, which makes the build report look like there are lots of failures, but if we restart the failed builds on Hydra, it is likely that most of these errors go away.  It is quite possible that there are few errors that need fixing.
+
+# (Use `nix-shell -p makeBinaryWrapper` to get access to makeCWrapper in your shell)
+# ------------------------------------------------------------------------------------
+```
