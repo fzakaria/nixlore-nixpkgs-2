@@ -1,19 +1,15 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.nbconvert: clean up
-Date: Fri, 06 May 2022 01:50:06 +0000
-Message-ID: <171735.c1119191097@nixpkgs.nixlore.dev>
+Date: Fri, 06 May 2022 01:50:18 +0000
+Message-ID: <171735.c1119191171@nixpkgs.nixlore.dev>
 In-Reply-To: <171735@nixpkgs.nixlore.dev>
 References: <171735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171735#issuecomment-1119191097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171735#issuecomment-1119191171
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-11 packages failed to build:
-python310Packages.atomman python310Packages.augmax python310Packages.einops python310Packages.pydeck python39Packages.atomman python39Packages.modeled python39Packages.phik python39Packages.pydeck python39Packages.robotframework-tools streamlit wolfram-notebook
-
-122 packages built:
-ihaskell jupyter opsdroid python310Packages.Nikola python310Packages.Pweave python310Packages.ansible-kernel python310Packages.batchspawner python310Packages.cufflinks python310Packages.dockerspawner python310Packages.folium python310Packages.ipydatawidgets python310Packages.ipympl python310Packages.ipyvue python310Packages.ipyvuetify python310Packages.ipywidgets python310Packages.jupyter python310Packages.jupyter-lsp python310Packages.jupyter-server-mathjax python310Packages.jupyter-sphinx python310Packages.jupyter_server python310Packages.jupyterhub python310Packages.jupyterhub-ldapauthenticator python310Packages.jupyterhub-systemdspawner python310Packages.jupyterhub-tmpauthenticator python310Packages.jupyterlab python310Packages.jupyterlab-git python310Packages.jupyterlab-lsp python310Packages.jupyterlab_launcher python310Packages.jupyterlab_server python310Packages.jupytext python310Packages.kmapper python310Packages.lightparam python310Packages.livelossplot python310Packages.nbclassic python310Packages.nbconflux python310Packages.nbconvert python310Packages.nbdime python310Packages.nbsmoke python310Packages.nbsphinx python310Packages.nix-kernel python310Packages.notebook python310Packages.notedown python310Packages.oauthenticator python310Packages.osmnx python310Packages.papermill python310Packages.potentials python310Packages.qiskit-aer python310Packages.qiskit-finance python310Packages.qiskit-ibmq-provider python310Packages.qiskit-ignis python310Packages.qiskit-nature python310Packages.qiskit-optimization python310Packages.qiskit-terra python310Packages.spyder python310Packages.vega python310Packages.widgetsnbextension python39Packages.Nikola python39Packages.Pweave python39Packages.ansible-kernel python39Packages.augmax python39Packages.batchspawner python39Packages.cufflinks python39Packages.datashader python39Packages.dockerspawner python39Packages.einops python39Packages.elegy python39Packages.folium python39Packages.ipydatawidgets python39Packages.ipympl python39Packages.ipyvue python39Packages.ipyvuetify python39Packages.ipywidgets python39Packages.jupyter python39Packages.jupyter-lsp python39Packages.jupyter-server-mathjax python39Packages.jupyter-sphinx python39Packages.jupyter_server python39Packages.jupyterhub python39Packages.jupyterhub-ldapauthenticator python39Packages.jupyterhub-systemdspawner python39Packages.jupyterhub-tmpauthenticator python39Packages.jupyterlab python39Packages.jupyterlab-git python39Packages.jupyterlab-lsp python39Packages.jupyterlab_launcher python39Packages.jupyterlab_server python39Packages.jupytext python39Packages.kmapper python39Packages.lightparam python39Packages.livelossplot python39Packages.moretools python39Packages.nbclassic python39Packages.nbconflux python39Packages.nbconvert python39Packages.nbdime python39Packages.nbsmoke python39Packages.nbsphinx python39Packages.nix-kernel python39Packages.notebook python39Packages.notedown python39Packages.oauthenticator python39Packages.osmnx python39Packages.papermill python39Packages.potentials python39Packages.qiskit python39Packages.qiskit-aer python39Packages.qiskit-finance python39Packages.qiskit-ibmq-provider python39Packages.qiskit-ignis python39Packages.qiskit-machine-learning python39Packages.qiskit-nature python39Packages.qiskit-optimization python39Packages.qiskit-terra python39Packages.scikit-tda spyder python39Packages.stytra python39Packages.treex python39Packages.vega python39Packages.widgetsnbextension python39Packages.zetup sage sageWithDoc
+Failures are all pre-existing now. If no one objects I'll go ahead and merge tomorrow.
