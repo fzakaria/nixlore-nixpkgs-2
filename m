@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-cal: 0.5.14 -> 0.5.17
-Date: Fri, 06 May 2022 18:35:21 +0000
-Message-ID: <169689.closed.1651862121@nixpkgs.nixlore.dev>
-In-Reply-To: <169689@nixpkgs.nixlore.dev>
-References: <169689@nixpkgs.nixlore.dev>
+Subject: Re: Add Korean Nanum fonts
+Date: Fri, 06 May 2022 20:43:40 +0000
+Message-ID: <169697.closed.1651869820@nixpkgs.nixlore.dev>
+In-Reply-To: <169697@nixpkgs.nixlore.dev>
+References: <169697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169689
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169697
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
