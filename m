@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] read-edid: fix build on -fno-common toolchains
-Date: Fri, 06 May 2022 07:38:47 +0000
-Message-ID: <171776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] read-edid: fix build on -fno-common toolchains
+Date: Fri, 06 May 2022 07:38:48 +0000
+Message-ID: <171776.patch.6b75fe063838@nixpkgs.nixlore.dev>
+In-Reply-To: <171776@nixpkgs.nixlore.dev>
+References: <171776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171776/commits/6b75fe063838adeba35d2e93a457972835d978b0
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,31 +21,62 @@ switch to -fno-common by default:
       multiple definition of `quiet'; CMakeFiles/get-edid.dir/get-edid.c.o:(.bss+0x0): first defined here
     read-edid> ld: CMakeFiles/get-edid.dir/i2c.c.o:(.bss+0x0):
       multiple definition of `quiet'; CMakeFiles/get-edid.dir/get-edid.c.o:(.bss+0x0): first defined here
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171776
-base-commit: bfd06fd04dc83bbb7f44ab5a6d52c7eacdc3f55b
+ pkgs/os-specific/linux/read-edid/default.nix  |  9 +++++---
+ .../linux/read-edid/fno-common.patch          | 22 +++++++++++++++++++
+ 2 files changed, 28 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/read-edid/fno-common.patch
+
+diff --git a/pkgs/os-specific/linux/read-edid/default.nix b/pkgs/os-specific/linux/read-edid/default.nix
+index 7f6d224ff4d5..6e040d3cbffb 100644
+--- a/pkgs/os-specific/linux/read-edid/default.nix
++++ b/pkgs/os-specific/linux/read-edid/default.nix
+@@ -9,14 +9,17 @@ stdenv.mkDerivation rec {
+     sha256 = "0vqqmwsgh2gchw7qmpqk6idgzcm5rqf2fab84y7gk42v1x2diin7";
+   };
+ 
++  patches = [ ./fno-common.patch ];
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace 'COPYING' 'LICENSE'
++  '';
++
+   nativeBuildInputs = [ cmake ];
+   buildInputs = lib.optional stdenv.hostPlatform.isx86 libx86;
+ 
+   cmakeFlags = [ "-DCLASSICBUILD=${if stdenv.hostPlatform.isx86 then "ON" else "OFF"}" ];
+ 
+-  patchPhase = ''
+-    substituteInPlace CMakeLists.txt --replace 'COPYING' 'LICENSE'
+-  '';
+ 
+   meta = with lib; {
+     description = "Tool for reading and parsing EDID data from monitors";
+diff --git a/pkgs/os-specific/linux/read-edid/fno-common.patch b/pkgs/os-specific/linux/read-edid/fno-common.patch
+new file mode 100644
+index 000000000000..336b48b66ad8
+--- /dev/null
++++ b/pkgs/os-specific/linux/read-edid/fno-common.patch
+@@ -0,0 +1,22 @@
++--- a/get-edid/classic.c
+++++ b/get-edid/classic.c
++@@ -26,7 +26,7 @@ typedef byte* real_ptr;
++ #define dosmemput(buffer,length,offset) memcpy(offset,buffer,length)
++ 
++ #define display(...) if (quiet == 0) { fprintf(stderr, __VA_ARGS__); }
++-int quiet;
+++extern int quiet;
++ 
++ real_ptr far_ptr_to_real_ptr( uint32 farptr )
++ {
++--- a/get-edid/i2c.c
+++++ b/get-edid/i2c.c
++@@ -15,7 +15,7 @@
++ 
++ //Ideas (but not too much actual code) taken from i2c-tools. Thanks guys.
++ 
++-int quiet;
+++extern int quiet;
++ 
++ #define display(...) if (quiet == 0) { fprintf(stderr, __VA_ARGS__); }
++ 
