@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ashe" <Ashe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-crt-cpp: 0.17.16 -> 0.17.23
-Date: Fri, 06 May 2022 18:35:36 +0000
-Message-ID: <168114.closed.1651862136@nixpkgs.nixlore.dev>
-In-Reply-To: <168114@nixpkgs.nixlore.dev>
-References: <168114@nixpkgs.nixlore.dev>
+Subject: Re: Hashlink - virtual machine for Haxe development
+Date: Fri, 06 May 2022 20:17:29 +0000
+Message-ID: <168248.c1119979345@nixpkgs.nixlore.dev>
+In-Reply-To: <168248@nixpkgs.nixlore.dev>
+References: <168248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168114
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168248#issuecomment-1119979345
+X-GitHub-Login: Ashe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+There are in fact issues with hashlink on NixOS I think - I think there's some libraries that are build with hashlink that are unhandled - there's an issue for this already as hinted in your PR: https://github.com/HeapsIO/heaps/issues/939
