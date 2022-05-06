@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knot-resolver: minor improvements
-Date: Fri, 06 May 2022 14:28:44 +0000
-Message-ID: <170909.merged.1651847324@nixpkgs.nixlore.dev>
-In-Reply-To: <170909@nixpkgs.nixlore.dev>
-References: <170909@nixpkgs.nixlore.dev>
+Subject: Re: command_not_found_handle needs to be rewritten for flakes
+Date: Fri, 06 May 2022 14:35:08 +0000
+Message-ID: <171054.c1119691633@nixpkgs.nixlore.dev>
+In-Reply-To: <171054@nixpkgs.nixlore.dev>
+References: <171054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170909
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171054#issuecomment-1119691633
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c84e5f8e1fc6c34e68b376397bb449622ed7a45c.
+This would be one way of doing it https://github.com/NixOS/nixpkgs/pull/157480, but as you say, it's really just a check for whether you're in pure evaluation mode.
