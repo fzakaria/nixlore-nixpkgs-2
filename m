@@ -1,15 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
+Subject: Re: [PATCH 0/2] coq propagate ocamlBuildInputs
 Date: Fri, 06 May 2022 08:04:10 +0000
-Message-ID: <161788.c1119360027@nixpkgs.nixlore.dev>
-In-Reply-To: <161788@nixpkgs.nixlore.dev>
-References: <161788@nixpkgs.nixlore.dev>
+Message-ID: <161977.rc866585678@nixpkgs.nixlore.dev>
+In-Reply-To: <161977.rc866092823@nixpkgs.nixlore.dev>
+References: <161977@nixpkgs.nixlore.dev> <161977.rc866092823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1119360027
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161977#discussion_r866585678
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is relevant for @Mic92
+> diff --git a/pkgs/development/coq-modules/simple-io/default.nix b/pkgs/development/coq-modules/simple-io/default.nix
+> @@ -11,11 +11,9 @@ with lib; mkCoqDerivation {
+> [...]
+>    release."1.3.0".sha256 = "1yp7ca36jyl9kz35ghxig45x6cd0bny2bpmy058359p94wc617ax";
+> -  extraNativeBuildInputs = (with coq.ocamlPackages; [ cppo zarith ]);
+> -  propagatedBuildInputs = [ coq-ext-lib ]
+> -  ++ (with coq.ocamlPackages; [ ocaml ocamlbuild ]);
+> -
+>    mlPlugin = true;
+> +  nativeBuildInputs = (with coq.ocamlPackages; [ cppo ocamlbuild ]);
+> +  propagatedBuildInputs = [ coq-ext-lib ];
+
+Why native? It is run on the target.
