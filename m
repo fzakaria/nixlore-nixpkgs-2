@@ -1,12 +1,12 @@
 From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib: add forSystems
-Date: Fri, 06 May 2022 22:38:32 +0000
-Message-ID: <171864.rc867252327@nixpkgs.nixlore.dev>
-In-Reply-To: <171864.rc867247856@nixpkgs.nixlore.dev>
-References: <171864@nixpkgs.nixlore.dev> <171864.rc867247856@nixpkgs.nixlore.dev>
+Date: Fri, 06 May 2022 22:39:25 +0000
+Message-ID: <171864.rc867252573@nixpkgs.nixlore.dev>
+In-Reply-To: <171864.rc867248959@nixpkgs.nixlore.dev>
+References: <171864@nixpkgs.nixlore.dev> <171864.rc867248959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171864#discussion_r867252327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171864#discussion_r867252573
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/flakes.nix b/lib/flakes.nix
 > @@ -19,4 +19,24 @@ rec {
 > [...]
-> +    nixpkgs from a given flake. The system architecture string for each set is
-> +    available via the 'system' argument. The instantiated nixpkgs set is available
-> +    via the 'pkgs' argument.
+> +        [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]
+> +        (builtins.getFlake "github:nixos/nixpkgs")
+> +        (system: pkgs: { x = pkgs.hello; }}
 > +
-> +    Type: forSystems :: [String] -> Flake -> ( String -> AttrSet -> t ) -> AttrSet
-> +
-> +    Example:
-> +      nixpkgs.lib.forSystems
+> +      The example will return:
+> +        { aarch64-darwin = { ... }; aarcH64-linux = { ... }; x86_64-darwin = { ... }; x86_64-linux = { ... }; }
+> +  */
+> +  forSystems = systems: flake: f:
 
-For me, this is about readability. The simplification you've provided whilst equivalent, is less readable, in my view. Since it is not a function with a name, or arguments with names that explain things in code.
+That is true, I will rename it.
