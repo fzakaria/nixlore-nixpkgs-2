@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.simplisafe-python: 2022.03.3 -> 2022.04.0
-Date: Thu, 05 May 2022 22:30:49 +0000
-Message-ID: <168972.closed.1651789849@nixpkgs.nixlore.dev>
-In-Reply-To: <168972@nixpkgs.nixlore.dev>
-References: <168972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taplo-cli: 0.5.0 -> 0.6.1
+Date: Fri, 06 May 2022 23:10:03 +0000
+Message-ID: <168938.merged.1651878603@nixpkgs.nixlore.dev>
+In-Reply-To: <168938@nixpkgs.nixlore.dev>
+References: <168938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168972
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168938
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4afcdf8271d42710634818e8242e871f122212a3.
