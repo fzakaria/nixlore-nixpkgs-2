@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.js=5Fof=5Focaml:_3.11.0_=E2=86=92?= =?utf-8?q?_4.0.0?=
-Date: Fri, 06 May 2022 08:26:40 +0000
-Message-ID: <170933.merged.1651825600@nixpkgs.nixlore.dev>
-In-Reply-To: <170933@nixpkgs.nixlore.dev>
-References: <170933@nixpkgs.nixlore.dev>
+Subject: Re: command_not_found_handle needs to be rewritten for flakes
+Date: Fri, 06 May 2022 09:12:14 +0000
+Message-ID: <171054.c1119413722@nixpkgs.nixlore.dev>
+In-Reply-To: <171054@nixpkgs.nixlore.dev>
+References: <171054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170933
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171054#issuecomment-1119413722
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29d63a169a51d49a15afd751101c9682231102b9.
+> Side note: You can set [`programs.command-not-found.enable`](https://search.nixos.org/options?channel=unstable&show=programs.command-not-found.enable&from=0&size=50&sort=relevance&type=packages&query=command-not-found) to `false` to suppress the error messages until this is fixed.
+
+Maybe we should disable it by default in Flakes until someone implements Flakes support on `command-not-found`?
+
+Sadly, the only way that I know to check if we are evaluating in Flakes mode is error-prone (checking if `builtins.currentSystem` attr exist).
