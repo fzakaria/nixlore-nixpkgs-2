@@ -1,37 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.babel: 2.9.1 -> 2.10.1
-Date: Fri, 06 May 2022 21:18:56 +0000
-Message-ID: <171867.patch.3c6dea14f796@nixpkgs.nixlore.dev>
-In-Reply-To: <171867@nixpkgs.nixlore.dev>
-References: <171867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nodePackages: cleanup overrides and add meta.mainProgram to many packages
+Date: Fri, 06 May 2022 21:18:57 +0000
+Message-ID: <171863.rc867222304@nixpkgs.nixlore.dev>
+In-Reply-To: <171863.rc867221681@nixpkgs.nixlore.dev>
+References: <171863@nixpkgs.nixlore.dev> <171863.rc867221681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171867/commits/3c6dea14f7962dc24abc54594a58cefabdd5d9ab
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863#discussion_r867222304
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/babel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+> @@ -40,11 +39,12 @@ let
+> [...]
+>              --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium}/bin/chromium
+>        '';
+> -    };
+> +      meta = oldAttrs.meta // { platforms = pkgs.lib.platforms.linux; };
+> +    });
+>  
+> -    bitwarden-cli = super."@bitwarden/cli".override (drv: {
+> -      name = "bitwarden-cli-${drv.version}";
 
-diff --git a/pkgs/development/python-modules/babel/default.nix b/pkgs/development/python-modules/babel/default.nix
-index fae8f20f00f4..8a421063937b 100644
---- a/pkgs/development/python-modules/babel/default.nix
-+++ b/pkgs/development/python-modules/babel/default.nix
-@@ -2,12 +2,12 @@
- 
- buildPythonPackage rec {
-   pname = "babel";
--  version = "2.9.1";
-+  version = "2.10.1";
- 
-   src = fetchPypi {
-     pname = "Babel";
-     inherit version;
--    sha256 = "bc0c176f9f6a994582230df350aa6e05ba2ebe4b3ac317eab29d9be5d2768da0";
-+    sha256 = "sha256-mK6soIYTPvs+HiqtA5aYdJDIQlkp3bz+BVAYT9xUzRM=";
-   };
- 
-   propagatedBuildInputs = [ pytz ];
+Where the change was to `name = "bitwarden-cli";`
