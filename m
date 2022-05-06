@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jemalloc: 5.2.1 -> 5.3.0
-Date: Fri, 06 May 2022 23:58:41 +0000
-Message-ID: <171859.c1120082223@nixpkgs.nixlore.dev>
-In-Reply-To: <171859@nixpkgs.nixlore.dev>
-References: <171859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add forSystems
+Date: Fri, 06 May 2022 23:58:56 +0000
+Message-ID: <171864.rc867270982@nixpkgs.nixlore.dev>
+In-Reply-To: <171864.rc867247856@nixpkgs.nixlore.dev>
+References: <171864@nixpkgs.nixlore.dev> <171864.rc867247856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171859#issuecomment-1120082223
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171864#discussion_r867270982
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/lib/flakes.nix b/lib/flakes.nix
+> @@ -19,4 +19,24 @@ rec {
+> [...]
+> +    nixpkgs from a given flake. The system architecture string for each set is
+> +    available via the 'system' argument. The instantiated nixpkgs set is available
+> +    via the 'pkgs' argument.
+> +
+> +    Type: forSystems :: [String] -> Flake -> ( String -> AttrSet -> t ) -> AttrSet
+> +
+> +    Example:
+> +      nixpkgs.lib.forSystems
+
+Actually, I take that back. Your simplification is genius.
