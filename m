@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rofi-rbw : init at 0.5.0
-Date: Fri, 06 May 2022 08:28:38 +0000
-Message-ID: <171160.c1119378896@nixpkgs.nixlore.dev>
-In-Reply-To: <171160@nixpkgs.nixlore.dev>
-References: <171160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] GNOME 42.1 updates
+Date: Fri, 06 May 2022 08:52:44 +0000
+Message-ID: <171534.merged.1651827164@nixpkgs.nixlore.dev>
+In-Reply-To: <171534@nixpkgs.nixlore.dev>
+References: <171534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171160#issuecomment-1119378896
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171534
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/852
+Merged into master as 98000933d72a97632caf0db0027ea3eb2e5e7f29.
