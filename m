@@ -1,27 +1,31 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] Fix wrapper arguments escaping
-Date: Fri, 06 May 2022 16:43:42 +0000
-Message-ID: <171836@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] image_optim: fix wrapper arguments escaping
+Date: Fri, 06 May 2022 16:43:43 +0000
+Message-ID: <171836.patch.8fe47199cca2@nixpkgs.nixlore.dev>
+In-Reply-To: <171836@nixpkgs.nixlore.dev>
+References: <171836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171836/commits/8fe47199cca2a83d72eb88101b06b4797bad3347
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages invoke `makeWrapper` like this:
-
-```
-wrapProgram foo --prefix PATH : ${bins}
-```
-
-The lack of escaping is a problem in cases where `bins` might be an empty string. The problem is becoming more apparent with https://github.com/NixOS/nixpkgs/pull/164163 merged, because `makeWrapper` used to silently do nothing if the third argument to `--prefix` is missing, while `makeBinaryWrapper` fails.
-
-This PR fixes all instances of this pattern I could find where `bins` has a chance of being empty (hence leaving alone statically okay cases like `--prefix PATH : ${lib.makeBinPath [ hello ]}`).
-
-ZHF https://github.com/NixOS/nixpkgs/issues/172160
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171836
-base-commit: d89d7af1ba23bd8a5341d00bdd862e8e9a808f56
+ pkgs/applications/graphics/image_optim/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/image_optim/default.nix b/pkgs/applications/graphics/image_optim/default.nix
+index ba437eab4122..d88ed0d2c90e 100644
+--- a/pkgs/applications/graphics/image_optim/default.nix
++++ b/pkgs/applications/graphics/image_optim/default.nix
+@@ -51,7 +51,7 @@ bundlerApp {
+ 
+   postBuild = ''
+     wrapProgram $out/bin/image_optim \
+-      --prefix PATH : ${makeBinPath optionalDepsPath}
++      --prefix PATH : ${lib.escapeShellArg (makeBinPath optionalDepsPath)}
+   '';
+ 
+   passthru.updateScript = bundlerUpdateScript "image_optim";
