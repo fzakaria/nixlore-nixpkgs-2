@@ -1,15 +1,184 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python develop mode broken
-Date: Fri, 29 Apr 2022 04:24:20 +0000
-Message-ID: <110862.c1112863791@nixpkgs.nixlore.dev>
-In-Reply-To: <110862@nixpkgs.nixlore.dev>
-References: <110862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate to -fno-common
+Date: Fri, 06 May 2022 07:40:29 +0000
+Message-ID: <110571.c1119343199@nixpkgs.nixlore.dev>
+In-Reply-To: <110571@nixpkgs.nixlore.dev>
+References: <110571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110862#issuecomment-1112863791
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110571#issuecomment-1119343199
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+To get it easier to incrementally get to the state where we can just flip the flag I'll add a list of known broken packages with /without pending fixes. In many cases they can go directly to `master` branch:
+
+- [x] _0verkill: https://github.com/NixOS/nixpkgs/pull/172665
+- [x] _9pfs: https://github.com/NixOS/nixpkgs/pull/173009
+- [x] adtool: https://github.com/NixOS/nixpkgs/pull/173624
+- [x] afpfs-ng: https://github.com/NixOS/nixpkgs/pull/172289
+- [x] aircrack-ng: https://github.com/NixOS/nixpkgs/pull/172664
+- [x] alan_2: https://github.com/NixOS/nixpkgs/pull/172666
+- [x] apacheHttpdPackages.mod_tile: https://github.com/NixOS/nixpkgs/pull/173012
+- [x] appimagekit: https://github.com/NixOS/nixpkgs/pull/176104
+- [x] awesome: https://github.com/NixOS/nixpkgs/pull/172992
+- [x] bicon: https://github.com/NixOS/nixpkgs/pull/171923
+- [x] bluez-tools: https://github.com/NixOS/nixpkgs/pull/173285
+- [x] bristol: https://github.com/NixOS/nixpkgs/pull/173628
+- [x] brogue: https://github.com/NixOS/nixpkgs/pull/173625
+- [x] btar: https://github.com/NixOS/nixpkgs/pull/173632
+- [x] bwa: https://github.com/NixOS/nixpkgs/pull/172038
+- [x] cataract: https://github.com/NixOS/nixpkgs/pull/172291
+- [x] ccl: https://github.com/NixOS/nixpkgs/pull/173633
+- [x] cde: https://github.com/NixOS/nixpkgs/pull/173635
+- [x] cdpr: https://github.com/NixOS/nixpkgs/pull/172756
+- [x] cgminer: https://github.com/NixOS/nixpkgs/pull/172760
+- [x] chemtool: https://github.com/NixOS/nixpkgs/pull/172924
+- [x] chocolateDoom: https://github.com/NixOS/nixpkgs/pull/172764
+- [x] cuneiform: https://github.com/NixOS/nixpkgs/pull/172766
+- [x] ddrutility: https://github.com/NixOS/nixpkgs/pull/173637
+- [x] dibbler: https://github.com/NixOS/nixpkgs/pull/173715
+- [x] dirb: https://github.com/NixOS/nixpkgs/pull/173716
+- [x] directvnc: https://github.com/NixOS/nixpkgs/pull/172297
+- [x] dirmngr: https://github.com/NixOS/nixpkgs/pull/172911
+- [x] dirt: https://github.com/NixOS/nixpkgs/pull/172768
+- [x] disk_indicator: https://github.com/NixOS/nixpkgs/pull/172918
+- [x] djmount: https://github.com/NixOS/nixpkgs/pull/173720
+- [x] dmrconfig: https://github.com/NixOS/nixpkgs/pull/173723
+- [x] dsd: https://github.com/NixOS/nixpkgs/pull/173724
+- [x] dspam: https://github.com/NixOS/nixpkgs/pull/173725
+- [x] egoboo: https://github.com/NixOS/nixpkgs/pull/172996
+- [x] email: https://github.com/NixOS/nixpkgs/pull/173851
+- [x] eukleides: https://github.com/NixOS/nixpkgs/pull/172998
+- [x] flasm: https://github.com/NixOS/nixpkgs/pull/173118
+- [x] foma: https://github.com/NixOS/nixpkgs/pull/173003
+- [x] foomatic-filters: https://github.com/NixOS/nixpkgs/pull/173005
+- [x] foremost: https://github.com/NixOS/nixpkgs/pull/173852
+- [x] freebayes: https://github.com/NixOS/nixpkgs/pull/173017
+- [x] freetalk: https://github.com/NixOS/nixpkgs/pull/171945
+- [x] fwknop: https://github.com/NixOS/nixpkgs/pull/173019
+- [x] g15daemon: https://github.com/NixOS/nixpkgs/pull/171980
+- [x] gerbv: https://github.com/NixOS/nixpkgs/pull/173021
+- [x] glabels: https://github.com/NixOS/nixpkgs/pull/173855
+- [x] gnome.atomix: https://github.com/NixOS/nixpkgs/pull/171917
+- [x] gnugo: https://github.com/NixOS/nixpkgs/pull/173856
+- [x] gnupg1orig: https://github.com/NixOS/nixpkgs/pull/173040
+- [x] gpg-mdp: https://github.com/NixOS/nixpkgs/pull/173042
+- [x] gqview: https://github.com/NixOS/nixpkgs/pull/172141
+- [x] grafx2: https://github.com/NixOS/nixpkgs/pull/173055
+- [x] gtkdialog: https://github.com/NixOS/nixpkgs/pull/172081
+- [x] gtkpod: https://github.com/NixOS/nixpkgs/pull/173058
+- [x] hping: https://github.com/NixOS/nixpkgs/pull/173060
+- [x] hubicfuse: https://github.com/NixOS/nixpkgs/pull/173369
+- [x] i3lock-blur: https://github.com/NixOS/nixpkgs/pull/173121
+- [x] iftop: https://github.com/NixOS/nixpkgs/pull/173122
+- [x] intercal: https://github.com/NixOS/nixpkgs/pull/173857
+- [x] iouyap: https://github.com/NixOS/nixpkgs/pull/173123
+- [x] ipmitool: https://github.com/NixOS/nixpkgs/pull/171782
+- [x] iproute_mptcp: https://github.com/NixOS/nixpkgs/pull/173860
+- [x] jamin: https://github.com/NixOS/nixpkgs/pull/173144
+- [x] javaPackages.jogl_2_3_2: https://github.com/NixOS/nixpkgs/pull/176093
+- [x] jfsutils: https://github.com/NixOS/nixpkgs/pull/173154
+- [x] jpeg-archive: https://github.com/NixOS/nixpkgs/pull/173865
+- [x] kmscube: https://github.com/NixOS/nixpkgs/pull/173158
+- [x] kssd: https://github.com/NixOS/nixpkgs/pull/173867
+- [x] lastpass-cli: https://github.com/NixOS/nixpkgs/pull/173869
+- [x] lcdproc: https://github.com/NixOS/nixpkgs/pull/173161
+- [x] libfpx: https://github.com/NixOS/nixpkgs/pull/173371
+- [x] libnih: https://github.com/NixOS/nixpkgs/pull/173372
+- [x] libprom: https://github.com/NixOS/nixpkgs/pull/173374
+- [x] light: https://github.com/NixOS/nixpkgs/pull/173368
+- [x] lincity: https://github.com/NixOS/nixpkgs/pull/173969
+- [x] liquidwar5: https://github.com/NixOS/nixpkgs/pull/173375
+- [x] lockdep: https://github.com/NixOS/nixpkgs/pull/173970
+- [x] lrs: https://github.com/NixOS/nixpkgs/pull/173379
+- [x] lsh: https://github.com/NixOS/nixpkgs/pull/173413
+- [x] matchbox: https://github.com/NixOS/nixpkgs/pull/173414
+- [x] medusa: https://github.com/NixOS/nixpkgs/pull/172142
+- [x] menu-cache: https://github.com/NixOS/nixpkgs/pull/173972
+- [x] minicom: https://github.com/NixOS/nixpkgs/pull/173974
+- [x] miranda: https://github.com/NixOS/nixpkgs/pull/173975
+- [x] mkcl: https://github.com/NixOS/nixpkgs/pull/173977
+- [x] mlmmj: https://github.com/NixOS/nixpkgs/pull/173986
+- [x] mmh: https://github.com/NixOS/nixpkgs/pull/173988
+- [x] mni_autoreg: https://github.com/NixOS/nixpkgs/pull/173992
+- [x] mpc123: https://github.com/NixOS/nixpkgs/pull/173993
+- [x] mpg321: https://github.com/NixOS/nixpkgs/pull/173994
+- [x] mruby-zest (no nice attribute name): https://github.com/NixOS/nixpkgs/pull/176110
+- [x] mupen64plus: https://github.com/NixOS/nixpkgs/pull/173999
+- [x] netatalk: https://github.com/NixOS/nixpkgs/pull/171926
+- [x] ncftp: https://github.com/NixOS/nixpkgs/pull/174015
+- [x] ncrack: https://github.com/NixOS/nixpkgs/pull/172045
+- [x] netperf: https://github.com/NixOS/nixpkgs/pull/174017
+- [x] nuweb: https://github.com/NixOS/nixpkgs/pull/174020
+- [x] ocaml-ng.ocamlPackages_4_00_1.ocaml: https://github.com/NixOS/nixpkgs/pull/175121
+- [x] oonf-olsrd2: https://github.com/NixOS/nixpkgs/pull/174023
+- [x] openambit: https://github.com/NixOS/nixpkgs/pull/174024
+- [x] openbgpd: https://github.com/NixOS/nixpkgs/pull/174027
+- [x] opencorsairlink: https://github.com/NixOS/nixpkgs/pull/174028
+- [x] openjfx11, openjfx15: https://github.com/NixOS/nixpkgs/pull/176100
+- [x] opentyrian: https://github.com/NixOS/nixpkgs/pull/171837
+- [x] orangefs: https://github.com/NixOS/nixpkgs/pull/174030
+- [x] ossec: https://github.com/NixOS/nixpkgs/pull/174033
+- [x] paml: https://github.com/NixOS/nixpkgs/pull/174036
+- [x] pcsxr: https://github.com/NixOS/nixpkgs/pull/174037
+- [x] perlPackages.MathPari: https://github.com/NixOS/nixpkgs/pull/176086
+- [x] petrifoo: https://github.com/NixOS/nixpkgs/pull/175157
+- [x] pflask: https://github.com/NixOS/nixpkgs/pull/175159
+- [x] pgpool: https://github.com/NixOS/nixpkgs/pull/175174
+- [x] pharo-spur64: https://github.com/NixOS/nixpkgs/pull/175187
+- [x] pommed_light: https://github.com/NixOS/nixpkgs/pull/175183
+- [x] purple-xmpp-http-upload: https://github.com/NixOS/nixpkgs/pull/175188
+- [x] read-edid: https://github.com/NixOS/nixpkgs/pull/171776
+- [x] rockbox-utility: https://github.com/NixOS/nixpkgs/pull/175192
+- [x] rox-filer: https://github.com/NixOS/nixpkgs/pull/172044
+- [x] sasquatch: https://github.com/NixOS/nixpkgs/pull/175246
+- [x] shallot: https://github.com/NixOS/nixpkgs/pull/175248
+- [x] sil: https://github.com/NixOS/nixpkgs/pull/175251
+- [x] silver-searcher: https://github.com/NixOS/nixpkgs/pull/175252
+- [x] simh: https://github.com/NixOS/nixpkgs/pull/171916
+- [x] siproxd: https://github.com/NixOS/nixpkgs/pull/175254
+- [x] sipsak: https://github.com/NixOS/nixpkgs/pull/175256
+- [x] sniproxy: https://github.com/NixOS/nixpkgs/pull/175255
+- [x] super: https://github.com/NixOS/nixpkgs/pull/175258
+- [x] svaba: https://github.com/NixOS/nixpkgs/pull/175259
+- [x] svnfs: https://github.com/NixOS/nixpkgs/pull/175260
+- [x] systlinux: https://github.com/NixOS/nixpkgs/pull/175261
+- [x] t4kcommon: https://github.com/NixOS/nixpkgs/pull/175353
+- [x] telegram-cli: https://github.com/NixOS/nixpkgs/pull/175361
+- [x] tftp-hpa: https://github.com/NixOS/nixpkgs/pull/175365
+- [x] tinyfugue: https://github.com/NixOS/nixpkgs/pull/175364
+- [x] transcode: https://github.com/NixOS/nixpkgs/pull/175366
+- [x] truecrack: https://github.com/NixOS/nixpkgs/pull/175430
+- [x] typespeed: https://github.com/NixOS/nixpkgs/pull/175431
+- [x] ucarp: https://github.com/NixOS/nixpkgs/pull/175432
+- [x] ufoai: https://github.com/NixOS/nixpkgs/pull/176007
+- [x] uget: https://github.com/NixOS/nixpkgs/pull/176012
+- [x] unicon-lang: https://github.com/NixOS/nixpkgs/pull/176014
+- [x] vaapi-intel-hybrid: https://github.com/NixOS/nixpkgs/pull/175997
+- [x] vboot_reference: https://github.com/NixOS/nixpkgs/pull/176017
+- [x] vokoscreen: https://github.com/NixOS/nixpkgs/pull/176019
+- [x] w_scan: https://github.com/NixOS/nixpkgs/pull/176020
+- [x] warsow-engine: https://github.com/NixOS/nixpkgs/pull/176057
+- [x] wayv: https://github.com/NixOS/nixpkgs/pull/176058
+- [x] webalizer: https://github.com/NixOS/nixpkgs/pull/176061
+- [x] webos.novacomd: https://github.com/NixOS/nixpkgs/pull/176114
+- [x] wiimms-iso-tools: https://github.com/NixOS/nixpkgs/pull/175990
+- [x] wmfs: https://github.com/NixOS/nixpkgs/pull/171844
+- [x] wml: https://github.com/NixOS/nixpkgs/pull/176064
+- [x] x11vnc: https://github.com/NixOS/nixpkgs/pull/176065
+- [x] xannotate: https://github.com/NixOS/nixpkgs/pull/176067
+- [x] xbindkeys-config: https://github.com/NixOS/nixpkgs/pull/175779
+- [x] xbursttools: https://github.com/NixOS/nixpkgs/pull/176122
+- [x] xe-guest-utilities: https://github.com/NixOS/nixpkgs/pull/176070
+- [x] xnee: https://github.com/NixOS/nixpkgs/pull/172033
+- [x] xorg.xf86videoopenchrome: https://github.com/NixOS/nixpkgs/pull/176074
+- [x] xpwn: https://github.com/NixOS/nixpkgs/pull/176078
+- [x] xsuspender: https://github.com/NixOS/nixpkgs/pull/173774
+- [x] xvkbd: https://github.com/NixOS/nixpkgs/pull/172037
+- [x] xwinmosaic: https://github.com/NixOS/nixpkgs/pull/171992
+- [x] yap: https://github.com/NixOS/nixpkgs/pull/173471
+- [x] yeahwm: https://github.com/NixOS/nixpkgs/pull/173469
+- [x] yubikey-personalization: https://github.com/NixOS/nixpkgs/pull/173465
+- [x] ympd: https://github.com/NixOS/nixpkgs/pull/173466
