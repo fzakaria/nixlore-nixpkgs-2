@@ -1,30 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] makeBinaryWrapper: add -Wno-overlength-strings
-Date: Fri, 06 May 2022 14:32:05 +0000
-Message-ID: <171819.c1119688583@nixpkgs.nixlore.dev>
-In-Reply-To: <171819@nixpkgs.nixlore.dev>
-References: <171819@nixpkgs.nixlore.dev>
+Subject: Re: gnum4: Does not build with mingwW64
+Date: Fri, 06 May 2022 14:32:26 +0000
+Message-ID: <171815.c1119688933@nixpkgs.nixlore.dev>
+In-Reply-To: <171815@nixpkgs.nixlore.dev>
+References: <171815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171819#issuecomment-1119688583
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171815#issuecomment-1119688933
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that was the whole point of https://github.com/NixOS/nixpkgs/pull/164163/commits/f8cc8ff5755528d9a73671481ba3d6fb00f4e8d5. But apparently Bash does not work as expected:
+We can probably disable stack protector only for this particular architecture, since stack protection is considered worth the price for most use-cases.
 
-```bash
-export FOO=bar
-f() { local FOO; unset FOO; declare -p FOO; env | grep FOO; }
-f
-```
-
-yields
-
-```
-declare -- FOO
-FOO=bar
-```
-
-I'm not sure what's happening since that commit definitely fixed the issue for libreoffice. EDIT: I'm actually not even sure of that anymore...
+I have zero knowledge of mingw, but fwiw stack protection  exists there, although it is known to cause issues sometimes, e.g https://github.com/bitcoin/bitcoin/issues/107
