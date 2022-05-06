@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] makeBinaryWrapper: add -Wno-overlength-strings
-Date: Fri, 06 May 2022 15:00:13 +0000
-Message-ID: <171819.c1119714952@nixpkgs.nixlore.dev>
-In-Reply-To: <171819@nixpkgs.nixlore.dev>
-References: <171819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbqn: 0.pre+date=2021-12-1 -> 0.pre+date=2022-05-06
+Date: Fri, 06 May 2022 15:05:15 +0000
+Message-ID: <171808.merged.1651849515@nixpkgs.nixlore.dev>
+In-Reply-To: <171808@nixpkgs.nixlore.dev>
+References: <171808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171819#issuecomment-1119714952
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171808
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, `f() { local NIX_CFLAGS_COMPILE=; ... }` has the desired behaviour, so it seems more like an `unset` quirk. Empty or unset doesn't matter here, so that will do.
+Merged into master as f566801fa2220e50a94f3a7332b32ebd817c0ab8.
