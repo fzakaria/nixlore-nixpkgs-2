@@ -1,40 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.PyChromecast: 12.0.0 -> 12.1.1
-Date: Fri, 06 May 2022 09:31:53 +0000
-Message-ID: <171791.patch.024c603b717b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: 2022.5.0 -> 2022.5.1
+Date: Fri, 06 May 2022 09:31:54 +0000
+Message-ID: <171791.patch.694b6efcff81@nixpkgs.nixlore.dev>
 In-Reply-To: <171791@nixpkgs.nixlore.dev>
 References: <171791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171791/commits/024c603b717b4c9f53c5ff4dce1bc9c58f425c32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171791/commits/694b6efcff8186d0251b376e31d035917d58f5dd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/home-assistant/core/releases/tag/2022.5.1
 ---
- pkgs/development/python-modules/pychromecast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 6 +-----
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
-index 27e464f6e5f2..7d38d99c6965 100644
---- a/pkgs/development/python-modules/pychromecast/default.nix
-+++ b/pkgs/development/python-modules/pychromecast/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 0515f9a51984..288d094cc760 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "pychromecast";
--  version = "12.0.0";
-+  version = "12.1.1";
-   format = "setuptools";
+ {
+-  version = "2022.5.0";
++  version = "2022.5.1";
+   components = {
+     "abode" = ps: with ps; [
+       abodepy
+@@ -2244,10 +2244,6 @@
+     "russound_rnet" = ps: with ps; [
+     ]; # missing inputs: russound
+     "sabnzbd" = ps: with ps; [
+-      aiohttp-cors
+-      ifaddr
+-      netdisco
+-      zeroconf
+     ]; # missing inputs: pysabnzbd
+     "safe_mode" = ps: with ps; [
+       pyturbojpeg
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index b7d0faca0c18..8b3ad0c2b130 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -179,7 +179,7 @@ let
+   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
  
-   disabled = !isPy3k;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "PyChromecast";
-     inherit version;
--    sha256 = "sha256-asvEJix8/3glVhenll/rlTwSZdX0LRPMX4uCSURohJ4=";
-+    sha256 = "sha256-lUWiKs2tyWYD9214eMbqF7rxMoJgz1YMiHyMEqrUyCw=";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2022.5.0";
++  hassVersion = "2022.5.1";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -197,7 +197,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    hash = "sha256-xlotye/8oeCs/ntNV4osGjcl7fo05ke7nFLQeee/USY=";
++    hash = "sha256-TsLKcrT31PFik9ZKvl3peMMciR6rma70c2p+dNDn+zk=";
    };
  
-   propagatedBuildInputs = [
+   # leave this in, so users don't have to constantly update their downstream patch handling
