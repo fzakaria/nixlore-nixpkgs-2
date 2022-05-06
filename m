@@ -1,43 +1,43 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nextcloud-client: Revert "nextcloud-client: remove inkscape from runtime closure"
-Date: Fri, 06 May 2022 12:05:53 +0000
-Message-ID: <171811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "nextcloud-client: remove inkscape from runtime closure"
+Date: Fri, 06 May 2022 12:05:54 +0000
+Message-ID: <171811.patch.02479819d661@nixpkgs.nixlore.dev>
+In-Reply-To: <171811@nixpkgs.nixlore.dev>
+References: <171811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171811/commits/02479819d661fbeee9a219dd19e50b637f7cabf8
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-This reverts commit 1f70a0a9e07be3e2dde872f700e4ede82c98c2ab, which causes nextcloud-client to not launch anymore.
-
-@SuperSandro2000
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 1f70a0a9e07be3e2dde872f700e4ede82c98c2ab.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171811
-base-commit: 7dbfd6b9970c0bd939072f2f4e972e72fc70302a
+ pkgs/applications/networking/nextcloud-client/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index 2c07d637bd41..a7df46d65039 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -50,18 +50,15 @@ mkDerivation rec {
+     done
+   '';
+ 
+-  # required to not include inkscape in the wrapper
+-  strictDeps = true;
+-
+   nativeBuildInputs = [
+     pkg-config
+     cmake
++    extra-cmake-modules
+     inkscape
+     sphinx
+   ];
+ 
+   buildInputs = [
+-    extra-cmake-modules
+     inotify-tools
+     libcloudproviders
+     libsecret
