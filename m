@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium: 0.50.3 -> 0.51.2
-Date: Fri, 06 May 2022 15:35:07 +0000
-Message-ID: <171539.merged.1651851307@nixpkgs.nixlore.dev>
-In-Reply-To: <171539@nixpkgs.nixlore.dev>
-References: <171539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pylint: 2.13.5 -> 2.13.8
+Date: Fri, 06 May 2022 15:35:47 +0000
+Message-ID: <171523.c1119747639@nixpkgs.nixlore.dev>
+In-Reply-To: <171523@nixpkgs.nixlore.dev>
+References: <171523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171539
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171523#issuecomment-1119747639
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 206cac7ebddaab7320c8ab0b2d20e50232b571db.
+I'm reluctant to accept another update to pylint/astroid before the branch off, since they can be quite problematic.
