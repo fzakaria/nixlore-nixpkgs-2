@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.limits: fix input tarball non-reproducibility
-Date: Fri, 06 May 2022 16:41:54 +0000
-Message-ID: <171832.c1119802969@nixpkgs.nixlore.dev>
-In-Reply-To: <171832@nixpkgs.nixlore.dev>
-References: <171832@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] Fix wrapper arguments escaping
+Date: Fri, 06 May 2022 16:43:42 +0000
+Message-ID: <171836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171832#issuecomment-1119802969
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171836
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is how I solved it for another package but I don't think it will work in this case: https://github.com/NixOS/nixpkgs/blob/d21c94cd35ab90d237a768cbce4a1376c339f705/pkgs/development/python-modules/pikepdf/default.nix#L41
+Some packages invoke `makeWrapper` like this:
+
+```
+wrapProgram foo --prefix PATH : ${bins}
+```
+
+The lack of escaping is a problem in cases where `bins` might be an empty string. The problem is becoming more apparent with https://github.com/NixOS/nixpkgs/pull/164163 merged, because `makeWrapper` used to silently do nothing if the third argument to `--prefix` is missing, while `makeBinaryWrapper` fails.
+
+This PR fixes all instances of this pattern I could find where `bins` has a chance of being empty (hence leaving alone statically okay cases like `--prefix PATH : ${lib.makeBinPath [ hello ]}`).
+
+ZHF https://github.com/NixOS/nixpkgs/issues/172160
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171836
+base-commit: d89d7af1ba23bd8a5341d00bdd862e8e9a808f56
