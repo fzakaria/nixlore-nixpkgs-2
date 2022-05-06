@@ -1,15 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meshcore: 2.3.22 -> 2.3.24
-Date: Sun, 13 Dec 2026 12:01:22 +0000
-Message-ID: <600964.merged.1797163282@nixpkgs.nixlore.dev>
-In-Reply-To: <600964@nixpkgs.nixlore.dev>
-References: <600964@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] staging-next-21.11: iteration 13 - 2022-05-06
+Date: Fri, 06 May 2022 09:55:43 +0000
+Message-ID: <171795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600964
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171795
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2e8116c7e8e80c04ac00f26b713e537c8f9ca5b.
+- documentation: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch
+- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-21.11
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-21.11/unstable#tabs-constituents
+- previous staging-next-21.11 PR: https://github.com/NixOS/nixpkgs/pull/171106
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171795
+base-commit: cf33704649bb95f44814692048b6a1c74467958b
