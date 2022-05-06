@@ -1,17 +1,20 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnote: 0.4.0 -> 0.5.0-hotfix-2
-Date: Fri, 06 May 2022 08:38:07 +0000
-Message-ID: <171757.r964345245@nixpkgs.nixlore.dev>
-In-Reply-To: <171757@nixpkgs.nixlore.dev>
-References: <171757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spirv-llvm-translator: fix duplicate makeFlags merge
+Date: Fri, 06 May 2022 08:40:27 +0000
+Message-ID: <171784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171757#pullrequestreview-964345245
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171784
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+See
+https://github.com/NixOS/nixpkgs/pull/171656#issuecomment-1119263828
 
-Reviewed-by: yrd <yrd@users.noreply.github.com>
+there was a conflict with #162603 and a GitHub Action did a bad merge in 4cab9ae#diff-1aeab0da45b3afb6688d321042021a2ebad96758fc495d92aaadb50cc9aa22c7R28, adding a second makeFlags and breaking the build.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171784
+base-commit: 4c4d0d6bc3bd09b33cce0d547892e32fc9649a0c
