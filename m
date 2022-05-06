@@ -1,48 +1,39 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "penguwin" <penguwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc12, gfortran12, gnat12: init at 12.1.0
-Date: Fri, 06 May 2022 16:16:17 +0000
-Message-ID: <171830.c1119782369@nixpkgs.nixlore.dev>
-In-Reply-To: <171830@nixpkgs.nixlore.dev>
-References: <171830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] charm: 0.12.0 -> 0.12.1
+Date: Fri, 06 May 2022 16:19:27 +0000
+Message-ID: <171834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171830#issuecomment-1119782369
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171834
+X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff between 11 and 12:
-```patch
-diff '--color=auto' pkgs/development/compilers/gcc/11/default.nix pkgs/development/compilers/gcc/12/default.nix
-54,55c54,55
-< let majorVersion = "11";
-<     version = "${majorVersion}.2.0";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
-> let majorVersion = "12";
->     version = "${majorVersion}.1.0";
-61,71c61,67
-<       ++ optional noSysDirs ../no-sys-dirs.patch
-<       ++ optional (noSysDirs && hostPlatform.isRiscV) ../no-sys-dirs-riscv.patch
-<       /* ++ optional (hostPlatform != buildPlatform) (fetchpatch { # XXX: Refine when this should be applied
-<         url = "https://git.busybox.net/buildroot/plain/package/gcc/${version}/0900-remove-selftests.patch?id=11271540bfe6adafbc133caf6b5b902a816f5f02";
-<         sha256 = ""; # TODO: uncomment and check hash when available.
-<       }) */
-<       ++ optional langAda ../gnat-cflags-11.patch
-<       ++ optional langFortran ../gfortran-driving.patch
-<       ++ optional (targetPlatform.libc == "musl" && targetPlatform.isPower) ../ppc-musl.patch
-<
-<       ++ optional (stdenv.isDarwin && stdenv.isAarch64) (fetchpatch {
----
->       ++ optional noSysDirs ../gcc-12-no-sys-dirs.patch
->       ++ optional noSysDirs ../no-sys-dirs-riscv.patch
->       ++ [
->         ../gnat-cflags-11.patch
->         ../gcc-12-gfortran-driving.patch
->         ../ppc-musl.patch
->       ] ++ optional (stdenv.isDarwin && stdenv.isAarch64) (fetchpatch {
-94c90
-<     sha256 = "sha256-0I7cU2tUw3KhAQ/2YZ3SdMDxYDqkkhK6IPeqLNo2+os=";
----
->     sha256 = "sha256-Yv1jSInzHAK2SvLEaPBktHrRynhBHEWr5qxLX43RnHs=";
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/171834
+base-commit: 900a20ebc01d0a277d6a32be8a127d56ca741ddc
