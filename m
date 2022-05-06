@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {teamviewer, pygtk}: set outputs to reduce runtime closure
-Date: Fri, 06 May 2022 22:49:39 +0000
-Message-ID: <171640.r965240909@nixpkgs.nixlore.dev>
-In-Reply-To: <171640@nixpkgs.nixlore.dev>
-References: <171640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 1.79.0 -> 1.80.0
+Date: Fri, 06 May 2022 23:09:29 +0000
+Message-ID: <171695.merged.1651878569@nixpkgs.nixlore.dev>
+In-Reply-To: <171695@nixpkgs.nixlore.dev>
+References: <171695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171640#pullrequestreview-965240909
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171695
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilya-fedin : [teamviewer] Seems fine code-wise. Has teamviewer been tested and still work?
+Merged into master as 40d62b1611168469d0172229f69fe2f2b8108247.
