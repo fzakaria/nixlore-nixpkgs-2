@@ -1,17 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetalk: pull pending fix for -fno-common toolchains
-Date: Sat, 07 May 2022 18:06:21 +0000
-Message-ID: <171945.r965352324@nixpkgs.nixlore.dev>
-In-Reply-To: <171945@nixpkgs.nixlore.dev>
-References: <171945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: add cuda support
+Date: Sat, 07 May 2022 18:07:06 +0000
+Message-ID: <171959.r965350890@nixpkgs.nixlore.dev>
+In-Reply-To: <171959@nixpkgs.nixlore.dev>
+References: <171959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171945#pullrequestreview-965352324
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171959#pullrequestreview-965350890
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Nice! I'm requesting changes primarily on the `cudatoolkit` vs `redist` packages issue described below.
