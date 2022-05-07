@@ -1,27 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapFirefox: handle binary wrappers
-Date: Sat, 07 May 2022 18:39:28 +0000
-Message-ID: <171985.rc867381859@nixpkgs.nixlore.dev>
-In-Reply-To: <171985.rc867381499@nixpkgs.nixlore.dev>
-References: <171985@nixpkgs.nixlore.dev> <171985.rc867381499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: add cuda support
+Date: Sat, 07 May 2022 18:39:43 +0000
+Message-ID: <171959.rc867381885@nixpkgs.nixlore.dev>
+In-Reply-To: <171959.patch.53e27508061e@nixpkgs.nixlore.dev>
+References: <171959@nixpkgs.nixlore.dev> <171959.patch.53e27508061e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171985#discussion_r867381859
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171959#discussion_r867381885
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -206,48 +206,50 @@ let
-> [...]
-> +          # Suffix the executable with -old, because -wrapped might already be used by the old wrapper.
-> +          oldExe="$executablePrefix/.${applicationName}"-old
-> +          mv "$executablePath" "$oldExe"
->          fi
-> 
->          makeWrapper "$oldExe" \
-> -          "$out/bin/${applicationName}${nameSuffix}" \
-> +          "$executablePath${nameSuffix}" \
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -107,15 +117,24 @@ stdenv.mkDerivation rec {
+>      ninja
+>      autoconf # for vendored jemalloc
+>      flatbuffers
+> -  ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+> +  ] ++ lib.optional enableCuda [
 
-Ah, nice catch. This would have been a good use case for the recently introduced [`toShellVars`](https://github.com/NixOS/nixpkgs/pull/170583), but I ran into https://github.com/NixOS/nixpkgs/pull/171946 so I decided to leave the interpolations alone.
+```suggestion
+  ] ++ lib.optionals enableCuda [
+```
+
+See https://discourse.nixos.org/t/lib-optional-considered-harmful/7081
