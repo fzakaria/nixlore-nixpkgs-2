@@ -1,17 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.babel: 2.9.1 -> 2.10.1
-Date: Sat, 07 May 2022 13:13:32 +0000
-Message-ID: <171867.c1120207818@nixpkgs.nixlore.dev>
-In-Reply-To: <171867@nixpkgs.nixlore.dev>
-References: <171867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 1.2.2 -> 1.3.0
+Date: Sat, 07 May 2022 13:16:29 +0000
+Message-ID: <171903.r965330962@nixpkgs.nixlore.dev>
+In-Reply-To: <171903@nixpkgs.nixlore.dev>
+References: <171903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171867#issuecomment-1120207818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171903#pullrequestreview-965330962
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The canonical PyPI name is Babel with an uppercase B.
+Approved.
 
-It's but nowadays we are following PEP-503 for the naming. See also https://nixos.org/manual/nixpkgs/stable/#contributing
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
