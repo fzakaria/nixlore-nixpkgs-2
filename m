@@ -1,19 +1,15 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] standardnotes: fix icon path
-Date: Sat, 07 May 2022 02:51:17 +0000
-Message-ID: <151366.r965281026@nixpkgs.nixlore.dev>
+Date: Sat, 07 May 2022 14:41:49 +0000
+Message-ID: <151366.merged.1651934509@nixpkgs.nixlore.dev>
 In-Reply-To: <151366@nixpkgs.nixlore.dev>
 References: <151366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151366#pullrequestreview-965281026
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151366
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This should be merged.
-
-Reviewed-by: lasandell <lasandell@users.noreply.github.com>
+Merged into master as c7a2979f4cec15b45e6a052b77ae590631426c9f.
