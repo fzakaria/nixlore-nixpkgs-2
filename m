@@ -1,23 +1,34 @@
-From: "MikhailKandel" <MikhailKandel@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request : version bump clang-tools from 13 to 14
-Date: Sat, 07 May 2022 02:45:07 +0000
-Message-ID: <171901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: Enable crash reporter by default.
+Date: Sat, 07 May 2022 03:15:58 +0000
+Message-ID: <171900.c1120121798@nixpkgs.nixlore.dev>
+In-Reply-To: <171900@nixpkgs.nixlore.dev>
+References: <171900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171901
-X-GitHub-Login: MikhailKandel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171900#issuecomment-1120121798
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-clang14 is now available in the channel
+Result of `nixpkgs-review pr 171900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=clang_14
+  2 packages marked as broken and skipped:
 
-would be good to see clang-tools updated to match (to version 14)
+- icedtea8_web
+- icedtea_web
 
-https://search.nixos.org/packages?channel=unstable&show=clang-tools&from=0&size=50&sort=relevance&type=packages&query=clang-tools
+  11 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/171901
+- adoptopenjdk-icedtea-web
+- firefox
+- firefox-esr
+- firefox-esr-91-unwrapped
+- firefox-esr-wayland
+- firefox-unwrapped
+- firefox-wayland
+- slimerjs
+- thunderbird
+- thunderbird-unwrapped
+- thunderbird-wayland
