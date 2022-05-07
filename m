@@ -1,19 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "elatov" <elatov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: Enable crash reporter by default.
-Date: Sat, 07 May 2022 03:51:32 +0000
-Message-ID: <171900.r965286181@nixpkgs.nixlore.dev>
-In-Reply-To: <171900@nixpkgs.nixlore.dev>
-References: <171900@nixpkgs.nixlore.dev>
+Subject: Re: fwbuilder fails to start on sway/wayland
+Date: Sat, 07 May 2022 03:53:28 +0000
+Message-ID: <171845.c1120126807@nixpkgs.nixlore.dev>
+In-Reply-To: <171845@nixpkgs.nixlore.dev>
+References: <171845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171900#pullrequestreview-965286181
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171845#issuecomment-1120126807
+X-GitHub-Login: elatov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I favor this.
-
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+@anthr76 can you try the comment from https://github.com/NixOS/nixpkgs/issues/61467#issuecomment-491972656?
