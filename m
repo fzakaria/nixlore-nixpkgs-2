@@ -1,63 +1,51 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdparanoiaIII: Fix Darwin build after #171046
-Date: Sat, 07 May 2022 21:56:13 +0000
-Message-ID: <171997.patch.850c9fea3e9e@nixpkgs.nixlore.dev>
-In-Reply-To: <171997@nixpkgs.nixlore.dev>
-References: <171997@nixpkgs.nixlore.dev>
+Subject: Re: mongodb: 4.0, 4.2, 4.4 and 5.0 broken at master
+Date: Sat, 07 May 2022 21:58:23 +0000
+Message-ID: <171928.c1120301638@nixpkgs.nixlore.dev>
+In-Reply-To: <171928@nixpkgs.nixlore.dev>
+References: <171928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171997/commits/850c9fea3e9e0f572f80e8eb1df2e325c21cf43d
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171928#issuecomment-1120301638
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I shouldn't have been so hasty rearranging things, and also should have
-tested Darwin before merging!
+Arround one hour in MongoDB 4.4 compilation, I think that's safe to assume that the patch worked.
 
-Sorry @vcunat!
----
- .../applications/audio/cdparanoia/default.nix | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+I will cancel it and try 4.2 and 4.0.
 
-diff --git a/pkgs/applications/audio/cdparanoia/default.nix b/pkgs/applications/audio/cdparanoia/default.nix
-index 2c13631624e7..7f699b82aefc 100644
---- a/pkgs/applications/audio/cdparanoia/default.nix
-+++ b/pkgs/applications/audio/cdparanoia/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl
-+{ lib, stdenv, fetchurl, fetchpatch
- , updateAutotoolsGnuConfigScriptsHook, autoreconfHook
- , IOKit, Carbon
- }:
-@@ -12,18 +12,24 @@ stdenv.mkDerivation rec {
-     sha256 = "1pv4zrajm46za0f6lv162iqffih57a8ly4pc69f7y0gfyigb8p80";
-   };
- 
--  patches = [
--    ./fix_private_keyword.patch
--    ./configure.patch
--  ] ++ lib.optionals stdenv.isDarwin [
--    (fetchurl {
-+  patches = lib.optionals stdenv.isDarwin [
-+    (fetchpatch {
-       url = "https://trac.macports.org/export/70964/trunk/dports/audio/cdparanoia/files/osx_interface.patch";
--      sha256 = "1n86kzm2ssl8fdf5wlhp6ncb2bf6b9xlb5vg0mhc85r69prqzjiy";
-+      sha256 = "0hq3lvfr0h1m3p0r33jij0s1aspiqlpy533rwv19zrfllb39qvr8";
-+      # Our configure patch will subsume it, but we want our configure
-+      # patch to be used on all platforms so we cannot just start where
-+      # this leaves off.
-+      excludes = [ "configure.in" ];
-     })
-     (fetchurl {
-       url = "https://trac.macports.org/export/70964/trunk/dports/audio/cdparanoia/files/patch-paranoia_paranoia.c.10.4.diff";
-       sha256 = "17l2qhn8sh4jy6ryy5si6ll6dndcm0r537rlmk4a6a8vkn852vad";
-     })
-+  ] ++ [
-+    # Has to come after darwin patches
-+    ./fix_private_keyword.patch
-+    # Order does not matter
-+    ./configure.patch
-   ] ++ lib.optional stdenv.hostPlatform.isMusl ./utils.patch;
- 
-   nativeBuildInputs = [
+EDIT did not needed to cancel, it worked!
+
+```
+scons: done reading SConscript files.
+scons: Building targets ...
+scons: `install-core' is up to date.
+scons: done building targets.
+installPhase completed in 1 minutes 15 seconds
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/izgc0a6r3f7g7nw0nadciw0jwqia4qjw-mongodb-4.4.13
+shrinking /nix/store/izgc0a6r3f7g7nw0nadciw0jwqia4qjw-mongodb-4.4.13/bin/mongos
+shrinking /nix/store/izgc0a6r3f7g7nw0nadciw0jwqia4qjw-mongodb-4.4.13/bin/mongo
+shrinking /nix/store/izgc0a6r3f7g7nw0nadciw0jwqia4qjw-mongodb-4.4.13/bin/mongod
+strip is /nix/store/k0np19xv7wjc1grhrb2y6r85qiv1cikd-gcc-wrapper-11.2.0/bin/strip
+stripping (with command strip and flags -S) in /nix/store/izgc0a6r3f7g7nw0nadciw0jwqia4qjw-mongodb-4.4.13/lib  /nix/store/izgc0a6r3f7g7nw0nadciw0jwqia4qjw-mongodb-4.4.13/bin 
+patching script interpreter paths in /nix/store/izgc0a6r3f7g7nw0nadciw0jwqia4qjw-mongodb-4.4.13
+checking for references to /build/ in /nix/store/izgc0a6r3f7g7nw0nadciw0jwqia4qjw-mongodb-4.4.13...
+fixupPhase completed in 41 seconds
+running install tests
+MongoDB shell version v4.4.13
+Build Info: {
+    "version": "4.4.13",
+    "gitVersion": "df25c71b8674a78e17468f48bcda5285decb9246",
+    "openSSLVersion": "OpenSSL 1.1.1n  15 Mar 2022",
+    "modules": [],
+    "allocator": "tcmalloc",
+    "environment": {
+        "distarch": "x86_64",
+        "target_arch": "x86_64"
+    }
+}
+/nix/store/izgc0a6r3f7g7nw0nadciw0jwqia4qjw-mongodb-4.4.13
+```
