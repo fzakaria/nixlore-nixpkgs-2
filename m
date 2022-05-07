@@ -1,19 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove stdenv adapter cruft
-Date: Sat, 07 May 2022 18:46:58 +0000
-Message-ID: <171982.c1120263013@nixpkgs.nixlore.dev>
-In-Reply-To: <171982@nixpkgs.nixlore.dev>
-References: <171982@nixpkgs.nixlore.dev>
+Subject: Re: mongodb: 4.0, 4.2, 4.4 and 5.0 broken at master
+Date: Sat, 07 May 2022 18:50:51 +0000
+Message-ID: <171928.c1120263700@nixpkgs.nixlore.dev>
+In-Reply-To: <171928@nixpkgs.nixlore.dev>
+References: <171928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171982#issuecomment-1120263013
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171928#issuecomment-1120263700
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would post to Nixpkgs to make sure no one is using or. Or maybe @siraben can teach us how to do a deprecation cycle like `stdenv.lib` -> `lib` used?
+> I think the problem is related to the GCC11 update. Gentoo has a [patch](https://gitweb.gentoo.org/repo/gentoo.git/tree/dev-db/mongodb/files/mongodb-4.4.1-gcc11.patch) for it until this if fixed upsteam. Maybe we should apply this one too.
 
-i searched github for them but all i can find is nixpkgs forks
-
-eg. `useGoldLinker` is still being used so i didn't remove that
+Nice. Yes, this should fix the issue with `mongodb-4_4`. Not sure about `mongodb-5_0` though.
