@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taplo-cli: 0.5.0 -> 0.6.1
-Date: Fri, 06 May 2022 23:45:33 +0000
-Message-ID: <168938.c1120079260@nixpkgs.nixlore.dev>
-In-Reply-To: <168938@nixpkgs.nixlore.dev>
-References: <168938@nixpkgs.nixlore.dev>
+Subject: Re: A bug in mutter is causing issues with window previews in some extensions
+Date: Sat, 07 May 2022 03:31:17 +0000
+Message-ID: <169002.c1120123883@nixpkgs.nixlore.dev>
+In-Reply-To: <169002@nixpkgs.nixlore.dev>
+References: <169002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168938#issuecomment-1120079260
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169002#issuecomment-1120123883
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for those interested, see https://github.com/NixOS/nixpkgs/pull/171881
+Opened https://github.com/NixOS/nixpkgs/pull/171904
