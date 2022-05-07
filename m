@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wiredhikari" <wiredhikari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.python-magic: normalise attr
-Date: Sat, 07 May 2022 04:23:26 +0000
-Message-ID: <171879.merged.1651897406@nixpkgs.nixlore.dev>
-In-Reply-To: <171879@nixpkgs.nixlore.dev>
-References: <171879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add wiredhikari
+Date: Sat, 07 May 2022 04:30:43 +0000
+Message-ID: <171911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171879
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171911
+X-GitHub-Login: wiredhikari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77b0530b3c2aa873e18c2cfaf94fd4bbf06aa398.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171911
+base-commit: 82155becef0d2d3fc6c22c84e0294f3254f4de6c
