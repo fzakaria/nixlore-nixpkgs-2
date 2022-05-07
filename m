@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.devolo-home-control-api: 0.18.1 -> 0.18.2
-Date: Sat, 07 May 2022 18:38:06 +0000
-Message-ID: <171986.c1120261731@nixpkgs.nixlore.dev>
-In-Reply-To: <171986@nixpkgs.nixlore.dev>
-References: <171986@nixpkgs.nixlore.dev>
+Subject: Re: mongodb: 4.0, 4.2, 4.4 and 5.0 broken at master
+Date: Sat, 07 May 2022 18:38:49 +0000
+Message-ID: <171928.c1120261831@nixpkgs.nixlore.dev>
+In-Reply-To: <171928@nixpkgs.nixlore.dev>
+References: <171928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171986#issuecomment-1120261731
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171928#issuecomment-1120261831
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171986` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.devolo_home_control
-- python310Packages.devolo-home-control-api
-- python39Packages.devolo-home-control-api
+I think the problem is related to the GCC11 update. Gentoo has a [patch](https://gitweb.gentoo.org/repo/gentoo.git/tree/dev-db/mongodb/files/mongodb-4.4.1-gcc11.patch) for it until this if fixed upsteam. Maybe we should apply this one too.
