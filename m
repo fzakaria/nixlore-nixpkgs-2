@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Khmeros TrueType font for Khmer language
-Date: Fri, 06 May 2022 21:33:44 +0000
-Message-ID: <169652.closed.1651872824@nixpkgs.nixlore.dev>
-In-Reply-To: <169652@nixpkgs.nixlore.dev>
-References: <169652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.platformdirs: 2.5.1 -> 2.5.2
+Date: Sat, 07 May 2022 15:39:34 +0000
+Message-ID: <169926.rc867365402@nixpkgs.nixlore.dev>
+In-Reply-To: <169926.rc856932755@nixpkgs.nixlore.dev>
+References: <169926@nixpkgs.nixlore.dev> <169926.rc856932755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169652
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169926#discussion_r867365402
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
+> @@ -1,32 +1,29 @@
+> [...]
+>    disabled = pythonOlder "3.7";
+>  
+> -  src = fetchFromGitHub {
+> -    owner = pname;
+> -    repo = pname;
+> -    rev = version;
+> -    sha256 = "sha256-z6WIwTWLlc/chNRxt3dqqa/IxYj1BBTcQ6OcfliHrvA=";
+> +  src = fetchPypi {
+
+Yep, this works! Thanks.
