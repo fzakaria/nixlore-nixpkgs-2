@@ -1,48 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.urwid: add SuperSandro2000 as maintainer, enable on python2 again
-Date: Sat, 07 May 2022 01:32:20 +0000
-Message-ID: <171893.patch.be9c4140e74d@nixpkgs.nixlore.dev>
-In-Reply-To: <171893@nixpkgs.nixlore.dev>
-References: <171893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brook: 20220406 -> 20220501
+Date: Sat, 07 May 2022 01:51:55 +0000
+Message-ID: <171894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171893/commits/be9c4140e74d9fe094ed00f9bd4d92e154f38f79
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171894
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just works fine, so why not?
----
- pkgs/development/python-modules/urwid/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+###### Description of changes
+https://github.com/txthinking/brook/releases/tag/v20220501
 
-diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
-index 3df7f6703a79..57e64ba97a89 100644
---- a/pkgs/development/python-modules/urwid/default.nix
-+++ b/pkgs/development/python-modules/urwid/default.nix
-@@ -2,7 +2,6 @@
- , buildPythonPackage
- , fetchPypi
- , isPy3k
--, isPy27
- , glibcLocales
- }:
- 
-@@ -11,8 +10,6 @@ buildPythonPackage rec {
-   version = "2.1.2";
-   format = "setuptools";
- 
--  disabled = isPy27;
--
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "588bee9c1cb208d0906a9f73c613d2bd32c3ed3702012f51efe318a3f2127eae";
-@@ -33,6 +30,6 @@ buildPythonPackage rec {
-     description = "A full-featured console (xterm et al.) user interface library";
-     homepage = "https://urwid.org/";
-     license = licenses.lgpl21Plus;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171894
+base-commit: c70641c8d9aaeb8bbb8a759739646b262b77bbd2
