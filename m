@@ -1,27 +1,19 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: add cuda support
-Date: Sat, 07 May 2022 18:46:04 +0000
-Message-ID: <171959.rc867382632@nixpkgs.nixlore.dev>
-In-Reply-To: <171959.rc867381991@nixpkgs.nixlore.dev>
-References: <171959@nixpkgs.nixlore.dev> <171959.rc867381991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove stdenv adapter cruft
+Date: Sat, 07 May 2022 18:46:58 +0000
+Message-ID: <171982.c1120263013@nixpkgs.nixlore.dev>
+In-Reply-To: <171982@nixpkgs.nixlore.dev>
+References: <171982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171959#discussion_r867382632
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171982#issuecomment-1120263013
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -107,15 +117,24 @@ stdenv.mkDerivation rec {
-> [...]
->      autoconf # for vendored jemalloc
->      flatbuffers
-> -  ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
-> +  ] ++ lib.optional enableCuda [
-> +    addOpenGLRunpath
-> +    cudaPackages.autoAddOpenGLRunpathHook
-> +  ]
-> +  ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+> I would post to Nixpkgs to make sure no one is using or. Or maybe @siraben can teach us how to do a deprecation cycle like `stdenv.lib` -> `lib` used?
 
-Done.
+i searched github for them but all i can find is nixpkgs forks
+
+eg. `useGoldLinker` is still being used so i didn't remove that
