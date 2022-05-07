@@ -1,43 +1,39 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Arcan updates
-Date: Sat, 07 May 2022 18:14:34 +0000
-Message-ID: <171984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] arcan.durden: 0.6.1+date=2022-03-11 -> 0.6.1+date=2022-04-16
+Date: Sat, 07 May 2022 18:14:35 +0000
+Message-ID: <171984.patch.9642a2fe7233@nixpkgs.nixlore.dev>
+In-Reply-To: <171984@nixpkgs.nixlore.dev>
+References: <171984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171984/commits/9642a2fe7233027d617205dbbdb99cd46013e3d5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- arcan.durden: 0.6.1+date=2022-03-11 -> 0.6.1+date=2022-04-16
-- arcan.pipeworld: 0.pre+date=2021-12-03 -> 0.6.1+date=2022-04-03
-- arcan: refactor
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171984
-base-commit: 7fc3b44debd3a91f2e93953b06262533f686aeea
+ pkgs/desktops/arcan/durden/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/arcan/durden/default.nix b/pkgs/desktops/arcan/durden/default.nix
+index 46012d69d2dd..5447105d3581 100644
+--- a/pkgs/desktops/arcan/durden/default.nix
++++ b/pkgs/desktops/arcan/durden/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "durden";
+-  version = "0.6.1+date=2022-03-11";
++  version = "0.6.1+date=2022-04-16";
+ 
+   src = fetchFromGitHub {
+     owner = "letoram";
+     repo = pname;
+-    rev = "fec2a1051500df28becce188d932645743091efa";
+-    hash = "sha256-uZ7oTnkWG3P/4ETgn6MQ9v47mRAJnvyzglQS7jlabPA=";
++    rev = "b07ba6535addf0d36a64385745cd9595f7d214b1";
++    hash = "sha256-nDSuJrJvJOVpRax+AwuNAZ3Ioqfoo10EGCab1EiPbIY=";
+   };
+ 
+   dontConfigure = true;
