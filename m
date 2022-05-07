@@ -1,30 +1,42 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.23.5+k3s1 -> 1.23.6+k3s1
-Date: Sat, 07 May 2022 22:04:39 +0000
-Message-ID: <171999.rc867399468@nixpkgs.nixlore.dev>
-In-Reply-To: <171999.patch.527f2375d0c7@nixpkgs.nixlore.dev>
-References: <171999@nixpkgs.nixlore.dev> <171999.patch.527f2375d0c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lxde: refactor
+Date: Sat, 07 May 2022 22:09:20 +0000
+Message-ID: <172000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171999#discussion_r867399468
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172000
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
-> @@ -223,7 +221,6 @@ buildGoModule rec {
->    version = k3sVersion;
->  
->    src = k3sRepo;
-> -  proxyVendor = true;
+To be more in line with the other desktops. Indeed it is strange to look at all
+those lxde packages spread over all-packages.nix.
 
-When I originally added this I left a note: https://github.com/NixOS/nixpkgs/pull/158089#discussion_r799256819
+###### Description of changes
 
-> Still seems to be required. I couldn't figure out an alternative.
+###### Things done
 
-I might have been mistaken then, or something else might have changed :man_shrugging:.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Either way, we can get rid of that, which has the benefit of avoiding an issue with `go mod download` not working on the current k3s release https://github.com/k3s-io/k3s/pull/5548
-
-It simplifies the update script too, woo!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172000
+base-commit: e78b11b18e2213e42c56510d2f702c41691b9b79
