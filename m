@@ -1,25 +1,24 @@
 From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] arrow-cpp: add cuda support
-Date: Sat, 07 May 2022 18:09:59 +0000
-Message-ID: <171959.rc867379150@nixpkgs.nixlore.dev>
-In-Reply-To: <171959.rc867377237@nixpkgs.nixlore.dev>
-References: <171959@nixpkgs.nixlore.dev> <171959.rc867377237@nixpkgs.nixlore.dev>
+Date: Sat, 07 May 2022 18:10:50 +0000
+Message-ID: <171959.rc867379235@nixpkgs.nixlore.dev>
+In-Reply-To: <171959.rc867378191@nixpkgs.nixlore.dev>
+References: <171959@nixpkgs.nixlore.dev> <171959.rc867378191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171959#discussion_r867379150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171959#discussion_r867379235
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
-> @@ -75,6 +77,10 @@ buildPythonPackage rec {
->      # enabled in nixpkgs.
->      # Upstream Issue: https://issues.apache.org/jira/browse/ARROW-11393
->      "--deselect=pyarrow/tests/test_memory.py::test_env_var"
-> +    "--deselect=pyarrow/tests/test_fs.py::test_resolve_s3_region"
-> +    "--deselect=pyarrow/tests/test_fs.py::test_s3_real_aws"
-> +    "--deselect=pyarrow/tests/test_fs.py::test_s3_real_aws_region_selection"
-> +    "--deselect=pyarrow/tests/test_fs.py::test_s3_options"
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -146,7 +154,8 @@ stdenv.mkDerivation rec {
+>      crc32c
+>      curl
+>      google-cloud-cpp
+> -  ];
+> +    nlohmann_json
+> +  ] ++ lib.optionals enableCuda [ cudaPackages.cudatoolkit ];
 
-Because they require network access.
+Cool, I think I just need to figure out which of those is used by arrow. It's probably just the cuda runtime.
