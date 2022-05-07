@@ -1,18 +1,27 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pls: init at 4.0.3
-Date: Sat, 07 May 2022 21:00:04 +0000
-Message-ID: <171814.c1120289489@nixpkgs.nixlore.dev>
-In-Reply-To: <171814@nixpkgs.nixlore.dev>
-References: <171814@nixpkgs.nixlore.dev>
+Subject: Re: mongodb: 4.0, 4.2, 4.4 and 5.0 broken at master
+Date: Sat, 07 May 2022 21:00:35 +0000
+Message-ID: <171928.c1120289574@nixpkgs.nixlore.dev>
+In-Reply-To: <171928@nixpkgs.nixlore.dev>
+References: <171928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171814#issuecomment-1120289489
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171928#issuecomment-1120289574
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The upstream repo contains [tests](https://github.com/dhruvkb/pls/tree/main/tests). It's recommended to run them. At first glance it looks that [`pytestCheckHook`](https://github.com/dhruvkb/pls/blob/main/pyproject.toml#L27) could be used.
+> Hi, master seems to be building just fine on macOS. Started a build, which hasn't completed yet. But I've got past the check phase for `5_0`. Could you check a different revision?:
+> 
+> ```
+> NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:NixOS/nixpkgs/a7cf9372e97725eaa6da1e72698af9d23a3ea083#mongodb-5_0
+> ```
+> 
+> This points to master shortly after the PR was merged.
 
-Thanks, will try to get this to work. First try didn't, it just said "0 tests found" or something like it.
-Perhaps testing can only be done when installing from Github, as opposed to the Pypi source I chose now.
+
+
+Yes I can build (or atleast start the build) with 92402c908ff53ee426f112a5fc13928105668f9d (mongodb: 5.0.5 -> 5.0.7).
+
+Also, I had forgotten how heavy it was to compile mongo :P
