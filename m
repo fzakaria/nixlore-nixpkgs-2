@@ -1,15 +1,15 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sioyek
-Date: Mon, 02 May 2022 01:05:48 +0000
-Message-ID: <155490.c1114396400@nixpkgs.nixlore.dev>
-In-Reply-To: <155490@nixpkgs.nixlore.dev>
-References: <155490@nixpkgs.nixlore.dev>
+Subject: Re: mongodb attribute should refer to a newer version
+Date: Sat, 07 May 2022 08:43:23 +0000
+Message-ID: <155121.c1120167295@nixpkgs.nixlore.dev>
+In-Reply-To: <155121@nixpkgs.nixlore.dev>
+References: <155121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155490#issuecomment-1114396400
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155121#issuecomment-1120167295
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! Thanks for notifying me.
+If we manage to fix https://github.com/NixOS/nixpkgs/issues/171928 maybe we can ship with a not EOL'ed version in time.
