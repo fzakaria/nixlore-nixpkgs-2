@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upterm: 0.7.3 -> 0.8.2
-Date: Sat, 07 May 2022 14:39:00 +0000
-Message-ID: <171807.merged.1651934340@nixpkgs.nixlore.dev>
-In-Reply-To: <171807@nixpkgs.nixlore.dev>
-References: <171807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-ca: 0.18.2 -> 0.19.0
+Date: Sat, 07 May 2022 14:44:37 +0000
+Message-ID: <171843.c1120221731@nixpkgs.nixlore.dev>
+In-Reply-To: <171843@nixpkgs.nixlore.dev>
+References: <171843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171807
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171843#issuecomment-1120221731
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8cee34f7588e427ca191ed8bdf436c0b9de806b.
+Result of `nixpkgs-review pr 171843` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- step-ca
