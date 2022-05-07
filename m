@@ -1,19 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.py3exiv2: 0.9.3 -> 0.11.0
-Date: Sat, 07 May 2022 14:11:28 +0000
-Message-ID: <171902.r965335365@nixpkgs.nixlore.dev>
-In-Reply-To: <171902@nixpkgs.nixlore.dev>
-References: <171902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nutils: fix test issues, fetch form GitHub
+Date: Sat, 07 May 2022 14:20:48 +0000
+Message-ID: <171920.c1120218320@nixpkgs.nixlore.dev>
+In-Reply-To: <171920@nixpkgs.nixlore.dev>
+References: <171920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171902#pullrequestreview-965335365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171920#issuecomment-1120218320
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 171920` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  2 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- python310Packages.nutils
+- python39Packages.nutils
