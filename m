@@ -1,27 +1,22 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetalk: pull pending fix for -fno-common toolchains
-Date: Sat, 07 May 2022 16:35:07 +0000
-Message-ID: <171945.rc867370692@nixpkgs.nixlore.dev>
-In-Reply-To: <171945.patch.2f653769f8d7@nixpkgs.nixlore.dev>
-References: <171945@nixpkgs.nixlore.dev> <171945.patch.2f653769f8d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: add cuda support
+Date: Sat, 07 May 2022 16:40:05 +0000
+Message-ID: <171959.rc867371145@nixpkgs.nixlore.dev>
+In-Reply-To: <171959.patch.53e27508061e@nixpkgs.nixlore.dev>
+References: <171959@nixpkgs.nixlore.dev> <171959.patch.53e27508061e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171945#discussion_r867370692
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171959#discussion_r867371145
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/freetalk/default.nix b/pkgs/applications/networking/instant-messengers/freetalk/default.nix
-> @@ -13,6 +13,16 @@ stdenv.mkDerivation rec {
-> [...]
->    };
->  
-> +  patches = [
-> +    # Pull pending patch for -fno-common tuulchain support:
-> +    #   https://github.com/GNUFreetalk/freetalk/pull/39
-> +    (fetchpatch {
-> +      name = "fno-common.patch";
-> +      url = "https://github.com/GNUFreetalk/freetalk/commit/bf8c326da21bb3c6bdc015c97ca26cea0e433065.patch";
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -45,6 +48,7 @@
+>    # see https://github.com/boostorg/process/issues/55
+>  , enableS3 ? (!stdenv.isDarwin) || (lib.versionOlder boost.version "1.69" || lib.versionAtLeast boost.version "1.70")
+>  , enableGcs ? !stdenv.isDarwin # google-cloud-cpp is not supported on darwin
+> +, enableCuda ? false
 
-Looks like upstream did a squash-and-merge, so maybe it would be better to use the mainline commit https://github.com/GNUFreetalk/freetalk/commit/f04d6bc8422be44cdf51b29c9a4310f20a18775a? LGTM otherwise
+`cudaSupport` is more commonly used
