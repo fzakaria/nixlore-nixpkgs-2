@@ -1,33 +1,34 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/22] zfp: Fix with aliases disabled
-Date: Sat, 07 May 2022 09:39:08 +0000
-Message-ID: <171934.patch.a4b8acec60bd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_18/22]_fmt=5F8:_8.0.1_=E2=86=92_8.1.1?=
+Date: Sat, 07 May 2022 09:39:09 +0000
+Message-ID: <171934.patch.8880c37e233e@nixpkgs.nixlore.dev>
 In-Reply-To: <171934@nixpkgs.nixlore.dev>
 References: <171934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171934/commits/a4b8acec60bdcbce0dd8ba38ec23e51ee9b6987e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171934/commits/8880c37e233ee275259dc1398e6c0240b01936e5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/fmtlib/fmt/releases/tag/8.1.0
+https://github.com/fmtlib/fmt/releases/tag/8.1.1
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/fmt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4f674fde4b4d..48f32d893f1c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11921,7 +11921,9 @@ with pkgs;
+diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+index 3fee016175bc..2df9a35349a7 100644
+--- a/pkgs/development/libraries/fmt/default.nix
++++ b/pkgs/development/libraries/fmt/default.nix
+@@ -49,7 +49,7 @@ in
+   };
  
-   zerofree = callPackage ../tools/filesystems/zerofree { };
- 
--  zfp = callPackage ../tools/compression/zfp {};
-+  zfp = callPackage ../tools/compression/zfp {
-+    pythonPackages = python3Packages;
-+  };
- 
-   zfs-autobackup = callPackage ../tools/backup/zfs-autobackup { };
- 
+   fmt_8 = generic {
+-    version = "8.0.1";
+-    sha256 = "1mnvxqsan034d2jiqnw2yvkljl7lwvhakmj5bscwp1fpkn655bbw";
++    version = "8.1.1";
++    sha256 = "leb2800CwdZMJRWF5b1Y9ocK0jXpOX/nwo95icDf308=";
+   };
+ }
