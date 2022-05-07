@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.proglog: 0.1.9 -> 0.1.10
-Date: Fri, 06 May 2022 23:34:56 +0000
-Message-ID: <171774.merged.1651880096@nixpkgs.nixlore.dev>
-In-Reply-To: <171774@nixpkgs.nixlore.dev>
-References: <171774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: Fix missing icons
+Date: Sat, 07 May 2022 02:28:41 +0000
+Message-ID: <171730.r965278982@nixpkgs.nixlore.dev>
+In-Reply-To: <171730@nixpkgs.nixlore.dev>
+References: <171730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171774
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171730#pullrequestreview-965278982
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1aac75dc94dc9a822e61a507275497c0c2522a43.
+Approved.
+
+Worked for me!
+
+Reviewed-by: lasandell <lasandell@users.noreply.github.com>
