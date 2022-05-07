@@ -1,50 +1,47 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firejail: Fix opengl support for various apps
-Date: Sat, 07 May 2022 09:33:36 +0000
-Message-ID: <171933.patch.e87b171be6ed@nixpkgs.nixlore.dev>
-In-Reply-To: <171933@nixpkgs.nixlore.dev>
-References: <171933@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/22] vtk_9: Try to use external dependencies
+Date: Sat, 07 May 2022 09:38:51 +0000
+Message-ID: <171934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171933/commits/e87b171be6ed6a5e7d9bb31137993e48a0c6a8f7
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171934
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firejail/default.nix              | 6 ++++++
- pkgs/os-specific/linux/firejail/fix-opengl-support.patch | 7 +++++++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/os-specific/linux/firejail/fix-opengl-support.patch
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
-index 3caf41cfca56..bbb3a1daab69 100644
---- a/pkgs/os-specific/linux/firejail/default.nix
-+++ b/pkgs/os-specific/linux/firejail/default.nix
-@@ -47,6 +47,12 @@ stdenv.mkDerivation rec {
-     # Upstream fix https://github.com/netblue30/firejail/pull/5131
-     # Upstream hopefully fixed in later versions > 0.9.68
-    ./whitelist-nix-profile.patch
-+
-+    # Fix OpenGL support for various applications including Firefox
-+    # Issue: https://github.com/NixOS/nixpkgs/issues/55191
-+    # Upstream fix: https://github.com/netblue30/firejail/pull/5132
-+    # Hopefully fixed upstream in version > 0.9.68
-+    ./fix-opengl-support.patch
-   ];
- 
-   prePatch = ''
-diff --git a/pkgs/os-specific/linux/firejail/fix-opengl-support.patch b/pkgs/os-specific/linux/firejail/fix-opengl-support.patch
-new file mode 100644
-index 000000000000..9fd18aad3fd9
---- /dev/null
-+++ b/pkgs/os-specific/linux/firejail/fix-opengl-support.patch
-@@ -0,0 +1,7 @@
-+--- a/etc/inc/whitelist-run-common.inc.org	2022-05-07 11:27:32.264849186 +0200
-++++ b/etc/inc/whitelist-run-common.inc	2022-05-07 11:27:55.577778211 +0200
-+@@ -13,3 +13,4 @@
-+ whitelist /run/systemd/resolve/resolv.conf
-+ whitelist /run/systemd/resolve/stub-resolv.conf
-+ whitelist /run/udev/data
-++whitelist /run/opengl-driver	# NixOS
+Trying to make it build faster by not rebuilding the world.
+
+Currently failing on
+```
+/build/VTK-9.1.0/IO/IOSS/vtkIOSSReader.cxx: In member function 'Ioss::Region* vtkIOSSReader::vtkInternals::GetRegion(const string&, int)':
+/build/VTK-9.1.0/IO/IOSS/vtkIOSSReader.cxx:1304:38: error: 'MPI_COMM_WORLD' was not declared in this scope
+ 1304 |       dbasename, Ioss::READ_RESTART, MPI_COMM_WORLD, properties));
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171934
+base-commit: 076d29a85a863acd738a13a735327cced51196dd
