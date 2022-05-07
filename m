@@ -1,75 +1,87 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/22] exprtk: init at 0.0.1
-Date: Sat, 07 May 2022 09:38:52 +0000
-Message-ID: <171934.patch.a9811f9f5006@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/22] cgns: init at 4.3.0
+Date: Sat, 07 May 2022 09:38:53 +0000
+Message-ID: <171934.patch.0687521bdb2e@nixpkgs.nixlore.dev>
 In-Reply-To: <171934@nixpkgs.nixlore.dev>
 References: <171934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171934/commits/a9811f9f500609c40306d064233d180e2a32a59c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171934/commits/0687521bdb2e2dde8f9ddb7795324279208c900d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/exprtk/default.nix | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/libraries/exprtk/default.nix
+ pkgs/development/libraries/cgns/default.nix | 48 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/libraries/cgns/default.nix
 
-diff --git a/pkgs/development/libraries/exprtk/default.nix b/pkgs/development/libraries/exprtk/default.nix
+diff --git a/pkgs/development/libraries/cgns/default.nix b/pkgs/development/libraries/cgns/default.nix
 new file mode 100644
-index 000000000000..25112ea20ef3
+index 000000000000..710cf70f371c
 --- /dev/null
-+++ b/pkgs/development/libraries/exprtk/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/libraries/cgns/default.nix
+@@ -0,0 +1,48 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
++, cmake
++, hdf5
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "exprtk";
-+  version = "0.0.1";
++  pname = "CGNS";
++  version = "4.3.0";
++
++  outputs = [ "bin" "out" "dev" ];
 +
 +  src = fetchFromGitHub {
-+    owner = "ArashPartow";
-+    repo = "exprtk";
-+    rev = version;
-+    sha256 = "5/k+y3gNJeggfwXmtAVqmaiV+BXX+WKtWwZWcQSrQDM=";
++    owner = "CGNS";
++    repo = "CGNS";
++    rev = "v${version}";
++    sha256 = "bVvauoZPOZiU9eudaZXtsEp1nTua4ydiDhOnTY8PL0o=";
 +  };
 +
-+  # There are just extremely-slow-to-build examples and benchmarks.
-+  dontBuild = true;
++  nativeBuildInputs = [
++    cmake
++  ];
 +
-+  # No install target.
-+  installPhase = ''
-+    runHook preInstall
++  buildInputs = [
++    hdf5
++  ];
 +
-+    install -Dt "$out/include" exprtk.hpp
++  cmakeFlags = [
++    "-DCMAKE_SKIP_BUILD_RPATH=OFF"
++    "-DCGNS_BUILD_TESTING=ON"
++    "-DCGNS_ENABLE_TESTS=ON"
++  ];
 +
-+    runHook postInstall
++  doCheck = true;
++
++  postInstall = ''
++    moveToOutput bin "''${!outputBin}"
 +  '';
 +
 +  meta = with lib; {
-+    description = "C++ Mathematical Expression Parsing And Evaluation Library";
-+    homepage = "https://www.partow.net/programming/exprtk/index.html";
-+    license = licenses.mit;
++    description = "Standard for recording and recovering computer data associated with the numerical solution of fluid dynamics equations";
++    homepage = "https://cgns.github.io/";
++    license = licenses.zlib;
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ jtojnar ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4dc3708603e4..9d6b698706c5 100644
+index 9d6b698706c5..7fd27865998a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17062,6 +17062,8 @@ with pkgs;
+@@ -4567,6 +4567,8 @@ with pkgs;
  
-   expat = callPackage ../development/libraries/expat { };
+   cfdg = callPackage ../tools/graphics/cfdg { };
  
-+  exprtk = callPackage ../development/libraries/exprtk { };
++  cgns = callPackage ../development/libraries/cgns { };
 +
-   eventlog = callPackage ../development/libraries/eventlog { };
+   cglm = callPackage ../development/libraries/cglm { };
  
-   faac = callPackage ../development/libraries/faac { };
+   cgreen = callPackage ../development/libraries/cgreen { };
