@@ -1,17 +1,30 @@
-From: "NULLx76" <NULLx76@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 5.37.0 -> 5.42.0
-Date: Sat, 07 May 2022 15:01:43 +0000
-Message-ID: <171932.r965339206@nixpkgs.nixlore.dev>
-In-Reply-To: <171932@nixpkgs.nixlore.dev>
-References: <171932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.pdfminer: 20220319 -> 20220506
+Date: Sat, 07 May 2022 15:05:37 +0000
+Message-ID: <171883.c1120224754@nixpkgs.nixlore.dev>
+In-Reply-To: <171883@nixpkgs.nixlore.dev>
+References: <171883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171932#pullrequestreview-965339206
-X-GitHub-Login: NULLx76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171883#issuecomment-1120224754
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 171883` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: NULLx76 <NULLx76@users.noreply.github.com>
+  4 packages marked as broken and skipped:
+
+- python310Packages.weboob
+- python310Packages.woob
+- python39Packages.weboob
+- python39Packages.woob
+
+  5 packages built:
+
+- pdfminer (python39Packages.pdfminer)
+- python310Packages.pdfminer
+- python310Packages.pdfx
+- python39Packages.pdfx
+- visidata
