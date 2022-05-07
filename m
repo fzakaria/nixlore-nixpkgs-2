@@ -1,30 +1,53 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to use p11-kit for pkcs#11 modules
-Date: Sat, 07 May 2022 19:30:32 +0000
-Message-ID: <171978.c1120272075@nixpkgs.nixlore.dev>
-In-Reply-To: <171978@nixpkgs.nixlore.dev>
-References: <171978@nixpkgs.nixlore.dev>
+Subject: Re: mongodb: 4.0, 4.2, 4.4 and 5.0 broken at master
+Date: Sat, 07 May 2022 19:34:34 +0000
+Message-ID: <171928.c1120272930@nixpkgs.nixlore.dev>
+In-Reply-To: <171928@nixpkgs.nixlore.dev>
+References: <171928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171978#issuecomment-1120272075
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171928#issuecomment-1120272930
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wamserma the manual seems incorrect - I couldn't get to use `wrapFirefox`, had to use my 
+`mongodb-4_0` and `mongodb-4_2` are also broken.
+
+`mongodb-4_0` error
 ```
-firefox.override {
-  extraPolciies = {
-    …
-  };
-}
+In file included from /nix/store/bd9k3zwm0b3p8k3qw0nlk71vzfa5hn8n-glibc-2.34-115-dev/include/signal.h:328,
+                 from /nix/store/1wbkdhc44n09f6mhdw7y0d8dlkck29m9-gcc-11.2.0/include/c++/11.2.0/csignal:42,
+                 from src/mongo/stdx/thread.h:34,
+                 from src/mongo/db/client.h:46,
+                 from src/mongo/db/commands.h:43,
+                 from src/mongo/db/stats/operation_latency_histogram.h:34,
+                 from src/mongo/db/stats/operation_latency_histogram.cpp:33:
+src/mongo/stdx/thread.h:109:56: error: call to non-'constexpr' function 'long int sysconf(int)'
+  109 |         std::max(kMongoMinSignalStackSize, std::size_t{MINSIGSTKSZ});
+      |                                                        ^~~~~~~~~~~
+In file included from include/boost/config/stdlib/libstdcpp3.hpp:78,
+                 from include/boost/config.hpp:48,
+                 from include/boost/core/addressof.hpp:17,
+                 from include/boost/optional/optional.hpp:28,
+                 from include/boost/optional.hpp:15,
+                 from src/mongo/db/commands.h:33,
+                 from src/mongo/db/stats/operation_latency_histogram.h:34,
+                 from src/mongo/db/stats/operation_latency_histogram.cpp:33:
+/nix/store/bd9k3zwm0b3p8k3qw0nlk71vzfa5hn8n-glibc-2.34-115-dev/include/unistd.h:640:17: note: 'long int sysconf(int)' declared here
+  640 | extern long int sysconf (int __name) __THROW;
+      |                 ^~~~~~~
 ```
-
-When trying to use the example in `doc/builders/packages/firefox.section.md` (only setting `extraPolicies`), it failed evaluation, as `browser.gtk3` didn't exist.
-
-I don't want to document something I can't reproduce, and don't want to change the documentation to something that might be discouraged to use.
-
-Can you take a look if you can get the example to build?
-
-Happy to add a small section there afterwards.
+`mongodb-4_2` error
+```
+In file included from src/mongo/db/exec/plan_stage.h:35,
+                 from src/mongo/db/query/plan_ranker.h:37,
+                 from src/mongo/db/query/plan_ranker.cpp:39:
+src/mongo/db/exec/plan_stats.h:214:10: error: ‘optional’ in namespace ‘std’ does not name a template type
+  214 |     std::optional<std::string> replanReason;
+      |          ^~~~~~~~
+src/mongo/db/exec/plan_stats.h:41:1: note: ‘std::optional’ is defined in header ‘<optional>’; did you forget to ‘#include <optional>’?
+   40 | #include "mongo/util/container_size_helper.h"
+  +++ |+#include <optional>
+   41 | #include "mongo/util/time_support.h"
+```
