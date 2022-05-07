@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "booniepepper" <booniepepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyzerproc: 0.4.10 -> 0.4.11
-Date: Sat, 07 May 2022 17:00:23 +0000
-Message-ID: <171969.c1120241323@nixpkgs.nixlore.dev>
-In-Reply-To: <171969@nixpkgs.nixlore.dev>
-References: <171969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] sigi: 3.2.1 -> 3.3.0
+Date: Sat, 07 May 2022 17:01:07 +0000
+Message-ID: <171948.r965348070@nixpkgs.nixlore.dev>
+In-Reply-To: <171948@nixpkgs.nixlore.dev>
+References: <171948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171969#issuecomment-1120241323
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171948#pullrequestreview-965348070
+X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- home-assistant-component-tests.zerproc
-- python310Packages.pyzerproc
-- python39Packages.pyzerproc
+Reviewed-by: booniepepper <booniepepper@users.noreply.github.com>
