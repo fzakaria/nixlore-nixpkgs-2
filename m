@@ -1,52 +1,36 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: add some key reverse-dependencies to passthru.tests
-Date: Sat, 07 May 2022 15:06:06 +0000
-Message-ID: <171957.patch.924ebf655611@nixpkgs.nixlore.dev>
-In-Reply-To: <171957@nixpkgs.nixlore.dev>
-References: <171957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yersinia: init at 0.8.2
+Date: Sat, 07 May 2022 15:09:42 +0000
+Message-ID: <171857.r965339804@nixpkgs.nixlore.dev>
+In-Reply-To: <171857@nixpkgs.nixlore.dev>
+References: <171857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171957/commits/924ebf6556118f1ccbc83e5d19e90e5ebde8efb2
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171857#pullrequestreview-965339804
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/curl/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Approved.
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index a4056fd28a92..63be9a10f7c7 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -24,6 +24,15 @@
- , wolfsslSupport ? false, wolfssl ? null
- , zlibSupport ? true, zlib ? null
- , zstdSupport ? false, zstd ? null
-+
-+# for passthru.tests
-+, coeurl
-+, curlcpp
-+, curlpp
-+, haskellPackages
-+, ocamlPackages
-+, phpExtensions
-+, python3
- }:
- 
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -159,6 +168,13 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     inherit opensslSupport openssl;
-+    tests = {
-+      inherit curlpp curlcpp coeurl;
-+      haskell-curl = haskellPackages.curl;
-+      ocaml-curly = ocamlPackages.curly;
-+      php-curl = phpExtensions.curl;
-+      pycurl = python3.pkgs.pycurl;
-+    };
-   };
- 
-   meta = with lib; {
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/171857#issuecomment-1120223476)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-171857]$ ./results/yersinia/bin/yersinia 
+GNU yersinia 0.8.2
+Try 'yersinia -h' to display the help.
+[...]
+```
+
+Looks good to me. TUI works.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
