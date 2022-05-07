@@ -1,31 +1,24 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nativeBuildInputs
-Date: Sat, 07 May 2022 17:55:22 +0000
-Message-ID: <171979.patch.4d3d633d5349@nixpkgs.nixlore.dev>
-In-Reply-To: <171979@nixpkgs.nixlore.dev>
-References: <171979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: add cuda support
+Date: Sat, 07 May 2022 17:56:01 +0000
+Message-ID: <171959.rc867377945@nixpkgs.nixlore.dev>
+In-Reply-To: <171959.rc867371246@nixpkgs.nixlore.dev>
+References: <171959@nixpkgs.nixlore.dev> <171959.rc867371246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171979/commits/4d3d633d5349af8164841f27cd735465d5c80c6c
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171959#discussion_r867377945
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reportengine/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -107,15 +117,24 @@ stdenv.mkDerivation rec {
+>      ninja
+>      autoconf # for vendored jemalloc
+>      flatbuffers
+> -  ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+> +  ] ++ lib.optional enableCuda [
+> +    addOpenGLRunpath
 
-diff --git a/pkgs/development/python-modules/reportengine/default.nix b/pkgs/development/python-modules/reportengine/default.nix
-index 15e7ce6a7d85..6168f62d463d 100644
---- a/pkgs/development/python-modules/reportengine/default.nix
-+++ b/pkgs/development/python-modules/reportengine/default.nix
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     sha256 = "eb612994b7f364e872301b4569b544648e95e587d803284ddb5610efc8f2170f";
-   };
- 
--  buildInputs = [ flit ];
-+  nativeBuildInputs = [ flit ];
- 
-   propagatedBuildInputs = [
-     jinja2
+I am also patching the tests, which will run successfully with the right `--option extra-sandbox-paths` argument.
