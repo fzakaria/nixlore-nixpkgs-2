@@ -1,57 +1,61 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/22] dill: init at 2.4.1
-Date: Sat, 07 May 2022 09:39:00 +0000
-Message-ID: <171934.patch.4baa28e54e29@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/22] ffs: init at 1.6.0
+Date: Sat, 07 May 2022 09:39:01 +0000
+Message-ID: <171934.patch.05d6d7a4eac1@nixpkgs.nixlore.dev>
 In-Reply-To: <171934@nixpkgs.nixlore.dev>
 References: <171934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171934/commits/4baa28e54e29a407fbb2e7084fbe0da6d671f32a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171934/commits/05d6d7a4eac154de1b9c990c986048364efb46b2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dill/default.nix | 46 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/libraries/dill/default.nix
+ pkgs/development/libraries/ffs/default.nix | 50 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/libraries/ffs/default.nix
 
-diff --git a/pkgs/development/libraries/dill/default.nix b/pkgs/development/libraries/dill/default.nix
+diff --git a/pkgs/development/libraries/ffs/default.nix b/pkgs/development/libraries/ffs/default.nix
 new file mode 100644
-index 000000000000..6cc4e43fc17e
+index 000000000000..3f59e9b00f56
 --- /dev/null
-+++ b/pkgs/development/libraries/dill/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/libraries/ffs/default.nix
+@@ -0,0 +1,50 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
 +, cmake
-+, pkg-config
++, bison
++, flex
 +, perl
-+, libffi
++, atl
++, dill
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "dill";
-+  version = "2.4.1";
++  pname = "ffs";
++  version = "1.6.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "GTkorvo";
-+    repo = "dill";
++    repo = "ffs";
 +    rev = "v${version}";
-+    sha256 = "NiRVHAQzGDVs5Mc6kwDpbJQJoSs90qohFF5UR8huFRs=";
++    sha256 = "WTrlqzpBmIHEstWXnhKopKT2UWOkdzGF/7lpB1foPVo=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
-+    pkg-config
++    bison
++    flex
 +    perl
 +  ];
 +
-+  propagatedBuildInputs = [
-+    libffi
++  buildInputs = [
++    atl
++    dill
 +  ];
 +
 +  cmakeFlags = [
@@ -63,23 +67,23 @@ index 000000000000..6cc4e43fc17e
 +  ];
 +
 +  meta = with lib; {
-+    description = "Instruction-level code generation, register allocation and simple optimizations for generating executable code directly into memory regions";
-+    homepage = "https://github.com/GTkorvo/dill";
++    description = "Middleware library for highly efficient binary data communication";
++    homepage = "https://github.com/GTkorvo/ffs";
 +    license = licenses.bsd3;
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ jtojnar ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8ce09726e64a..81731751a5f3 100644
+index 81731751a5f3..bca12cf347f0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16968,6 +16968,8 @@ with pkgs;
+@@ -17107,6 +17107,8 @@ with pkgs;
  
-   dclib = callPackage ../development/libraries/dclib { };
+   fflas-ffpack = callPackage ../development/libraries/fflas-ffpack { };
  
-+  dill = callPackage ../development/libraries/dill { };
++  ffs = callPackage ../development/libraries/ffs { };
 +
-   dillo = callPackage ../applications/networking/browsers/dillo {
-     fltk = fltk13;
+   forge = callPackage ../development/libraries/forge {
+     cudatoolkit = buildPackages.cudatoolkit_11;
    };
