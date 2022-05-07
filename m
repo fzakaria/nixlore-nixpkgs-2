@@ -1,70 +1,75 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/22] pegtl: init at 3.2.5
-Date: Sat, 07 May 2022 09:39:10 +0000
-Message-ID: <171934.patch.4f1b130166c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/22] verdict: init at 1.4.0
+Date: Sat, 07 May 2022 09:39:11 +0000
+Message-ID: <171934.patch.d7d6ed9020a8@nixpkgs.nixlore.dev>
 In-Reply-To: <171934@nixpkgs.nixlore.dev>
 References: <171934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171934/commits/4f1b130166c3bf57c64efafaa6608c51bfcb73a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171934/commits/d7d6ed9020a81278a9e68b6d9368eb7965cfb04a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pegtl/default.nix | 31 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/pegtl/default.nix
+ .../development/libraries/verdict/default.nix | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/libraries/verdict/default.nix
 
-diff --git a/pkgs/development/libraries/pegtl/default.nix b/pkgs/development/libraries/pegtl/default.nix
+diff --git a/pkgs/development/libraries/verdict/default.nix b/pkgs/development/libraries/verdict/default.nix
 new file mode 100644
-index 000000000000..4b5429cc79f6
+index 000000000000..353b18ae6bfc
 --- /dev/null
-+++ b/pkgs/development/libraries/pegtl/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/libraries/verdict/default.nix
+@@ -0,0 +1,36 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
 +, cmake
++, gtest
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "PEGTL";
-+  version = "3.2.5";
++  pname = "verdict";
++  version = "1.4.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "taocpp";
-+    repo = "PEGTL";
++    owner = "sandialabs";
++    repo = "verdict";
 +    rev = version;
-+    sha256 = "6BfWN8IsfAJxlhkFs8yCK0o2OfLI/acGXY+349MY9CY=";
++    sha256 = "GvCL1yxYIvZWgIf3QSSCsKDhzDTAttB7t7uUGVXponM=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
 +  ];
 +
++  checkInputs = [
++    gtest
++  ];
++
 +  doCheck = true;
 +
 +  meta = with lib; {
-+    description = "Parsing Expression Grammar Template Library";
-+    homepage = "https://github.com/taocpp/PEGTL";
-+    license = licenses.boost;
++    description = "Compute quality functions of 2 and 3-dimensional regions";
++    homepage = "https://github.com/sandialabs/verdict";
++    license = licenses.bsd3;
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ jtojnar ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 48f32d893f1c..567718f56957 100644
+index 567718f56957..8fa6b184aa5a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20054,6 +20054,8 @@ with pkgs;
+@@ -20999,6 +20999,8 @@ with pkgs;
  
-   pe-parse = callPackage ../development/libraries/pe-parse { };
+   vcg = callPackage ../development/libraries/vcg { };
  
-+  pegtl = callPackage ../development/libraries/pegtl { };
++  verdict = callPackage ../development/libraries/verdict { };
 +
-   inherit (callPackage ../development/libraries/physfs {
-     inherit (darwin.apple_sdk.frameworks) Foundation Carbon;
-   })
+   vid-stab = callPackage ../development/libraries/vid-stab {
+     inherit (llvmPackages) openmp;
+   };
