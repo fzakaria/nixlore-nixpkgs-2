@@ -1,29 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: warn users that drmSupport=false argument does nothing
-Date: Sat, 07 May 2022 12:36:34 +0000
-Message-ID: <171929.c1120202511@nixpkgs.nixlore.dev>
-In-Reply-To: <171929@nixpkgs.nixlore.dev>
-References: <171929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] nixos/hadoop: init HBase submodule
+Date: Sat, 07 May 2022 12:38:14 +0000
+Message-ID: <171949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171929#issuecomment-1120202511
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171949
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I understand the flag only sets the default runtime configuration these days, which can be overridden again from within about: config.
+###### Description of changes
 
-This is the whole problem.
+- Init Hbase submodule and tests for Hadoop
+- allow easier overriding of conf dir env variables for Hadoop and HBase
+- cleanup and minor bugfixes for Hadoop
 
-`drmSupport`/`--disable-eme` is a compile-time setting.  When it was originally introduced, setting it to false gave you a firefox which lacked the ability to download DRM binary blobs.
+###### Things done
 
-Mozilla then removed the ability to do that.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Instead of alerting users with an error message indicating that they had removed this ability, they *silently redefined what it means*.  I absolutely think that this is shameful and am not afraid to say it.  However in a certain sense the commit messages in the nixpkgs repo speak for all the contributors, and I shouldn't ascribe my own take on the situation to the other contributors.  I have removed the text "Shame on Mozilla for silently ignoring this flag instead of, at     minimum, warning users that they have decided to stop responding to     it." from the commit message.
-
-In any event, I don't think nixpkgs should do the same thing Mozilla did.
-
-Besides, what's the point of having a compile-time option in that case?  A compile-time flag to set the default value of a runtime option?  Really?  I can't think of any other examples of those anywhere in nixpkgs... I'd be shocked if there were any of them in packages as widely-used as a web browser.
-
-And it's totally inconsistent with the nixpkgs naming scheme, where `fooSupport` means *compiled with* support for *foo*.  Which is not surprising, because when `drmSupport` was introduced, *that's what it meant*.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171949
+base-commit: 159d3e5897ef06c8a88bf8fd7d7f9bd61794dad0
