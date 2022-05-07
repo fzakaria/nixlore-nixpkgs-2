@@ -1,19 +1,15 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.perl: fix build
-Date: Sat, 07 May 2022 09:04:25 +0000
-Message-ID: <171854.r965311444@nixpkgs.nixlore.dev>
-In-Reply-To: <171854@nixpkgs.nixlore.dev>
-References: <171854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _1password-gui: 8.6.1 -> 8.7.0
+Date: Sat, 07 May 2022 09:12:38 +0000
+Message-ID: <171809.merged.1651914758@nixpkgs.nixlore.dev>
+In-Reply-To: <171809@nixpkgs.nixlore.dev>
+References: <171809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171854#pullrequestreview-965311444
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171809
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, looks it it builds fine! 🎉 💯
-
-Reviewed-by: zakame <zakame@users.noreply.github.com>
+Merged into master as 076d29a85a863acd738a13a735327cced51196dd.
