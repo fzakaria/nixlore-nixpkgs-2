@@ -1,15 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mongodb compass crashes when choosing file
-Date: Sat, 07 May 2022 09:10:28 +0000
-Message-ID: <146407.reopened.1651914628@nixpkgs.nixlore.dev>
-In-Reply-To: <146407@nixpkgs.nixlore.dev>
-References: <146407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: let overrideAttrs accept attrset OR function
+Date: Sat, 07 May 2022 19:14:49 +0000
+Message-ID: <146347.closed.1651950889@nixpkgs.nixlore.dev>
+In-Reply-To: <146347@nixpkgs.nixlore.dev>
+References: <146347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146407
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146347
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
