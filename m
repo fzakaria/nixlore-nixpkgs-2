@@ -1,59 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.snapcast: disable on older Python releases
-Date: Sat, 07 May 2022 07:51:32 +0000
-Message-ID: <171924.patch.fab6e2617d5e@nixpkgs.nixlore.dev>
-In-Reply-To: <171924@nixpkgs.nixlore.dev>
-References: <171924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.contexttimer: fix typo
+Date: Sat, 07 May 2022 07:52:49 +0000
+Message-ID: <171925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171924/commits/fab6e2617d5ead762298e9d7125ba1f967cee7cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171925
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/snapcast/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/snapcast/default.nix b/pkgs/development/python-modules/snapcast/default.nix
-index e2ee8b983ced..7e7491fe8b6d 100644
---- a/pkgs/development/python-modules/snapcast/default.nix
-+++ b/pkgs/development/python-modules/snapcast/default.nix
-@@ -2,20 +2,22 @@
- , buildPythonPackage
- , construct
- , fetchFromGitHub
--, isPy3k
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "snapcast";
-   version = "2.2.0";
--  disabled = !isPy3k;
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "happyleavesaoc";
-     repo = "python-snapcast";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-H41X5bfRRu+uE7eUsmUkONm6hugNs43+O7MvVPH0e+8=";
-+    hash = "sha256-H41X5bfRRu+uE7eUsmUkONm6hugNs43+O7MvVPH0e+8=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -26,7 +28,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "snapcast" ];
-+  pythonImportsCheck = [
-+    "snapcast"
-+  ];
- 
-   meta = with lib; {
-     description = "Control Snapcast, a multi-room synchronous audio solution";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171925
+base-commit: 8100bbdb414fe8c56ac08f96c1f7a76d6aafe3af
