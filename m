@@ -1,24 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: add cuda support
-Date: Sat, 07 May 2022 16:40:48 +0000
-Message-ID: <171959.rc867371246@nixpkgs.nixlore.dev>
-In-Reply-To: <171959.patch.53e27508061e@nixpkgs.nixlore.dev>
-References: <171959@nixpkgs.nixlore.dev> <171959.patch.53e27508061e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-pytz: 2021.3.7 -> 2021.3.8
+Date: Sat, 07 May 2022 16:49:08 +0000
+Message-ID: <171964.c1120239699@nixpkgs.nixlore.dev>
+In-Reply-To: <171964@nixpkgs.nixlore.dev>
+References: <171964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171959#discussion_r867371246
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171964#issuecomment-1120239699
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -107,15 +117,24 @@ stdenv.mkDerivation rec {
->      ninja
->      autoconf # for vendored jemalloc
->      flatbuffers
-> -  ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
-> +  ] ++ lib.optional enableCuda [
-> +    addOpenGLRunpath
+Result of `nixpkgs-review pr 171964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This should not be needed when using the hook. Or you want to patch paths that aren't checked by the hook?
+  8 packages built:
+
+- home-assistant-component-tests.ridwell
+- home-assistant-component-tests.simplisafe
+- python310Packages.aioridwell
+- python310Packages.simplisafe-python
+- python310Packages.types-pytz
+- python39Packages.aioridwell
+- python39Packages.simplisafe-python
+- python39Packages.types-pytz
