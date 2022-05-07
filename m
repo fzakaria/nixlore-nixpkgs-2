@@ -1,61 +1,64 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/22] ffs: init at 1.6.0
-Date: Sat, 07 May 2022 09:39:01 +0000
-Message-ID: <171934.patch.05d6d7a4eac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/22] evpath: init at 4.5.0
+Date: Sat, 07 May 2022 09:39:02 +0000
+Message-ID: <171934.patch.87aaea81108a@nixpkgs.nixlore.dev>
 In-Reply-To: <171934@nixpkgs.nixlore.dev>
 References: <171934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171934/commits/05d6d7a4eac154de1b9c990c986048364efb46b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171934/commits/87aaea81108a6e0bb89ae0525d5a8a64be872333
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ffs/default.nix | 50 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/libraries/ffs/default.nix
+ pkgs/development/libraries/evpath/default.nix | 53 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/libraries/evpath/default.nix
 
-diff --git a/pkgs/development/libraries/ffs/default.nix b/pkgs/development/libraries/ffs/default.nix
+diff --git a/pkgs/development/libraries/evpath/default.nix b/pkgs/development/libraries/evpath/default.nix
 new file mode 100644
-index 000000000000..3f59e9b00f56
+index 000000000000..36201b101407
 --- /dev/null
-+++ b/pkgs/development/libraries/ffs/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/libraries/evpath/default.nix
+@@ -0,0 +1,53 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
 +, cmake
-+, bison
-+, flex
 +, perl
++, pkg-config
 +, atl
++, ffs
 +, dill
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "ffs";
-+  version = "1.6.0";
++  pname = "evpath";
++  version = "4.5.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "GTkorvo";
-+    repo = "ffs";
++    repo = "evpath";
 +    rev = "v${version}";
-+    sha256 = "WTrlqzpBmIHEstWXnhKopKT2UWOkdzGF/7lpB1foPVo=";
++    sha256 = "vx6H7u0bezxSr+QoX1JueFgVSh7uL93jFzFLfsv9ufw=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
-+    bison
-+    flex
 +    perl
++    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    atl
 +    dill
++  ];
++
++  propagatedBuildInputs = [
++    atl
++    ffs
 +  ];
 +
 +  cmakeFlags = [
@@ -67,23 +70,23 @@ index 000000000000..3f59e9b00f56
 +  ];
 +
 +  meta = with lib; {
-+    description = "Middleware library for highly efficient binary data communication";
-+    homepage = "https://github.com/GTkorvo/ffs";
++    description = "Event transport middleware layer";
++    homepage = "https://github.com/GTkorvo/evpath";
 +    license = licenses.bsd3;
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ jtojnar ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 81731751a5f3..bca12cf347f0 100644
+index bca12cf347f0..470fcd3c075c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17107,6 +17107,8 @@ with pkgs;
+@@ -17076,6 +17076,8 @@ with pkgs;
  
-   fflas-ffpack = callPackage ../development/libraries/fflas-ffpack { };
+   eventlog = callPackage ../development/libraries/eventlog { };
  
-+  ffs = callPackage ../development/libraries/ffs { };
++  evpath = callPackage ../development/libraries/evpath { };
 +
-   forge = callPackage ../development/libraries/forge {
-     cudatoolkit = buildPackages.cudatoolkit_11;
-   };
+   faac = callPackage ../development/libraries/faac { };
+ 
+   faad2 = callPackage ../development/libraries/faad2 { };
