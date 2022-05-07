@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmime3: 3.2.7 -> 3.2.11
-Date: Sat, 07 May 2022 06:52:34 +0000
-Message-ID: <171203.merged.1651906354@nixpkgs.nixlore.dev>
-In-Reply-To: <171203@nixpkgs.nixlore.dev>
-References: <171203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-05-04
+Date: Sat, 07 May 2022 07:11:52 +0000
+Message-ID: <171497.c1120152050@nixpkgs.nixlore.dev>
+In-Reply-To: <171497@nixpkgs.nixlore.dev>
+References: <171497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497#issuecomment-1120152050
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as a87d53466853c797828ec71c2e7756f7f74e66d4.
+- [ ] @rszibele: `curlcpp` [broke down](https://hydra.nixos.org/build/175469502), maybe due to curl update.  (you're in `meta.maintainers`)
