@@ -1,17 +1,17 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hstr: 2.3 -> 2.5
-Date: Sat, 07 May 2022 02:02:18 +0000
-Message-ID: <171885.r965276403@nixpkgs.nixlore.dev>
-In-Reply-To: <171885@nixpkgs.nixlore.dev>
-References: <171885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: init at 4.4.1
+Date: Sat, 07 May 2022 02:04:36 +0000
+Message-ID: <171862.c1120109604@nixpkgs.nixlore.dev>
+In-Reply-To: <171862@nixpkgs.nixlore.dev>
+References: <171862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171885#pullrequestreview-965276403
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171862#issuecomment-1120109604
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: lasandell <lasandell@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/855
