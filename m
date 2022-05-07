@@ -1,19 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mongodb attribute should refer to a newer version
-Date: Sat, 07 May 2022 21:47:07 +0000
-Message-ID: <155121.c1120298542@nixpkgs.nixlore.dev>
+Date: Sat, 07 May 2022 22:08:25 +0000
+Message-ID: <155121.c1120304376@nixpkgs.nixlore.dev>
 In-Reply-To: <155121@nixpkgs.nixlore.dev>
 References: <155121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155121#issuecomment-1120298542
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155121#issuecomment-1120304376
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another point to this, I would drop 3.4 and 3.6 since they are long been EOLed (https://www.mongodb.com/support-policy/lifecycles), the downside to that is, 3.4 is the only one that hydra build.
-
-I would like to drop 4.0 too, but its EOL date is too recent.
-
-Pinging @bluescreen303 @offline @cstrahan @kfiz @otavio @bachp @andersk to help in decision.
+I’ve never used MongoDB in production, but the [documentation](https://www.mongodb.com/docs/manual/release-notes/5.0-upgrade-standalone/) suggests that a 3.4 user cannot upgrade directly to 5.0 and must instead successively upgrade to 3.6, 4.0, 4.2, 4.4, and then 5.0, running `setFeatureCompatibilityVersion` at each step. Therefore, we’ll need a sufficiently long transition window in which all of those intermediate releases are buildable before we can start removing the old ones.
