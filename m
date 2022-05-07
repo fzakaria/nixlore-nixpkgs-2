@@ -1,37 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] arrow-cpp: 7.0.0 -> 8.0.0
-Date: Sat, 07 May 2022 20:53:40 +0000
-Message-ID: <171874.c1120288516@nixpkgs.nixlore.dev>
-In-Reply-To: <171874@nixpkgs.nixlore.dev>
-References: <171874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pls: init at 4.0.3
+Date: Sat, 07 May 2022 21:00:04 +0000
+Message-ID: <171814.c1120289489@nixpkgs.nixlore.dev>
+In-Reply-To: <171814@nixpkgs.nixlore.dev>
+References: <171814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171874#issuecomment-1120288516
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171814#issuecomment-1120289489
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also `python39Packages.apache-beam` failing on nixos x86_64 with:
-```
-__________ TestParquet.test_read_without_splitting_multiple_row_group __________
+> The upstream repo contains [tests](https://github.com/dhruvkb/pls/tree/main/tests). It's recommended to run them. At first glance it looks that [`pytestCheckHook`](https://github.com/dhruvkb/pls/blob/main/pyproject.toml#L27) could be used.
 
-self = <apache_beam.io.parquetio_test.TestParquet testMethod=test_read_without_splitting_multiple_row_group>
-
-    def test_read_without_splitting_multiple_row_group(self):
-      file_name = self._write_data(count=12000, row_group_size=1000)
-      # We expect 12000 elements, split into batches of 1000 elements. Create
-      # a list of pa.Table instances to model this expecation
-      expected_result = [
->         pa.Table.from_batches([batch]) for batch in self._records_as_arrow(
-              count=12000).to_batches(chunksize=1000)
-      ]
-
-apache_beam/io/parquetio_test.py:370: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
->   ???
-E   TypeError: to_batches() got an unexpected keyword argument 'chunksize'
-
-pyarrow/table.pxi:3759: TypeError
-```
+Thanks, will try to get this to work. First try didn't, it just said "0 tests found" or something like it.
+Perhaps testing can only be done when installing from Github, as opposed to the Pypi source I chose now.
