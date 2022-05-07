@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.karton-autoit-ripper: update stale substituteInPlace
-Date: Sat, 07 May 2022 18:41:18 +0000
-Message-ID: <171988.c1120262176@nixpkgs.nixlore.dev>
-In-Reply-To: <171988@nixpkgs.nixlore.dev>
-References: <171988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove stdenv adapter cruft
+Date: Sat, 07 May 2022 18:44:29 +0000
+Message-ID: <171982.c1120262645@nixpkgs.nixlore.dev>
+In-Reply-To: <171982@nixpkgs.nixlore.dev>
+References: <171982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171988#issuecomment-1120262176
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171982#issuecomment-1120262645
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171988` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.karton-autoit-ripper
-- python39Packages.karton-autoit-ripper
+I would post to Nixpkgs to make sure no one is using or. Or maybe @siraben can teach us how to do a deprecation cycle like `stdenv.lib` -> `lib` used?
