@@ -1,18 +1,19 @@
-From: "matu3ba" <matu3ba@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild offline
-Date: Thu, 07 Apr 2022 13:20:34 +0000
-Message-ID: <151548.c1091729348@nixpkgs.nixlore.dev>
-In-Reply-To: <151548@nixpkgs.nixlore.dev>
-References: <151548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] standardnotes: fix icon path
+Date: Sat, 07 May 2022 02:51:17 +0000
+Message-ID: <151366.r965281026@nixpkgs.nixlore.dev>
+In-Reply-To: <151366@nixpkgs.nixlore.dev>
+References: <151366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151548#issuecomment-1091729348
-X-GitHub-Login: matu3ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151366#pullrequestreview-965281026
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~The suggested workaround did not work for me with the latest nixos installer https://channels.nixos.org/nixos-21.11/latest-nixos-plasma5-x86_64-linux.iso (its an older laptop without uefi support)
-For me the driver was also not correctly setup with wpa_supplicant.~~
+Approved.
 
-was stupid beginners mistake: should have used `sudo nixos-install` instead of `sudo nixos-rebuild switch`, since the build iso was booted.
+This should be merged.
+
+Reviewed-by: lasandell <lasandell@users.noreply.github.com>
