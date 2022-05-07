@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bicon: unstable-2018-09-10 -> unstable-2020-06-04
-Date: Sat, 07 May 2022 07:50:49 +0000
-Message-ID: <171923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bicon: unstable-2018-09-10 -> unstable-2020-06-04
+Date: Sat, 07 May 2022 07:50:50 +0000
+Message-ID: <171923.patch.c82c56ba783d@nixpkgs.nixlore.dev>
+In-Reply-To: <171923@nixpkgs.nixlore.dev>
+References: <171923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171923/commits/c82c56ba783dd62de7c7dc823c0c43260f9e9401
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,31 +20,57 @@ Without the update build fails on -fno-common toolchains as:
       multiple definition of `bicon_options'; bicon_bin-bicon.o:/build/source/bicon/./bicon_read.h:4: first defined here
 
 While at it pulled in pending fix for clang compatibility.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171923
-base-commit: 8100bbdb414fe8c56ac08f96c1f7a76d6aafe3af
+ pkgs/applications/misc/bicon/default.nix | 31 ++++++++++++++++--------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/misc/bicon/default.nix b/pkgs/applications/misc/bicon/default.nix
+index 0b3ca09c6d04..dfb424ea9da5 100644
+--- a/pkgs/applications/misc/bicon/default.nix
++++ b/pkgs/applications/misc/bicon/default.nix
+@@ -1,24 +1,35 @@
+ { lib, stdenv
+-  , fetchFromGitHub
+-  , autoreconfHook
+-  , pkg-config
+-  , perl
+-  , fribidi
+-  , kbd
+-  , xkbutils
++, fetchFromGitHub
++, fetchpatch
++, autoreconfHook
++, pkg-config
++, perl
++, fribidi
++, kbd
++, xkbutils
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "bicon";
+-  version = "unstable-2018-09-10";
++  version = "unstable-2020-06-04";
+ 
+   src = fetchFromGitHub {
+     owner = "behdad";
+     repo = pname;
+-    rev = "38725c062a83ab19c4e4b4bc20eb9535561aa76c";
+-    sha256 = "0hdslrci8pq300f3rrjsvl5psfrxdwyxf9g2m5g789sr049dksnq";
++    rev = "64ae10c94b94a573735a2c2b1502334b86d3b1f7";
++    sha256 = "0ixsf65j4dbdl2aazjc2j0hiagbp6svvfwfmyivha0i1k5yx12v1";
+   };
+ 
++  patches = [
++    # Fix build on clang-13. Pull the change pending upstream
++    # inclusion: https://github.com/behdad/bicon/pull/29
++    (fetchpatch {
++      name = "clang.patch";
++      url = "https://github.com/behdad/bicon/commit/20f5a79571f222f96e07d7c0c5e76e2c9ff1c59a.patch";
++      sha256 = "0l1dm7w52k57nv3lvz5pkbwp021mlsk3csyalxi90np1lx5sqbd1";
++    })
++  ];
++
+   buildInputs = [ fribidi kbd xkbutils perl ];
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
