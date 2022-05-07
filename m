@@ -1,37 +1,29 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vtk_9: Fix build
-Date: Sat, 07 May 2022 15:11:35 +0000
-Message-ID: <171958.patch.0a58715b9946@nixpkgs.nixlore.dev>
-In-Reply-To: <171958@nixpkgs.nixlore.dev>
-References: <171958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] arrow-cpp: 7.0.0 -> 8.0.0
+Date: Sat, 07 May 2022 15:11:40 +0000
+Message-ID: <171874.c1120225684@nixpkgs.nixlore.dev>
+In-Reply-To: <171874@nixpkgs.nixlore.dev>
+References: <171874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171958/commits/0a58715b994656c36bbce91e5e7f47ed72e9dbe2
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171874#issuecomment-1120225684
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport patch from 9.1.0 – unfortunately updating breaks vtk_9_withQt5.
----
- pkgs/development/libraries/vtk/9.x.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+On nixos x86_64:
+```
+builder for '/nix/store/m7h17qkhwkv3xd99yxzh2hd474q2nhfa-python3.9-db-dtypes-1.0.0.drv' failed with exit code 1; last 10 log lines:
+  removing build/bdist.linux-x86_64/wheel
+  Finished executing setuptoolsBuildPhase
+  installing
+  Executing pipInstallPhase
+  /build/db-dtypes-1.0.0/dist /build/db-dtypes-1.0.0
+  Processing ./db_dtypes-1.0.0-py2.py3-none-any.whl
+  Requirement already satisfied: numpy<2.0dev,>=1.16.6 in /nix/store/sg2aipw35vvqhvmjdxqap2641vjzxmnm-python3.9-numpy-1.21.5/lib/python3.9/site-packages (from db-dtypes==1.0.0) (1.21.5)
+  ERROR: Could not find a version that satisfies the requirement pyarrow<8.0dev,>=3.0.0 (from db-dtypes) (from versions: none)
+  ERROR: No matching distribution found for pyarrow<8.0dev,>=3.0.0
+  
 
-diff --git a/pkgs/development/libraries/vtk/9.x.nix b/pkgs/development/libraries/vtk/9.x.nix
-index b95bcb2b8693..5e918e8122fd 100644
---- a/pkgs/development/libraries/vtk/9.x.nix
-+++ b/pkgs/development/libraries/vtk/9.x.nix
-@@ -2,4 +2,13 @@ import ./generic.nix {
-   majorVersion = "9.0";
-   minorVersion = "3";
-   sourceSha256 = "vD65Ylsrjb/stgUqKrCR/JFAXeQzOw7GjzMjgVFU7Yo=";
-+
-+  patchesToFetch = [
-+    # Add missing header includes.
-+    # https://gitlab.kitware.com/vtk/vtk/-/merge_requests/7611
-+    {
-+     url = "https://gitlab.kitware.com/vtk/vtk/-/commit/e066c3f4fbbfe7470c6207db0fc3f3952db633cb.patch";
-+     sha256 = "ggmDisS3qoMquOqrmIYlCIT7TLxP/DUtW29ktjaEnlM=";
-+    }
-+  ];
- }
+```
