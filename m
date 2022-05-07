@@ -1,25 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add wiredhikari
-Date: Sat, 07 May 2022 19:06:06 +0000
-Message-ID: <171911.rc867384641@nixpkgs.nixlore.dev>
-In-Reply-To: <171911.patch.611ad17a1baf@nixpkgs.nixlore.dev>
-References: <171911@nixpkgs.nixlore.dev> <171911.patch.611ad17a1baf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: add cuda support
+Date: Sat, 07 May 2022 19:09:14 +0000
+Message-ID: <171959.rc867384957@nixpkgs.nixlore.dev>
+In-Reply-To: <171959.rc867378536@nixpkgs.nixlore.dev>
+References: <171959@nixpkgs.nixlore.dev> <171959.rc867378536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171911#discussion_r867384641
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171959#discussion_r867384957
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -13543,6 +13543,12 @@
->      github = "wintrmvte";
->      githubId = 41823252;
->    };
-> +  wiredhikari = {
-> +    name = "Atharva Amritkar";
-> +    email = "atharvaamritkar@protonmail.com";
-> +    githib = "wiredhikari";
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -228,14 +237,35 @@ stdenv.mkDerivation rec {
+> [...]
+> +        # these transitively link in libcuda, so we can't run them if arrow
+> +        # is being built with cuda support
+> +        "arrow-flight-internals-test"
+> +        "arrow-flight-sql-test"
+> +        "arrow-flight-test"
+> +        "plasma-client-tests"
+> +        "plasma-external-store-tests"
+> +        "plasma-serialization-tests"
 
-Typo
+Awesome, I'll copy that over and adapt it.
