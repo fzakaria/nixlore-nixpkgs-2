@@ -1,31 +1,29 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] nixos/hadoop.hbase: fix indentation
-Date: Sat, 07 May 2022 12:38:23 +0000
-Message-ID: <171949.patch.0cd4c3e4c202@nixpkgs.nixlore.dev>
-In-Reply-To: <171949@nixpkgs.nixlore.dev>
-References: <171949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.pylint-django: 2.5.2 -> 2.5.3
+Date: Sat, 07 May 2022 12:42:34 +0000
+Message-ID: <171866.c1120203278@nixpkgs.nixlore.dev>
+In-Reply-To: <171866@nixpkgs.nixlore.dev>
+References: <171866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171949/commits/0cd4c3e4c20214a9ca92aac5dfae7c865c1fec3e
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171866#issuecomment-1120203278
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/hadoop/hbase.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 171866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/hadoop/hbase.nix b/nixos/tests/hadoop/hbase.nix
-index 8ce4567bff3b..d9d2dac0f658 100644
---- a/nixos/tests/hadoop/hbase.nix
-+++ b/nixos/tests/hadoop/hbase.nix
-@@ -14,7 +14,7 @@ with pkgs.lib;
-       openFirewall = true;
-     };
-     zookeeperQuorum = "zookeeper";
--    in {
-+  in {
-     zookeeper = { ... }: {
-       services.zookeeper.enable = true;
-       networking.firewall.allowedTCPPorts = [ 2181 ];
+  11 packages built:
+
+- prospector
+- python310Packages.django-tastypie
+- python310Packages.pylint-celery
+- python310Packages.pylint-django
+- python310Packages.pylint-flask
+- python310Packages.pylint-plugin-utils
+- python39Packages.django-tastypie
+- python39Packages.pylint-celery
+- python39Packages.pylint-django
+- python39Packages.pylint-flask
+- python39Packages.pylint-plugin-utils
