@@ -1,35 +1,21 @@
-From: "Atharva Amritkar" <atharvaamritkar@protonmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add wiredhikari
-Date: Sat, 07 May 2022 04:30:44 +0000
-Message-ID: <171911.patch.611ad17a1baf@nixpkgs.nixlore.dev>
-In-Reply-To: <171911@nixpkgs.nixlore.dev>
-References: <171911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.pdfminer: 20220319 -> 20220506
+Date: Sat, 07 May 2022 04:32:41 +0000
+Message-ID: <171883.c1120131924@nixpkgs.nixlore.dev>
+In-Reply-To: <171883@nixpkgs.nixlore.dev>
+References: <171883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171911/commits/611ad17a1baf393e4f6d51301ad47d9d215b8298
-X-GitHub-Login: wiredhikari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171883#issuecomment-1120131924
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> @GrahamcOfBor build ocrmypdf
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d245f5346483..da4246a2d03b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13543,6 +13543,12 @@
-     github = "wintrmvte";
-     githubId = 41823252;
-   };
-+  wiredhikari = {
-+    name = "Atharva Amritkar";
-+    email = "atharvaamritkar@protonmail.com";
-+    github = "wiredhikari";
-+    githubID = 81508805;
-+  };
-   wirew0rm = {
-     email = "alex@wirew0rm.de";
-     github = "wirew0rm";
+If you add it to the tests then it'll be automatically built
+
+https://github.com/NixOS/nixpkgs/pull/168921/files
+
+I also recommend adding pythonImportsCheck even if there are tests included
