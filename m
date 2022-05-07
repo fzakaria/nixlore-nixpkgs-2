@@ -1,40 +1,94 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove stdenv adapter cruft
-Date: Sat, 07 May 2022 18:02:28 +0000
-Message-ID: <171982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: deprecate unused adapters
+Date: Sat, 07 May 2022 18:02:29 +0000
+Message-ID: <171982.patch.2d019e0931aa@nixpkgs.nixlore.dev>
+In-Reply-To: <171982@nixpkgs.nixlore.dev>
+References: <171982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171982/commits/2d019e0931aadb3ef29a17f501e55362ec210559
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See commit msgs
-###### Description of changes
+stdenv: deprecate addCoverageInstrumentation adapter
 
-###### Things done
+this used to be used in nixos/tests but it hasn't been used in nixpkgs
+for years
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+stdenv: deprecate replaceMaintainersField adapter
 
+it was added in 2009 in 01e98e49b155d989d8c80066db6de910396cdcaa
+by nbp
+there are no uses of it in nixpkgs now
+
+stdenv: deprecate validateLicenses adapter
+
+it was added in 2009 in b29073af25cb0ff2d8d9a0aa1f958316904d3dc9
+
+unfreePredicate is now handled in ./pkgs/stdenv/generic/check-meta.nix
+so this is unnecessary
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171982
-base-commit: cd887840004b82b9980aa41f774ad420d070d177
+ pkgs/stdenv/adapters.nix | 35 ++++++-----------------------------
+ 1 file changed, 6 insertions(+), 29 deletions(-)
+
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 9884c219ff60..e11b6efb59c4 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -149,25 +149,15 @@ rec {
+   });
+ 
+ 
+-  /* Return a modified stdenv that builds packages with GCC's coverage
+-     instrumentation.  The coverage note files (*.gcno) are stored in
+-     $out/.build, along with the source code of the package, to enable
+-     programs like lcov to produce pretty-printed reports.
+-  */
++  # remove after 22.05 and before 22.11
+   addCoverageInstrumentation = stdenv:
++    builtins.trace "'addCoverageInstrumentation' adapter is deprecated and will be removed before 22.11"
+     overrideInStdenv stdenv [ pkgs.enableGCOVInstrumentation pkgs.keepBuildTree ];
+ 
+ 
+-  /* Replace the meta.maintainers field of a derivation.  This is useful
+-     when you want to fork to update some packages without disturbing other
+-     developers.
+-
+-     e.g.:  in all-packages.nix:
+-
+-     # remove all maintainers.
+-     defaultStdenv = replaceMaintainersField allStdenvs.stdenv pkgs [];
+-  */
++  # remove after 22.05 and before 22.11
+   replaceMaintainersField = stdenv: pkgs: maintainers:
++    builtins.trace "'replaceMaintainersField' adapter is deprecated and will be removed before 22.11"
+     stdenv.override (old: {
+       mkDerivationFromStdenv = overrideMkDerivationResult (pkg:
+         lib.recursiveUpdate pkg { meta.maintainers = maintainers; });
+@@ -193,22 +183,9 @@ rec {
+     });
+ 
+ 
+-  /* Abort if the license predicate is not verified for a derivation
+-     declared with mkDerivation.
+-
+-     One possible predicate to avoid all non-free packages can be achieved
+-     with the following function:
+-
+-     isFree = license: with builtins;
+-       if license == null then true
+-       else if isList license then lib.all isFree license
+-       else license != "non-free" && license != "unfree";
+-
+-     This adapter can be defined on the defaultStdenv definition.  You can
+-     use it by patching the all-packages.nix file or by using the override
+-     feature of ~/.config/nixpkgs/config.nix .
+-  */
++  # remove after 22.05 and before 22.11
+   validateLicenses = licensePred: stdenv:
++    builtins.trace "'validateLicenses' adapter is deprecated and will be removed before 22.11"
+     stdenv.override (old: {
+       mkDerivationFromStdenv = overrideMkDerivationResult (pkg:
+         let
