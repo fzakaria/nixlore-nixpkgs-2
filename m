@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imlib2: add explicit svg & heif support-disabling (fixing darwin build)
-Date: Sat, 07 May 2022 13:04:06 +0000
-Message-ID: <171947.c1120206302@nixpkgs.nixlore.dev>
-In-Reply-To: <171947@nixpkgs.nixlore.dev>
-References: <171947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: warn users that drmSupport=false argument does nothing
+Date: Sat, 07 May 2022 13:06:00 +0000
+Message-ID: <171929.c1120206575@nixpkgs.nixlore.dev>
+In-Reply-To: <171929@nixpkgs.nixlore.dev>
+References: <171929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171947#issuecomment-1120206302
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171929#issuecomment-1120206575
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah.. HEIF support also causing the problem.
+> > Of course.  But you still got `libclearkey.so` in the closure, didn't you?
+> 
+> On mobile currently, so can't check
+
+Please let us know when you get back to your desk and take a look.
+
+And although it is strictly tangential to this particular PR, you'll notice that `libclearkey.so` is present in the aarch64 closures as well, which is pretty baffling since EME is supposedly not supported on aarch64 linux.
