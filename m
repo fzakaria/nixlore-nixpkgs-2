@@ -1,42 +1,45 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] reduce wordiness
-Date: Sat, 07 May 2022 08:44:41 +0000
-Message-ID: <171929.patch.a1bbf3fbc81e@nixpkgs.nixlore.dev>
-In-Reply-To: <171929@nixpkgs.nixlore.dev>
-References: <171929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/redmine: Rework module
+Date: Sat, 07 May 2022 08:51:44 +0000
+Message-ID: <171930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171929/commits/a1bbf3fbc81e856bde5bf34c29fccafb38986786
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171930
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/firefox/common.nix             | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index da6679814cac..b8b3bd45a9b9 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -131,16 +131,12 @@ assert stdenv.cc.libc or null != null;
- assert pipewireSupport -> !waylandSupport || !webrtcSupport -> throw "${pname}: pipewireSupport requires both wayland and webrtc support.";
- 
- assert !drmSupport -> throw ''
--It appears that you have selected the drmSupport=false option, which
--used to pass the --disable-eme flag to Firefox.  Firefox removed the
--ability to disable DRM (EME) support at compile time in this commit:
-+Mozilla silently changed this compile time option to a no-op in 2016
-+with this commit:
- 
-   https://hg.mozilla.org/releases/mozilla-aurora/rev/afc827378c1075c2d849f07f64a4021235a51586
- 
--Ever since that commit, Firefox's configuration machinery has silently
--ignored this compile-time flag on x86_64, and produces a compile
--failure on aarch64.  In order to reliably block DRM you must now use
--"Enterprise Policies":
-+Your best bet at this point is to use "Enterprise Policies":
- 
-   https://github.com/mozilla/policy-templates/blob/master/README.md#encryptedmediaextensions
- '';
+* [nixos/redmine: Drop darcs integration](https://github.com/NixOS/nixpkgs/pull/171930/commits/3be58b2afc2369c777f987359c0843e219e78590)
+* [nixos/redmine: Make optional components configurable](https://github.com/NixOS/nixpkgs/pull/171930/commits/92b1cf8b4ccc16e42b04d518f9d23de42cc97c07)
+* [nixos/redmine: Add PDF export support for gant](https://github.com/NixOS/nixpkgs/pull/171930/commits/4d23eae938b33fd9cf5ad046d18fb0266b3ca8de)
+* [nixos/redmine: Configure imagemagick_convert_command](https://github.com/NixOS/nixpkgs/pull/171930/commits/66ef66fc6215fa22f1f216d00ae258db93fe9441)
+* [nixos/redmine: Fix PNG generation of Gant diagrams](https://github.com/NixOS/nixpkgs/pull/171930/commits/562bc5c2a9c4479b11e454d2ac75fccd13e043b9)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171930
+base-commit: 82c1de01159a68b5d0655097bd62a98b9375edf2
