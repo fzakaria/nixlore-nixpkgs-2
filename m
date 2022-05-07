@@ -1,76 +1,118 @@
 From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] nixos/hbase: update release notes
-Date: Sat, 07 May 2022 12:38:19 +0000
-Message-ID: <171949.patch.80c24a85e0e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] hadoop: combine per-platforms into one attrset
+Date: Sat, 07 May 2022 12:38:20 +0000
+Message-ID: <171949.patch.52eaeb0aca04@nixpkgs.nixlore.dev>
 In-Reply-To: <171949@nixpkgs.nixlore.dev>
 References: <171949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171949/commits/80c24a85e0e5a179ad0e310bf374641b405a4962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171949/commits/52eaeb0aca042c4e80554a5a268f87aef71541f1
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../from_md/release-notes/rl-2211.section.xml    | 16 ++++++++++++++++
- .../doc/manual/release-notes/rl-2211.section.md  |  5 +++++
- 2 files changed, 21 insertions(+)
+ .../networking/cluster/hadoop/default.nix     | 49 ++++++++++---------
+ 1 file changed, 27 insertions(+), 22 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 2e3dfea8cb6e..e76555e2d850 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -126,6 +126,14 @@
-           <link linkend="opt-services.dragonflydb.enable">services.dragonflydb</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://hbase.apache.org/">HBase
-+          cluster</link>, a distributed, scalable, big data store.
-+          Available as
-+          <link xlink:href="options.html#opt-services.hadoop.hbase.enable">services.hadoop.hbase</link>.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <link xlink:href="https://github.com/leetronics/infnoise">infnoise</link>,
-@@ -252,6 +260,14 @@
-           with Google Chrome and the Google Cast extension.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <literal>services.hbase</literal> has been renamed to
-+          <literal>services.hbase-standalone</literal>. For production
-+          HBase clusters, use <literal>services.hadoop.hbase</literal>
-+          instead.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           PHP 7.4 is no longer supported due to upstream not supporting
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index 6bc7d1917cae..49ad357c32cf 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -56,6 +56,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
+index 11974b6db1a6..1d9b10bfc39b 100644
+--- a/pkgs/applications/networking/cluster/hadoop/default.nix
++++ b/pkgs/applications/networking/cluster/hadoop/default.nix
+@@ -26,13 +26,13 @@ with lib;
+ assert elem stdenv.system [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
  
- - [dragonflydb](https://dragonflydb.io/), a modern replacement for Redis and Memcached. Available as [services.dragonflydb](#opt-services.dragonflydb.enable).
+ let
+-  common = { pname, versions, untarDir ? "${pname}-${version}", hash, jdk, openssl ? null, nativeLibs ? [ ], libPatches ? "", tests }:
++  common = { pname, platformAttrs, untarDir ? "${pname}-${version}", jdk, openssl ? null, nativeLibs ? [ ], libPatches ? "", tests }:
+     stdenv.mkDerivation rec {
+       inherit pname jdk libPatches untarDir openssl;
+-      version = versions.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
++      version = platformAttrs.${stdenv.system}.version or (throw "Unsupported system: ${stdenv.system}");
+       src = fetchurl {
+         url = "mirror://apache/hadoop/common/hadoop-${version}/hadoop-${version}" + optionalString stdenv.isAarch64 "-aarch64" + ".tar.gz";
+-        hash = hash.${stdenv.system};
++        inherit (platformAttrs.${stdenv.system}) hash;
+       };
+       doCheck = true;
  
-+- [HBase cluster](https://hbase.apache.org/), a distributed, scalable, big data store. Available as [services.hadoop.hbase](options.html#opt-services.hadoop.hbase.enable).
-+
- - [infnoise](https://github.com/leetronics/infnoise), a hardware True Random Number Generator dongle.
-   Available as [services.infnoise](options.html#opt-services.infnoise.enable).
+@@ -63,7 +63,7 @@ let
  
-@@ -98,6 +100,9 @@ In addition to numerous new and upgraded packages, this release has the followin
-   as it requires `qt4`, which reached its end-of-life 2015 and will no longer be supported by nixpkgs.
-   [According to Barco](https://www.barco.com/de/support/knowledge-base/4380-can-i-use-linux-os-with-clickshare-base-units) many of their base unit models can be used with Google Chrome and the Google Cast extension.
+       passthru = { inherit tests; };
  
-+- `services.hbase` has been renamed to `services.hbase-standalone`.
-+  For production HBase clusters, use `services.hadoop.hbase` instead.
-+
- - PHP 7.4 is no longer supported due to upstream not supporting this
-   version for the entire lifecycle of the 22.11 release.
- 
+-      meta = {
++      meta = recursiveUpdate {
+         homepage = "https://hadoop.apache.org/";
+         description = "Framework for distributed processing of large data sets across clusters of computers";
+         license = licenses.asl20;
+@@ -81,8 +81,8 @@ let
+           computers, each of which may be prone to failures.
+         '';
+         maintainers = with maintainers; [ illustris ];
+-        platforms = attrNames hash;
+-      };
++        platforms = attrNames platformAttrs;
++      } (attrByPath [ stdenv.system "meta" ] {} platformAttrs);
+     };
+ in
+ {
+@@ -90,19 +90,20 @@ in
+   # https://cwiki.apache.org/confluence/display/HADOOP/Hadoop+Java+Versions
+   hadoop_3_3 = common rec {
+     pname = "hadoop";
+-    versions = rec {
+-      x86_64-linux = "3.3.3";
+-      x86_64-darwin = x86_64-linux;
+-      aarch64-linux = "3.3.1";
+-      aarch64-darwin = aarch64-linux;
+-    };
+-    untarDir = "${pname}-${version}";
+-    hash = rec {
+-      x86_64-linux = "sha256-+nHGG7qkJxKa7wn+wCizTdVCxlrZD9zOxefvk9g7h2Q=";
+-      x86_64-darwin = x86_64-linux;
+-      aarch64-linux = "sha256-v1Om2pk0wsgKBghRD2wgTSHJoKd3jkm1wPKAeDcKlgI=";
+-      aarch64-darwin = aarch64-linux;
++    platformAttrs = rec {
++        x86_64-linux = {
++          version = "3.3.3";
++          hash = "sha256-+nHGG7qkJxKa7wn+wCizTdVCxlrZD9zOxefvk9g7h2Q=";
++        };
++        x86_64-darwin = x86_64-linux;
++        aarch64-linux = {
++          version = "3.3.1";
++          hash = "sha256-v1Om2pk0wsgKBghRD2wgTSHJoKd3jkm1wPKAeDcKlgI=";
++          meta.knownVulnerabilities = [ "CVE-2021-37404" "CVE-2021-33036" ];
++        };
++        aarch64-darwin = aarch64-linux;
+     };
++    untarDir = "${pname}-${platformAttrs.${stdenv.system}.version}";
+     jdk = jdk11_headless;
+     inherit openssl;
+     # TODO: Package and add Intel Storage Acceleration Library
+@@ -123,8 +124,10 @@ in
+   };
+   hadoop_3_2 = common rec {
+     pname = "hadoop";
+-    versions.x86_64-linux = "3.2.3";
+-    hash.x86_64-linux = "sha256-Q2/a1LcKutpJoGySB0qlCcYE2bvC/HoG/dp9nBikuNU=";
++    platformAttrs.x86_64-linux = {
++      version = "3.2.3";
++      hash = "sha256-Q2/a1LcKutpJoGySB0qlCcYE2bvC/HoG/dp9nBikuNU=";
++    };
+     jdk = jdk8_headless;
+     # not using native libs because of broken openssl_1_0_2 dependency
+     # can be manually overriden
+@@ -132,8 +135,10 @@ in
+   };
+   hadoop2 = common rec {
+     pname = "hadoop";
+-    versions.x86_64-linux = "2.10.2";
+-    hash.x86_64-linux = "sha256-xhA4zxqIRGNhIeBnJO9dLKf/gx/Bq+uIyyZwsIafEyo=";
++    platformAttrs.x86_64-linux = {
++      version = "2.10.2";
++      hash = "sha256-xhA4zxqIRGNhIeBnJO9dLKf/gx/Bq+uIyyZwsIafEyo=";
++    };
+     jdk = jdk8_headless;
+     tests = nixosTests.hadoop2;
+   };
