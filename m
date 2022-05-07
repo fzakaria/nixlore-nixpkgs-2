@@ -1,70 +1,40 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayback-machine-archiver: init at 1.9.1
-Date: Sat, 07 May 2022 18:02:09 +0000
-Message-ID: <171981.patch.9ec90a2d9321@nixpkgs.nixlore.dev>
-In-Reply-To: <171981@nixpkgs.nixlore.dev>
-References: <171981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove stdenv adapter cruft
+Date: Sat, 07 May 2022 18:02:28 +0000
+Message-ID: <171982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171981/commits/9ec90a2d93217f097a7af3dd8f684903521c0a64
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171982
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/wayback-machine-archiver/default.nix | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/tools/misc/wayback-machine-archiver/default.nix
+See commit msgs
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/wayback-machine-archiver/default.nix b/pkgs/tools/misc/wayback-machine-archiver/default.nix
-new file mode 100644
-index 000000000000..986ca165ed24
---- /dev/null
-+++ b/pkgs/tools/misc/wayback-machine-archiver/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, python3, fetchFromGitHub }:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "wayback-machine-archiver";
-+  version = "1.9.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "agude";
-+    repo = "wayback-machine-archiver";
-+    rev = "v${version}";
-+    sha256 = "0dnnqx507gpj8wsx6f2ivfmha969ydayiqsvxh23p9qcixw9257x";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [ pypandoc ];
-+  propagatedBuildInputs = with python3.pkgs; [ requests ];
-+  checkInputs = with python3.pkgs; [ pytestCheckHook requests-mock ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace \"pytest-runner\", ""
-+  '';
-+
-+  pythonImportsCheck = [ "wayback_machine_archiver" ];
-+
-+  meta = with lib; {
-+    description = "A Python script to submit web pages to the Wayback Machine for archiving";
-+    homepage = "https://github.com/agude/wayback-machine-archiver";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dandellion ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a9a3541ec55d..4cf9fdaf5810 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33534,6 +33534,8 @@ with pkgs;
- 
-   why3 = callPackage ../applications/science/logic/why3 { };
- 
-+  wayback-machine-archiver = callPackage ../tools/misc/wayback-machine-archiver { };
-+
-   workcraft = callPackage ../applications/science/logic/workcraft {};
- 
-   yices = callPackage ../applications/science/logic/yices {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/171982
+base-commit: cd887840004b82b9980aa41f774ad420d070d177
