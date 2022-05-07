@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] envoy: 1.17.3 -> 1.17.4
-Date: Mon, 02 May 2022 14:58:03 +0000
-Message-ID: <157169.c1115000146@nixpkgs.nixlore.dev>
-In-Reply-To: <157169@nixpkgs.nixlore.dev>
-References: <157169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv/make-derivation: check that all inputs are of an appropriate type
+Date: Sat, 07 May 2022 08:42:42 +0000
+Message-ID: <157106.c1120167212@nixpkgs.nixlore.dev>
+In-Reply-To: <157106@nixpkgs.nixlore.dev>
+References: <157106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157169#issuecomment-1115000146
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157106#issuecomment-1120167212
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lukegb would you be able to offer any insight here? Quite a few CVEs open on stable envoy, would be really good to be able to bump this.
+Turns out it can be a string as well: https://github.com/NixOS/nixpkgs/blob/15dab8cb52f2d98adc4ad2e4958d3abc1fe0849e/pkgs/development/tools/xcbuild/wrapper.nix#L89
