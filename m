@@ -1,19 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: 0.186 -> 0.187
-Date: Sat, 07 May 2022 20:06:33 +0000
-Message-ID: <170810.r965360418@nixpkgs.nixlore.dev>
-In-Reply-To: <170810@nixpkgs.nixlore.dev>
-References: <170810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wine{Unstable,Staging}: 7.4 -> 7.8; winetricks: 20210825 -> 20220411
+Date: Sat, 07 May 2022 20:43:07 +0000
+Message-ID: <170943.c1120286626@nixpkgs.nixlore.dev>
+In-Reply-To: <170943@nixpkgs.nixlore.dev>
+References: <170943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170810#pullrequestreview-965360418
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170943#issuecomment-1120286626
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, didn't encounter any failures in direct dependers
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+I can remove the draft status if people want, but I probably won't run the full nixpkgs-review on it since that will now trigger so many serialized builds...
