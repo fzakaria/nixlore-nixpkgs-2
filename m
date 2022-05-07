@@ -1,25 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: fix unbound variables
-Date: Sat, 07 May 2022 16:33:52 +0000
-Message-ID: <171820.rc867370502@nixpkgs.nixlore.dev>
-In-Reply-To: <171820.rc867323727@nixpkgs.nixlore.dev>
-References: <171820@nixpkgs.nixlore.dev> <171820.rc867323727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetalk: pull pending fix for -fno-common toolchains
+Date: Sat, 07 May 2022 16:35:07 +0000
+Message-ID: <171945.rc867370692@nixpkgs.nixlore.dev>
+In-Reply-To: <171945.patch.2f653769f8d7@nixpkgs.nixlore.dev>
+References: <171945@nixpkgs.nixlore.dev> <171945.patch.2f653769f8d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171820#discussion_r867370502
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171945#discussion_r867370692
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-> @@ -409,9 +409,7 @@ stdenv.mkDerivation rec {
->      LD_LIBRARY_PATH=$libPath $TBB_IN_STORE/TorBrowser/Tor/tor --version >/dev/null
+> diff --git a/pkgs/applications/networking/instant-messengers/freetalk/default.nix b/pkgs/applications/networking/instant-messengers/freetalk/default.nix
+> @@ -13,6 +13,16 @@ stdenv.mkDerivation rec {
+> [...]
+>    };
 >  
->      echo "Checking tor-browser wrapper ..."
-> -    DISPLAY="" MOZ_ENABLE_WAYLAND="" WAYLAND_DISPLAY="" XAUTHORITY="" \
-> -      XCURSOR_PATH="" XDG_RUNTIME_DIR="" XDG_SESSION_TYPE="" \
-> -      DBUS_SESSION_BUS_ADDRESS="" TBB_HOME=$(mktemp -d) \
-> +      TBB_HOME=$(mktemp -d) \
+> +  patches = [
+> +    # Pull pending patch for -fno-common tuulchain support:
+> +    #   https://github.com/GNUFreetalk/freetalk/pull/39
+> +    (fetchpatch {
+> +      name = "fno-common.patch";
+> +      url = "https://github.com/GNUFreetalk/freetalk/commit/bf8c326da21bb3c6bdc015c97ca26cea0e433065.patch";
 
-this package only supports x86_64-linux and i686-linux
+Looks like upstream did a squash-and-merge, so maybe it would be better to use the mainline commit https://github.com/GNUFreetalk/freetalk/commit/f04d6bc8422be44cdf51b29c9a4310f20a18775a? LGTM otherwise
