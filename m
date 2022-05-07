@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yte: 1.2.2 -> 1.2.3
-Date: Sat, 07 May 2022 09:57:48 +0000
-Message-ID: <171912.merged.1651917468@nixpkgs.nixlore.dev>
-In-Reply-To: <171912@nixpkgs.nixlore.dev>
-References: <171912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: warn users that drmSupport=false argument does nothing
+Date: Sat, 07 May 2022 09:57:56 +0000
+Message-ID: <171929.c1120178903@nixpkgs.nixlore.dev>
+In-Reply-To: <171929@nixpkgs.nixlore.dev>
+References: <171929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171912
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171929#issuecomment-1120178903
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a5bd469cf9af176f9169d37ea00b02ab6749abb.
+I think the problem is that EME is just not supported on aarch64 on Linux, and that's why setting the option at all fails for you.
+
+https://github.com/mozilla/gecko-dev/blob/master/toolkit/moz.configure#L767-L778
+
+https://github.com/mozilla/gecko-dev/blob/master/toolkit/moz.configure#L795
