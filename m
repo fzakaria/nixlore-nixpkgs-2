@@ -1,27 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefox: warn users that drmSupport=false argument does nothing
-Date: Sat, 07 May 2022 08:44:39 +0000
-Message-ID: <171929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox: warn users that drmSupport=false argument does nothing
+Date: Sat, 07 May 2022 08:44:40 +0000
+Message-ID: <171929.patch.5ac9d95fa7a0@nixpkgs.nixlore.dev>
+In-Reply-To: <171929@nixpkgs.nixlore.dev>
+References: <171929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171929/commits/5ac9d95fa7a012a0b42594860061f929c7959bea
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The nixpkgs drmSupport?true option to the firefox package causes
+compilation with --disable-eme.  This flag has been silently ignored
+by Firefox since September of 2016.  I only noticed because some
+recent change caused --disable-eme on aarch64 to cause a build failure
+(shown below).
 
-When nixpkgs `drmSupport?true` option is set to `false`, it causes firefox to compile with `--disable-eme`.  This flag has been silently ignored by Firefox [since September of 2016](https://bugzilla.mozilla.org/show_bug.cgi?id=1300654).
+We should not mislead users into thinking that it is possible to turn
+off EME at compile time.
 
-We should not mislead users into thinking that it is still possible to turn off EME at compile time.
+This commit asserts `drmSupport` and prints an explanation of the
+situation if that assertion fails.  I recommend we leave this
+assertion for one release cycle to warn anybody who might have been
+using it, and then drop the option in the following release.
 
-[![The goggles, they do nothing](https://i.kym-cdn.com/photos/images/original/000/021/347/1248075250110.jpg)](https://www.youtube.com/watch?v=fGR1cYVRqrY)
-
-Since firefox no longer provides any way for nixpkgs to implement `drmSupport==false`, this commit asserts `drmSupport==true` and prints an explanation of the situation if that assertion fails.  I recommend we leave this assertion for one release cycle to warn anybody who might have been using it, and then drop the option in the following release.
-
-I only noticed because some recent change caused `--disable-eme` on aarch64 to cause a build failure (shown below).
-```
  0:11.70(B Traceback (most recent call last):(B
  0:11.70(B   File "/build/firefox-91.8.0/configure.py", line 226, in <module>(B
  0:11.71(B     sys.exit(main(sys.argv))(B
@@ -62,31 +66,92 @@ Exception: Process executed with non-0 exit code 1: ['/nix/store/s6lwpx258l9ypq8
   File "/build/firefox-91.8.0/python/mach/mach/mixin/process.py", line 176, in run_process
     raise Exception(
 note: keeping build directory '/tmp/nix-build-firefox-esr-unwrapped-91.8.0esr.drv-1'
-```
-Shame on Mozilla for silently ignoring this flag instead of, at minimum, warning users that they have decided to stop responding to it.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [X] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171929
-base-commit: 0f949eb7f11e0f7fbe5bb863a900104227969bf7
+ .../from_md/release-notes/rl-2205.section.xml | 11 +++++++++
+ .../manual/release-notes/rl-2205.section.md   |  2 ++
+ .../networking/browsers/firefox/common.nix    | 23 +++++++++++++------
+ 3 files changed, 29 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index ab0edcebc679..c6cd77b2b802 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -1237,6 +1237,17 @@
+           unmaintained
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>firefox</literal> no longer allows the
++          <literal>drmSupport</literal> argument to be set to
++          <literal>false</literal>; this had previously passed the
++          <literal>--disable-eme</literal> configuration flag, which
++          Firefox
++          <link xlink:href="https://hg.mozilla.org/releases/mozilla-aurora/rev/afc827378c1075c2d849f07f64a4021235a51586">began
++          silently ignoring</link> in September of 2016.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>pkgs._7zz</literal> is now correctly licensed as
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index af65ae461312..bb5a08c9852d 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -511,6 +511,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - `pkgs.docbookrx` was removed since it's unmaintained
+ 
++- `firefox` no longer allows the `drmSupport` argument to be set to `false`; this had previously passed the `--disable-eme` configuration flag, which Firefox [began silently ignoring](https://hg.mozilla.org/releases/mozilla-aurora/rev/afc827378c1075c2d849f07f64a4021235a51586) in September of 2016.
++
+ - `pkgs._7zz` is now correctly licensed as LGPL3+ and BSD3 with optional unfree unRAR licensed code
+ 
+ - The `vim.customize` function produced by `vimUtils.makeCustomizable` now has a slightly different interface:
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index e1506239f457..da6679814cac 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -100,12 +100,7 @@
+ 
+ # digital rights managemewnt
+ 
+-# This flag controls whether Firefox will show the nagbar, that allows
+-# users at runtime the choice to enable Widevine CDM support when a site
+-# requests it.
+-# Controlling the nagbar and widevine CDM at runtime is possible by setting
+-# `browser.eme.ui.enabled` and `media.gmp-widevinecdm.enabled` accordingly
+-, drmSupport ? true
++, drmSupport ? true   # see assert below
+ 
+ ## other
+ 
+@@ -135,6 +130,21 @@
+ assert stdenv.cc.libc or null != null;
+ assert pipewireSupport -> !waylandSupport || !webrtcSupport -> throw "${pname}: pipewireSupport requires both wayland and webrtc support.";
+ 
++assert !drmSupport -> throw ''
++It appears that you have selected the drmSupport=false option, which
++used to pass the --disable-eme flag to Firefox.  Firefox removed the
++ability to disable DRM (EME) support at compile time in this commit:
++
++  https://hg.mozilla.org/releases/mozilla-aurora/rev/afc827378c1075c2d849f07f64a4021235a51586
++
++Ever since that commit, Firefox's configuration machinery has silently
++ignored this compile-time flag on x86_64, and produces a compile
++failure on aarch64.  In order to reliably block DRM you must now use
++"Enterprise Policies":
++
++  https://github.com/mozilla/policy-templates/blob/master/README.md#encryptedmediaextensions
++'';
++
+ let
+   flag = tf: x: [(if tf then "--enable-${x}" else "--disable-${x}")];
+ 
+@@ -310,7 +320,6 @@ buildStdenv.mkDerivation ({
+   ++ flag gssSupport "negotiateauth"
+   ++ flag webrtcSupport "webrtc"
+   ++ flag crashreporterSupport "crashreporter"
+-  ++ lib.optional (!drmSupport) "--disable-eme"
+ 
+   ++ (if debugBuild then [ "--enable-debug" "--enable-profiling" ]
+                     else [ "--disable-debug" "--enable-optimize" ])
