@@ -1,17 +1,23 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "MikhailKandel" <MikhailKandel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.95.0 -> 0.96.0
-Date: Sat, 07 May 2022 02:35:03 +0000
-Message-ID: <171897.r965279565@nixpkgs.nixlore.dev>
-In-Reply-To: <171897@nixpkgs.nixlore.dev>
-References: <171897@nixpkgs.nixlore.dev>
+Subject: Package Request : version bump clang-tools from 13 to 14
+Date: Sat, 07 May 2022 02:45:07 +0000
+Message-ID: <171901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171897#pullrequestreview-965279565
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171901
+X-GitHub-Login: MikhailKandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+clang14 is now available in the channel
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=clang_14
+
+would be good to see clang-tools updated to match (to version 14)
+
+https://search.nixos.org/packages?channel=unstable&show=clang-tools&from=0&size=50&sort=relevance&type=packages&query=clang-tools
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/171901
