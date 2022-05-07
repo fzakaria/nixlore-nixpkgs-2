@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.snapcast: 2.1.3 -> 2.2.0
-Date: Sat, 07 May 2022 09:51:32 +0000
-Message-ID: <171924.r965315500@nixpkgs.nixlore.dev>
-In-Reply-To: <171924@nixpkgs.nixlore.dev>
-References: <171924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upterm: 0.7.3 -> 0.8.2
+Date: Sat, 07 May 2022 09:52:24 +0000
+Message-ID: <171807.rc867332526@nixpkgs.nixlore.dev>
+In-Reply-To: <171807.patch.be99d5c1d5fe@nixpkgs.nixlore.dev>
+References: <171807@nixpkgs.nixlore.dev> <171807.patch.be99d5c1d5fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171924#pullrequestreview-965315500
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171807#discussion_r867332526
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/upterm/default.nix b/pkgs/tools/misc/upterm/default.nix
+> @@ -1,18 +1,18 @@
+> [...]
+> +  version = "0.8.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "owenthereal";
+>      repo = "upterm";
+>      rev = "v${version}";
+> -    hash = "sha256-eEzFqKYhsG5e1DVLWJq08NM9xyfn1yPNV0NIgOErj4E=";
+> +    sha256 = "1yxj5c1gq6ph986zh1bgkmdwc56bdlxs7c9wifzfy7py7sr0bi95";
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Let's not rollback from `hash` to `sha256` please.
