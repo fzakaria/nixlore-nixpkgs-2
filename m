@@ -1,15 +1,15 @@
-From: "Hexadecimaaal" <Hexadecimaaal@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfram-engine: infinite loop on `WolframKernel`; `wolframscript` available in package but not installed
-Date: Sat, 07 May 2022 04:59:46 +0000
-Message-ID: <171662.c1120134742@nixpkgs.nixlore.dev>
-In-Reply-To: <171662@nixpkgs.nixlore.dev>
-References: <171662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: Fix missing icons
+Date: Sat, 07 May 2022 05:04:50 +0000
+Message-ID: <171730.c1120135473@nixpkgs.nixlore.dev>
+In-Reply-To: <171730@nixpkgs.nixlore.dev>
+References: <171730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171662#issuecomment-1120134742
-X-GitHub-Login: Hexadecimaaal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171730#issuecomment-1120135473
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I would like myself not to repeat the same coding here, but my bash-fu isn't nearly as good. To me this seems like something a function definition would solve, but i feel like functions are used less here in build scripts, probably because they're just objectively harder to understand (thus harder to maintain). If there's some best practice, or just smarter way to write this, please definitely let me know.
+Both this PR and 9c2d1d98c18fa9fdbcc6976052718bbcee123e02 seem to work, also not sure about https://github.com/NixOS/nixpkgs/issues/171692#issuecomment-1119025158 though.
