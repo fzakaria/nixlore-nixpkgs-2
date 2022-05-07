@@ -1,17 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rofi-rbw : init at 0.5.0
-Date: Sat, 07 May 2022 05:59:58 +0000
-Message-ID: <171160.r965295216@nixpkgs.nixlore.dev>
-In-Reply-To: <171160@nixpkgs.nixlore.dev>
-References: <171160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmime3: 3.2.7 -> 3.2.11
+Date: Sat, 07 May 2022 06:52:34 +0000
+Message-ID: <171203.merged.1651906354@nixpkgs.nixlore.dev>
+In-Reply-To: <171203@nixpkgs.nixlore.dev>
+References: <171203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171160#pullrequestreview-965295216
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171203
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gador <gador@users.noreply.github.com>
+Merged into staging-next as a87d53466853c797828ec71c2e7756f7f74e66d4.
