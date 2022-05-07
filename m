@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.phonenumbers: 8.12.47 -> 8.12.48
-Date: Sat, 07 May 2022 18:34:18 +0000
-Message-ID: <171960.merged.1651948458@nixpkgs.nixlore.dev>
-In-Reply-To: <171960@nixpkgs.nixlore.dev>
-References: <171960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: add cuda support
+Date: Sat, 07 May 2022 18:34:31 +0000
+Message-ID: <171959.rc867381426@nixpkgs.nixlore.dev>
+In-Reply-To: <171959.rc867377237@nixpkgs.nixlore.dev>
+References: <171959@nixpkgs.nixlore.dev> <171959.rc867377237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171960
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171959#discussion_r867381426
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fee392fc23883076fe0d83294526ac3906eacb6a.
+> diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+> @@ -75,6 +77,10 @@ buildPythonPackage rec {
+>      # enabled in nixpkgs.
+>      # Upstream Issue: https://issues.apache.org/jira/browse/ARROW-11393
+>      "--deselect=pyarrow/tests/test_memory.py::test_env_var"
+> +    "--deselect=pyarrow/tests/test_fs.py::test_resolve_s3_region"
+> +    "--deselect=pyarrow/tests/test_fs.py::test_s3_real_aws"
+> +    "--deselect=pyarrow/tests/test_fs.py::test_s3_real_aws_region_selection"
+> +    "--deselect=pyarrow/tests/test_fs.py::test_s3_options"
+
+Could you add a comment to that effect then?
