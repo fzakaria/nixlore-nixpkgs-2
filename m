@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: disable gnome ssh agent when gpg-agent is used for SSH
-Date: Wed, 27 Apr 2022 20:24:35 +0000
-Message-ID: <101616.c1111446767@nixpkgs.nixlore.dev>
-In-Reply-To: <101616@nixpkgs.nixlore.dev>
-References: <101616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whalebird: init at 4.3.1
+Date: Sat, 07 May 2022 14:00:12 +0000
+Message-ID: <101689.c1120214945@nixpkgs.nixlore.dev>
+In-Reply-To: <101689@nixpkgs.nixlore.dev>
+References: <101689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101616#issuecomment-1111446767
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101689#issuecomment-1120214945
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Someone else added this package. Closing.
