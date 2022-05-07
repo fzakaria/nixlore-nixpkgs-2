@@ -1,15 +1,19 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty leaks packages into system environment
-Date: Sat, 07 May 2022 17:49:00 +0000
-Message-ID: <171972.c1120250877@nixpkgs.nixlore.dev>
-In-Reply-To: <171972@nixpkgs.nixlore.dev>
-References: <171972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snakemake: 7.6.1 -> 7.6.2
+Date: Sat, 07 May 2022 17:54:42 +0000
+Message-ID: <171966.r965351581@nixpkgs.nixlore.dev>
+In-Reply-To: <171966@nixpkgs.nixlore.dev>
+References: <171966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171972#issuecomment-1120250877
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171966#pullrequestreview-965351581
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You know... I think I may know the problem for Kitty specifically. Since I'm accessing the internal inside kitty, it may inherit its own path. Still seems like weird behavior, though.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
