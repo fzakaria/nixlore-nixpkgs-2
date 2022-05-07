@@ -1,15 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mongodb: 4.0, 4.2, 4.4 and 5.0 broken at master
-Date: Sat, 07 May 2022 21:10:39 +0000
-Message-ID: <171928.c1120291123@nixpkgs.nixlore.dev>
-In-Reply-To: <171928@nixpkgs.nixlore.dev>
-References: <171928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.treq: adopt, enable tests, cleanup dependencies
+Date: Sat, 07 May 2022 21:10:54 +0000
+Message-ID: <171880.c1120291166@nixpkgs.nixlore.dev>
+In-Reply-To: <171880@nixpkgs.nixlore.dev>
+References: <171880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171928#issuecomment-1120291123
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171880#issuecomment-1120291166
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying the patch...
+@ofborg build python39Packages.treq
+
+See if we can get it passing darwin aarch64
