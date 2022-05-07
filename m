@@ -1,39 +1,71 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spglib: 1.16.3 -> 1.16.5
-Date: Sat, 07 May 2022 18:31:57 +0000
-Message-ID: <171987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spglib: 1.16.3 -> 1.16.5
+Date: Sat, 07 May 2022 18:31:58 +0000
+Message-ID: <171987.patch.fbf81f9e4717@nixpkgs.nixlore.dev>
+In-Reply-To: <171987@nixpkgs.nixlore.dev>
+References: <171987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171987/commits/fbf81f9e47172905445f3cef909b43abb3ebcbf3
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/171987
-base-commit: 8d8a7c05492cbf29a83ec58c319c900054bf1dd1
+ pkgs/development/libraries/spglib/default.nix | 13 ++++++++-----
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 2 files changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/spglib/default.nix b/pkgs/development/libraries/spglib/default.nix
+index 6d973f36c02b..e1472b594a40 100644
+--- a/pkgs/development/libraries/spglib/default.nix
++++ b/pkgs/development/libraries/spglib/default.nix
+@@ -1,24 +1,27 @@
+-{ stdenv, lib, fetchFromGitHub, cmake } :
++{ stdenv, lib, fetchFromGitHub, cmake, openmp }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "spglib";
+-  version = "1.16.3";
++  version = "1.16.5"; # N.B: if you change this, please update: pythonPackages.spglib
+ 
+   src = fetchFromGitHub {
+-    owner = "atztogo";
++    owner = "spglib";
+     repo = "spglib";
+     rev = "v${version}";
+-    sha256 = "sha256-sM6+RBAVc2aJYlWatdD4nYZkFnaTFVjBzd/VDSSA+kk=";
++    sha256 = "sha256-BbqyL7WJ/jpOls1MmY7VNCN+OlF6u4uz/pZjMAqk87w=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  buildInputs = lib.optionals stdenv.isDarwin [ openmp ];
++
+   checkTarget = "check";
+   doCheck = true;
+ 
+   meta = with lib; {
+     description = "C library for finding and handling crystal symmetries";
+-    homepage = "https://atztogo.github.io/spglib/";
++    homepage = "https://spglib.github.io/spglib/";
++    changelog = "https://github.com/spglib/spglib/raw/v${version}/ChangeLog";
+     license = licenses.bsd3;
+     maintainers = [ maintainers.markuskowa ];
+     platforms = platforms.all;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 87782f38ea50..b59bac6a26f1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10362,7 +10362,9 @@ with pkgs;
+     jdk = jdk11;
+   };
+ 
+-  spglib = callPackage ../development/libraries/spglib { };
++  spglib = callPackage ../development/libraries/spglib {
++    inherit (llvmPackages) openmp;
++  };
+ 
+   spicy = callPackage ../development/tools/spicy { };
+ 
