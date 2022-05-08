@@ -1,29 +1,49 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "ebbertd" <ebbertd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: noto-fonts-cjk: does not display correctly since #166600
-Date: Sun, 08 May 2022 08:25:33 +0000
-Message-ID: <171976.c1120373831@nixpkgs.nixlore.dev>
-In-Reply-To: <171976@nixpkgs.nixlore.dev>
-References: <171976@nixpkgs.nixlore.dev>
+Subject: Calibre is not using xdg configured programs
+Date: Sun, 08 May 2022 08:28:22 +0000
+Message-ID: <172043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171976#issuecomment-1120373831
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172043
+X-GitHub-Login: ebbertd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very nice investigation :D
-> 
->1. Recommend installing another CJK font that isn't variable for these old applications, e.g. Source Han that still uses the TTC
+### Describe the bug
+Calibre is not using the programs configured in `.config/mimeapps.list`. Instead, when trying to open something from Calibre in an external program the web browser is used.
 
-Not feasible long term assuming you're planning to migrate all of them. Also, discord does not seem to be planning to upgrade their electron. (check the submitted date on the [AUR package](https://aur.archlinux.org/packages/discord_arch_electron))
-> 
->2. Revert Noto CJK to the TTC version, wait until Discord updates their version of Electron (could take months). Optionally package the variable font as a separate version `noto-fonts-cjk-vf`
-> 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Select a book entry
+2. Right click and select `Open containing folder`
+3. The web browser is opened and the folder opened within
 
-This breaks less things for downstream users but will need an alias later on. (downvote)
-> 
->3. Package the TTC version of Noto CJK as a separate version `noto-fonts-cjk-ttc`
-> 
+### Expected behavior
+The expected behavior is that the configured program for the mimetype `inode/directory` is opened, typically a file manager
 
-I think this is my favorite since it kind of hints "this is legacy" but we can keep it around for a while.
+### Additional context
+This can also be reproduced by trying to open a PDF from Calibre. In that case the pdf reader should be opened, not the browser.
+
+Further information in the Calibre forum: https://www.mobileread.com/forums/showthread.php?t=346674
+
+### Notify maintainers
+@pSub @AndersonTorres 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.20, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0`
+ - channels(root): `"nixos-21.03pre257780.e9158eca70a"`
+ - channels(ebbertd): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172043
