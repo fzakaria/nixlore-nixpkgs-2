@@ -1,27 +1,17 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] beets: major refactoring
-Date: Sun, 08 May 2022 20:18:49 +0000
-Message-ID: <172032.rc867537481@nixpkgs.nixlore.dev>
-In-Reply-To: <172032.patch.ddf809d7805e@nixpkgs.nixlore.dev>
-References: <172032@nixpkgs.nixlore.dev> <172032.patch.ddf809d7805e@nixpkgs.nixlore.dev>
+Date: Sun, 08 May 2022 20:21:59 +0000
+Message-ID: <172032.r965476975@nixpkgs.nixlore.dev>
+In-Reply-To: <172032@nixpkgs.nixlore.dev>
+References: <172032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172032#discussion_r867537481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172032#pullrequestreview-965476975
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-> @@ -1,279 +1,37 @@
-> [...]
-> -    license = licenses.mit;
-> -    maintainers = with maintainers; [ aszlig doronbehar lovesegfault pjones ];
-> -    platforms = platforms.linux;
-> -  };
-> -}
-> +  beets-alternatives = callPackage ./plugins/alternatives.nix { beets = self.beets-minimal; };
-> +  beets-copyartifacts = callPackage ./plugins/copyartifacts.nix { beets = self.beets-minimal; };
-> +  beets-extrafiles = callPackage ./plugins/extrafiles.nix { beets = self.beets-minimal; };
+This is rather thrilling. I don't know whether all of the git history is worth something so perhaps this can be squashed but I'm open to hear a different opinion.
 
-Shouldn't these attributes not have the `beets-` prefix?
+Besides that, how does one enable / disable specific plugins in an overlay?
