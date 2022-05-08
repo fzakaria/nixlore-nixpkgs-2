@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] strictDeps fixes and xcbutilerrors add dev output
-Date: Sun, 08 May 2022 21:34:59 +0000
-Message-ID: <172093.r965482380@nixpkgs.nixlore.dev>
-In-Reply-To: <172093@nixpkgs.nixlore.dev>
-References: <172093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-32 -> 7.1.0-33
+Date: Sun, 08 May 2022 21:36:43 +0000
+Message-ID: <172092.merged.1652045803@nixpkgs.nixlore.dev>
+In-Reply-To: <172092@nixpkgs.nixlore.dev>
+References: <172092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172093#pullrequestreview-965482380
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172092
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Merged into release-21.11 as bffd397ed97cd9bc49a78e2b81d8410c93ef3521.
