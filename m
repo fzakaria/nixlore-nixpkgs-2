@@ -1,47 +1,24 @@
-From: "ajs124" <git@ajs124.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libressl_3_5: init at 3.5.2
-Date: Sun, 08 May 2022 21:32:16 +0000
-Message-ID: <172095.patch.489e27efa8a8@nixpkgs.nixlore.dev>
-In-Reply-To: <172095@nixpkgs.nixlore.dev>
-References: <172095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mandoc: Leave shell argument quoting to nix
+Date: Sun, 08 May 2022 21:32:45 +0000
+Message-ID: <172060.rc867544249@nixpkgs.nixlore.dev>
+In-Reply-To: <172060.patch.42548249d3b9@nixpkgs.nixlore.dev>
+References: <172060@nixpkgs.nixlore.dev> <172060.patch.42548249d3b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172095/commits/489e27efa8a8680fa3cb2cb089e81168ae4b0647
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172060#discussion_r867544249
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libressl/default.nix | 5 +++++
- pkgs/top-level/all-packages.nix                 | 3 ++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/misc/mandoc.nix b/nixos/modules/misc/mandoc.nix
+> @@ -53,7 +53,9 @@ in {
+>        # see: https://inbox.vuxu.org/mandoc-tech/20210906171231.GF83680@athene.usta.de/T/#e85f773c1781e3fef85562b2794f9cad7b2909a3c
+>        extraSetup = lib.mkIf config.documentation.man.generateCaches ''
+>          ${makewhatis} -T utf8 ${
+> -          lib.concatMapStringsSep " " (path: "\"$out/${path}\"") cfg.manPath
+> +          lib.escapeShellArgs (
+> +            map (path: "$out/${path}") cfg.manPath
 
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index 1ad63db733df..b4f71587204a 100644
---- a/pkgs/development/libraries/libressl/default.nix
-+++ b/pkgs/development/libraries/libressl/default.nix
-@@ -90,4 +90,9 @@ in {
-     version = "3.4.3";
-     sha256 = "sha256-/4i//jVIGLPM9UXjyv5FTFAxx6dyFwdPUzJx1jw38I0=";
-   };
-+
-+  libressl_3_5 = generic {
-+    version = "3.5.2";
-+    sha256 = "sha256-Vv6rjiHD+mVJ+LfXURZYuOmFGBYoOKeVMUcyZUrfPl8=";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e24c269bbc2f..f6bbb1cd4213 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19954,7 +19954,8 @@ with pkgs;
-   openvdb = callPackage ../development/libraries/openvdb {};
- 
-   inherit (callPackages ../development/libraries/libressl { })
--    libressl_3_4;
-+    libressl_3_4
-+    libressl_3_5;
- 
-   libressl = libressl_3_4;
- 
+This now also escapes the `$` which needs to be substituted. Not sure if `placeholder` would work here.
