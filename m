@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libreoffice-still: 7.1.8.1 -> 7.2.6.2
-Date: Sun, 08 May 2022 17:08:57 +0000
-Message-ID: <172046.rc867518295@nixpkgs.nixlore.dev>
-In-Reply-To: <172046.patch.62e689da1287@nixpkgs.nixlore.dev>
-References: <172046@nixpkgs.nixlore.dev> <172046.patch.62e689da1287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fortune: update & add an option to let user use offensive
+Date: Sun, 08 May 2022 17:32:28 +0000
+Message-ID: <172011.r965464747@nixpkgs.nixlore.dev>
+In-Reply-To: <172011@nixpkgs.nixlore.dev>
+References: <172011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172046#discussion_r867518295
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172011#pullrequestreview-965464747
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/libreoffice/src-still/override.nix b/pkgs/applications/office/libreoffice/src-still/override.nix
-> @@ -4,10 +4,10 @@ attrs:
-> [...]
-> -  configureFlags = attrs.configureFlags ++ [
-> +    configureFlags = attrs.configureFlags ++ [
->      (lib.enableFeature kdeIntegration "kf5")
-> -    "--with-commons-logging-jar=${commonsLogging}/share/java/commons-logging-1.2.jar"
-> -    "--without-system-qrcodegen"
-> +    "--without-system-zxing"
->    ];
-> -  patches = attrs.patches or [] ++ [ ../xdg-open-brief.patch ]; # drop this when switching to 7.2
+Approved.
 
-Can you also remove the file?
+I'd be more inclined to name the setting `withOffensive ? false`, but other than that, looks great!
+
+Reviewed-by: wmertens <wmertens@users.noreply.github.com>
