@@ -1,88 +1,39 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wireguard: missing keyfile runtime checks (fixes included)
-Date: Sun, 08 May 2022 20:14:38 +0000
-Message-ID: <172086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pylint: add top-level package, update meta
+Date: Sun, 08 May 2022 20:24:50 +0000
+Message-ID: <172087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172086
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172087
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using `networking.wireguard.interfaces.<instance>.privateKeyFile`, the presence of the keyfile can't be verified during evaluation by Nix and its potential absence needs to be handled more gracefully during runtime compared to what is happening currently:
-```
-systemd[1]: Starting WireGuard Tunnel - s2s...
-wireguard-s2s-start[5740]: fopen: No such file or directory
-systemd[1]: wireguard-s2s.service: Main process exited, code=exited, status=1/FAILURE
-systemd[1]: wireguard-s2s.service: Failed with result 'exit-code'.
-systemd[1]: Failed to start WireGuard Tunnel - s2s
-```
-Basically, the shell script invoked by the unit executes `wg set "s2s" private-key "/path/to/missing/file.key" …` without checking its presence.
+###### Description of changes
 
-Furthermore, all configured peers will fail subsequently as well due to improper unit dependencies:
-```
-systemd[1]: Starting WireGuard Peer - s2s - HL+dhonErwPplavvsM5OGmRJeYesLnNPCnb4HysXihc=...
-wireguard-s2s-peer-XSpseFopgb1voFIkUcM2WJAqeeYaFrPjdfNrDkLtXCE--x3d-start[11642]: Error: Device for nexthop is not up.
-systemd[1]: wireguard-s2s-peer-XSpseFopgb1voFIkUcM2WJAqeeYaFrPjdfNrDkLtXCE\x3d.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
-wireguard-s2s-peer-XSpseFopgb1voFIkUcM2WJAqeeYaFrPjdfNrDkLtXCE--x3d-post-stop[11654]: RTNETLINK answers: No such process
-systemd[1]: wireguard-s2s-peer-XSpseFopgb1voFIkUcM2WJAqeeYaFrPjdfNrDkLtXCE\x3d.service: Control process exited, code=exited, status=2/INVALIDARGUMENT
-systemd[1]: wireguard-s2s-peer-XSpseFopgb1voFIkUcM2WJAqeeYaFrPjdfNrDkLtXCE\x3d.service: Failed with result 'exit-code'.
-systemd[1]: Failed to start WireGuard Peer - s2s - HL+dhonErwPplavvsM5OGmRJeYesLnNPCnb4HysXihc=.
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Configure Wireguard:
-  ```Nix
-  networking.wireguard.interfaces = {
-  "s2s" = {
-    ips = [ "10.3.5.1/26" ];
-    listenPort = 51821;
-    privateKeyFile = "/etc/wireguard/s2s/key.private";
-    peers = [
-      { # Elias Probst/moria
-        publicKey = "HL+dhonErwPplavvsM5OGmRJeYesLnNPCnb4HysXihc=";
-        allowedIPs = [ "10.3.5.2/32" ];
-      }
-    ];
-  };
-};
-  ```
-2. Rebuild configuration
-3. Enjoy the failure
+###### Things done
 
-### Expected behavior
-The user sees a more clear error message of what the actual problem (missing keyfile) is.
-
-### Screenshots
--
-
-### Additional context
-I tested the following solution locally in my `configuration.nix` (needs to be integrated into the wireguard module - ping @nh2 ):
-```Nix
-# when privateKeyFile is defined, add `ConditionFileNotEmpty=` to main unit
-systemd.services."wireguard-s2s".unitConfig.ConditionFileNotEmpty = pkgs.lib.mkIf (config.networking.wireguard.interfaces."s2s".privateKeyFile != null) config.networking.wireguard.interfaces."s2s".privateKeyFile;
-# add `BindsTo=` and `After=` to the peer unit
-systemd.services."wireguard-s2s-peer-HL\\x2dhonErwPplavvsM5OGmRJeYesLnNPCnb4HysXihc\\x3d".unitConfig = { BindsTo = "wireguard-s2s.service"; After = "wireguard-s2s.service"; };
-```
-This:
-- ensures wireguard only attempts to start when the private key file exists
-- tells the user via systemd clearly why it refuses to start
-- ensures peer units aren't started as long as the main unit isn't up & runing
-- ensures peer units are restarted when the main unit is restarted
-
-### Notify maintainers
-@nh2
-
-### Metadata
- - system: `"aarch64-linux"`
- - host os: `Linux 5.15.32, NixOS, 22.05 (Quokka), 22.05pre375061.c777cdf5c56`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0`
- - channels(root): `"nixos, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172086
+GitHub: https://github.com/NixOS/nixpkgs/pull/172087
+base-commit: 219573548cbacd9d90126e39093caeb34fcaf6d2
