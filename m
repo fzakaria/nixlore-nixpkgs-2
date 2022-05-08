@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: use pkgs.formats.json.generate to write config file
-Date: Sat, 07 May 2022 11:20:30 +0000
-Message-ID: <169216.c1120191116@nixpkgs.nixlore.dev>
-In-Reply-To: <169216@nixpkgs.nixlore.dev>
-References: <169216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exaile: add python3 to PATH
+Date: Sun, 08 May 2022 03:42:35 +0000
+Message-ID: <169494.rc867430129@nixpkgs.nixlore.dev>
+In-Reply-To: <169494.patch.dfe7316a3329@nixpkgs.nixlore.dev>
+References: <169494@nixpkgs.nixlore.dev> <169494.patch.dfe7316a3329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169216#issuecomment-1120191116
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169494#discussion_r867430129
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/audio/exaile/default.nix b/pkgs/applications/audio/exaile/default.nix
+> @@ -94,7 +94,7 @@ stdenv.mkDerivation rec {
+>    postInstall = ''
+>      wrapProgram $out/bin/exaile \
+>        --set PYTHONPATH $PYTHONPATH \
+> -      ${lib.optionalString streamripperSupport "--prefix PATH : ${lib.makeBinPath [ streamripper ]}"}
+> +      --prefix PATH : ${lib.makeBinPath ([ python3 ] ++ lib.lists.optional streamripperSupport streamripper) }
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/505
+```suggestion
+      --prefix PATH : ${lib.makeBinPath ([ python3 ] ++ lib.optionals streamripperSupport [ streamripper ]) }
+```
