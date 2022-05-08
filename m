@@ -1,15 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mbledkowski" <mbledkowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: fix unbound variables
-Date: Sun, 08 May 2022 10:51:13 +0000
-Message-ID: <171820.merged.1652007073@nixpkgs.nixlore.dev>
-In-Reply-To: <171820@nixpkgs.nixlore.dev>
-References: <171820@nixpkgs.nixlore.dev>
+Subject: Vivarium
+Date: Sun, 08 May 2022 11:04:25 +0000
+Message-ID: <172052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171820
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172052
+X-GitHub-Login: mbledkowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52f31d531b68d92f901310ea3a48999ac182df73.
+**Project description**
+A dynamic tiling [Wayland](https://wayland.freedesktop.org/) compositor using [wlroots](https://github.com/swaywm/wlroots), with desktop semantics inspired by [xmonad](https://xmonad.org/).
+
+**Metadata**
+
+* homepage URL: https://github.com/inclement/vivarium
+* source URL: https://github.com/inclement/vivarium
+* license: GPL-3.0
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172052
