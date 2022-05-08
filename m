@@ -1,67 +1,40 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice-fresh: 7.2.5.2 -> 7.3.3.2
-Date: Sun, 08 May 2022 20:52:55 +0000
-Message-ID: <172088.c1120485262@nixpkgs.nixlore.dev>
-In-Reply-To: <172088@nixpkgs.nixlore.dev>
-References: <172088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] strictDeps fixes and xcbutilerrors add dev output
+Date: Sun, 08 May 2022 20:57:24 +0000
+Message-ID: <172093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172088#issuecomment-1120485262
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172093
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+verified with https://github.com/Artturin/diffing/
+###### Description of changes
 
-Result of `nixpkgs-review pr 172088` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  10 packages failed to build and already failed to build on hydra master:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- jpsxdec: log was empty
-- libreoffice: log was empty
-- libreoffice-qt: log was empty
-- libreoffice-still-unwrapped: log was empty
-- paperwork: log was empty
-- python310Packages.paperwork-backend: log was empty
-- python310Packages.paperwork-shell: log was empty
-- python39Packages.paperwork-backend: log was empty
-- python39Packages.paperwork-shell: log was empty
-- unoconv: log was empty
-
-  3 packages failed to build and are new build failures:
-
-- (libreoffice-still): log was empty
-- openlp: log was empty
-- openlpFull: log was empty
-
-2 packages built:
-
-- libreoffice-fresh
-- libreoffice-fresh-unwrapped
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-libreoffice-fresh:
-
-got build log for '/nix/store/inp3rq42n5jhi6c1knri8cq68hiiayfs-libreoffice-7.3.3.2' from 'daemon'
-When evaluating attribute ‘libreoffice-fresh’:
-warning: unused-argument
-Unused argument: `commonsLogging`.
-Near pkgs/applications/office/libreoffice/default.nix:14:8:
-```
-   |
-14 | , gdb, commonsLogging, librdf_rasqal, wrapGAppsHook
-   |        ^
-```
-libreoffice:
-
-warning: unused-argument
-Unused argument: `commonsLogging`.
-Near pkgs/applications/office/libreoffice/default.nix:14:8:
-```
-   |
-14 | , gdb, commonsLogging, librdf_rasqal, wrapGAppsHook
-   |        ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172093
+base-commit: d4aca509e6820203ce4ef71695d80bfe498393ed
