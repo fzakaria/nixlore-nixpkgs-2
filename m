@@ -1,23 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installation-cd-base: fix eval
-Date: Sun, 08 May 2022 10:16:08 +0000
-Message-ID: <172040.rc867467822@nixpkgs.nixlore.dev>
-In-Reply-To: <172040.rc867456956@nixpkgs.nixlore.dev>
-References: <172040@nixpkgs.nixlore.dev> <172040.rc867456956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-facebook: 0.4.0 -> unstable-2022-05-06
+Date: Sun, 08 May 2022 10:20:42 +0000
+Message-ID: <171956.rc867468315@nixpkgs.nixlore.dev>
+In-Reply-To: <171956.patch.fa43ff6fe432@nixpkgs.nixlore.dev>
+References: <171956@nixpkgs.nixlore.dev> <171956.patch.fa43ff6fe432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172040#discussion_r867467822
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171956#discussion_r867468315
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-> @@ -46,5 +46,5 @@ with lib;
->      done
->    '';
+> diff --git a/pkgs/servers/mautrix-facebook/default.nix b/pkgs/servers/mautrix-facebook/default.nix
+> @@ -1,19 +1,20 @@
+> [...]
+>  , python3
+>  , stdenv
+>  }:
 >  
-> -  system.stateVersion = mkDefault "18.03";
-> +  system.stateVersion = lib.mkDefault lib.trivial.release;
+>  python3.pkgs.buildPythonPackage rec {
+>    pname = "mautrix-facebook";
+> -  version = "0.4.0";
+> +  version = "2022-05-06-5e2c4e7f";
 
-I think it'll still warn if it's not set.
+```suggestion
+  version = "unstable-2022-05-06";
+```
