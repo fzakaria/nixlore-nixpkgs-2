@@ -1,52 +1,26 @@
-From: "rene-tobner" <rene-tobner@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-shell into default.nix: 'with import <nixpkgs> {};' ignored, but the same given on cmdline worked
-Date: Sun, 08 May 2022 13:43:06 +0000
-Message-ID: <172061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/boot: fix intermittent biosUsb failure
+Date: Sun, 08 May 2022 13:45:02 +0000
+Message-ID: <172059.rc867494012@nixpkgs.nixlore.dev>
+In-Reply-To: <172059.rc867492905@nixpkgs.nixlore.dev>
+References: <172059@nixpkgs.nixlore.dev> <172059.rc867492905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172061
-X-GitHub-Login: rene-tobner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172059#discussion_r867494012
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-nix-shell into default.nix: 'with import <nixpkgs> {};' ignored, but the same given on cmdline worked
+> diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
+> @@ -114,8 +114,28 @@ in {
+>        cdrom = "${iso}/iso/${iso.isoName}";
+>      };
+> 
+> -    biosUsb = makeBootTest "bios-usb" {
+> +    biosUsb = let
+> +      seabiosNoTSC = pkgs.seabios.overrideAttrs (_: {
+> +        configurePhase = ''
+> +          cat > .config << EOF
 
-### Steps To Reproduce
-default.nix:
-``` nix
-with import <nixpkgs> {};
-# same with:
-#let
-#  pkgs = import <nixpkgs> {};
-#  inherit (pkgs) lib stdenv fetchFromGithub pkg-config xorg;
-#in
-
-{ lib, stdenv, fetchFromGitHub, pkg-config, xorg }:
-
-[...]
-```
-1. Just using `nix-shell` on the above: lib's value non-existant
-
-### Expected behavior
-Expected bahavior was seen with:
-``` sh
-nix-shell -E 'with import <nixpkgs> {}; callPackage ./default.nix {}'
-```
--> lib and the other references have their value and nix-shell is available!
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.0-17-amd64, Debian GNU/Linux, 10 (buster), nobuild`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.8.0`
- - channels(rtb): `"nixpkgs"`
- - nixpkgs: `/home/rtb/.nix-defexpr/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/172061
+Good idea
