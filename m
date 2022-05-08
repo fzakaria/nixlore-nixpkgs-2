@@ -1,29 +1,29 @@
 From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] mongodb: backport openssl fix
-Date: Sun, 08 May 2022 01:12:02 +0000
-Message-ID: <172009.patch.3fb4f67aeff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] mongodb: backport openssl fix to 4.4
+Date: Sun, 08 May 2022 01:12:03 +0000
+Message-ID: <172009.patch.b2a54e1d52f1@nixpkgs.nixlore.dev>
 In-Reply-To: <172009@nixpkgs.nixlore.dev>
 References: <172009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009/commits/3fb4f67aeff4fcd1d0a68e05385c7d310b5daf65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009/commits/b2a54e1d52f1d290cce4edd247e48df56ffb7a95
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mongodb/fix-gcc-Wno-exceptions-5.0.patch  | 44 +++++++++++++++++++
- pkgs/servers/nosql/mongodb/v5_0.nix           |  1 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/servers/nosql/mongodb/fix-gcc-Wno-exceptions-5.0.patch
+ .../mongodb/fix-gcc-Wno-exceptions-4.4.patch  | 27 +++++++++++++++++++
+ pkgs/servers/nosql/mongodb/v4_4.nix           |  1 +
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/servers/nosql/mongodb/fix-gcc-Wno-exceptions-4.4.patch
 
-diff --git a/pkgs/servers/nosql/mongodb/fix-gcc-Wno-exceptions-5.0.patch b/pkgs/servers/nosql/mongodb/fix-gcc-Wno-exceptions-5.0.patch
+diff --git a/pkgs/servers/nosql/mongodb/fix-gcc-Wno-exceptions-4.4.patch b/pkgs/servers/nosql/mongodb/fix-gcc-Wno-exceptions-4.4.patch
 new file mode 100644
-index 000000000000..b8803911968b
+index 000000000000..b91d625720ce
 --- /dev/null
-+++ b/pkgs/servers/nosql/mongodb/fix-gcc-Wno-exceptions-5.0.patch
-@@ -0,0 +1,44 @@
++++ b/pkgs/servers/nosql/mongodb/fix-gcc-Wno-exceptions-4.4.patch
+@@ -0,0 +1,27 @@
 +From e78b2bf6eaa0c43bd76dbb841add167b443d2bb0 Mon Sep 17 00:00:00 2001
 +From: Mark Benvenuto <mark.benvenuto@mongodb.com>
 +Date: Mon, 21 Jun 2021 11:36:56 -0400
@@ -50,32 +50,16 @@ index 000000000000..b8803911968b
 +-
 +         # Enable sized deallocation support.
 +         AddToCXXFLAGSIfSupported(myenv, '-fsized-deallocation')
-+ 
-+diff --git a/src/mongo/db/query/plan_summary_stats.h b/src/mongo/db/query/plan_summary_stats.h
-+index 58677ab20d25..cfaa2053d16f 100644
-+--- a/src/mongo/db/query/plan_summary_stats.h
-++++ b/src/mongo/db/query/plan_summary_stats.h
-+@@ -29,9 +29,11 @@
-+ 
-+ #pragma once
-+ 
-+-#include "mongo/util/container_size_helper.h"
-++#include <optional>
-+ #include <string>
-+ 
-++#include "mongo/util/container_size_helper.h"
-++
-+ namespace mongo {
-+ 
-+ /**
-diff --git a/pkgs/servers/nosql/mongodb/v5_0.nix b/pkgs/servers/nosql/mongodb/v5_0.nix
-index 1680a55acf98..425e953ebb21 100644
---- a/pkgs/servers/nosql/mongodb/v5_0.nix
-+++ b/pkgs/servers/nosql/mongodb/v5_0.nix
-@@ -21,5 +21,6 @@ buildMongoDB {
++
+diff --git a/pkgs/servers/nosql/mongodb/v4_4.nix b/pkgs/servers/nosql/mongodb/v4_4.nix
+index 8919fca05a22..a3b83b10ad6e 100644
+--- a/pkgs/servers/nosql/mongodb/v4_4.nix
++++ b/pkgs/servers/nosql/mongodb/v4_4.nix
+@@ -10,6 +10,7 @@ buildMongoDB {
+   sha256 = "sha256-ebg3R6P+tjRvizDzsl7mZzhTfqIaRJPfHBu0IfRvtS8=";
    patches = [
      ./forget-build-dependencies-4-4.patch
-     ./asio-no-experimental-string-view-4-4.patch
-+    ./fix-gcc-Wno-exceptions-5.0.patch
-   ];
- }
++    ./fix-gcc-Wno-exceptions-4.4.patch
+    (fetchpatch {
+       name = "mongodb-4.4.1-gcc11.patch";
+       url = "https://raw.githubusercontent.com/gentoo/gentoo/7168257cad6ea7c4856b01c5703d0ed5b764367c/dev-db/mongodb/files/mongodb-4.4.1-gcc11.patch";
