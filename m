@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-rotate-key: 1.0.6 -> 1.0.8
-Date: Sun, 08 May 2022 05:57:23 +0000
-Message-ID: <168995.merged.1651989443@nixpkgs.nixlore.dev>
-In-Reply-To: <168995@nixpkgs.nixlore.dev>
-References: <168995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codesearch: 1.0.0 -> 1.2.0
+Date: Sun, 08 May 2022 06:01:05 +0000
+Message-ID: <168851.merged.1651989665@nixpkgs.nixlore.dev>
+In-Reply-To: <168851@nixpkgs.nixlore.dev>
+References: <168851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168851
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2a044bcc5cd84cbd31403a37d43f3b1ce51391b.
+Merged into master as 60480a51d566582d69425a168b3982e0477c322d.
