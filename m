@@ -1,25 +1,59 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 21.08.7.1 -> 21.08.8.2
-Date: Sun, 08 May 2022 22:24:13 +0000
-Message-ID: <172071.c1120497329@nixpkgs.nixlore.dev>
-In-Reply-To: <172071@nixpkgs.nixlore.dev>
-References: <172071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] strictDeps fixes and xcbutilerrors add dev output
+Date: Sun, 08 May 2022 22:31:39 +0000
+Message-ID: <172093.c1120498297@nixpkgs.nixlore.dev>
+In-Reply-To: <172093@nixpkgs.nixlore.dev>
+References: <172093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172071#issuecomment-1120497329
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172093#issuecomment-1120498297
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-172071-to-release-21.11 origin/release-21.11
-cd .worktree/backport-172071-to-release-21.11
-git checkout -b backport-172071-to-release-21.11
-ancref=$(git merge-base 1d82f62aefd35988d9210942bbfeff1f677970d1 5c52081c13eed291246b12c6ea5660296a7d4193)
-git cherry-pick -x $ancref..5c52081c13eed291246b12c6ea5660296a7d4193
-```
+Result of `nixpkgs-review pr 172093` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+39 packages built:
+
+- cage
+- cagebreak
+- cardboard
+- dwl
+- fnott
+- hikari
+- labwc
+- nwg-launchers
+- nwg-panel
+- phoc
+- phosh
+- python310Packages.pywlroots
+- python39Packages.pywlroots
+- qt-video-wlr
+- qtile
+- river
+- rivercarro
+- sway
+- sway-contrib.grimshot
+- sway-unwrapped
+- swaybg
+- swayidle
+- swaylock
+- swaylock-effects
+- swaylock-fancy
+- tinywl
+- waybar
+- waybox
+- wayfire
+- wayfireApplications-unwrapped.wayfire
+- wayfireApplications-unwrapped.wayfirePlugins.wf-shell
+- wayfireApplications-unwrapped.wcm
+- wayfireApplications-unwrapped.wlroots
+- wcm
+- wio
+- wl-gammactl
+- wlroots
+- xorg.xcbutilerrors
+- yambar
