@@ -1,39 +1,60 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uwsgi: build offline documentation
-Date: Sun, 08 May 2022 02:58:56 +0000
-Message-ID: <172018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uwsgi: build offline documentation
+Date: Sun, 08 May 2022 02:58:57 +0000
+Message-ID: <172018.patch.19e90c8ff016@nixpkgs.nixlore.dev>
+In-Reply-To: <172018@nixpkgs.nixlore.dev>
+References: <172018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172018/commits/19e90c8ff0160e3aa369453fc20d4dca9fb01fd8
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172018
-base-commit: 06f6e05c4e25ac4b626645b03cd2922f093275ee
+ pkgs/servers/uwsgi/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
+index e8bfed1ab89b..e4b938a55fad 100644
+--- a/pkgs/servers/uwsgi/default.nix
++++ b/pkgs/servers/uwsgi/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, nixosTests, lib, fetchurl, pkg-config, jansson, pcre
++{ stdenv, nixosTests, lib, fetchurl, pkg-config, jansson, pcre, fetchFromGitHub
+ # plugins: list of strings, eg. [ "python2" "python3" ]
+ , plugins ? []
+ , pam, withPAM ? stdenv.isLinux
+@@ -60,6 +60,7 @@ in
+ stdenv.mkDerivation rec {
+   pname = "uwsgi";
+   version = "2.0.20";
++  outputs = ["out" "doc"];
+ 
+   src = fetchurl {
+     url = "https://projects.unbit.it/downloads/${pname}-${version}.tar.gz";
+@@ -72,7 +73,7 @@ stdenv.mkDerivation rec {
+         ./missing-arginfo-php8.patch # https://github.com/unbit/uwsgi/issues/2356
+   ];
+ 
+-  nativeBuildInputs = [ python3 pkg-config ];
++  nativeBuildInputs = [ python3 pkg-config python3.pkgs.sphinxHook ];
+ 
+   buildInputs =  [ jansson pcre ]
+               ++ lib.optional withPAM pam
+@@ -92,6 +93,14 @@ stdenv.mkDerivation rec {
+     inherit python2 python3;
+   };
+ 
++  # Documentation is maintained separately, without any releases.
++  sphinxRoot = fetchFromGitHub {
++    owner = "unbit";
++    repo = "uwsgi-docs";
++    rev = "d278af14178fab1297c284b52265e37e519c40bc";
++    sha256 = "0v9yazd45kp0g77if0fqmqz0253asz1p6vr16zrmmn7wmj3szi9g";
++  };
++
+   postPatch = ''
+     for f in uwsgiconfig.py plugins/*/uwsgiplugin.py; do
+       substituteInPlace "$f" \
