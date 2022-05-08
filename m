@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rcshist: init at 1.04
-Date: Sun, 08 May 2022 22:11:04 +0000
-Message-ID: <158533.rc867547917@nixpkgs.nixlore.dev>
-In-Reply-To: <158533.patch.439d5e2a3680@nixpkgs.nixlore.dev>
-References: <158533@nixpkgs.nixlore.dev> <158533.patch.439d5e2a3680@nixpkgs.nixlore.dev>
+Date: Sun, 08 May 2022 22:12:21 +0000
+Message-ID: <158533.rc867548007@nixpkgs.nixlore.dev>
+In-Reply-To: <158533.rc867547917@nixpkgs.nixlore.dev>
+References: <158533@nixpkgs.nixlore.dev> <158533.rc867547917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158533#discussion_r867547917
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158533#discussion_r867548007
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl {
 > +    url = "https://invisible-island.net/datafiles/release/rcshist.tar.gz";
 
-```suggestion
-    url = "https://web.archive.org/web/20220508220019/https://invisible-island.net/datafiles/release/rcshist.tar.gz";
-```
+Why? We normally use upstream servers directly, afaik.
