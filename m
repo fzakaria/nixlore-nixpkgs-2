@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elasticsearch-curator: 5.8.1 -> 5.8.4
-Date: Sun, 08 May 2022 03:23:24 +0000
-Message-ID: <171612.merged.1651980204@nixpkgs.nixlore.dev>
-In-Reply-To: <171612@nixpkgs.nixlore.dev>
-References: <171612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: 482 -> 483
+Date: Sun, 08 May 2022 06:32:42 +0000
+Message-ID: <171629.r965400034@nixpkgs.nixlore.dev>
+In-Reply-To: <171629@nixpkgs.nixlore.dev>
+References: <171629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171612
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171629#pullrequestreview-965400034
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 453590adec901a3f088b7c5090e6858255cc26e5.
+Approved.
+
+Reviewed-by: D4ndellion <D4ndellion@users.noreply.github.com>
