@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mcstatus: 9.0.4 -> 9.1.0
-Date: Sun, 08 May 2022 09:31:59 +0000
-Message-ID: <172030.merged.1652002319@nixpkgs.nixlore.dev>
-In-Reply-To: <172030@nixpkgs.nixlore.dev>
-References: <172030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bwa: pull upstream fix for -fno-common tollchains
+Date: Sun, 08 May 2022 09:32:03 +0000
+Message-ID: <172038.r965416756@nixpkgs.nixlore.dev>
+In-Reply-To: <172038@nixpkgs.nixlore.dev>
+References: <172038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172030
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172038#pullrequestreview-965416756
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76eb798060c511bcf13dcef1a5d70b86254a2604.
+Approved.
+
+LGTM. I had seen this issue/patch before
+
+Reviewed-by: luispedro <luispedro@users.noreply.github.com>
