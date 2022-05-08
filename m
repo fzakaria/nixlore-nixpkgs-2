@@ -1,27 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 21.08.7.1 -> 21.08.8.2
-Date: Sun, 08 May 2022 20:02:29 +0000
-Message-ID: <172071.rc867535893@nixpkgs.nixlore.dev>
-In-Reply-To: <172071.rc867524216@nixpkgs.nixlore.dev>
-References: <172071@nixpkgs.nixlore.dev> <172071.rc867524216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: libGL doesn't have to be a propagatedBuildInputs
+Date: Sun, 08 May 2022 20:05:26 +0000
+Message-ID: <172074.c1120479356@nixpkgs.nixlore.dev>
+In-Reply-To: <172074@nixpkgs.nixlore.dev>
+References: <172074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172071#discussion_r867535893
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172074#issuecomment-1120479356
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-> @@ -49,15 +52,17 @@ stdenv.mkDerivation rec {
-> [...]
->    configureFlags = with lib;
->      [ "--with-freeipmi=${freeipmi}"
->        "--with-hwloc=${hwloc.dev}"
-> +      "--with-json=${json_c.dev}"
-> +      "--with-jwt=${libjwt}"
->        "--with-lz4=${lz4.dev}"
->        "--with-munge=${munge}"
-> -      "--with-zlib=${zlib}"
-
-ah, okay. Please remove it also from the inputs.
+Did you test that kitty still works on Wayland?
