@@ -1,41 +1,97 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: 2022.5.2 -> 2022.5.3
-Date: Sun, 08 May 2022 21:58:01 +0000
-Message-ID: <172100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ukrainealarm: init at 0.0.1
+Date: Sun, 08 May 2022 21:58:02 +0000
+Message-ID: <172100.patch.f7aaeb935564@nixpkgs.nixlore.dev>
+In-Reply-To: <172100@nixpkgs.nixlore.dev>
+References: <172100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172100/commits/f7aaeb935564c74d1583ac519ab5be0ca1365f6a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2022.5.3
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172100
-base-commit: 20b3e2f83d20519c08c551578f1ffecd7b7eb46c
+ .../python-modules/ukrainealarm/default.nix   | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ukrainealarm/default.nix
+
+diff --git a/pkgs/development/python-modules/ukrainealarm/default.nix b/pkgs/development/python-modules/ukrainealarm/default.nix
+new file mode 100644
+index 000000000000..00854ded3167
+--- /dev/null
++++ b/pkgs/development/python-modules/ukrainealarm/default.nix
+@@ -0,0 +1,58 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# build time
++, setuptools-scm
++
++# propagates
++, aiohttp
++
++# tests
++, pytestCheckHook
++}:
++
++let
++  pname = "ukrainealarm";
++  version = "0.0.1";
++in
++
++buildPythonPackage {
++  inherit pname version;
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "PaulAnnekov";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-0gsxXQiSkJIM/I0VYsjdCCB3NjPr6QJbD/rBkGrwtW8=";
++  };
++
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "ukrainealarm"
++    "ukrainealarm.client"
++  ];
++
++  meta = with lib; {
++    changelog = "https://github.com/PaulAnnekov/ukrainealarm/releases/tag/v${version}";
++    description = "Implements api.ukrainealarm.com API that returns info about Ukraine air raid alarms";
++    homepage = "https://github.com/PaulAnnekov/ukrainealarm";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 638c770ae950..d1fb7241b81e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10579,6 +10579,8 @@ in {
+ 
+   ukpostcodeparser = callPackage ../development/python-modules/ukpostcodeparser { };
+ 
++  ukrainealarm = callPackage ../development/python-modules/ukrainealarm { };
++
+   umalqurra = callPackage ../development/python-modules/umalqurra { };
+ 
+   umap-learn = callPackage ../development/python-modules/umap-learn { };
