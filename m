@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpegrescan: 2016-06-01 -> 2019-03-27
-Date: Sun, 08 May 2022 20:47:57 +0000
-Message-ID: <171931.merged.1652042877@nixpkgs.nixlore.dev>
-In-Reply-To: <171931@nixpkgs.nixlore.dev>
-References: <171931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.treq: adopt, enable tests, cleanup dependencies
+Date: Sun, 08 May 2022 20:55:40 +0000
+Message-ID: <171880.c1120485620@nixpkgs.nixlore.dev>
+In-Reply-To: <171880@nixpkgs.nixlore.dev>
+References: <171880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171931
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171880#issuecomment-1120485620
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4aca509e6820203ce4ef71695d80bfe498393ed.
+You just broke it on darwin-aarch64.
