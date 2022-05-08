@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/stale bot: stop commenting
-Date: Sun, 08 May 2022 20:01:44 +0000
-Message-ID: <171041.r965475703@nixpkgs.nixlore.dev>
-In-Reply-To: <171041@nixpkgs.nixlore.dev>
-References: <171041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swtpm: 0.7.2 -> 0.7.3
+Date: Sun, 08 May 2022 20:10:48 +0000
+Message-ID: <170868.merged.1652040648@nixpkgs.nixlore.dev>
+In-Reply-To: <170868@nixpkgs.nixlore.dev>
+References: <170868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171041#pullrequestreview-965475703
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170868
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 82c09e5ea419d22da1a151df84684d41a6c7f671.
