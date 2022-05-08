@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rc: update 1.7.4 -> unstable-2021-08-03
-Date: Sun, 08 May 2022 23:19:15 +0000
-Message-ID: <171301.rc867554558@nixpkgs.nixlore.dev>
-In-Reply-To: <171301.rc867527822@nixpkgs.nixlore.dev>
-References: <171301@nixpkgs.nixlore.dev> <171301.rc867527822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feedreader: remove
+Date: Sun, 08 May 2022 23:20:47 +0000
+Message-ID: <171384.rc867554740@nixpkgs.nixlore.dev>
+In-Reply-To: <171384.rc867527456@nixpkgs.nixlore.dev>
+References: <171384@nixpkgs.nixlore.dev> <171384.rc867527456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171301#discussion_r867554558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171384#discussion_r867554740
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/rc/default.nix b/pkgs/shells/rc/default.nix
-> @@ -1,42 +1,42 @@
-> [...]
->      ] ++ lib.optionals historySupport [ "--with-history" ]
->      ++ lib.optionals (readline != null) [ "--with-edit=readline" ];
->  
-> +  #reproducible-build
->    prePatch = ''
->      substituteInPlace configure.ac \
-> -      --replace "date -I" "echo 2015-05-13" #reproducible-build
-> +      --replace "$(git describe || echo '(git description unavailable)')" "${builtins.substring 0 7 src.rev}"
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -377,6 +377,7 @@ mapAliases ({
+>    fast-neural-doodle = throw "fast-neural-doodle has been removed, as the upstream project has been abandoned"; # Added 2020-03-28
+>    fastnlo = fastnlo_toolkit; # Added 2021-04-24
+>    fedora-coreos-config-transpiler = throw "fedora-coreos-config-transpiler has been renamed to 'butane'"; # Added 2021-04-13
+> +  feedreader = throw "FeedReader is no longer activily maintained since 2019. The developer is working on a spiritual successor called NewsFlash."; # Added 2022-05-03
 
-If we really need this use ´´fetchFromGitHub.rev``.
+I think thats whatever. There is no general format if you browse over all the entries. A must is the package name at the beginning otherwise you can't find it.
