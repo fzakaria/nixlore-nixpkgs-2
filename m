@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-32 -> 7.1.0-33
-Date: Sun, 08 May 2022 20:39:31 +0000
-Message-ID: <172006.merged.1652042371@nixpkgs.nixlore.dev>
-In-Reply-To: <172006@nixpkgs.nixlore.dev>
-References: <172006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libreoffice-still: 7.1.8.1 -> 7.2.6.2
+Date: Sun, 08 May 2022 20:40:18 +0000
+Message-ID: <172046.r965478390@nixpkgs.nixlore.dev>
+In-Reply-To: <172046@nixpkgs.nixlore.dev>
+References: <172046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172006
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172046#pullrequestreview-965478390
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f677eae73fd58b85dcd82f85002c8550adc0a59.
+Approved.
+
+I'm not involved enough to gauge if the `download.nix` modifications are fine, but the rest looks LGTM.
+
+Reviewed-by: fogti <fogti@users.noreply.github.com>
