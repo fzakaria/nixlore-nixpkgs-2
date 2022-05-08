@@ -1,164 +1,24 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add "Check cherry-picks" github action
-Date: Sun, 08 May 2022 21:41:20 +0000
-Message-ID: <172098.patch.fbad66daa54d@nixpkgs.nixlore.dev>
-In-Reply-To: <172098@nixpkgs.nixlore.dev>
-References: <172098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mandoc: Leave shell argument quoting to nix
+Date: Sun, 08 May 2022 21:45:44 +0000
+Message-ID: <172060.rc867545489@nixpkgs.nixlore.dev>
+In-Reply-To: <172060.rc867544249@nixpkgs.nixlore.dev>
+References: <172060@nixpkgs.nixlore.dev> <172060.rc867544249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172098/commits/fbad66daa54da694be13df7b24b18b7bad843d56
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172060#discussion_r867545489
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the intention being to catch commits which declare themselves as
-cherry-picks, but either:
+> diff --git a/nixos/modules/misc/mandoc.nix b/nixos/modules/misc/mandoc.nix
+> @@ -53,7 +53,9 @@ in {
+>        # see: https://inbox.vuxu.org/mandoc-tech/20210906171231.GF83680@athene.usta.de/T/#e85f773c1781e3fef85562b2794f9cad7b2909a3c
+>        extraSetup = lib.mkIf config.documentation.man.generateCaches ''
+>          ${makewhatis} -T utf8 ${
+> -          lib.concatMapStringsSep " " (path: "\"$out/${path}\"") cfg.manPath
+> +          lib.escapeShellArgs (
+> +            map (path: "$out/${path}") cfg.manPath
 
- - don't refer to a commit in the master or staging branches
- - are significantly altered from their original commit
-
-determining the latter is not an exact science, but the heuristic of
-looking for differences in only the added or removed lines seems to
-work quite well. still, this should be considered an assistant
-for reviewers rather than a hard failure. unfortunately github
-workflows don't have a way of raising a gentle warning instead of a
-failure.
-
-the formatting of the output also leaves something to be desired due
-to the limitations of github actions' "group" commands.
----
- .github/workflows/check-cherry-picks.yml  | 24 ++++++
- maintainers/scripts/check-cherry-picks.sh | 92 +++++++++++++++++++++++
- 2 files changed, 116 insertions(+)
- create mode 100644 .github/workflows/check-cherry-picks.yml
- create mode 100755 maintainers/scripts/check-cherry-picks.sh
-
-diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
-new file mode 100644
-index 000000000000..9e7f6e277e99
---- /dev/null
-+++ b/.github/workflows/check-cherry-picks.yml
-@@ -0,0 +1,24 @@
-+name: "Check cherry-picks"
-+on:
-+  pull_request_target:
-+    branches:
-+     - 'release-*'
-+     - 'staging-*'
-+
-+permissions: {}
-+
-+jobs:
-+  check:
-+    runs-on: ubuntu-latest
-+    if: github.repository_owner == 'NixOS'
-+    steps:
-+    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
-+      with:
-+        fetch-depth: 0
-+        filter: blob:none
-+    - name: Check cherry-picks
-+      env:
-+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
-+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-+      run: |
-+        ./maintainers/scripts/check-cherry-picks.sh "$BASE_SHA" "$HEAD_SHA"
-diff --git a/maintainers/scripts/check-cherry-picks.sh b/maintainers/scripts/check-cherry-picks.sh
-new file mode 100755
-index 000000000000..082c33fe088a
---- /dev/null
-+++ b/maintainers/scripts/check-cherry-picks.sh
-@@ -0,0 +1,92 @@
-+#!/usr/bin/env bash
-+# Find alleged cherry-picks
-+
-+set -e
-+
-+if [ $# != "2" ] ; then
-+  echo "usage: check-cherry-picks.sh base_rev head_rev"
-+  exit 2
-+fi
-+
-+PICKABLE_BRANCHES=${PICKABLE_BRANCHES:-master staging release-??.?? staging-??.??}
-+problem=0
-+
-+while read new_commit_sha ; do
-+  if [ "$GITHUB_ACTIONS" = 'true' ] ; then
-+    echo "::group::Commit $new_commit_sha"
-+  else
-+    echo "================================================="
-+  fi
-+  git rev-list --max-count=1 --format=medium "$new_commit_sha"
-+  echo "-------------------------------------------------"
-+
-+  original_commit_sha=$(
-+    git rev-list --max-count=1 --format=format:%B "$new_commit_sha" \
-+    | grep -Ei -m1 "cherry.*[0-9a-f]{40}" \
-+    | grep -Eoi -m1 '[0-9a-f]{40}'
-+  )
-+  if [ "$?" != "0" ] ; then
-+    echo "  ? Couldn't locate original commit hash in message"
-+    [ "$GITHUB_ACTIONS" = 'true' ] && echo ::endgroup::
-+    continue
-+  fi
-+
-+  set -f # prevent pathname expansion of patterns
-+  for branch_pattern in $PICKABLE_BRANCHES ; do
-+    set +f # re-enable pathname expansion
-+
-+    while read -r picked_branch ; do
-+      if git merge-base --is-ancestor "$original_commit_sha" "$picked_branch" ; then
-+        echo "  ✔ $original_commit_sha present in branch $picked_branch"
-+
-+        range_diff_common='git range-diff
-+          --no-notes
-+          --creation-factor=100
-+          '"$original_commit_sha~..$original_commit_sha"'
-+          '"$new_commit_sha~..$new_commit_sha"'
-+        '
-+
-+        if $range_diff_common --no-color | grep -E '^ {4}[+-]{2}' > /dev/null ; then
-+          if [ "$GITHUB_ACTIONS" = 'true' ] ; then
-+            echo ::endgroup::
-+            echo -n "::warning ::"
-+          else
-+            echo -n "  ⚠ "
-+          fi
-+          echo "Difference between $new_commit_sha and original $original_commit_sha may warrant inspection:"
-+
-+          $range_diff_common --color
-+
-+          problem=1
-+        else
-+          echo "  ✔ $original_commit_sha highly similar to $new_commit_sha"
-+          $range_diff_common --color
-+          [ "$GITHUB_ACTIONS" = 'true' ] && echo ::endgroup::
-+        fi
-+
-+        # move on to next commit
-+        continue 3
-+      fi
-+    done <<< "$(
-+      git for-each-ref \
-+      --format="%(refname)" \
-+      "refs/remotes/origin/$branch_pattern"
-+    )"
-+  done
-+
-+  if [ "$GITHUB_ACTIONS" = 'true' ] ; then
-+    echo ::endgroup::
-+    echo -n "::error ::"
-+  else
-+    echo -n "  ✘ "
-+  fi
-+  echo "$original_commit_sha not found in any pickable branch"
-+
-+  problem=1
-+done <<< "$(
-+  git rev-list \
-+    -E -i --grep="cherry.*[0-9a-f]{40}" --reverse \
-+    "$1..$2"
-+)"
-+
-+exit $problem
+Right, fixed by first escaping and then building the absoloute path, thanks.
