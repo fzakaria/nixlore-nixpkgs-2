@@ -1,15 +1,15 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openboard: fix build with latest poppler
-Date: Sun, 08 May 2022 22:23:09 +0000
-Message-ID: <160055.closed.1652048589@nixpkgs.nixlore.dev>
-In-Reply-To: <160055@nixpkgs.nixlore.dev>
-References: <160055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost159: fix build on aarch64-darwin
+Date: Sun, 08 May 2022 23:12:01 +0000
+Message-ID: <160000.c1120504083@nixpkgs.nixlore.dev>
+In-Reply-To: <160000@nixpkgs.nixlore.dev>
+References: <160000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160055
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160000#issuecomment-1120504083
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@hjones2199 can you rerun?
