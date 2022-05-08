@@ -1,40 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.rich: 12.4.0 -> 12.4.1
-Date: Sun, 08 May 2022 20:09:18 +0000
-Message-ID: <172085.patch.cb8f9183299e@nixpkgs.nixlore.dev>
-In-Reply-To: <172085@nixpkgs.nixlore.dev>
-References: <172085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.prometheus.exporters.statsd: init service
+Date: Sun, 08 May 2022 20:14:15 +0000
+Message-ID: <172084.rc867537055@nixpkgs.nixlore.dev>
+In-Reply-To: <172084.patch.3624f0bbf016@nixpkgs.nixlore.dev>
+References: <172084@nixpkgs.nixlore.dev> <172084.patch.3624f0bbf016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172085/commits/cb8f9183299e3c0a2aad2fa4260707dadb61a631
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172084#discussion_r867537055
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/statsd.nix b/nixos/modules/services/monitoring/prometheus/exporters/statsd.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +{
+> +  port = 9102;
+> +  serviceOpts = {
+> +    serviceConfig = {
+> +      ExecStart = ''
+> +        ${pkgs.prometheus-statsd-exporter}/bin/statsd_exporter \
+> +          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+> +          ${concatStringsSep " \\\n  " cfg.extraFlags}
 
-diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-index 55818e1773d3..765ef5ba7d5a 100644
---- a/pkgs/development/python-modules/rich/default.nix
-+++ b/pkgs/development/python-modules/rich/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "rich";
--  version = "12.4.0";
-+  version = "12.4.1";
-   format = "pyproject";
-   disabled = pythonOlder "3.6";
- 
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Textualize";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ryJTusUNpvNF2031ICJWK8ScxHIh+LrXYg7nd0ph4aQ=";
-+    sha256 = "sha256-6fr5mtZwXdZihoHEjF1jJxOLH3ajPX1tF2N/ZCV9g50=";
-   };
- 
-   nativeBuildInputs = [ poetry-core ];
+I still need to test those.
