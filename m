@@ -1,26 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rcshist: init at 1.04
-Date: Sun, 08 May 2022 03:24:36 +0000
-Message-ID: <158533.rc867428880@nixpkgs.nixlore.dev>
-In-Reply-To: <158533.rc867427536@nixpkgs.nixlore.dev>
-References: <158533@nixpkgs.nixlore.dev> <158533.rc867427536@nixpkgs.nixlore.dev>
+Subject: Re: nim: `nimsuggest` can't open standard library
+Date: Sun, 08 May 2022 13:45:59 +0000
+Message-ID: <158456.c1120421977@nixpkgs.nixlore.dev>
+In-Reply-To: <158456@nixpkgs.nixlore.dev>
+References: <158456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158533#discussion_r867428880
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158456#issuecomment-1120421977
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/rcshist/default.nix b/pkgs/applications/version-management/rcshist/default.nix
-> @@ -0,0 +1,22 @@
-> +{ lib
-> +, stdenv
-> +, fetchurl
-> +}:
-> +stdenv.mkDerivation
-
-```
-; alejandra --version
-Alejandra 1.2.0
-```
+@TheAncientGoat can I cherry-pick to a PR?
