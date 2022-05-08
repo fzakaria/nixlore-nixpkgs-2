@@ -1,48 +1,132 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iOS cross compilation broken
-Date: Sun, 08 May 2022 10:04:19 +0000
-Message-ID: <171537.c1120388335@nixpkgs.nixlore.dev>
-In-Reply-To: <171537@nixpkgs.nixlore.dev>
-References: <171537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.trytond: 6.2.6 -> 6.4.0
+Date: Sun, 08 May 2022 11:17:56 +0000
+Message-ID: <171354.c1120399120@nixpkgs.nixlore.dev>
+In-Reply-To: <171354@nixpkgs.nixlore.dev>
+References: <171354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171537#issuecomment-1120388335
-X-GitHub-Login: arximboldi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171354#issuecomment-1120399120
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @spease for chiming in!
+Result of `nixpkgs-review pr 171354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I actually made super progress. I have made a `nixpkgs` fork where things work way well: https://github.com/arximboldi/nixpkgs/tree/arximboldi/fix-ios
+  16 packages failed to build:
 
-The main things to know about that fork and how I make it work.
-- It is based off 9f3459a8abf057245de018a767e582b61d1aacdd, which is the last "best working" commit for cross compilation for iOS.
-- There are a couple of tweaks there for Boost. Nice thing is, with those changes, all of Boost seems to cross compile correctly, something that I was not expecting I was even gonna achieve.
-- On top of that, I use an overlay to tweak a couple a couple of packages that I need ([see gist](https://gist.github.com/arximboldi/f2f6bd60e6ae0bb62d520419ddaa38f1)). In that overlay, the most offending thing is the workaround for `libiconv` compilation. I wish I had been able to fix that in a more elegant way uin the `nixpkgs` fork itself... Most other changes could probably be distilled into changes to `nixpkgs` themselves.
-- I also use another overlay ([see gist](https://gist.github.com/arximboldi/b7d08195f248d17cb6579a03f336c58d)) in order to fix the XCode hash.
-- This is the full list of packages that I am successfully cross compiling when combining that fork and overlay `[boost175 zlib libzip spdlog fmt libsamplerate libsndfile]`. Quite a feat, considering that some of those libraries, particularly `boost` and `libsndfile`, are definitelly not small! For completeness, this is how I bind the forementioned pieces together:
-```nix
-  pkgs-ios = import (
-    let rev = "b13aec6266b82df705fc69afee3c87a6b7124ace";
-    in builtins.fetchTarball rec {
-      name   = "nixpkgs-${rev}";
-      url    = "https://github.com/arximboldi/nixpkgs/archive/${rev}.tar.gz";
-      sha256 = "0islcnsmfvp8ayg6zmrad3im6i9fp9f3w1zj1had6k063fpkgqkf";
-    }
-  ) {
-    config.allowUnfree = true; # required for some of the iOS bits
-    crossSystem = pkgs.lib.systems.examples.iphone64 // {
-      xcodeVer = "13.3.1";
-      sdkVer   = "15.4";
-    };
-    overlays = [
-      (import ./fix-xcode-overlay.nix)
-      ios-tweaks-overlay
-    ];
-  };
-```
+- dyndnsc
+- napalm
+- odoo
+- privacyidea
+- python310Packages.ldaptor
+- python310Packages.mailman
+- python310Packages.mailman-hyperkitty
+- python310Packages.napalm
+- python310Packages.napalm-hp-procurve
+- python310Packages.privacyidea-ldap-proxy
+- python39Packages.json-logging
+- python39Packages.ldaptor
+- python39Packages.napalm
+- python39Packages.napalm-hp-procurve
+- python39Packages.privacyidea-ldap-proxy
+- zeroc-ice-cpp11
 
-What remains to be done:
-- Redo the fork on top of latest `nixpkgs` and make a PR
-- Slice the tweaks in the overlays into a series of PRs
+  95 packages built:
+
+- alerta-server
+- buildbot (python39Packages.buildbot)
+- buildbot-full (python39Packages.buildbot-full)
+- buildbot-ui (python39Packages.buildbot-ui)
+- buildbot-worker (python39Packages.buildbot-worker)
+- cura
+- datadog-agent
+- datadog-process-agent
+- devpi-client
+- devpi-server
+- etebase-server (python39Packages.etebase-server)
+- etesync-dav
+- gnome-keysign
+- gns3-gui
+- gns3-server
+- grab-site
+- home-assistant-component-tests.roomba
+- home-assistant-component-tests.sentry
+- magic-wormhole (python39Packages.magic-wormhole)
+- mailman
+- mitmproxy (python39Packages.mitmproxy)
+- moodle-dl
+- moz-phab
+- murmur
+- netbox
+- octoprint
+- openai (python39Packages.openai)
+- paperless-ngx
+- pgadmin4
+- python310Packages.amqtt
+- python310Packages.autobahn
+- python310Packages.buildbot
+- python310Packages.buildbot-full
+- python310Packages.buildbot-ui
+- python310Packages.buildbot-worker
+- python310Packages.channels
+- python310Packages.channels-redis
+- python310Packages.ciscoconfparse
+- python310Packages.daphne
+- python310Packages.dependency-injector
+- python310Packages.etebase-server
+- python310Packages.fastapi
+- python310Packages.flask-security-too
+- python310Packages.labgrid
+- python310Packages.magic-wormhole
+- python310Packages.magic-wormhole-mailbox-server
+- python310Packages.mitmproxy
+- python310Packages.ormar
+- python310Packages.passlib
+- python310Packages.pg8000
+- python310Packages.pypiserver
+- python310Packages.relatorio
+- python310Packages.roombapy
+- python310Packages.slowapi
+- python310Packages.testing-postgresql
+- python310Packages.trytond
+- python310Packages.volvooncall
+- python39Packages.amqtt
+- python39Packages.autobahn
+- python39Packages.channels
+- python39Packages.channels-redis
+- python39Packages.ciscoconfparse
+- python39Packages.daphne
+- python39Packages.dependency-injector
+- python39Packages.django-rq
+- python39Packages.fastapi
+- python39Packages.flask-security-too
+- python39Packages.labgrid
+- python39Packages.magic-wormhole-mailbox-server
+- python39Packages.mailman
+- python39Packages.mailman-hyperkitty
+- python39Packages.ormar
+- python39Packages.passlib
+- python39Packages.pg8000
+- python39Packages.pypiserver
+- python39Packages.relatorio
+- python39Packages.roombapy
+- python39Packages.sentry-sdk
+- python39Packages.slowapi
+- python39Packages.spacy
+- python39Packages.spacy-loggers
+- python39Packages.spacy-transformers
+- python39Packages.testing-postgresql
+- python39Packages.textacy
+- trytond (python39Packages.trytond)
+- python39Packages.volvooncall
+- python39Packages.wandb
+- radicale
+- radicale2
+- skytemple
+- soco-cli
+- tahoe-lafs
+- theharvester
+- tribler
+- zeroc-ice
