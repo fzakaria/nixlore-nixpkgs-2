@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtctl: init at 0.52.0
-Date: Sun, 08 May 2022 18:29:50 +0000
-Message-ID: <171734.rc867526677@nixpkgs.nixlore.dev>
-In-Reply-To: <171734.patch.7b23aa3b8720@nixpkgs.nixlore.dev>
-References: <171734@nixpkgs.nixlore.dev> <171734.patch.7b23aa3b8720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadpixi-sam-unstable: fix remote connection and add icon
+Date: Sun, 08 May 2022 18:32:09 +0000
+Message-ID: <171785.merged.1652034729@nixpkgs.nixlore.dev>
+In-Reply-To: <171785@nixpkgs.nixlore.dev>
+References: <171785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171734#discussion_r867526677
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171785
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/kubevirt/default.nix b/pkgs/tools/virtualization/kubevirt/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +, testers
-> +, kubevirt
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "kubevirt";
-> +  version = "0.52.0";
-> +  strictDeps = true;
-
-```suggestion
-```
-Thats the default already https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/go-modules/generic/default.nix#L263
+Merged into master as def194ba1eac744daf8549752978040d3ce9d9b0.
