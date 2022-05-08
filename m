@@ -1,34 +1,30 @@
 From: "Alex Eyre" <alexeeyre@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: rename @alex-eyre to @alexeyre
-Date: Sun, 08 May 2022 08:01:35 +0000
-Message-ID: <172039.patch.0f5f6f617a0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nimbo: change maintainer @alex-eyre to @alexeyre
+Date: Sun, 08 May 2022 08:01:36 +0000
+Message-ID: <172039.patch.f18b66dd983f@nixpkgs.nixlore.dev>
 In-Reply-To: <172039@nixpkgs.nixlore.dev>
 References: <172039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172039/commits/0f5f6f617a0bd880279b2178a5b85c2e07ebc4df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172039/commits/f18b66dd983f88e552fcd2b069284fe4cd0217b2
 X-GitHub-Login: ahldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/nimbo/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ea6c701ca8ce..35616b4d2126 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -530,9 +530,9 @@
-     githubId = 782180;
-     name = "Alex Vorobiev";
+diff --git a/pkgs/applications/misc/nimbo/default.nix b/pkgs/applications/misc/nimbo/default.nix
+index 8af9d1471a08..5ad86eeccd44 100644
+--- a/pkgs/applications/misc/nimbo/default.nix
++++ b/pkgs/applications/misc/nimbo/default.nix
+@@ -52,6 +52,6 @@ python3.pkgs.buildPythonApplication rec {
+     description = "Run machine learning jobs on AWS with a single command";
+     homepage = "https://github.com/nimbo-sh/nimbo";
+     license = licenses.bsl11;
+-    maintainers = with maintainers; [ alex-eyre noreferences ];
++    maintainers = with maintainers; [ alexeyre noreferences ];
    };
--  alex-eyre = {
-+  alexeyre = {
-     email = "A.Eyre@sms.ed.ac.uk";
--    github = "alex-eyre";
-+    github = "alexeyre";
-     githubId = 38869148;
-     name = "Alex Eyre";
-   };
+ }
