@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.trytond: 6.2.6 -> 6.4.0
-Date: Sun, 08 May 2022 21:56:57 +0000
-Message-ID: <171354.rc867546566@nixpkgs.nixlore.dev>
+Date: Sun, 08 May 2022 21:57:26 +0000
+Message-ID: <171354.rc867546596@nixpkgs.nixlore.dev>
 In-Reply-To: <171354.rc867542491@nixpkgs.nixlore.dev>
 References: <171354@nixpkgs.nixlore.dev> <171354.rc867542491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171354#discussion_r867546566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171354#discussion_r867546596
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  propagatedBuildInputs = [ bcrypt argon2_cffi ];
 > -  propagatedNativeBuildInputs = [ argon2_cffi ];
 
-It's not perfect, but not depending on argon2_cffi at all should also fix cross-compilation.
+cc @legendofmiracles
