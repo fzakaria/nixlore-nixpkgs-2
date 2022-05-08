@@ -1,17 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] arrow-cpp: 7.0.0 -> 8.0.0
-Date: Sun, 08 May 2022 13:26:45 +0000
-Message-ID: <171874.c1120419077@nixpkgs.nixlore.dev>
-In-Reply-To: <171874@nixpkgs.nixlore.dev>
-References: <171874@nixpkgs.nixlore.dev>
+Subject: Re: sysdig can't be compiled using clangStdenv
+Date: Sun, 08 May 2022 13:26:56 +0000
+Message-ID: <171994.c1120419102@nixpkgs.nixlore.dev>
+In-Reply-To: <171994@nixpkgs.nixlore.dev>
+References: <171994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171874#issuecomment-1120419077
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171994#issuecomment-1120419102
+X-GitHub-Login: PAI5REECHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle I just pushed a few fixes that should 1) disable the plasma store on darwin and 2) bring in the apache-beam upstream patch that fixes the failing tests.
-
-I'll run `nixpkgs-review` here shortly.
+If that's the case I can just use gcc, it's fine, sorry
