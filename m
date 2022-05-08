@@ -1,42 +1,64 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "Lana Black" <lanablack@amok.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whalebird: 4.5.2 -> 4.5.4
-Date: Sun, 08 May 2022 22:42:20 +0000
-Message-ID: <172104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whalebird: 4.5.2 -> 4.5.4
+Date: Sun, 08 May 2022 22:42:21 +0000
+Message-ID: <172104.patch.dcb178bff97a@nixpkgs.nixlore.dev>
+In-Reply-To: <172104@nixpkgs.nixlore.dev>
+References: <172104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172104/commits/dcb178bff97a36d405662b358424e8e4ea02ed6a
 X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Bump whalebird version.
-Add libdbusmenu dependency for global menu support in KDE.
-Bump electron version, since Electron 14 is marked as deprecated.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172104
-base-commit: cf1385f8a3a9ebc387347d822de1a16366117ed5
+ pkgs/applications/misc/whalebird/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix              | 4 +---
+ 2 files changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/whalebird/default.nix b/pkgs/applications/misc/whalebird/default.nix
+index 3920a3a86554..9b8a7f0a348a 100644
+--- a/pkgs/applications/misc/whalebird/default.nix
++++ b/pkgs/applications/misc/whalebird/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchurl, dpkg, autoPatchelfHook, makeWrapper, electron
+-, nodePackages, alsa-lib, gtk3, libxshmfence, mesa, nss }:
++, nodePackages, alsa-lib, gtk3, libdbusmenu, libxshmfence, mesa, nss }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "whalebird";
+-  version = "4.5.2";
++  version = "4.5.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/h3poteto/whalebird-desktop/releases/download/${version}/Whalebird-${version}-linux-x64.deb";
+-    sha256 = "sha256-4ksKXVeUGICHfx014s5g9mapS751dbexBjzyqNvk02M=";
++    sha256 = "048c2hpnlzjli8r1lcm7hd32qfsq4p9vkimrgc049yw9f15ndjpr";
+   };
+ 
+   nativeBuildInputs = [
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     nodePackages.asar
+   ];
+ 
+-  buildInputs = [ alsa-lib gtk3 libxshmfence mesa nss ];
++  buildInputs = [ alsa-lib gtk3 libdbusmenu libxshmfence mesa nss ];
+ 
+   dontConfigure = true;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2ca2700bb3fd..d6d64bfd2bd5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30510,9 +30510,7 @@ with pkgs;
+ 
+   weston = callPackage ../applications/window-managers/weston { };
+ 
+-  whalebird = callPackage ../applications/misc/whalebird {
+-    electron = electron_14;
+-  };
++  whalebird = callPackage ../applications/misc/whalebird { };
+ 
+   wio = callPackage ../applications/window-managers/wio {
+     wlroots = wlroots_0_14;
