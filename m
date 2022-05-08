@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ebbertd" <ebbertd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/phosh: add Phosh, the Phone Shell
-Date: Sat, 07 May 2022 15:56:44 +0000
-Message-ID: <153940.merged.1651939004@nixpkgs.nixlore.dev>
-In-Reply-To: <153940@nixpkgs.nixlore.dev>
-References: <153940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird-sequoia: init 91.4.1+1.2.1
+Date: Sun, 08 May 2022 08:08:26 +0000
+Message-ID: <153590.c1120371446@nixpkgs.nixlore.dev>
+In-Reply-To: <153590@nixpkgs.nixlore.dev>
+References: <153590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153940
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153590#issuecomment-1120371446
+X-GitHub-Login: ebbertd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17c252aab1772d36acd6d3f57f6512f25b6f9e9c.
+FYI: `sequoia-octopus-librnp` is now at version 1.4.0
