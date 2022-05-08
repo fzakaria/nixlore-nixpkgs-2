@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.trytond: 6.2.6 -> 6.4.0
-Date: Sun, 08 May 2022 21:35:29 +0000
-Message-ID: <171354.rc867544524@nixpkgs.nixlore.dev>
+Date: Sun, 08 May 2022 21:45:50 +0000
+Message-ID: <171354.rc867545502@nixpkgs.nixlore.dev>
 In-Reply-To: <171354.rc867542491@nixpkgs.nixlore.dev>
 References: <171354@nixpkgs.nixlore.dev> <171354.rc867542491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171354#discussion_r867544524
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171354#discussion_r867545502
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  propagatedBuildInputs = [ bcrypt argon2_cffi ];
 > -  propagatedNativeBuildInputs = [ argon2_cffi ];
 
-Why is propagatedNativeBuildInputs needed?
+For cross-compilation https://github.com/NixOS/nixpkgs/commit/1cb011217d68bb068a9b9a03f6330d5778c86738
