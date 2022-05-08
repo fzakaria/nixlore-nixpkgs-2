@@ -1,38 +1,45 @@
-From: "Matthias Thym" <git@thym.at>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pylint: add longDescription
-Date: Sun, 08 May 2022 20:24:53 +0000
-Message-ID: <172087.patch.8655fac3536b@nixpkgs.nixlore.dev>
-In-Reply-To: <172087@nixpkgs.nixlore.dev>
-References: <172087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice-fresh: 7.2.5.2 -> 7.3.3.2
+Date: Sun, 08 May 2022 20:38:36 +0000
+Message-ID: <172088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172087/commits/8655fac3536ba3564daf95544a22dd70c1dfb335
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172088
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylint/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index db6606945a7b..263632e86546 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -87,6 +87,15 @@ buildPythonPackage rec {
-   meta = with lib; {
-     homepage = "https://pylint.pycqa.org/";
-     description = "A bug and style checker for Python";
-+    longDescription = ''
-+      Pylint is a Python static code analysis tool which looks for programming errors,
-+      helps enforcing a coding standard, sniffs for code smells and offers simple
-+      refactoring suggestions.
-+      Pylint is shipped with following additional commands:
-+      - pyreverse: an UML diagram generator
-+      - symilar: an independent similarities checker
-+      - epylint: Emacs and Flymake compatible Pylint
-+    '';
-     license = licenses.gpl1Plus;
-     maintainers = with maintainers; [ totoroot ];
-   };
+Update of libreoffice-fresh to its current version.
+
+See also  #172046
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Also tested with #172046 merged. Both libreoffice version build and run.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172088
+base-commit: 219573548cbacd9d90126e39093caeb34fcaf6d2
