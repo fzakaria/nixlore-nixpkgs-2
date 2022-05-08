@@ -1,15 +1,15 @@
-From: "grindhold" <grindhold@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmerfem: make elmerfem-9.0 run properly
-Date: Sun, 08 May 2022 10:02:39 +0000
-Message-ID: <170792.c1120388043@nixpkgs.nixlore.dev>
-In-Reply-To: <170792@nixpkgs.nixlore.dev>
-References: <170792@nixpkgs.nixlore.dev>
+Subject: Re: nixos.tests.boot.biosUsb.x86_64-linux fails on hydra: "cpage out of range (5)"
+Date: Sun, 08 May 2022 10:06:49 +0000
+Message-ID: <170803.c1120388797@nixpkgs.nixlore.dev>
+In-Reply-To: <170803@nixpkgs.nixlore.dev>
+References: <170803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170792#issuecomment-1120388043
-X-GitHub-Login: grindhold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170803#issuecomment-1120388797
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything left to do in order to get this merged?
+That's bone-chilling, but on a more practical note: should we just patch `kvmclock_init` out of seabios in nixpkgs? Is using the TSC timer supposed to make a difference? I haven't noticed a speed-up, certainly not on a factor of 1000.
