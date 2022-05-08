@@ -1,27 +1,15 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtctl: init at 0.52.0
-Date: Sun, 08 May 2022 16:22:13 +0000
-Message-ID: <171734.rc867513420@nixpkgs.nixlore.dev>
-In-Reply-To: <171734.rc867451697@nixpkgs.nixlore.dev>
-References: <171734@nixpkgs.nixlore.dev> <171734.rc867451697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: remove 3.1
+Date: Sun, 08 May 2022 16:26:52 +0000
+Message-ID: <171746.c1120447980@nixpkgs.nixlore.dev>
+In-Reply-To: <171746@nixpkgs.nixlore.dev>
+References: <171746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171734#discussion_r867513420
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171746#issuecomment-1120447980
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/kubevirt/default.nix b/pkgs/tools/virtualization/kubevirt/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    command = "virtctl version --client";
-> +    version = "v${version}";
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "Client tool to use advanced features such as console access";
-> +    homepage = "https://kubevirt.io/";
-> +    license = licenses.apsl20;
-
-Fixed
+2016, a while ago: https://github.com/protocolbuffers/protobuf/releases/tag/v3.1.0
