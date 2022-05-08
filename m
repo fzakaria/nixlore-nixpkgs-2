@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] glibc: 2.34-115 -> 2.35-30
-Date: Sun, 08 May 2022 21:09:56 +0000
-Message-ID: <165979.rc867542067@nixpkgs.nixlore.dev>
+Date: Sun, 08 May 2022 23:04:07 +0000
+Message-ID: <165979.rc867552835@nixpkgs.nixlore.dev>
 In-Reply-To: <165979.rc867527782@nixpkgs.nixlore.dev>
 References: <165979@nixpkgs.nixlore.dev> <165979.rc867527782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165979#discussion_r867542067
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165979#discussion_r867552835
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      ./2.34-master.patch.gz
 > +      ./2.35-master.patch.gz
 
-Doesn't work. Can't `fetchpatch` while bootstrapping.
+`fetchurl` then
