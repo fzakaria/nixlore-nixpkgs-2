@@ -1,312 +1,39 @@
-From: "robockie" <robockie@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jemalloc: 5.2.1 -> 5.3.0
-Date: Sun, 08 May 2022 01:24:04 +0000
-Message-ID: <171859.c1120328659@nixpkgs.nixlore.dev>
-In-Reply-To: <171859@nixpkgs.nixlore.dev>
-References: <171859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh-fzf-tab: unstable-2022-02-10 -> unstable-2022-04-15
+Date: Sun, 08 May 2022 01:39:30 +0000
+Message-ID: <172010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171859#issuecomment-1120328659
-X-GitHub-Login: robockie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172010
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171859` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  95 packages marked as broken and skipped:
+###### Things done
 
-- akonadi
-- akregator
-- icedtea8_web
-- icedtea_web
-- kaddressbook
-- kalendar
-- kgpg
-- kmail
-- kontact
-- korganizer
-- libsForQt512.akonadi
-- libsForQt512.akonadi-calendar
-- libsForQt512.akonadi-calendar-tools
-- libsForQt512.akonadi-contacts
-- libsForQt512.akonadi-import-wizard
-- libsForQt512.akonadi-mime
-- libsForQt512.akonadi-notes
-- libsForQt512.akonadi-search
-- libsForQt512.akonadiconsole
-- libsForQt512.akregator
-- libsForQt512.calendarsupport
-- libsForQt512.eventviews
-- libsForQt512.incidenceeditor
-- libsForQt512.kaddressbook
-- libsForQt512.kalarm
-- libsForQt512.kalendar
-- libsForQt512.kdepim-addons
-- libsForQt512.kdepim-runtime
-- libsForQt512.kgpg
-- libsForQt512.kmail
-- libsForQt512.kmail-account-wizard
-- libsForQt512.kmailtransport
-- libsForQt512.knotes
-- libsForQt512.kontact
-- libsForQt512.korganizer
-- libsForQt512.libgravatar
-- libsForQt512.libkdepim
-- libsForQt512.libksieve
-- libsForQt512.mailcommon
-- libsForQt512.mailimporter
-- libsForQt512.mbox-importer
-- libsForQt512.messagelib
-- libsForQt512.pim-data-exporter
-- libsForQt512.pim-sieve-editor
-- libsForQt512.pimcommon
-- libsForQt512.zanshin
-- libsForQt514.akonadi
-- libsForQt514.akonadi-calendar
-- libsForQt514.akonadi-calendar-tools
-- libsForQt514.akonadi-contacts
-- libsForQt514.akonadi-import-wizard
-- libsForQt514.akonadi-mime
-- libsForQt514.akonadi-notes
-- libsForQt514.akonadi-search
-- libsForQt514.akonadiconsole
-- libsForQt514.akregator
-- libsForQt514.calendarsupport
-- libsForQt514.eventviews
-- libsForQt514.incidenceeditor
-- libsForQt514.kaddressbook
-- libsForQt514.kalarm
-- libsForQt514.kalendar
-- libsForQt514.kdepim-addons
-- libsForQt514.kdepim-runtime
-- libsForQt514.kgpg
-- libsForQt514.kmail
-- libsForQt514.kmail-account-wizard
-- libsForQt514.kmailtransport
-- libsForQt514.knotes
-- libsForQt514.kontact
-- libsForQt514.korganizer
-- libsForQt514.libgravatar
-- libsForQt514.libkdepim
-- libsForQt514.libksieve
-- libsForQt514.mailcommon
-- libsForQt514.mailimporter
-- libsForQt514.mbox-importer
-- libsForQt514.messagelib
-- libsForQt514.pim-data-exporter
-- libsForQt514.pim-sieve-editor
-- libsForQt514.pimcommon
-- libsForQt514.zanshin
-- mariadb-client
-- maxscale
-- mysql
-- mysql-client
-- nagiosPluginsOfficial
-- python310Packages.optuna
-- python310Packages.rl-coach
-- python310Packages.tensorflow-build_2
-- python39Packages.optuna
-- python39Packages.rl-coach
-- python39Packages.tensorflow-build_2
-- unixODBCDrivers.mysql
-- zanshin
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  74 packages failed to build:
-
-- arrow-cpp
-- calligra
-- ceph
-- ceph-client
-- ceph-csi
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- gpt2tc
-- kmymoney
-- libceph
-- libtensorflow
-- ocamlPackages.caqti-driver-mariadb
-- ocamlPackages.mariadb
-- parquet-tools
-- proxysql
-- python310Packages.augmax
-- python310Packages.baselines
-- python310Packages.bpycv
-- python310Packages.datafusion
-- python310Packages.datasets
-- python310Packages.db-dtypes
-- python310Packages.dm-haiku
-- python310Packages.edward
-- python310Packages.einops
-- python310Packages.google-cloud-bigquery
-- python310Packages.ibis-framework
-- python310Packages.mask-rcnn
-- python310Packages.pyarrow
-- python310Packages.snowflake-connector-python
-- python310Packages.snowflake-sqlalchemy
-- python310Packages.tensorflow (python310Packages.tensorflowWithoutCuda)
-- python310Packages.tensorflow-probability
-- python310Packages.tflearn
-- python310Packages.tokenizers
-- python310Packages.transformers
-- python39Packages.apache-beam
-- python39Packages.augmax
-- python39Packages.baselines
-- python39Packages.bpycv
-- python39Packages.datafusion
-- python39Packages.datasets
-- python39Packages.db-dtypes
-- python39Packages.dm-haiku
-- python39Packages.edward
-- python39Packages.einops
-- python39Packages.elegy
-- python39Packages.flax
-- python39Packages.google-cloud-bigquery
-- python39Packages.ibis-framework
-- python39Packages.intake
-- python39Packages.intake-parquet
-- python39Packages.mask-rcnn
-- python39Packages.optax
-- python39Packages.pyarrow
-- python39Packages.scikit-tda
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
-- python39Packages.spacy-transformers
-- python39Packages.tensorflow (python39Packages.tensorflowWithoutCuda)
-- python39Packages.tensorflow-datasets
-- python39Packages.tensorflow-probability
-- python39Packages.tensorflowWithCuda
-- python39Packages.tflearn
-- python39Packages.tokenizers
-- python39Packages.transformers
-- python39Packages.treex
-- python39Packages.umap-learn
-- qemu_full
-- samba4Full
-- snabb
-- streamlit
-- tts
-- xplayer
-
-  119 packages built:
-
-- acme-sh
-- adoptopenjdk-icedtea-web
-- autofs5
-- automysqlbackup
-- bashSnippets
-- bind
-- bitcoin-abc
-- bitcoind-abc
-- blender
-- blueberry
-- check-wmiplus
-- cinnamon.cinnamon-session
-- cinnamon.cjs
-- cinnamon.nemo
-- cinnamon.pix
-- cinnamon.warpinator
-- cinnamon.xapps
-- cinnamon.xreader
-- cinnamon.xviewer
-- clickhouse
-- collectd
-- dgraph
-- diesel-cli
-- dig
-- digikam
-- dwm-status
-- firefox
-- firefox-esr
-- firefox-esr-91-unwrapped
-- firefox-esr-wayland
-- firefox-unwrapped
-- firefox-wayland
-- firefoxPackages.librewolf
-- gnome.gnome-nettool
-- host
-- inxi
-- jemalloc
-- kotatogram-desktop
-- kotatogram-desktop-with-webkit
-- librewolf
-- librewolf-wayland
-- libsForQt5.akonadi
-- libsForQt5.akonadi-calendar
-- libsForQt5.akonadi-calendar-tools
-- libsForQt5.akonadi-contacts
-- libsForQt5.akonadi-import-wizard
-- libsForQt5.akonadi-mime
-- libsForQt5.akonadi-notes
-- libsForQt5.akonadi-search
-- libsForQt5.akonadiconsole
-- libsForQt5.akregator
-- libsForQt5.calendarsupport
-- libsForQt5.eventviews
-- libsForQt5.incidenceeditor
-- libsForQt5.kaddressbook
-- libsForQt5.kalarm
-- libsForQt5.kalendar
-- libsForQt5.kdepim-addons
-- libsForQt5.kdepim-runtime
-- libsForQt5.kgpg
-- libsForQt5.kmail
-- libsForQt5.kmail-account-wizard
-- libsForQt5.kmailtransport
-- libsForQt5.knotes
-- libsForQt5.kontact
-- libsForQt5.korganizer
-- libsForQt5.libgravatar
-- libsForQt5.libkdepim
-- libsForQt5.libksieve
-- libsForQt5.mailcommon
-- libsForQt5.mailimporter
-- libsForQt5.mbox-importer
-- libsForQt5.messagelib
-- libsForQt5.pim-data-exporter
-- libsForQt5.pim-sieve-editor
-- libsForQt5.pimcommon
-- libsForQt5.zanshin
-- lua51Packages.luadbi-mysql
-- lua52Packages.luadbi-mysql
-- lua53Packages.luadbi-mysql
-- luajitPackages.luadbi-mysql
-- lwan
-- mariadb
-- mariadb_104
-- mariadb_105
-- mariadb_107
-- mariadb_108
-- monitoring-plugins
-- nfs-ganesha
-- nmapsi4
-- openvdb
-- oven-media-engine
-- perl532Packages.MySQLDiff
-- perl534Packages.MySQLDiff
-- prometheus-varnish-exporter
-- prusa-slicer
-- python310Packages.xapp
-- python39Packages.xapp
-- rethinkdb
-- rspamd
-- rsyslog
-- shmig
-- slimerjs
-- sogo
-- sope
-- sssd
-- super-slicer (super-slicer-latest)
-- tdesktop
-- tengine
-- testssl
-- thunderbird
-- thunderbird-unwrapped
-- thunderbird-wayland
-- trojita
-- twa
-- varnish
-- varnish60
-- xed-editor
-- zoneminder
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172010
+base-commit: d707e510df39cdd8fe1d3e244371a3a9f23051d2
