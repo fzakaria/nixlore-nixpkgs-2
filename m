@@ -1,26 +1,19 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: chown user:group instead of user.group to fix warnings from coreutils 9.1
-Date: Sun, 08 May 2022 15:26:09 +0000
-Message-ID: <171703.rc867506999@nixpkgs.nixlore.dev>
-In-Reply-To: <171703.rc867506032@nixpkgs.nixlore.dev>
-References: <171703@nixpkgs.nixlore.dev> <171703.rc867506032@nixpkgs.nixlore.dev>
+Subject: Re: Building gnome failed
+Date: Sun, 08 May 2022 15:28:46 +0000
+Message-ID: <171760.c1120438472@nixpkgs.nixlore.dev>
+In-Reply-To: <171760@nixpkgs.nixlore.dev>
+References: <171760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171703#discussion_r867506999
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171760#issuecomment-1120438472
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
-> @@ -383,9 +383,9 @@ in
->          };
->          preStart = ''
->            mkdir -p /etc/tinc/${network}/hosts
-> -          chown tinc.${network} /etc/tinc/${network}/hosts
-> +          chown tinc:${network} /etc/tinc/${network}/hosts
->            mkdir -p /etc/tinc/${network}/invitations
-> -          chown tinc.${network} /etc/tinc/${network}/invitations
-> +          chown tinc:${network} /etc/tinc/${network}/invitations
+> meson.build:62:0: �[1;31mERROR:�[0m Dependency "tracker-control-2.0" not found, tried pkgconfig
 
-Sorry about that, I will make a PR
+For the build log you posted, gnome-documents has been [archived](https://gitlab.gnome.org/Archive/gnome-documents) on upstream and marked as broken in Nixpkgs because it does not support Tracker 3 so the build failure is expected.
+
+https://github.com/NixOS/nixpkgs/blob/72cce37c479161163a436a9a2ee642532856790d/pkgs/desktops/gnome/apps/gnome-documents/default.nix#L120
