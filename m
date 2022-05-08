@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.tests.boot.biosUsb.x86_64-linux fails on hydra: "cpage out of range (5)"
-Date: Sun, 08 May 2022 12:07:22 +0000
-Message-ID: <170803.c1120406743@nixpkgs.nixlore.dev>
-In-Reply-To: <170803@nixpkgs.nixlore.dev>
-References: <170803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amberol: 0.4.3 -> 0.6.0
+Date: Sun, 08 May 2022 13:07:53 +0000
+Message-ID: <171022.merged.1652015273@nixpkgs.nixlore.dev>
+In-Reply-To: <171022@nixpkgs.nixlore.dev>
+References: <171022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170803#issuecomment-1120406743
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171022
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right. Actually we'd need to change the seabios shipped with qemu, not the one in nixpkgs.
-
-I think you can override the one shipped with qemy by passing a `bios =` to the test - just have to use `CONFIG_CSM=n` (and `CONFIG_TSC_TIMER=n`) while building seabios
+Merged into master as ed87bd6874493acd17137269aae0add4b7afed63.
