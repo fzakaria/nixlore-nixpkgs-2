@@ -1,22 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {teamviewer, pygtk}: set outputs to reduce runtime closure
-Date: Sun, 08 May 2022 14:47:13 +0000
-Message-ID: <171640.rc867502147@nixpkgs.nixlore.dev>
-In-Reply-To: <171640.patch.caa832cbc6a4@nixpkgs.nixlore.dev>
-References: <171640@nixpkgs.nixlore.dev> <171640.patch.caa832cbc6a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: chown user:group instead of user.group to fix warnings from coreutils 9.1
+Date: Sun, 08 May 2022 15:17:39 +0000
+Message-ID: <171703.rc867506032@nixpkgs.nixlore.dev>
+In-Reply-To: <171703.patch.59a76614f321@nixpkgs.nixlore.dev>
+References: <171703@nixpkgs.nixlore.dev> <171703.patch.59a76614f321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171640#discussion_r867502147
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171703#discussion_r867506032
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-> @@ -18,6 +18,7 @@ mkDerivation rec {
->      tar xf data.tar.*
->    '';
->  
-> +  outputs = [ "out" "dev" ];
+> diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
+> @@ -383,9 +383,9 @@ in
+>          };
+>          preStart = ''
+>            mkdir -p /etc/tinc/${network}/hosts
+> -          chown tinc.${network} /etc/tinc/${network}/hosts
+> +          chown tinc:${network} /etc/tinc/${network}/hosts
+>            mkdir -p /etc/tinc/${network}/invitations
+> -          chown tinc.${network} /etc/tinc/${network}/invitations
+> +          chown tinc:${network} /etc/tinc/${network}/invitations
 
-By convention, `outputs` attribute goes between `pname`/`version` and `src`. See https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887.
+This is not correct. The group is actually called tinc.${network}.
