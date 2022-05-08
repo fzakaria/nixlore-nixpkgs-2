@@ -1,39 +1,57 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice-fresh: 7.2.5.2 -> 7.3.3.2
-Date: Sun, 08 May 2022 21:01:58 +0000
-Message-ID: <172088.c1120486407@nixpkgs.nixlore.dev>
-In-Reply-To: <172088@nixpkgs.nixlore.dev>
-References: <172088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] strictDeps fixes and xcbutilerrors add dev output
+Date: Sun, 08 May 2022 21:04:01 +0000
+Message-ID: <172093.c1120486663@nixpkgs.nixlore.dev>
+In-Reply-To: <172093@nixpkgs.nixlore.dev>
+References: <172093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172088#issuecomment-1120486407
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172093#issuecomment-1120486663
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When both PR's are applied:
+Result of `nixpkgs-review pr 172093` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is a semi-automatic executed nixpkgs-review with nixpkgs-review-checks extension. It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+  39 packages built:
 
-Result of nixpkgs-review run on x86_64-linux 1
-
-1 package failed to build and already failed to build on hydra master:
-
-- libreoffice-qt: log was empty
-
-13 packages built:
-
-- jpsxdec
-- libreoffice (libreoffice-still)
-- libreoffice-fresh
-- libreoffice-fresh-unwrapped
-- libreoffice-still-unwrapped
-- openlp
-- openlpFull
-- paperwork
-- python310Packages.paperwork-backend
-- python310Packages.paperwork-shell
-- python39Packages.paperwork-backend
-- python39Packages.paperwork-shell
-- unoconv
+- cage
+- cagebreak
+- cardboard
+- dwl
+- fnott
+- hikari
+- labwc
+- nwg-launchers
+- nwg-panel
+- phoc
+- phosh
+- python310Packages.pywlroots
+- python39Packages.pywlroots
+- qt-video-wlr
+- qtile
+- river
+- rivercarro
+- sway
+- sway-contrib.grimshot
+- sway-unwrapped
+- swaybg
+- swayidle
+- swaylock
+- swaylock-effects
+- swaylock-fancy
+- tinywl
+- waybar
+- waybox
+- wayfire
+- wayfireApplications-unwrapped.wayfire
+- wayfireApplications-unwrapped.wayfirePlugins.wf-shell
+- wayfireApplications-unwrapped.wcm
+- wayfireApplications-unwrapped.wlroots
+- wcm
+- wio
+- wl-gammactl
+- wlroots
+- xorg.xcbutilerrors
+- yambar
