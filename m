@@ -1,55 +1,52 @@
 From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/proxmox-image: use qemu 6.2 for building VMA
-Date: Sun, 08 May 2022 17:28:16 +0000
-Message-ID: <172076.patch.148b6da2a785@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/release: add proxmox LXC and VMA
+Date: Sun, 08 May 2022 17:28:17 +0000
+Message-ID: <172076.patch.0c0ea441e7a1@nixpkgs.nixlore.dev>
 In-Reply-To: <172076@nixpkgs.nixlore.dev>
 References: <172076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172076/commits/148b6da2a785371127eb52f0c37bd3421ce5db6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172076/commits/0c0ea441e7a1fbbbccd1fdfbf998932fa14d75ac
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/virtualisation/proxmox-image.nix  | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ nixos/release.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
-index c537d5aed447..e07d1d1eb3fc 100644
---- a/nixos/modules/virtualisation/proxmox-image.nix
-+++ b/nixos/modules/virtualisation/proxmox-image.nix
-@@ -127,16 +127,26 @@ with lib;
-       name = "proxmox-${cfg.filenameSuffix}";
-       postVM = let
-         # Build qemu with PVE's patch that adds support for the VMA format
--        vma = pkgs.qemu_kvm.overrideAttrs ( super: {
-+        vma = pkgs.qemu_kvm.overrideAttrs ( super: rec {
+diff --git a/nixos/release.nix b/nixos/release.nix
+index beafdf9ff5bc..65dc885ff8c7 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -221,6 +221,29 @@ in rec {
+ 
+   );
+ 
++  # KVM image for proxmox in VMA format
++  proxmoxImage = forMatchingSystems [ "x86_64-linux" ] (system:
++    with import ./.. { inherit system; };
 +
-+          # proxmox's VMA patch doesn't work with qemu 7.0 yet
-+          version = "6.2.0";
-+          src = pkgs.fetchurl {
-+            url= "https://download.qemu.org/qemu-${version}.tar.xz";
-+            hash = "sha256-aOFdjkWsVjJuC5pK+otJo9/oq6NIgiHQmMhGmLymW0U=";
-+          };
++    hydraJob ((import lib/eval-config.nix {
++      inherit system;
++      modules = [
++        ./modules/virtualisation/proxmox-image.nix
++      ];
++    }).config.system.build.VMA)
++  );
 +
-           patches = let
--            rev = "cc707c362ea5c8d832aac270d1ffa7ac66a8908f";
--            path = "debian/patches/pve/0025-PVE-Backup-add-vma-backup-format-code.patch";
-+            rev = "b37b17c286da3d32945fbee8ee4fd97a418a50db";
-+            path = "debian/patches/pve/0026-PVE-Backup-add-vma-backup-format-code.patch";
-             vma-patch = pkgs.fetchpatch {
--              url = "https://git.proxmox.com/?p=pve-qemu.git;a=blob_plain;hb=${rev};f=${path}";
--              sha256 = "1z467xnmfmry3pjy7p34psd5xdil9x0apnbvfz8qbj0bf9fgc8zf";
-+              url = "https://git.proxmox.com/?p=pve-qemu.git;a=blob_plain;h=${rev};f=${path}";
-+              hash = "sha256-siuDWDUnM9Zq0/L2Faww3ELAOUHhVIHu5RAQn6L4Atc=";
-             };
--          in super.patches ++ [ vma-patch ];
-+          in [ vma-patch ];
++  # LXC tarball for proxmox
++  proxmoxLXC = forMatchingSystems [ "x86_64-linux" ] (system:
++    with import ./.. { inherit system; };
 +
-           buildInputs = super.buildInputs ++ [ pkgs.libuuid ];
-+
-         });
-       in
-       ''
++    hydraJob ((import lib/eval-config.nix {
++      inherit system;
++      modules = [
++        ./modules/virtualisation/proxmox-lxc.nix
++      ];
++    }).config.system.build.tarball)
++  );
+ 
+   # A disk image that can be imported to Amazon EC2 and registered as an AMI
+   amazonImage = forMatchingSystems [ "x86_64-linux" "aarch64-linux" ] (system:
