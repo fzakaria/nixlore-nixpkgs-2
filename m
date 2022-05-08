@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.tests.boot.biosUsb.x86_64-linux fails on hydra: "cpage out of range (5)"
-Date: Sun, 08 May 2022 10:06:49 +0000
-Message-ID: <170803.c1120388797@nixpkgs.nixlore.dev>
-In-Reply-To: <170803@nixpkgs.nixlore.dev>
-References: <170803@nixpkgs.nixlore.dev>
+Subject: Re: Firejail default whitelist .nix-profile
+Date: Sun, 08 May 2022 10:15:46 +0000
+Message-ID: <170784.c1120390143@nixpkgs.nixlore.dev>
+In-Reply-To: <170784@nixpkgs.nixlore.dev>
+References: <170784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170803#issuecomment-1120388797
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170784#issuecomment-1120390143
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's bone-chilling, but on a more practical note: should we just patch `kvmclock_init` out of seabios in nixpkgs? Is using the TSC timer supposed to make a difference? I haven't noticed a speed-up, certainly not on a factor of 1000.
+Fixed upstream and downstream, thank you everyone :D
