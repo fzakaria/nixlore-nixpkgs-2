@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgt: 1.0.81 -> 1.0.82
-Date: Sun, 08 May 2022 06:08:57 +0000
-Message-ID: <167585.merged.1651990137@nixpkgs.nixlore.dev>
-In-Reply-To: <167585@nixpkgs.nixlore.dev>
-References: <167585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygo: 0.16.0 -> 0.23.0
+Date: Sun, 08 May 2022 11:55:03 +0000
+Message-ID: <167556.c1120404558@nixpkgs.nixlore.dev>
+In-Reply-To: <167556@nixpkgs.nixlore.dev>
+References: <167556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167585
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167556#issuecomment-1120404558
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3923b79101b9dc91e839602079442bfbfb1bd9d.
+Superseded by https://github.com/NixOS/nixpkgs/pull/157129.
