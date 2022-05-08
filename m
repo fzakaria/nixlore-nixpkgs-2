@@ -1,30 +1,47 @@
-From: "posch" <posch@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 21.08.7.1 -> 21.08.8.2
-Date: Sun, 08 May 2022 19:45:05 +0000
-Message-ID: <172071.rc867534228@nixpkgs.nixlore.dev>
-In-Reply-To: <172071.rc867524216@nixpkgs.nixlore.dev>
-References: <172071@nixpkgs.nixlore.dev> <172071.rc867524216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtkdialog: pull gentoo patch for -fno-common toolchains
+Date: Sun, 08 May 2022 19:49:26 +0000
+Message-ID: <172081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172071#discussion_r867534228
-X-GitHub-Login: posch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172081
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-> @@ -49,15 +52,17 @@ stdenv.mkDerivation rec {
-> [...]
->    configureFlags = with lib;
->      [ "--with-freeipmi=${freeipmi}"
->        "--with-hwloc=${hwloc.dev}"
-> +      "--with-json=${json_c.dev}"
-> +      "--with-jwt=${libjwt}"
->        "--with-lz4=${lz4.dev}"
->        "--with-munge=${munge}"
-> -      "--with-zlib=${zlib}"
+Without the change build fails on -fno-common toolchains like upstream
+gcc-10:
 
-I don't think slurm is still using zlib.
-There is no "--with-zlib" configure option.
-grep doesn't show any potential uses of zlib.
-The NEWS file indicates that zlib was replaced with lz4 in 16.05.0rc1.
+    $ nix build -L --impure --expr 'with import ./. {}; gtkdialog.overrideAttrs (oa: {   NIX_CFLAGS_COMPILE = (oa.NIX_CFLAGS_COMPILE or []) ++ ["-fno-common"]; })'
+    ...
+    ld: widget_window.o:/build/gtkdialog-0.8.3/src/gtkdialog.h:43:
+      multiple definition of `function_signals_block'; gtkdialog.o:/build/gtkdialog-0.8.3/src/gtkdialog.h:43: first defined here
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172081
+base-commit: 938dddf99ff7b132ae09a4fd3d3ec090d076d156
