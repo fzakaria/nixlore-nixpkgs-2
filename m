@@ -1,15 +1,27 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "grindhold" <grindhold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] arrow-cpp: 7.0.0 -> 8.0.0
-Date: Sun, 08 May 2022 15:02:03 +0000
-Message-ID: <171874.c1120434302@nixpkgs.nixlore.dev>
-In-Reply-To: <171874@nixpkgs.nixlore.dev>
-References: <171874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgtkflow: init at 0.8.0
+Date: Sun, 08 May 2022 15:08:59 +0000
+Message-ID: <172050.rc867504953@nixpkgs.nixlore.dev>
+In-Reply-To: <172050.rc867501605@nixpkgs.nixlore.dev>
+References: <172050@nixpkgs.nixlore.dev> <172050.rc867501605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171874#issuecomment-1120434302
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172050#discussion_r867504953
+X-GitHub-Login: grindhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle Both failing packages are also failing on `master`.
+> diff --git a/pkgs/development/libraries/libgtkflow/default.nix b/pkgs/development/libraries/libgtkflow/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    "-Denable_valadoc=true"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Flow graph widget for Gtk3";
+> +    homepage = "https://notabug.org/grindhold/libgtkflow";
+> +    maintainers = with maintainers; [ grindhold ];
+> +    license = licenses.lgpl3;
+
+done
