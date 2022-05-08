@@ -1,23 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
-Date: Sun, 08 May 2022 03:23:16 +0000
-Message-ID: <172009.rc867428815@nixpkgs.nixlore.dev>
-In-Reply-To: <172009@nixpkgs.nixlore.dev>
-References: <172009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcmidi: 2022.04.28 -> 2022.05.05
+Date: Sun, 08 May 2022 03:24:21 +0000
+Message-ID: <172007.merged.1651980261@nixpkgs.nixlore.dev>
+In-Reply-To: <172007@nixpkgs.nixlore.dev>
+References: <172007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#discussion_r867428815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172007
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/mongodb/v4_0.nix b/pkgs/servers/nosql/mongodb/v4_0.nix
-> @@ -12,6 +12,6 @@ in buildMongoDB {
->    version = "4.0.27";
->    sha256 = "sha256-ct33mnK4pszhYM4Is7j0GZQRyi8i8Qmy0wcklyq5LjM=";
->    patches =
-> -    [ ./forget-build-dependencies.patch ./mozjs-45_fix-3-byte-opcode.patch ]
-> +    [ ./forget-build-dependencies.patch ./mozjs-45_fix-3-byte-opcode.patch ./mongodb-4.4.1-gcc11.patch ./mongodb-4.0-glibc-2.34.patch ] # https://github.com/NixOS/nixpkgs/issues/171928 https://gitweb.gentoo.org/repo/gentoo.git/tree/dev-db/mongodb/files/mongodb-4.4.1-gcc11.patch https://gitweb.gentoo.org/repo/gentoo.git/tree/dev-db/mongodb/files/mongodb-5.0.2-glibc-2.34.patch
-
-Quite long now, please multiline
+Merged into master as e702cc94a34caa6fceaea48aa459402d08862afc.
