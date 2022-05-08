@@ -1,17 +1,17 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update
-Date: Sun, 08 May 2022 21:34:10 +0000
-Message-ID: <172096.c1120490720@nixpkgs.nixlore.dev>
-In-Reply-To: <172096@nixpkgs.nixlore.dev>
-References: <172096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] strictDeps fixes and xcbutilerrors add dev output
+Date: Sun, 08 May 2022 21:34:59 +0000
+Message-ID: <172093.r965482380@nixpkgs.nixlore.dev>
+In-Reply-To: <172093@nixpkgs.nixlore.dev>
+References: <172093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172096#issuecomment-1120490720
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172093#pullrequestreview-965482380
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @teto as mentioned.
+Approved.
 
-I am currently running nixpkgs-review, will post the results, when done.
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
