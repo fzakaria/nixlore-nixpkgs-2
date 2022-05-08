@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rox-filer: pull upstream fix for -fno-common toolchains
-Date: Sun, 08 May 2022 09:41:37 +0000
-Message-ID: <172044.merged.1652002897@nixpkgs.nixlore.dev>
-In-Reply-To: <172044@nixpkgs.nixlore.dev>
-References: <172044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.0.10 -> 11.0.11
+Date: Sun, 08 May 2022 09:55:07 +0000
+Message-ID: <171804.merged.1652003707@nixpkgs.nixlore.dev>
+In-Reply-To: <171804@nixpkgs.nixlore.dev>
+References: <171804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172044
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171804
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7435e73c921d8ac032f7aabd2523e89edf68ada.
+Merged into master as cdb1067df41058dfe369b1d61349daf9385d7475.
