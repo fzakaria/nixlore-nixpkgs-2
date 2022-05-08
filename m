@@ -1,30 +1,30 @@
 From: "Alex Eyre" <alexeeyre@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nimbo: change maintainer @alex-eyre to @alexeyre
-Date: Sun, 08 May 2022 08:01:36 +0000
-Message-ID: <172039.patch.f18b66dd983f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] scli: change maintainer @alex-eyre to @alexeyre
+Date: Sun, 08 May 2022 08:01:37 +0000
+Message-ID: <172039.patch.08085640ee10@nixpkgs.nixlore.dev>
 In-Reply-To: <172039@nixpkgs.nixlore.dev>
 References: <172039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172039/commits/f18b66dd983f88e552fcd2b069284fe4cd0217b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172039/commits/08085640ee1094bb5fa18b0e962ae64c8f6cc1d8
 X-GitHub-Login: ahldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/nimbo/default.nix | 2 +-
+ pkgs/applications/misc/scli/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/nimbo/default.nix b/pkgs/applications/misc/nimbo/default.nix
-index 8af9d1471a08..5ad86eeccd44 100644
---- a/pkgs/applications/misc/nimbo/default.nix
-+++ b/pkgs/applications/misc/nimbo/default.nix
-@@ -52,6 +52,6 @@ python3.pkgs.buildPythonApplication rec {
-     description = "Run machine learning jobs on AWS with a single command";
-     homepage = "https://github.com/nimbo-sh/nimbo";
-     license = licenses.bsl11;
--    maintainers = with maintainers; [ alex-eyre noreferences ];
-+    maintainers = with maintainers; [ alexeyre noreferences ];
+diff --git a/pkgs/applications/misc/scli/default.nix b/pkgs/applications/misc/scli/default.nix
+index 6a32b395be9d..9729301f6e74 100644
+--- a/pkgs/applications/misc/scli/default.nix
++++ b/pkgs/applications/misc/scli/default.nix
+@@ -47,6 +47,6 @@ python3.pkgs.buildPythonApplication rec {
+     description = "Simple terminal user interface for Signal";
+     homepage = "https://github.com/isamert/scli";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ alex-eyre ];
++    maintainers = with maintainers; [ alexeyre ];
    };
  }
