@@ -1,22 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netcat-openbsd: init at 1.218-5
-Date: Sun, 08 May 2022 21:08:57 +0000
-Message-ID: <171953.rc867541957@nixpkgs.nixlore.dev>
-In-Reply-To: <171953.rc867521794@nixpkgs.nixlore.dev>
-References: <171953@nixpkgs.nixlore.dev> <171953.rc867521794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add `lmathx` and `lmpfrlib` Lua packages
+Date: Sun, 08 May 2022 21:16:30 +0000
+Message-ID: <171975.c1120488354@nixpkgs.nixlore.dev>
+In-Reply-To: <171975@nixpkgs.nixlore.dev>
+References: <171975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171953#discussion_r867541957
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171975#issuecomment-1120488354
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -850,7 +850,6 @@ mapAliases ({
->    navit = throw "navit has been removed from nixpkgs, due to being unmaintained"; # Added 2021-06-07
->    ncat = throw "'ncat' has been renamed to/replaced by 'nmap'"; # Converted to throw 2022-02-22
->    neap = throw "neap was removed from nixpkgs, as it relies on python2"; # Added 2022-01-12
-> -  netcat-openbsd = throw "'netcat-openbsd' has been renamed to/replaced by 'libressl.nc'"; # Converted to throw 2022-02-22
+I’ve thought I wouldn’t clutter up the commit message with all Lua versions in existence so let’s trigger this manually
 
-So why was it removed, in the first place?
+@ofborg build luaPackages.lmathx lua51Packages.lmathx lua53Packages.lmathx lua5_4.pkgs.lmathx
+@ofborg build lua5_4.pkgs.lmpfrlib
+
+(why is there no lua54Packages?)
