@@ -1,36 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abcmidi: 2022.04.28 -> 2022.05.05
-Date: Sun, 08 May 2022 00:47:05 +0000
-Message-ID: <172007.patch.ec31b56db168@nixpkgs.nixlore.dev>
-In-Reply-To: <172007@nixpkgs.nixlore.dev>
-References: <172007@nixpkgs.nixlore.dev>
+Subject: Reorg Nixpkgs --- rip off bandaid approach
+Date: Sun, 08 May 2022 00:57:59 +0000
+Message-ID: <172008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172007/commits/ec31b56db168022642cbc33315209debf7aea730
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172008
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/abcmidi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
-index cd2661128a9a..c50a49255c9f 100644
---- a/pkgs/tools/audio/abcmidi/default.nix
-+++ b/pkgs/tools/audio/abcmidi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abcMIDI";
--  version = "2022.04.28";
-+  version = "2022.05.05";
- 
-   src = fetchzip {
-     url = "https://ifdo.ca/~seymour/runabc/${pname}-${version}.zip";
--    hash = "sha256-a/zFCxdy+GTh5daZO7QBHWeeJ1dead3Dn7dk02jBnc0=";
-+    hash = "sha256-QGCws+S6Mfv0uQcfKg2DbRWS34UAeG17Z+YAyswVAFc=";
-   };
- 
-   meta = with lib; {
+Nixpkgs' architecture is not the best. Issues:
+
+ - Leaks memory: too many cycles mean nothing can be GC'd
+ - overriding is gross: We should compose small parts into the final thing we want. "Modifying" the whole post composition is fundamentally anti-declarative 
+
+## Potential solution
+
+- I think we need to expose all the functions we `callPackage` on their own.
+- As a middle ground, also expose the function to be fixed ("all packages") but no fixed point "yet"
+- derivations shouldn't leak either inputs, but just return string (single output) or record of strings. Anything we want to expose should be done with `passthru`
+- No `.override` `.overrideAttrs` `.extend` or similar. If you want something different, you need to rebuild the fixed point manually.
+
+This is a radical shift that would make many "minor" overrides quite a bit more annoying, in addition to other breakage. But I think it would also put us on a much firmer, more sustainable foundation. Any idea how we get there incrementally?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172008
