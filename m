@@ -1,15 +1,22 @@
-From: "mtoohey31" <mtoohey31@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wasm-pack attempts to build or download and run executables.
-Date: Fri, 06 May 2022 03:12:40 +0000
-Message-ID: <156890.c1119221502@nixpkgs.nixlore.dev>
-In-Reply-To: <156890@nixpkgs.nixlore.dev>
-References: <156890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redli: init at 0.5.2
+Date: Sun, 08 May 2022 17:17:22 +0000
+Message-ID: <156740.rc867519166@nixpkgs.nixlore.dev>
+In-Reply-To: <156740.patch.a504cc120400@nixpkgs.nixlore.dev>
+References: <156740@nixpkgs.nixlore.dev> <156740.patch.a504cc120400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156890#issuecomment-1119221502
-X-GitHub-Login: mtoohey31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156740#discussion_r867519166
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some operations, `wasm-pack` also looks for `wasm-opt` from [`binaryen`](https://github.com/webassembly/binaryen), so if we're planning on making `wasm-pack` depend on `wasm-bindgen-cli` so it doesn't try to fetch it, it should also depend on `binaryen`.
+> diff --git a/pkgs/tools/networking/redli/default.nix b/pkgs/tools/networking/redli/default.nix
+> @@ -0,0 +1,22 @@
+> +{ buildGoModule, fetchFromGitHub, lib }:
+
+```suggestion
+{ buildGoModule, fetchFromGitHub, lib }:
+
+```
