@@ -1,27 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add "check cherry-picks" github action
-Date: Sun, 08 May 2022 22:48:51 +0000
-Message-ID: <172098.rc867551352@nixpkgs.nixlore.dev>
-In-Reply-To: <172098@nixpkgs.nixlore.dev>
-References: <172098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] waylandpp: 0.2.10 -> 1.0.0
+Date: Sun, 08 May 2022 22:49:19 +0000
+Message-ID: <172097.rc867551405@nixpkgs.nixlore.dev>
+In-Reply-To: <172097.patch.bdfd36679c00@nixpkgs.nixlore.dev>
+References: <172097@nixpkgs.nixlore.dev> <172097.patch.bdfd36679c00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172098#discussion_r867551352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172097#discussion_r867551405
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-cherry-pick.yml b/.github/workflows/check-cherry-pick.yml
-> @@ -0,0 +1,76 @@
-> [...]
-> +    if: github.repository_owner == 'NixOS'
-> +    steps:
-> +    - uses: actions/checkout@v3
-> +      with:
-> +        fetch-depth: 0
-> +    - name: Check cherry-picks
-> +      run: |
-> +        # Find alleged cherry-picks
+> diff --git a/pkgs/development/libraries/waylandpp/default.nix b/pkgs/development/libraries/waylandpp/default.nix
+> @@ -17,13 +18,13 @@ assert docSupport -> doxygen != null;
+>  with lib;
 
-I think we should put that as script into the workflow directory to have editor support for highlighting and linting tools.
+```suggestion
+```
+Please apply more locally where needed.
