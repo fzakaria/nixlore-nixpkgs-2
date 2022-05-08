@@ -1,27 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.markdown: 3.3.6 -> 3.3.7
-Date: Sun, 08 May 2022 23:09:50 +0000
-Message-ID: <171719.rc867553467@nixpkgs.nixlore.dev>
-In-Reply-To: <171719.rc867552748@nixpkgs.nixlore.dev>
-References: <171719@nixpkgs.nixlore.dev> <171719.rc867552748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: remove 3.1
+Date: Sun, 08 May 2022 23:25:40 +0000
+Message-ID: <171746.c1120507290@nixpkgs.nixlore.dev>
+In-Reply-To: <171746@nixpkgs.nixlore.dev>
+References: <171746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171719#discussion_r867553467
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171746#issuecomment-1120507290
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/markdown/default.nix b/pkgs/development/python-modules/markdown/default.nix
-> @@ -9,14 +9,16 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "markdown";
-> -  version = "3.3.6";
-> +  version = "3.3.7";
->  
->    disabled = pythonOlder "3.6";
->  
-> +  format = "setuptools";
+> Do we want to add a throw to aliases? It doesn't seem likely anyone's still using this tbh.
 
-Why?
+Not usually done for versioned packages like this.
+
+---
+
+Are there others we can drop, too?
