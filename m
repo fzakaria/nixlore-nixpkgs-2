@@ -1,44 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mongodb: 4.0, 4.2, 4.4 and 5.0 broken at master
-Date: Sun, 08 May 2022 20:11:34 +0000
-Message-ID: <171928.c1120480217@nixpkgs.nixlore.dev>
-In-Reply-To: <171928@nixpkgs.nixlore.dev>
-References: <171928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] beets: major refactoring
+Date: Sun, 08 May 2022 20:18:49 +0000
+Message-ID: <172032.rc867537481@nixpkgs.nixlore.dev>
+In-Reply-To: <172032.patch.ddf809d7805e@nixpkgs.nixlore.dev>
+References: <172032@nixpkgs.nixlore.dev> <172032.patch.ddf809d7805e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171928#issuecomment-1120480217
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172032#discussion_r867537481
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting note on `openssl` library:
-https://github.com/mongodb/mongo/blob/master/SConstruct#L4043
+> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
+> @@ -1,279 +1,37 @@
+> [...]
+> -    license = licenses.mit;
+> -    maintainers = with maintainers; [ aszlig doronbehar lovesegfault pjones ];
+> -    platforms = platforms.linux;
+> -  };
+> -}
+> +  beets-alternatives = callPackage ./plugins/alternatives.nix { beets = self.beets-minimal; };
+> +  beets-copyartifacts = callPackage ./plugins/copyartifacts.nix { beets = self.beets-minimal; };
+> +  beets-extrafiles = callPackage ./plugins/extrafiles.nix { beets = self.beets-minimal; };
 
-As a test, try to lock `stdenv = gcc10Stdenv;`.
-
-
-At `pkgs/top-level/all-packages.nix`:
-```
-  mongodb-5_0 = callPackage ../servers/nosql/mongodb/5.0.nix {
-    sasl = cyrus_sasl;
-    boost = boost17x.override { enableShared = false; };
-    inherit (darwin) cctools;
-    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-    ###
-    stdenv = gcc10Stdenv;
-    ###
-  };
-```
-
-At `pkgs/servers/nosql/mongodb/5.0.nix`:
-```
-  buildMongoDB = callPackage ./mongodb.nix {
-    inherit sasl boost Security CoreFoundation cctools stdenv;
-  };
-```
-Add `stdenv` there. ^
-If only added to top level, wouldn't work.
-
-My host is under powered to build mongodb. So I don't know if this works.
-Leave feedback if you can build it. (Also I'm curious to know if it works or not.)
+Shouldn't these attributes not have the `beets-` prefix?
