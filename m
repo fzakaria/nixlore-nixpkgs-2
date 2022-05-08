@@ -1,55 +1,54 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] beetsPackages.beets-copyartifacts: use pytest
-Date: Sun, 08 May 2022 05:33:10 +0000
-Message-ID: <172032.patch.874994bcb841@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] beetsPackages.beets-extrafiles: use pytest
+Date: Sun, 08 May 2022 05:33:11 +0000
+Message-ID: <172032.patch.7a2d33cdf342@nixpkgs.nixlore.dev>
 In-Reply-To: <172032@nixpkgs.nixlore.dev>
 References: <172032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172032/commits/874994bcb84119bbdf6588a5d565d36c320d860a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172032/commits/7a2d33cdf342a8a2858ba267e4b17df2058b006b
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/beets/plugins/copyartifacts.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/tools/audio/beets/plugins/extrafiles.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/audio/beets/plugins/copyartifacts.nix b/pkgs/tools/audio/beets/plugins/copyartifacts.nix
-index a1e8470c4e5e..623ca2fcf172 100644
---- a/pkgs/tools/audio/beets/plugins/copyartifacts.nix
-+++ b/pkgs/tools/audio/beets/plugins/copyartifacts.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, beets, python3Packages, glibcLocales }:
-+{ lib, fetchFromGitHub, beets, python3Packages }:
+diff --git a/pkgs/tools/audio/beets/plugins/extrafiles.nix b/pkgs/tools/audio/beets/plugins/extrafiles.nix
+index a6a5eb1e1bdb..7cd4c76d5045 100644
+--- a/pkgs/tools/audio/beets/plugins/extrafiles.nix
++++ b/pkgs/tools/audio/beets/plugins/extrafiles.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchFromGitHub, beets, python3Packages }:
  
- python3Packages.buildPythonApplication {
-   pname = "beets-copyartifacts";
-@@ -15,20 +15,20 @@ python3Packages.buildPythonApplication {
-     sed -i -e '/install_requires/,/\]/{/beets/d}' setup.py
-     sed -i -e '/namespace_packages/d' setup.py
-     printf 'from pkgutil import extend_path\n__path__ = extend_path(__path__, __name__)\n' >beetsplug/__init__.py
--
--    # Skip test which is already failing upstream.
--    sed -i -e '1i import unittest' \
--           -e 's/\(^ *\)# failing/\1@unittest.skip/' \
--           tests/test_reimport.py
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication {
+   pname = "beets-extrafiles";
+   version = "unstable-2020-12-13";
+ 
+@@ -17,17 +17,21 @@ python3Packages.buildPythonApplication rec {
+     sed -i -e 's/mediafile~=0.6.0/mediafile>=0.6.0/' setup.py
    '';
  
--  nativeBuildInputs = [ beets python3Packages.nose glibcLocales ];
-+  pytestFlagsArray = [ "-r fEs" ];
+-  nativeBuildInputs = [ beets ];
+-
+   propagatedBuildInputs = with python3Packages; [ mediafile ];
  
--  checkPhase = "LANG=en_US.UTF-8 nosetests";
-+  checkInputs = with python3Packages; [
-+    pytestCheckHook
++  checkInputs = [
++    python3Packages.pytestCheckHook
 +    beets
-+    six
 +  ];
++
+   preCheck = ''
+-    HOME=$TEMPDIR
++    HOME="$(mktemp -d)"
+   '';
  
    meta = {
-     description = "Beets plugin to move non-music files during the import process";
-     homepage = "https://github.com/sbarakat/beets-copyartifacts";
+     homepage = "https://github.com/Holzhaus/beets-extrafiles";
+     description = "A plugin for beets that copies additional files and directories during the import process";
      license = lib.licenses.mit;
 +    inherit (beets.meta) platforms;
    };
