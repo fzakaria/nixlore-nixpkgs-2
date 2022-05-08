@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rox-filer: pull upstream fix for -fno-common toolchains
-Date: Sun, 08 May 2022 08:32:06 +0000
-Message-ID: <172044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rox-filer: pull upstream fix for -fno-common toolchains
+Date: Sun, 08 May 2022 08:32:07 +0000
+Message-ID: <172044.patch.387d083590c9@nixpkgs.nixlore.dev>
+In-Reply-To: <172044@nixpkgs.nixlore.dev>
+References: <172044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172044/commits/387d083590c959d02f5a606937d5ffc9088e24d8
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,31 +24,55 @@ gcc-10 fails as:
 
 While at it normalized local patch against top-level source tree
 to ease application of upstream patches as is.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172044
-base-commit: 861e3cecbb1703135a90b56326c0e783a5d4dc3f
+ pkgs/desktops/rox/rox-filer/default.nix              | 12 ++++++++++--
+ .../rox-filer/rox-filer-2.11-in-source-build.patch   |  4 ++--
+ 2 files changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/rox/rox-filer/default.nix b/pkgs/desktops/rox/rox-filer/default.nix
+index 032209c2f182..e26c90592252 100644
+--- a/pkgs/desktops/rox/rox-filer/default.nix
++++ b/pkgs/desktops/rox/rox-filer/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , pkg-config
+ , wrapGAppsHook
+ , libxml2
+@@ -27,13 +28,20 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./rox-filer-2.11-in-source-build.patch
++    # Pull upstream fix for -fno-common toolchains like upstream gcc-10:
++    #   https://github.com/rox-desktop/rox-filer/pull/15
++    (fetchpatch {
++      name = "fno-common.patch";
++      url = "https://github.com/rox-desktop/rox-filer/commit/86b0bb9144186d51ea9b898905111bd8b143b552.patch";
++      sha256 = "1csyx229i09p00lbdlkdqdhn3x2lb5zby1h9rkjgzlr2qz74gc69";
++    })
+   ];
+ 
+   # go to the source directory after unpacking the sources
+   setSourceRoot = "export sourceRoot=rox-filer-${version}/ROX-Filer/";
+ 
+-  # patch source with defined patches
+-  patchFlags = [ "-p0" ];
++  # account for 'setSourceRoot' offset
++  patchFlags = [ "-p2" ];
+ 
+   # patch the main.c to disable the lookup of the APP_DIR environment variable,
+   # which is used to lookup the location for certain images when rox-filer
+diff --git a/pkgs/desktops/rox/rox-filer/rox-filer-2.11-in-source-build.patch b/pkgs/desktops/rox/rox-filer/rox-filer-2.11-in-source-build.patch
+index 11bd80044595..c68bba7ec6cf 100644
+--- a/pkgs/desktops/rox/rox-filer/rox-filer-2.11-in-source-build.patch
++++ b/pkgs/desktops/rox/rox-filer/rox-filer-2.11-in-source-build.patch
+@@ -1,5 +1,5 @@
+---- src/configure	2011-10-09 16:32:14.000000000 +0200
+-+++ src/configure2	2016-03-20 09:26:31.640891863 +0100
++--- a/Rox-Filer/src/configure	2011-10-09 16:32:14.000000000 +0200
+++++ b/Rox-Filer/src/configure	2016-03-20 09:26:31.640891863 +0100
+ @@ -2132,13 +2132,6 @@
+  
+  
