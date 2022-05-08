@@ -1,27 +1,27 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: init at 4.4.1
-Date: Sun, 08 May 2022 15:12:01 +0000
-Message-ID: <171862.rc867505356@nixpkgs.nixlore.dev>
-In-Reply-To: <171862.rc867488829@nixpkgs.nixlore.dev>
-References: <171862@nixpkgs.nixlore.dev> <171862.rc867488829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgtkflow: init at 0.8.0
+Date: Sun, 08 May 2022 15:13:52 +0000
+Message-ID: <172050.rc867505560@nixpkgs.nixlore.dev>
+In-Reply-To: <172050.rc867501857@nixpkgs.nixlore.dev>
+References: <172050@nixpkgs.nixlore.dev> <172050.rc867501857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171862#discussion_r867505356
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172050#discussion_r867505560
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
-> @@ -0,0 +1,208 @@
+> diff --git a/pkgs/development/libraries/libgtkflow/default.nix b/pkgs/development/libraries/libgtkflow/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +    runHook postInstall
-> +  '';
+> +  ];
 > +
-> +  preFixup = ''
-> +    addAutoPatchelfSearchPath "$out/lib"
-> +  '';
+> +  mesonFlags = [
+> +    "-Denable_valadoc=true"
+> +  ];
 > +
-> +  dontBuild = true;
+> +  meta = with lib; {
+> +    description = "Flow graph widget for Gtk3";
 
-Removed these lines and there seems to be no issues so far
+The GTK name should be capitalized.
