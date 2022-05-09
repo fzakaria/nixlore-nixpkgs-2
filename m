@@ -1,40 +1,35 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 88/99] rinutils: 0.10.0 -> 0.10.1
-Date: Mon, 09 May 2022 08:38:02 +0000
-Message-ID: <172150.patch.ad23326ae36f@nixpkgs.nixlore.dev>
+Subject: [PATCH 89/99] revert 34c8d45f02c for upstream fix
+Date: Mon, 09 May 2022 08:38:03 +0000
+Message-ID: <172150.patch.8973b0a08acf@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/ad23326ae36f8d25f07e04a399757f5596b6a280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/8973b0a08acf6005596ee597a4ef3a99d3a88fad
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 34c8d45f02cb5666670089226364b73dc7462007.
 ---
- pkgs/development/libraries/rinutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libiio/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/rinutils/default.nix b/pkgs/development/libraries/rinutils/default.nix
-index 726b2c908f97..efb2adf497f1 100644
---- a/pkgs/development/libraries/rinutils/default.nix
-+++ b/pkgs/development/libraries/rinutils/default.nix
-@@ -5,7 +5,7 @@
+diff --git a/pkgs/development/libraries/libiio/default.nix b/pkgs/development/libraries/libiio/default.nix
+index da310bcb2c10..e704076ab57a 100644
+--- a/pkgs/development/libraries/libiio/default.nix
++++ b/pkgs/development/libraries/libiio/default.nix
+@@ -50,11 +50,6 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "rinutils";
--  version = "0.10.0";
-+  version = "0.10.1";
+     substituteInPlace libiio.rules.cmakein \
+       --replace /bin/sh ${runtimeShell}
+-
+-    # https://github.com/analogdevicesinc/libiio/issues/848
+-    substituteInPlace libiio.pc.cmakein \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+   '';
  
-   meta = with lib; {
-     homepage = "https://github.com/shlomif/rinutils";
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/shlomif/${pname}/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-cNifCoRk+PSU8zcEt8k5bn/KOS6Kr6pEZXEMGjiemAY=";
-+    sha256 = "sha256-MewljOmd57u+efMzjOcwSNrEVCUEXrK9DWvZLRuLmvs=";
-   };
- 
-   nativeBuildInputs = [ cmake perl ];
+   postInstall = ''
