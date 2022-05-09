@@ -1,42 +1,51 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] tachyon: remove nulls
-Date: Mon, 09 May 2022 21:37:37 +0000
-Message-ID: <172250.patch.973a0ee2a3cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] libwebp: remove useless nulls
+Date: Mon, 09 May 2022 21:37:38 +0000
+Message-ID: <172250.patch.ecc2b14fbc72@nixpkgs.nixlore.dev>
 In-Reply-To: <172250@nixpkgs.nixlore.dev>
 References: <172250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172250/commits/973a0ee2a3cb8c4e0969c98b7cf35d622e7fa729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172250/commits/ecc2b14fbc72354b8af3fdfa8359907a2742e49e
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tachyon/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/libwebp/default.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/tachyon/default.nix b/pkgs/development/libraries/tachyon/default.nix
-index 970b8a846222..ed2819e88c17 100644
---- a/pkgs/development/libraries/tachyon/default.nix
-+++ b/pkgs/development/libraries/tachyon/default.nix
-@@ -1,16 +1,12 @@
- { lib, stdenv
- , fetchurl
--, Carbon ? null
--, libjpeg ? null
--, libpng ? null
-+, Carbon
-+, libjpeg
-+, libpng
- , withJpegSupport ? true # support jpeg output
- , withPngSupport ? true # support png output
+diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
+index 4333b4fbda49..da75d3a91504 100644
+--- a/pkgs/development/libraries/libwebp/default.nix
++++ b/pkgs/development/libraries/libwebp/default.nix
+@@ -1,10 +1,10 @@
+ { lib, stdenv, fetchFromGitHub, autoreconfHook, libtool
+ , threadingSupport ? true # multi-threading
+-, openglSupport ? false, freeglut ? null, libGL ? null, libGLU ? null # OpenGL (required for vwebp)
+-, pngSupport ? true, libpng ? null # PNG image format
+-, jpegSupport ? true, libjpeg ? null # JPEG image format
+-, tiffSupport ? true, libtiff ? null # TIFF image format
+-, gifSupport ? true, giflib ? null # GIF image format
++, openglSupport ? false, freeglut, libGL, libGLU # OpenGL (required for vwebp)
++, pngSupport ? true, libpng # PNG image format
++, jpegSupport ? true, libjpeg # JPEG image format
++, tiffSupport ? true, libtiff # TIFF image format
++, gifSupport ? true, giflib # GIF image format
+ #, wicSupport ? true # Windows Imaging Component
+ , alignedSupport ? false # Force aligned memory operations
+ , swap16bitcspSupport ? false # Byte swap for 16bit color spaces
+@@ -14,12 +14,6 @@
+ , libwebpdecoderSupport ? true # Build libwebpdecoder
  }:
  
--assert withJpegSupport -> libjpeg != null;
--assert withPngSupport -> libpng != null;
--assert stdenv.isDarwin -> Carbon != null;
+-assert openglSupport -> freeglut != null && libGL != null && libGLU != null;
+-assert pngSupport -> (libpng != null);
+-assert jpegSupport -> (libjpeg != null);
+-assert tiffSupport -> (libtiff != null);
+-assert gifSupport -> (giflib != null);
 -
- stdenv.mkDerivation rec {
-   pname = "tachyon";
-   version = "0.99.4";
+ let
+   mkFlag = optSet: flag: if optSet then "--enable-${flag}" else "--disable-${flag}";
+ in
