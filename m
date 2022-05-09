@@ -1,62 +1,49 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 77/99] fixup 76e5d0c0789 use upstream fix
-Date: Mon, 09 May 2022 08:37:51 +0000
-Message-ID: <172150.patch.75235b3a9f05@nixpkgs.nixlore.dev>
+Subject: [PATCH 78/99] libbaseencode: 1.0.12 -> 1.0.14
+Date: Mon, 09 May 2022 08:37:52 +0000
+Message-ID: <172150.patch.59ce8c2c54a9@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/75235b3a9f05565a93e5d7cda12799781394431c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/59ce8c2c54a9f2b3dd5f87bcc6defd5ee7d6ca31
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/arrow-cpp/default.nix           | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/libbaseencode/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-index 118bb5e5a985..1444d2be93b1 100644
---- a/pkgs/development/libraries/arrow-cpp/default.nix
-+++ b/pkgs/development/libraries/arrow-cpp/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchurl
-+, fetchpatch
- , fetchFromGitHub
- , fixDarwinDylibNames
- , abseil-cpp
-@@ -100,6 +101,14 @@ stdenv.mkDerivation rec {
-   patches = [
-     # patch to fix python-test
-     ./darwin.patch
-+    # in master post 8.0.0, see https://github.com/apache/arrow/pull/13182
-+    (fetchpatch {
-+      name = "fix-pkg-config.patch";
-+      stripLen = 1;
-+      excludes = [ "src/arrow/engine/arrow-substrait.pc.in" ]; # for < 8.0.0
-+      url = "https://github.com/apache/arrow/commit/a242eb17362c0352fc3291213542c48abfe18669.patch";
-+      sha256 = "15gz13f8q75l7d4z5blyvxd805hwfcvrbrxs2kbfal9vcbnirycx";
-+    })
-   ];
+diff --git a/pkgs/development/libraries/libbaseencode/default.nix b/pkgs/development/libraries/libbaseencode/default.nix
+index 65e2be577583..fdd5dbd1cb33 100644
+--- a/pkgs/development/libraries/libbaseencode/default.nix
++++ b/pkgs/development/libraries/libbaseencode/default.nix
+@@ -2,24 +2,17 @@
  
-   nativeBuildInputs = [
-@@ -143,16 +152,6 @@ stdenv.mkDerivation rec {
-     patchShebangs build-support/
-     substituteInPlace "src/arrow/vendored/datetime/tz.cpp" \
-       --replace 'discover_tz_dir();' '"${tzdata}/share/zoneinfo";'
--
--    # https://issues.apache.org/jira/browse/ARROW-16585
--    substituteInPlace src/parquet/parquet.pc.in \
+ stdenv.mkDerivation rec {
+   pname = "libbaseencode";
+-  version = "1.0.12";
++  version = "1.0.14";
+ 
+   src = fetchFromGitHub {
+     owner = "paolostivanin";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-TKmM2BPzas9qbWI8n63lfR8OvsSj+BKC12NXpfe9aow=";
++    sha256 = "sha256-cSiinuIc/qONuy9ZVsmsF4DiN1VUL43ZAXffCiIGgkY=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  # https://github.com/paolostivanin/libbaseencode/issues/25
+-  postPatch = ''
+-    substituteInPlace baseencode.pc.in \
 -      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
 -      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
--    substituteInPlace src/plasma/plasma.pc.in \
--      --replace '$'{prefix}/@CMAKE_INSTALL_BINDIR@ @CMAKE_INSTALL_FULL_BINDIR@ \
--      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
--    substituteInPlace src/plasma/PlasmaConfig.cmake.in \
--      --replace @CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_BINDIR@ @CMAKE_INSTALL_FULL_BINDIR@
-   '';
- 
-   cmakeFlags = [
+-  '';
+-
+   meta = with lib; {
+     description = "Library written in C for encoding and decoding data using base32 or base64 (RFC-4648)";
+     homepage = "https://github.com/paolostivanin/libbaseencode";
