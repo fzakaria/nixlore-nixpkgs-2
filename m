@@ -1,15 +1,15 @@
-From: "takeda" <takeda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 3004.1 -> unstable-2022-05-03
-Date: Mon, 09 May 2022 04:08:50 +0000
-Message-ID: <171440.c1120617878@nixpkgs.nixlore.dev>
-In-Reply-To: <171440@nixpkgs.nixlore.dev>
-References: <171440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-05-04
+Date: Mon, 09 May 2022 05:20:54 +0000
+Message-ID: <171497.merged.1652073654@nixpkgs.nixlore.dev>
+In-Reply-To: <171497@nixpkgs.nixlore.dev>
+References: <171497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171440#issuecomment-1120617878
-X-GitHub-Login: takeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171497
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Flakebi I noticed that this PR already existing after I created mine: https://github.com/NixOS/nixpkgs/pull/172129 I also added few bugfixes that I encountered in addition to Jinja2. If you prefer you can incorporate them into your patch or whatever. In addition to Jinja2 I especially am concerned about making salt work on python3.10.
+Merged into master as 43c99bebdab0ed66de2c4264e48b25999c2d9573.
