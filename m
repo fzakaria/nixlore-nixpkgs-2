@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] blender: 2.93.5 -> 2.93.8
-Date: Mon, 09 May 2022 17:07:48 +0000
-Message-ID: <171059.merged.1652116068@nixpkgs.nixlore.dev>
-In-Reply-To: <171059@nixpkgs.nixlore.dev>
-References: <171059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 3004.1 -> unstable-2022-05-03
+Date: Mon, 09 May 2022 17:14:23 +0000
+Message-ID: <171440.c1121363380@nixpkgs.nixlore.dev>
+In-Reply-To: <171440@nixpkgs.nixlore.dev>
+References: <171440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171059
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171440#issuecomment-1121363380
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as b82a8db606ce170cdb93264e1bd536111b859ff6.
+Thanks for the fixes, that looks a lot better than mine, especially because it stays on a release.
