@@ -1,33 +1,19 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] recutils: disable Clang "format" hardening
-Date: Mon, 09 May 2022 21:10:28 +0000
-Message-ID: <172248.patch.3ece875b6007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recutils: disable Clang "format" hardening
+Date: Mon, 09 May 2022 21:12:49 +0000
+Message-ID: <172248.c1121586608@nixpkgs.nixlore.dev>
 In-Reply-To: <172248@nixpkgs.nixlore.dev>
 References: <172248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172248/commits/3ece875b6007e383428aea745429f3ef8cbe3fff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172248#issuecomment-1121586608
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove the -Werror=format-security compiler option when using Clang, because
-recutils does not build with it enabled.
----
- pkgs/tools/misc/recutils/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 172248` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/recutils/default.nix b/pkgs/tools/misc/recutils/default.nix
-index 972b60d36490..0299cf382181 100644
---- a/pkgs/tools/misc/recutils/default.nix
-+++ b/pkgs/tools/misc/recutils/default.nix
-@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
-     hash = "sha256-YwFZKwAgwUtFZ1fvXUNNSfYCe45fOkmdEzYvIFxIbg4=";
-   };
- 
-+  hardeningDisable = lib.optional stdenv.cc.isClang "format";
-+
-   buildInputs = [
-     curl
-   ];
+  1 package built:
+
+- recutils
