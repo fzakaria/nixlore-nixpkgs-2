@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-efi: 3.0.11 -> 3.0.14
-Date: Mon, 09 May 2022 06:53:32 +0000
-Message-ID: <171722.c1120709699@nixpkgs.nixlore.dev>
-In-Reply-To: <171722@nixpkgs.nixlore.dev>
-References: <171722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.httpcore: specify extras-require
+Date: Mon, 09 May 2022 07:12:37 +0000
+Message-ID: <171627.merged.1652080357@nixpkgs.nixlore.dev>
+In-Reply-To: <171627@nixpkgs.nixlore.dev>
+References: <171627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171722#issuecomment-1120709699
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171627
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of `efitools fwupd-efi gnu-efi ipxe refind sbsigntool systemd udev` (all packages that mention `gnu-efi`) only `refind` build is broken by the update. Should be fixed by https://sourceforge.net/p/refind/code/ci/10f838a4cd132a5595acaf3c54c15782151a61df/.
-
-Proposed version update as https://github.com/NixOS/nixpkgs/pull/172137. We can reopen this PR for review when `refind` update gets merged to `master` -> `staging`.
+Merged into master as e4eba471d19d2366a17cf36dd96a0e33a2b34807.
