@@ -1,36 +1,36 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/99] libbaseencode: fix paths in pkg-config file
-Date: Mon, 09 May 2022 08:37:05 +0000
-Message-ID: <172150.patch.e84188ce5c46@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/99] libbtbb: fix paths in pkg-config file
+Date: Mon, 09 May 2022 08:37:06 +0000
+Message-ID: <172150.patch.3706b064c8e4@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/e84188ce5c46bc407418f596df8af93deafb1d98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/3706b064c8e4a3278361189bee1c9530ae18ef58
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libbaseencode/default.nix | 7 +++++++
+ pkgs/development/libraries/libbtbb/default.nix | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/libbaseencode/default.nix b/pkgs/development/libraries/libbaseencode/default.nix
-index b72f5ca1dbfb..65e2be577583 100644
---- a/pkgs/development/libraries/libbaseencode/default.nix
-+++ b/pkgs/development/libraries/libbaseencode/default.nix
+diff --git a/pkgs/development/libraries/libbtbb/default.nix b/pkgs/development/libraries/libbtbb/default.nix
+index 15047f6e8f2f..a901d1d5b28f 100644
+--- a/pkgs/development/libraries/libbtbb/default.nix
++++ b/pkgs/development/libraries/libbtbb/default.nix
 @@ -13,6 +13,13 @@ stdenv.mkDerivation rec {
  
    nativeBuildInputs = [ cmake ];
  
-+  # https://github.com/paolostivanin/libbaseencode/issues/25
++  # https://github.com/greatscottgadgets/libbtbb/issues/63
 +  postPatch = ''
-+    substituteInPlace baseencode.pc.in \
++    substituteInPlace lib/libbtbb.pc.in \
 +      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
 +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
 +  '';
 +
    meta = with lib; {
-     description = "Library written in C for encoding and decoding data using base32 or base64 (RFC-4648)";
-     homepage = "https://github.com/paolostivanin/libbaseencode";
+     description = "Bluetooth baseband decoding library";
+     homepage = "https://github.com/greatscottgadgets/libbtbb";
