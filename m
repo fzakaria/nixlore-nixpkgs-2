@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 113: vim-8.2.4350: 2 advisories [9.8]
-Date: Mon, 09 May 2022 13:22:31 +0000
-Message-ID: <168690.closed.1652102551@nixpkgs.nixlore.dev>
-In-Reply-To: <168690@nixpkgs.nixlore.dev>
-References: <168690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nearcore: init at 1.25.0
+Date: Mon, 09 May 2022 14:24:32 +0000
+Message-ID: <168635.c1121172530@nixpkgs.nixlore.dev>
+In-Reply-To: <168635@nixpkgs.nixlore.dev>
+References: <168635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168690
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168635#issuecomment-1121172530
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+cc @Ekleog @nagisa
