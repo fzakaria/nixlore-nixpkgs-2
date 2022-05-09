@@ -1,41 +1,34 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/99] libtorrent-rasterbar: fix paths in pkg-config file
-Date: Mon, 09 May 2022 08:37:17 +0000
-Message-ID: <172150.patch.3687ae289e40@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/99] fixup 2fbfcad79a1 use upstream fix
+Date: Mon, 09 May 2022 08:37:18 +0000
+Message-ID: <172150.patch.33c09323d208@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/3687ae289e40571f2a7e4c78ae1dc4da310367fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/33c09323d2081df72fc60eedd957daef2d06b572
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libtorrent-rasterbar/default.nix       | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/development/libraries/openal-soft/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtorrent-rasterbar/default.nix b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-index 0f5253f850e3..9856041b708f 100644
---- a/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-+++ b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-@@ -25,6 +25,18 @@ in stdenv.mkDerivation {
-   buildInputs = [ boostPython openssl zlib python ncurses ]
-     ++ lib.optionals stdenv.isDarwin [ SystemConfiguration ];
- 
-+  # https://github.com/arvidn/libtorrent/issues/6865
-+  postPatch = ''
-+    substituteInPlace cmake/Modules/GeneratePkgConfig.cmake \
-+      --replace @CMAKE_INSTALL_PREFIX@/'$<'1: '$<'1:
-+    substituteInPlace cmake/Modules/GeneratePkgConfig/target-compile-settings.cmake.in \
-+      --replace 'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")' \
-+                'set(_INSTALL_LIBDIR "@CMAKE_INSTALL_LIBDIR@")
-+                 set(_INSTALL_FULL_LIBDIR "@CMAKE_INSTALL_FULL_LIBDIR@")'
-+    substituteInPlace cmake/Modules/GeneratePkgConfig/pkg-config.cmake.in \
-+      --replace '$'{prefix}/@_INSTALL_LIBDIR@ @_INSTALL_FULL_LIBDIR@
-+  '';
-+
-   postInstall = ''
-     moveToOutput "include" "$dev"
-     moveToOutput "lib/${python.libPrefix}" "$python"
+diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
+index 07d2a4a486d4..5ac492e8ce50 100644
+--- a/pkgs/development/libraries/openal-soft/default.nix
++++ b/pkgs/development/libraries/openal-soft/default.nix
+@@ -21,9 +21,9 @@ stdenv.mkDerivation rec {
+     # this will make it find its own data files (e.g. HRTF profiles)
+     # without any other configuration
+     ./search-out.patch
+-    # https://github.com/kcat/openal-soft/pull/696
++    # merged after 1.22.0 in https://github.com/kcat/openal-soft/pull/696
+     (fetchpatch {
+-      url = "https://github.com/kcat/openal-soft/commit/61a32d2d447a48993bf7c8feeb4fe4b3e0ed8036.patch";
++      url = "https://github.com/kcat/openal-soft/commit/0bf2abae9b2121c3bc5a56dab30eca308136bc29.patch";
+       sha256 = "1fhjjy7nrhrj3a0wlmsqpf8h3ss6s487vz5jrhamyv04nbcahn20";
+     })
+   ];
