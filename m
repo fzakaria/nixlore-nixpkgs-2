@@ -1,49 +1,78 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 94/99] fixup 3fdaf9f8811 use upstream fix
-Date: Mon, 09 May 2022 08:38:08 +0000
-Message-ID: <172150.patch.372e94650c02@nixpkgs.nixlore.dev>
+Subject: [PATCH 95/99] fixup e05fc95e027 use upstream fix
+Date: Mon, 09 May 2022 08:38:09 +0000
+Message-ID: <172150.patch.61b4600bd750@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/372e94650c02aa28e1d8679fec7109f32179425d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/61b4600bd750b80d7c1704d9997f77c97b727760
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libebml/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ .../libraries/mysocketw/default.nix           | 31 ++++++++++++++++---
+ 1 file changed, 26 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libebml/default.nix b/pkgs/development/libraries/libebml/default.nix
-index 18523190042d..00fc506add7f 100644
---- a/pkgs/development/libraries/libebml/default.nix
-+++ b/pkgs/development/libraries/libebml/default.nix
-@@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
-       sha256 = "1yd6rsds03kwx5jki4hihd2bpfh26g5l1pi82qzaqzarixdxwzvl";
-       excludes = [ "ChangeLog" ];
-     })
-+    # in master post 1.4.2, see https://github.com/Matroska-Org/libebml/issues/97
+diff --git a/pkgs/development/libraries/mysocketw/default.nix b/pkgs/development/libraries/mysocketw/default.nix
+index f0e28008a74e..e36a477a6ef2 100644
+--- a/pkgs/development/libraries/mysocketw/default.nix
++++ b/pkgs/development/libraries/mysocketw/default.nix
+@@ -1,10 +1,20 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
++, fetchurl
+ , openssl
+ , cmake
+ }:
+ 
++let
++
++  joinpaths-src = fetchurl {
++    url = "https://AnotherFoxGuy.com/CMakeCM/modules/JoinPaths.cmake";
++    hash = "sha256-eUsNj6YqO3mMffEtUBFFgNGkeiNL+2tNgwkutkam7MQ=";
++  };
++
++in
+ stdenv.mkDerivation rec {
+   pname = "mysocketw";
+   version = "3.11.0";
+@@ -16,6 +26,15 @@ stdenv.mkDerivation rec {
+     hash = "sha256-mpfhmKE2l59BllkOjmURIfl17lAakXpmGh2x9SFSaAo=";
+   };
+ 
++  patches = [
++    # in master post 3.11.0, see https://github.com/RigsOfRods/socketw/issues/16
 +    (fetchpatch {
 +      name = "fix-pkg-config.patch";
-+      url = "https://github.com/Matroska-Org/libebml/commit/42fbae35d291b737f2bb4ad5d643fd0d48537a88.patch";
-+      sha256 = "020qp4a3l60mcm4n310ynxbbv5qlpmybb9xy10pjvx4brp83pmy3";
++      url = "https://github.com/RigsOfRods/socketw/commit/17cad062c3673bd0da74a2fecadb01dbf9813a07.patch";
++      sha256 = "01b019gfm01g0r1548cizrf7mqigsda8jnrzhg8dhi9c49nfw1bp";
 +    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+   ];
+@@ -24,11 +43,13 @@ stdenv.mkDerivation rec {
+     openssl
    ];
  
-   nativeBuildInputs = [ cmake pkg-config ];
-@@ -27,13 +33,6 @@ stdenv.mkDerivation rec {
-     "-DCMAKE_INSTALL_PREFIX="
-   ];
- 
--  # https://github.com/Matroska-Org/libebml/issues/97
 -  postPatch = ''
--    substituteInPlace CMakeLists.txt \
--      --replace '\$\{prefix\}/$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
--      --replace '\$\{prefix\}/$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
--  '';
--
-   meta = with lib; {
-     description = "Extensible Binary Meta Language library";
-     homepage = "https://dl.matroska.org/downloads/libebml/";
+-    # https://github.com/RigsOfRods/socketw/issues/16
+-    substituteInPlace SocketW.pc.in \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
+-  '' + lib.optionalString stdenv.isDarwin ''
++  postUnpack = ''(
++    mkdir -p source/build/_cmcm-modules/resolved && cd $_
++    cp ${joinpaths-src} JoinPaths.cmake
++    printf %s 'https://AnotherFoxGuy.com/CMakeCM::modules/JoinPaths.cmake.1' > JoinPaths.cmake.whence
++  )'';
++
++  postPatch = lib.optionalString stdenv.isDarwin ''
+     substituteInPlace src/Makefile \
+         --replace -Wl,-soname, -Wl,-install_name,$out/lib/
+   '';
