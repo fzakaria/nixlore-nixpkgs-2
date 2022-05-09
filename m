@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.approvaltests: 5.0.1 -> 5.0.2
-Date: Mon, 09 May 2022 08:51:20 +0000
-Message-ID: <172152.patch.4b2e0fe978cc@nixpkgs.nixlore.dev>
-In-Reply-To: <172152@nixpkgs.nixlore.dev>
-References: <172152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] Fix broken CMake-generated pkg-config files
+Date: Mon, 09 May 2022 08:55:30 +0000
+Message-ID: <172150.c1120829417@nixpkgs.nixlore.dev>
+In-Reply-To: <172150@nixpkgs.nixlore.dev>
+References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172152/commits/4b2e0fe978cccdc9f6d7f3dc301b8e6c0a1904c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#issuecomment-1120829417
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/approvaltests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@gador Thanks!
 
-diff --git a/pkgs/development/python-modules/approvaltests/default.nix b/pkgs/development/python-modules/approvaltests/default.nix
-index dd2f26e92d1e..1a087e323c08 100644
---- a/pkgs/development/python-modules/approvaltests/default.nix
-+++ b/pkgs/development/python-modules/approvaltests/default.nix
-@@ -16,7 +16,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "5.0.1";
-+  version = "5.0.2";
-   pname = "approvaltests";
-   format = "setuptools";
- 
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "approvals";
-     repo = "ApprovalTests.Python";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-lmH/nw/7woLCDepR/rDQUqwrhuLFY+TO8sdgK1+apgc=";
-+    sha256 = "sha256-yEzfDbYHGm3Za4+yIk5lIWM4I+5TnqfluZj8OLN9oK0=";
-   };
- 
-   propagatedBuildInputs = [
+(Also, damn it, I’ve already read enough CMake today to last me a year... I’ll get to those as well, I promise, I really will.)
+
+Right, my system also had kwayland, I forgot about that. The KDE people use [some sort of .pc generator][1] written in CMake that seems to produce uniformly broken pkg-config files, except I’m not sure if they are actually shipping them. Someone more versed in CMake should probably have a look at it.
+
+[1]: https://api.kde.org/ecm/module/ECMGeneratePkgConfigFile.html
