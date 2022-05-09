@@ -1,40 +1,54 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: keepassxc 2.6.6 doesn't build on darwin
-Date: Mon, 09 May 2022 10:38:46 +0000
-Message-ID: <172165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rbspy: 0.11.1 -> 0.12.1
+Date: Mon, 09 May 2022 10:41:55 +0000
+Message-ID: <172166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172165
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172166
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See Hydra failure:
+###### Description of changes
 
-https://hydra.nixos.org/build/175226618
+Update rbspy.
 
+Changes:
 ```
-[ 26%] Building CXX object src/CMakeFiles/keepassx_core.dir/gui/styles/base/BaseStyle.cpp.o
-/tmp/nix-build-keepassxc-2.6.6.drv-0/source/src/gui/styles/base/BaseStyle.cpp:295:84: error: no member named 'MacOSBigSur' in 'QOperatingSystemVersion'
-                if (QOperatingSystemVersion::current() >= QOperatingSystemVersion::MacOSBigSur) {
-                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~^
-/tmp/nix-build-keepassxc-2.6.6.drv-0/source/src/gui/styles/base/BaseStyle.cpp:302:84: error: no member named 'MacOSBigSur' in 'QOperatingSystemVersion'
-                if (QOperatingSystemVersion::current() >= QOperatingSystemVersion::MacOSBigSur) {
-                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~^
-2 errors generated.
-make[2]: *** [src/CMakeFiles/keepassx_core.dir/build.make:1182: src/CMakeFiles/keepassx_core.dir/gui/styles/base/BaseStyle.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:620: src/CMakeFiles/keepassx_core.dir/all] Error 2
-make: *** [Makefile:166: all] Error 2
-builder for '/nix/store/lxz5mh63aqj2h8kkhf5s6n29jfzv7mhi-keepassxc-2.6.6.drv' failed with exit code 2
+0.12.1
+
+    Add --force-version flag for testing with pre-release or custom Ruby versions (https://github.com/rbspy/rbspy/pull/357)
+    Fix CLI bug when using the summary-by-line format (https://github.com/rbspy/rbspy/issues/361)
+    Improve library examples (https://github.com/rbspy/rbspy/pull/358) and help text
+
+0.12.0
+
+    Add support for Ruby 2.6.10, 2.7.6, 3.0.4, and 3.1.2
+    Use directories crate to find OS-appropriate cache directory
 ```
+###### Things done
 
-I could not find anything directly keepassxc-related in the changes on hydra from last successful to first failing build.
-
-CC @jonafato @NixOS/darwin-maintainers 
-
-Also relevant: Version bump to 2.7: https://github.com/NixOS/nixpkgs/pull/166010
-A fix for this issue might give a merge conflict there in the worst case, or alleviate the build problems there in the best case.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172165
+GitHub: https://github.com/NixOS/nixpkgs/pull/172166
+base-commit: 7eb78c6d040df835a754d2abed7760c4da0d5cf0
