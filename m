@@ -1,27 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc: 2.34-115 -> 2.35-30
-Date: Mon, 09 May 2022 04:45:24 +0000
-Message-ID: <165979.rc867627377@nixpkgs.nixlore.dev>
-In-Reply-To: <165979.rc867527782@nixpkgs.nixlore.dev>
-References: <165979@nixpkgs.nixlore.dev> <165979.rc867527782@nixpkgs.nixlore.dev>
+Subject: Re: Release Schedule for 22.05
+Date: Mon, 09 May 2022 10:10:29 +0000
+Message-ID: <165792.c1120906371@nixpkgs.nixlore.dev>
+In-Reply-To: <165792@nixpkgs.nixlore.dev>
+References: <165792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165979#discussion_r867627377
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165792#issuecomment-1120906371
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-> @@ -62,14 +62,14 @@ stdenv.mkDerivation ({
-> [...]
-> +          $ git show --minimal --reverse glibc-2.35.. | gzip -9n --rsyncable - > 2.35-master.patch.gz
->  
->           To compare the archive contents zdiff can be used.
-> -          $ zdiff -u 2.34-master.patch.gz ../nixpkgs/pkgs/development/libraries/glibc/2.34-master.patch.gz
-> +          $ zdiff -u 2.35-master.patch.gz ../nixpkgs/pkgs/development/libraries/glibc/2.35-master.patch.gz
->         */
-> -      ./2.34-master.patch.gz
-> +      ./2.35-master.patch.gz
+> Branches affected: [...] `22.05`
 
-That won't give a stable hash IIRC.
+Are we changing the name of the release branch?
+This used to be the name of the tag, which is a footgun https://github.com/NixOS/release-wiki/pull/13:
+
+> the tags have caused confusion and security
+problems when user configurations accidentally reference
+the tag instead of the release branch.
+
+> Releases are never final.
