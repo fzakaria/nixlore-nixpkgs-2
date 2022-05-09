@@ -1,15 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "fersilva16" <fersilva16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcachegrind: drop python profiling support
-Date: Mon, 09 May 2022 14:18:51 +0000
-Message-ID: <169858.merged.1652105931@nixpkgs.nixlore.dev>
-In-Reply-To: <169858@nixpkgs.nixlore.dev>
-References: <169858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-awesome: 5.15.3 -> 6.1.1
+Date: Mon, 09 May 2022 14:24:10 +0000
+Message-ID: <170037.rc868073380@nixpkgs.nixlore.dev>
+In-Reply-To: <170037.rc867478217@nixpkgs.nixlore.dev>
+References: <170037@nixpkgs.nixlore.dev> <170037.rc867478217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169858
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170037#discussion_r868073380
+X-GitHub-Login: fersilva16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4494574643e73fc530439e1cecb50abaf2a4ed50.
+> diff --git a/pkgs/data/fonts/font-awesome/default.nix b/pkgs/data/fonts/font-awesome/default.nix
+> @@ -42,4 +43,9 @@ in {
+>      version = "5.15.3";
+>      sha256 = "sha256-EDxk/yO3nMmtM/ytrAEgPYSBbep3rA3NrKkiqf3OsU0=";
+>    };
+> +  v6 = font-awesome {
+> +    version = "6.1.1";
+> +    sha256 = "sha256-BjK1PJQFWtKDvfQ2Vh7BoOPqYucyvOG+2Pu/Kh+JpAA";
+> +    rev = "28e297f07af26f148c15e6cbbd12cea3027371d3";
+
+6.1.1 doesn't have a release tag at the moment
+
+https://github.com/FortAwesome/Font-Awesome/releases
