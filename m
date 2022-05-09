@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nettigo-air-monitor: 1.2.3 -> 1.2.4
-Date: Mon, 09 May 2022 18:30:50 +0000
-Message-ID: <172223.r966667013@nixpkgs.nixlore.dev>
-In-Reply-To: <172223@nixpkgs.nixlore.dev>
-References: <172223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Mathematica: refactored
+Date: Mon, 09 May 2022 18:32:06 +0000
+Message-ID: <172136.c1121439104@nixpkgs.nixlore.dev>
+In-Reply-To: <172136@nixpkgs.nixlore.dev>
+References: <172136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172223#pullrequestreview-966667013
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#issuecomment-1121439104
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 172223 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- home-assistant-component-tests.nam
-- python310Packages.nettigo-air-monitor
-- python39Packages.nettigo-air-monitor
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Looks like ofborg-eval is failing: https://gist.github.com/GrahamcOfBorg/fc64544580c186bbc8e058f83204c22b
