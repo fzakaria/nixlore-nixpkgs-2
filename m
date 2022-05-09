@@ -1,15 +1,53 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: support JACK and sndio audio backends
-Date: Mon, 09 May 2022 18:14:39 +0000
-Message-ID: <172002.c1121422350@nixpkgs.nixlore.dev>
-In-Reply-To: <172002@nixpkgs.nixlore.dev>
-References: <172002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] arrow-cpp: 7.0.0 -> 8.0.0
+Date: Mon, 09 May 2022 18:14:48 +0000
+Message-ID: <171874.c1121422501@nixpkgs.nixlore.dev>
+In-Reply-To: <171874@nixpkgs.nixlore.dev>
+References: <171874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172002#issuecomment-1121422350
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171874#issuecomment-1121422501
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't seem to get JACK support working, but I only have emulated JACK support via Pipewire. I set `media.cubeb.backend` to `jack` and It always falls back to `pulse-rust` until I set `PULSE_SERVER=`, which is when it falls back to alsa.
+Result of `nixpkgs-review pr 171874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python310Packages.tokenizers
+- python310Packages.transformers
+- python39Packages.spacy-transformers
+- streamlit
+
+  28 packages built:
+
+- arrow-cpp
+- parquet-tools
+- python310Packages.datafusion
+- python310Packages.datasets
+- python310Packages.db-dtypes
+- python310Packages.google-cloud-bigquery
+- python310Packages.ibis-framework
+- python310Packages.pyarrow
+- python310Packages.snowflake-connector-python
+- python310Packages.snowflake-sqlalchemy
+- python39Packages.apache-beam
+- python39Packages.datafusion
+- python39Packages.datasets
+- python39Packages.db-dtypes
+- python39Packages.elegy
+- python39Packages.flax
+- python39Packages.google-cloud-bigquery
+- python39Packages.ibis-framework
+- python39Packages.intake
+- python39Packages.intake-parquet
+- python39Packages.optax
+- python39Packages.pyarrow
+- python39Packages.snowflake-connector-python
+- python39Packages.snowflake-sqlalchemy
+- python39Packages.tensorflow-datasets
+- python39Packages.tokenizers
+- python39Packages.transformers
+- python39Packages.treex
