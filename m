@@ -1,35 +1,35 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/99] cog: fix path in pkg-config file
-Date: Mon, 09 May 2022 08:36:56 +0000
-Message-ID: <172150.patch.cae75241c60e@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/99] cxxopts: fix path in pkg-config file
+Date: Mon, 09 May 2022 08:36:57 +0000
+Message-ID: <172150.patch.3a46bad1d028@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/cae75241c60ed7fee2e99cd9d62d07575a20fab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/3a46bad1d02891b369352e5d1196f7c40481d865
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/cog/default.nix | 6 ++++++
+ pkgs/development/libraries/cxxopts/default.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/web/cog/default.nix b/pkgs/development/web/cog/default.nix
-index a08687e70fd8..c350149f32e2 100644
---- a/pkgs/development/web/cog/default.nix
-+++ b/pkgs/development/web/cog/default.nix
-@@ -53,6 +53,12 @@ stdenv.mkDerivation rec {
-     "-DCOG_USE_WEBKITGTK=ON"
-   ];
+diff --git a/pkgs/development/libraries/cxxopts/default.nix b/pkgs/development/libraries/cxxopts/default.nix
+index 5d12b3c19ee3..cf36a88a35be 100644
+--- a/pkgs/development/libraries/cxxopts/default.nix
++++ b/pkgs/development/libraries/cxxopts/default.nix
+@@ -31,6 +31,12 @@ stdenv.mkDerivation rec {
+   # Conflict on case-insensitive filesystems.
+   dontUseCmakeBuildDir = true;
  
-+  # https://github.com/Igalia/cog/issues/438
++  # https://github.com/jarro2783/cxxopts/issues/332
 +  postPatch = ''
-+    substituteInPlace core/cogcore.pc.in \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
++    substituteInPlace packaging/pkgconfig.pc.in \
++      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
 +  '';
 +
-   # not ideal, see https://github.com/WebPlatformForEmbedded/libwpe/issues/59
-   preFixup = ''
-     wrapProgram $out/bin/cog \
+   meta = with lib; {
+     homepage = "https://github.com/jarro2783/cxxopts";
+     description = "Lightweight C++ GNU-style option parser library";
