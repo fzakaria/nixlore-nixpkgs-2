@@ -1,52 +1,43 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 93/99] fixup 45e0d3c2911 use upstream fix
-Date: Mon, 09 May 2022 08:38:07 +0000
-Message-ID: <172150.patch.7a925c8b4a6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 94/99] fixup 3fdaf9f8811 use upstream fix
+Date: Mon, 09 May 2022 08:38:08 +0000
+Message-ID: <172150.patch.372e94650c02@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/7a925c8b4a6b1e191835daef14312a038cad49b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/372e94650c02aa28e1d8679fec7109f32179425d
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libmatroska/default.nix          | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/libebml/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmatroska/default.nix b/pkgs/development/libraries/libmatroska/default.nix
-index 8324e7c7eb74..1d5d13259bb2 100644
---- a/pkgs/development/libraries/libmatroska/default.nix
-+++ b/pkgs/development/libraries/libmatroska/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config
- , libebml }:
- 
- stdenv.mkDerivation rec {
-@@ -12,6 +12,15 @@ stdenv.mkDerivation rec {
-     sha256 = "01dg12ndxfdqgjx5v2qy4mff6xjdxglywyg82sr3if5aw6rp3dji";
-   };
- 
-+  # in master post 1.6.3, see https://github.com/Matroska-Org/libmatroska/issues/62
-+  patches = [
+diff --git a/pkgs/development/libraries/libebml/default.nix b/pkgs/development/libraries/libebml/default.nix
+index 18523190042d..00fc506add7f 100644
+--- a/pkgs/development/libraries/libebml/default.nix
++++ b/pkgs/development/libraries/libebml/default.nix
+@@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
+       sha256 = "1yd6rsds03kwx5jki4hihd2bpfh26g5l1pi82qzaqzarixdxwzvl";
+       excludes = [ "ChangeLog" ];
+     })
++    # in master post 1.4.2, see https://github.com/Matroska-Org/libebml/issues/97
 +    (fetchpatch {
 +      name = "fix-pkg-config.patch";
-+      url = "https://github.com/Matroska-Org/libmatroska/commit/53f6ea573878621871bca5f089220229fcb33a3b.patch";
-+      sha256 = "1lcxl3n32kk5x4aa4ja7p68km7qb2bwscavpv7qdmbhp3w5ia0mk";
++      url = "https://github.com/Matroska-Org/libebml/commit/42fbae35d291b737f2bb4ad5d643fd0d48537a88.patch";
++      sha256 = "020qp4a3l60mcm4n310ynxbbv5qlpmybb9xy10pjvx4brp83pmy3";
 +    })
-+  ];
-+
-   nativeBuildInputs = [ cmake pkg-config ];
+   ];
  
-   buildInputs = [ libebml ];
-@@ -21,13 +30,6 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake pkg-config ];
+@@ -27,13 +33,6 @@ stdenv.mkDerivation rec {
      "-DCMAKE_INSTALL_PREFIX="
    ];
  
--  # https://github.com/Matroska-Org/libmatroska/issues/62
+-  # https://github.com/Matroska-Org/libebml/issues/97
 -  postPatch = ''
 -    substituteInPlace CMakeLists.txt \
 -      --replace '\$\{prefix\}/$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
@@ -54,5 +45,5 @@ index 8324e7c7eb74..1d5d13259bb2 100644
 -  '';
 -
    meta = with lib; {
-     description = "A library to parse Matroska files";
-     homepage = "https://matroska.org/";
+     description = "Extensible Binary Meta Language library";
+     homepage = "https://dl.matroska.org/downloads/libebml/";
