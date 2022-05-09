@@ -1,41 +1,62 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gbl: darwin support
-Date: Mon, 09 May 2022 12:25:09 +0000
-Message-ID: <172181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gbl: darwin support
+Date: Mon, 09 May 2022 12:25:10 +0000
+Message-ID: <172181.patch.b7c8400546f1@nixpkgs.nixlore.dev>
+In-Reply-To: <172181@nixpkgs.nixlore.dev>
+References: <172181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172181/commits/b7c8400546f18686446d825de43feb182e1d22d3
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-supposed to fix https://hydra.nixos.org/build/175310993
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Bobby Rong <rjl931189261@126.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172181
-base-commit: ecc106108cc2fd868be1624607dc1065ccb67fd0
+ pkgs/tools/archivers/gbl/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix      | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/archivers/gbl/default.nix b/pkgs/tools/archivers/gbl/default.nix
+index 266b0830d5cc..3cba21c188b6 100644
+--- a/pkgs/tools/archivers/gbl/default.nix
++++ b/pkgs/tools/archivers/gbl/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , fetchFromGitHub
+ , rustPlatform
+ , fetchpatch
+@@ -6,6 +7,7 @@
+ , openssl
+ , testers
+ , gbl
++, Security
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -31,7 +33,7 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "sha256-RUZ6wswRtV8chq3+bY9LTRf6IYMbZ9/GPl2X5UcF7d8=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl ];
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
+ 
+   passthru.tests.version =
+     testers.testVersion { package = gbl; };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e61db0e75b85..5ff973195e8f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2198,7 +2198,9 @@ with pkgs;
+ 
+   fxlinuxprintutil = callPackage ../tools/misc/fxlinuxprintutil { };
+ 
+-  gbl = callPackage ../tools/archivers/gbl { };
++  gbl = callPackage ../tools/archivers/gbl {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   genann = callPackage ../development/libraries/genann { };
+ 
