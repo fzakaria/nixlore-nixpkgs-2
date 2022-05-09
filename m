@@ -1,49 +1,36 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/99] shadowsocks-libev: fix paths in pkg-config files
-Date: Mon, 09 May 2022 08:37:44 +0000
-Message-ID: <172150.patch.ad3a58ad4089@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/99] soapysdr: fix paths in pkg-config file
+Date: Mon, 09 May 2022 08:37:45 +0000
+Message-ID: <172150.patch.d558befe9679@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/ad3a58ad4089d718fdb6999f2cfc42ddf454e849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/d558befe9679e7f28411d1bf77e7eddf37d5aa7e
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/shadowsocks-libev/default.nix  | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/applications/radio/soapysdr/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/tools/networking/shadowsocks-libev/default.nix b/pkgs/tools/networking/shadowsocks-libev/default.nix
-index b0a24b539c2b..bf1702c516ec 100644
---- a/pkgs/tools/networking/shadowsocks-libev/default.nix
-+++ b/pkgs/tools/networking/shadowsocks-libev/default.nix
-@@ -22,6 +22,26 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/radio/soapysdr/default.nix b/pkgs/applications/radio/soapysdr/default.nix
+index 4875a4818f8d..ddc5c2d8df59 100644
+--- a/pkgs/applications/radio/soapysdr/default.nix
++++ b/pkgs/applications/radio/soapysdr/default.nix
+@@ -35,6 +35,13 @@ in stdenv.mkDerivation {
+     "-DCMAKE_BUILD_TYPE=Release"
+   ] ++ lib.optional usePython "-DUSE_PYTHON_CONFIG=ON";
  
-   cmakeFlags = [ "-DWITH_STATIC=OFF"  "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON" ];
- 
++  # https://github.com/pothosware/SoapySDR/issues/352
 +  postPatch = ''
-+    # https://github.com/shadowsocks/shadowsocks-libev/issues/2901
-+    substituteInPlace CMakeLists.txt \
-+      --replace '# pkg-config' \
-+                '# pkg-config
-+                 include(GNUInstallDirs)'
-+    substituteInPlace cmake/shadowsocks-libev.pc.cmake \
-+      --replace @prefix@ @CMAKE_INSTALL_PREFIX@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_BINDIR@ @CMAKE_INSTALL_FULL_BINDIR@ \
-+      --replace '$'{exec_prefix}/@CMAKE_INSTALL_FULL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_DATAROOTDIR@ @CMAKE_INSTALL_FULL_DATAROOTDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_MANDIR@ @CMAKE_INSTALL_FULL_MANDIR@
-+
-+    # https://github.com/dcreager/libcork/issues/173 but needs a different patch (yay vendoring)
-+    substituteInPlace libcork/src/libcork.pc.in \
++    substituteInPlace lib/SoapySDR.in.pc \
 +      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
 +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
 +  '';
 +
-   postInstall = ''
-     cp lib/* $out/lib
-   '';
+   postFixup = lib.optionalString (lib.length extraPackages != 0) ''
+     # Join all plugins via symlinking
+     for i in ${toString extraPackages}; do
