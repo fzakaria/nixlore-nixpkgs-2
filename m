@@ -1,27 +1,25 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] font-awesome: 5.15.3 -> 6.1.1
-Date: Mon, 09 May 2022 15:23:41 +0000
-Message-ID: <170037.rc868138347@nixpkgs.nixlore.dev>
-In-Reply-To: <170037.rc867477992@nixpkgs.nixlore.dev>
-References: <170037@nixpkgs.nixlore.dev> <170037.rc867477992@nixpkgs.nixlore.dev>
+Date: Mon, 09 May 2022 15:23:50 +0000
+Message-ID: <170037.rc868138506@nixpkgs.nixlore.dev>
+In-Reply-To: <170037.rc867478217@nixpkgs.nixlore.dev>
+References: <170037@nixpkgs.nixlore.dev> <170037.rc867478217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170037#discussion_r868138347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170037#discussion_r868138506
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/data/fonts/font-awesome/default.nix b/pkgs/data/fonts/font-awesome/default.nix
-> @@ -21,13 +21,14 @@ let
-> [...]
->        platforms = platforms.all;
->        maintainers = with maintainers; [ abaldeau johnazoidberg ];
->      };
+> @@ -42,4 +43,9 @@ in {
+>      version = "5.15.3";
+>      sha256 = "sha256-EDxk/yO3nMmtM/ytrAEgPYSBbep3rA3NrKkiqf3OsU0=";
 >    };
-> -in {
-> +in
-> +{
->    # Keeping version 4 because version 5 is incompatible for some icons. That
+> +  v6 = font-awesome {
+> +    version = "6.1.1";
+> +    sha256 = "sha256-BjK1PJQFWtKDvfQ2Vh7BoOPqYucyvOG+2Pu/Kh+JpAA";
+> +    rev = "28e297f07af26f148c15e6cbbd12cea3027371d3";
 
-Sounds good to me
+I guess having https://github.com/FortAwesome/Font-Awesome/releases/tag/6.1.1 is enough :thinking:
