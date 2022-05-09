@@ -1,40 +1,20 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pressureaudio: remove autoreconfHook to fix build for ZHF
-Date: Mon, 09 May 2022 11:13:43 +0000
-Message-ID: <172167.patch.ce9122d1e824@nixpkgs.nixlore.dev>
-In-Reply-To: <172167@nixpkgs.nixlore.dev>
-References: <172167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] meshcentral: 0.9.98 -> 1.0.18
+Date: Mon, 09 May 2022 11:17:49 +0000
+Message-ID: <172168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172167/commits/ce9122d1e824b91ced170b6629202527f51411de
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172168
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pressureaudio's nix expression uses `src = pulseaudio.src`, so when
-pulseaudio switched over to meson an dropped autoreconfHook the same
-should have been done here as well.
----
- pkgs/misc/apulse/pressureaudio.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #171777.
 
-diff --git a/pkgs/misc/apulse/pressureaudio.nix b/pkgs/misc/apulse/pressureaudio.nix
-index def25474147b..638334f44a5d 100644
---- a/pkgs/misc/apulse/pressureaudio.nix
-+++ b/pkgs/misc/apulse/pressureaudio.nix
-@@ -1,4 +1,4 @@
--{ stdenv, apulse, libpulseaudio, pkg-config, intltool, autoreconfHook }:
-+{ stdenv, apulse, libpulseaudio, pkg-config, intltool }:
- 
- stdenv.mkDerivation {
-   pname = "libpressureaudio";
-@@ -6,7 +6,7 @@ stdenv.mkDerivation {
- 
-   src = libpulseaudio.src;
- 
--  nativeBuildInputs = [ pkg-config intltool autoreconfHook ];
-+  nativeBuildInputs = [ pkg-config intltool ];
- 
-   dontConfigure = true;
-   dontBuild = true;
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172168
+base-commit: 1a9fc5b8bad13c5b09104e2637fb6bb21648d4ff
