@@ -1,41 +1,47 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dosfstools: fix build failure in darwin
-Date: Mon, 09 May 2022 15:58:08 +0000
-Message-ID: <172212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dosfstools: fix build failure in darwin
+Date: Mon, 09 May 2022 15:58:09 +0000
+Message-ID: <172212.patch.827200182031@nixpkgs.nixlore.dev>
+In-Reply-To: <172212@nixpkgs.nixlore.dev>
+References: <172212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172212/commits/8272001820315b42eb12895f6049c9fa8fbe2770
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Log of error: https://hydra.nixos.org/build/175255572/nixlog/1
-Refs: #172160
+Refs: ZHF #172160
 Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172212
-base-commit: e2a1802777ecddcd3fce0d3d066cf8fc8c481dc9
+ pkgs/tools/filesystems/dosfstools/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/filesystems/dosfstools/default.nix b/pkgs/tools/filesystems/dosfstools/default.nix
+index 75a39fdfe92e..e15b4ad1f645 100644
+--- a/pkgs/tools/filesystems/dosfstools/default.nix
++++ b/pkgs/tools/filesystems/dosfstools/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, libiconv, gettext, xxd }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, libiconv, gettext, xxd }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "dosfstools";
+@@ -11,6 +11,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-2gxB0lQixiHOHw8uTetHekaM57fvUd9zOzSxWnvUz/c=";
+   };
+ 
++  patches = [
++    # macOS build fixes backported from master
++    # TODO: remove on the next release
++    (fetchpatch {
++      url = "https://github.com/dosfstools/dosfstools/commit/77ffb87e8272760b3bb2dec8f722103b0effb801.patch";
++      sha256 = "sha256-xHxIs3faHK/sK3vAVoG8JcTe4zAV+ZtkozWIIFBvPWI=";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook pkg-config ]
+     ++ lib.optional stdenv.isDarwin libiconv;
+ 
