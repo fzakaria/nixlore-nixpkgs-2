@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meshcentral: 0.9.98 -> 1.0.18
-Date: Mon, 09 May 2022 11:18:22 +0000
-Message-ID: <171777.c1120969364@nixpkgs.nixlore.dev>
-In-Reply-To: <171777@nixpkgs.nixlore.dev>
-References: <171777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] `testers`: docs and move
+Date: Mon, 09 May 2022 11:39:16 +0000
+Message-ID: <171647.r965992065@nixpkgs.nixlore.dev>
+In-Reply-To: <171647@nixpkgs.nixlore.dev>
+References: <171647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171777#issuecomment-1120969364
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171647#pullrequestreview-965992065
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Approved.
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
