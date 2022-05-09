@@ -1,24 +1,68 @@
-From: "Rotaerk" <Rotaerk@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Installation instructions assume no issues
-Date: Mon, 09 May 2022 06:34:33 +0000
-Message-ID: <172135@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] Mathematica: refactored
+Date: Mon, 09 May 2022 06:41:50 +0000
+Message-ID: <172136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172135
-X-GitHub-Login: Rotaerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my 5-6 month old PC, I booted from the minimal ISO for the latest official version of NixOS, particularly 21.11.  Per the NixOS manual, I ran `sudo systemctl start wpa_supplicant` followed by `wpa_cli`.  The latter gave the error "Could not connect to wpa_supplicant".  I then tried the gnome ISO, and ran `nmtui`.  It was unclear how to use it, as the manual didn't specify.  I went to "Edit Connection", and the list was empty.  I ran `ip link show` and found that the only network device was loopback.  I guessed that this meant that this version of NixOS didn't support my new hardware, particularly my WiFi hardware.
+###### Description of changes
 
-Asking around, I discovered the existence of http://releases.nixos.org/?prefix=nixos/unstable/.  I downloaded the latest gnome ISO from there.  After booting from this, I found that `ip link show` actually listed my network devices.  I found, however, that after disabling Network Manager, and starting wpa_supplicant, I got the same error from wpa_cli.  I switched back to Network Manager, and the Edit Connection list still didn't show my wifi device, but the Activate Connection screen showed available networks.  I picked one and was able to connect and then proceed with installation.
+This change is rather extensive; reviewing the individual commits is more manageable and therefore advised.
 
-I understand that there is going to be some delay for supporting newer hardware, but it seems this should be explicitly acknowledged by the site and the manual.  Particularly, unstable nixpkgs is _not_ just an optional source of cutting edge versions; rather, it is mandatory if you're attempting to install on relatively new hardware.  Thus, I suggest that the [downloads page](https://nixos.org/download.html) should mention the availability of unstable versions of the ISOs for those with newer hardware.
+It incorporates ideas for improvements from the following two pull requests:
 
-Also, the NixOS manual should not just quietly assume the network connection critical to installation will just work.  It should have the user first test for the availability of their network devices, such as with `ip link show`, and if absent, recommend trying the latest unstable ISO instead.  If wpa_supplicant/wpa_cli can work with the user's hardware, but require some kind of additional configuration or parameters, these should be mentioned in the manual.  If these tools simply won't work with their hardware, and Network Manager is required, then it seems like that should be included in the "minimal ISO", and the manual should suggest NM as a fallback for when the wpa tools fail.  Basically, the manual should offer some troubleshooting help with what I would think are pretty common scenarios.
+ - #164333
+ - #167383
 
-Also, it should provide some instructions on what to actually _do_ in `nmtui` rather than just assuming familiarity.  It isn't entirely obvious whether one is supposed to edit or activate a connection.  And it's exacerbated when things aren't working, because it's unclear what it _should_ look like.
+Firstly, the user can easily select the version to install via the `version` argument:
+```
+mathematica = pkgs.mathematica.override {
+  version = "12.2";
+};
+```
+or if CUDA is needed:
+```
+mathematica-cuda = pkgs.mathematica-cuda.override {
+  version = "13";
+};
+```
+Secondly, CUDALink support can be enabled by setting `cudaSupport` and `cudaPackages` properly if the NVIDIA driver is configured for the system. A sensible default package `mathematica-cuda` is also provided. The CUDA toolkit version can be altered with e.g.
+```
+mathematica-cuda = pkgs.mathematica-cuda.override {
+  cudaPackages = pkgs.cudaPackages_11_2;
+};
+```
+Once this is merged the other two PRs can be closed too.
+
+CC @NixOS/cuda-maintainers
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172135
+GitHub: https://github.com/NixOS/nixpkgs/pull/172136
+base-commit: fffbc708f04c9fdcaa1882df9085c5d343d1b9c2
