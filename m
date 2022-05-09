@@ -1,17 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psensor: add -Wno-error due to increasing compiler strictness
-Date: Mon, 09 May 2022 12:32:43 +0000
-Message-ID: <172177.c1121040076@nixpkgs.nixlore.dev>
-In-Reply-To: <172177@nixpkgs.nixlore.dev>
-References: <172177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pressureaudio: remove autoreconfHook to fix build for ZHF
+Date: Mon, 09 May 2022 12:33:51 +0000
+Message-ID: <172167.c1121041185@nixpkgs.nixlore.dev>
+In-Reply-To: <172167@nixpkgs.nixlore.dev>
+References: <172167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172177#issuecomment-1121040076
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172167#issuecomment-1121041185
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ZHF announcement PR says: "Please ping @NixOS/nixos-release-managers on the PR and add the 0.kind: build failure label to the pull request. If you're unable to because you're not a member of the NixOS org please ping @dasJ, @tomberek, @jonringer, @Mic92"
+Result of `nixpkgs-review pr 172167` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am unable to add this build label, so I therefore am issuing this ping.
+  1 package built:
+
+- libpressureaudio
