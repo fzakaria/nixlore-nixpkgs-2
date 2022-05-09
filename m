@@ -1,17 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL2: fix cross-compilation
-Date: Mon, 09 May 2022 15:00:45 +0000
-Message-ID: <171705.r966297096@nixpkgs.nixlore.dev>
-In-Reply-To: <171705@nixpkgs.nixlore.dev>
-References: <171705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {teamviewer, pygtk}: set outputs to reduce runtime closure
+Date: Mon, 09 May 2022 15:14:20 +0000
+Message-ID: <171640.rc868128580@nixpkgs.nixlore.dev>
+In-Reply-To: <171640.rc867557775@nixpkgs.nixlore.dev>
+References: <171640@nixpkgs.nixlore.dev> <171640.rc867557775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171705#pullrequestreview-966297096
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171640#discussion_r868128580
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+> @@ -6,6 +6,7 @@
+>  
+>  mkDerivation rec {
+>    pname = "teamviewer";
+> +  outputs = [ "out" "dev" ];
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+`propagated-build-inputs`
