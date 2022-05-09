@@ -1,17 +1,21 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 22.05
-Date: Mon, 09 May 2022 10:18:01 +0000
-Message-ID: <172160.c1120914032@nixpkgs.nixlore.dev>
-In-Reply-To: <172160@nixpkgs.nixlore.dev>
-References: <172160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Mathematica: refactored
+Date: Mon, 09 May 2022 10:23:45 +0000
+Message-ID: <172136.rc867862682@nixpkgs.nixlore.dev>
+In-Reply-To: <172136.rc867824775@nixpkgs.nixlore.dev>
+References: <172136@nixpkgs.nixlore.dev> <172136.rc867824775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172160#issuecomment-1120914032
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#discussion_r867862682
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we should tag PR's that fix hydra failures with `0.kind: build failure` to encourage reviewing? https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%220.kind%3A+build+failure%22
+> diff --git a/pkgs/applications/science/math/mathematica/versions.nix b/pkgs/applications/science/math/mathematica/versions.nix
+> @@ -0,0 +1,104 @@
+> +{ lib, requireFile }:
+> +
+> +with lib;
 
-**Edit by @dasJ**: I added the instruction into the the the issue description.
+Fixed
