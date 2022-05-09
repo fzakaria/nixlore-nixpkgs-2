@@ -1,50 +1,58 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 79/99] libcotp: 1.2.4 -> 1.2.6
-Date: Mon, 09 May 2022 08:37:53 +0000
-Message-ID: <172150.patch.b61acfbb44cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 80/99] fixup 20dc1995934 use upstream fix
+Date: Mon, 09 May 2022 08:37:54 +0000
+Message-ID: <172150.patch.236185059643@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/b61acfbb44cb9d9e99a64cd85532b8bb2a45ce85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/2361850596431723117639e4ae7dbb912e0448cc
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libcotp/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/orcania/default.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/libcotp/default.nix b/pkgs/development/libraries/libcotp/default.nix
-index e8ac608a3d88..6fb7b3879c20 100644
---- a/pkgs/development/libraries/libcotp/default.nix
-+++ b/pkgs/development/libraries/libcotp/default.nix
-@@ -2,25 +2,18 @@
- 
+diff --git a/pkgs/development/libraries/orcania/default.nix b/pkgs/development/libraries/orcania/default.nix
+index 91c4647ab5d1..0afaab5701cc 100644
+--- a/pkgs/development/libraries/orcania/default.nix
++++ b/pkgs/development/libraries/orcania/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, check, subunit }:
++{ lib, stdenv, fetchpatch, fetchFromGitHub, cmake, check, subunit }:
  stdenv.mkDerivation rec {
-   pname = "libcotp";
--  version = "1.2.4";
-+  version = "1.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "paolostivanin";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-PN0kd0CP2zrkuPTdaS3TdsdEl+Gy6CecrDSh0Bd7mRk=";
-+    sha256 = "sha256-AMLnUFLDL592zcbVN8yaQeOJQWDLUUG+6aKh4paPGlE=";
+   pname = "orcania";
+   version = "2.2.2";
+@@ -10,6 +10,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-lrc4VEqmCp/P/h0+5/ix6tx4pjfkLy9BLBZtKYLlyGI=";
    };
  
-   buildInputs = [ libbaseencode libgcrypt ];
-   nativeBuildInputs = [ cmake pkg-config ];
++  # in master post 2.2.2, see https://github.com/babelouest/orcania/issues/27
++  patches = [
++    (fetchpatch {
++      name = "fix-pkg-config.patch";
++      url = "https://github.com/babelouest/orcania/commit/4eac7d5ff76bb3bec8250fef300b723c8891552a.patch";
++      sha256 = "01bsxay1ca8d08ac3ddcqyvjwgz5mgs68jz5y3gzq4qnzl3q1i54";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
  
--  # https://github.com/paolostivanin/libcotp/issues/32
+   checkInputs = [ check subunit ];
+@@ -18,13 +27,6 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
+-  # https://github.com/babelouest/orcania/issues/27
 -  postPatch = ''
--    substituteInPlace cotp.pc.in \
--      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+-    substituteInPlace liborcania.pc.in \
+-      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
 -      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
 -  '';
 -
-   meta = with lib; {
-     description = "C library that generates TOTP and HOTP";
-     homepage = "https://github.com/paolostivanin/libcotp";
+   preCheck = ''
+     export LD_LIBRARY_PATH="$(pwd)''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
+     export DYLD_FALLBACK_LIBRARY_PATH="$(pwd):$DYLD_FALLBACK_LIBRARY_PATH"
