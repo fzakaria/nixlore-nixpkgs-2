@@ -1,68 +1,104 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "Guanpeng Xu" <herberteuler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Mathematica: refactored
-Date: Mon, 09 May 2022 06:41:50 +0000
-Message-ID: <172136@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] mathematica: add support for CUDALink
+Date: Mon, 09 May 2022 06:41:51 +0000
+Message-ID: <172136.patch.24002bd2939c@nixpkgs.nixlore.dev>
+In-Reply-To: <172136@nixpkgs.nixlore.dev>
+References: <172136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136/commits/24002bd2939c4e0b29f2215d3515cec1e4b0466f
 X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This change is rather extensive; reviewing the individual commits is more manageable and therefore advised.
-
-It incorporates ideas for improvements from the following two pull requests:
-
- - #164333
- - #167383
-
-Firstly, the user can easily select the version to install via the `version` argument:
-```
-mathematica = pkgs.mathematica.override {
-  version = "12.2";
-};
-```
-or if CUDA is needed:
-```
-mathematica-cuda = pkgs.mathematica-cuda.override {
-  version = "13";
-};
-```
-Secondly, CUDALink support can be enabled by setting `cudaSupport` and `cudaPackages` properly if the NVIDIA driver is configured for the system. A sensible default package `mathematica-cuda` is also provided. The CUDA toolkit version can be altered with e.g.
-```
-mathematica-cuda = pkgs.mathematica-cuda.override {
-  cudaPackages = pkgs.cudaPackages_11_2;
-};
-```
-Once this is merged the other two PRs can be closed too.
-
-CC @NixOS/cuda-maintainers
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172136
-base-commit: fffbc708f04c9fdcaa1882df9085c5d343d1b9c2
+ .../science/math/mathematica/default.nix      | 25 ++++++++++++++++---
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
+index d24cff9e86ce..1c2a4e67abae 100644
+--- a/pkgs/applications/science/math/mathematica/default.nix
++++ b/pkgs/applications/science/math/mathematica/default.nix
+@@ -1,9 +1,12 @@
+-{ lib
++{ config
++, lib
+ , stdenv
++, addOpenGLRunpath
+ , autoPatchelfHook
+-, buildEnv
++, lndir
+ , makeWrapper
+ , requireFile
++, runCommand
+ , alsa-lib
+ , cups
+ , dbus
+@@ -35,19 +38,29 @@
+ , xorg
+ , zlib
+ , lang ? "en"
++, cudaSupport ? config.cudaSupport or false
++, cudatoolkit ? null
+ }:
+ 
+ let
+   l10n = import ./l10ns.nix {
+     inherit lib requireFile lang;
+   };
++
++  cudaEnv = runCommand "mathematica-cuda" {} ''
++    mkdir -p $out
++    ${lndir}/bin/lndir ${cudatoolkit} $out
++    ${lndir}/bin/lndir ${cudatoolkit.lib} $out
++    ln -s ${addOpenGLRunpath.driverLink}/lib/libcuda.so $out/lib64
++  '';
++
+ in stdenv.mkDerivation {
+   inherit (l10n) version name src;
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
+     makeWrapper
+-  ];
++  ] ++ lib.optional cudaSupport addOpenGLRunpath;
+ 
+   buildInputs = [
+     alsa-lib
+@@ -94,7 +107,7 @@ in stdenv.mkDerivation {
+     libXrender
+     libXtst
+     libxcb
+-  ]);
++  ]) ++ lib.optional cudaSupport cudatoolkit;
+ 
+   wrapProgramFlags = [
+     "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ gcc-unwrapped.lib zlib ]}"
+@@ -103,6 +116,10 @@ in stdenv.mkDerivation {
+     "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
+     # Fix xkeyboard config path for Qt
+     "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
++  ] ++ lib.optionals cudaSupport [
++    "--set CUDA_PATH ${cudaEnv}"
++    "--set NVIDIA_DRIVER_LIBRARY_PATH ${addOpenGLRunpath.driverLink}/lib/libnvidia-tls.so"
++    "--set CUDA_LIBRARY_PATH ${addOpenGLRunpath.driverLink}/lib/libcuda.so"
+   ];
+ 
+   unpackPhase = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c3118b5a6822..2fe96f0322bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32927,6 +32927,10 @@ with pkgs;
+   clmagma = callPackage ../development/libraries/science/math/clmagma { };
+ 
+   mathematica = callPackage ../applications/science/math/mathematica { };
++  mathematica-cuda = callPackage ../applications/science/math/mathematica {
++    cudaSupport = true;
++    cudatoolkit = cudatoolkit;
++  };
+   mathematica9 = callPackage ../applications/science/math/mathematica/9.nix { };
+   mathematica10 = callPackage ../applications/science/math/mathematica/10.nix { };
+   mathematica11 = callPackage ../applications/science/math/mathematica/11.nix { };
