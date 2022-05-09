@@ -1,15 +1,19 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.31.0 -> 0.32.0
-Date: Mon, 09 May 2022 13:31:06 +0000
-Message-ID: <172174.merged.1652103066@nixpkgs.nixlore.dev>
-In-Reply-To: <172174@nixpkgs.nixlore.dev>
-References: <172174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.falcon: exclude tests
+Date: Mon, 09 May 2022 13:33:59 +0000
+Message-ID: <172179.r966139583@nixpkgs.nixlore.dev>
+In-Reply-To: <172179@nixpkgs.nixlore.dev>
+References: <172179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172179#pullrequestreview-966139583
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9422ceac2ad434bd4aeaf7d8daae1e0d38168201.
+Approved.
+
+Change looks good
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
