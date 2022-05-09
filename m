@@ -1,42 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ecos: 2.0.8 -> 2.0.10
-Date: Mon, 09 May 2022 19:18:01 +0000
-Message-ID: <172238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ecos: 2.0.8 -> 2.0.10
+Date: Mon, 09 May 2022 19:18:02 +0000
+Message-ID: <172238.patch.4941e8a79576@nixpkgs.nixlore.dev>
+In-Reply-To: <172238@nixpkgs.nixlore.dev>
+References: <172238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172238/commits/4941e8a795768f75e24ebd531f1e5c4b8808799f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update to latest upstream release 2.0.10
-
-- fix license (fixes #172235)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- fix license
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172238
-base-commit: d97854619f390961a86ecde68f63d40c88eb400b
+ .../python-modules/ecos/default.nix           | 33 +++++++++----------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ecos/default.nix b/pkgs/development/python-modules/ecos/default.nix
+index 35470cb8b60b..da1f9fa51069 100644
+--- a/pkgs/development/python-modules/ecos/default.nix
++++ b/pkgs/development/python-modules/ecos/default.nix
+@@ -1,50 +1,49 @@
+ { lib
+-, pythonOlder
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pkgs
++, nose
+ , numpy
++, pythonOlder
+ , scipy
+-  # check inputs
+-, nose
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ecos";
+-  version = "2.0.8";
++  version = "2.0.10";
++  format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "embotech";
+     repo = "ecos-python";
+-    rev = version;
+-    sha256 = "sha256-2OJqbcOZceeD2fO5cu9fohuUVaA2LwQOQSWR4jRv3mk=";
++    rev = "v${version}";
++    sha256 = "sha256-TPxrTyVZ1KXgPoDbZZqXT5+NEIEndg9qepujqFQwK+Q=";
+     fetchSubmodules = true;
+   };
+ 
+-  prePatch = ''
+-    echo '__version__ = "${version}"' >> ./src/ecos/version.py
+-  '';
+-
+   propagatedBuildInputs = [
+     numpy
+     scipy
+   ];
+ 
+-  checkInputs = [ nose ];
++  checkInputs = [
++    nose
++  ];
++
+   checkPhase = ''
+-    # Run tests
+     cd ./src
+     nosetests test_interface.py test_interface_bb.py
+   '';
+-  pythonImportsCheck = [ "ecos" ];
++
++  pythonImportsCheck = [
++    "ecos"
++  ];
+ 
+   meta = with lib; {
+     description = "Python package for ECOS: Embedded Cone Solver";
+-    downloadPage = "https://github.com/embotech/ecos-python/releases";
+-    homepage = pkgs.ecos.meta.homepage;
+-    license = licenses.asl20;
++    homepage = "https://github.com/embotech/ecos-python";
++    license = licenses.gpl3Only;
+     maintainers = with maintainers; [ drewrisinger ];
+   };
+ }
