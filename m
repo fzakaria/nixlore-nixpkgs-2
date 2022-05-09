@@ -1,20 +1,24 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-efi: 3.0.11 -> 3.0.14
-Date: Mon, 09 May 2022 21:56:06 +0000
-Message-ID: <171722.r966873304@nixpkgs.nixlore.dev>
-In-Reply-To: <171722@nixpkgs.nixlore.dev>
-References: <171722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {teamviewer, pygtk}: set outputs to reduce runtime closure
+Date: Mon, 09 May 2022 23:36:46 +0000
+Message-ID: <171640.c1121687801@nixpkgs.nixlore.dev>
+In-Reply-To: <171640@nixpkgs.nixlore.dev>
+References: <171640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171722#pullrequestreview-966873304
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171640#issuecomment-1121687801
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Gimp does not like the pygtk change:
 
-diff LGTM and `refind` and `syslinux` build.
-can't run any test right now, because the test-runner does not build, though.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+```
+gimp> Error: GIMP configuration failed.
+gimp>   - PyGTK 2.10.4 or newer
+gimp>       *** Please install it, or skip building the python scripting extension by
+gimp>       *** passing --disable-python to configure (but then you will not be able
+gimp>       *** to use scripts for GIMP that are written in Python).
+gimp> See the file 'INSTALL' for more help.
+```
