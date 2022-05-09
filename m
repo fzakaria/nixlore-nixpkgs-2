@@ -1,17 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
-Date: Mon, 09 May 2022 14:02:31 +0000
-Message-ID: <172009.c1121143339@nixpkgs.nixlore.dev>
-In-Reply-To: <172009@nixpkgs.nixlore.dev>
-References: <172009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: add some key reverse-dependencies to passthru.tests
+Date: Mon, 09 May 2022 14:04:44 +0000
+Message-ID: <171957.merged.1652105084@nixpkgs.nixlore.dev>
+In-Reply-To: <171957@nixpkgs.nixlore.dev>
+References: <171957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#issuecomment-1121143339
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171957
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `stdenv = if stdenv.cc.isGNU then gcc10Stdenv else stdenv;`
-
-Done!
+Merged into master as d59a6c12647f8a31dda38599c2fde734ade198a8.
