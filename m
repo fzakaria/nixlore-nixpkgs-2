@@ -1,31 +1,25 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcb2gcode: enableParallelBuilding = true
-Date: Mon, 09 May 2022 11:31:25 +0000
-Message-ID: <172171.patch.96766cc15e24@nixpkgs.nixlore.dev>
-In-Reply-To: <172171@nixpkgs.nixlore.dev>
-References: <172171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] Fix broken CMake-generated pkg-config files
+Date: Mon, 09 May 2022 11:32:07 +0000
+Message-ID: <172150.c1120981632@nixpkgs.nixlore.dev>
+In-Reply-To: <172150@nixpkgs.nixlore.dev>
+References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172171/commits/96766cc15e243f38b6fa1a656550cfeccedc5172
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#issuecomment-1120981632
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pcb2gcode/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> Is there even a way to view the list ofborg computed?
 
-diff --git a/pkgs/tools/misc/pcb2gcode/default.nix b/pkgs/tools/misc/pcb2gcode/default.nix
-index 48fc7bc32b41..5bdf75095ffc 100644
---- a/pkgs/tools/misc/pcb2gcode/default.nix
-+++ b/pkgs/tools/misc/pcb2gcode/default.nix
-@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ boost glibmm gtkmm2 gerbv librsvg ];
- 
-+  enableParallelBuilding = true;
-+
-   postPatch = ''
-     substituteInPlace ./Makefile.am \
-     --replace '`git describe --dirty --always --tags`' '${version}'
+You can click on
+
+> ofborg-eval — ^.^!
+
+in the Github Actions list:
+
+![image](https://user-images.githubusercontent.com/399535/167401300-65216f3c-f99a-4f95-8786-c15abc2d834a.png)
+
+That brings up the changed paths: https://gist.github.com/GrahamcOfBorg/67f0505e1d8f9c25d56caa663fbb64ad
