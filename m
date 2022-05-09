@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Mathematica: refactored
-Date: Mon, 09 May 2022 09:38:15 +0000
-Message-ID: <172136.r965856643@nixpkgs.nixlore.dev>
-In-Reply-To: <172136@nixpkgs.nixlore.dev>
-References: <172136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.exifread: 2.3.2 -> 3.0.0
+Date: Mon, 09 May 2022 09:39:09 +0000
+Message-ID: <172143.c1120877941@nixpkgs.nixlore.dev>
+In-Reply-To: <172143@nixpkgs.nixlore.dev>
+References: <172143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#pullrequestreview-965856643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172143#issuecomment-1120877941
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 9 and 10 can get the same meta as 11.
+No more python 2 compat. 🤷🏼 
+
+https://github.com/ianare/exif-py/releases/tag/3.0.0
