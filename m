@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty leaks packages into system environment
-Date: Mon, 09 May 2022 14:58:35 +0000
-Message-ID: <171972.c1121214698@nixpkgs.nixlore.dev>
-In-Reply-To: <171972@nixpkgs.nixlore.dev>
-References: <171972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
+Date: Mon, 09 May 2022 15:14:54 +0000
+Message-ID: <172009.rc868129152@nixpkgs.nixlore.dev>
+In-Reply-To: <172009.rc867511778@nixpkgs.nixlore.dev>
+References: <172009@nixpkgs.nixlore.dev> <172009.rc867511778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171972#issuecomment-1121214698
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#discussion_r868129152
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am afraid it would make already complex system even more complex. And there are some cases where you want to preserve the environment (e.g. when program re-execs itself). Hardcoding paths [using a patch](https://github.com/NixOS/nixpkgs/blob/3f07689806f360e1525ebc58d74ee90dc80aaf88/pkgs/os-specific/linux/udisks/2-default.nix#L23-L35) will be a lot simpler and cleaner.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22169,7 +22169,7 @@ with pkgs;
+>    ;
+>    mariadb = mariadb_106;
+>  
+> -  mongodb = hiPrio mongodb-3_4;
+> +  mongodb = hiPrio mongodb-5_0;
+
+Done.
