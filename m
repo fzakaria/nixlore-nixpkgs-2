@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ecos-python: license does not appear to be Apache 2.0?
-Date: Mon, 09 May 2022 19:21:35 +0000
-Message-ID: <172235.c1121483527@nixpkgs.nixlore.dev>
-In-Reply-To: <172235@nixpkgs.nixlore.dev>
-References: <172235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fpc: 3.2.0 -> unstable-2022-05-09
+Date: Mon, 09 May 2022 19:24:39 +0000
+Message-ID: <172218.closed.1652124279@nixpkgs.nixlore.dev>
+In-Reply-To: <172218@nixpkgs.nixlore.dev>
+References: <172218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172235#issuecomment-1121483527
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172218
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the hint. The license is GPLv3.
+Closed without merging.
