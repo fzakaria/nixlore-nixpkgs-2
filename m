@@ -1,96 +1,47 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.moku: init at 2.3
-Date: Mon, 09 May 2022 08:34:10 +0000
-Message-ID: <172149.patch.67d8bc339feb@nixpkgs.nixlore.dev>
-In-Reply-To: <172149@nixpkgs.nixlore.dev>
-References: <172149@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/99] Fix broken CMake-generated pkg-config files
+Date: Mon, 09 May 2022 08:36:34 +0000
+Message-ID: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172149/commits/67d8bc339feb6ca29d8213f593f0ad2bac3b90a0
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/moku/default.nix           | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/moku/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/moku/default.nix b/pkgs/development/python-modules/moku/default.nix
-new file mode 100644
-index 000000000000..3ed68ce8b47a
---- /dev/null
-+++ b/pkgs/development/python-modules/moku/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, zeroconf
-+, requests
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "moku";
-+  version = "2.3";
-+
-+  /*
-+
-+  Pypi's webpage <https://pypi.org/project/moku/> lists
-+  https://github.com/liquidinstruments/moku/archive/${version}.tar.gz as the
-+  download link, but that repository doesn't exist from some reason :/. When
-+  packaging this, I didn't find any mention of a git repo of the sources. Note
-+  that the pymoku <https://github.com/liquidinstruments/pymoku> repo holds the
-+  sources of the legacy API package.
-+
-+  */
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-EzVcECjJyrr2NLQkG0Yp/jYBMnsEP1/FnS5O3UplszI=";
-+  };
-+  /*
-+
-+  Note: If you run `moku download` and encounter the error:
-+
-+  [Errno 13] Permission denied: '/nix/store/.../lib/python 3.9/site-packages/moku/data'
-+
-+  Then use the $MOKU_DATA_PATH environment variable to control where the
-+  downloaded files will go to. It is undocumented upstream and there's no
-+  repository to contribute such documentation unfortunately. Also there is no
-+  suitable default value for this on Nix systems, so there's no patch we can
-+  apply locally to make the situation better.
-+
-+  */
-+
-+  propagatedBuildInputs = [
-+    zeroconf
-+    requests
-+    setuptools
-+  ];
-+
-+  pythonImportsCheck = [
-+    "moku"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python scripting interface to the Liquid Instruments Moku";
-+    homepage = "https://apis.liquidinstruments.com/starting-python.html";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ doronbehar ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e06e71c66b8..41e92457222d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5337,6 +5337,8 @@ in {
- 
-   mohawk = callPackage ../development/python-modules/mohawk { };
- 
-+  moku = callPackage ../development/python-modules/moku { };
-+
-   monero = callPackage ../development/python-modules/monero { };
- 
-   mongomock = callPackage ../development/python-modules/mongomock { };
+Fixes #167528 and several other cases of similarly broken pkg-config files generated with CMake. The case of zxing-cpp was discussed in review comments of #172046.
+
+I tried to patch things in such a way that the build won’t break even once an upstream fix is in place.
+
+Upstream bugs: https://github.com/jiixyj/libebur128/issues/121, https://github.com/libjxl/libjxl/issues/1400, https://github.com/kcat/openal-soft/pull/696, https://github.com/sctplab/usrsctp/issues/662, https://github.com/Mindwerks/wildmidi/issues/236, https://github.com/nu-book/zxing-cpp/issues/335, https://github.com/KhronosGroup/SPIRV-Tools/issues/3905, [openobex#66](https://sourceforge.net/p/openobex/bugs/66/), https://github.com/dirkvdb/ffmpegthumbnailer/issues/215, https://github.com/Matroska-Org/libmatroska/issues/62, [extra-cmake-modules!268](https://invent.kde.org/frameworks/extra-cmake-modules/-/merge_requests/268), https://github.com/Matroska-Org/libebml/issues/97.
+
+I only patched things that I found by grepping the Nix store on my machine, so it’s probable there are many more cases of this problem in CMake build systems. Someone who has access to a full build of Nixpkgs should probably make a systematic review (`rg -g '*.pc' '}//nix' /nix/store` will probably find most cases).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172150
+base-commit: 30a882a9041e9f4efaebc0fe986670ca86b202ab
