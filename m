@@ -1,25 +1,15 @@
-From: "fersilva16" <fersilva16@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] font-awesome: 5.15.3 -> 6.1.1
-Date: Mon, 09 May 2022 16:01:56 +0000
-Message-ID: <170037.rc868176158@nixpkgs.nixlore.dev>
-In-Reply-To: <170037.rc867478217@nixpkgs.nixlore.dev>
-References: <170037@nixpkgs.nixlore.dev> <170037.rc867478217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.11] prometheus-nextcloud-exporter: 0.4.0 -> 0.5.1
+Date: Mon, 09 May 2022 17:32:01 +0000
+Message-ID: <169928.c1121381345@nixpkgs.nixlore.dev>
+In-Reply-To: <169928@nixpkgs.nixlore.dev>
+References: <169928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170037#discussion_r868176158
-X-GitHub-Login: fersilva16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169928#issuecomment-1121381345
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/font-awesome/default.nix b/pkgs/data/fonts/font-awesome/default.nix
-> @@ -42,4 +43,9 @@ in {
->      version = "5.15.3";
->      sha256 = "sha256-EDxk/yO3nMmtM/ytrAEgPYSBbep3rA3NrKkiqf3OsU0=";
->    };
-> +  v6 = font-awesome {
-> +    version = "6.1.1";
-> +    sha256 = "sha256-BjK1PJQFWtKDvfQ2Vh7BoOPqYucyvOG+2Pu/Kh+JpAA";
-> +    rev = "28e297f07af26f148c15e6cbbd12cea3027371d3";
-
-Nice, didn't seem that! I will update
+Opened #172227 as an alternative approach, after speaking with @ma27 out of band.
