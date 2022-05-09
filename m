@@ -1,68 +1,66 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] nixos/boot/external: drop duplicated external bootloader documentation
-Date: Mon, 09 May 2022 19:16:43 +0000
-Message-ID: <172237.patch.fc88e4cf7d4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] bootspec: init at unstable-2022-12-05
+Date: Mon, 09 May 2022 19:16:44 +0000
+Message-ID: <172237.patch.b37cee3dba94@nixpkgs.nixlore.dev>
 In-Reply-To: <172237@nixpkgs.nixlore.dev>
 References: <172237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237/commits/fc88e4cf7d4e86657042d0da7bf91446d19c8d43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237/commits/b37cee3dba9401b264ee9fd91e9848260503f0ef
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The documentation is generated thanks to `meta.doc`, and was out of
-date anyways.
+The bootspec package provides synthesis and validation tooling for
+RFC-0125 compliant bootspec documents.
 ---
- .../bootloader-external.section.xml           | 41 -------------------
- 1 file changed, 41 deletions(-)
- delete mode 100644 nixos/doc/manual/from_md/configuration/bootloader-external.section.xml
+ pkgs/tools/misc/bootspec/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/misc/bootspec/default.nix
 
-diff --git a/nixos/doc/manual/from_md/configuration/bootloader-external.section.xml b/nixos/doc/manual/from_md/configuration/bootloader-external.section.xml
-deleted file mode 100644
-index 9b7ed6ccdac3..000000000000
---- a/nixos/doc/manual/from_md/configuration/bootloader-external.section.xml
-+++ /dev/null
-@@ -1,41 +0,0 @@
--<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-bootloader-external">
--  <title>External Bootloader Backends</title>
--  <para>
--    NixOS has support for several bootloader backends by default:
--    systemd-boot, grub, uboot, etc. The built-in bootloader backend
--    support is generic and supports most use cases. Some users may
--    prefer to create advanced workflows around managing the bootloader
--    and bootable entries.
--  </para>
--  <para>
--    You can replace the built-in bootloader support with your own
--    tooling using the <quote>external</quote> bootloader option.
--  </para>
--  <para>
--    Imagine you have created a new packaged called FooBoot. FooBoot
--    provides a program at
--    <literal>${pkgs.fooboot}/bin/fooboot-install</literal> which takes
--    the system closure’s path as its only argument and configures the
--    system’s bootloader.
--  </para>
--  <para>
--    You can enable FooBoot like this:
--  </para>
--  <programlisting language="bash">
--{ pkgs, ... }: {
--  boot.loader.external = {
--    enable = true;
--    installHook = &quot;${pkgs.fooboot}/bin/fooboot-install&quot;;
--  };
--}
--</programlisting>
--  <section>
--    <title>Developing Custom Bootloader Backends</title>
--    <para>
--      Bootloaders should use
--      <link xlink:href="https://github.com/NixOS/rfcs/pull/125">RFC-0125</link>’s
--      Bootspec format and synthesis tools to identify the key properties
--      for bootable system generations.
--    </para>
--  </section>
--</section>
+diff --git a/pkgs/tools/misc/bootspec/default.nix b/pkgs/tools/misc/bootspec/default.nix
+new file mode 100644
+index 000000000000..789f438de50e
+--- /dev/null
++++ b/pkgs/tools/misc/bootspec/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "bootspec";
++  version = "unstable-2022-12-05";
++
++  src = fetchFromGitHub {
++    owner = "DeterminateSystems";
++    repo = pname;
++    rev = "67a617ab6b99211daa92e748d27ead3f78127cf8";
++    hash = "sha256-GX6Tzs/ClTUV9OXLvPFw6uBhrpCWSMI+PfrViyFEIxs=";
++  };
++
++  cargoHash = "sha256-N/hbfjsuvwCc0mxOpeVVcTxb5cA024lyLSEpVcrS7kA=";
++
++  meta = with lib; {
++    description = "Implementation of RFC-0125's datatype and synthesis tooling";
++    homepage = "https://github.com/DeterminateSystems/bootspec";
++    license = licenses.mit;
++    maintainers = teams.determinatesystems.members;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 888ab409ad53..4f0310d61217 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2694,6 +2694,8 @@ with pkgs;
+ 
+   brewtarget = libsForQt5.callPackage ../applications/misc/brewtarget { } ;
+ 
++  bootspec = callPackage ../tools/misc/bootspec { };
++
+   # Derivation's result is not used by nixpkgs. Useful for validation for
+   # regressions of bootstrapTools on hydra and on ofborg. Example:
+   #     pkgsCross.aarch64-multiplatform.freshBootstrapTools.build
