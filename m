@@ -1,43 +1,71 @@
-From: "bhootd" <bhootd@users.noreply.github.com>
+From: "Jayesh Bhoot" <jayesh@bhoot.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] promise_jsoo: init at 0.3.1
-Date: Mon, 09 May 2022 13:47:17 +0000
-Message-ID: <172194@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] promise_jsoo: init at 0.3.1
+Date: Mon, 09 May 2022 13:47:18 +0000
+Message-ID: <172194.patch.74b96d41d5b4@nixpkgs.nixlore.dev>
+In-Reply-To: <172194@nixpkgs.nixlore.dev>
+References: <172194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172194/commits/74b96d41d5b48f0cdc0220bce7c8f510e5e0be34
 X-GitHub-Login: bhootd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Js_of_ocaml bindings to JS Promises with supplemental functions 
-
-https://github.com/mnxn/promise_jsoo
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172194
-base-commit: 5bf601c69dd80227430282f33e8b8b4e9a08781d
+ .../ocaml-modules/promise_jsoo/default.nix    | 32 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/promise_jsoo/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/promise_jsoo/default.nix b/pkgs/development/ocaml-modules/promise_jsoo/default.nix
+new file mode 100644
+index 000000000000..7c7773c0eaad
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/promise_jsoo/default.nix
+@@ -0,0 +1,32 @@
++{ lib, fetchurl, buildDunePackage, ocaml, js_of_ocaml, ppxlib, js_of_ocaml-ppx, gen_js_api, ojs }:
++
++let
++  owner = "mnxn";
++in
++buildDunePackage rec {
++  pname = "promise_jsoo";
++  version = "0.3.1";
++  minimumOCamlVersion = "4.02";
++  useDune2 = lib.versionAtLeast ocaml.version "4.08";
++
++  src = fetchurl {
++    url = "https://github.com/${owner}/${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
++    sha256 = "00pjnsbv0yv3hhxbbl8dsljgr95kjgi9w8j1x46gjyxg9zayrxzl";
++  };
++
++  buildInputs = [
++    js_of_ocaml
++    ppxlib
++    js_of_ocaml-ppx
++    gen_js_api
++  ];
++  propagatedBuildInputs = [ ojs ];
++
++  meta = {
++    homepage = "https://github.com/${owner}/${pname}";
++    description = "Js_of_ocaml bindings to JS Promises with supplemental functions";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jayesh-bhoot ];
++  };
++}
++
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index c75e92da4ee2..1dbd23f594c0 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1238,6 +1238,8 @@ let
+ 
+     progress = callPackage ../development/ocaml-modules/progress { };
+ 
++    promise_jsoo = callPackage ../development/ocaml-modules/promise_jsoo { };
++
+     ptmap = callPackage ../development/ocaml-modules/ptmap { };
+ 
+     ptset = callPackage ../development/ocaml-modules/ptset { };
