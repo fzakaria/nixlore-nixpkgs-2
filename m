@@ -1,24 +1,15 @@
-From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libreoffice-still: 7.1.8.1 -> 7.2.6.2
-Date: Mon, 09 May 2022 08:39:06 +0000
-Message-ID: <172046.rc867770068@nixpkgs.nixlore.dev>
-In-Reply-To: <172046.rc867547081@nixpkgs.nixlore.dev>
-References: <172046@nixpkgs.nixlore.dev> <172046.rc867547081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add `lmathx` and `lmpfrlib` Lua packages
+Date: Mon, 09 May 2022 08:58:30 +0000
+Message-ID: <171975.merged.1652086710@nixpkgs.nixlore.dev>
+In-Reply-To: <171975@nixpkgs.nixlore.dev>
+References: <171975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172046#discussion_r867770068
-X-GitHub-Login: alexshpilkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171975
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/libreoffice/src-still/override.nix b/pkgs/applications/office/libreoffice/src-still/override.nix
-> @@ -6,8 +6,8 @@ attrs:
->    '';
->    configureFlags = attrs.configureFlags ++ [
->      (lib.enableFeature kdeIntegration "kf5")
-> -    "--with-commons-logging-jar=${commonsLogging}/share/java/commons-logging-1.2.jar"
-> -    "--without-system-qrcodegen"
-> +    "--without-system-zxing"
-
-@gador see #172150 for my attempt at killing the outdated custom zxing (but my machine is likely too puny to build libreoffice so I haven’t tried that yet)
+Merged into master as 135e27c1484825c7a383db96c6d299ee41230c5f.
