@@ -1,22 +1,22 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Mathematica: refactored
-Date: Mon, 09 May 2022 09:49:45 +0000
-Message-ID: <172136.rc867835149@nixpkgs.nixlore.dev>
-In-Reply-To: <172136.rc867820443@nixpkgs.nixlore.dev>
-References: <172136@nixpkgs.nixlore.dev> <172136.rc867820443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] Fix broken CMake-generated pkg-config files
+Date: Mon, 09 May 2022 09:50:24 +0000
+Message-ID: <172150.rc867835704@nixpkgs.nixlore.dev>
+In-Reply-To: <172150.rc867831997@nixpkgs.nixlore.dev>
+References: <172150@nixpkgs.nixlore.dev> <172150.rc867831997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#discussion_r867835149
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#discussion_r867835704
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/10.nix b/pkgs/applications/science/math/mathematica/10.nix
-> @@ -14,6 +15,7 @@
->  , xorg
->  , libxml2
->  , libuuid
-> +, ...
+> diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
+> @@ -23,6 +23,11 @@ stdenv.mkDerivation rec {
+>    postPatch = ''
+>      substituteInPlace core/helpers.cpp \
+>        --replace "@OUT@" $out
+> +    # https://github.com/kcat/openal-soft/pull/696
 
-This (and the other ellipses) can't be deleted because there _are_ other arguments passed in. `default.nix` now contains the superset of all arguments from `9.nix`, `10.nix`, `11.nix`, and `generic.nix`, all combined together.
+Sure, let me do that. For some reason I thought I was going with something different from the PR, but nope, I was probably confused.
