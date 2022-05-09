@@ -1,16 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: goku: change url to use zips from github
-Date: Mon, 09 May 2022 09:17:19 +0000
-Message-ID: <172154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.treq: fix aarch64-darwin
+Date: Mon, 09 May 2022 09:29:28 +0000
+Message-ID: <172117.c1120868233@nixpkgs.nixlore.dev>
+In-Reply-To: <172117@nixpkgs.nixlore.dev>
+References: <172117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172154
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172117#issuecomment-1120868233
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/168863. Reminder for myself to fix it up again.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/172154
+@siraben can you provide some logs? Ofborg is not building for aarch64.
