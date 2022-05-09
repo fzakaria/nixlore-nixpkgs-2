@@ -1,39 +1,36 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/99] tdlib: fix paths in pkg-config files
-Date: Mon, 09 May 2022 08:37:48 +0000
-Message-ID: <172150.patch.1dcc5634ed6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/99] tinyobjloader: fix paths in pkg-config file
+Date: Mon, 09 May 2022 08:37:49 +0000
+Message-ID: <172150.patch.98ce40a6ae70@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/1dcc5634ed6e06cd556c3a9378e4de1b3c4c5ed0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/98ce40a6ae70740f7387b304e9067ebfe9e9b67b
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tdlib/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/libraries/tinyobjloader/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
-index 0196e62fb977..10982240d971 100644
---- a/pkgs/development/libraries/tdlib/default.nix
-+++ b/pkgs/development/libraries/tdlib/default.nix
-@@ -15,6 +15,16 @@ stdenv.mkDerivation rec {
-   buildInputs = [ gperf openssl readline zlib ];
+diff --git a/pkgs/development/libraries/tinyobjloader/default.nix b/pkgs/development/libraries/tinyobjloader/default.nix
+index 113e5f5ae95a..d07a841c3c02 100644
+--- a/pkgs/development/libraries/tinyobjloader/default.nix
++++ b/pkgs/development/libraries/tinyobjloader/default.nix
+@@ -16,6 +16,13 @@ stdenv.mkDerivation rec {
+ 
    nativeBuildInputs = [ cmake ];
  
-+  # https://github.com/tdlib/td/issues/1974
++  # https://github.com/tinyobjloader/tinyobjloader/issues/336
 +  postPatch = ''
-+    substituteInPlace CMake/GeneratePkgConfig.cmake \
-+      --replace 'function(generate_pkgconfig' \
-+                'include(GNUInstallDirs)
-+                 function(generate_pkgconfig' \
-+      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
-+      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
++    substituteInPlace tinyobjloader.pc.in \
++      --replace '$'{prefix}/@TINYOBJLOADER_LIBRARY_DIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
++      --replace '$'{prefix}/@TINYOBJLOADER_INCLUDE_DIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
 +  '';
 +
    meta = with lib; {
-     description = "Cross-platform library for building Telegram clients";
-     homepage = "https://core.telegram.org/tdlib/";
+     homepage = "https://github.com/tinyobjloader/tinyobjloader";
+     description = "Tiny but powerful single file wavefront obj loader";
