@@ -1,43 +1,38 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 98/99] revert 5eff4f4c188 for upstream fix
-Date: Mon, 09 May 2022 08:38:12 +0000
-Message-ID: <172150.patch.248292d15172@nixpkgs.nixlore.dev>
+Subject: [PATCH 99/99] prometheus-cpp: 1.0.0 -> 1.0.1
+Date: Mon, 09 May 2022 08:38:13 +0000
+Message-ID: <172150.patch.3688d1b4397e@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/248292d15172034ab28b03b0d2e685848960323c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/3688d1b4397e1b25c26bae4368810d533a779d6c
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5eff4f4c188ddb26e3606c30335e9ff67876abd6.
 ---
- .../libraries/prometheus-cpp/default.nix            | 13 -------------
- 1 file changed, 13 deletions(-)
+ pkgs/development/libraries/prometheus-cpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/prometheus-cpp/default.nix b/pkgs/development/libraries/prometheus-cpp/default.nix
-index 6952b77cd2f2..1591f8a332c8 100644
+index 1591f8a332c8..8730b1d7fd7d 100644
 --- a/pkgs/development/libraries/prometheus-cpp/default.nix
 +++ b/pkgs/development/libraries/prometheus-cpp/default.nix
-@@ -32,19 +32,6 @@ stdenv.mkDerivation rec {
+@@ -11,13 +11,13 @@
  
-   outputs = [ "out" "dev" ];
+ stdenv.mkDerivation rec {
+   pname = "prometheus-cpp";
+-  version = "1.0.0";
++  version = "1.0.1";
  
--  # https://github.com/jupp0r/prometheus-cpp/issues/587
--  postPatch = ''
--    substituteInPlace cmake/prometheus-cpp-core.pc.in \
--      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
--      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
--    substituteInPlace cmake/prometheus-cpp-pull.pc.in \
--      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
--      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
--    substituteInPlace cmake/prometheus-cpp-push.pc.in \
--      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
--      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
--  '';
--
-   postInstall = ''
-     mkdir -p $dev/lib/pkgconfig
-     substituteAll ${./prometheus-cpp.pc.in} $dev/lib/pkgconfig/prometheus-cpp.pc
+   src = fetchFromGitHub {
+     owner = "jupp0r";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "L6CXRup3kU1lY5UnwPbaOwEtCeAySNmFCPmHwsk6cRE=";
++    sha256 = "F8paJhptEcOMtP0FCJ3ragC4kv7XSVPiZheM5UZChno=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
