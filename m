@@ -1,36 +1,54 @@
-From: "hexchen" <hexchen@lilwit.ch>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alfaview: 8.43.0 -> 8.44.0
-Date: Mon, 09 May 2022 12:48:48 +0000
-Message-ID: <172185.patch.80cc05f26c83@nixpkgs.nixlore.dev>
-In-Reply-To: <172185@nixpkgs.nixlore.dev>
-References: <172185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sentry-sdk: fix build, python3Packages.weasyprint:
+Date: Mon, 09 May 2022 12:49:13 +0000
+Message-ID: <172180.c1121057262@nixpkgs.nixlore.dev>
+In-Reply-To: <172180@nixpkgs.nixlore.dev>
+References: <172180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172185/commits/80cc05f26c83ad78945108832f88790e4d23c0ec
-X-GitHub-Login: hexchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172180#issuecomment-1121057262
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/alfaview/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+With pr #172161 also applied:
 
-diff --git a/pkgs/applications/networking/instant-messengers/alfaview/default.nix b/pkgs/applications/networking/instant-messengers/alfaview/default.nix
-index 94ad490aeadd..90a0cd6f53a3 100644
---- a/pkgs/applications/networking/instant-messengers/alfaview/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/alfaview/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "alfaview";
--  version = "8.43.0";
-+  version = "8.44.0";
- 
-   src = fetchurl {
-     url = "https://production-alfaview-assets.alfaview.com/stable/linux/${pname}_${version}.deb";
--    sha256 = "sha256-Rm1U3gxrToNCigL5AomftSUED7X3i7a6enmFnEzWV4c=";
-+    sha256 = "sha256-6BhhUfULtCUO5jZFF+HxGuFCg0XojQ0NJUXHxMtnwN4=";
-   };
- 
-   nativeBuildInputs = [
+This is a semi-automatic executed nixpkgs-review with nixpkgs-review-checks extension. It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of nixpkgs-review run on x86_64-linux 1
+
+32 packages built:
+
+- alerta-server
+- cura
+- gns3-gui
+- gns3-server
+- home-assistant-component-tests.sentry
+- moodle-dl
+- moz-phab
+- netbox
+- octoprint
+- openai (python39Packages.openai)
+- python310Packages.dnachisel
+- python310Packages.flametree
+- python310Packages.pydyf
+- python310Packages.trytond
+- python310Packages.weasyprint
+- python310Packages.xml2rfc
+- python39Packages.django-rq
+- python39Packages.dnachisel
+- python39Packages.flametree
+- python39Packages.pydyf
+- python39Packages.sentry-sdk
+- python39Packages.spacy
+- python39Packages.spacy-loggers
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- trytond (python39Packages.trytond)
+- python39Packages.wandb
+- python39Packages.weasyprint
+- xml2rfc (python39Packages.xml2rfc)
+- skytemple
+- sourcehut.metasrht
+- tribler
