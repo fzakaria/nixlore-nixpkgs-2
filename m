@@ -1,25 +1,21 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-feature: 0.6.0 -> 0.7.0
-Date: Mon, 09 May 2022 23:16:26 +0000
-Message-ID: <172195.r966921126@nixpkgs.nixlore.dev>
-In-Reply-To: <172195@nixpkgs.nixlore.dev>
-References: <172195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] remove some useless null asserts
+Date: Mon, 09 May 2022 23:21:02 +0000
+Message-ID: <172250.r966923553@nixpkgs.nixlore.dev>
+In-Reply-To: <172250@nixpkgs.nixlore.dev>
+References: <172250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172195#pullrequestreview-966921126
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172250#pullrequestreview-966923553
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff looks good, builds, works
+LGTM
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+probably a leftover prior to `callPackage` adoption
 
-  1 package built:
-
-- cargo-feature
-
-Reviewed-by: DeeUnderscore <DeeUnderscore@users.noreply.github.com>
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
