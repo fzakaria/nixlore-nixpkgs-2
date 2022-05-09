@@ -1,53 +1,19 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] arrow-cpp: 7.0.0 -> 8.0.0
-Date: Mon, 09 May 2022 18:14:48 +0000
-Message-ID: <171874.c1121422501@nixpkgs.nixlore.dev>
-In-Reply-To: <171874@nixpkgs.nixlore.dev>
-References: <171874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.pydeck: fix build
+Date: Mon, 09 May 2022 18:28:00 +0000
+Message-ID: <172055.r966664006@nixpkgs.nixlore.dev>
+In-Reply-To: <172055@nixpkgs.nixlore.dev>
+References: <172055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171874#issuecomment-1121422501
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172055#pullrequestreview-966664006
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 171874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
 
-  4 packages failed to build:
-
-- python310Packages.tokenizers
-- python310Packages.transformers
-- python39Packages.spacy-transformers
-- streamlit
-
-  28 packages built:
-
-- arrow-cpp
-- parquet-tools
-- python310Packages.datafusion
-- python310Packages.datasets
-- python310Packages.db-dtypes
-- python310Packages.google-cloud-bigquery
-- python310Packages.ibis-framework
-- python310Packages.pyarrow
-- python310Packages.snowflake-connector-python
-- python310Packages.snowflake-sqlalchemy
-- python39Packages.apache-beam
-- python39Packages.datafusion
-- python39Packages.datasets
-- python39Packages.db-dtypes
-- python39Packages.elegy
-- python39Packages.flax
-- python39Packages.google-cloud-bigquery
-- python39Packages.ibis-framework
-- python39Packages.intake
-- python39Packages.intake-parquet
-- python39Packages.optax
-- python39Packages.pyarrow
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
-- python39Packages.tensorflow-datasets
-- python39Packages.tokenizers
-- python39Packages.transformers
-- python39Packages.treex
+ `git rebase -i` is a powerful command which achieves this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
+ 
+ I'm not sure how to batch it, but the comment should be squashed with another.
