@@ -1,33 +1,44 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Mathematica: refactored
-Date: Mon, 09 May 2022 22:09:18 +0000
-Message-ID: <172136.c1121632910@nixpkgs.nixlore.dev>
-In-Reply-To: <172136@nixpkgs.nixlore.dev>
-References: <172136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] itpp: fix build
+Date: Mon, 09 May 2022 22:12:14 +0000
+Message-ID: <172254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#issuecomment-1121632910
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172254
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > I saw that too. The failure seems to be on `compareVersions` with error `cannot compare a list with a list`. What does it mean? It works locally.
-> > 
-> > 
-> > I think you are comparing two lists instead of two strings. ofborg evals everything at the same time, while you are locally most likely only evaling one thing at the time.
-> 
-> Yes, I am comparing two lists, but that seems okay:
-> 
-> ```
-> $ nix repl
-> Welcome to Nix 2.6.1. Type :? for help.
-> 
-> nix-repl> [12 3 1] > [13 0 0]
-> false
-> 
-> nix-repl> [13 1 0] > [13 0 0] 
-> true
-> ```
+###### Description of changes
 
-Nevermind, I switched to `compareLists` from `lists.nix`.
+There should be no compatibility changes. This fixes the build of itpp and dsd.
+Done as part of ZHF: #172160
+
+###### Things done
+
+Force itpp to compile with -std=c++11. There seems to be a `using namespace std` somewhere and std::any was from c++17 was conflicting with its own class any.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172254
+base-commit: 51d859cdab1ef58755bd342d45352fc607f5e59b
