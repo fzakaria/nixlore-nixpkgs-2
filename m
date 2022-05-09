@@ -1,22 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {teamviewer, pygtk}: set outputs to reduce runtime closure
-Date: Mon, 09 May 2022 15:14:20 +0000
-Message-ID: <171640.rc868128580@nixpkgs.nixlore.dev>
-In-Reply-To: <171640.rc867557775@nixpkgs.nixlore.dev>
-References: <171640@nixpkgs.nixlore.dev> <171640.rc867557775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.zipp: adopt, execute tests
+Date: Mon, 09 May 2022 15:30:52 +0000
+Message-ID: <171743.merged.1652110252@nixpkgs.nixlore.dev>
+In-Reply-To: <171743@nixpkgs.nixlore.dev>
+References: <171743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171640#discussion_r868128580
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171743
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-> @@ -6,6 +6,7 @@
->  
->  mkDerivation rec {
->    pname = "teamviewer";
-> +  outputs = [ "out" "dev" ];
-
-`propagated-build-inputs`
+Merged into staging as 580a295e9d1f2cb8178e6f1da994aea44d45c91f.
