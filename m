@@ -1,15 +1,20 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerotierone: 1.8.4 -> 1.8.9
-Date: Mon, 09 May 2022 21:17:54 +0000
-Message-ID: <171698.c1121591401@nixpkgs.nixlore.dev>
-In-Reply-To: <171698@nixpkgs.nixlore.dev>
-References: <171698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-efi: 3.0.11 -> 3.0.14
+Date: Mon, 09 May 2022 21:56:06 +0000
+Message-ID: <171722.r966873304@nixpkgs.nixlore.dev>
+In-Reply-To: <171722@nixpkgs.nixlore.dev>
+References: <171722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171698#issuecomment-1121591401
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171722#pullrequestreview-966873304
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my current understanding is that this cannot work with hydra as it stands at all, since fetching a cargo.lock and deducing inputs from it is ifd, so it's actually nice of ofborg to fail the way it does.  welp.
+Approved.
+
+diff LGTM and `refind` and `syslinux` build.
+can't run any test right now, because the test-runner does not build, though.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
