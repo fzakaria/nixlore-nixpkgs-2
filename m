@@ -1,23 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcb2gcode: cherry-pick patch from upstream to fix build
-Date: Mon, 09 May 2022 12:45:43 +0000
-Message-ID: <172170.r966069695@nixpkgs.nixlore.dev>
-In-Reply-To: <172170@nixpkgs.nixlore.dev>
-References: <172170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ISSUE_TEMPLATE/build_failure.md: create
+Date: Mon, 09 May 2022 12:46:50 +0000
+Message-ID: <172184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172170#pullrequestreview-966069695
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172184
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+build failures should have a separate label from bugs
 
-Change looks good
-
-Builds, starts
-
-Thank you!
-
-Reviewed-by: davidak <davidak@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172184
+base-commit: edce9113098bb72991bf570989fbdadecccfef4b
