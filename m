@@ -1,24 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.prox-tv: ignore known MacOS failure
-Date: Mon, 09 May 2022 23:25:15 +0000
-Message-ID: <172241.r966930317@nixpkgs.nixlore.dev>
-In-Reply-To: <172241@nixpkgs.nixlore.dev>
-References: <172241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] remove some useless null asserts
+Date: Mon, 09 May 2022 23:32:26 +0000
+Message-ID: <172250.rc868591057@nixpkgs.nixlore.dev>
+In-Reply-To: <172250.patch.5007ea281de4@nixpkgs.nixlore.dev>
+References: <172250@nixpkgs.nixlore.dev> <172250.patch.5007ea281de4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172241#pullrequestreview-966930317
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172250#discussion_r868591057
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/chemistry/gwyddion/default.nix b/pkgs/applications/science/chemistry/gwyddion/default.nix
+> @@ -1,36 +1,22 @@
+>  { lib, stdenv, fetchurl, gtk2, pkg-config, fftw, file,
+> -  pythonSupport ? false, pythonPackages ? null,
 
-LGTM
-
-Result of nixpkgs-review pr 172241 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python310Packages.prox-tv
-- python39Packages.prox-tv
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+That is exactly what I am always talking about. Things are just forgotten and left behind in a broken state and no one notices.
