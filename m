@@ -1,19 +1,26 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosfstools: fix build failure in darwin
-Date: Mon, 09 May 2022 18:23:29 +0000
-Message-ID: <172212.r966659072@nixpkgs.nixlore.dev>
-In-Reply-To: <172212@nixpkgs.nixlore.dev>
-References: <172212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sentry-sdk: fix build, python3Packages.weasyprint:
+Date: Mon, 09 May 2022 18:25:49 +0000
+Message-ID: <172180.c1121433134@nixpkgs.nixlore.dev>
+In-Reply-To: <172180@nixpkgs.nixlore.dev>
+References: <172180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172212#pullrequestreview-966659072
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172180#issuecomment-1121433134
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+looks like a dependency is broken... 
 
-Diff / patch LGTM
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+```
+error: builder for '/nix/store/5na9pvl48ysqh3kcfcdsszv83w8vap9i-python3.10-pydyf-0.1.2.drv' failed with exit code 1;
+       last 10 log lines:
+       > >                   assert 0, (
+       >                         f'Pixel ({x}, {y}) in {name}: '
+       >                         f'reference rgba{reference}, got rgba{value}')
+       > E                   AssertionError: Pixel (0, 5) in test_text: reference rgba(255, 255, 255), got rgba(223, 223, 223)
+       >
+       > tests/__init__.py:69: AssertionError
+```
