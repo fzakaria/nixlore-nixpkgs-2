@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recutils: 1.8 -> 1.9
-Date: Mon, 09 May 2022 11:37:02 +0000
-Message-ID: <172123.merged.1652096222@nixpkgs.nixlore.dev>
-In-Reply-To: <172123@nixpkgs.nixlore.dev>
-References: <172123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frr: support rpki
+Date: Mon, 09 May 2022 11:37:59 +0000
+Message-ID: <172122.rc867917335@nixpkgs.nixlore.dev>
+In-Reply-To: <172122.patch.6958412083e6@nixpkgs.nixlore.dev>
+References: <172122@nixpkgs.nixlore.dev> <172122.patch.6958412083e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172122#discussion_r867917335
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb7c39ac736cd4a5314ab7289a6650b1bab7f08e.
+> diff --git a/nixos/modules/services/networking/frr.nix b/nixos/modules/services/networking/frr.nix
+> @@ -106,6 +106,14 @@ let
+>            TCP Port to bind to for the VTY interface.
+>          '';
+>        };
+> +
+> +      extraOptions = mkOption {
+> +          type = types.str;
+
+This should be an attr of strings to easily supply multiple options.
