@@ -1,133 +1,72 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python310Packages.autobahn: adopt, populate passthru.extras-require
-Date: Mon, 09 May 2022 00:21:56 +0000
-Message-ID: <172113.patch.03ebf37be754@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python310Packages.magic-wormhole-mailbox-server: adopt, fix requirements, run tests with trial
+Date: Mon, 09 May 2022 00:21:57 +0000
+Message-ID: <172113.patch.281ebacfa99e@nixpkgs.nixlore.dev>
 In-Reply-To: <172113@nixpkgs.nixlore.dev>
 References: <172113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172113/commits/03ebf37be754073601817f78993c178275546013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172113/commits/281ebacfa99e4405af050281d67f8e1da5a3dbee
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/autobahn/default.nix       | 64 +++++++++++++------
- 1 file changed, 46 insertions(+), 18 deletions(-)
+ .../magic-wormhole-mailbox-server/default.nix | 32 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
-index 49f18ebca498..ff866c6364ca 100644
---- a/pkgs/development/python-modules/autobahn/default.nix
-+++ b/pkgs/development/python-modules/autobahn/default.nix
-@@ -1,25 +1,49 @@
- { lib
--, argon2_cffi
- , buildPythonPackage
--, cbor
+diff --git a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
+index dfd16c04a6f8..77870ed68365 100644
+--- a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
+@@ -1,4 +1,15 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy27, six, attrs, twisted, pyopenssl, service-identity, autobahn, treq, mock, pytest }:
++{ lib
++, buildPythonPackage
 +, fetchPypi
++, six
 +, attrs
-+, argon2-cffi
-+, base58
- , cbor2
- , cffi
-+, click
- , cryptography
--, fetchPypi
-+, ecdsa
-+  # , eth-abi
- , flatbuffers
-+, jinja2
-+, hkdf
-+, hyperlink
-+, mnemonic
- , mock
- , msgpack
- , passlib
-+  # , py-ecc
-+  # , py-eth-sig-utils
-+, py-multihash
-+, py-ubjson
- , pynacl
-+, pygobject3
++, twisted
 +, pyopenssl
-+, pyqrcode
- , pytest-asyncio
-+, python-snappy
- , pytestCheckHook
- , pythonOlder
-+  # , pytrie
-+, rlp
 +, service-identity
-+, spake2
- , twisted
--, py-ubjson
- , txaio
- , ujson
-+  # , web3
-+  # , wsaccel
-+  # , xbr
-+, yapf
-+  # , zlmdb
- , zope_interface
--}:
-+}@args:
++, autobahn
++, treq
++, mock
++}:
  
  buildPythonPackage rec {
-   pname = "autobahn";
-@@ -34,27 +58,18 @@ buildPythonPackage rec {
+   version = "0.4.1";
+@@ -9,18 +20,27 @@ buildPythonPackage rec {
+     sha256 = "1af10592909caaf519c00e706eac842c5e77f8d4356215fe9c61c7b2258a88fb";
    };
  
-   propagatedBuildInputs = [
--    argon2_cffi
--    cbor
--    cbor2
--    cffi
-     cryptography
--    flatbuffers
--    msgpack
--    passlib
--    py-ubjson
-+    hyperlink
-     pynacl
--    twisted
-     txaio
--    ujson
--    zope_interface
-   ];
+-  propagatedBuildInputs = [ six attrs twisted pyopenssl service-identity autobahn ];
++  propagatedBuildInputs = [
++    attrs
++    six
++    twisted
++    autobahn
++  ] ++ autobahn.extras-require.twisted
++  ++ twisted.extras-require.tls;
  
-   checkInputs = [
-     mock
-     pytest-asyncio
-     pytestCheckHook
--  ];
-+  ] ++ passthru.extras-require.scram
-+  ++ passthru.extras-require.serialization;
+-  # zope.interface import issue
+-  doCheck = !isPy27;
+-  checkInputs = [ treq mock pytest ];
++  checkInputs = [
++    treq
++    mock
++    twisted
++  ];
+   checkPhase = ''
+-    pytest
++    trial -j$NIX_BUILD_CORES wormhole_mailbox_server
+   '';
  
-   postPatch = ''
-     substituteInPlace setup.py \
-@@ -74,10 +89,23 @@ buildPythonPackage rec {
-     "autobahn"
-   ];
- 
-+  passthru.extras-require = rec {
-+    all = accelerate ++ compress ++ encryption ++ nvx ++ serialization ++ scram ++ twisted ++ ui ++ xbr;
-+    accelerate = [ /* wsaccel */ ];
-+    compress = [ python-snappy ];
-+    encryption = [ pynacl pyopenssl pyqrcode /* pytrie */ service-identity ];
-+    nvx = [ cffi ];
-+    scram = [ argon2-cffi cffi passlib ];
-+    serialization = [ cbor2 flatbuffers msgpack ujson py-ubjson ];
-+    twisted = [ attrs args.twisted zope_interface ];
-+    ui = [ pygobject3 ];
-+    xbr = [ base58 cbor2 click ecdsa /* eth-abi */ jinja2 hkdf mnemonic /* py-ecc py-eth-sig-utils */ py-multihash rlp spake2 twisted /* web3 xbr */ yapf /* zlmdb */ ];
-+  };
-+
    meta = with lib; {
-     description = "WebSocket and WAMP in Python for Twisted and asyncio";
-     homepage = "https://crossbar.io/autobahn";
+     description = "Securely transfer data between computers";
+     homepage = "https://github.com/warner/magic-wormhole-mailbox-server";
      license = licenses.mit;
--    maintainers = with maintainers; [ ];
 +    maintainers = with maintainers; [ SuperSandro2000 ];
    };
  }
