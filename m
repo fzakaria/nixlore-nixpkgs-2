@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Pallets project updates
-Date: Mon, 09 May 2022 14:38:08 +0000
-Message-ID: <171846.c1121190076@nixpkgs.nixlore.dev>
+Date: Mon, 09 May 2022 14:44:17 +0000
+Message-ID: <171846.c1121197776@nixpkgs.nixlore.dev>
 In-Reply-To: <171846@nixpkgs.nixlore.dev>
 References: <171846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171846#issuecomment-1121190076
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171846#issuecomment-1121197776
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Can we get the bug fix updates still in?
+Should be possible, but can also easily break packages that have a pin, so you need to make sure to follow the possible breakages through staging.
+
+#170937
