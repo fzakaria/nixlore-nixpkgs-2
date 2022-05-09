@@ -1,29 +1,35 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.moku: init at 2.3
-Date: Mon, 09 May 2022 10:05:50 +0000
-Message-ID: <172149.rc867848473@nixpkgs.nixlore.dev>
-In-Reply-To: <172149.rc867846993@nixpkgs.nixlore.dev>
-References: <172149@nixpkgs.nixlore.dev> <172149.rc867846993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.sanic: fix build on aarch64
+Date: Mon, 09 May 2022 10:06:09 +0000
+Message-ID: <172155.rc867848727@nixpkgs.nixlore.dev>
+In-Reply-To: <172155.patch.e9762099b322@nixpkgs.nixlore.dev>
+References: <172155@nixpkgs.nixlore.dev> <172155.patch.e9762099b322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172149#discussion_r867848473
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172155#discussion_r867848727
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/moku/default.nix b/pkgs/development/python-modules/moku/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+> @@ -125,7 +125,17 @@ buildPythonPackage rec {
 > [...]
-> +  /*
-> +
-> +  Pypi's webpage <https://pypi.org/project/moku/> lists
-> +  https://github.com/liquidinstruments/moku/archive/${version}.tar.gz as the
-> +  download link, but that repository doesn't exist from some reason :/. When
-> +  packaging this, I didn't found any mention of a git repo of the sources.
-> +
-> +  */
+> +  then [
+> +    "test_tls_wrong_options"
+> +    "test_cookie_expires"
+> +    "test_gunicorn_worker"
+> +    "test_gunicorn_worker_no_logs"
+> +    "test_gunicorn_worker_with_logs"
+> +  ]
+> +  else [ ]);
 
-> Maybe this [liquidinstruments/pymoku](https://github.com/liquidinstruments/pymoku) ?
-
-I thought about that too, but apparently pymoku is a legacy API.
+```suggestion
+  ] ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
+    "test_tls_wrong_options"
+    "test_cookie_expires"
+    "test_gunicorn_worker"
+    "test_gunicorn_worker_no_logs"
+    "test_gunicorn_worker_with_logs"
+  ];
+```
