@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {teamviewer, pygtk}: set outputs to reduce runtime closure
-Date: Sun, 08 May 2022 23:48:54 +0000
-Message-ID: <171640.rc867557775@nixpkgs.nixlore.dev>
-In-Reply-To: <171640.patch.caa832cbc6a4@nixpkgs.nixlore.dev>
-References: <171640@nixpkgs.nixlore.dev> <171640.patch.caa832cbc6a4@nixpkgs.nixlore.dev>
+Date: Mon, 09 May 2022 00:20:13 +0000
+Message-ID: <171640.rc867562105@nixpkgs.nixlore.dev>
+In-Reply-To: <171640.rc867557775@nixpkgs.nixlore.dev>
+References: <171640@nixpkgs.nixlore.dev> <171640.rc867557775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171640#discussion_r867557775
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171640#discussion_r867562105
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    pname = "teamviewer";
 > +  outputs = [ "out" "dev" ];
 
-```suggestion
-```
-dev is empty.
+It should contain the dev qtquickcontrols dependency
