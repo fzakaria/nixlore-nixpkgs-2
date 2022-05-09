@@ -1,48 +1,17 @@
-From: "Riey" <creeper844@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-feature: 0.6.0 -> 0.7.0
-Date: Mon, 09 May 2022 13:53:47 +0000
-Message-ID: <172195.patch.49f66f6da8b6@nixpkgs.nixlore.dev>
-In-Reply-To: <172195@nixpkgs.nixlore.dev>
-References: <172195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission-gtk: fixup build on darwin
+Date: Mon, 09 May 2022 13:59:48 +0000
+Message-ID: <172138.c1121139772@nixpkgs.nixlore.dev>
+In-Reply-To: <172138@nixpkgs.nixlore.dev>
+References: <172138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172195/commits/49f66f6da8b6982de61c7c48227092c6b29873f3
-X-GitHub-Login: Riey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172138#issuecomment-1121139772
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-feature/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-feature/default.nix b/pkgs/development/tools/rust/cargo-feature/default.nix
-index 938dfab2982e..88c48cd85944 100644
---- a/pkgs/development/tools/rust/cargo-feature/default.nix
-+++ b/pkgs/development/tools/rust/cargo-feature/default.nix
-@@ -2,21 +2,21 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-feature";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "Riey";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-9TP67YtvRtgLtsKACL5xjXq5kZtYpTWsTqQsbOKPwtY=";
-+    sha256 = "sha256-UPpqkz/PwoMaJan9itfldjyTmZmiMb6PzCyu9Vtjj1s=";
-   };
- 
--  cargoSha256 = "sha256-MkLsQebQdqfUuARIdQZg47kMPudstJUgRQgUuovoLes=";
-+  cargoSha256 = "sha256-8qrpW/gU7BvxN3nSbFWhbgu5bwsdzYZTS3w3kcwsGbU=";
- 
-   buildInputs = lib.optional stdenv.isDarwin libiconv;
- 
-   meta = with lib; {
--    description = "Allows conveniently modify features of crate";
-+    description = "Cargo plugin to manage dependency features";
-     homepage = "https://github.com/Riey/cargo-feature";
-     license = licenses.mit;
-     platforms = platforms.unix;
+Missing icons seem conforming to usual NixPkgs ways:
+https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-icons
+> [...] we leave the installation of icon theme on the user. If you use one of the desktop environments, you probably already have an icon theme installed.
