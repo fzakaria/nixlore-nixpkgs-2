@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jemalloc: 5.2.1 -> 5.3.0
-Date: Mon, 09 May 2022 13:56:18 +0000
-Message-ID: <171859.rc868043963@nixpkgs.nixlore.dev>
-In-Reply-To: <171859.patch.e9218500bad5@nixpkgs.nixlore.dev>
-References: <171859@nixpkgs.nixlore.dev> <171859.patch.e9218500bad5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.reportengine: init at 0.30.dev0
+Date: Mon, 09 May 2022 13:59:48 +0000
+Message-ID: <171979.rc868047829@nixpkgs.nixlore.dev>
+In-Reply-To: <171979.patch.4d3d633d5349@nixpkgs.nixlore.dev>
+References: <171979@nixpkgs.nixlore.dev> <171979.patch.4d3d633d5349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171859#discussion_r868043963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171979#discussion_r868047829
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
-> @@ -13,21 +13,13 @@
+> diff --git a/pkgs/development/python-modules/reportengine/default.nix b/pkgs/development/python-modules/reportengine/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
->      url = "https://github.com/jemalloc/jemalloc/releases/download/${version}/${pname}-${version}.tar.bz2";
-> -    sha256 = "1xl7z0vwbn5iycg7amka9jd6hxd8nmfk7nahi4p9w2bnw9f0wcrl";
-> +    sha256 = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
->    };
->  
-> -  patches = [
-> -    # workaround https://github.com/jemalloc/jemalloc/issues/2091
-> -    (fetchpatch {
+> +    inherit pname version;
+> +    sha256 = "eb612994b7f364e872301b4569b544648e95e587d803284ddb5610efc8f2170f";
+> +  };
+> +
+> +  buildInputs = [ flit ];
+> +  propagatedBuildInputs = [
+> +    jinja2
+> +    ruamel_yaml
 
-Please remove the unused fetchpatch from inputs.
+```suggestion
+    ruamel-yaml
+```
