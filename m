@@ -1,19 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fsverity-utils: init at 1.5
-Date: Sat, 16 Apr 2022 12:58:46 +0000
-Message-ID: <154572.c1100657813@nixpkgs.nixlore.dev>
+Date: Mon, 09 May 2022 20:29:12 +0000
+Message-ID: <154572.r966797036@nixpkgs.nixlore.dev>
 In-Reply-To: <154572@nixpkgs.nixlore.dev>
 References: <154572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154572#issuecomment-1100657813
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154572#pullrequestreview-966797036
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- fsverity-utils
+Reviewed-by: Madouura <Madouura@users.noreply.github.com>
