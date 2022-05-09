@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.treq: fix aarch64-darwin
-Date: Mon, 09 May 2022 09:29:28 +0000
-Message-ID: <172117.c1120868233@nixpkgs.nixlore.dev>
-In-Reply-To: <172117@nixpkgs.nixlore.dev>
-References: <172117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] medusa: pull upstream fix for fno-common toolchains
+Date: Mon, 09 May 2022 09:31:40 +0000
+Message-ID: <172142.r965854890@nixpkgs.nixlore.dev>
+In-Reply-To: <172142@nixpkgs.nixlore.dev>
+References: <172142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172117#issuecomment-1120868233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172142#pullrequestreview-965854890
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben can you provide some logs? Ofborg is not building for aarch64.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
