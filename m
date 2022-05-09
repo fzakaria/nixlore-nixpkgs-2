@@ -1,30 +1,19 @@
-From: "amesgen" <amesgen@amesgen.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] secp256k1: allow to build on all platforms
-Date: Mon, 09 May 2022 19:48:00 +0000
-Message-ID: <172240.patch.6f1bb49e5a42@nixpkgs.nixlore.dev>
-In-Reply-To: <172240@nixpkgs.nixlore.dev>
-References: <172240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zkar: init at 1.3.0
+Date: Mon, 09 May 2022 19:49:00 +0000
+Message-ID: <172239.c1121509630@nixpkgs.nixlore.dev>
+In-Reply-To: <172239@nixpkgs.nixlore.dev>
+References: <172239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172240/commits/6f1bb49e5a42ac6154d2a5a0597b8b9a7011a2b6
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172239#issuecomment-1121509630
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/secp256k1/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 172239` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/secp256k1/default.nix b/pkgs/tools/security/secp256k1/default.nix
-index 890518126d84..bae83462872b 100644
---- a/pkgs/tools/security/secp256k1/default.nix
-+++ b/pkgs/tools/security/secp256k1/default.nix
-@@ -42,6 +42,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/bitcoin-core/secp256k1";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ ];
--    platforms = with platforms; unix;
-+    platforms = with platforms; all;
-   };
- }
+  1 package built:
+
+- zkar
