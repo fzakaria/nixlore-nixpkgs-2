@@ -1,44 +1,34 @@
-From: "RasmusRendal" <RasmusRendal@users.noreply.github.com>
+From: "Rasmus Rendal" <rasmus@rend.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rhash: Correctly set target platform when configuring
-Date: Mon, 09 May 2022 07:44:59 +0000
-Message-ID: <172144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rhash: Correctly set target platform when configuring
+Date: Mon, 09 May 2022 07:45:00 +0000
+Message-ID: <172144.patch.4317c93104b4@nixpkgs.nixlore.dev>
+In-Reply-To: <172144@nixpkgs.nixlore.dev>
+References: <172144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172144/commits/4317c93104b4473d2482766fe867f646752dd499
 X-GitHub-Login: RasmusRendal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The non-standard configure script did not detect it, and we have to supply this argument.
+The non-standard configure script did not detect it, and we have to
+supply this argument.
 
 This closes #113742
-
-###### Description of changes
-Adds an argument that correctly describes the target platform to the configure script.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172144
-base-commit: b4a9badcb83c99d6fe3065d7c7f621e87ed8800a
+ pkgs/tools/security/rhash/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/security/rhash/default.nix b/pkgs/tools/security/rhash/default.nix
+index e82052d961b8..e071f460b1aa 100644
+--- a/pkgs/tools/security/rhash/default.nix
++++ b/pkgs/tools/security/rhash/default.nix
+@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "--ar=${stdenv.cc.targetPrefix}ar"
++    "--target=${stdenv.hostPlatform.config}"
+     (lib.enableFeature enableStatic "static")
+     (lib.enableFeature enableStatic "lib-static")
+   ];
