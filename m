@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlite: 3.38.3 -> 3.38.5
-Date: Mon, 09 May 2022 14:32:24 +0000
-Message-ID: <171667.c1121182717@nixpkgs.nixlore.dev>
-In-Reply-To: <171667@nixpkgs.nixlore.dev>
-References: <171667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] `testers`: docs and move
+Date: Mon, 09 May 2022 14:39:49 +0000
+Message-ID: <171647.merged.1652107189@nixpkgs.nixlore.dev>
+In-Reply-To: <171647@nixpkgs.nixlore.dev>
+References: <171647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171667#issuecomment-1121182717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171647
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, added that update
+Merged into master as 403d21a9416b865c9f1da016a110c2610610b4c5.
