@@ -1,40 +1,35 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/23] nixos/boot/external: add @raitobezarius as maintainer and allow initrd secrets
-Date: Mon, 09 May 2022 19:16:34 +0000
-Message-ID: <172237.patch.980f50124f6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/23] nixos/activation/bootspec: remove SB extension example in Cue schema
+Date: Mon, 09 May 2022 19:16:35 +0000
+Message-ID: <172237.patch.9832e3e9b9c8@nixpkgs.nixlore.dev>
 In-Reply-To: <172237@nixpkgs.nixlore.dev>
 References: <172237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237/commits/980f50124f6b0b611c348aaa96292ffca0f25b37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237/commits/9832e3e9b9c88384d5c92f33bfd980ac0503e624
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/loader/external/external.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/system/activation/bootspec.cue | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/nixos/modules/system/boot/loader/external/external.nix b/nixos/modules/system/boot/loader/external/external.nix
-index 86f4eaaeba46..300870430866 100644
---- a/nixos/modules/system/boot/loader/external/external.nix
-+++ b/nixos/modules/system/boot/loader/external/external.nix
-@@ -7,7 +7,7 @@ let
- in
- {
-   meta = {
--    maintainers = with maintainers; [ cole-h grahamc ];
-+    maintainers = with maintainers; [ cole-h grahamc raitobezarius ];
-     # Don't edit the docbook xml directly, edit the md and generate it:
-     # `pandoc external.md -t docbook --top-level-division=chapter --extract-media=media -f markdown+smart > external.xml`
-     doc = ./external.xml;
-@@ -30,7 +30,7 @@ in
-     boot.loader = {
-       grub.enable = mkDefault false;
-       systemd-boot.enable = mkDefault false;
--      supportsInitrdSecrets = false;
-+      supportsInitrdSecrets = mkDefault false;
-     };
+diff --git a/nixos/modules/system/activation/bootspec.cue b/nixos/modules/system/activation/bootspec.cue
+index ad21ffcd28f9..3fc9ca381df7 100644
+--- a/nixos/modules/system/activation/bootspec.cue
++++ b/nixos/modules/system/activation/bootspec.cue
+@@ -12,12 +12,6 @@
+ 	extensions?: {...}
+ }
  
-     system.build.installBootLoader = cfg.installHook;
+-#SecureBootExtensions: #V1 & {
+-	extensions: {
+-		osRelease: string
+-	}
+-}
+-
+ Document: {
+ 	v1: #V1
+ }
