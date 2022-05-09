@@ -1,49 +1,295 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] beets: major refactoring
-Date: Mon, 09 May 2022 19:22:10 +0000
-Message-ID: <172032.c1121484074@nixpkgs.nixlore.dev>
-In-Reply-To: <172032@nixpkgs.nixlore.dev>
-References: <172032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jemalloc: 5.2.1 -> 5.3.0
+Date: Mon, 09 May 2022 19:43:33 +0000
+Message-ID: <171859.c1121504988@nixpkgs.nixlore.dev>
+In-Reply-To: <171859@nixpkgs.nixlore.dev>
+References: <171859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172032#issuecomment-1121484074
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171859#issuecomment-1121504988
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @doronbehar
-> 
-> > 
-> 
-> > Something like:
-> 
-> > 
-> 
-> > ```
-> 
-> > beets.override { 
-> 
-> >   pluginOverrides = { 
-> 
-> >     extrafiles = {
-> 
-> >       enable = true;
-> 
-> >       propagatedBuildInputs = [ beetsPackages.beets-extrafiles ];
-> 
-> >     };
-> 
-> >     convert.enable = false;
-> 
-> >   };
-> 
-> > }
-> 
-> > ```
-> 
-> 
-> 
-> This is nontrivial from just reading the code if may I say. Could you please document this? If not in official documentation, at least in a comment?
+Result of `nixpkgs-review pr 171859` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Added some info in a comment.
+  78 packages marked as broken and skipped:
+
+- libsForQt512.akonadi
+- libsForQt512.akonadi-calendar
+- libsForQt512.akonadi-calendar-tools
+- libsForQt512.akonadi-contacts
+- libsForQt512.akonadi-import-wizard
+- libsForQt512.akonadi-mime
+- libsForQt512.akonadi-notes
+- libsForQt512.akonadi-search
+- libsForQt512.akonadiconsole
+- libsForQt512.akregator
+- libsForQt512.calendarsupport
+- libsForQt512.eventviews
+- libsForQt512.incidenceeditor
+- libsForQt512.kaddressbook
+- libsForQt512.kalarm
+- libsForQt512.kalendar
+- libsForQt512.kdepim-addons
+- libsForQt512.kdepim-runtime
+- libsForQt512.kgpg
+- libsForQt512.kmail
+- libsForQt512.kmail-account-wizard
+- libsForQt512.kmailtransport
+- libsForQt512.knotes
+- libsForQt512.kontact
+- libsForQt512.korganizer
+- libsForQt512.libgravatar
+- libsForQt512.libkdepim
+- libsForQt512.libksieve
+- libsForQt512.mailcommon
+- libsForQt512.mailimporter
+- libsForQt512.mbox-importer
+- libsForQt512.messagelib
+- libsForQt512.pim-data-exporter
+- libsForQt512.pim-sieve-editor
+- libsForQt512.pimcommon
+- libsForQt512.zanshin
+- libsForQt514.akonadi
+- libsForQt514.akonadi-calendar
+- libsForQt514.akonadi-calendar-tools
+- libsForQt514.akonadi-contacts
+- libsForQt514.akonadi-import-wizard
+- libsForQt514.akonadi-mime
+- libsForQt514.akonadi-notes
+- libsForQt514.akonadi-search
+- libsForQt514.akonadiconsole
+- libsForQt514.akregator
+- libsForQt514.calendarsupport
+- libsForQt514.eventviews
+- libsForQt514.incidenceeditor
+- libsForQt514.kaddressbook
+- libsForQt514.kalarm
+- libsForQt514.kalendar
+- libsForQt514.kdepim-addons
+- libsForQt514.kdepim-runtime
+- libsForQt514.kgpg
+- libsForQt514.kmail
+- libsForQt514.kmail-account-wizard
+- libsForQt514.kmailtransport
+- libsForQt514.knotes
+- libsForQt514.kontact
+- libsForQt514.korganizer
+- libsForQt514.libgravatar
+- libsForQt514.libkdepim
+- libsForQt514.libksieve
+- libsForQt514.mailcommon
+- libsForQt514.mailimporter
+- libsForQt514.mbox-importer
+- libsForQt514.messagelib
+- libsForQt514.pim-data-exporter
+- libsForQt514.pim-sieve-editor
+- libsForQt514.pimcommon
+- libsForQt514.zanshin
+- maxscale
+- python310Packages.optuna
+- python310Packages.rl-coach
+- python39Packages.optuna
+- python39Packages.rl-coach
+- unixODBCDrivers.mysql
+
+  43 packages failed to build:
+
+- arrow-cpp
+- calligra
+- librewolf
+- librewolf-wayland
+- parquet-tools
+- proxysql
+- python310Packages.augmax
+- python310Packages.datafusion
+- python310Packages.datasets
+- python310Packages.db-dtypes
+- python310Packages.dm-haiku
+- python310Packages.einops
+- python310Packages.google-cloud-bigquery
+- python310Packages.ibis-framework
+- python310Packages.pyarrow
+- python310Packages.snowflake-connector-python
+- python310Packages.snowflake-sqlalchemy
+- python310Packages.tokenizers
+- python310Packages.transformers
+- python39Packages.apache-beam
+- python39Packages.datafusion
+- python39Packages.datasets
+- python39Packages.db-dtypes
+- python39Packages.elegy
+- python39Packages.flax
+- python39Packages.google-cloud-bigquery
+- python39Packages.ibis-framework
+- python39Packages.intake
+- python39Packages.intake-parquet
+- python39Packages.optax
+- python39Packages.pyarrow
+- python39Packages.snowflake-connector-python
+- python39Packages.snowflake-sqlalchemy
+- python39Packages.spacy-transformers
+- python39Packages.tensorflow-datasets
+- python39Packages.tensorflowWithCuda
+- python39Packages.tokenizers
+- python39Packages.transformers
+- python39Packages.treex
+- qemu_full
+- snabb
+- streamlit
+- tts
+
+  150 packages built:
+
+- acme-sh
+- adoptopenjdk-icedtea-web
+- autofs5
+- automysqlbackup
+- bashSnippets
+- bind
+- bitcoin-abc
+- bitcoind-abc
+- blender
+- blueberry
+- ceph
+- ceph-client
+- ceph-csi
+- check-wmiplus
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.cinnamon-session
+- cinnamon.cjs
+- cinnamon.nemo
+- cinnamon.pix
+- cinnamon.warpinator
+- cinnamon.xapps
+- cinnamon.xreader
+- cinnamon.xviewer
+- clickhouse
+- collectd
+- dgraph
+- diesel-cli
+- dig
+- digikam
+- dwm-status
+- firefox
+- firefox-esr
+- firefox-esr-91-unwrapped
+- firefox-esr-wayland
+- firefox-unwrapped
+- firefox-wayland
+- firefoxPackages.librewolf
+- gnome.gnome-nettool
+- gpt2tc
+- host
+- inxi
+- jemalloc
+- kmymoney
+- kotatogram-desktop
+- kotatogram-desktop-with-webkit
+- libceph
+- libsForQt5.akonadi
+- libsForQt5.akonadi-calendar
+- libsForQt5.akonadi-calendar-tools
+- libsForQt5.akonadi-contacts
+- libsForQt5.akonadi-import-wizard
+- libsForQt5.akonadi-mime
+- libsForQt5.akonadi-notes
+- libsForQt5.akonadi-search
+- libsForQt5.akonadiconsole
+- libsForQt5.akregator
+- libsForQt5.calendarsupport
+- libsForQt5.eventviews
+- libsForQt5.incidenceeditor
+- libsForQt5.kaddressbook
+- libsForQt5.kalarm
+- libsForQt5.kalendar
+- libsForQt5.kdepim-addons
+- libsForQt5.kdepim-runtime
+- libsForQt5.kgpg
+- libsForQt5.kmail
+- libsForQt5.kmail-account-wizard
+- libsForQt5.kmailtransport
+- libsForQt5.knotes
+- libsForQt5.kontact
+- libsForQt5.korganizer
+- libsForQt5.libgravatar
+- libsForQt5.libkdepim
+- libsForQt5.libksieve
+- libsForQt5.mailcommon
+- libsForQt5.mailimporter
+- libsForQt5.mbox-importer
+- libsForQt5.messagelib
+- libsForQt5.pim-data-exporter
+- libsForQt5.pim-sieve-editor
+- libsForQt5.pimcommon
+- libsForQt5.zanshin
+- libtensorflow
+- lua51Packages.luadbi-mysql
+- lua52Packages.luadbi-mysql
+- lua53Packages.luadbi-mysql
+- luajitPackages.luadbi-mysql
+- lwan
+- mariadb
+- mariadb_104
+- mariadb_105
+- mariadb_107
+- mariadb_108
+- monitoring-plugins
+- nfs-ganesha
+- nmapsi4
+- ocamlPackages.caqti-driver-mariadb
+- ocamlPackages.mariadb
+- openvdb
+- oven-media-engine
+- perl532Packages.MySQLDiff
+- perl534Packages.MySQLDiff
+- prometheus-varnish-exporter
+- prusa-slicer
+- python310Packages.baselines
+- python310Packages.bpycv
+- python310Packages.edward
+- python310Packages.mask-rcnn
+- python310Packages.tensorflow (python310Packages.tensorflowWithoutCuda)
+- python310Packages.tensorflow-probability
+- python310Packages.tflearn
+- python310Packages.xapp
+- python39Packages.augmax
+- python39Packages.baselines
+- python39Packages.bpycv
+- python39Packages.dm-haiku
+- python39Packages.edward
+- python39Packages.einops
+- python39Packages.mask-rcnn
+- python39Packages.scikit-tda
+- python39Packages.tensorflow (python39Packages.tensorflowWithoutCuda)
+- python39Packages.tensorflow-probability
+- python39Packages.tflearn
+- python39Packages.umap-learn
+- python39Packages.xapp
+- rethinkdb
+- rspamd
+- rsyslog
+- samba4Full
+- shmig
+- slimerjs
+- sogo
+- sope
+- sssd
+- super-slicer (super-slicer-latest)
+- tdesktop
+- tengine
+- testssl
+- thunderbird
+- thunderbird-unwrapped
+- thunderbird-wayland
+- trojita
+- twa
+- varnish
+- varnish60
+- xed-editor
+- xplayer
+- zoneminder
