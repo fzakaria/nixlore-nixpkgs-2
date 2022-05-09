@@ -1,52 +1,22 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-recorder: use node14
-Date: Mon, 09 May 2022 17:55:39 +0000
-Message-ID: <172231.patch.e93ca388e81d@nixpkgs.nixlore.dev>
-In-Reply-To: <172231@nixpkgs.nixlore.dev>
-References: <172231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.scmrepo: 0.0.20 -> 0.0.22
+Date: Mon, 09 May 2022 17:57:09 +0000
+Message-ID: <172222.c1121405364@nixpkgs.nixlore.dev>
+In-Reply-To: <172222@nixpkgs.nixlore.dev>
+References: <172222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172231/commits/e93ca388e81df9a9b9ca5e8b8aedd9909b8eecb0
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172222#issuecomment-1121405364
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/matrix-recorder/composition.nix        | 2 +-
- .../networking/instant-messengers/matrix-recorder/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 172222` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/matrix-recorder/composition.nix b/pkgs/applications/networking/instant-messengers/matrix-recorder/composition.nix
-index 2992bf22cb31..c1eafe304a9d 100644
---- a/pkgs/applications/networking/instant-messengers/matrix-recorder/composition.nix
-+++ b/pkgs/applications/networking/instant-messengers/matrix-recorder/composition.nix
-@@ -2,7 +2,7 @@
- 
- {pkgs ? import <nixpkgs> {
-     inherit system;
--  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-12_x"}:
-+  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-14_x"}:
- 
- let
-   nodeEnv = import ./node-env.nix {
-diff --git a/pkgs/applications/networking/instant-messengers/matrix-recorder/default.nix b/pkgs/applications/networking/instant-messengers/matrix-recorder/default.nix
-index 9e3527948818..f2b02ebdec4f 100644
---- a/pkgs/applications/networking/instant-messengers/matrix-recorder/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/matrix-recorder/default.nix
-@@ -6,13 +6,13 @@
-   postInstall = ''
-     mkdir "$out/bin"
-     echo '#!/bin/sh' >> "$out/bin/matrix-recorder"
--    echo "'${pkgs.nodejs-12_x}/bin/node'" \
-+    echo "'${pkgs.nodejs-14_x}/bin/node'" \
-          "'$out/lib/node_modules/matrix-recorder/matrix-recorder.js'" \
-          '"$@"' >> "$out/bin/matrix-recorder"
-     echo '#!/bin/sh' >> "$out/bin/matrix-recorder-to-html"
-     echo 'cd "$1"' >> "$out/bin/matrix-recorder-to-html"
-     echo "test -d templates/ || ln -sfT '$out/lib/node_modules/matrix-recorder/templates' templates" >> "$out/bin/matrix-recorder-to-html"
--    echo "'${pkgs.nodejs-12_x}/bin/node'" \
-+    echo "'${pkgs.nodejs-14_x}/bin/node'" \
-          "'$out/lib/node_modules/matrix-recorder/recorder-to-html.js'" \
-          '.' >> "$out/bin/matrix-recorder-to-html"
-     chmod a+x "$out/bin/matrix-recorder"
+  4 packages built:
+
+- dvc
+- dvc-with-remotes
+- python310Packages.scmrepo
+- python39Packages.scmrepo
