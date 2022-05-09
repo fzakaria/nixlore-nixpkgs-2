@@ -1,41 +1,24 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conftest: 0.31.0 -> 0.32.0
-Date: Mon, 09 May 2022 11:38:43 +0000
-Message-ID: <172174.patch.8809038568aa@nixpkgs.nixlore.dev>
-In-Reply-To: <172174@nixpkgs.nixlore.dev>
-References: <172174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] Fix broken CMake-generated pkg-config files
+Date: Mon, 09 May 2022 11:41:46 +0000
+Message-ID: <172150.c1120990513@nixpkgs.nixlore.dev>
+In-Reply-To: <172150@nixpkgs.nixlore.dev>
+References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172174/commits/8809038568aad423f39156735c222dc7a4dd51a9
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#issuecomment-1120990513
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/conftest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> dependency tree of some desktop environment or widget toolkit
 
-diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
-index fa4f9ea43843..2bd5789c3e3c 100644
---- a/pkgs/development/tools/conftest/default.nix
-+++ b/pkgs/development/tools/conftest/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "conftest";
--  version = "0.31.0";
-+  version = "0.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "conftest";
-     rev = "v${version}";
--    sha256 = "sha256-p3EzJLq+LH8G8P7x6+47XWn8ckFeW2O7xhQGoRQDOOQ=";
-+    sha256 = "sha256-fPg3376QtbjrUJWZxjRqEFL2cWy1xb7vUX1Lfp5WFmY=";
-   };
--  vendorSha256 = "sha256-WFR0DtOz4dteRWWaqjTIiyTpBTnH6qKivH9t+gRWsvg=";
-+  vendorSha256 = "sha256-/RfIjCI2RMktUSVEoyJqMwdmlW6lGvXanX7RBxiaTyE=";
- 
-   ldflags = [
-     "-s"
+Yes, `gtk4` is in the list because of gstreamer:
+
+```
+% nix why-depends nixpkgs.gtk4 nixpkgs.gst_all_1.gst-plugins-bad
+/nix/store/699xjlyv5n4k4qcwhgxiv0vhv4m5y2kx-gtk4-4.4.1
+╚═══lib/gtk-4.0/4.0.0/media/libmedia-gstreamer.so: …gins-base-1.18.4/lib:/nix/store/m3jdcmxgn44v5xz9qikj3hjkcda58awf-gst-plugins-bad-1.18.2/lib:/nix…
+    => /nix/store/m3jdcmxgn44v5xz9qikj3hjkcda58awf-gst-plugins-bad-1.18.2
+```
