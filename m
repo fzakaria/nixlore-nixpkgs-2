@@ -1,61 +1,41 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gbl: not supported on darwin
-Date: Mon, 09 May 2022 12:03:39 +0000
-Message-ID: <172169.c1121010741@nixpkgs.nixlore.dev>
-In-Reply-To: <172169@nixpkgs.nixlore.dev>
-References: <172169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sentry-sdk: fix build, python3Packages.weasyprint:
+Date: Mon, 09 May 2022 12:05:38 +0000
+Message-ID: <172180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172169#issuecomment-1121010741
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172180
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternatively, this patch can fix the darwin build (but yeah it makes sense to disable a build if nobody is using it and also all I tested is just building `gbl.passthru.tests` using GitHub Actions :see_no_evil:):
+###### Description of changes
 
-(Similar actions can be taken when build log says `note: ld: framework not found blahblahblah`)
-```diff
-diff --git a/pkgs/tools/archivers/gbl/default.nix b/pkgs/tools/archivers/gbl/default.nix
-index 266b0830d5c..3cba21c188b 100644
---- a/pkgs/tools/archivers/gbl/default.nix
-+++ b/pkgs/tools/archivers/gbl/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , fetchFromGitHub
- , rustPlatform
- , fetchpatch
-@@ -6,6 +7,7 @@
- , openssl
- , testers
- , gbl
-+, Security
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -31,7 +33,7 @@ rustPlatform.buildRustPackage rec {
-   cargoSha256 = "sha256-RUZ6wswRtV8chq3+bY9LTRf6IYMbZ9/GPl2X5UcF7d8=";
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ openssl ];
-+  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
- 
-   passthru.tests.version =
-     testers.testVersion { package = gbl; };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b66d2623b9..7923ee70281 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2212,7 +2212,9 @@ with pkgs;
- 
-   fxlinuxprintutil = callPackage ../tools/misc/fxlinuxprintutil { };
- 
--  gbl = callPackage ../tools/archivers/gbl { };
-+  gbl = callPackage ../tools/archivers/gbl {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
- 
-   genann = callPackage ../development/libraries/genann { };
- 
-```
+Fix sentry-sdk build.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172180
+base-commit: b0c6c8c92b86b16cab9fad72bd836cc1d2aba8f8
