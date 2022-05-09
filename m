@@ -1,17 +1,27 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] glibc: 2.34-115 -> 2.35-30
-Date: Sun, 08 May 2022 23:05:31 +0000
-Message-ID: <165979.c1120502844@nixpkgs.nixlore.dev>
-In-Reply-To: <165979@nixpkgs.nixlore.dev>
-References: <165979@nixpkgs.nixlore.dev>
+Date: Mon, 09 May 2022 04:45:24 +0000
+Message-ID: <165979.rc867627377@nixpkgs.nixlore.dev>
+In-Reply-To: <165979.rc867527782@nixpkgs.nixlore.dev>
+References: <165979@nixpkgs.nixlore.dev> <165979.rc867527782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165979#issuecomment-1120502844
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165979#discussion_r867627377
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also resulted `${glibc.bin}/bin/ldd` is a shell script starting with `!#/bin/bash`
+> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+> @@ -62,14 +62,14 @@ stdenv.mkDerivation ({
+> [...]
+> +          $ git show --minimal --reverse glibc-2.35.. | gzip -9n --rsyncable - > 2.35-master.patch.gz
+>  
+>           To compare the archive contents zdiff can be used.
+> -          $ zdiff -u 2.34-master.patch.gz ../nixpkgs/pkgs/development/libraries/glibc/2.34-master.patch.gz
+> +          $ zdiff -u 2.35-master.patch.gz ../nixpkgs/pkgs/development/libraries/glibc/2.35-master.patch.gz
+>         */
+> -      ./2.34-master.patch.gz
+> +      ./2.35-master.patch.gz
 
-it should be replaced with `!#/bin/sh` <s>or `patchShebangs`'ed</s>
+That won't give a stable hash IIRC.
