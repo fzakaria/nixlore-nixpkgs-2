@@ -1,39 +1,56 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pkgs/tools/wayland: enable strictDeps
-Date: Mon, 09 May 2022 12:59:03 +0000
-Message-ID: <172186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libraries/wlroots: enable strictDeps
+Date: Mon, 09 May 2022 12:59:04 +0000
+Message-ID: <172186.patch.44c0f780919c@nixpkgs.nixlore.dev>
+In-Reply-To: <172186@nixpkgs.nixlore.dev>
+References: <172186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172186/commits/44c0f780919cccf1ae7d15dcf648d9ba783b743e
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172186
-base-commit: baad78f394414fe509d03bdf94ed0132ba826fb0
+ pkgs/development/libraries/wlroots/0.14.nix      | 1 +
+ pkgs/development/libraries/wlroots/0.15.nix      | 1 +
+ pkgs/development/libraries/wlroots/protocols.nix | 1 +
+ 3 files changed, 3 insertions(+)
+
+diff --git a/pkgs/development/libraries/wlroots/0.14.nix b/pkgs/development/libraries/wlroots/0.14.nix
+index 398a09ff2aa7..7fe678cb6246 100644
+--- a/pkgs/development/libraries/wlroots/0.14.nix
++++ b/pkgs/development/libraries/wlroots/0.14.nix
+@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+   # $out for the library and $examples for the example programs (in examples):
+   outputs = [ "out" "examples" ];
+ 
++  strictDeps = true;
+   depsBuildBuild = [ pkg-config ];
+ 
+   nativeBuildInputs = [ meson ninja pkg-config wayland-scanner ];
+diff --git a/pkgs/development/libraries/wlroots/0.15.nix b/pkgs/development/libraries/wlroots/0.15.nix
+index ed3effaa5405..7648ebe5d257 100644
+--- a/pkgs/development/libraries/wlroots/0.15.nix
++++ b/pkgs/development/libraries/wlroots/0.15.nix
+@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
+   # $out for the library and $examples for the example programs (in examples):
+   outputs = [ "out" "examples" ];
+ 
++  strictDeps = true;
+   depsBuildBuild = [ pkg-config ];
+ 
+   nativeBuildInputs = [ meson ninja pkg-config wayland-scanner glslang ];
+diff --git a/pkgs/development/libraries/wlroots/protocols.nix b/pkgs/development/libraries/wlroots/protocols.nix
+index 0ec158405587..7fd0e40d0754 100644
+--- a/pkgs/development/libraries/wlroots/protocols.nix
++++ b/pkgs/development/libraries/wlroots/protocols.nix
+@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1vw8b10d1pwsj6f4sr3imvwsy55d3435sp068sj4hdszkxc6axsr";
+   };
+ 
++  strictDeps = true;
+   checkInputs = [ wayland-scanner ];
+ 
+   patchPhase = ''
