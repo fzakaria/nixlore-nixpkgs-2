@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fpc: 3.2.0 -> unstable-2022-05-09
-Date: Mon, 09 May 2022 19:24:39 +0000
-Message-ID: <172218.closed.1652124279@nixpkgs.nixlore.dev>
-In-Reply-To: <172218@nixpkgs.nixlore.dev>
-References: <172218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-inform7: fix cross eval
+Date: Mon, 09 May 2022 19:27:37 +0000
+Message-ID: <172211.c1121490049@nixpkgs.nixlore.dev>
+In-Reply-To: <172211@nixpkgs.nixlore.dev>
+References: <172211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172218
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172211#issuecomment-1121490049
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Makes sense to me.
