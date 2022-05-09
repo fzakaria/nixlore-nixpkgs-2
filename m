@@ -1,15 +1,22 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Outdated comment in fetchgit
-Date: Mon, 02 May 2022 07:24:13 +0000
-Message-ID: <143846.c1114571212@nixpkgs.nixlore.dev>
-In-Reply-To: <143846@nixpkgs.nixlore.dev>
-References: <143846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtkd: 3.9.0 -> 3.10.0 and add possibility to use different D compilers
+Date: Mon, 09 May 2022 13:11:17 +0000
+Message-ID: <143912.rc867996005@nixpkgs.nixlore.dev>
+In-Reply-To: <143912.patch.945365017ae5@nixpkgs.nixlore.dev>
+References: <143912@nixpkgs.nixlore.dev> <143912.patch.945365017ae5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143846#issuecomment-1114571212
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143912#discussion_r867996005
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/pkgs/development/libraries/gtkd/default.nix b/pkgs/development/libraries/gtkd/default.nix
+> @@ -1,39 +1,24 @@
+> -{ lib, stdenv, fetchzip, fetchpatch, atk, cairo, ldc, gdk-pixbuf, gnome, gst_all_1, librsvg
+> +{ lib, stdenv, fetchzip, fetchpatch, atk, cairo, dcompiler, gdk-pixbuf, gnome, gst_all_1, librsvg
+
+```suggestion
+{ lib, stdenv, fetchzip, atk, cairo, dcompiler, gdk-pixbuf, gnome, gst_all_1, librsvg
+```
