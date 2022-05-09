@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.autobahn: adopt, populate passthru.extras-require
-Date: Mon, 09 May 2022 01:38:18 +0000
-Message-ID: <172113.c1120543701@nixpkgs.nixlore.dev>
-In-Reply-To: <172113@nixpkgs.nixlore.dev>
-References: <172113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/release: add proxmox LXC and VMA
+Date: Mon, 09 May 2022 02:38:06 +0000
+Message-ID: <172076.c1120575093@nixpkgs.nixlore.dev>
+In-Reply-To: <172076@nixpkgs.nixlore.dev>
+References: <172076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172113#issuecomment-1120543701
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172076#issuecomment-1120575093
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/857
