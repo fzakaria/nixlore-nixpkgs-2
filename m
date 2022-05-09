@@ -1,53 +1,62 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/99] fixup a1b03a463df use upstream fix
-Date: Mon, 09 May 2022 08:37:50 +0000
-Message-ID: <172150.patch.633b60bca942@nixpkgs.nixlore.dev>
+Subject: [PATCH 77/99] fixup 76e5d0c0789 use upstream fix
+Date: Mon, 09 May 2022 08:37:51 +0000
+Message-ID: <172150.patch.75235b3a9f05@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/633b60bca9428db416efb3ebad26904b3297098d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/75235b3a9f05565a93e5d7cda12799781394431c
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/geos/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../libraries/arrow-cpp/default.nix           | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
-index 02fffecc5e02..2e486ec080bd 100644
---- a/pkgs/development/libraries/geos/default.nix
-+++ b/pkgs/development/libraries/geos/default.nix
+diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+index 118bb5e5a985..1444d2be93b1 100644
+--- a/pkgs/development/libraries/arrow-cpp/default.nix
++++ b/pkgs/development/libraries/arrow-cpp/default.nix
 @@ -1,6 +1,7 @@
- { lib
- , stdenv
+ { stdenv
+ , lib
  , fetchurl
 +, fetchpatch
- , cmake }:
- 
- stdenv.mkDerivation rec {
-@@ -12,14 +13,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-ULvFmaw4a0wrOWLcxBHwBAph8gSq7066ciXs3Qz0VxU=";
-   };
- 
--  nativeBuildInputs = [ cmake ];
--
-   # https://github.com/libgeos/geos/issues/608
--  postPatch = ''
--    substituteInPlace tools/CMakeLists.txt \
--      --replace '$\{exec_prefix\}/$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
--      --replace '$\{prefix\}/$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
--  '';
-+  patches = [
+ , fetchFromGitHub
+ , fixDarwinDylibNames
+ , abseil-cpp
+@@ -100,6 +101,14 @@ stdenv.mkDerivation rec {
+   patches = [
+     # patch to fix python-test
+     ./darwin.patch
++    # in master post 8.0.0, see https://github.com/apache/arrow/pull/13182
 +    (fetchpatch {
-+      url = "https://github.com/libgeos/geos/commit/11faa4db672ed61d64fd8a6f1a59114f5b5f2406.patch";
-+      sha256 = "1mvyg633xm21wd0ap7v7hd1kqmh2yh03shd81dvrzmdxdb02n050";
++      name = "fix-pkg-config.patch";
++      stripLen = 1;
++      excludes = [ "src/arrow/engine/arrow-substrait.pc.in" ]; # for < 8.0.0
++      url = "https://github.com/apache/arrow/commit/a242eb17362c0352fc3291213542c48abfe18669.patch";
++      sha256 = "15gz13f8q75l7d4z5blyvxd805hwfcvrbrxs2kbfal9vcbnirycx";
 +    })
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
+   ];
  
-   meta = with lib; {
-     description = "C++ port of the Java Topology Suite (JTS)";
+   nativeBuildInputs = [
+@@ -143,16 +152,6 @@ stdenv.mkDerivation rec {
+     patchShebangs build-support/
+     substituteInPlace "src/arrow/vendored/datetime/tz.cpp" \
+       --replace 'discover_tz_dir();' '"${tzdata}/share/zoneinfo";'
+-
+-    # https://issues.apache.org/jira/browse/ARROW-16585
+-    substituteInPlace src/parquet/parquet.pc.in \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+-    substituteInPlace src/plasma/plasma.pc.in \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_BINDIR@ @CMAKE_INSTALL_FULL_BINDIR@ \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
+-    substituteInPlace src/plasma/PlasmaConfig.cmake.in \
+-      --replace @CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_BINDIR@ @CMAKE_INSTALL_FULL_BINDIR@
+   '';
+ 
+   cmakeFlags = [
