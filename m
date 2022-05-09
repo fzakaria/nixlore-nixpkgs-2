@@ -1,26 +1,49 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwbuilder: add wayland support
-Date: Mon, 09 May 2022 19:03:55 +0000
-Message-ID: <171991.rc868337760@nixpkgs.nixlore.dev>
-In-Reply-To: <171991.rc868040650@nixpkgs.nixlore.dev>
-References: <171991@nixpkgs.nixlore.dev> <171991.rc868040650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] beets: major refactoring
+Date: Mon, 09 May 2022 19:22:10 +0000
+Message-ID: <172032.c1121484074@nixpkgs.nixlore.dev>
+In-Reply-To: <172032@nixpkgs.nixlore.dev>
+References: <172032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171991#discussion_r868337760
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172032#issuecomment-1121484074
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/fwbuilder/default.nix b/pkgs/tools/security/fwbuilder/default.nix
-> @@ -1,4 +1,18 @@
-> -{ stdenv, lib, fetchFromGitHub, cmake, qtbase, wrapQtAppsHook }:
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, cmake
-> +, qtbase
-> +, wrapQtAppsHook
-> +, waylandSupport ? true
+> > @doronbehar
+> 
+> > 
+> 
+> > Something like:
+> 
+> > 
+> 
+> > ```
+> 
+> > beets.override { 
+> 
+> >   pluginOverrides = { 
+> 
+> >     extrafiles = {
+> 
+> >       enable = true;
+> 
+> >       propagatedBuildInputs = [ beetsPackages.beets-extrafiles ];
+> 
+> >     };
+> 
+> >     convert.enable = false;
+> 
+> >   };
+> 
+> > }
+> 
+> > ```
+> 
+> 
+> 
+> This is nontrivial from just reading the code if may I say. Could you please document this? If not in official documentation, at least in a comment?
 
-you, of course, need to remove the uses of it
+Added some info in a comment.
