@@ -1,78 +1,57 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 95/99] fixup e05fc95e027 use upstream fix
-Date: Mon, 09 May 2022 08:38:09 +0000
-Message-ID: <172150.patch.61b4600bd750@nixpkgs.nixlore.dev>
+Subject: [PATCH 96/99] fixup f8c8b28d130 use upstream fix
+Date: Mon, 09 May 2022 08:38:10 +0000
+Message-ID: <172150.patch.e935bf72b525@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/61b4600bd750b80d7c1704d9997f77c97b727760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/e935bf72b52536f347cb5283334e3299e2c9d9be
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/mysocketw/default.nix           | 31 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/powercap/default.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/mysocketw/default.nix b/pkgs/development/libraries/mysocketw/default.nix
-index f0e28008a74e..e36a477a6ef2 100644
---- a/pkgs/development/libraries/mysocketw/default.nix
-+++ b/pkgs/development/libraries/mysocketw/default.nix
-@@ -1,10 +1,20 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
-+, fetchurl
- , openssl
- , cmake
- }:
+diff --git a/pkgs/os-specific/linux/powercap/default.nix b/pkgs/os-specific/linux/powercap/default.nix
+index 188872d7004f..15a56004669e 100644
+--- a/pkgs/os-specific/linux/powercap/default.nix
++++ b/pkgs/os-specific/linux/powercap/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake }:
  
-+let
-+
-+  joinpaths-src = fetchurl {
-+    url = "https://AnotherFoxGuy.com/CMakeCM/modules/JoinPaths.cmake";
-+    hash = "sha256-eUsNj6YqO3mMffEtUBFFgNGkeiNL+2tNgwkutkam7MQ=";
-+  };
-+
-+in
  stdenv.mkDerivation rec {
-   pname = "mysocketw";
-   version = "3.11.0";
-@@ -16,6 +26,15 @@ stdenv.mkDerivation rec {
-     hash = "sha256-mpfhmKE2l59BllkOjmURIfl17lAakXpmGh2x9SFSaAo=";
+   pname = "powercap";
+@@ -11,19 +11,21 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-VvepbABc7daRE0/sJqsCb+m2my8O3B1ICXywBqsjSO8=";
    };
  
++  # in master post 0.6.0, see https://github.com/powercap/powercap/issues/8
 +  patches = [
-+    # in master post 3.11.0, see https://github.com/RigsOfRods/socketw/issues/16
 +    (fetchpatch {
 +      name = "fix-pkg-config.patch";
-+      url = "https://github.com/RigsOfRods/socketw/commit/17cad062c3673bd0da74a2fecadb01dbf9813a07.patch";
-+      sha256 = "01b019gfm01g0r1548cizrf7mqigsda8jnrzhg8dhi9c49nfw1bp";
++      url = "https://github.com/powercap/powercap/commit/278dceb51635686e343edfc357b6020533fff299.patch";
++      sha256 = "0h62j63xdn0iqyx4xbia6hlmdjn45camb82z4vv6sb37x9sph7rg";
 +    })
 +  ];
 +
-   nativeBuildInputs = [
-     cmake
-   ];
-@@ -24,11 +43,13 @@ stdenv.mkDerivation rec {
-     openssl
+   nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=On"
    ];
  
+-  # https://github.com/powercap/powercap/issues/8
 -  postPatch = ''
--    # https://github.com/RigsOfRods/socketw/issues/16
--    substituteInPlace SocketW.pc.in \
--      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
--  '' + lib.optionalString stdenv.isDarwin ''
-+  postUnpack = ''(
-+    mkdir -p source/build/_cmcm-modules/resolved && cd $_
-+    cp ${joinpaths-src} JoinPaths.cmake
-+    printf %s 'https://AnotherFoxGuy.com/CMakeCM::modules/JoinPaths.cmake.1' > JoinPaths.cmake.whence
-+  )'';
-+
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-     substituteInPlace src/Makefile \
-         --replace -Wl,-soname, -Wl,-install_name,$out/lib/
-   '';
+-    substituteInPlace CMakeLists.txt \
+-      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
+-      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
+-  '';
+-
+   meta = with lib; {
+     description = "Tools and library to read/write to the Linux power capping framework (sysfs interface)";
+     license = licenses.bsd3;
