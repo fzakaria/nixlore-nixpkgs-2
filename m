@@ -1,63 +1,42 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] image_optim: remove useless nulls
-Date: Mon, 09 May 2022 21:37:48 +0000
-Message-ID: <172250.patch.49b62442e922@nixpkgs.nixlore.dev>
-In-Reply-To: <172250@nixpkgs.nixlore.dev>
-References: <172250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pprof: unstable-2021-09-30 -> unstable-2022-05-09
+Date: Mon, 09 May 2022 21:38:39 +0000
+Message-ID: <172251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172250/commits/49b62442e9222e71bee268d034fce0d67829330f
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172251
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/image_optim/default.nix          | 34 ++++++-------------
- 1 file changed, 11 insertions(+), 23 deletions(-)
+Fixed build failure against binutils-2.28.
+ZHF: https://github.com/NixOS/nixpkgs/issues/172160
 
-diff --git a/pkgs/applications/graphics/image_optim/default.nix b/pkgs/applications/graphics/image_optim/default.nix
-index ba437eab4122..690b7f4e83e0 100644
---- a/pkgs/applications/graphics/image_optim/default.nix
-+++ b/pkgs/applications/graphics/image_optim/default.nix
-@@ -1,29 +1,17 @@
- { lib, bundlerApp, bundlerUpdateScript, makeWrapper,
--  withPngcrush ? true,       pngcrush ? null,
--  withPngout ? true,         pngout ? null,
--  withAdvpng ? true,         advancecomp ? null,
--  withOptipng ? true,        optipng ? null,
--  withPngquant ? true,       pngquant ? null,
--  withJhead ? true,          jhead ? null,
--  withJpegoptim ? true,      jpegoptim ? null,
--  withJpegrecompress ? true, jpeg-archive ? null,
--  withJpegtran ? true,       libjpeg ? null,
--  withGifsicle ? true,       gifsicle ? null,
--  withSvgo ? true,           svgo ? null
-+  withPngcrush ? true,       pngcrush,
-+  withPngout ? true,         pngout,
-+  withAdvpng ? true,         advancecomp,
-+  withOptipng ? true,        optipng,
-+  withPngquant ? true,       pngquant,
-+  withJhead ? true,          jhead,
-+  withJpegoptim ? true,      jpegoptim,
-+  withJpegrecompress ? true, jpeg-archive,
-+  withJpegtran ? true,       libjpeg,
-+  withGifsicle ? true,       gifsicle,
-+  withSvgo ? true,           svgo
- }:
- 
--assert withPngcrush       -> pngcrush != null;
--assert withPngout         -> pngout != null;
--assert withAdvpng         -> advancecomp != null;
--assert withOptipng        -> optipng != null;
--assert withPngquant       -> pngquant != null;
--assert withJhead          -> jhead != null;
--assert withJpegoptim      -> jpegoptim != null;
--assert withJpegrecompress -> jpeg-archive != null;
--assert withJpegtran       -> libjpeg != null;
--assert withGifsicle       -> gifsicle != null;
--assert withSvgo           -> svgo != null;
--
- with lib;
- 
- let
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172251
+base-commit: 3141204b2261ceb8807b7b82dfebe68bf7df3de6
