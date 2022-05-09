@@ -1,15 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodePackages: cleanup overrides and add meta.mainProgram to many packages
-Date: Mon, 09 May 2022 17:54:18 +0000
-Message-ID: <171863.c1121402846@nixpkgs.nixlore.dev>
-In-Reply-To: <171863@nixpkgs.nixlore.dev>
-References: <171863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: support JACK and sndio audio backends
+Date: Mon, 09 May 2022 17:56:21 +0000
+Message-ID: <172002.c1121404651@nixpkgs.nixlore.dev>
+In-Reply-To: <172002@nixpkgs.nixlore.dev>
+References: <172002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863#issuecomment-1121402846
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172002#issuecomment-1121404651
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, would you be able to give this a look over?
+I have tested the sndio backend both recording and playback work.
+
+![xwd-1652118771616635](https://user-images.githubusercontent.com/20214715/167468878-d83b31b3-3e00-43d5-ad44-58b42c762e02.png)
