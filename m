@@ -1,12 +1,12 @@
 From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crossplane: init at 0.5.7
-Date: Mon, 09 May 2022 12:25:26 +0000
-Message-ID: <172105.rc867954360@nixpkgs.nixlore.dev>
+Date: Mon, 09 May 2022 12:27:36 +0000
+Message-ID: <172105.rc867956100@nixpkgs.nixlore.dev>
 In-Reply-To: <172105.rc867950941@nixpkgs.nixlore.dev>
 References: <172105@nixpkgs.nixlore.dev> <172105.rc867950941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172105#discussion_r867954360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172105#discussion_r867956100
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  crossplane = callPackage ../development/python-modules/crossplane { };
 
-It provides couple functions to parse nginx config.
-https://pypi.org/project/crossplane/#crossplane-parse
+I can expect somebody building static analyzer on top of this.
