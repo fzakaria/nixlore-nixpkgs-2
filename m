@@ -1,15 +1,19 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] env-lscolors: init at unstable-2021-07-27
-Date: Mon, 09 May 2022 13:23:09 +0000
-Message-ID: <148145.c1121097749@nixpkgs.nixlore.dev>
-In-Reply-To: <148145@nixpkgs.nixlore.dev>
-References: <148145@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware is really big
+Date: Mon, 09 May 2022 17:59:36 +0000
+Message-ID: <148197.c1121407764@nixpkgs.nixlore.dev>
+In-Reply-To: <148197@nixpkgs.nixlore.dev>
+References: <148197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148145#issuecomment-1121097749
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148197#issuecomment-1121407764
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Can you review, please?
+Turns out I never did share my strategy here
+
+  - https://github.com/samueldr/nixpkgs/tree/wip/discrete-linux-firmware
+
+I don't remember what was left to check, probably the whole FOD thing.
