@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zkar: init at 1.3.0
-Date: Mon, 09 May 2022 19:49:00 +0000
-Message-ID: <172239.c1121509630@nixpkgs.nixlore.dev>
-In-Reply-To: <172239@nixpkgs.nixlore.dev>
-References: <172239@nixpkgs.nixlore.dev>
+Subject: Re: goku: change url to use zips from github
+Date: Mon, 09 May 2022 19:55:15 +0000
+Message-ID: <172154.closed.1652126115@nixpkgs.nixlore.dev>
+In-Reply-To: <172154@nixpkgs.nixlore.dev>
+References: <172154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172239#issuecomment-1121509630
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172154
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172239` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- zkar
+Closed.
