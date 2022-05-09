@@ -1,72 +1,72 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] profanity: remove useless nulls
-Date: Mon, 09 May 2022 21:37:45 +0000
-Message-ID: <172250.patch.bab661ab2b73@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] gwyddion: remove useless nulls
+Date: Mon, 09 May 2022 21:37:46 +0000
+Message-ID: <172250.patch.5007ea281de4@nixpkgs.nixlore.dev>
 In-Reply-To: <172250@nixpkgs.nixlore.dev>
 References: <172250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172250/commits/bab661ab2b738f9863794220b1f4c2d0166b4be4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172250/commits/5007ea281de467b1bd95ba7d18cc6088fd8d61e7
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/profanity/default.nix    | 17 +++++------------
- pkgs/top-level/all-packages.nix                 |  2 --
- 2 files changed, 5 insertions(+), 14 deletions(-)
+ .../science/chemistry/gwyddion/default.nix    | 40 ++++++-------------
+ 1 file changed, 13 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/profanity/default.nix b/pkgs/applications/networking/instant-messengers/profanity/default.nix
-index 2034f1761f2e..0e4487768a81 100644
---- a/pkgs/applications/networking/instant-messengers/profanity/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/profanity/default.nix
-@@ -18,21 +18,14 @@
- , pkg-config
- , readline
- , sqlite
--, autoAwaySupport ? true,       libXScrnSaver ? null, libX11
-+, autoAwaySupport ? true,       libXScrnSaver, libX11
- , notifySupport ? true,         libnotify, gdk-pixbuf
- , omemoSupport ? true,          libsignal-protocol-c, libgcrypt
- , pgpSupport ? true,            gpgme
--, pythonPluginSupport ? true,   python
--, traySupport ? true,           gtk
-+, pythonPluginSupport ? true,   python3
-+, traySupport ? true,           gtk3
+diff --git a/pkgs/applications/science/chemistry/gwyddion/default.nix b/pkgs/applications/science/chemistry/gwyddion/default.nix
+index 584554232ab2..8ab389afaee5 100644
+--- a/pkgs/applications/science/chemistry/gwyddion/default.nix
++++ b/pkgs/applications/science/chemistry/gwyddion/default.nix
+@@ -1,36 +1,22 @@
+ { lib, stdenv, fetchurl, gtk2, pkg-config, fftw, file,
+-  pythonSupport ? false, pythonPackages ? null,
+-  gnome2 ? null,
+-  openexrSupport ? true, openexr ? null,
+-  libzipSupport ? true, libzip ? null,
+-  libxml2Support ? true, libxml2 ? null,
+-  libwebpSupport ? true, libwebp ? null,
++  pythonSupport ? false, python2Packages,
++  gnome2,
++  openexrSupport ? true, openexr,
++  libzipSupport ? true, libzip,
++  libxml2Support ? true, libxml2,
++  libwebpSupport ? true, libwebp,
+   # libXmu is not used if libunique is.
+-  libXmuSupport ? false, xorg ? null,
+-  libxsltSupport ? true, libxslt ? null,
+-  fitsSupport ? true, cfitsio ? null,
+-  zlibSupport ? true, zlib ? null,
+-  libuniqueSupport ? true, libunique ? null,
+-  libpngSupport ? true, libpng ? null,
++  libXmuSupport ? false, xorg,
++  libxsltSupport ? true, libxslt,
++  fitsSupport ? true, cfitsio,
++  zlibSupport ? true, zlib,
++  libuniqueSupport ? true, libunique,
++  libpngSupport ? true, libpng,
+   openglSupport ? !stdenv.isDarwin
  }:
  
--assert autoAwaySupport     -> libXScrnSaver != null && libX11 != null;
--assert notifySupport       -> libnotify != null && gdk-pixbuf != null;
--assert traySupport         -> gtk != null;
--assert pgpSupport          -> gpgme != null;
--assert pythonPluginSupport -> python != null;
--assert omemoSupport        -> libsignal-protocol-c != null && libgcrypt != null;
+-assert openexrSupport -> openexr != null;
+-assert libzipSupport -> libzip != null;
+-assert libxml2Support -> libxml2 != null;
+-assert libwebpSupport -> libwebp != null;
+-assert libXmuSupport -> xorg != null;
+-assert libxsltSupport -> libxslt != null;
+-assert fitsSupport -> cfitsio != null;
+-assert zlibSupport -> zlib != null;
+-assert libuniqueSupport -> libunique != null;
+-assert libpngSupport -> libpng != null;
+-assert openglSupport -> gnome2 != null;
+-assert pythonSupport -> (pythonPackages != null && gnome2 != null);
 -
+ let
+-    inherit (pythonPackages) pygtk pygobject2 python;
+-
++    inherit (python2Packages) pygtk pygobject2 python;
+ in
+ 
  stdenv.mkDerivation rec {
-   pname = "profanity";
-   version = "0.12.0";
-@@ -75,8 +68,8 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals notifySupport       [ libnotify gdk-pixbuf ]
-     ++ lib.optionals omemoSupport        [ libsignal-protocol-c libgcrypt ]
-     ++ lib.optionals pgpSupport          [ gpgme ]
--    ++ lib.optionals pythonPluginSupport [ python ]
--    ++ lib.optionals traySupport         [ gtk ];
-+    ++ lib.optionals pythonPluginSupport [ python3 ]
-+    ++ lib.optionals traySupport         [ gtk3 ];
- 
-   # Enable feature flags, so that build fail if libs are missing
-   configureFlags = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a9c3f1734786..115f9b0458fe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29012,8 +29012,6 @@ with pkgs;
-   procmail = callPackage ../applications/misc/procmail { };
- 
-   profanity = callPackage ../applications/networking/instant-messengers/profanity ({
--    gtk = gtk3;
--    python = python3;
-   } // (config.profanity or {}));
- 
-   properties-cpp = callPackage ../development/libraries/properties-cpp { };
