@@ -1,39 +1,45 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "Krzysztof Nazarewski" <3494992+nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teamviewer: 15.26.4 -> 15.29.4
-Date: Mon, 09 May 2022 09:56:47 +0000
-Message-ID: <172157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teamviewer: 15.26.4 -> 15.29.4
+Date: Mon, 09 May 2022 09:56:48 +0000
+Message-ID: <172157.patch.27424231b35c@nixpkgs.nixlore.dev>
+In-Reply-To: <172157@nixpkgs.nixlore.dev>
+References: <172157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172157/commits/27424231b35c6b0b040afd6e2caf00d7a8887b36
 X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`), see http://github.com/nazarewk-iac/nix-configs/commit/70aff45f
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172157
-base-commit: e2eebc3856b800e30f9becf94ed09d7113cdd2ea
+ pkgs/applications/networking/remote/teamviewer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index 00289e5c6286..7ee1cc9ab4fa 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -6,11 +6,11 @@
+ 
+ mkDerivation rec {
+   pname = "teamviewer";
+-  version = "15.26.4";
++  version = "15.29.4";
+ 
+   src = fetchurl {
+     url = "https://dl.tvcdn.de/download/linux/version_15x/teamviewer_${version}_amd64.deb";
+-    sha256 = "sha256-2CprtdKHHTLxS8jA4bRVoHvj/8zyVUV0aGPzU7mNxM8=";
++    sha256 = "sha256-jkFqOtU+D62S7QmNPvz58Z8wJ79lkN11pWQrtNdD+Uk=";
+   };
+ 
+   unpackPhase = ''
+@@ -30,7 +30,7 @@ mkDerivation rec {
+       $out/share/teamviewer/config \
+       $out/share/teamviewer/tv_bin/RTlib \
+       $out/share/teamviewer/tv_bin/xdg-utils \
+-      $out/share/teamviewer/tv_bin/script/{teamviewer_setup,teamviewerd.sysv,teamviewerd.service,teamviewerd.*.conf,libdepend,tv-delayed-start.sh}
++      $out/share/teamviewer/tv_bin/script/{teamviewer_setup,teamviewerd.sysv,teamviewerd.service,teamviewerd.*.conf,tv-delayed-start.sh}
+ 
+     ln -s $out/share/teamviewer/tv_bin/script/teamviewer $out/bin
+     ln -s $out/share/teamviewer/tv_bin/teamviewerd $out/bin
