@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tahoe: support all storage config with a freeform module
-Date: Mon, 09 May 2022 01:29:51 +0000
-Message-ID: <166601.c1120539706@nixpkgs.nixlore.dev>
-In-Reply-To: <166601@nixpkgs.nixlore.dev>
-References: <166601@nixpkgs.nixlore.dev>
+Subject: Re: 22.05 Feature Freeze
+Date: Mon, 09 May 2022 10:09:31 +0000
+Message-ID: <167025.c1120905473@nixpkgs.nixlore.dev>
+In-Reply-To: <167025@nixpkgs.nixlore.dev>
+References: <167025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166601#issuecomment-1120539706
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167025#issuecomment-1120905473
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-packages LGTM, didn't look at the vm tests and service.
+I would love to get a new stack release into nixos 22.05: https://github.com/commercialhaskell/stack/issues/5733 :D
