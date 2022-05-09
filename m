@@ -1,40 +1,46 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/99] zxing: fix paths in pkg-config file
-Date: Mon, 09 May 2022 08:36:35 +0000
-Message-ID: <172150.patch.9c6f91689dc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/99] gst_all_1.gst-plugins-bad: link with zxing-cpp
+Date: Mon, 09 May 2022 08:36:36 +0000
+Message-ID: <172150.patch.fbd1b0283219@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/9c6f91689dc4a8e2448085624adc4bf7e2aebcc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/fbd1b0283219ee9eca7b761f5a79cb391a2045e7
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/zxing-cpp/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/libraries/gstreamer/bad/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/zxing-cpp/default.nix b/pkgs/development/libraries/zxing-cpp/default.nix
-index 514ebe9975ad..63a2f58ec3ad 100644
---- a/pkgs/development/libraries/zxing-cpp/default.nix
-+++ b/pkgs/development/libraries/zxing-cpp/default.nix
-@@ -26,6 +26,17 @@ stdenv.mkDerivation rec {
-     "-DBUILD_BLACKBOX_TESTS=OFF"
-   ];
- 
-+  # https://github.com/nu-book/zxing-cpp/issues/335
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace 'configure_file(zxing.pc.in' \
-+                'include(GNUInstallDirs)
-+                 configure_file(zxing.pc.in'
-+    substituteInPlace zxing.pc.in \
-+      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/nu-book/zxing-cpp";
-     description = "C++ port of zxing (a Java barcode image processing library)";
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index 758c4b091cda..d9de78e3008c 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -85,6 +85,7 @@
+ , srt
+ , vo-aacenc
+ , libfreeaptx
++, zxing-cpp
+ , VideoToolbox
+ , AudioToolbox
+ , AVFoundation
+@@ -172,6 +173,7 @@ stdenv.mkDerivation rec {
+     srt
+     vo-aacenc
+     libfreeaptx
++    zxing-cpp
+   ] ++ lib.optionals enableZbar [
+     zbar
+   ] ++ lib.optionals faacSupport [
+@@ -259,7 +261,6 @@ stdenv.mkDerivation rec {
+     "-Dwasapi=disabled" # not packaged in nixpkgs as of writing / no Windows support
+     "-Dwasapi2=disabled" # not packaged in nixpkgs as of writing / no Windows support
+     "-Dwpe=disabled" # required `wpe-webkit` library not packaged in nixpkgs as of writing
+-    "-Dzxing=disabled" # required `zxing-cpp` library not packaged in nixpkgs as of writing
+     "-Disac=disabled" # depends on `webrtc-audio-coding-1` not compatible with 0.3
+     "-Dgs=disabled" # depends on `google-cloud-cpp`
+     "-Donnx=disabled" # depends on `libonnxruntime` not packaged in nixpkgs as of writing
