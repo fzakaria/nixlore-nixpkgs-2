@@ -1,15 +1,24 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thoughts on slow ./configure
-Date: Mon, 09 May 2022 16:28:26 +0000
-Message-ID: <172133.c1121319171@nixpkgs.nixlore.dev>
-In-Reply-To: <172133@nixpkgs.nixlore.dev>
-References: <172133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosfstools: fix build failure in darwin
+Date: Mon, 09 May 2022 16:29:04 +0000
+Message-ID: <172212.rc868199759@nixpkgs.nixlore.dev>
+In-Reply-To: <172212.rc868174583@nixpkgs.nixlore.dev>
+References: <172212@nixpkgs.nixlore.dev> <172212.rc868174583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172133#issuecomment-1121319171
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172212#discussion_r868199759
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sounds cool ! especially for development shells
+> diff --git a/pkgs/tools/filesystems/dosfstools/default.nix b/pkgs/tools/filesystems/dosfstools/default.nix
+> @@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-2gxB0lQixiHOHw8uTetHekaM57fvUd9zOzSxWnvUz/c=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/dosfstools/dosfstools/commit/77ffb87e8272760b3bb2dec8f722103b0effb801.patch";
+
+done.
