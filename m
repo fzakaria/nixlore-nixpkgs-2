@@ -1,19 +1,19 @@
-From: "SeTSeR" <SeTSeR@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vial: 0.5 -> 0.5.2
-Date: Mon, 09 May 2022 13:23:35 +0000
-Message-ID: <172188.r966124275@nixpkgs.nixlore.dev>
-In-Reply-To: <172188@nixpkgs.nixlore.dev>
-References: <172188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE/build_failure.md: create
+Date: Mon, 09 May 2022 13:26:26 +0000
+Message-ID: <172184.r966128530@nixpkgs.nixlore.dev>
+In-Reply-To: <172184@nixpkgs.nixlore.dev>
+References: <172184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172188#pullrequestreview-966124275
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172184#pullrequestreview-966128530
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Looks good
 
-Reviewed-by: SeTSeR <SeTSeR@users.noreply.github.com>
+Reviewed-by: davidak <davidak@users.noreply.github.com>
