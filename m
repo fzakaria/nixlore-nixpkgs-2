@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nbench: supply stdenv.glibc.static since Makefile uses -static
-Date: Mon, 09 May 2022 12:32:38 +0000
-Message-ID: <172173.c1121040004@nixpkgs.nixlore.dev>
-In-Reply-To: <172173@nixpkgs.nixlore.dev>
-References: <172173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psensor: add -Wno-error due to increasing compiler strictness
+Date: Mon, 09 May 2022 12:32:43 +0000
+Message-ID: <172177.c1121040076@nixpkgs.nixlore.dev>
+In-Reply-To: <172177@nixpkgs.nixlore.dev>
+References: <172177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172173#issuecomment-1121040004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172177#issuecomment-1121040076
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
