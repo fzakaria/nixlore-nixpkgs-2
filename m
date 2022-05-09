@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Mathematica: refactored
-Date: Mon, 09 May 2022 09:36:15 +0000
-Message-ID: <172136.rc867823350@nixpkgs.nixlore.dev>
-In-Reply-To: <172136.patch.df3b41bb2ee7@nixpkgs.nixlore.dev>
-References: <172136@nixpkgs.nixlore.dev> <172136.patch.df3b41bb2ee7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refind: 0.13.2 -> 0.13.3.1
+Date: Mon, 09 May 2022 09:37:23 +0000
+Message-ID: <172137.c1120876188@nixpkgs.nixlore.dev>
+In-Reply-To: <172137@nixpkgs.nixlore.dev>
+References: <172137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#discussion_r867823350
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172137#issuecomment-1120876188
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
-> @@ -0,0 +1,188 @@
-> [...]
-> +, unixODBC
-> +, xkeyboard_config
-> +, xorg
-> +, zlib
-> +, lang ? "en"
-> +, cudaSupport ? false
-> +, cudaPackages ? null
-> +, ...
-
-```suggestion
-```
+Attempted to add it as `passthru.tests = { uefiCdrom = nixosTests.boot.uefiCdrom; };`. Not sure if I need to do anything special to make sure this test is not attempted on unsupported platforms.
