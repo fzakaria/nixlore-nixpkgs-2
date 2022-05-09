@@ -1,41 +1,23 @@
-From: "Euan Kemp" <euank@euank.com>
+From: "takeda" <takeda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/amazon-image: default to 5.15 kernel
-Date: Mon, 09 May 2022 04:15:37 +0000
-Message-ID: <172131.patch.35cfe2c29c96@nixpkgs.nixlore.dev>
-In-Reply-To: <172131@nixpkgs.nixlore.dev>
-References: <172131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] salt: 3004.1 - bugfixes
+Date: Mon, 09 May 2022 04:18:10 +0000
+Message-ID: <172129.c1120623726@nixpkgs.nixlore.dev>
+In-Reply-To: <172129@nixpkgs.nixlore.dev>
+References: <172129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172131/commits/35cfe2c29c96d93b4430c59983361c61aaf002ae
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172129#issuecomment-1120623726
+X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, it was held back due to the ENA driver not building on the
-current default (5.15). The previous commit bumps the ENA driver, which
-allows 5.15 to work.
----
- nixos/modules/virtualisation/amazon-image.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 172129` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
-index 9a56b6950155..12fe6fa44479 100644
---- a/nixos/modules/virtualisation/amazon-image.nix
-+++ b/nixos/modules/virtualisation/amazon-image.nix
-@@ -37,13 +37,11 @@ in
-       { assertion = cfg.efi -> cfg.hvm;
-         message = "EC2 instances using EFI must be HVM instances.";
-       }
--      { assertion = versionOlder config.boot.kernelPackages.kernel.version "5.15";
--        message = "ENA driver fails to build with kernel >= 5.15";
-+      { assertion = versionOlder config.boot.kernelPackages.kernel.version "5.17";
-+        message = "ENA driver fails to build with kernel >= 5.17";
-       }
-     ];
- 
--    boot.kernelPackages = pkgs.linuxKernel.packages.linux_5_10;
--
-     boot.growPartition = cfg.hvm;
- 
-     fileSystems."/" = mkIf (!cfg.zfs.enable) {
+  1 package marked as broken and skipped:
+
+- pepper
+
+  1 package built:
+
+- salt
