@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk_9: Fix build
-Date: Mon, 09 May 2022 23:25:37 +0000
-Message-ID: <171958.merged.1652138737@nixpkgs.nixlore.dev>
-In-Reply-To: <171958@nixpkgs.nixlore.dev>
-References: <171958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: support JACK and sndio audio backends
+Date: Mon, 09 May 2022 23:42:01 +0000
+Message-ID: <172002.c1121689948@nixpkgs.nixlore.dev>
+In-Reply-To: <172002@nixpkgs.nixlore.dev>
+References: <172002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171958
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172002#issuecomment-1121689948
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20eabe33864104ad9928450e5927ab7835f8f9e8.
+Can you post the output of `MOZ_LOG="cubeb:4" ./result/bin/firefox` after navigating to something that plays audio?
+
+I went ahead and tested JACK and it seems to work fine for me using:
+```
+jackd -d alsa
+```
+![xwd-1652139377726745](https://user-images.githubusercontent.com/20214715/167515419-9b1777ed-355c-4ce6-a6eb-35739cac0914.png)
+
+I am not familiar with how the PipeWire emulation of JACK works but actual JACK seems to function as intended.
