@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.httpie-ntlm: init at 1.0.2
-Date: Mon, 09 May 2022 09:41:41 +0000
-Message-ID: <169302.rc867828473@nixpkgs.nixlore.dev>
-In-Reply-To: <169302.patch.8f9fd7c7757c@nixpkgs.nixlore.dev>
-References: <169302@nixpkgs.nixlore.dev> <169302.patch.8f9fd7c7757c@nixpkgs.nixlore.dev>
+Subject: Re: git 2.35.2 breaks nixos-rebuild with flake repo owned by non-root user
+Date: Mon, 09 May 2022 10:36:46 +0000
+Message-ID: <169193.c1120933053@nixpkgs.nixlore.dev>
+In-Reply-To: <169193@nixpkgs.nixlore.dev>
+References: <169193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169302#discussion_r867828473
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169193#issuecomment-1120933053
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/httpie-ntlm/default.nix b/pkgs/development/python-modules/httpie-ntlm/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +, pythonAtLeast
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "httpie-ntlm";
-> +  version = "1.0.2";
-> +  format = "setuptools";
-> +  disabled = pythonAtLeast "3.10";
-
-```suggestion
-```
-Why shouldn't it work with python 3.11? if we use httpie from the same pythonPackages it will always have the same python version.
+`system.autoUpgrade` with `system.autoUpgrade.flake` is also affected by this, where using `--use-remote-sudo` wouldn't work. That might need to be considered for a fix.
