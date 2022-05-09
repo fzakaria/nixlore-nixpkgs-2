@@ -1,24 +1,20 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosfstools: fix build failure in darwin
-Date: Mon, 09 May 2022 16:00:15 +0000
-Message-ID: <172212.rc868174583@nixpkgs.nixlore.dev>
-In-Reply-To: <172212.patch.827200182031@nixpkgs.nixlore.dev>
-References: <172212@nixpkgs.nixlore.dev> <172212.patch.827200182031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotify-desktop: drop darwin support
+Date: Mon, 09 May 2022 16:02:30 +0000
+Message-ID: <172199.c1121288724@nixpkgs.nixlore.dev>
+In-Reply-To: <172199@nixpkgs.nixlore.dev>
+References: <172199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172212#discussion_r868174583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172199#issuecomment-1121288724
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/dosfstools/default.nix b/pkgs/tools/filesystems/dosfstools/default.nix
-> @@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-2gxB0lQixiHOHw8uTetHekaM57fvUd9zOzSxWnvUz/c=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/dosfstools/dosfstools/commit/77ffb87e8272760b3bb2dec8f722103b0effb801.patch";
+> > Build log: http://ix.io/3Xnu
+> > Have no idea what the error is now. Maybe just mark as broken?
+> 
+> Well, will drop it on `meta.platforms` as I do not plan to support darwin :(
 
-Can you add a comment explaining where you got this patch (from a PR, from `master`, etc)?
+I would prefer marking it as broken. This way, it makes more clear that while the program itself is supported in Darwin, currently it doesn't work.
