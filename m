@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Mathematica: refactored
-Date: Mon, 09 May 2022 21:34:01 +0000
-Message-ID: <172136.rc868488299@nixpkgs.nixlore.dev>
-In-Reply-To: <172136.rc867822619@nixpkgs.nixlore.dev>
-References: <172136@nixpkgs.nixlore.dev> <172136.rc867822619@nixpkgs.nixlore.dev>
+Date: Mon, 09 May 2022 21:35:26 +0000
+Message-ID: <172136.rc868489511@nixpkgs.nixlore.dev>
+In-Reply-To: <172136.rc867824456@nixpkgs.nixlore.dev>
+References: <172136@nixpkgs.nixlore.dev> <172136.rc867824456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#discussion_r868488299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#discussion_r868489511
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-> @@ -34,139 +42,101 @@
+> diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
+> @@ -0,0 +1,188 @@
 > [...]
-> +          bs = lib.versions.splitVersion v2;
-> +          n  = lib.min (lib.length as) (lib.length bs);
-> +      in lib.take n as == lib.take n bs;
+> +  dontConfigure = true;
+> +  dontBuild = true;
 > +
-> +    compareVersions = v1: v2:
-> +      let a = lib.versions.major v1.version;
-> +          b = lib.versions.major v2.version;
-> +      in lib.toInt a > lib.toInt b;
+> +  # This is primarily an IO bound build; there's little benefit to building remotely
+> +  preferLocalBuild = true;
+> +
+> +  # All binaries are already stripped
+> +  dontStrip = true;
 
-https://github.com/NixOS/nixpkgs/blob/master/lib/strings.nix#L561-L573
+Yes but the reason given in the comment would normally not qualify disabling stripping. If the binaries are already stripped and nix checking that takes a good minute or two, we could simply update the comment and leave it like it is.
