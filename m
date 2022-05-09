@@ -1,18 +1,17 @@
 From: "Jayesh Bhoot" <jayesh@bhoot.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] Update pkgs/development/ocaml-modules/promise_jsoo/default.nix
-Date: Mon, 09 May 2022 13:47:26 +0000
-Message-ID: <172194.patch.ec05d4be35f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] promise_jsoo: replace the legacy variable
+Date: Mon, 09 May 2022 13:47:27 +0000
+Message-ID: <172194.patch.1547343fc908@nixpkgs.nixlore.dev>
 In-Reply-To: <172194@nixpkgs.nixlore.dev>
 References: <172194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172194/commits/ec05d4be35f8bd8690885cec8ad15d15e23e3df0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172194/commits/1547343fc908805e247d67967a95e34e551d51b0
 X-GitHub-Login: bhootd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Vincent Laporte <vbgl@users.noreply.github.com>
 ---
  pkgs/development/ocaml-modules/promise_jsoo/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
