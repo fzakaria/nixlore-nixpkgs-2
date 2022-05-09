@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfitsio: enable multithreading
-Date: Sun, 08 May 2022 23:23:01 +0000
-Message-ID: <168579.merged.1652052181@nixpkgs.nixlore.dev>
-In-Reply-To: <168579@nixpkgs.nixlore.dev>
-References: <168579@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 113: vim-8.2.4350: 2 advisories [9.8]
+Date: Mon, 09 May 2022 13:22:31 +0000
+Message-ID: <168690.c1121096900@nixpkgs.nixlore.dev>
+In-Reply-To: <168690@nixpkgs.nixlore.dev>
+References: <168690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168579
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168690#issuecomment-1121096900
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 419af30452f089f5b07820485b4df4703160713d.
+#170085 was merged and reached master.
