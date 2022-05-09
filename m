@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootQemuRiscv64Smode: Fix build with binutils 2.38
-Date: Mon, 09 May 2022 01:11:24 +0000
-Message-ID: <172049.c1120531920@nixpkgs.nixlore.dev>
-In-Reply-To: <172049@nixpkgs.nixlore.dev>
-References: <172049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-lsp: 12.1.0 -> 12.2.0
+Date: Mon, 09 May 2022 01:15:22 +0000
+Message-ID: <171996.merged.1652058922@nixpkgs.nixlore.dev>
+In-Reply-To: <171996@nixpkgs.nixlore.dev>
+References: <171996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172049#issuecomment-1120531920
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171996
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's strange. This should not be required as we have bumped gcc to 11 for riscv. Would you please try building again without the patch.
+Merged into master as 80575aa93cc35068ff70a9e7775b90c9db1678d7.
