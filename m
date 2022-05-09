@@ -1,39 +1,56 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uxplay: 1.50 -> 1.52
-Date: Mon, 09 May 2022 07:46:02 +0000
-Message-ID: <172145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uxplay: 1.50 -> 1.52
+Date: Mon, 09 May 2022 07:46:03 +0000
+Message-ID: <172145.patch.fa78bd440e33@nixpkgs.nixlore.dev>
+In-Reply-To: <172145@nixpkgs.nixlore.dev>
+References: <172145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172145/commits/fa78bd440e338cfc2fd54d2e499760ceadf597f8
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172145
-base-commit: 8a22e5f840c933fbdc8e20cdc7948eeba95d86e3
+ pkgs/servers/uxplay/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/servers/uxplay/default.nix b/pkgs/servers/uxplay/default.nix
+index d013a5a59e4f..54adab9b1097 100644
+--- a/pkgs/servers/uxplay/default.nix
++++ b/pkgs/servers/uxplay/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , pkg-config
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , wrapGAppsHook
+ , avahi
+@@ -14,23 +13,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "uxplay";
+-  version = "1.50";
++  version = "1.52";
+ 
+   src = fetchFromGitHub {
+     owner = "FDH2";
+     repo = "UxPlay";
+     rev = "v${version}";
+-    sha256 = "sha256-43BCpYh0XtsnI064/ddcz2/Imj399g+bxLlT0BpqLMI=";
++    sha256 = "sha256-2wPUG50fbXLg6w2Rni3NyeiCyUNPcOvxvqopD9QZJaQ=";
+   };
+ 
+-  patches = [
+-    # https://github.com/FDH2/UxPlay/issues/91
+-    (fetchpatch {
+-      url = "https://github.com/FDH2/UxPlay/commit/f373fb2edcfb1f4c279e5796cf21e4a865800a71.patch";
+-      sha256 = "sha256-ENT/sMyPjDdZ4gdxiatYJ/UxuCl+ekk0iQOn8ELDAKQ=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     openssl
