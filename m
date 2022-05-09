@@ -1,47 +1,35 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/99] maliit-framework: fix paths in pkg-config files
-Date: Mon, 09 May 2022 08:37:21 +0000
-Message-ID: <172150.patch.7368d376d52f@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/99] mysocketw: fix path in pkg-config file
+Date: Mon, 09 May 2022 08:37:22 +0000
+Message-ID: <172150.patch.e05fc95e027d@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/7368d376d52f95f2a9a9033bed1340b4b78a3d1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/e05fc95e027dafb6985b76ef744c20c5d1c66c44
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/maliit-framework/default.nix          | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/development/libraries/mysocketw/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/maliit-framework/default.nix b/pkgs/applications/misc/maliit-framework/default.nix
-index 6a6e66f293bd..963589a0dc8c 100644
---- a/pkgs/applications/misc/maliit-framework/default.nix
-+++ b/pkgs/applications/misc/maliit-framework/default.nix
-@@ -55,6 +55,24 @@ mkDerivation rec {
-     wayland-protocols
+diff --git a/pkgs/development/libraries/mysocketw/default.nix b/pkgs/development/libraries/mysocketw/default.nix
+index 32987d649922..f0e28008a74e 100644
+--- a/pkgs/development/libraries/mysocketw/default.nix
++++ b/pkgs/development/libraries/mysocketw/default.nix
+@@ -24,7 +24,11 @@ stdenv.mkDerivation rec {
+     openssl
    ];
  
-+  # https://github.com/maliit/framework/issues/106
+-  postPatch = lib.optionalString stdenv.isDarwin ''
 +  postPatch = ''
-+    substituteInPlace common/maliit-framework.pc.in \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
-+    substituteInPlace maliit-glib/maliit-glib.pc.in \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
-+    substituteInPlace src/maliit-plugins.pc.in \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_DATADIR@ @CMAKE_INSTALL_FULL_DATADIR@
-+    substituteInPlace src/maliit-server.pc.in \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_DATADIR@ @CMAKE_INSTALL_FULL_DATADIR@
-+  '';
-+
-   preConfigure = ''
-     cmakeFlags+="-DQT5_PLUGINS_INSTALL_DIR=$out/$qtPluginPrefix"
++    # https://github.com/RigsOfRods/socketw/issues/16
++    substituteInPlace SocketW.pc.in \
++      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
++  '' + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace src/Makefile \
+         --replace -Wl,-soname, -Wl,-install_name,$out/lib/
    '';
