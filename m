@@ -1,27 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Mathematica: refactored
-Date: Mon, 09 May 2022 21:43:34 +0000
-Message-ID: <172136.rc868497100@nixpkgs.nixlore.dev>
-In-Reply-To: <172136.rc868302396@nixpkgs.nixlore.dev>
-References: <172136@nixpkgs.nixlore.dev> <172136.rc868302396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulseaudio: add libintl dependency on darwin
+Date: Mon, 09 May 2022 21:46:35 +0000
+Message-ID: <172230.c1121615026@nixpkgs.nixlore.dev>
+In-Reply-To: <172230@nixpkgs.nixlore.dev>
+References: <172230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#discussion_r868497100
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172230#issuecomment-1121615026
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
-> @@ -0,0 +1,187 @@
-> [...]
-> +
-> +let cudatoolkit = cudaPackages.cudatoolkit;
-> +
-> +    cudaEnv = runCommand "mathematica-cuda" {} ''
-> +      mkdir -p $out
-> +      ${lndir}/bin/lndir ${cudatoolkit} $out
-> +      ${lndir}/bin/lndir ${cudatoolkit.lib} $out
-> +      ln -s ${addOpenGLRunpath.driverLink}/lib/libcuda.so $out/lib64
+> One thing that I found strange is that `dbus` shouldn't be used in macOS AFAIK (it is a Linux specific thing).
+> 
+> I am trying to do an investigation in my local machine right now. Don't think it is worth merging it in the current state.
 
-nice! that's perfect!
+Sounds good! Let me know if I can help. I (only) have an M1 machine.
