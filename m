@@ -1,26 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sentry-sdk: fix build, python3Packages.weasyprint:
-Date: Mon, 09 May 2022 18:25:49 +0000
-Message-ID: <172180.c1121433134@nixpkgs.nixlore.dev>
-In-Reply-To: <172180@nixpkgs.nixlore.dev>
-References: <172180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Mathematica: refactored
+Date: Mon, 09 May 2022 18:27:50 +0000
+Message-ID: <172136.rc868302074@nixpkgs.nixlore.dev>
+In-Reply-To: <172136.patch.df3b41bb2ee7@nixpkgs.nixlore.dev>
+References: <172136@nixpkgs.nixlore.dev> <172136.patch.df3b41bb2ee7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172180#issuecomment-1121433134
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#discussion_r868302074
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like a dependency is broken... 
+> diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
+> @@ -0,0 +1,187 @@
+> [...]
+> +, xorg
+> +, zlib
+> +, lang ? "en"
+> +, cudaSupport ? false
+> +, cudaPackages ? null
+> +}:
+> +
+> +let cudatoolkit = cudaPackages.cudatoolkit;
 
-```
-error: builder for '/nix/store/5na9pvl48ysqh3kcfcdsszv83w8vap9i-python3.10-pydyf-0.1.2.drv' failed with exit code 1;
-       last 10 log lines:
-       > >                   assert 0, (
-       >                         f'Pixel ({x}, {y}) in {name}: '
-       >                         f'reference rgba{reference}, got rgba{value}')
-       > E                   AssertionError: Pixel (0, 5) in test_text: reference rgba(255, 255, 255), got rgba(223, 223, 223)
-       >
-       > tests/__init__.py:69: AssertionError
-```
+We're currently in the process of migrating everyone off of cudatoolkit and onto the individual "redist" packages, eg. `cudaPackages.cuda_cudart`, etc. Would you mind taking a stab at using those? You can recreate the same experience as `cudatoolkit` by `symlinkJoin`ing the individual packages together.
+
+Feel free to reach out to @NixOS/cuda-maintainers if you need assistance!
