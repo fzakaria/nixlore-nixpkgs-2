@@ -1,41 +1,41 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supercollider: fix build with libsndfile >=1.1.0
-Date: Mon, 09 May 2022 15:51:40 +0000
-Message-ID: <172208.patch.11a193558189@nixpkgs.nixlore.dev>
-In-Reply-To: <172208@nixpkgs.nixlore.dev>
-References: <172208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kmod: build devdoc
+Date: Mon, 09 May 2022 15:51:50 +0000
+Message-ID: <172209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172208/commits/11a19355818986004fc0496715cb9600863ee7e7
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172209
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/supercollider/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-index 0446e5d540c1..ecb3d5787eb3 100644
---- a/pkgs/development/interpreters/supercollider/default.nix
-+++ b/pkgs/development/interpreters/supercollider/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, mkDerivation, fetchurl, cmake
-+{ lib, stdenv, mkDerivation, fetchurl, fetchpatch, cmake
- , pkg-config, alsa-lib, libjack2, libsndfile, fftw
- , curl, gcc, libXt, qtbase, qttools, qtwebengine
- , readline, qtwebsockets, useSCEL ? false, emacs
-@@ -18,6 +18,12 @@ mkDerivation rec {
-   patches = [
-     # add support for SC_DATA_DIR and SC_PLUGIN_DIR env vars to override compile-time values
-     ./supercollider-3.12.0-env-dirs.patch
-+
-+    # fix issue with libsndfile >=1.1.0
-+    (fetchpatch {
-+      url = "https://github.com/supercollider/supercollider/commit/b9dd70c4c8d61c93d7a70645e0bd18fa76e6834e.patch";
-+      hash = "sha256-6FhEHyY0rnE6d7wC+v0U9K+L0aun5LkTqaEFhr3eQNw=";
-+    })
-   ];
- 
-   nativeBuildInputs = [ cmake pkg-config qttools ];
+Switch from autoreconfHook to running autogen.sh ourselves so that gtkdocize gets run.  The `GTK_DOC_CHECK` autoconf macro isn't cross-friendly, so we have to disable it when cross-compiling.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172209
+base-commit: 580a295e9d1f2cb8178e6f1da994aea44d45c91f
