@@ -1,30 +1,30 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] nixos/activation/bootspec: bootspec owners also own the cue file
-Date: Mon, 09 May 2022 19:16:46 +0000
-Message-ID: <172237.patch.6eb04c578d69@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] nixos/tests/bootspec: add EFI support for GRUB test
+Date: Mon, 09 May 2022 19:16:47 +0000
+Message-ID: <172237.patch.aac4134f430f@nixpkgs.nixlore.dev>
 In-Reply-To: <172237@nixpkgs.nixlore.dev>
 References: <172237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237/commits/6eb04c578d69b3d719743ccaa40103fc62ec72ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237/commits/aac4134f430fb15386a174c6556ca0116616d2ea
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/CODEOWNERS | 1 +
+ nixos/tests/bootspec.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 3cb74a5dccec..32e0313cf8db 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -79,6 +79,7 @@
- /nixos/modules/installer/tools/nixos-option.sh        @nbp
- /nixos/modules/system                                 @dasJ
- /nixos/modules/system/activation/bootspec.nix         @grahamc @cole-h @raitobezarius
-+/nixos/modules/system/activation/bootspec.cue         @grahamc @cole-h @raitobezarius
- 
- # NixOS integration test driver
- /nixos/lib/test-driver  @tfc
+diff --git a/nixos/tests/bootspec.nix b/nixos/tests/bootspec.nix
+index 0d37d0e56574..13360bb1eaa2 100644
+--- a/nixos/tests/bootspec.nix
++++ b/nixos/tests/bootspec.nix
+@@ -19,6 +19,7 @@ let
+   uefi = {
+     virtualisation.useEFIBoot = true;
+     boot.loader.efi.canTouchEfiVariables = true;
++    boot.loader.grub.efiSupport = true;
+     environment.systemPackages = [ pkgs.efibootmgr ];
+   };
+   standard = {
