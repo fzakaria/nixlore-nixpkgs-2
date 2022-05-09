@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] osrmt: init at 1.8, 1.8 -> unstable-04-24
-Date: Sun, 08 May 2022 23:29:56 +0000
-Message-ID: <163400.rc867555769@nixpkgs.nixlore.dev>
-In-Reply-To: <163400.patch.1d7778668a94@nixpkgs.nixlore.dev>
-References: <163400@nixpkgs.nixlore.dev> <163400.patch.1d7778668a94@nixpkgs.nixlore.dev>
+Date: Mon, 09 May 2022 01:14:09 +0000
+Message-ID: <163400.rc867572062@nixpkgs.nixlore.dev>
+In-Reply-To: <163400.rc867555662@nixpkgs.nixlore.dev>
+References: <163400@nixpkgs.nixlore.dev> <163400.rc867555662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163400#discussion_r867555769
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163400#discussion_r867572062
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/science/engineering/osrmt/default.nix b/pkgs/applications/science/engineering/osrmt/default.nix
 > @@ -0,0 +1,89 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, fetchpatch
-> +, ant
-> +, openjdk8
-> +, postgresqlSupport ? false
+> [...]
+> +    })
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Requirements specification and management tool";
+> +    homepage = "https://github.com/osrmt/osrmt";
+> +    changelog = "https://github.com/osrmt/osrmt/releases";
+> +    license = licenses.gpl2;
 
-Why do we want to have this disabled by default?
+gpl2Plus https://github.com/osrmt/osrmt/blob/b4909cd81e53244c15fe4e1a9218a91e37f2965a/LICENSE#L299
