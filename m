@@ -1,30 +1,15 @@
-From: "Nathan van Doorn" <nvd1234@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome.pomodoro: Remove unused fetchPatch
-Date: Mon, 09 May 2022 08:03:30 +0000
-Message-ID: <172147.patch.95189db00d84@nixpkgs.nixlore.dev>
-In-Reply-To: <172147@nixpkgs.nixlore.dev>
-References: <172147@nixpkgs.nixlore.dev>
+Subject: Re: calligra fails to build
+Date: Mon, 09 May 2022 08:04:40 +0000
+Message-ID: <172139.c1120775543@nixpkgs.nixlore.dev>
+In-Reply-To: <172139@nixpkgs.nixlore.dev>
+References: <172139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172147/commits/95189db00d845eedcccb431d7b157bfecd8805d0
-X-GitHub-Login: Taneb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172139#issuecomment-1120775543
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/misc/pomodoro/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/desktops/gnome/misc/pomodoro/default.nix b/pkgs/desktops/gnome/misc/pomodoro/default.nix
-index d493c820e013..b37e96bb3a2a 100644
---- a/pkgs/desktops/gnome/misc/pomodoro/default.nix
-+++ b/pkgs/desktops/gnome/misc/pomodoro/default.nix
-@@ -2,7 +2,6 @@
- , stdenv
- , fetchFromGitHub
- , substituteAll
--, fetchpatch
- , meson
- , ninja
- , pkg-config
+From what I looked earlier, probably due to poppler update.  Here's similar stuff for inkscape: https://gitweb.gentoo.org/repo/gentoo.git/commit/?id=ea7abbfe5d1f6fbe2f25979b00e3d36651e0a041
