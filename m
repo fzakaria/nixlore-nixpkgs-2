@@ -1,30 +1,19 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "jdreaver" <jdreaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Mathematica: refactored
-Date: Mon, 09 May 2022 22:02:47 +0000
-Message-ID: <172136.c1121628683@nixpkgs.nixlore.dev>
-In-Reply-To: <172136@nixpkgs.nixlore.dev>
-References: <172136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prowlarr: add user/group & dataDir options
+Date: Mon, 09 May 2022 22:03:39 +0000
+Message-ID: <172246.r966878544@nixpkgs.nixlore.dev>
+In-Reply-To: <172246@nixpkgs.nixlore.dev>
+References: <172246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#issuecomment-1121628683
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172246#pullrequestreview-966878544
+X-GitHub-Login: jdreaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I saw that too. The failure seems to be on `compareVersions` with error `cannot compare a list with a list`. What does it mean? It works locally.
-> 
-> I think you are comparing two lists instead of two strings. ofborg evals everything at the same time, while you are locally most likely only evaling one thing at the time.
+Approved.
 
-Yes, I am comparing two lists, but that seems okay:
+Thanks for adding yourself as a maintainer as well. I haven't actually used prowlarr since creating this module :grimacing:
 
-```
-$ nix repl
-Welcome to Nix 2.6.1. Type :? for help.
-
-nix-repl> [12 3 1] > [13 0 0]
-false
-
-nix-repl> [13 1 0] > [13 0 0] 
-true
-```
+Reviewed-by: jdreaver <jdreaver@users.noreply.github.com>
