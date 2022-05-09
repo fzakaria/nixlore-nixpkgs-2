@@ -1,34 +1,35 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/99] rinutils: fix path in pkg-config file
-Date: Mon, 09 May 2022 08:37:39 +0000
-Message-ID: <172150.patch.b377ca57ab02@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/99] rnp: fix path in pkg-config file
+Date: Mon, 09 May 2022 08:37:40 +0000
+Message-ID: <172150.patch.41f554cda0e0@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/b377ca57ab02462cb08edf0a0371e5723b7dc337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/41f554cda0e0da20c5b034f2aa555230f632c60b
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rinutils/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/tools/security/rnp/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/rinutils/default.nix b/pkgs/development/libraries/rinutils/default.nix
-index 212019bb0e16..e5edffb7065c 100644
---- a/pkgs/development/libraries/rinutils/default.nix
-+++ b/pkgs/development/libraries/rinutils/default.nix
-@@ -18,4 +18,11 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/tools/security/rnp/default.nix b/pkgs/tools/security/rnp/default.nix
+index a18571c80404..c8edc36a0000 100644
+--- a/pkgs/tools/security/rnp/default.nix
++++ b/pkgs/tools/security/rnp/default.nix
+@@ -42,6 +42,12 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ cmake perl ];
-+
-+  # https://github.com/shlomif/rinutils/issues/5
+   outputs = [ "out" "lib" "dev" ];
+ 
++  # https://github.com/rnpgp/rnp/issues/1835
 +  postPatch = ''
-+    substituteInPlace librinutils.pc.in \
-+      --replace '$'{exec_prefix}/@RINUTILS_INSTALL_MYLIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
++    substituteInPlace cmake/librnp.pc.in \
++      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
 +  '';
- }
++
+   preConfigure = ''
+     echo "v${version}" > version.txt
+   '';
