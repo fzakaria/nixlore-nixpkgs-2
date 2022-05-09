@@ -1,53 +1,280 @@
 From: "Guanpeng Xu" <herberteuler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] mathematica: add support for CUDALink
-Date: Mon, 09 May 2022 06:41:51 +0000
-Message-ID: <172136.patch.24002bd2939c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] mathematica: prepare to refactor
+Date: Mon, 09 May 2022 06:41:52 +0000
+Message-ID: <172136.patch.082a4ccd17bc@nixpkgs.nixlore.dev>
 In-Reply-To: <172136@nixpkgs.nixlore.dev>
 References: <172136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136/commits/24002bd2939c4e0b29f2215d3515cec1e4b0466f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136/commits/082a4ccd17bcea2d970995d4d55e11d92b81fa70
 X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/mathematica/default.nix      | 25 ++++++++++++++++---
- pkgs/top-level/all-packages.nix               |  4 +++
- 2 files changed, 25 insertions(+), 4 deletions(-)
+ .../science/math/mathematica/default.nix      | 195 ------------------
+ .../science/math/mathematica/generic.nix      | 195 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   9 +-
+ 3 files changed, 196 insertions(+), 203 deletions(-)
+ delete mode 100644 pkgs/applications/science/math/mathematica/default.nix
+ create mode 100644 pkgs/applications/science/math/mathematica/generic.nix
 
 diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-index d24cff9e86ce..1c2a4e67abae 100644
+deleted file mode 100644
+index 1c2a4e67abae..000000000000
 --- a/pkgs/applications/science/math/mathematica/default.nix
-+++ b/pkgs/applications/science/math/mathematica/default.nix
-@@ -1,9 +1,12 @@
--{ lib
++++ /dev/null
+@@ -1,195 +0,0 @@
+-{ config
+-, lib
+-, stdenv
+-, addOpenGLRunpath
+-, autoPatchelfHook
+-, lndir
+-, makeWrapper
+-, requireFile
+-, runCommand
+-, alsa-lib
+-, cups
+-, dbus
+-, flite
+-, fontconfig
+-, freetype
+-, gcc-unwrapped
+-, glib
+-, gmpxx
+-, keyutils
+-, libGL
+-, libGLU
+-, libpcap
+-, libtins
+-, libuuid
+-, libxkbcommon
+-, libxml2
+-, llvmPackages_12
+-, matio
+-, mpfr
+-, ncurses
+-, opencv4
+-, openjdk11
+-, openssl
+-, pciutils
+-, tre
+-, unixODBC
+-, xkeyboard_config
+-, xorg
+-, zlib
+-, lang ? "en"
+-, cudaSupport ? config.cudaSupport or false
+-, cudatoolkit ? null
+-}:
+-
+-let
+-  l10n = import ./l10ns.nix {
+-    inherit lib requireFile lang;
+-  };
+-
+-  cudaEnv = runCommand "mathematica-cuda" {} ''
+-    mkdir -p $out
+-    ${lndir}/bin/lndir ${cudatoolkit} $out
+-    ${lndir}/bin/lndir ${cudatoolkit.lib} $out
+-    ln -s ${addOpenGLRunpath.driverLink}/lib/libcuda.so $out/lib64
+-  '';
+-
+-in stdenv.mkDerivation {
+-  inherit (l10n) version name src;
+-
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    makeWrapper
+-  ] ++ lib.optional cudaSupport addOpenGLRunpath;
+-
+-  buildInputs = [
+-    alsa-lib
+-    cups.lib
+-    dbus
+-    flite
+-    fontconfig
+-    freetype
+-    glib
+-    gmpxx
+-    keyutils.lib
+-    libGL
+-    libGLU
+-    libpcap
+-    libtins
+-    libuuid
+-    libxkbcommon
+-    libxml2
+-    llvmPackages_12.libllvm.lib
+-    matio
+-    mpfr
+-    ncurses
+-    opencv4
+-    openjdk11
+-    openssl
+-    pciutils
+-    tre
+-    unixODBC
+-    xkeyboard_config
+-  ] ++ (with xorg; [
+-    libICE
+-    libSM
+-    libX11
+-    libXScrnSaver
+-    libXcomposite
+-    libXcursor
+-    libXdamage
+-    libXext
+-    libXfixes
+-    libXi
+-    libXinerama
+-    libXmu
+-    libXrandr
+-    libXrender
+-    libXtst
+-    libxcb
+-  ]) ++ lib.optional cudaSupport cudatoolkit;
+-
+-  wrapProgramFlags = [
+-    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ gcc-unwrapped.lib zlib ]}"
+-    "--prefix PATH : ${lib.makeBinPath [ stdenv.cc ]}"
+-    # Fix libQt errors - #96490
+-    "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
+-    # Fix xkeyboard config path for Qt
+-    "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
+-  ] ++ lib.optionals cudaSupport [
+-    "--set CUDA_PATH ${cudaEnv}"
+-    "--set NVIDIA_DRIVER_LIBRARY_PATH ${addOpenGLRunpath.driverLink}/lib/libnvidia-tls.so"
+-    "--set CUDA_LIBRARY_PATH ${addOpenGLRunpath.driverLink}/lib/libcuda.so"
+-  ];
+-
+-  unpackPhase = ''
+-    runHook preUnpack
+-
+-    # Find offset from file
+-    offset=$(${stdenv.shell} -c "$(grep -axm1 -e 'offset=.*' $src); echo \$offset" $src)
+-    tail -c +$(($offset + 1)) $src | tar -xf -
+-
+-    runHook postUnpack
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    cd "$TMPDIR/Unix/Installer"
+-
+-    mkdir -p "$out/lib/udev/rules.d"
+-
+-    # Patch MathInstaller's shebangs and udev rules dir
+-    patchShebangs MathInstaller
+-    substituteInPlace MathInstaller \
+-      --replace /etc/udev/rules.d $out/lib/udev/rules.d
+-
+-    # Remove PATH restriction, root and avahi daemon checks, and hostname call
+-    sed -i '
+-      s/^PATH=/# &/
+-      s/isRoot="false"/# &/
+-      s/^checkAvahiDaemon$/# &/
+-      s/`hostname`/""/
+-    ' MathInstaller
+-
+-    # NOTE: some files placed under HOME may be useful
+-    XDG_DATA_HOME="$out/share" HOME="$TMPDIR/home" vernierLink=y \
+-      ./MathInstaller -execdir="$out/bin" -targetdir="$out/libexec/Mathematica" -auto -verbose -createdir=y
+-
+-    # Check if MathInstaller produced any errors
+-    errLog="$out/libexec/Mathematica/InstallErrors"
+-    if [ -f "$errLog" ]; then
+-      echo "Installation errors:"
+-      cat "$errLog"
+-      return 1
+-    fi
+-
+-    runHook postInstall
+-  '';
+-
+-  preFixup = ''
+-    for bin in $out/libexec/Mathematica/Executables/*; do
+-      wrapProgram "$bin" ''${wrapProgramFlags[@]}
+-    done
+-  '';
+-
+-  dontConfigure = true;
+-  dontBuild = true;
+-
+-  # This is primarily an IO bound build; there's little benefit to building remotely
+-  preferLocalBuild = true;
+-
+-  # All binaries are already stripped
+-  dontStrip = true;
+-
+-  # NOTE: Some deps are still not found; ignore for now
+-  autoPatchelfIgnoreMissingDeps = true;
+-
+-  meta = with lib; {
+-    description = "Wolfram Mathematica computational software system";
+-    homepage = "http://www.wolfram.com/mathematica/";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ herberteuler ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
+new file mode 100644
+index 000000000000..1c2a4e67abae
+--- /dev/null
++++ b/pkgs/applications/science/math/mathematica/generic.nix
+@@ -0,0 +1,195 @@
 +{ config
 +, lib
- , stdenv
++, stdenv
 +, addOpenGLRunpath
- , autoPatchelfHook
--, buildEnv
++, autoPatchelfHook
 +, lndir
- , makeWrapper
- , requireFile
++, makeWrapper
++, requireFile
 +, runCommand
- , alsa-lib
- , cups
- , dbus
-@@ -35,19 +38,29 @@
- , xorg
- , zlib
- , lang ? "en"
++, alsa-lib
++, cups
++, dbus
++, flite
++, fontconfig
++, freetype
++, gcc-unwrapped
++, glib
++, gmpxx
++, keyutils
++, libGL
++, libGLU
++, libpcap
++, libtins
++, libuuid
++, libxkbcommon
++, libxml2
++, llvmPackages_12
++, matio
++, mpfr
++, ncurses
++, opencv4
++, openjdk11
++, openssl
++, pciutils
++, tre
++, unixODBC
++, xkeyboard_config
++, xorg
++, zlib
++, lang ? "en"
 +, cudaSupport ? config.cudaSupport or false
 +, cudatoolkit ? null
- }:
- 
- let
-   l10n = import ./l10ns.nix {
-     inherit lib requireFile lang;
-   };
++}:
++
++let
++  l10n = import ./l10ns.nix {
++    inherit lib requireFile lang;
++  };
 +
 +  cudaEnv = runCommand "mathematica-cuda" {} ''
 +    mkdir -p $out
@@ -56,49 +283,162 @@ index d24cff9e86ce..1c2a4e67abae 100644
 +    ln -s ${addOpenGLRunpath.driverLink}/lib/libcuda.so $out/lib64
 +  '';
 +
- in stdenv.mkDerivation {
-   inherit (l10n) version name src;
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
-     makeWrapper
--  ];
++in stdenv.mkDerivation {
++  inherit (l10n) version name src;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeWrapper
 +  ] ++ lib.optional cudaSupport addOpenGLRunpath;
- 
-   buildInputs = [
-     alsa-lib
-@@ -94,7 +107,7 @@ in stdenv.mkDerivation {
-     libXrender
-     libXtst
-     libxcb
--  ]);
++
++  buildInputs = [
++    alsa-lib
++    cups.lib
++    dbus
++    flite
++    fontconfig
++    freetype
++    glib
++    gmpxx
++    keyutils.lib
++    libGL
++    libGLU
++    libpcap
++    libtins
++    libuuid
++    libxkbcommon
++    libxml2
++    llvmPackages_12.libllvm.lib
++    matio
++    mpfr
++    ncurses
++    opencv4
++    openjdk11
++    openssl
++    pciutils
++    tre
++    unixODBC
++    xkeyboard_config
++  ] ++ (with xorg; [
++    libICE
++    libSM
++    libX11
++    libXScrnSaver
++    libXcomposite
++    libXcursor
++    libXdamage
++    libXext
++    libXfixes
++    libXi
++    libXinerama
++    libXmu
++    libXrandr
++    libXrender
++    libXtst
++    libxcb
 +  ]) ++ lib.optional cudaSupport cudatoolkit;
- 
-   wrapProgramFlags = [
-     "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ gcc-unwrapped.lib zlib ]}"
-@@ -103,6 +116,10 @@ in stdenv.mkDerivation {
-     "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
-     # Fix xkeyboard config path for Qt
-     "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
++
++  wrapProgramFlags = [
++    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ gcc-unwrapped.lib zlib ]}"
++    "--prefix PATH : ${lib.makeBinPath [ stdenv.cc ]}"
++    # Fix libQt errors - #96490
++    "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
++    # Fix xkeyboard config path for Qt
++    "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
 +  ] ++ lib.optionals cudaSupport [
 +    "--set CUDA_PATH ${cudaEnv}"
 +    "--set NVIDIA_DRIVER_LIBRARY_PATH ${addOpenGLRunpath.driverLink}/lib/libnvidia-tls.so"
 +    "--set CUDA_LIBRARY_PATH ${addOpenGLRunpath.driverLink}/lib/libcuda.so"
-   ];
- 
-   unpackPhase = ''
++  ];
++
++  unpackPhase = ''
++    runHook preUnpack
++
++    # Find offset from file
++    offset=$(${stdenv.shell} -c "$(grep -axm1 -e 'offset=.*' $src); echo \$offset" $src)
++    tail -c +$(($offset + 1)) $src | tar -xf -
++
++    runHook postUnpack
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    cd "$TMPDIR/Unix/Installer"
++
++    mkdir -p "$out/lib/udev/rules.d"
++
++    # Patch MathInstaller's shebangs and udev rules dir
++    patchShebangs MathInstaller
++    substituteInPlace MathInstaller \
++      --replace /etc/udev/rules.d $out/lib/udev/rules.d
++
++    # Remove PATH restriction, root and avahi daemon checks, and hostname call
++    sed -i '
++      s/^PATH=/# &/
++      s/isRoot="false"/# &/
++      s/^checkAvahiDaemon$/# &/
++      s/`hostname`/""/
++    ' MathInstaller
++
++    # NOTE: some files placed under HOME may be useful
++    XDG_DATA_HOME="$out/share" HOME="$TMPDIR/home" vernierLink=y \
++      ./MathInstaller -execdir="$out/bin" -targetdir="$out/libexec/Mathematica" -auto -verbose -createdir=y
++
++    # Check if MathInstaller produced any errors
++    errLog="$out/libexec/Mathematica/InstallErrors"
++    if [ -f "$errLog" ]; then
++      echo "Installation errors:"
++      cat "$errLog"
++      return 1
++    fi
++
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    for bin in $out/libexec/Mathematica/Executables/*; do
++      wrapProgram "$bin" ''${wrapProgramFlags[@]}
++    done
++  '';
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  # This is primarily an IO bound build; there's little benefit to building remotely
++  preferLocalBuild = true;
++
++  # All binaries are already stripped
++  dontStrip = true;
++
++  # NOTE: Some deps are still not found; ignore for now
++  autoPatchelfIgnoreMissingDeps = true;
++
++  meta = with lib; {
++    description = "Wolfram Mathematica computational software system";
++    homepage = "http://www.wolfram.com/mathematica/";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ herberteuler ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c3118b5a6822..2fe96f0322bb 100644
+index 2fe96f0322bb..a0e393341b11 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32927,6 +32927,10 @@ with pkgs;
+@@ -32926,14 +32926,7 @@ with pkgs;
+   magma = callPackage ../development/libraries/science/math/magma { };
    clmagma = callPackage ../development/libraries/science/math/clmagma { };
  
-   mathematica = callPackage ../applications/science/math/mathematica { };
-+  mathematica-cuda = callPackage ../applications/science/math/mathematica {
-+    cudaSupport = true;
-+    cudatoolkit = cudatoolkit;
-+  };
-   mathematica9 = callPackage ../applications/science/math/mathematica/9.nix { };
-   mathematica10 = callPackage ../applications/science/math/mathematica/10.nix { };
-   mathematica11 = callPackage ../applications/science/math/mathematica/11.nix { };
+-  mathematica = callPackage ../applications/science/math/mathematica { };
+-  mathematica-cuda = callPackage ../applications/science/math/mathematica {
+-    cudaSupport = true;
+-    cudatoolkit = cudatoolkit;
+-  };
+-  mathematica9 = callPackage ../applications/science/math/mathematica/9.nix { };
+-  mathematica10 = callPackage ../applications/science/math/mathematica/10.nix { };
+-  mathematica11 = callPackage ../applications/science/math/mathematica/11.nix { };
++  mathematica = callPackage ../applications/science/math/mathematica/generic.nix { };
+ 
+   metis = callPackage ../development/libraries/science/math/metis {};
+ 
