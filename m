@@ -1,19 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ares: 126 -> 127
-Date: Mon, 09 May 2022 17:11:37 +0000
-Message-ID: <172219.c1121360687@nixpkgs.nixlore.dev>
-In-Reply-To: <172219@nixpkgs.nixlore.dev>
-References: <172219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uharfbuzz: mark as broken on darwin
+Date: Mon, 09 May 2022 17:12:27 +0000
+Message-ID: <172204.merged.1652116347@nixpkgs.nixlore.dev>
+In-Reply-To: <172204@nixpkgs.nixlore.dev>
+References: <172204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172219#issuecomment-1121360687
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172204
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172219` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ares
+Merged into master as e2a1802777ecddcd3fce0d3d066cf8fc8c481dc9.
