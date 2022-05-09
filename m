@@ -1,17 +1,30 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] m4: build offline documentation
-Date: Mon, 09 May 2022 22:00:08 +0000
-Message-ID: <172225.c1121626734@nixpkgs.nixlore.dev>
-In-Reply-To: <172225@nixpkgs.nixlore.dev>
-References: <172225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Mathematica: refactored
+Date: Mon, 09 May 2022 22:02:47 +0000
+Message-ID: <172136.c1121628683@nixpkgs.nixlore.dev>
+In-Reply-To: <172136@nixpkgs.nixlore.dev>
+References: <172136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172225#issuecomment-1121626734
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#issuecomment-1121628683
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pretty sure you cannot do this since gnum4 is used for bootstrapping, so there's probably a cyclic dependency now.
+> > I saw that too. The failure seems to be on `compareVersions` with error `cannot compare a list with a list`. What does it mean? It works locally.
+> 
+> I think you are comparing two lists instead of two strings. ofborg evals everything at the same time, while you are locally most likely only evaling one thing at the time.
 
-But since you say you built it it might work?
+Yes, I am comparing two lists, but that seems okay:
+
+```
+$ nix repl
+Welcome to Nix 2.6.1. Type :? for help.
+
+nix-repl> [12 3 1] > [13 0 0]
+false
+
+nix-repl> [13 1 0] > [13 0 0] 
+true
+```
