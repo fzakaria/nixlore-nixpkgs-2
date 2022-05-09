@@ -1,57 +1,55 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 96/99] fixup f8c8b28d130 use upstream fix
-Date: Mon, 09 May 2022 08:38:10 +0000
-Message-ID: <172150.patch.e935bf72b525@nixpkgs.nixlore.dev>
+Subject: [PATCH 97/99] fixup 12205dfc2b1 use upstream fix
+Date: Mon, 09 May 2022 08:38:11 +0000
+Message-ID: <172150.patch.9f0567dc676d@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/e935bf72b52536f347cb5283334e3299e2c9d9be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/9f0567dc676d24762e504c8dfdd1d2ff3cf5b046
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/powercap/default.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/spdlog/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/powercap/default.nix b/pkgs/os-specific/linux/powercap/default.nix
-index 188872d7004f..15a56004669e 100644
---- a/pkgs/os-specific/linux/powercap/default.nix
-+++ b/pkgs/os-specific/linux/powercap/default.nix
+diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
+index 1f2d3c933628..14331b8950dc 100644
+--- a/pkgs/development/libraries/spdlog/default.nix
++++ b/pkgs/development/libraries/spdlog/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake }:
+-{ lib, stdenv, fetchFromGitHub, cmake, fmt_8 }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, fmt_8 }:
  
- stdenv.mkDerivation rec {
-   pname = "powercap";
-@@ -11,19 +11,21 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-VvepbABc7daRE0/sJqsCb+m2my8O3B1ICXywBqsjSO8=";
-   };
+ let
+   generic = { version, sha256 }:
+@@ -13,6 +13,13 @@ let
+         inherit sha256;
+       };
  
-+  # in master post 0.6.0, see https://github.com/powercap/powercap/issues/8
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-pkg-config.patch";
-+      url = "https://github.com/powercap/powercap/commit/278dceb51635686e343edfc357b6020533fff299.patch";
-+      sha256 = "0h62j63xdn0iqyx4xbia6hlmdjn45camb82z4vv6sb37x9sph7rg";
-+    })
-+  ];
++      # in master post 1.10.0, see https://github.com/gabime/spdlog/issues/2380
++      patches = lib.optional (lib.versionAtLeast version "1.4.1") (fetchpatch {
++        name = "fix-pkg-config.patch";
++        url = "https://github.com/gabime/spdlog/commit/afb69071d5346b84e38fbcb0c8c32eddfef02a55.patch";
++        sha256 = "0cab2bbv8zyfhrhfvcyfwf5p2fddlq5hs2maampn5w18f6jhvk6q";
++      });
 +
-   nativeBuildInputs = [ cmake ];
+       nativeBuildInputs = [ cmake ];
+       # spdlog <1.3 uses a bundled version of fmt
+       propagatedBuildInputs = lib.optional (lib.versionAtLeast version "1.3") fmt_8;
+@@ -30,12 +37,6 @@ let
+         # spdlog <1.4 is header only, no need to split libraries and headers
+         ++ lib.optional (lib.versionAtLeast version "1.4") "dev";
  
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=On"
-   ];
- 
--  # https://github.com/powercap/powercap/issues/8
--  postPatch = ''
--    substituteInPlace CMakeLists.txt \
--      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
--      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
--  '';
+-      # https://github.com/gabime/spdlog/issues/2380
+-      postPatch = lib.optionalString (lib.versionAtLeast version "1.4.1") ''
+-        substituteInPlace cmake/spdlog.pc.in \
+-          --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
+-      '';
 -
-   meta = with lib; {
-     description = "Tools and library to read/write to the Linux power capping framework (sysfs interface)";
-     license = licenses.bsd3;
+       postInstall = ''
+         mkdir -p $out/share/doc/spdlog
+         cp -rv ../example $out/share/doc/spdlog
