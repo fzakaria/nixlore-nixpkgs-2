@@ -1,77 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ldaptor: adopt, use twisted.extras-require.tls, mark broken
-Date: Mon, 09 May 2022 00:19:36 +0000
-Message-ID: <172112.patch.bbb9a73d62e7@nixpkgs.nixlore.dev>
-In-Reply-To: <172112@nixpkgs.nixlore.dev>
-References: <172112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python310Packages.autobahn: adopt, populate passthru.extras-require
+Date: Mon, 09 May 2022 00:21:54 +0000
+Message-ID: <172113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172112/commits/bbb9a73d62e71e1a4d6bca7c8426feedb6323f00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172113
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ldaptor/default.nix        | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/ldaptor/default.nix b/pkgs/development/python-modules/ldaptor/default.nix
-index 0d0c1159332a..1f6975ff2559 100644
---- a/pkgs/development/python-modules/ldaptor/default.nix
-+++ b/pkgs/development/python-modules/ldaptor/default.nix
-@@ -3,17 +3,18 @@
- , fetchPypi
- , twisted
- , passlib
--, pyopenssl
- , pyparsing
- , service-identity
-+, six
- , zope_interface
--, isPy3k
-+, pythonOlder
- , python
- }:
- 
- buildPythonPackage rec {
-   pname = "ldaptor";
-   version = "21.2.0";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -21,18 +22,27 @@ buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = [
--    twisted passlib pyopenssl pyparsing service-identity zope_interface
--  ];
-+    passlib
-+    pyparsing
-+    six
-+    twisted
-+    zope_interface
-+  ] ++ twisted.extras-require.tls;
- 
--  disabled = !isPy3k;
-+  checkInputs = [
-+    twisted
-+  ];
- 
-   checkPhase = ''
--    ${python.interpreter} -m twisted.trial ldaptor
-+    trial -j$NIX_BUILD_CORES ldaptor
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "A Pure-Python Twisted library for LDAP";
-     homepage = "https://github.com/twisted/ldaptor";
--    license = lib.licenses.mit;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+    # tests hang or fail with "no space left on device"
-+    broken = true;
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172113
+base-commit: cf1385f8a3a9ebc387347d822de1a16366117ed5
