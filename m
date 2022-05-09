@@ -1,63 +1,46 @@
 From: "Anillc" <i@anillc.cn>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rtrlib: init at 0.8.0
-Date: Mon, 09 May 2022 02:54:44 +0000
-Message-ID: <172122.patch.e041b2350b1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] frr: support rpki
+Date: Mon, 09 May 2022 02:54:45 +0000
+Message-ID: <172122.patch.f7846451a1e1@nixpkgs.nixlore.dev>
 In-Reply-To: <172122@nixpkgs.nixlore.dev>
 References: <172122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172122/commits/e041b2350b1b0e2d1ea603aa70d8beb70a15a4a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172122/commits/f7846451a1e1c75038c5a18172874222fc2948ea
 X-GitHub-Login: Anillc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rtrlib/default.nix | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/libraries/rtrlib/default.nix
+ pkgs/servers/frr/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/rtrlib/default.nix b/pkgs/development/libraries/rtrlib/default.nix
-new file mode 100644
-index 000000000000..bb0aec308ae8
---- /dev/null
-+++ b/pkgs/development/libraries/rtrlib/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, fetchFromGitHub, stdenv, cmake, libssh, openssl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "rtrlib";
-+  version = "0.8.0";
-+
-+  src = fetchFromGitHub {
-+    repo = pname;
-+    owner = "rtrlib";
-+    rev = "v${version}";
-+    sha256 = "sha256-ISb4ojcDvXY/88GbFMrA5V5+SGE6CmE5D+pokDTwotQ=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ libssh openssl ];
-+
-+  meta = with lib; {
-+    description = "An open-source C implementation of the RPKI/Router Protocol client";
-+    homepage = "https://github.com/rtrlib/rtrlib";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ Anillc ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ed6a5e2c3e7..6b5b6e67c84a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20292,6 +20292,8 @@ with pkgs;
+diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+index 302c5a472bd0..5e5cd767002d 100644
+--- a/pkgs/servers/frr/default.nix
++++ b/pkgs/servers/frr/default.nix
+@@ -23,6 +23,7 @@
+ , pcre2
+ , python3
+ , readline
++, rtrlib
  
-   rinutils = callPackage ../development/libraries/rinutils { };
+ # tests
+ , nettools
+@@ -62,6 +63,7 @@ stdenv.mkDerivation rec {
+     pcre2
+     python3
+     readline
++    rtrlib
+   ] ++ lib.optionals stdenv.isLinux [
+     libcap
+   ];
+@@ -78,6 +80,7 @@ stdenv.mkDerivation rec {
+     "--localstatedir=/run/frr"
+     "--sbindir=$(out)/libexec/frr"
+     "--sysconfdir=/etc/frr"
++    "--enable-rpki"
+   ];
  
-+  rtrlib = callPackage ../development/libraries/rtrlib { };
-+
-   kissfft = callPackage ../development/libraries/kissfft { };
- 
-   lambdabot = callPackage ../development/tools/haskell/lambdabot {
+   postPatch = ''
