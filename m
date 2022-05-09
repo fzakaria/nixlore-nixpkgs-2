@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-efi: 3.0.11 -> 3.0.14
-Date: Mon, 09 May 2022 17:08:28 +0000
-Message-ID: <171722.c1121357312@nixpkgs.nixlore.dev>
-In-Reply-To: <171722@nixpkgs.nixlore.dev>
-References: <171722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] SDL2: fix cross-compilation
+Date: Mon, 09 May 2022 18:16:01 +0000
+Message-ID: <171705.c1121423674@nixpkgs.nixlore.dev>
+In-Reply-To: <171705@nixpkgs.nixlore.dev>
+References: <171705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171722#issuecomment-1121357312
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171705#issuecomment-1121423674
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased past `refind` update. Ready for review.
+Updated based on the suggestion by @ehmry. I think this makes sense. <s>Building now... Not expecting any issues with this alternative approach (and it looks cleaner too).</s>
+
+Build succeeded for both native and cross.
