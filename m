@@ -1,17 +1,17 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.watchdog: fix darwin-x86_64 build
-Date: Mon, 09 May 2022 16:06:54 +0000
-Message-ID: <171388.r966424441@nixpkgs.nixlore.dev>
-In-Reply-To: <171388@nixpkgs.nixlore.dev>
-References: <171388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport: 8.1.3 -> 9.1.2, add rdpclient
+Date: Mon, 09 May 2022 16:55:08 +0000
+Message-ID: <171165.c1121344312@nixpkgs.nixlore.dev>
+In-Reply-To: <171165@nixpkgs.nixlore.dev>
+References: <171165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171388#pullrequestreview-966424441
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171165#issuecomment-1121344312
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/860
