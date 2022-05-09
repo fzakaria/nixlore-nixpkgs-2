@@ -1,71 +1,57 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 91/99] fixup 7368d376d52 use upstream fix
-Date: Mon, 09 May 2022 08:38:05 +0000
-Message-ID: <172150.patch.133a1ac6e19f@nixpkgs.nixlore.dev>
+Subject: [PATCH 92/99] fixup 77a4e90b7e2 use upstream fix
+Date: Mon, 09 May 2022 08:38:06 +0000
+Message-ID: <172150.patch.b06c284494cb@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/133a1ac6e19fa7c445e53083d6b1ad8376dfee87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/b06c284494cb7e5b98cf5cc414186a4e2bbec306
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/maliit-framework/default.nix         | 28 +++++++------------
- 1 file changed, 10 insertions(+), 18 deletions(-)
+ pkgs/applications/radio/openwebrx/default.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/misc/maliit-framework/default.nix b/pkgs/applications/misc/maliit-framework/default.nix
-index 963589a0dc8c..ca942ca72d47 100644
---- a/pkgs/applications/misc/maliit-framework/default.nix
-+++ b/pkgs/applications/misc/maliit-framework/default.nix
-@@ -1,6 +1,7 @@
- { mkDerivation
- , lib
- , fetchFromGitHub
-+, fetchpatch
+diff --git a/pkgs/applications/radio/openwebrx/default.nix b/pkgs/applications/radio/openwebrx/default.nix
+index 1276a52d059f..e8a850857381 100644
+--- a/pkgs/applications/radio/openwebrx/default.nix
++++ b/pkgs/applications/radio/openwebrx/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, buildPythonPackage, buildPythonApplication, fetchFromGitHub
+-, pkg-config, cmake, setuptools
++, fetchpatch, pkg-config, cmake, setuptools
+ , rtl-sdr, soapysdr-with-plugins, csdr, direwolf
+ }:
  
- , at-spi2-atk
- , at-spi2-core
-@@ -32,6 +33,15 @@ mkDerivation rec {
-     sha256 = "138jyvw130kmrldksbk4l38gvvahh3x51zi4vyplad0z5nxmbazb";
-   };
+@@ -42,18 +42,20 @@ let
+       pkg-config
+     ];
  
-+  # in master post 2.2.1, see https://github.com/maliit/framework/issues/106
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-pkg-config.patch";
-+      url = "https://github.com/maliit/framework/commit/1e20a4a5113f1c092295f5a5f04ab6e584f6fcff.patch";
-+      sha256 = "0h7jfqnqvjka626wx2z2g150rch4air7q3zbq59gcb12g7x6gfyn";
-+    })
-+  ];
++    # in master post 0.5.0, see https://github.com/jketterl/owrx_connector/issues/15
++    patches = [
++      (fetchpatch {
++        name = "fix-pkg-config.patch";
++        url = "https://github.com/jketterl/owrx_connector/commit/d42ca00f3dc6870a460b9b91e6fab3c5ed171928.patch";
++        sha256 = "0rcss9djdn7agankn82vwnlacf16d2iqgwlr8iq3rgirzxsvp04p";
++      })
++    ];
 +
-   buildInputs = [
-     at-spi2-atk
-     at-spi2-core
-@@ -55,24 +65,6 @@ mkDerivation rec {
-     wayland-protocols
-   ];
+     buildInputs = [
+       rtl-sdr
+       soapysdr-with-plugins
+     ];
  
--  # https://github.com/maliit/framework/issues/106
--  postPatch = ''
--    substituteInPlace common/maliit-framework.pc.in \
--      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
--      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
--    substituteInPlace maliit-glib/maliit-glib.pc.in \
--      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
--      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
--    substituteInPlace src/maliit-plugins.pc.in \
--      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
--      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@ \
--      --replace '$'{prefix}/@CMAKE_INSTALL_DATADIR@ @CMAKE_INSTALL_FULL_DATADIR@
--    substituteInPlace src/maliit-server.pc.in \
--      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
--      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@ \
--      --replace '$'{prefix}/@CMAKE_INSTALL_DATADIR@ @CMAKE_INSTALL_FULL_DATADIR@
--  '';
+-    # https://github.com/jketterl/owrx_connector/issues/15
+-    postPatch = ''
+-      substituteInPlace src/lib/owrx-connector.pc.in \
+-        --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+-        --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+-    '';
 -
-   preConfigure = ''
-     cmakeFlags+="-DQT5_PLUGINS_INSTALL_DIR=$out/$qtPluginPrefix"
-   '';
+     meta = with lib; {
+       homepage = "https://github.com/jketterl/owrx_connector";
+       description = "A set of connectors that are used by OpenWebRX to interface with SDR hardware";
