@@ -1,53 +1,21 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sentry-sdk: fix build, python3Packages.weasyprint: exclude tests
-Date: Mon, 09 May 2022 12:05:39 +0000
-Message-ID: <172180.patch.03cecc226724@nixpkgs.nixlore.dev>
-In-Reply-To: <172180@nixpkgs.nixlore.dev>
-References: <172180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] Fix broken CMake-generated pkg-config files
+Date: Mon, 09 May 2022 12:05:56 +0000
+Message-ID: <172150.c1121012924@nixpkgs.nixlore.dev>
+In-Reply-To: <172150@nixpkgs.nixlore.dev>
+References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172180/commits/03cecc226724dda5672ef8591499f21c9c87df04
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#issuecomment-1121012924
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/development/python-modules/sentry-sdk/default.nix | 2 ++
- pkgs/development/python-modules/weasyprint/default.nix | 2 ++
- 2 files changed, 4 insertions(+)
+@nh2 Right, the smiley! ^^ I knew I saw that list at one point, but could not guess which line of the report to poke at and started doubting myself.
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index e764cd912a07..b368db45bf70 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -37,6 +37,7 @@
- , trytond
- , urllib3
- , werkzeug
-+, multidict
- }:
- 
- buildPythonPackage rec {
-@@ -88,6 +89,7 @@ buildPythonPackage rec {
-     tornado
-     trytond
-     werkzeug
-+    multidict
-   ];
- 
-   doCheck = !stdenv.isDarwin;
-diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-index a1a7470b8b5d..e35ef36011fa 100644
---- a/pkgs/development/python-modules/weasyprint/default.nix
-+++ b/pkgs/development/python-modules/weasyprint/default.nix
-@@ -80,6 +80,8 @@ buildPythonPackage rec {
-     # sensitive to sandbox environments
-     "test_tab_size"
-     "test_tabulation_character"
-+    "test_linear_gradients_5"
-+    "test_linear_gradients_12"
-   ];
- 
-   FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
+@SuperSandro2000 So, I was right that this is a GUI cascade but wrong about the source.
+
+The majority of the rebuilds are because of both gtk4 and phonon-backend-gstreamer depending on gst-plugins-bad (which this touches in an incidental drive-by manner) which in turn depends on wildmidi (which this touches in an essential manner). Some of the Qt stuff is triggered by libkdegames depending on openal-soft (which this also touches, indepenently). Other parts of the Qt stuff seem to be spurious as they’re marked broken.
+
+Overall, I think punting the wildmidi and the gst-plugins-bad changes to staging should redirect most of the avalanche—or we can just give up and decide this is going to be a large rebuild. Again, I’m clueless here, so please tell me if you want me to cherry-pick some things to a separate branch or something like that.
