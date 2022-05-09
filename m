@@ -1,51 +1,48 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_dsf2flac:_unstable-2018-01-02_=E2=86=92_unstable-20?= =?utf-8?q?21-07-31?=
-Date: Mon, 09 May 2022 15:42:59 +0000
-Message-ID: <172206.patch.468370d489d0@nixpkgs.nixlore.dev>
-In-Reply-To: <172206@nixpkgs.nixlore.dev>
-References: <172206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emscriptenStdenv: create writable cache directory
+Date: Mon, 09 May 2022 15:46:39 +0000
+Message-ID: <172207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172206/commits/468370d489d0565a68dcfbe490910bba79232a7e
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172207
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set artemist as maintainer as current one isn't active
-Set platform to only x86-64_linux as others do not work
----
- pkgs/applications/audio/dsf2flac/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/dsf2flac/default.nix b/pkgs/applications/audio/dsf2flac/default.nix
-index db07acf7c36c..d47bff7fe884 100644
---- a/pkgs/applications/audio/dsf2flac/default.nix
-+++ b/pkgs/applications/audio/dsf2flac/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dsf2flac";
--  version = "unstable-2018-01-02";
-+  version = "unstable-2021-07-31";
- 
-   src = fetchFromGitHub {
-     owner = "hank";
-     repo = pname;
--    rev = "b0cf5aa6ddc60df9bbfeed25548e443c99f5cb16";
--    sha256 = "15j5f82v7lgs0fkgyyynl82cb1rsxyr9vw3bpzra63nacbi9g8lc";
-+    rev = "6b109cd276ec7c7901f96455c77cf2d2ebfbb181";
-+    sha256 = "sha256-VlXfywgYhI2QuGQvpD33BspTTgT0jOKUV3gENq4HiBU=";
-   };
- 
-   buildInputs = [ boost flac id3lib taglib zlib ];
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     description = "A DSD to FLAC transcoding tool";
-     homepage = "https://github.com/hank/dsf2flac";
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ dmrauh ];
--    platforms = with platforms; linux;
-+    maintainers = with maintainers; [ artemist ];
-+    platforms = [ "x86_64-linux" ];
-   };
- }
+In the `configurePhase` of `emscriptenStdenv`, create a subdirectory that can be used for the internal emscripten cache. Fixes #139943 and #170621.
+
+Issue broke zlib with the update to 3.0 in #149083.
+
+Additionally this modified the derivation for `zlib` to just use the `emscriptenStdenv` configure phase, and then adds the same changes to the other derivations that make larger modifications.
+
+@arximboldi @busti
+@qknight @matthewbauer
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172207
+base-commit: 3e789af26cb39c8e25678616c184579532562058
