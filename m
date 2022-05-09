@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdrkit: support cross compile
-Date: Mon, 09 May 2022 20:04:55 +0000
-Message-ID: <171470.merged.1652126695@nixpkgs.nixlore.dev>
-In-Reply-To: <171470@nixpkgs.nixlore.dev>
-References: <171470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport: 8.1.3 -> 9.1.2, add rdpclient
+Date: Mon, 09 May 2022 20:11:55 +0000
+Message-ID: <171165.rc868406942@nixpkgs.nixlore.dev>
+In-Reply-To: <171165.rc862763655@nixpkgs.nixlore.dev>
+References: <171165@nixpkgs.nixlore.dev> <171165.rc862763655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171470
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171165#discussion_r868406942
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 775806ed3a12baeea1eafd60aa52afd832ac74bd.
+> diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
+> @@ -61,22 +86,29 @@ buildGoModule rec {
+> [...]
+> +      cp -r ${webassets}/* webassets/
+> +      make lib/web/build/webassets
+> +
+> +      cp -r ${rustDeps}/. .
+> +    '';
+>  
+> -  doCheck = !stdenv.isDarwin;
+> +  doCheck = false;
+
+Then please add a short comment.
