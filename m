@@ -1,27 +1,55 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] arrow-cpp: 7.0.0 -> 8.0.0
-Date: Mon, 09 May 2022 14:52:20 +0000
-Message-ID: <171874.rc868103880@nixpkgs.nixlore.dev>
-In-Reply-To: <171874.rc867524469@nixpkgs.nixlore.dev>
-References: <171874@nixpkgs.nixlore.dev> <171874.rc867524469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jemalloc: 5.2.1 -> 5.3.0
+Date: Mon, 09 May 2022 14:55:28 +0000
+Message-ID: <171859.c1121211154@nixpkgs.nixlore.dev>
+In-Reply-To: <171859@nixpkgs.nixlore.dev>
+References: <171859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171874#discussion_r868103880
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171859#issuecomment-1121211154
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydeck/default.nix b/pkgs/development/python-modules/pydeck/default.nix
-> @@ -1,11 +1,28 @@
-> [...]
-> +  format = "setuptools";
->  
->    disabled = pythonOlder "3.7";
->  
-> +  preBuild = ''
-> +    # unused
-> +    rm pyproject.toml
-> +  '';
+Result of `nixpkgs-review pr 171859` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It's because the pypi version's pyproject.toml violates the `[project]` key's schema. I'll add in the patch that fixes it.
+  37 packages marked as broken and skipped:
+
+- acme-sh
+- bind
+- bitcoin-abc
+- bitcoind-abc
+- dgraph
+- dig
+- host
+- inxi
+- jemalloc
+- libtensorflow
+- nmapsi4
+- proxysql
+- python310Packages.augmax
+- python310Packages.baselines
+- python310Packages.dm-haiku
+- python310Packages.edward
+- python310Packages.einops
+- python310Packages.optuna
+- python310Packages.tensorflow
+- python310Packages.tensorflow-probability
+- python310Packages.tensorflowWithoutCuda
+- python310Packages.tflearn
+- python39Packages.augmax
+- python39Packages.baselines
+- python39Packages.dm-haiku
+- python39Packages.edward
+- python39Packages.einops
+- python39Packages.optuna
+- python39Packages.scikit-tda
+- python39Packages.tensorflow
+- python39Packages.tensorflow-probability
+- python39Packages.tensorflowWithoutCuda
+- python39Packages.tflearn
+- python39Packages.umap-learn
+- tengine
+- testssl
+- twa
