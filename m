@@ -1,50 +1,47 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] libwebp: remove useless nulls
-Date: Mon, 09 May 2022 21:37:38 +0000
-Message-ID: <172250.patch.ecc2b14fbc72@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] lame: remove useless nulls
+Date: Mon, 09 May 2022 21:37:39 +0000
+Message-ID: <172250.patch.abbb726a8a47@nixpkgs.nixlore.dev>
 In-Reply-To: <172250@nixpkgs.nixlore.dev>
 References: <172250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172250/commits/ecc2b14fbc72354b8af3fdfa8359907a2742e49e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172250/commits/abbb726a8a4745d7965a9c65325a71c53f427009
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libwebp/default.nix | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/lame/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
-index 4333b4fbda49..da75d3a91504 100644
---- a/pkgs/development/libraries/libwebp/default.nix
-+++ b/pkgs/development/libraries/libwebp/default.nix
-@@ -1,10 +1,10 @@
- { lib, stdenv, fetchFromGitHub, autoreconfHook, libtool
- , threadingSupport ? true # multi-threading
--, openglSupport ? false, freeglut ? null, libGL ? null, libGLU ? null # OpenGL (required for vwebp)
--, pngSupport ? true, libpng ? null # PNG image format
--, jpegSupport ? true, libjpeg ? null # JPEG image format
--, tiffSupport ? true, libtiff ? null # TIFF image format
--, gifSupport ? true, giflib ? null # GIF image format
-+, openglSupport ? false, freeglut, libGL, libGLU # OpenGL (required for vwebp)
-+, pngSupport ? true, libpng # PNG image format
-+, jpegSupport ? true, libjpeg # JPEG image format
-+, tiffSupport ? true, libtiff # TIFF image format
-+, gifSupport ? true, giflib # GIF image format
- #, wicSupport ? true # Windows Imaging Component
- , alignedSupport ? false # Force aligned memory operations
- , swap16bitcspSupport ? false # Byte swap for 16bit color spaces
-@@ -14,12 +14,6 @@
- , libwebpdecoderSupport ? true # Build libwebpdecoder
+diff --git a/pkgs/development/libraries/lame/default.nix b/pkgs/development/libraries/lame/default.nix
+index 8ed0962bece8..ec79f8cf6008 100644
+--- a/pkgs/development/libraries/lame/default.nix
++++ b/pkgs/development/libraries/lame/default.nix
+@@ -1,21 +1,16 @@
+ { lib, stdenv, fetchurl
+-, nasmSupport ? true, nasm ? null # Assembly optimizations
++, nasmSupport ? true, nasm # Assembly optimizations
+ , cpmlSupport ? true # Compaq's fast math library
+-#, efenceSupport ? false, libefence ? null # Use ElectricFence for malloc debugging
+-, sndfileFileIOSupport ? false, libsndfile ? null # Use libsndfile, instead of lame's internal routines
++#, efenceSupport ? false, libefence # Use ElectricFence for malloc debugging
++, sndfileFileIOSupport ? false, libsndfile # Use libsndfile, instead of lame's internal routines
+ , analyzerHooksSupport ? true # Use analyzer hooks
+ , decoderSupport ? true # mpg123 decoder
+ , frontendSupport ? true # Build the lame executable
+-#, mp3xSupport ? false, gtk1 ? null # Build GTK frame analyzer
++#, mp3xSupport ? false, gtk1 # Build GTK frame analyzer
+ , mp3rtpSupport ? false # Build mp3rtp
+ , debugSupport ? false # Debugging (disables optimizations)
  }:
  
--assert openglSupport -> freeglut != null && libGL != null && libGLU != null;
--assert pngSupport -> (libpng != null);
--assert jpegSupport -> (libjpeg != null);
--assert tiffSupport -> (libtiff != null);
--assert gifSupport -> (giflib != null);
+-assert nasmSupport -> (nasm != null);
+-#assert efenceSupport -> (libefence != null);
+-assert sndfileFileIOSupport -> (libsndfile != null);
+-#assert mp3xSupport -> (analyzerHooksSupport && (gtk1 != null));
 -
  let
    mkFlag = optSet: flag: if optSet then "--enable-${flag}" else "--disable-${flag}";
