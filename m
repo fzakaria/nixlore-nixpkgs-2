@@ -1,36 +1,17 @@
-From: "Aaron Bieber" <aaron@bolddaemon.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] os-specific/linux/vmm_clock: mark kernels older than 4.19 as broken
-Date: Mon, 09 May 2022 12:41:54 +0000
-Message-ID: <172183.patch.c54682539bf6@nixpkgs.nixlore.dev>
-In-Reply-To: <172183@nixpkgs.nixlore.dev>
-References: <172183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission-gtk: fixup build on darwin
+Date: Mon, 09 May 2022 12:43:54 +0000
+Message-ID: <172138.c1121051476@nixpkgs.nixlore.dev>
+In-Reply-To: <172138@nixpkgs.nixlore.dev>
+References: <172138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172183/commits/c54682539bf67ffe4c2bc299d2fb451a335ed70c
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172138#issuecomment-1121051476
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream mentions[1] the oldest tested kernel is 4.19, so mark anything
-older as broken.
+I retried torrent functionality now on x86_64-linux, and that seems good.  I wonder if this brokenness is even related to any recent change (like now when it stopped building on darwin).
 
-ZHF: #172160
-
-[1] https://github.com/voutilad/vmm_clock#tested-platforms-and-configs
----
- pkgs/os-specific/linux/vmm_clock/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/os-specific/linux/vmm_clock/default.nix b/pkgs/os-specific/linux/vmm_clock/default.nix
-index a9cc266f6c53..b630ed4749fa 100644
---- a/pkgs/os-specific/linux/vmm_clock/default.nix
-+++ b/pkgs/os-specific/linux/vmm_clock/default.nix
-@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
-+    broken = kernel.kernelOlder "4.19";
-     description =
-       "Experimental implementation of a kvmclock-derived clocksource for Linux guests under OpenBSD's hypervisor";
-     homepage = "https://github.com/voutilad/vmm_clock";
+EDIT: well yes, it logs some "CRITICAL" lines from glib/gtk, but it all seems to still work.
