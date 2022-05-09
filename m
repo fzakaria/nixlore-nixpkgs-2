@@ -1,41 +1,36 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] nixos/activation/bootspec: add some comments to explain the delicate manipulations
-Date: Mon, 09 May 2022 19:16:37 +0000
-Message-ID: <172237.patch.680369e504e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] nixos/boot/external: DocBook -> Markdown
+Date: Mon, 09 May 2022 19:16:38 +0000
+Message-ID: <172237.patch.ad6ea546b4da@nixpkgs.nixlore.dev>
 In-Reply-To: <172237@nixpkgs.nixlore.dev>
 References: <172237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237/commits/680369e504e9c241fdbd1d7621a7c3011649edcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237/commits/ad6ea546b4da50faff7961c2eb260a68aa1c65f6
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/activation/bootspec.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/modules/system/boot/loader/external/external.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
-index 170c07e7daf7..2d4f7158dd46 100644
---- a/nixos/modules/system/activation/bootspec.nix
-+++ b/nixos/modules/system/activation/bootspec.nix
-@@ -38,6 +38,9 @@ let
-         ''
-           mkdir -p $out/bootspec
+diff --git a/nixos/modules/system/boot/loader/external/external.nix b/nixos/modules/system/boot/loader/external/external.nix
+index 300870430866..5cf478e6c83c 100644
+--- a/nixos/modules/system/boot/loader/external/external.nix
++++ b/nixos/modules/system/boot/loader/external/external.nix
+@@ -14,11 +14,11 @@ in
+   };
  
-+          # Inject toplevel and init in the bootspec.
-+          # This can be done only here because we *cannot* depend on $out, except
-+          # by living in $out itself.
-           ${pkgs.jq}/bin/jq '
-             .v1.toplevel = $toplevel |
-             .v1.init = $init
-@@ -47,7 +50,7 @@ let
-             --arg init "$out/init" \
-             < ${json} \
-             | ${pkgs.jq}/bin/jq \
--              --sort-keys \
-+              --sort-keys \ # Slurp all specialisations and inject them as values in .specialisations.{name} = {specialisation bootspec}.
-               '.v1.specialisation = ($ARGS.named | map_values(. | first | .v1))' \
-               ${lib.concatStringsSep " " specialisationLoader} \
-             > $out/bootspec/${filename}
+   options.boot.loader.external = {
+-    enable = mkEnableOption "use an external tool to install your bootloader";
++    enable = mkEnableOption (lib.mdDoc "use an external tool to install your bootloader");
+ 
+     installHook = mkOption {
+       type = with types; path;
+-      description = ''
++      description = lib.mdDoc ''
+         The full path to a program of your choosing which performs the bootloader installation process.
+ 
+         The program will be called with an argument pointing to the output of the system's toplevel.
