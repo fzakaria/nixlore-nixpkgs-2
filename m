@@ -1,27 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossplane: init at 0.5.7
-Date: Mon, 09 May 2022 12:29:36 +0000
-Message-ID: <172105.rc867957801@nixpkgs.nixlore.dev>
-In-Reply-To: <172105.rc867670554@nixpkgs.nixlore.dev>
-References: <172105@nixpkgs.nixlore.dev> <172105.rc867670554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ldaptor: adopt, use twisted.extras-require.tls, mark broken
+Date: Mon, 09 May 2022 12:59:59 +0000
+Message-ID: <172112.c1121068999@nixpkgs.nixlore.dev>
+In-Reply-To: <172112@nixpkgs.nixlore.dev>
+References: <172112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172105#discussion_r867957801
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172112#issuecomment-1121068999
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crossplane/default.nix b/pkgs/development/python-modules/crossplane/default.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +  version = "0.5.7";
-> +  src = fetchFromGitHub {
-> +    owner = "nginxinc";
-> +    repo = "crossplane";
-> +    rev = "v${version}";
-> +    sha256 = "0lv3frfvnvz5wjxwh3mwy8nbypv4i62v4bvy5fv7vd6kmbxy1q9l";
-> +  };
-> +
-
-Thanks, that works.
+The breakage was already before my changes.
