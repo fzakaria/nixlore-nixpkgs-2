@@ -1,87 +1,68 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] nixos/activation/bootspec: refactor the generator script
-Date: Mon, 09 May 2022 19:16:42 +0000
-Message-ID: <172237.patch.dce9add02b24@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] nixos/boot/external: drop duplicated external bootloader documentation
+Date: Mon, 09 May 2022 19:16:43 +0000
+Message-ID: <172237.patch.fc88e4cf7d4e@nixpkgs.nixlore.dev>
 In-Reply-To: <172237@nixpkgs.nixlore.dev>
 References: <172237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237/commits/dce9add02b24d8ee02a2afb79ce972a9ebc0aaa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237/commits/fc88e4cf7d4e86657042d0da7bf91446d19c8d43
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We separate the different steps (injecting the toplevel and injecting
-the specialisations) so that it's easy to document what each snippet is
-actually doing.
+The documentation is generated thanks to `meta.doc`, and was out of
+date anyways.
 ---
- nixos/modules/system/activation/bootspec.nix | 51 ++++++++++++--------
- 1 file changed, 32 insertions(+), 19 deletions(-)
+ .../bootloader-external.section.xml           | 41 -------------------
+ 1 file changed, 41 deletions(-)
+ delete mode 100644 nixos/doc/manual/from_md/configuration/bootloader-external.section.xml
 
-diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
-index 59b9f4733965..99cc6f537497 100644
---- a/nixos/modules/system/activation/bootspec.nix
-+++ b/nixos/modules/system/activation/bootspec.nix
-@@ -31,29 +31,42 @@ let
- 
-       generator =
-         let
--          specialisationLoader = (lib.mapAttrsToList
--            (childName: childToplevel: lib.escapeShellArgs [ "--slurpfile" childName "${childToplevel}/bootspec/${filename}" ])
--            children);
-+          # NOTE: Be careful to not introduce excess newlines at the end of the
-+          # injectors, as that may affect the pipes and redirects.
-+
-+          # Inject toplevel and init into the bootspec.
-+          # This can only be done here because we *cannot* depend on $out
-+          # referring to the toplevel, except by living in the toplevel itself.
-+          toplevelInjector = lib.escapeShellArgs [
-+            "${pkgs.jq}/bin/jq"
-+            ''
-+              .v1.toplevel = $toplevel |
-+              .v1.init = $init
-+            ''
-+            "--sort-keys"
-+            "--arg" "toplevel" "$out"
-+            "--arg" "init" "$out/init"
-+          ] + " < ${json}";
-+
-+          # We slurp all specialisations and inject them as values, such that
-+          # `.specialisations.${name}` embeds the specialisation's bootspec
-+          # document.
-+          specialisationInjector =
-+            let
-+              specialisationLoader = (lib.mapAttrsToList
-+                (childName: childToplevel: lib.escapeShellArgs [ "--slurpfile" childName "${childToplevel}/bootspec/${filename}" ])
-+                children);
-+            in
-+            lib.escapeShellArgs [
-+              "${pkgs.jq}/bin/jq"
-+              "--sort-keys"
-+              ".v1.specialisation = ($ARGS.named | map_values(. | first | .v1))"
-+            ] + " ${lib.concatStringsSep " " specialisationLoader}";
-         in
-         ''
-           mkdir -p $out/bootspec
- 
--          # Inject toplevel and init in the bootspec.
--          # This can be done only here because we *cannot* depend on $out, except
--          # by living in $out itself.
--          ${pkgs.jq}/bin/jq '
--            .v1.toplevel = $toplevel |
--            .v1.init = $init
--            ' \
--            --sort-keys \
--            --arg toplevel "$out" \
--            --arg init "$out/init" \
--            < ${json} \
--            | ${pkgs.jq}/bin/jq \
--              --sort-keys \
--              '.v1.specialisation = ($ARGS.named | map_values(. | first | .v1))' \
--              ${lib.concatStringsSep " " specialisationLoader} \
--            > $out/bootspec/${filename}
-+          ${toplevelInjector} | ${specialisationInjector} > $out/bootspec/${filename}
-         '';
- 
-       validator = pkgs.writeCueValidator ./bootspec.cue {
+diff --git a/nixos/doc/manual/from_md/configuration/bootloader-external.section.xml b/nixos/doc/manual/from_md/configuration/bootloader-external.section.xml
+deleted file mode 100644
+index 9b7ed6ccdac3..000000000000
+--- a/nixos/doc/manual/from_md/configuration/bootloader-external.section.xml
++++ /dev/null
+@@ -1,41 +0,0 @@
+-<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-bootloader-external">
+-  <title>External Bootloader Backends</title>
+-  <para>
+-    NixOS has support for several bootloader backends by default:
+-    systemd-boot, grub, uboot, etc. The built-in bootloader backend
+-    support is generic and supports most use cases. Some users may
+-    prefer to create advanced workflows around managing the bootloader
+-    and bootable entries.
+-  </para>
+-  <para>
+-    You can replace the built-in bootloader support with your own
+-    tooling using the <quote>external</quote> bootloader option.
+-  </para>
+-  <para>
+-    Imagine you have created a new packaged called FooBoot. FooBoot
+-    provides a program at
+-    <literal>${pkgs.fooboot}/bin/fooboot-install</literal> which takes
+-    the system closure’s path as its only argument and configures the
+-    system’s bootloader.
+-  </para>
+-  <para>
+-    You can enable FooBoot like this:
+-  </para>
+-  <programlisting language="bash">
+-{ pkgs, ... }: {
+-  boot.loader.external = {
+-    enable = true;
+-    installHook = &quot;${pkgs.fooboot}/bin/fooboot-install&quot;;
+-  };
+-}
+-</programlisting>
+-  <section>
+-    <title>Developing Custom Bootloader Backends</title>
+-    <para>
+-      Bootloaders should use
+-      <link xlink:href="https://github.com/NixOS/rfcs/pull/125">RFC-0125</link>’s
+-      Bootspec format and synthesis tools to identify the key properties
+-      for bootable system generations.
+-    </para>
+-  </section>
+-</section>
