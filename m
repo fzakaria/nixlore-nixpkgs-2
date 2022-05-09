@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csound: darwin support
-Date: Mon, 09 May 2022 13:38:32 +0000
-Message-ID: <171993.r966144736@nixpkgs.nixlore.dev>
-In-Reply-To: <171993@nixpkgs.nixlore.dev>
-References: <171993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail: Fix opengl support for various apps
+Date: Mon, 09 May 2022 13:44:17 +0000
+Message-ID: <171933.c1121121957@nixpkgs.nixlore.dev>
+In-Reply-To: <171933@nixpkgs.nixlore.dev>
+References: <171933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171993#pullrequestreview-966144736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171933#issuecomment-1121121957
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@onny please rebase
