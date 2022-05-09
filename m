@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission-gtk: fixup build on darwin
-Date: Mon, 09 May 2022 09:32:43 +0000
-Message-ID: <172138.c1120871659@nixpkgs.nixlore.dev>
-In-Reply-To: <172138@nixpkgs.nixlore.dev>
-References: <172138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Mathematica: refactored
+Date: Mon, 09 May 2022 09:33:09 +0000
+Message-ID: <172136.rc867820443@nixpkgs.nixlore.dev>
+In-Reply-To: <172136.patch.df3b41bb2ee7@nixpkgs.nixlore.dev>
+References: <172136@nixpkgs.nixlore.dev> <172136.patch.df3b41bb2ee7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172138#issuecomment-1120871659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#discussion_r867820443
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle @siraben can you help out?
+> diff --git a/pkgs/applications/science/math/mathematica/10.nix b/pkgs/applications/science/math/mathematica/10.nix
+> @@ -14,6 +15,7 @@
+>  , xorg
+>  , libxml2
+>  , libuuid
+> +, ...
+
+```suggestion
+```
