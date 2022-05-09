@@ -1,15 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] os-specific/linux/vmm_clock: mark kernels older than 4.19 as broken
-Date: Mon, 09 May 2022 13:22:43 +0000
-Message-ID: <172183.merged.1652102563@nixpkgs.nixlore.dev>
-In-Reply-To: <172183@nixpkgs.nixlore.dev>
-References: <172183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vial: 0.5 -> 0.5.2
+Date: Mon, 09 May 2022 13:23:35 +0000
+Message-ID: <172188.r966124275@nixpkgs.nixlore.dev>
+In-Reply-To: <172188@nixpkgs.nixlore.dev>
+References: <172188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172183
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172188#pullrequestreview-966124275
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03d73ba0c5594acffb49466095a590c3d0fa1664.
+Approved.
+
+LGTM
+
+Reviewed-by: SeTSeR <SeTSeR@users.noreply.github.com>
