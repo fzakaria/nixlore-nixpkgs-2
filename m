@@ -1,26 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.scmrepo: 0.0.20 -> 0.0.22
-Date: Mon, 09 May 2022 18:29:44 +0000
-Message-ID: <172222.r966665816@nixpkgs.nixlore.dev>
-In-Reply-To: <172222@nixpkgs.nixlore.dev>
-References: <172222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Mathematica: refactored
+Date: Mon, 09 May 2022 18:30:04 +0000
+Message-ID: <172136.rc868304213@nixpkgs.nixlore.dev>
+In-Reply-To: <172136.patch.c5c42ef1f56a@nixpkgs.nixlore.dev>
+References: <172136@nixpkgs.nixlore.dev> <172136.patch.c5c42ef1f56a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172222#pullrequestreview-966665816
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#discussion_r868304213
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/math/mathematica/versions.nix b/pkgs/applications/science/math/mathematica/versions.nix
+> @@ -0,0 +1,103 @@
+> +{ lib, requireFile }:
+> +
+> +let versions = [
+> +  {
+> +    version = "13.0.1";
+> +    lang = "en";
+> +    language = "English";
+> +    sha256 = "3672a920c1b4af1afd480733f6d67665baf8258757dfe59a6ed6d7440cf26dba";
 
-LGTM
-
-Result of nixpkgs-review pr 172222 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- dvc
-- dvc-with-remotes
-- python310Packages.scmrepo
-- python39Packages.scmrepo
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+nit: SRI hashes are preferred over sha256
