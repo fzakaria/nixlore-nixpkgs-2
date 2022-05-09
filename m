@@ -1,34 +1,36 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/99] fixup 2fbfcad79a1 use upstream fix
-Date: Mon, 09 May 2022 08:37:18 +0000
-Message-ID: <172150.patch.33c09323d208@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/99] libtsm: fix paths in pkg-config file
+Date: Mon, 09 May 2022 08:37:19 +0000
+Message-ID: <172150.patch.2f5f9a99ae27@nixpkgs.nixlore.dev>
 In-Reply-To: <172150@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/33c09323d2081df72fc60eedd957daef2d06b572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150/commits/2f5f9a99ae27b1e96591fe367964e3b0bf656950
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openal-soft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libtsm/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
-index 07d2a4a486d4..5ac492e8ce50 100644
---- a/pkgs/development/libraries/openal-soft/default.nix
-+++ b/pkgs/development/libraries/openal-soft/default.nix
-@@ -21,9 +21,9 @@ stdenv.mkDerivation rec {
-     # this will make it find its own data files (e.g. HRTF profiles)
-     # without any other configuration
-     ./search-out.patch
--    # https://github.com/kcat/openal-soft/pull/696
-+    # merged after 1.22.0 in https://github.com/kcat/openal-soft/pull/696
-     (fetchpatch {
--      url = "https://github.com/kcat/openal-soft/commit/61a32d2d447a48993bf7c8feeb4fe4b3e0ed8036.patch";
-+      url = "https://github.com/kcat/openal-soft/commit/0bf2abae9b2121c3bc5a56dab30eca308136bc29.patch";
-       sha256 = "1fhjjy7nrhrj3a0wlmsqpf8h3ss6s487vz5jrhamyv04nbcahn20";
-     })
-   ];
+diff --git a/pkgs/development/libraries/libtsm/default.nix b/pkgs/development/libraries/libtsm/default.nix
+index 25214242b531..7c0868509f09 100644
+--- a/pkgs/development/libraries/libtsm/default.nix
++++ b/pkgs/development/libraries/libtsm/default.nix
+@@ -15,6 +15,13 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
++  # https://github.com/Aetf/libtsm/issues/20
++  postPatch = ''
++    substituteInPlace etc/libtsm.pc.in \
++      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
++      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
++  '';
++
+   meta = with lib; {
+     description = "Terminal-emulator State Machine";
+     homepage = "http://www.freedesktop.org/wiki/Software/kmscon/libtsm/";
