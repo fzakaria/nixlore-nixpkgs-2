@@ -1,17 +1,19 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootQemuRiscv64Smode: Fix build with binutils 2.38
-Date: Mon, 09 May 2022 01:47:34 +0000
-Message-ID: <172049.c1120548194@nixpkgs.nixlore.dev>
-In-Reply-To: <172049@nixpkgs.nixlore.dev>
-References: <172049@nixpkgs.nixlore.dev>
+Subject: Re: Kitty leaks packages into system environment
+Date: Mon, 09 May 2022 02:22:00 +0000
+Message-ID: <171972.c1120567118@nixpkgs.nixlore.dev>
+In-Reply-To: <171972@nixpkgs.nixlore.dev>
+References: <171972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172049#issuecomment-1120548194
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171972#issuecomment-1120567118
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's strange. This should not be required as we have bumped gcc to 11 for riscv. Would you please try building again without the patch.
+It's unfortunate that building a form of transient path isn't really possible with a var like `TRANSIENT_PATH`, otherwise that would be highly convenient.
 
-I just tried building `pkgsCross.riscv64.ubootQemuRiscv64Smode` on master and encountered the same error. GCC 11 is required to understand the extensions, but you still need the patch to enable them in march.
+Though, I've had a thought: When using a wrapper, would it be possible to format the additions to `PATH` in such a way that it is easily removed through something in a shell's init script (or if you want to clean it before running a process, using some sort of helper script), like with an ignored keyword that is included in that part of the `PATH`.
+
+I'm not sure how practical it would be, if at all, but something like `/nix/store/XXX-thing/bin -> /nix/store/wrapped-XXX-thing/bin`, and since the `wrapped-` prefix is special, it would be filtered out. Then a script could remove the wrapped paths.
