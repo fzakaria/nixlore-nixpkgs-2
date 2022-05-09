@@ -1,35 +1,39 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotify-desktop: mark as broken for darwin
-Date: Mon, 09 May 2022 14:27:12 +0000
-Message-ID: <172199.patch.8d7b4a82d899@nixpkgs.nixlore.dev>
-In-Reply-To: <172199@nixpkgs.nixlore.dev>
-References: <172199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: remove ``? null``
+Date: Mon, 09 May 2022 14:27:40 +0000
+Message-ID: <172200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172199/commits/8d7b4a82d8991eb62958b740d29f426a460a1bc1
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172200
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/gotify-desktop/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/gotify-desktop/default.nix b/pkgs/tools/misc/gotify-desktop/default.nix
-index e34afda94241..dd0af48ec64f 100644
---- a/pkgs/tools/misc/gotify-desktop/default.nix
-+++ b/pkgs/tools/misc/gotify-desktop/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, rustPlatform, openssl, pkg-config}:
-+{ lib, fetchFromGitHub, rustPlatform, openssl, pkg-config, stdenv}:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gotify-desktop";
-@@ -22,5 +22,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/desbma/gotify-desktop";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ bryanasdev000 genofire ];
-+    broken = stdenv.isDarwin;
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172200
+base-commit: 94cc879da0ffad9d56a25096357ebe5fe4234799
