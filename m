@@ -1,21 +1,27 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulseaudio: add libintl dependency on darwin
-Date: Mon, 09 May 2022 22:38:00 +0000
-Message-ID: <172230.c1121650370@nixpkgs.nixlore.dev>
-In-Reply-To: <172230@nixpkgs.nixlore.dev>
-References: <172230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Mathematica: refactored
+Date: Mon, 09 May 2022 22:48:06 +0000
+Message-ID: <172136.rc868553319@nixpkgs.nixlore.dev>
+In-Reply-To: <172136.rc867824456@nixpkgs.nixlore.dev>
+References: <172136@nixpkgs.nixlore.dev> <172136.rc867824456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172230#issuecomment-1121650370
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172136#discussion_r868553319
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `dbus` should not be used on OSX, it seems we need to disable it explicitly. In `meson_options.txt`, the `dbus` feature is declared `auto`, and `nixpkgs` defaults `auto` to `required`. We could fix this by adding to `mesonFlags`:
+> diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
+> @@ -0,0 +1,188 @@
+> [...]
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +
+> +  # This is primarily an IO bound build; there's little benefit to building remotely
+> +  preferLocalBuild = true;
+> +
+> +  # All binaries are already stripped
+> +  dontStrip = true;
 
-```
-++ lib.optional stdenv.isDarwin "-Ddbus=disabled"
-```
-
-You're right that this then runs into further issues, and I agree it could be best to take it one step at a time.
+The installation process is already 15-20 minutes, with an installed size of about 14G as of version 13.0.1. I think we can avoid unnecessary work here to save some time.
