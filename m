@@ -1,51 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Fix wrapper arguments escaping
-Date: Mon, 09 May 2022 00:22:26 +0000
-Message-ID: <171836.c1120517516@nixpkgs.nixlore.dev>
-In-Reply-To: <171836@nixpkgs.nixlore.dev>
-References: <171836@nixpkgs.nixlore.dev>
+Subject: Re: Kitty leaks packages into system environment
+Date: Mon, 09 May 2022 00:31:52 +0000
+Message-ID: <171972.c1120519907@nixpkgs.nixlore.dev>
+In-Reply-To: <171972@nixpkgs.nixlore.dev>
+References: <171972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171836#issuecomment-1120517516
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171972#issuecomment-1120519907
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> > (Or it would have to run the child processes from a different, unwrapped process using some kind of systemd magic like GNOME Terminal does.)
+> 
+> I may look into how the GNOME Terminal does this, since this seems like an overall cleaner option.
 
-Result of `nixpkgs-review pr 171836` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-31 packages built:
-
-- chatty
-- cubicsdr
-- gnuradio3_8Packages.ais
-- gnuradio3_8Packages.osmosdr
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- hci
-- hercules-ci-agent
-- i3blocks-gaps
-- ibus-engines.typing-booster
-- image_optim
-- jameica
-- megapixels
-- navidrome
-- openwebrx
-- podman
-- pothos
-- pufferpanel
-- python310Packages.soapysdr-with-plugins
-- python39Packages.soapysdr-with-plugins
-- qradiolink
-- qucs-s
-- rtl_433
-- sdrangel
-- soapysdr-with-plugins
-- sqitchMysql
-- sqitchPg
-- tremc
-- welle-io
-- wrapVdr
+I might have misremembered how it worked. There was some [environment weirdness](https://gitlab.gnome.org/GNOME/gnome-terminal/-/issues/303) in the past but it does not seem to use [systemd-run](https://www.freedesktop.org/software/systemd/man/systemd-run.html) I was thinking of.
