@@ -1,71 +1,56 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python310Packages.magic-wormhole-mailbox-server: adopt, fix requirements, run tests with trial
-Date: Mon, 09 May 2022 00:21:57 +0000
-Message-ID: <172113.patch.281ebacfa99e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python310Packages.magic-wormhole-transit-relay: adopt, fix dependencies, run tests with trial
+Date: Mon, 09 May 2022 00:21:58 +0000
+Message-ID: <172113.patch.64c7e7e3c59b@nixpkgs.nixlore.dev>
 In-Reply-To: <172113@nixpkgs.nixlore.dev>
 References: <172113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172113/commits/281ebacfa99e4405af050281d67f8e1da5a3dbee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172113/commits/64c7e7e3c59b6ac7e8b26283e9f3e5d9b98b72f1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../magic-wormhole-mailbox-server/default.nix | 32 +++++++++++++++----
- 1 file changed, 26 insertions(+), 6 deletions(-)
+ .../magic-wormhole-transit-relay/default.nix    | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
-index dfd16c04a6f8..77870ed68365 100644
---- a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
-+++ b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
-@@ -1,4 +1,15 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27, six, attrs, twisted, pyopenssl, service-identity, autobahn, treq, mock, pytest }:
+diff --git a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
+index 2d6a8d969d8b..a618be999c0b 100644
+--- a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, buildPythonPackage, fetchPypi, twisted, mock }:
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, six
-+, attrs
-+, twisted
-+, pyopenssl
-+, service-identity
 +, autobahn
-+, treq
 +, mock
++, twisted
 +}:
  
  buildPythonPackage rec {
-   version = "0.4.1";
-@@ -9,18 +20,27 @@ buildPythonPackage rec {
-     sha256 = "1af10592909caaf519c00e706eac842c5e77f8d4356215fe9c61c7b2258a88fb";
+   pname = "magic-wormhole-transit-relay";
+@@ -9,17 +15,18 @@ buildPythonPackage rec {
+     sha256 = "0ppsx2s1ysikns1h053x67z2zmficbn3y3kf52bzzslhd2s02j6b";
    };
  
--  propagatedBuildInputs = [ six attrs twisted pyopenssl service-identity autobahn ];
-+  propagatedBuildInputs = [
-+    attrs
-+    six
-+    twisted
-+    autobahn
-+  ] ++ autobahn.extras-require.twisted
-+  ++ twisted.extras-require.tls;
+-  propagatedBuildInputs = [ twisted ];
++  propagatedBuildInputs = [ autobahn twisted ];
  
--  # zope.interface import issue
--  doCheck = !isPy27;
--  checkInputs = [ treq mock pytest ];
-+  checkInputs = [
-+    treq
-+    mock
-+    twisted
-+  ];
+-  checkInputs = [ mock ];
++  checkInputs = [ mock twisted ];
+ 
    checkPhase = ''
--    pytest
-+    trial -j$NIX_BUILD_CORES wormhole_mailbox_server
+-    ${twisted}/bin/trial wormhole_transit_relay
++    trial -j$NIX_BUILD_CORES wormhole_transit_relay
    '';
  
    meta = with lib; {
-     description = "Securely transfer data between computers";
-     homepage = "https://github.com/warner/magic-wormhole-mailbox-server";
+     description = "Transit Relay server for Magic-Wormhole";
+-    homepage = "https://github.com/warner/magic-wormhole-transit-relay";
++    homepage = "https://github.com/magic-wormhole/magic-wormhole-transit-relay";
      license = licenses.mit;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
    };
