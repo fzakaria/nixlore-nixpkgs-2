@@ -1,31 +1,31 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] nixos/activation/bootspec: fix slurping specialisation bootspecs
-Date: Mon, 09 May 2022 19:16:30 +0000
-Message-ID: <172237.patch.ee27291b34cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] nixos/activation/bootspec: add @raitobezarius as a code-owner
+Date: Mon, 09 May 2022 19:16:31 +0000
+Message-ID: <172237.patch.9a431a57b1b0@nixpkgs.nixlore.dev>
 In-Reply-To: <172237@nixpkgs.nixlore.dev>
 References: <172237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237/commits/ee27291b34cf97ca195797733045da1a1ad49ddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237/commits/9a431a57b1b0172e86729a2ed56f4c51bc6a8701
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/activation/bootspec.nix | 2 +-
+ .github/CODEOWNERS | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
-index b11dc37521ca..ed5714d87cec 100644
---- a/nixos/modules/system/activation/bootspec.nix
-+++ b/nixos/modules/system/activation/bootspec.nix
-@@ -24,7 +24,7 @@ let
-       generator =
-         let
-           specialisationLoader = (lib.mapAttrsToList
--            (childName: childToplevel: lib.escapeShellArgs [ "--slurpfile" childName "${childToplevel}/${filename}" ])
-+            (childName: childToplevel: lib.escapeShellArgs [ "--slurpfile" childName "${childToplevel}/bootspec/${filename}" ])
-             children);
-         in
-         ''
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 582e1cfc5491..3cb74a5dccec 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -78,7 +78,7 @@
+ /nixos/doc/manual/man-nixos-option.xml                @nbp
+ /nixos/modules/installer/tools/nixos-option.sh        @nbp
+ /nixos/modules/system                                 @dasJ
+-/nixos/modules/system/activation/bootspec.nix         @grahamc @cole-h
++/nixos/modules/system/activation/bootspec.nix         @grahamc @cole-h @raitobezarius
+ 
+ # NixOS integration test driver
+ /nixos/lib/test-driver  @tfc
