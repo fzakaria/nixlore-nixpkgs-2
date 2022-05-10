@@ -1,45 +1,45 @@
-From: =?utf-8?q?Rasmus_Pr=C3=A9centh?= <rasmus@precenth.eu>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydyf: fix failing tests
-Date: Tue, 10 May 2022 06:54:49 +0000
-Message-ID: <172295.patch.3120f41ddd58@nixpkgs.nixlore.dev>
-In-Reply-To: <172295@nixpkgs.nixlore.dev>
-References: <172295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.name-that-hash: init at 1.10
+Date: Tue, 10 May 2022 06:55:45 +0000
+Message-ID: <172296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172295/commits/3120f41ddd58d5a0a466634efdf9b99de1262001
-X-GitHub-Login: Prillan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172296
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydyf/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pydyf/default.nix b/pkgs/development/python-modules/pydyf/default.nix
-index 346a6f6e39b5..4cf44e3c67eb 100644
---- a/pkgs/development/python-modules/pydyf/default.nix
-+++ b/pkgs/development/python-modules/pydyf/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, fetchpatch
- , fetchPypi
- , isPy3k
- , pytestCheckHook
-@@ -19,6 +20,15 @@ buildPythonPackage rec {
-     sha256 = "sha256-Hi9d5IF09QXeAlp9HnzwG73ZQiyoq5RReCvwDuF4YCw=";
-   };
- 
-+  patches = [
-+    # Fix tests for Ghostscript 9.56
-+    # Remove after v0.1.3 has been released
-+    (fetchpatch {
-+      url = "https://github.com/CourtBouillon/pydyf/commit/d4c34823f1d15368753c9c26f7acc7a24fc2d979.patch";
-+      sha256 = "sha256-2hHZW/q5CbStbpSJYbm3b23qKXANEb5jbPGQ83uHC+Q=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace "--isort --flake8 --cov --no-cov-on-fail" ""
+###### Things done
+Build, tested both the binary as well as the binary.
+Unsure if this is the correct way to get the binary named `nth`.
+
+Also, had to patch `pyproject.toml`until a new version is released.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172296
+base-commit: d69be5b69ede8c71b7b020e7b277c4a77a0737a2
