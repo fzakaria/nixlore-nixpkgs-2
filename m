@@ -1,41 +1,71 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tart: init at 0.32.1
-Date: Tue, 10 May 2022 20:20:55 +0000
-Message-ID: <172380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tart: init at 0.32.1
+Date: Tue, 10 May 2022 20:20:56 +0000
+Message-ID: <172380.patch.3350c87b999b@nixpkgs.nixlore.dev>
+In-Reply-To: <172380@nixpkgs.nixlore.dev>
+References: <172380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172380/commits/3350c87b999bfd4aabc6dd9340fbd6c949c272a1
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/cirruslabs/tart
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172380
-base-commit: 32096899af23d49010bd8cf6a91695888d9d9e73
+ pkgs/tools/virtualization/tart/default.nix | 32 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/virtualization/tart/default.nix
+
+diff --git a/pkgs/tools/virtualization/tart/default.nix b/pkgs/tools/virtualization/tart/default.nix
+new file mode 100644
+index 000000000000..f52497dd7378
+--- /dev/null
++++ b/pkgs/tools/virtualization/tart/default.nix
+@@ -0,0 +1,32 @@
++{ lib, stdenvNoCC, fetchzip }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "tart";
++  version = "0.32.1";
++
++  src = fetchzip {
++    url = "https://github.com/cirruslabs/${pname}/releases/download/${version}/${pname}.tar.gz";
++    sha256 = "sha256-FzBs8SiWJnceEa16Koj3DpXO96Bjxl/k5YNb/8rp8aI=";
++    stripRoot = false;
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 tart -t $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "macOS VMs on Apple Silicon to use in CI and other automations";
++    homepage = "https://github.com/cirruslabs/tart";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ techknowlogick ];
++    platforms = [ "aarch64-darwin" ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 334e409e2da5..8bb38de3c6a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11243,6 +11243,8 @@ with pkgs;
+ 
+   tarssh = callPackage ../servers/tarssh { };
+ 
++  tart = callPackage ../tools/virtualization/tart { };
++
+   tartan = callPackage ../development/tools/analysis/tartan {};
+ 
+   tartube = callPackage ../applications/video/tartube { };
