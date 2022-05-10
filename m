@@ -1,15 +1,46 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaylock-effects: 1.6-3 -> unstable-2021-10-21
-Date: Tue, 10 May 2022 10:06:50 +0000
-Message-ID: <172159.merged.1652177210@nixpkgs.nixlore.dev>
-In-Reply-To: <172159@nixpkgs.nixlore.dev>
-References: <172159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpulseaudio: fix build on x86_64-darwin
+Date: Tue, 10 May 2022 10:12:39 +0000
+Message-ID: <172307.c1122195047@nixpkgs.nixlore.dev>
+In-Reply-To: <172307@nixpkgs.nixlore.dev>
+References: <172307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172159
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172307#issuecomment-1122195047
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8df19f6483006b46bf107e956b34a7dffadd1564.
+Result of `nixpkgs-review pr 172307` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages marked as broken and skipped:
+
+- anki
+- dolphin-emu-beta
+- dolphin-emu-primehack
+- dolphinEmuMaster
+- gnome2.libcanberra-gtk2
+- libpulseaudio-vanilla
+- mnemosyne
+- retro-gtk
+- rootbar
+- shattered-pixel-dungeon
+
+  2 packages failed to build:
+
+- imgbrd-grabber
+- libcanberra
+
+  10 packages built:
+
+- castty
+- gnomeExtensions.sound-output-device-chooser
+- libcanberra-gtk3
+- libpulseaudio
+- libsoundio
+- moc
+- projectm
+- pulsemixer
+- rhvoice
+- roc-toolkit
