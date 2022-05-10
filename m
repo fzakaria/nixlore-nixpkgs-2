@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian.bosch@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/{jira,crowd,confluence}: restart service on failure
-Date: Tue, 10 May 2022 20:33:39 +0000
-Message-ID: <172381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/{jira,crowd,confluence}: restart service on failure
+Date: Tue, 10 May 2022 20:33:40 +0000
+Message-ID: <172381.patch.6f9099fa62b4@nixpkgs.nixlore.dev>
+In-Reply-To: <172381@nixpkgs.nixlore.dev>
+References: <172381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172381/commits/6f9099fa62b4d88ece219e02e603d65a4c69a5c9
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Description of changes
 
 In case of unexpected failures of the services - such as an OOM - it
 shouldn't be necessary for an administrator to restart the service by
@@ -25,29 +24,48 @@ resources[2][3].
 [1] See `systemd.service(5)`
 [2] https://it.megocollector.com/linux/create-systemd-services-for-atlassian-apps/
 [3] https://anteru.net/blog/2017/jira-confluence-with-systemd-on-centos/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172381
-base-commit: 46a967fd8868aa93283d2b87ce9b7156e29c33c8
+ nixos/modules/services/web-apps/atlassian/confluence.nix | 2 ++
+ nixos/modules/services/web-apps/atlassian/crowd.nix      | 2 ++
+ nixos/modules/services/web-apps/atlassian/jira.nix       | 2 ++
+ 3 files changed, 6 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/atlassian/confluence.nix b/nixos/modules/services/web-apps/atlassian/confluence.nix
+index 2d809c17ff09..28491fb3a4ee 100644
+--- a/nixos/modules/services/web-apps/atlassian/confluence.nix
++++ b/nixos/modules/services/web-apps/atlassian/confluence.nix
+@@ -189,6 +189,8 @@ in
+         User = cfg.user;
+         Group = cfg.group;
+         PrivateTmp = true;
++        Restart = "on-failure";
++        RestartSec = "10";
+         ExecStart = "${pkg}/bin/start-confluence.sh -fg";
+         ExecStop = "${pkg}/bin/stop-confluence.sh";
+       };
+diff --git a/nixos/modules/services/web-apps/atlassian/crowd.nix b/nixos/modules/services/web-apps/atlassian/crowd.nix
+index a8b2482d5a9c..79306541b855 100644
+--- a/nixos/modules/services/web-apps/atlassian/crowd.nix
++++ b/nixos/modules/services/web-apps/atlassian/crowd.nix
+@@ -157,6 +157,8 @@ in
+         User = cfg.user;
+         Group = cfg.group;
+         PrivateTmp = true;
++        Restart = "on-failure";
++        RestartSec = "10";
+         ExecStart = "${pkg}/start_crowd.sh -fg";
+       };
+     };
+diff --git a/nixos/modules/services/web-apps/atlassian/jira.nix b/nixos/modules/services/web-apps/atlassian/jira.nix
+index a120f6cdb3d8..bc0bf43522e0 100644
+--- a/nixos/modules/services/web-apps/atlassian/jira.nix
++++ b/nixos/modules/services/web-apps/atlassian/jira.nix
+@@ -197,6 +197,8 @@ in
+         User = cfg.user;
+         Group = cfg.group;
+         PrivateTmp = true;
++        Restart = "on-failure";
++        RestartSec = "10";
+         ExecStart = "${pkg}/bin/start-jira.sh -fg";
+         ExecStop = "${pkg}/bin/stop-jira.sh";
+       };
