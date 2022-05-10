@@ -1,21 +1,15 @@
-From: "RasmusRendal" <RasmusRendal@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.name-that-hash: init at 1.10
-Date: Tue, 10 May 2022 07:31:02 +0000
-Message-ID: <172296.r967298765@nixpkgs.nixlore.dev>
-In-Reply-To: <172296@nixpkgs.nixlore.dev>
-References: <172296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.sanic: fix build on aarch64
+Date: Tue, 10 May 2022 07:31:48 +0000
+Message-ID: <172155.c1122031948@nixpkgs.nixlore.dev>
+In-Reply-To: <172155@nixpkgs.nixlore.dev>
+References: <172155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172296#pullrequestreview-967298765
-X-GitHub-Login: RasmusRendal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172155#issuecomment-1122031948
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64 linux
-- [x] executables tested on x86_64 linux
-- [x] all depending packages build
+@ofborg build python3Packages.sanic
