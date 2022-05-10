@@ -1,10 +1,12 @@
-From: "zaphar" <zaphar@users.noreply.github.com>
+From: "Jeremy Wall" <jeremy@marzhillstudios.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix sile wrapper issues on darwin.
-Date: Tue, 10 May 2022 22:44:48 +0000
-Message-ID: <172407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix sile wrapper issues on darwin.
+Date: Tue, 10 May 2022 22:44:49 +0000
+Message-ID: <172407.patch.02bf42126fc6@nixpkgs.nixlore.dev>
+In-Reply-To: <172407@nixpkgs.nixlore.dev>
+References: <172407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172407/commits/02bf42126fc6c98f8257c9718531c110555a9ebf
 X-GitHub-Login: zaphar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,29 +17,64 @@ with shebang lines. A new makeBinaryWrapper hook was added to workaround
 the issue on darwin. See #171473 and #23018 for more information. This
 uses that binary wrapper to fix packages like sile.
 
-cc: @doronbehar, alerque
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I'm not sure this can be considered complete but it appears to work for
+sile at least.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172407
-base-commit: 143aa3e88ca9250520d323083191bdc91fb79ad7
+ pkgs/development/interpreters/lua-5/interpreter.nix | 4 ++--
+ pkgs/development/interpreters/lua-5/wrapper.nix     | 4 ++--
+ pkgs/tools/typesetting/sile/default.nix             | 1 -
+ 3 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+index de61714f2421..e2d4133c15f4 100644
+--- a/pkgs/development/interpreters/lua-5/interpreter.nix
++++ b/pkgs/development/interpreters/lua-5/interpreter.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, readline
+ , compat ? false
+ , callPackage
+-, makeWrapper
++, makeBinaryWrapper
+ , packageOverrides ? (final: prev: {})
+ , sourceVersion
+ , hash
+@@ -40,7 +40,7 @@ self = stdenv.mkDerivation rec {
+   LuaCPathSearchPaths   = luaPackages.lib.luaCPathList;
+   setupHook = luaPackages.lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeBinaryWrapper ];
+   buildInputs = [ readline ];
+ 
+   inherit patches;
+diff --git a/pkgs/development/interpreters/lua-5/wrapper.nix b/pkgs/development/interpreters/lua-5/wrapper.nix
+index b9ac255d2432..391346ac7215 100644
+--- a/pkgs/development/interpreters/lua-5/wrapper.nix
++++ b/pkgs/development/interpreters/lua-5/wrapper.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, lua, buildEnv, makeWrapper
++{ lib, stdenv, lua, buildEnv, makeBinaryWrapper
+ , extraLibs ? []
+ , extraOutputsToInstall ? []
+ , postBuild ? ""
+@@ -19,7 +19,7 @@ let
+     extraOutputsToInstall = [ "out" ] ++ extraOutputsToInstall;
+ 
+     nativeBuildInputs = [
+-      makeWrapper
++      makeBinaryWrapper
+       (lua.pkgs.lua-setup-hook lua.LuaPathSearchPaths lua.LuaCPathSearchPaths)
+     ];
+ 
+diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
+index 4bff8ab3ae30..7997d1126172 100644
+--- a/pkgs/tools/typesetting/sile/default.nix
++++ b/pkgs/tools/typesetting/sile/default.nix
+@@ -111,7 +111,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://sile-typesetter.org";
+     changelog = "https://github.com/sile-typesetter/sile/raw/v${version}/CHANGELOG.md";
+     platforms = platforms.unix;
+-    broken = stdenv.isDarwin;   # https://github.com/NixOS/nixpkgs/issues/23018
+     maintainers = with maintainers; [ doronbehar alerque ];
+     license = licenses.mit;
+   };
