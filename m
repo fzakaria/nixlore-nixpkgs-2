@@ -1,17 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.38.1 -> 0.40.0
-Date: Tue, 10 May 2022 18:17:48 +0000
-Message-ID: <172359.c1122719883@nixpkgs.nixlore.dev>
-In-Reply-To: <172359@nixpkgs.nixlore.dev>
-References: <172359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mepo: 0.4.1 -> 0.4.2
+Date: Tue, 10 May 2022 18:21:19 +0000
+Message-ID: <172277.r968228790@nixpkgs.nixlore.dev>
+In-Reply-To: <172277@nixpkgs.nixlore.dev>
+References: <172277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172359#issuecomment-1122719883
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172277#pullrequestreview-968228790
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-getting too many open files issues on darwin now
+Approved.
 
-*edit:* fixed with `ulimit -n 1024`
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
