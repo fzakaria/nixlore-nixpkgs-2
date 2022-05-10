@@ -1,23 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimx: fix build
-Date: Tue, 10 May 2022 13:30:53 +0000
-Message-ID: <172334.rc869239787@nixpkgs.nixlore.dev>
-In-Reply-To: <172334.patch.fd8414512baa@nixpkgs.nixlore.dev>
-References: <172334@nixpkgs.nixlore.dev> <172334.patch.fd8414512baa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.eventlet: disable failing test
+Date: Tue, 10 May 2022 13:31:17 +0000
+Message-ID: <172236.rc869240223@nixpkgs.nixlore.dev>
+In-Reply-To: <172236.patch.b8f84c3d1828@nixpkgs.nixlore.dev>
+References: <172236@nixpkgs.nixlore.dev> <172236.patch.b8f84c3d1828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172334#discussion_r869239787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172236#discussion_r869240223
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gimx/default.nix b/pkgs/games/gimx/default.nix
-> @@ -16,9 +16,9 @@ in stdenv.mkDerivation rec {
->    src = fetchFromGitHub {
->      owner = "matlo";
->      repo = "GIMX";
-> -    rev = "v${version}";
-> +    rev = "58d2098dce75ed4c90ae649460d3a7a150f4ef0a";
+> diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
+> @@ -59,6 +59,8 @@ buildPythonPackage rec {
+>      "test_patcher_existing_locks_locked"
+>      # broken with pyopenssl 22.0.0
+>      "test_sendall_timeout"
+> +    # broken on aarch64 (unclear if actual issue or not)
 
-Please update version.
+Please make this conditional on aarch64.
