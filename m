@@ -1,15 +1,17 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-fhs run from nix develop cannot launch terminal or extensions with binaries
-Date: Tue, 10 May 2022 14:12:31 +0000
-Message-ID: <169464.c1122453247@nixpkgs.nixlore.dev>
-In-Reply-To: <169464@nixpkgs.nixlore.dev>
-References: <169464@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs podman and qemu on darwin don't play well together
+Date: Tue, 10 May 2022 17:04:47 +0000
+Message-ID: <169118.c1122652899@nixpkgs.nixlore.dev>
+In-Reply-To: <169118@nixpkgs.nixlore.dev>
+References: <169118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169464#issuecomment-1122453247
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169118#issuecomment-1122652899
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have any of you figured out a workaround?
+You can also make the path be `~/.nix-profile/share/qemu/edk2-aarch64-code.fd`.
+
+I've found podman to not be a good experience though and would highly recommend giving colima a shot.
