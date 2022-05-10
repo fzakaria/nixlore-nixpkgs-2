@@ -1,15 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.cloudamqp: init at 1.15.3
-Date: Tue, 10 May 2022 02:59:50 +0000
-Message-ID: <171827.merged.1652151590@nixpkgs.nixlore.dev>
-In-Reply-To: <171827@nixpkgs.nixlore.dev>
-References: <171827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
+Date: Tue, 10 May 2022 03:03:20 +0000
+Message-ID: <172009.c1121835397@nixpkgs.nixlore.dev>
+In-Reply-To: <172009@nixpkgs.nixlore.dev>
+References: <172009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171827
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#issuecomment-1121835397
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f44cf991c715425e1db6f544a5eec11cc73a1b2a.
+> https://github.com/NixOS/nixpkgs/blob/3c5ae9be1f18c790ea890ef8decbd0946c0b4c04/nixos/modules/services/databases/mongodb.nix#L34
+> 
+> https://search.nixos.org/options?channel=21.11&show=system.stateVersion&from=0&size=50&sort=relevance&type=packages&query=stateversion
+> 
+> Should probably be added to the module
+
+You mean a little if to check if state version is >= 22.05 we get mongodb else we get mongodb-3_6?
