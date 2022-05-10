@@ -1,31 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/pypiserver/default.nix
-Date: Tue, 10 May 2022 23:43:58 +0000
-Message-ID: <172417.patch.7c05d1c9db40@nixpkgs.nixlore.dev>
-In-Reply-To: <172417@nixpkgs.nixlore.dev>
-References: <172417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thedesk: update electron
+Date: Tue, 10 May 2022 23:44:59 +0000
+Message-ID: <172153.merged.1652226299@nixpkgs.nixlore.dev>
+In-Reply-To: <172153@nixpkgs.nixlore.dev>
+References: <172153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172417/commits/7c05d1c9db4019fd11f8ea2425610aeb9543caff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172153
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: austinbutler <austinbutler@users.noreply.github.com>
----
- pkgs/development/python-modules/pypiserver/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/pypiserver/default.nix b/pkgs/development/python-modules/pypiserver/default.nix
-index 6357bc6f4565..ae7a98cfbe8a 100644
---- a/pkgs/development/python-modules/pypiserver/default.nix
-+++ b/pkgs/development/python-modules/pypiserver/default.nix
-@@ -1,7 +1,6 @@
- { buildPythonPackage
- , fetchFromGitHub
- , lib
--, httpx
- , passlib
- , pytestCheckHook
- , setuptools
+Merged into master as 83b213efd12aedab721f02154123c54d3a1e4e7b.
