@@ -1,22 +1,27 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anbox: drop kernel modules package
-Date: Tue, 10 May 2022 19:37:37 +0000
-Message-ID: <172374.rc869615814@nixpkgs.nixlore.dev>
-In-Reply-To: <172374.rc869610030@nixpkgs.nixlore.dev>
-References: <172374@nixpkgs.nixlore.dev> <172374.rc869610030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dbus: 1.12.20 -> 1.14.0
+Date: Tue, 10 May 2022 19:44:49 +0000
+Message-ID: <172367.rc869621063@nixpkgs.nixlore.dev>
+In-Reply-To: <172367.rc869588636@nixpkgs.nixlore.dev>
+References: <172367@nixpkgs.nixlore.dev> <172367.rc869588636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172374#discussion_r869615814
-X-GitHub-Login: cidkidnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172367#discussion_r869621063
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/anbox.nix b/nixos/modules/virtualisation/anbox.nix
-> @@ -73,9 +73,6 @@ in
->  
->      environment.systemPackages = with pkgs; [ anbox ];
->  
-> -    boot.kernelModules = [ "ashmem_linux" "binder_linux" ];
+> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+> @@ -68,25 +52,26 @@ stdenv.mkDerivation rec {
+> [...]
+>      autoreconfHook
+>      autoconf-archive
+>      pkg-config
+>      docbook_xml_dtd_44
+>      docbook-xsl-nons
+>      xmlto
+> -  ];
+> +  ] ++ lib.optional enableSystemd systemd;
 
-There is no "modules" for anbox with the kernel config that got added, they're built-in to kernel now
+yeah, i now defined it manually like the docs say https://cgit.freedesktop.org/dbus/dbus/tree/configure.ac#n1027
