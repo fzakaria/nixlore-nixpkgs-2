@@ -1,23 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: use non-binary wrapper for wrapGAppsHook where appropriate
-Date: Tue, 10 May 2022 12:48:06 +0000
-Message-ID: <172320.c1122346772@nixpkgs.nixlore.dev>
-In-Reply-To: <172320@nixpkgs.nixlore.dev>
-References: <172320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livechart: init at 1.9.1
+Date: Tue, 10 May 2022 12:52:06 +0000
+Message-ID: <172332.rc869197851@nixpkgs.nixlore.dev>
+In-Reply-To: <172332.patch.e23a6eba2232@nixpkgs.nixlore.dev>
+References: <172332@nixpkgs.nixlore.dev> <172332.patch.e23a6eba2232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172320#issuecomment-1122346772
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172332#discussion_r869197851
+X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, from what I understood from a quick look at the PR the issue is either glob or `~` expansion right?
+> diff --git a/pkgs/development/libraries/livechart/default.nix b/pkgs/development/libraries/livechart/default.nix
+> @@ -0,0 +1,34 @@
+> +{stdenv, lib, vala, meson, ninja, pkg-config, fetchFromGitHub, glib, gtk3, libgee}:
 
-Could we eventually use those instead?
-- https://man7.org/linux/man-pages/man3/glob.3.html
-- https://man7.org/linux/man-pages/man3/wordexp.3.html
+> Arguments should be listed in the order they are used, with the exception of lib, which always goes first.
 
-Not for this PR of course, just for future improvements of `makeBinaryWrapper`.
+See: https://nixos.org/manual/nixpkgs/unstable/#sec-syntax
 
-CC @bergkvist.
+```suggestion
+{lib, stdenv, fetchFromGitHub, vala, meson, ninja, pkg-config, gtk3, glib, libgee}:
+```
