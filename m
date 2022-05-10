@@ -1,19 +1,26 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireplumber:_0.4.9_=E2=86=92_0.4.10?=
-Date: Tue, 10 May 2022 17:23:12 +0000
-Message-ID: <172346.c1122669850@nixpkgs.nixlore.dev>
-In-Reply-To: <172346@nixpkgs.nixlore.dev>
-References: <172346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] envoy: fix sha256 for x86_64-linux/aarch64-linux
+Date: Tue, 10 May 2022 17:29:46 +0000
+Message-ID: <172284.c1122677012@nixpkgs.nixlore.dev>
+In-Reply-To: <172284@nixpkgs.nixlore.dev>
+References: <172284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172346#issuecomment-1122669850
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172284#issuecomment-1122677012
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172346` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Just ran the build again and now it's:
 
-  1 package built:
+```
+error: hash mismatch in fixed-output derivation '/nix/store/0mvrnnb16xg0wdidb2h9d3x2rk0fly5r-envoy-1.21.1-deps.tar.gz.drv':
+         specified: sha256-Bu9inDqBU73E2Pd+phqikakdyOGMtr7l+Yh9uYGyTEw=
+            got:    sha256-23Z6SbKnbah/NCrdMrXhrNFFASd/8xRH3fSyIE++heA=
+error: 1 dependencies of derivation '/nix/store/iradkgzbgvix37zzsfaairmlgxlc1cxg-envoy-1.21.1.drv' failed to build
+```
 
-- wireplumber
+So don't think this is gonna keep working in any way or form like this.
+
+Maybe there's some timestamp that's hidden somewhere?
