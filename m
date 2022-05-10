@@ -1,17 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mepo: 0.4.1 -> 0.4.2
-Date: Tue, 10 May 2022 18:21:19 +0000
-Message-ID: <172277.r968228790@nixpkgs.nixlore.dev>
-In-Reply-To: <172277@nixpkgs.nixlore.dev>
-References: <172277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: use non-binary wrapper for wrapGAppsHook where appropriate
+Date: Tue, 10 May 2022 18:23:26 +0000
+Message-ID: <172320.rc869554897@nixpkgs.nixlore.dev>
+In-Reply-To: <172320.rc869529919@nixpkgs.nixlore.dev>
+References: <172320@nixpkgs.nixlore.dev> <172320.rc869529919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172277#pullrequestreview-968228790
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172320#discussion_r869554897
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
+> @@ -98,7 +98,13 @@ in stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+> -  nativeBuildInputs = [ autoPatchelfHook maven makeWrapper wrapGAppsHook jdk ];
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +    maven
+> +    makeWrapper
+> +    (wrapGAppsHook.override { makeBinaryWrapper = makeWrapper; })
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+We could call one of the bash functions makeBinaryWrapper and use a boolean argument for wrapGAppsHook
