@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlite: 3.38.3 -> 3.38.5
-Date: Tue, 10 May 2022 03:02:21 +0000
-Message-ID: <171667.merged.1652151741@nixpkgs.nixlore.dev>
-In-Reply-To: <171667@nixpkgs.nixlore.dev>
-References: <171667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dpdk: 21.11 -> 22.03
+Date: Tue, 10 May 2022 06:02:24 +0000
+Message-ID: <171648.c1121964568@nixpkgs.nixlore.dev>
+In-Reply-To: <171648@nixpkgs.nixlore.dev>
+References: <171648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171667
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171648#issuecomment-1121964568
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ca55f66c6d06e3d6d091b60a8e1fad828e710a4d.
+SPDK should be not affected by this vhost-user bugs in DPDK as it has its own implementation for virtio. It mainly uses dpdk to map pci devices into userspace.
