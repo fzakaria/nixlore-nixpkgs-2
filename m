@@ -1,23 +1,23 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: fix usage of gappsWrapperArgs with binary wrapper
-Date: Tue, 10 May 2022 10:36:55 +0000
-Message-ID: <172315.c1122217801@nixpkgs.nixlore.dev>
-In-Reply-To: <172315@nixpkgs.nixlore.dev>
-References: <172315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroc-ice: 3.7.6 -> 3.7.7
+Date: Tue, 10 May 2022 10:37:34 +0000
+Message-ID: <172294.rc869084066@nixpkgs.nixlore.dev>
+In-Reply-To: <172294.rc869082021@nixpkgs.nixlore.dev>
+References: <172294@nixpkgs.nixlore.dev> <172294.rc869082021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172315#issuecomment-1122217801
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172294#discussion_r869084066
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You meant `postFixup`, not `postFixupPhase`.
-> 
-> Also this PR is based on a commit without #164163, which is why shell wrappers are winning. Try `nixos-unstable-small` (or `nixos-unstable`, which apparently just updated).
+> diff --git a/pkgs/development/libraries/zeroc-ice/default.nix b/pkgs/development/libraries/zeroc-ice/default.nix
+> @@ -95,9 +73,7 @@ in stdenv.mkDerivation rec {
+>      homepage = "https://www.zeroc.com/ice.html";
+>      description = "The internet communications engine";
+>      license = licenses.gpl2Only;
+> -    platforms = platforms.unix;
+> +    platforms = platforms.linux;
 
-Sorry I pushed the pr from a branch different from the one I was testing (which indeed had the commit in it). The commit from #164163 should be included now here. It does not change the outcome though (a single non-binary wrapper) 
-> 
-> An actual fix would be to replace `wrapGAppsHook` with `(wrapGAppsHook.override { makeBinaryWrapper = makeWrapper; })`. That does create a single non-binary wrapper, which is fine. EDIT: or to have `makeWrapper` _after_ `wrapGAppsHook` in `nativeBuildInputs`, apparently.
-
-^^ ah indeed that is what makes it work O.o
+OK, done.
