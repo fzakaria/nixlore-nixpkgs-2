@@ -1,18 +1,19 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: =?utf-8?q?Jakub_Soko=C5=82owski?= <jakub@status.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gomobile: 2021-06-14 -> 2022-05-18
-Date: Tue, 10 May 2022 16:03:38 +0000
-Message-ID: <172355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gomobile: 2021-06-14 -> 2022-05-18
+Date: Tue, 10 May 2022 16:03:39 +0000
+Message-ID: <172355.patch.53cf6df9d5dc@nixpkgs.nixlore.dev>
+In-Reply-To: <172355@nixpkgs.nixlore.dev>
+References: <172355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172355/commits/53cf6df9d5dc6096a955c1b777911e5c0d75cc69
 X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This upgrade includes several important fixes for macOS and Catalyst, Android NDKs, and iOS builds.
+Includes several important fixes for macOS and Catalyst, Android NDKs,
+and iOS builds.
 
 - https://go.googlesource.com/mobile/+/8578da9835fd365e78a6e63048c103b27a53a82c
 - https://go.googlesource.com/mobile/+/76c259c465ba39f84de7e2751a666612ddca556b
@@ -24,30 +25,66 @@ This upgrade includes several important fixes for macOS and Catalyst, Android ND
 Also moves use of `wrapProgram` to `postFixup` and dropped `ANDROID_NDK_HOME`.
 No longer necessary as `8578da98` detects it from `ANDROID_HOME`.
 
-This change has been tested through our iOS and Android builds in https://github.com/status-im/status-react/pull/13347.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Jakub Sokołowski <jakub@status.im>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172355
-base-commit: 69443b19b8aa329b7f415e2ed6254c1c916254f3
+ pkgs/development/mobile/gomobile/default.nix | 26 +++++++++++---------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/mobile/gomobile/default.nix b/pkgs/development/mobile/gomobile/default.nix
+index 4087f1cca807..44841d889c43 100644
+--- a/pkgs/development/mobile/gomobile/default.nix
++++ b/pkgs/development/mobile/gomobile/default.nix
+@@ -9,15 +9,15 @@
+ 
+ buildGoModule {
+   pname = "gomobile";
+-  version = "unstable-2021-06-14";
++  version = "unstable-2022-05-18";
+ 
+-  vendorSha256 = "1irgkgv72rakg7snk1bnp10ibr64ykz9l40s59l4fnl63zsh12a0";
++  vendorSha256 = "sha256-AmOy3X+d2OD7ZLbFuy+SptdlgWbZJaXYEgO79M64ufE=";
+ 
+   src = fetchgit {
+-    rev = "7c8f154d100840bc5828285bb390bbae1cb5a98c";
++    rev = "8578da9835fd365e78a6e63048c103b27a53a82c";
+     name = "gomobile";
+     url = "https://go.googlesource.com/mobile";
+-    sha256 = "1w9mra1mqf60iafp0ywvja5196fjsjyfhvz4yizqq4qkyll5qmj1";
++    sha256 = "sha256-AOR/p+DW83f2+BOxm2rFXBCrotcIyunK3UzQ/dnauWY=";
+   };
+ 
+   subPackages = [ "bind" "cmd/gobind" "cmd/gomobile" ];
+@@ -32,8 +32,7 @@ buildGoModule {
+   postPatch = ''
+     substituteInPlace cmd/gomobile/env.go --replace \
+       'tmpdir, err = ioutil.TempDir("", "gomobile-work-")' \
+-      'tmpdir = filepath.Join(os.Getenv("NIX_BUILD_TOP"), "gomobile-work")' \
+-      --replace '"io/ioutil"' ""
++      'tmpdir = filepath.Join(os.Getenv("NIX_BUILD_TOP"), "gomobile-work")'
+     substituteInPlace cmd/gomobile/init.go --replace \
+       'tmpdir, err = ioutil.TempDir(gomobilepath, "work-")' \
+       'tmpdir = filepath.Join(os.Getenv("NIX_BUILD_TOP"), "work")'
+@@ -43,13 +42,18 @@ buildGoModule {
+   postInstall = ''
+     mkdir -p $out/src/golang.org/x
+     ln -s $src $out/src/golang.org/x/mobile
+-    wrapProgram $out/bin/gomobile \
++  '';
++
++  postFixup = ''
++    for bin in $(ls $out/bin); do
++      wrapProgram $out/bin/$bin \
++        --suffix GOPATH : $out \
+   '' + lib.optionalString withAndroidPkgs ''
+-      --prefix PATH : "${androidPkgs.androidsdk}/bin" \
+-      --set ANDROID_NDK_HOME "${androidPkgs.androidsdk}/libexec/android-sdk/ndk-bundle" \
+-      --set ANDROID_HOME "${androidPkgs.androidsdk}/libexec/android-sdk" \
++        --prefix PATH : "${androidPkgs.androidsdk}/bin" \
++        --set-default ANDROID_HOME "${androidPkgs.androidsdk}/libexec/android-sdk" \
+   '' + ''
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ zlib ]}"
++        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ zlib ]}"
++    done
+   '';
+ 
+   meta = with lib; {
