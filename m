@@ -1,86 +1,39 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] openxcom: build with SDL_compat
-Date: Tue, 10 May 2022 07:36:58 +0000
-Message-ID: <172299.patch.a41aa3383c81@nixpkgs.nixlore.dev>
-In-Reply-To: <172299@nixpkgs.nixlore.dev>
-References: <172299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.pytorch-lightning: add missing torchmetrics dependency
+Date: Tue, 10 May 2022 07:39:14 +0000
+Message-ID: <172300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299/commits/a41aa3383c81518bd8f693c01fddbc7247fdb0e5
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openxcom/default.nix | 34 ++++++++++++++++++++++-----------
- pkgs/top-level/all-packages.nix |  2 +-
- 2 files changed, 24 insertions(+), 12 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/openxcom/default.nix b/pkgs/games/openxcom/default.nix
-index b877c3aac2fd..61f209aae4dc 100644
---- a/pkgs/games/openxcom/default.nix
-+++ b/pkgs/games/openxcom/default.nix
-@@ -1,26 +1,38 @@
--{lib, stdenv, fetchFromGitHub, cmake, libGLU, libGL, zlib, openssl, libyamlcpp, boost
--, SDL, SDL_image, SDL_mixer, SDL_gfx }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, libGLU
-+, libGL
-+, zlib
-+, openssl
-+, libyamlcpp
-+, boost
-+, SDL
-+, SDL_image
-+, SDL_mixer
-+, SDL_gfx
-+}:
- 
--let version = "1.0.0.2019.10.18"; in
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "openxcom";
--  inherit version;
-+  version = "1.0.0.2019.10.18";
-+
-   src = fetchFromGitHub {
-     owner = "OpenXcom";
-     repo = "OpenXcom";
-     rev = "f9853b2cb8c8f741ac58707487ef493416d890a3";
--    sha256 = "0kbfawj5wsp1mwfcm5mwpkq6s3d13pailjm5w268gqpxjksziyq0";
-+    hash = "sha256-APv49ZT94oeM4KVKGtUdoQ1t8Ly8lsocr+FqXiRXbk0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ SDL SDL_gfx SDL_image SDL_mixer boost libyamlcpp libGLU libGL openssl zlib ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "Open source clone of UFO: Enemy Unknown";
-     homepage = "https://openxcom.org";
--    maintainers = [ lib.maintainers.cpages ];
--    platforms = lib.platforms.linux;
--    license = lib.licenses.gpl3;
-+    maintainers = with maintainers; [ cpages ];
-+    platforms = platforms.linux;
-+    license = licenses.gpl3;
-   };
--
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee66061b4cef..e3bc3fbdadc2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31968,7 +31968,7 @@ with pkgs;
- 
-   opentyrian = callPackage ../games/opentyrian { };
- 
--  openxcom = callPackage ../games/openxcom { };
-+  openxcom = callPackage ../games/openxcom { SDL = SDL_compat; };
- 
-   openxray = callPackage ../games/openxray { };
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172300
+base-commit: 518cffd23db9d5e46ec0f4932e75a8b621bf248b
