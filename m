@@ -1,22 +1,21 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.eventlet: disable failing test
-Date: Tue, 10 May 2022 20:06:47 +0000
-Message-ID: <172236.rc869637503@nixpkgs.nixlore.dev>
-In-Reply-To: <172236.rc869240223@nixpkgs.nixlore.dev>
-References: <172236@nixpkgs.nixlore.dev> <172236.rc869240223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] make{,Binary}Wrapper: some cleanups
+Date: Tue, 10 May 2022 20:08:08 +0000
+Message-ID: <172366.rc869638440@nixpkgs.nixlore.dev>
+In-Reply-To: <172366.rc869582298@nixpkgs.nixlore.dev>
+References: <172366@nixpkgs.nixlore.dev> <172366.rc869582298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172236#discussion_r869637503
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366#discussion_r869638440
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
-> @@ -59,6 +59,8 @@ buildPythonPackage rec {
->      "test_patcher_existing_locks_locked"
->      # broken with pyopenssl 22.0.0
->      "test_sendall_timeout"
-> +    # broken on aarch64 (unclear if actual issue or not)
+> diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+> @@ -72,6 +72,12 @@ with pkgs;
+>    dhall = callPackage ./dhall { };
+>  
+>    makeWrapper = callPackage ./make-wrapper {};
 
-I think it's only broken on aarch64
+Fine
