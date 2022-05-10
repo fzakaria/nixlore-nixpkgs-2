@@ -1,24 +1,26 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csound: darwin support
-Date: Tue, 10 May 2022 15:01:24 +0000
-Message-ID: <171993.rc869350247@nixpkgs.nixlore.dev>
-In-Reply-To: <171993.rc868023280@nixpkgs.nixlore.dev>
-References: <171993@nixpkgs.nixlore.dev> <171993.rc868023280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raven-reader: init at 1.0.72
+Date: Tue, 10 May 2022 15:26:56 +0000
+Message-ID: <172021.rc869381408@nixpkgs.nixlore.dev>
+In-Reply-To: <172021.rc868041856@nixpkgs.nixlore.dev>
+References: <172021@nixpkgs.nixlore.dev> <172021.rc868041856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171993#discussion_r869350247
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172021#discussion_r869381408
+X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/csound/default.nix b/pkgs/applications/audio/csound/default.nix
-> @@ -26,21 +30,32 @@ stdenv.mkDerivation rec {
->    };
->  
->    cmakeFlags = [ "-DBUILD_CSOUND_AC=0" ] # fails to find Score.hpp
-> -    ++ lib.optional (libjack2 != null) "-DJACK_HEADER=${libjack2}/include/jack/jack.h";
-> +               ++ lib.optional stdenv.isDarwin "-DCS_FRAMEWORK_DEST=${placeholder "out"}/lib"
-> +               ++ lib.optional (libjack2 != null) "-DJACK_HEADER=${libjack2}/include/jack/jack.h";
+> diff --git a/pkgs/applications/networking/newsreaders/raven-reader/default.nix b/pkgs/applications/networking/newsreaders/raven-reader/default.nix
+> @@ -0,0 +1,39 @@
+> +{ lib, fetchurl, appimageTools }:
+> +
+> +let
+> +  pname = "raven-reader";
+> +  version = "1.0.72";
+> +  name = "${pname}-${version}";
+> +  src = fetchurl {
+> +    url = "https://github.com/hello-efficiency-inc/${pname}/releases/download/v${version}/Raven-Reader-${version}.AppImage";
 
-ok happy to fix it (it was this way before). I assume they need to be applied using booleans?
+Could you elaborate on why this is better? Isn't it better (less redundancy) or at least as good to substitute with the already defined `pname`?
