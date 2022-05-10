@@ -1,22 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anbox: drop kernel modules package
-Date: Tue, 10 May 2022 19:29:21 +0000
-Message-ID: <172374.rc869610030@nixpkgs.nixlore.dev>
-In-Reply-To: <172374.patch.f433d91bb3fa@nixpkgs.nixlore.dev>
-References: <172374@nixpkgs.nixlore.dev> <172374.patch.f433d91bb3fa@nixpkgs.nixlore.dev>
+Date: Tue, 10 May 2022 19:31:38 +0000
+Message-ID: <172374.c1122783116@nixpkgs.nixlore.dev>
+In-Reply-To: <172374@nixpkgs.nixlore.dev>
+References: <172374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172374#discussion_r869610030
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172374#issuecomment-1122783116
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/anbox.nix b/nixos/modules/virtualisation/anbox.nix
-> @@ -73,9 +73,6 @@ in
->  
->      environment.systemPackages = with pkgs; [ anbox ];
->  
-> -    boot.kernelModules = [ "ashmem_linux" "binder_linux" ];
-
-We still want the modules to be loaded I think? I don't use anbox anymore.
+The PR that enables the kernel configs for Anbox limits the kernel to "5.0+" so we should probably do the same in the module by changing the assertion line to reflect the relevant breakage
