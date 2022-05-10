@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellhub-agent: 0.9.1 -> 0.9.2
-Date: Tue, 10 May 2022 10:40:44 +0000
-Message-ID: <172224.merged.1652179244@nixpkgs.nixlore.dev>
-In-Reply-To: <172224@nixpkgs.nixlore.dev>
-References: <172224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: fix usage of gappsWrapperArgs with binary wrapper
+Date: Tue, 10 May 2022 10:41:26 +0000
+Message-ID: <172315.c1122221914@nixpkgs.nixlore.dev>
+In-Reply-To: <172315@nixpkgs.nixlore.dev>
+References: <172315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172224
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172315#issuecomment-1122221914
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09675d874b0f3bd54ad06092b3c9409d0fa3d561.
+> An actual fix would be to replace `wrapGAppsHook` with `(wrapGAppsHook.override { makeBinaryWrapper = makeWrapper; })`. That does create a single non-binary wrapper, which is fine.
+
+That is certainly cleaner compared to relying on order in `nativeBuildInputs`. So do you suggest we do this for all affected packages, for the time being?
