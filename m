@@ -1,71 +1,75 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] teapot: use Museoa as backup
-Date: Tue, 10 May 2022 03:39:54 +0000
-Message-ID: <172276.patch.b8985bb96573@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] dgen-sdl: fixup meta.homepage
+Date: Tue, 10 May 2022 03:39:55 +0000
+Message-ID: <172276.patch.18d7643c9d19@nixpkgs.nixlore.dev>
 In-Reply-To: <172276@nixpkgs.nixlore.dev>
 References: <172276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172276/commits/b8985bb965737ce8d117b7a2c5242aabf0e6062c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172276/commits/18d7643c9d19d89658cc820b474201cea9135af6
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original site is now dead, so I took the liberty of getting the sources and
-backup it on my personal data hoarder project.
 ---
- pkgs/applications/office/teapot/default.nix | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ .../emulators/dgen-sdl/default.nix            | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/office/teapot/default.nix b/pkgs/applications/office/teapot/default.nix
-index 62a48cebf19b..d2d44511bc63 100644
---- a/pkgs/applications/office/teapot/default.nix
-+++ b/pkgs/applications/office/teapot/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , stdenv
--, fetchzip
-+, fetchFromGitHub
- , cmake
- , libtirpc
- , ncurses
-@@ -10,12 +10,18 @@ stdenv.mkDerivation rec {
-   pname = "teapot";
-   version = "2.3.0";
+diff --git a/pkgs/applications/emulators/dgen-sdl/default.nix b/pkgs/applications/emulators/dgen-sdl/default.nix
+index e56ca12a4e96..cbcdad4a3c2b 100644
+--- a/pkgs/applications/emulators/dgen-sdl/default.nix
++++ b/pkgs/applications/emulators/dgen-sdl/default.nix
+@@ -1,39 +1,41 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchurl
+ , libarchive
+ , SDL
+ }:
  
--  src = fetchzip {
-+  src = fetchFromGitHub {
-     name = "${pname}-${version}";
--    url = "https://www.syntax-k.de/projekte/teapot/${pname}-${version}.tar.gz";
--    sha256 = "sha256-wzAwZwOMeTsuR5LhfjspGdejT6X1V8YJ8B7v9pcbxaY=";
-+    owner = "museoa";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-38XFjRzOGasr030f+mRYT+ptlabpnVJfa+1s7ZAjS+k=";
+-let
++stdenv.mkDerivation rec {
+   pname = "dgen-sdl";
+   version = "1.33";
+-in stdenv.mkDerivation {
+-  inherit pname version;
+ 
+   src = fetchurl {
+     url = "https://sourceforge.net/projects/dgen/files/dgen/${version}/${pname}-${version}.tar.gz";
+     hash = "sha256-meLAYBfCKHPHf4gYbrzAmGckTrbgQsdjuwlLArje9h4=";
    };
  
-+  prePatch = ''
-+    cd src
-+  '';
-+
-   patches = [
-     # include a local file in order to make cc happy
-     ./001-fix-warning.patch
-@@ -41,8 +47,8 @@ stdenv.mkDerivation rec {
+-  buildInputs = [ SDL libarchive ];
++  buildInputs = [
++    SDL
++    libarchive
++  ];
+ 
+   configureFlags = [
+-    "--enable-joystick"
+-    "--enable-debugger"
+     "--enable-debug-vdp"
++    "--enable-debugger"
++    "--enable-joystick"
+     "--enable-pico" # experimental
+     "--enable-vgmdump"
+-    "--with-star=no" # Needs ASM support
+-    "--with-musa"
+     "--with-cyclone=no" # Needs ASM support
+-    "--with-mz80"
+     "--with-cz80"
+     "--with-drz80=no" # Needs ASM support
+     "--with-dz80"
++    "--with-musa"
++    "--with-mz80"
++    "--with-star=no" # Needs ASM support
    ];
  
    meta = with lib; {
--    homepage = "https://www.syntax-k.de/projekte/teapot/";
--    description = "Table Editor And Planner, Or: Teapot!";
-+    inherit (src.meta) homepage;
-+    description = "Table Editor And Planner, Or: Teapot";
+-    homepage = "https://dgen.sourceforge.net/";
++    homepage = "http://dgen.sourceforge.net/";
+     description = "Sega Genesis/Mega Drive emulator";
      longDescription = ''
-       Teapot is a compact spreadsheet software originally written by Michael
-       Haardt. It features a (n)curses-based text terminal interface, and
-@@ -70,4 +76,4 @@ stdenv.mkDerivation rec {
-   };
- }
- # TODO: patch/fix FLTK building
--# TODO: add documentation from
-+# TODO: add documentation
+       DGen/SDL is a free, open source emulator for Sega Genesis/Mega Drive
