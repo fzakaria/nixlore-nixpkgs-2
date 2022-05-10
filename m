@@ -1,27 +1,15 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] keyd: init at 2.2.5-beta and Keyd module
-Date: Mon, 09 May 2022 15:46:41 +0000
-Message-ID: <158793.rc868161317@nixpkgs.nixlore.dev>
-In-Reply-To: <158793.rc861753358@nixpkgs.nixlore.dev>
-References: <158793@nixpkgs.nixlore.dev> <158793.rc861753358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linuxPackages: bump default 5.10 -> 5.15
+Date: Tue, 10 May 2022 03:26:03 +0000
+Message-ID: <158919.c1121845126@nixpkgs.nixlore.dev>
+In-Reply-To: <158919@nixpkgs.nixlore.dev>
+References: <158919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158793#discussion_r868161317
-X-GitHub-Login: cidkidnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158919#issuecomment-1121845126
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +{
-> +  meta = {
-> +    maintainers = [ "cidkid" ];
-> +  };
-> +
-> +  options = {
-> +    services.keyd = {
-> +      enable = mkOption {
-
-fixed
+PR to move `ena` / `amazonImage` to the 5.15 kernel: https://github.com/NixOS/nixpkgs/pull/172131
