@@ -1,37 +1,25 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ujson: 5.1.0 -> 5.2.0
-Date: Tue, 10 May 2022 21:22:18 +0000
-Message-ID: <172394.patch.94ca225532c9@nixpkgs.nixlore.dev>
-In-Reply-To: <172394@nixpkgs.nixlore.dev>
-References: <172394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Do not merge] autoconfCache: new hook
+Date: Tue, 10 May 2022 21:22:39 +0000
+Message-ID: <172395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172394/commits/94ca225532c90c2f83785eaf62c2ce8b54511061
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172395
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ujson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See https://github.com/NixOS/nixpkgs/issues/172133
 
-diff --git a/pkgs/development/python-modules/ujson/default.nix b/pkgs/development/python-modules/ujson/default.nix
-index 987347c86951..d9fbafe69a13 100644
---- a/pkgs/development/python-modules/ujson/default.nix
-+++ b/pkgs/development/python-modules/ujson/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "ujson";
--  version = "5.1.0";
-+  version = "5.2.0";
-   disabled = isPyPy || pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a88944d2f99db71a3ca0c63d81f37e55b660edde0b07216fb65a3e46403ef004";
-+    sha256 = "sha256-FjGRuIhC2HTggXB9Nd4uIF4OOW5w/QaNEDiHm8qLF60=";
-   };
- 
-   nativeBuildInputs = [
+Pinging people expressed interest in 172133: @teto @vcunat @Artturin
+
+This is quite a disappointment. autoconfCache makes ./configure script to skip checks, but overall actually slows down build. If I pass variables in environment, it becomes 42 seconds versus 17 of status-quo (12 of which is ./configure; sigh); passing variables on command line makes ./configure hang for almost a minute before it starts printing `checking ...` lines. Looks like its parsing of command line invokes `O(n^2)` behavior or something like that.
+
+So clearly idea of "pre-seed as much variables as you can think of" did not work. I'll see whether I can win anything if I skip gnulib part.
+
+Probably thing is that every new variable in environment slows `getenv()` down.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172395
+base-commit: da834a289d7fee2fe94fe811574d4b8cac263cfd
