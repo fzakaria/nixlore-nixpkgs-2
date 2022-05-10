@@ -1,25 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: use mktemp instead of TMPDIR
-Date: Tue, 10 May 2022 08:39:10 +0000
-Message-ID: <171685.c1122100642@nixpkgs.nixlore.dev>
-In-Reply-To: <171685@nixpkgs.nixlore.dev>
-References: <171685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dpdk: 21.11 -> 22.03
+Date: Tue, 10 May 2022 08:48:59 +0000
+Message-ID: <171648.rc868984525@nixpkgs.nixlore.dev>
+In-Reply-To: <171648.patch.6eba03800ef4@nixpkgs.nixlore.dev>
+References: <171648@nixpkgs.nixlore.dev> <171648.patch.6eba03800ef4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171685#issuecomment-1122100642
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171648#discussion_r868984525
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-haskell-updates would be better in this case.
+> diff --git a/pkgs/development/libraries/spdk/default.nix b/pkgs/development/libraries/spdk/default.nix
+> @@ -10,9 +10,19 @@
+> [...]
+>  , openssl
+> +, fetchurl
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +let
+> +  # The old version has some CVEs howver they should not affect SPDK's usage of the framework: https://github.com/NixOS/nixpkgs/pull/171648#issuecomment-1121964568
+> +  dpdk' = dpdk.overrideAttrs (old: rec {
 
-> On 10. May 2022, at 01:56, Artturi ***@***.***> wrote:
-> 
-> ﻿
-> Needs to target staging
-> Check contributing.md for how to do that
-> 
-> —
-> Reply to this email directly, view it on GitHub, or unsubscribe.
-> You are receiving this because your review was requested.
+if we're doing this, why don't we just use the git submodule they include for dpdk?
