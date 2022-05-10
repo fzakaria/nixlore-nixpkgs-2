@@ -1,17 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] darwin.postFixupSignHook: use absolute path to codesign_allocate
-Date: Tue, 10 May 2022 11:03:41 +0000
-Message-ID: <148282.c1122243276@nixpkgs.nixlore.dev>
+Date: Tue, 10 May 2022 11:04:52 +0000
+Message-ID: <148282.c1122244458@nixpkgs.nixlore.dev>
 In-Reply-To: <148282@nixpkgs.nixlore.dev>
 References: <148282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148282#issuecomment-1122243276
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148282#issuecomment-1122244458
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress on fixing this? It would help with https://github.com/NixOS/nixpkgs/issues/172249#issuecomment-1121688361
-
-(EDIT: this PR fixes https://github.com/NixOS/nixpkgs/issues/148189)
+Someone with the appropriate hardware would need to pick this up, I can't look into the build problems personally.
