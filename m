@@ -1,48 +1,47 @@
-From: "Aaron Bieber" <aaron@bolddaemon.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/applications/misc/logseq 0.6.6 -> 0.6.8
-Date: Tue, 10 May 2022 01:50:28 +0000
-Message-ID: <172270.patch.558f0c2e6190@nixpkgs.nixlore.dev>
-In-Reply-To: <172270@nixpkgs.nixlore.dev>
-References: <172270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] buildCrystalPackage: enable strictDeps
+Date: Tue, 10 May 2022 02:04:04 +0000
+Message-ID: <172271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172270/commits/558f0c2e6190c70bec60902d3beeb69bc7c6ea65
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172271
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bumps Logseq to the latest version and also addresses #167967 by
-adding git to the PATH via makeWrapper.
----
- pkgs/applications/misc/logseq/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+it improves package correctness and keeps cross-compilation in good
+health
+there aren't many uses of buildCrystalPackage in nixpkgs yet so imo its
+safe to turn it on
 
-diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index 1fdf48ac1a0e..0d28a3820203 100644
---- a/pkgs/applications/misc/logseq/default.nix
-+++ b/pkgs/applications/misc/logseq/default.nix
-@@ -1,12 +1,12 @@
--{ lib, stdenv, fetchurl, appimageTools, makeWrapper, autoPatchelfHook, electron, curl, expat, gcc, openssl, zlib }:
-+{ lib, stdenv, fetchurl, appimageTools, makeWrapper, autoPatchelfHook, electron, git, curl, expat, gcc, openssl, zlib }:
- 
- stdenv.mkDerivation rec {
-   pname = "logseq";
--  version = "0.6.6";
-+  version = "0.6.8";
- 
-   src = fetchurl {
-     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
--    sha256 = "r6IBvhA8H8XnMIBgZZodyU61xtqNA4N9kCRv/QWQc9M=";
-+    sha256 = "QPbH7d2RC8DLze44Q3gCQ9IzHOgIq8IB+hZr9+8rTs0=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
-@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
- 
-   postFixup = ''
-     makeWrapper ${electron}/bin/electron $out/bin/${pname} \
-+      --prefix PATH : ${lib.makeBinPath [ git ]} \
-       --add-flags $out/share/${pname}/resources/app
-   '';
- 
+python builder, rust build, go builder, and others all turn it on
+
+changes verified with [diffing](https://github.com/Artturin/diffing)
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172271
+base-commit: b428db12208598970f03a79e4a90053bb4f4fb34
