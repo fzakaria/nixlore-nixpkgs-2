@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 113: libtiff-4.3.0: 2 advisories [6.5]
-Date: Mon, 09 May 2022 15:28:23 +0000
-Message-ID: <168673.c1121251610@nixpkgs.nixlore.dev>
-In-Reply-To: <168673@nixpkgs.nixlore.dev>
-References: <168673@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Small_fix:_removed_redundant_"lib."_namespace_p?= =?utf-8?q?refix_because_"with_lib;"_is_already_=E2=80=A6?=
+Date: Tue, 10 May 2022 17:27:27 +0000
+Message-ID: <168616.c1122674246@nixpkgs.nixlore.dev>
+In-Reply-To: <168616@nixpkgs.nixlore.dev>
+References: <168616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168673#issuecomment-1121251610
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168616#issuecomment-1122674246
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Leaving this one open as long as https://gitlab.com/libtiff/libtiff/-/issues/402 stays open...
+Let's leave it for now.
