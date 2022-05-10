@@ -1,10 +1,12 @@
-From: "Mephistophiles" <Mephistophiles@users.noreply.github.com>
+From: "Maxim Zhukov" <mussitantesmortem@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages: add new package - tl (teal language)
-Date: Tue, 10 May 2022 11:21:18 +0000
-Message-ID: <172324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages: add new package - tl (teal language)
+Date: Tue, 10 May 2022 11:21:19 +0000
+Message-ID: <172324.patch.db6cbfb4a60f@nixpkgs.nixlore.dev>
+In-Reply-To: <172324@nixpkgs.nixlore.dev>
+References: <172324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172324/commits/db6cbfb4a60f4a6fe0e3fa00c56a791a15ccd729
 X-GitHub-Login: Mephistophiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 The compiler for Teal, a typed dialect of Lua
 
-###### Description of changes
-
-Add the new package: https://github.com/teal-language/tl, docs: https://github.com/teal-language/tl/tree/master/docs
-
-###### Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Maxim Zhukov <mussitantesmortem@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172324
-base-commit: 73059602ab1d5e2f0099d7b1808a657b36a5fdc6
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 33 +++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index acd26ee93c0b..bf16423a1c78 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -86,4 +86,5 @@ say,https://github.com/Olivine-Labs/say.git,,,,,
+ std._debug,https://github.com/lua-stdlib/_debug.git,,,,,
+ std.normalize,https://github.com/lua-stdlib/normalize.git,,,,,
+ stdlib,,,,41.2.2,,vyp
++tl,,,,,,mephistophiles
+ vstruct,https://github.com/ToxicFrog/vstruct.git,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 5c02026cbe34..745ded100710 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2530,6 +2530,39 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++tl = callPackage({ buildLuarocksPackage, luaOlder, luaAtLeast
++, fetchgit, compat53, argparse, luafilesystem
++}:
++buildLuarocksPackage {
++  pname = "tl";
++  version = "0.13.2-1";
++  knownRockspec = (fetchurl {
++    url    = "https://luarocks.org/tl-0.13.2-1.rockspec";
++    sha256 = "0a9nr03q6w1689drd0r2y8m7qbyxm8n6bkgjplwkr6c6abvbis3f";
++  }).outPath;
++  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
++  "url": "https://github.com/teal-language/tl",
++  "rev": "473fef59f21e836e1337a0e3da3c759a1e3556bd",
++  "date": "2021-07-30T21:02:34-03:00",
++  "path": "/nix/store/29dm1abr2cc9zqs9n9lymg92gaxqh09g-tl",
++  "sha256": "1cj7ihw1kz1n1jkha6q0mq0qmlw1vi04i6pcbw3w1cdf2i4fcglh",
++  "fetchLFS": false,
++  "fetchSubmodules": true,
++  "deepClone": false,
++  "leaveDotGit": false
++}
++ '') ["date" "path"]) ;
++
++  propagatedBuildInputs = [ compat53 argparse luafilesystem ];
++
++  meta = {
++    homepage = "https://github.com/teal-language/tl";
++    description = "Teal, a typed dialect of Lua";
++    maintainers = with lib.maintainers; [ mephistophiles ];
++    license.fullName = "MIT";
++  };
++}) {};
++
+ vstruct = callPackage({ buildLuarocksPackage, luaOlder, luaAtLeast
+ , fetchgit, lua
+ }:
