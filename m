@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rc: update 1.7.4 -> unstable-2021-08-03
-Date: Tue, 10 May 2022 23:59:13 +0000
-Message-ID: <171301.rc869764291@nixpkgs.nixlore.dev>
-In-Reply-To: <171301.rc867527822@nixpkgs.nixlore.dev>
-References: <171301@nixpkgs.nixlore.dev> <171301.rc867527822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendrite: 0.8.1 -> 0.8.4
+Date: Tue, 10 May 2022 23:59:51 +0000
+Message-ID: <171101.c1123026363@nixpkgs.nixlore.dev>
+In-Reply-To: <171101@nixpkgs.nixlore.dev>
+References: <171101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171301#discussion_r869764291
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171101#issuecomment-1123026363
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/rc/default.nix b/pkgs/shells/rc/default.nix
-> @@ -1,42 +1,42 @@
-> [...]
->      ] ++ lib.optionals historySupport [ "--with-history" ]
->      ++ lib.optionals (readline != null) [ "--with-edit=readline" ];
->  
-> +  #reproducible-build
->    prePatch = ''
->      substituteInPlace configure.ac \
-> -      --replace "date -I" "echo 2015-05-13" #reproducible-build
-> +      --replace "$(git describe || echo '(git description unavailable)')" "${builtins.substring 0 7 src.rev}"
+> It seems like we are already at [v0.8.4](https://github.com/matrix-org/dendrite/releases/tag/v0.8.4). Do you think this might be able to fix the test that is failing?
 
-Should be fine like this.
+It hasn't been fixed yet on 0.8.3, should be the same on 0.8.4.
