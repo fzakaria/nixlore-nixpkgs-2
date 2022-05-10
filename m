@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.PyChromecast: 12.1.1 -> 12.1.2
-Date: Tue, 10 May 2022 13:52:23 +0000
-Message-ID: <172146.merged.1652190743@nixpkgs.nixlore.dev>
-In-Reply-To: <172146@nixpkgs.nixlore.dev>
-References: <172146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: fixed runtime error for dotnet 3.1 after icu update
+Date: Tue, 10 May 2022 13:52:42 +0000
+Message-ID: <172335.r967825322@nixpkgs.nixlore.dev>
+In-Reply-To: <172335@nixpkgs.nixlore.dev>
+References: <172335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172146
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172335#pullrequestreview-967825322
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddec4071152bb77a129dc9489e9adf44aca37543.
+Approved.
+
+LGTM, @IvarWithoutBones what do you think?
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
