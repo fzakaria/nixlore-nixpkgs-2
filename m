@@ -1,25 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3: revert some old darwin hacks
-Date: Mon, 09 May 2022 02:21:50 +0000
-Message-ID: <157775.c1120567023@nixpkgs.nixlore.dev>
-In-Reply-To: <157775@nixpkgs.nixlore.dev>
-References: <157775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrlichtmt: init at 1.9.0mt4; minetest: use irrlichtmt, add deprecation warning aliases for _4
+Date: Tue, 10 May 2022 17:26:20 +0000
+Message-ID: <157623.c1122672890@nixpkgs.nixlore.dev>
+In-Reply-To: <157623@nixpkgs.nixlore.dev>
+References: <157623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157775#issuecomment-1120567023
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157623#issuecomment-1122672890
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-21.11`, because it was unable to cherry-pick the commit(s).
+Result of `nixpkgs-review pr 157623` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin staging-21.11
-git worktree add -d .worktree/backport-157775-to-staging-21.11 origin/staging-21.11
-cd .worktree/backport-157775-to-staging-21.11
-git checkout -b backport-157775-to-staging-21.11
-ancref=$(git merge-base dad3290124d0692308b4d7065afc63c98e219217 68d828f64ca8cde5dbe85c55ca6563f92482cd4e)
-git cherry-pick -x $ancref..68d828f64ca8cde5dbe85c55ca6563f92482cd4e
-```
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  3 packages built:
+
+- irrlichtmt
+- minetest (minetestclient ,minetestclient_5)
+- minetestserver (minetestserver_5)
+
+Still good, thanks!
+
+Also verified minetest runs, all ok.
