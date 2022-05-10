@@ -1,37 +1,38 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.mkDerivation: show test outputs as they happen
-Date: Tue, 10 May 2022 18:06:18 +0000
-Message-ID: <172365.patch.8f5c420450bd@nixpkgs.nixlore.dev>
-In-Reply-To: <172365@nixpkgs.nixlore.dev>
-References: <172365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: use non-binary wrapper for wrapGAppsHook where appropriate
+Date: Tue, 10 May 2022 18:09:04 +0000
+Message-ID: <172320.rc869543251@nixpkgs.nixlore.dev>
+In-Reply-To: <172320.rc869529919@nixpkgs.nixlore.dev>
+References: <172320@nixpkgs.nixlore.dev> <172320.rc869529919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172365/commits/8f5c420450bd431c09d92d009fff5bf0e024c12a
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172320#discussion_r869543251
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, the test output is only printed if the test suite fails. If a
-test suite gets stuck, however, and is hit with a timeout by Hydra, it
-can help to have the log available when diagnosing the issue.
----
- pkgs/development/haskell-modules/generic-builder.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
+> @@ -98,7 +98,13 @@ in stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+> -  nativeBuildInputs = [ autoPatchelfHook maven makeWrapper wrapGAppsHook jdk ];
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +    maven
+> +    makeWrapper
+> +    (wrapGAppsHook.override { makeBinaryWrapper = makeWrapper; })
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index bc43c39676c8..af4d31ab2a89 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -469,7 +469,10 @@ stdenv.mkDerivation ({
-   # `--test-option`, so Cabal passes it to the underlying test suite binary.
-   checkPhase = ''
-     runHook preCheck
--    checkFlagsArray+=(${lib.escapeShellArgs (builtins.map (opt: "--test-option=${opt}") testFlags)})
-+    checkFlagsArray+=(
-+      "--show-details=streaming"
-+      ${lib.escapeShellArgs (builtins.map (opt: "--test-option=${opt}") testFlags)}
-+    )
-     ${setupCommand} test ${testTarget} $checkFlags ''${checkFlagsArray:+"''${checkFlagsArray[@]}"}
-     runHook postCheck
-   '';
+makeBinaryWrapper is also a setup hook, i.e. a Bash script that defines functions. Functions aren't scoped in Bash, so we would need to do something like
+
+```bash
+wrapGApp() (
+    local program="$1"
+    shift 1
+    source @makeWrapper@
+    wrapProgram "$program" "${gappsWrapperArgs[@]}" "$@"
+)
+```
+
+in order not to expose the functions to the global scope. Maybe it could work.
