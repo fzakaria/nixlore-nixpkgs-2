@@ -1,36 +1,44 @@
-From: "ajs124" <git@ajs124.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dovecot_pigeonhole: 0.5.18 -> 0.5.19
-Date: Tue, 10 May 2022 08:57:39 +0000
-Message-ID: <172306.patch.20020f7c111c@nixpkgs.nixlore.dev>
-In-Reply-To: <172306@nixpkgs.nixlore.dev>
-References: <172306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libpulseaudio: fix build on x86_64-darwin
+Date: Tue, 10 May 2022 09:08:03 +0000
+Message-ID: <172307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172306/commits/20020f7c111c168f7a160e1454fc5ea3bf35486b
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172307
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-index 3f1f2d270a36..c3f11bc14b28 100644
---- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-+++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-@@ -3,11 +3,11 @@ let
-   dovecotMajorMinor = lib.versions.majorMinor dovecot.version;
- in stdenv.mkDerivation rec {
-   pname = "dovecot-pigeonhole";
--  version = "0.5.18";
-+  version = "0.5.19";
- 
-   src = fetchurl {
-     url = "https://pigeonhole.dovecot.org/releases/${dovecotMajorMinor}/dovecot-${dovecotMajorMinor}-pigeonhole-${version}.tar.gz";
--    hash = "sha256-ptgo+Nby3sulEFND7OXHplJFvZTkaorkQyptl1QxCKU=";
-+    hash = "sha256:033kkhby9k9yrmgvlfmyzp8fccsw5bhq1dyvxj94sg3grkpj7f8h";
-   };
- 
-   buildInputs = [ dovecot openssl ];
+Mostly work thanks to @thefloweringash. I did a rebase and disabled the tests on darwin (the only thing that was failing from his branch).
+
+Substitute https://github.com/NixOS/nixpkgs/pull/172230.
+ZHF: https://github.com/NixOS/nixpkgs/issues/172160
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172307
+base-commit: 358fd949bf61f617436554a2235dd31d7130622c
