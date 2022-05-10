@@ -1,31 +1,22 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] musikcube: fix Darwin build
-Date: Tue, 10 May 2022 05:57:48 +0000
-Message-ID: <168173.c1121962144@nixpkgs.nixlore.dev>
+Date: Tue, 10 May 2022 06:36:43 +0000
+Message-ID: <168173.c1121987176@nixpkgs.nixlore.dev>
 In-Reply-To: <168173@nixpkgs.nixlore.dev>
 References: <168173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168173#issuecomment-1121962144
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168173#issuecomment-1121987176
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This MR seems to have broken musikcube on Linux:
+Thanks for raising this, @Gaelan, and apologies that this wasn't caught earlier. This is my first contribution to nixpkgs, if there is anything I could do better in the future to ensure cross-platform stability and avoid breaking changes on systems I do not have access to, please let me know :pray:
 
-```
--- Checking for module 'libsystemd'
---   No package 'libsystemd' found
-CMake Error at /nix/store/483fbrh8qyby7ivqmvz09k54976zia92-cmake-3.22.3/share/cmake-3.22/Modules/FindPkgConfig.cmake:603 (message):
-  A required package was not found
-Call Stack (most recent call first):
-  /nix/store/483fbrh8qyby7ivqmvz09k54976zia92-cmake-3.22.3/share/cmake-3.22/Modules/FindPkgConfig.cmake:825 (_pkg_check_modules_internal)
-  src/plugins/mpris/CMakeLists.txt:6 (pkg_check_modules)
+Mind including the `/build/source/build/CMakeFiles/CMakeOutput.log` for inspection, that would be helpful.
 
+First things that come to my mind:
 
--- Configuring incomplete, errors occurred!
-See also "/build/source/build/CMakeFiles/CMakeOutput.log".
-```
-
-I have no idea why, though - as far as I can tell, you didn't change anything about how systemd gets passed in.
+* Could #168169 already have broken the build?
+* Should the [`./0001-apple-cmake.patch`](https://github.com/NixOS/nixpkgs/pull/168173/files#diff-42e5fe038cc196f02aa39302b8687810c3362c8cb74253b00dc4e9c63e02a4c0) be only applied on Darwin? It shouldn't affect how CMake runs on Linux, but who knows…
