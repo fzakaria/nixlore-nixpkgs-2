@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer: 15.26.4 -> 15.29.4
-Date: Tue, 10 May 2022 14:41:00 +0000
-Message-ID: <172157.merged.1652193660@nixpkgs.nixlore.dev>
-In-Reply-To: <172157@nixpkgs.nixlore.dev>
-References: <172157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goawk: 1.16.0 -> 1.18.0
+Date: Tue, 10 May 2022 14:41:17 +0000
+Message-ID: <172301.c1122488722@nixpkgs.nixlore.dev>
+In-Reply-To: <172301@nixpkgs.nixlore.dev>
+References: <172301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172157
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172301#issuecomment-1122488722
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5076c4c21b5328eb23932fd895c8da4d6c0dc834.
+> There should be comments explaining why they fail
+
+Updated commit message with the excerpt from tests run.
