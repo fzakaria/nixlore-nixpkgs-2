@@ -1,13 +1,13 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coq propagate ocamlBuildInputs
-Date: Tue, 10 May 2022 14:25:36 +0000
-Message-ID: <161977.rc869307835@nixpkgs.nixlore.dev>
+Date: Tue, 10 May 2022 14:52:49 +0000
+Message-ID: <161977.rc869339898@nixpkgs.nixlore.dev>
 In-Reply-To: <161977.rc866092823@nixpkgs.nixlore.dev>
 References: <161977@nixpkgs.nixlore.dev> <161977.rc866092823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161977#discussion_r869307835
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161977#discussion_r869339898
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = (with coq.ocamlPackages; [ cppo ocamlbuild ]);
 > +  propagatedBuildInputs = [ coq-ext-lib ];
 
-> 
-
-Does it?
+Yes. It is not used at build time.
