@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.validict: init at 0.5.1
-Date: Tue, 10 May 2022 22:44:41 +0000
-Message-ID: <171558.rc869733192@nixpkgs.nixlore.dev>
+Date: Tue, 10 May 2022 22:59:34 +0000
+Message-ID: <171558.rc869739858@nixpkgs.nixlore.dev>
 In-Reply-To: <171558.rc868051125@nixpkgs.nixlore.dev>
 References: <171558@nixpkgs.nixlore.dev> <171558.rc868051125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171558#discussion_r869733192
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171558#discussion_r869739858
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ flit ];
 
-It is run at build time to build the package hence it goes to nativeBuildInputs.
+Okay. My bad
