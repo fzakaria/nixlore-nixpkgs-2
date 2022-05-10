@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird-sequoia: init 91.4.1+1.2.1
-Date: Mon, 09 May 2022 13:48:31 +0000
-Message-ID: <153590.rc868035536@nixpkgs.nixlore.dev>
-In-Reply-To: <153590.patch.afb9ca6df4a6@nixpkgs.nixlore.dev>
-References: <153590@nixpkgs.nixlore.dev> <153590.patch.afb9ca6df4a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surge-XT: unstable-2021-12-11 -> 1.0.1
+Date: Tue, 10 May 2022 17:04:17 +0000
+Message-ID: <154044.c1122652473@nixpkgs.nixlore.dev>
+In-Reply-To: <154044@nixpkgs.nixlore.dev>
+References: <154044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153590#discussion_r868035536
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154044#issuecomment-1122652473
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix b/pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +        substituteInPlace "$file" --replace "${originalPackage}" "$out"
-> +      done
-> +      chmod -w $out/bin
-> +    '';
-> +
-> +  });
-> +in
-> +thunderbird-sequoia
-
-```suggestion
-  })
-```
+@Artturin I asked upstream, and they say they consciously chose this name and that spaces are valid characters in binary names. 
+They also said it would probably work if we change the name.
+May I ask why you requested this change?
