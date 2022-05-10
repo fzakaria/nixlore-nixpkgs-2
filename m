@@ -1,15 +1,15 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-cal: init at 0.1.3
-Date: Tue, 10 May 2022 14:54:19 +0000
-Message-ID: <172187.r967925572@nixpkgs.nixlore.dev>
-In-Reply-To: <172187@nixpkgs.nixlore.dev>
-References: <172187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] Fix broken CMake-generated pkg-config files
+Date: Tue, 10 May 2022 14:56:31 +0000
+Message-ID: <172150.c1122507435@nixpkgs.nixlore.dev>
+In-Reply-To: <172150@nixpkgs.nixlore.dev>
+References: <172150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172187#pullrequestreview-967925572
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#issuecomment-1122507435
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://github.com/NixOS/nixpkgs/pull/172347
