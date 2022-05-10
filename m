@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aws-lambda-builders: 1.15.0 -> 1.16.0
-Date: Tue, 10 May 2022 09:32:23 +0000
-Message-ID: <172314.patch.4fbc3657db02@nixpkgs.nixlore.dev>
-In-Reply-To: <172314@nixpkgs.nixlore.dev>
-References: <172314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch-lightning: add missing torchmetrics dependency
+Date: Tue, 10 May 2022 09:33:51 +0000
+Message-ID: <172300.rc869029009@nixpkgs.nixlore.dev>
+In-Reply-To: <172300.patch.291a12d9a77c@nixpkgs.nixlore.dev>
+References: <172300@nixpkgs.nixlore.dev> <172300.patch.291a12d9a77c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172314/commits/4fbc3657db02f9739f2009fbb924aad2ac93ebf1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300#discussion_r869029009
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  # Let the user bring their own instance
+> +  buildInputs = [
+> +    pytorch
+> +  ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "PyTorchLightning";
 
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-index ce5c753a4af8..6d4baf0f553e 100644
---- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "aws-lambda-builders";
--  version = "1.15.0";
-+  version = "1.16.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "awslabs";
-     repo = "aws-lambda-builders";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-kXglpj82e+LzUI6SW86wyfG2lGVnL/PsrTNsseg4VYk=";
-+    sha256 = "sha256-XJDukyYTtnAHiHACi5gEJ9VPjqv8Y4V7oe4q3l5fpMA=";
-   };
- 
-   propagatedBuildInputs = [
+src should go before any buildInputs.
