@@ -1,47 +1,27 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] makeBinaryWrapper: add comment
-Date: Tue, 10 May 2022 18:15:19 +0000
-Message-ID: <172366.patch.3e385d9a8262@nixpkgs.nixlore.dev>
-In-Reply-To: <172366@nixpkgs.nixlore.dev>
-References: <172366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: use non-binary wrapper for wrapGAppsHook where appropriate
+Date: Tue, 10 May 2022 18:17:40 +0000
+Message-ID: <172320.rc869550083@nixpkgs.nixlore.dev>
+In-Reply-To: <172320.rc869185973@nixpkgs.nixlore.dev>
+References: <172320@nixpkgs.nixlore.dev> <172320.rc869185973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366/commits/3e385d9a8262fedc647f59aebc5464d7a9212c1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172320#discussion_r869550083
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../build-support/setup-hooks/make-binary-wrapper/default.nix | 4 +---
- pkgs/test/default.nix                                         | 2 ++
- 2 files changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -68,7 +68,12 @@ let
+> [...]
+>      runtimeDependencies = lib.optional stdenv.isLinux [ (lib.getLib systemd) fontconfig.lib libdbusmenu ];
+>  
+> -    nativeBuildInputs = [ unzip ] ++ lib.optionals stdenv.isLinux [ autoPatchelfHook nodePackages.asar wrapGAppsHook ];
+> +    nativeBuildInputs = [ unzip ]
+> +      ++ lib.optionals stdenv.isLinux [
+> +        autoPatchelfHook
+> +        nodePackages.asar
+> +        (wrapGAppsHook.override { makeBinaryWrapper = makeWrapper; })
 
-diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-index 318624011b7a..fd0fa3ea0097 100644
---- a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-+++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-@@ -15,9 +15,7 @@ makeSetupHook {
-     ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) darwin.cctools;
- 
-   substitutions = {
--    cc = let
--      san = lib.escapeShellArgs (map (s: "-fsanitize=${s}") sanitizers);
--    in "${cc}/bin/cc ${san}";
-+    cc = "${cc}/bin/cc ${lib.escapeShellArgs (map (s: "-fsanitize=${s}") sanitizers)}";
- 
-     # Extract the function call used to create a binary wrapper from its embedded docstring
-     passthru.extractCmd = writeShellScript "extract-binary-wrapper-cmd" ''
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index e32534989589..4b850f1509c2 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -74,6 +74,8 @@ with pkgs;
-   makeWrapper = callPackage ./make-wrapper { };
-   makeBinaryWrapper = callPackage ./make-binary-wrapper {
-     makeBinaryWrapper = pkgs.makeBinaryWrapper.override {
-+      # Enable sanitizers in the tests only, to avoid the performance cost in regular usage.
-+      # The sanitizers cause errors on aarch64-darwin, see https://github.com/NixOS/nixpkgs/pull/150079#issuecomment-994132734
-       sanitizers = pkgs.lib.optionals (! (pkgs.stdenv.isDarwin && pkgs.stdenv.isAarch64))
-         [ "undefined" "address" ];
-     };
+https://github.com/NixOS/nixpkgs/pull/172366
