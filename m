@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: fix usage of gappsWrapperArgs with binary wrapper
-Date: Tue, 10 May 2022 09:56:13 +0000
-Message-ID: <172315.c1122178814@nixpkgs.nixlore.dev>
-In-Reply-To: <172315@nixpkgs.nixlore.dev>
-References: <172315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] envoy: fix sha256 for x86_64-linux/aarch64-linux
+Date: Tue, 10 May 2022 09:56:22 +0000
+Message-ID: <172284.c1122178977@nixpkgs.nixlore.dev>
+In-Reply-To: <172284@nixpkgs.nixlore.dev>
+References: <172284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172315#issuecomment-1122178814
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172284#issuecomment-1122178977
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah ok, while this does work, it has the side effect of only creating a single non-binary wrapper (contrary to my intention), so should probably not be merged as is..
+I can confirm that it builds on linux at least (and that, indeed, it takes a while... :joy:)
