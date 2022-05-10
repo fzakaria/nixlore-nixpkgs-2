@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: fix usage of gappsWrapperArgs with binary wrapper
-Date: Tue, 10 May 2022 09:38:02 +0000
-Message-ID: <172315.c1122160750@nixpkgs.nixlore.dev>
-In-Reply-To: <172315@nixpkgs.nixlore.dev>
-References: <172315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: expand jceb's name
+Date: Tue, 10 May 2022 09:40:55 +0000
+Message-ID: <172312.c1122163595@nixpkgs.nixlore.dev>
+In-Reply-To: <172312@nixpkgs.nixlore.dev>
+References: <172312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172315#issuecomment-1122160750
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172312#issuecomment-1122163595
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I successfully ran the `nixosTests`, and verified locally that this fixes the issue.
+You seem to have typo'd maintainers-list in the commit title, can you fix that?
