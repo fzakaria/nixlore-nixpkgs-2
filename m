@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "chasecaleb" <chasecaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple-source-release: deprecate phases
-Date: Sun, 08 May 2022 18:22:22 +0000
-Message-ID: <161535.c1120464990@nixpkgs.nixlore.dev>
-In-Reply-To: <161535@nixpkgs.nixlore.dev>
-References: <161535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: populate load-path recursively
+Date: Tue, 10 May 2022 18:35:12 +0000
+Message-ID: <161445.c1122736197@nixpkgs.nixlore.dev>
+In-Reply-To: <161445@nixpkgs.nixlore.dev>
+References: <161445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161535#issuecomment-1120464990
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161445#issuecomment-1122736197
+X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build stdenv
+@adisbladis You appear to be the code owner of this file. Thoughts?
