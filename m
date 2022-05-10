@@ -1,31 +1,31 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] tree-wide: SDL may not have a .dev
-Date: Tue, 10 May 2022 07:36:47 +0000
-Message-ID: <172299.patch.e6d7b92e61d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] tree-wide: SDL may not have a .dev
+Date: Tue, 10 May 2022 07:36:48 +0000
+Message-ID: <172299.patch.19c51f593acc@nixpkgs.nixlore.dev>
 In-Reply-To: <172299@nixpkgs.nixlore.dev>
 References: <172299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299/commits/e6d7b92e61d5286931649db52cb6af719c4fa93c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299/commits/19c51f593acc27319033637f06fb667902fb0d21
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/liquidwar/default.nix | 2 +-
+ pkgs/games/meritous/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/games/liquidwar/default.nix b/pkgs/games/liquidwar/default.nix
-index 827c7d696c77..e012886c884d 100644
---- a/pkgs/games/liquidwar/default.nix
-+++ b/pkgs/games/liquidwar/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-   ;
- 
-   # To avoid problems finding SDL_types.h.
--  configureFlags = [ "CFLAGS=-I${SDL.dev}/include/SDL" ];
-+  configureFlags = [ "CFLAGS=-I${lib.getDev SDL}/include/SDL" ];
- 
-   meta = with lib; {
-     description = "Quick tactics game";
+diff --git a/pkgs/games/meritous/default.nix b/pkgs/games/meritous/default.nix
+index e7dd1bee70c9..c7631f2370db 100644
+--- a/pkgs/games/meritous/default.nix
++++ b/pkgs/games/meritous/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+   prePatch = ''
+     substituteInPlace Makefile \
+       --replace "CPPFLAGS +=" "CPPFLAGS += -DSAVES_IN_HOME -DDATADIR=\\\"$out/share/meritous\\\"" \
+-      --replace sld-config ${SDL.dev}/bin/sdl-config
++      --replace sld-config ${lib.getDev SDL}/bin/sdl-config
+     substituteInPlace src/audio.c \
+       --replace "filename[64]" "filename[256]"
+   '';
