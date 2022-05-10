@@ -1,12 +1,12 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.py-deprecate: init at 0.3.2
-Date: Tue, 10 May 2022 07:39:15 +0000
-Message-ID: <172300.patch.f6abbe3b3276@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.torchmetrics: init at 0.8.1
+Date: Tue, 10 May 2022 07:39:16 +0000
+Message-ID: <172300.patch.defebc5bb9a7@nixpkgs.nixlore.dev>
 In-Reply-To: <172300@nixpkgs.nixlore.dev>
 References: <172300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300/commits/f6abbe3b3276888b387a2efa5732cf515830c64f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300/commits/defebc5bb9a74a9abc27150f4990713e67f9713a
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,100 @@ Content-Transfer-Encoding: 8bit
 
 ...needed for pytorch-lightning
 ---
- .../python-modules/py-deprecate/default.nix   | 39 +++++++++++++++++++
+ .../python-modules/py-deprecate/default.nix   |  2 +-
+ .../python-modules/torchmetrics/default.nix   | 76 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-deprecate/default.nix
+ 3 files changed, 79 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/torchmetrics/default.nix
 
 diff --git a/pkgs/development/python-modules/py-deprecate/default.nix b/pkgs/development/python-modules/py-deprecate/default.nix
-new file mode 100644
-index 000000000000..12ea2b7ce9e2
---- /dev/null
+index 12ea2b7ce9e2..ff921789bbfd 100644
+--- a/pkgs/development/python-modules/py-deprecate/default.nix
 +++ b/pkgs/development/python-modules/py-deprecate/default.nix
-@@ -0,0 +1,39 @@
+@@ -28,7 +28,7 @@ buildPythonPackage {
+   pythonImportsCheck = [ "deprecate" ];
+ 
+   meta = with lib; {
+-    description = "A python module for marking deprecated functions or classes and re-routing to the new successors' instance. Used by torchmetrics";
++    description = "A module for marking deprecated functions or classes and re-routing to the new successors' instance. Used by torchmetrics";
+     homepage = "https://borda.github.io/pyDeprecate/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [
+diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
+new file mode 100644
+index 000000000000..fc2f6cf75356
+--- /dev/null
++++ b/pkgs/development/python-modules/torchmetrics/default.nix
+@@ -0,0 +1,76 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pytestCheckHook
++, cloudpickle
 +, scikit-learn
++, scikitimage
++, packaging
++, psutil
++, py-deprecate
 +, pytorch
++, pytestCheckHook
++, torchmetrics
 +}:
 +
 +let
-+  pname = "py-deprecate";
-+  version = "0.3.2";
++  pname = "torchmetrics";
++  version = "0.8.1";
 +in
 +buildPythonPackage {
 +  inherit pname version;
 +
 +  src = fetchFromGitHub {
-+    owner = "Borda";
-+    repo = "pyDeprecate";
++    owner = "PyTorchLightning";
++    repo = "metrics";
 +    rev = "v${version}";
-+    hash = "sha256-84RmQvLxwtLPQk3hX7Q6eeJeejhrO3t+mc95W1E85Fg=";
++    hash = "sha256-AryEhYAeC97dO2pgHoz0Y9F//DVdX6RfCa80gI56iz4=";
 +  };
 +
-+  checkInputs = [
-+    pytestCheckHook
-+    scikit-learn
++  propagatedBuildInputs = [
++    packaging
++    py-deprecate
 +  ];
 +
-+  pythonImportsCheck = [ "deprecate" ];
++  # Let the user bring their own instance
++  buildInputs = [
++    pytorch
++  ];
++
++  checkInputs = [
++    scikit-learn
++    scikitimage
++    cloudpickle
++    psutil
++    pytestCheckHook
++  ];
++
++  # A cyclic dependency in: integrations/test_lightning.py
++  doCheck = false;
++  passthru.tests.check = torchmetrics.overridePythonAttrs (_: {
++    doCheck = true;
++  });
++
++  disabledTestPaths = [
++    # These require too many "leftpad-level" dependencies
++    "tests/text"
++    "tests/audio"
++    "tests/image"
++
++    # A few non-deterministic things like test_check_compute_groups_is_faster
++    "tests/bases/test_collections.py"
++  ];
++
++  pythonImportsCheck = [
++    "torchmetrics"
++  ];
 +
 +  meta = with lib; {
-+    description = "A python module for marking deprecated functions or classes and re-routing to the new successors' instance. Used by torchmetrics";
-+    homepage = "https://borda.github.io/pyDeprecate/";
++    description = "Machine learning metrics for distributed, scalable PyTorch applications (used in pytorch-lightning)";
++    homepage = "https://torchmetrics.readthedocs.io";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [
 +      SomeoneSerge
@@ -65,15 +116,15 @@ index 000000000000..12ea2b7ce9e2
 +}
 +
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2a95daf3a550..a5607542ac62 100644
+index a5607542ac62..e96811a02073 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5841,6 +5841,8 @@ in {
+@@ -10362,6 +10362,8 @@ in {
  
-   python-nvd3 = callPackage ../development/python-modules/python-nvd3 { };
+   torchgpipe = callPackage ../development/python-modules/torchgpipe { };
  
-+  py-deprecate = callPackage ../development/python-modules/py-deprecate { };
++  torchmetrics = callPackage ../development/python-modules/torchmetrics { };
 +
-   nwdiag = callPackage ../development/python-modules/nwdiag { };
+   torchinfo = callPackage ../development/python-modules/torchinfo { };
  
-   oasatelematics = callPackage ../development/python-modules/oasatelematics { };
+   torchvision = callPackage ../development/python-modules/torchvision { };
