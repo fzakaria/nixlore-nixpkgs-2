@@ -1,29 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dpdk: 21.11 -> 22.03
-Date: Tue, 10 May 2022 12:58:20 +0000
-Message-ID: <171648.rc869204207@nixpkgs.nixlore.dev>
-In-Reply-To: <171648.rc868984525@nixpkgs.nixlore.dev>
-References: <171648@nixpkgs.nixlore.dev> <171648.rc868984525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.12.9 -> 1.13.8
+Date: Tue, 10 May 2022 13:05:37 +0000
+Message-ID: <171583.c1122363606@nixpkgs.nixlore.dev>
+In-Reply-To: <171583@nixpkgs.nixlore.dev>
+References: <171583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171648#discussion_r869204207
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171583#issuecomment-1122363606
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/spdk/default.nix b/pkgs/development/libraries/spdk/default.nix
-> @@ -10,9 +10,19 @@
-> [...]
->  , openssl
-> +, fetchurl
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +let
-> +  # The old version has some CVEs howver they should not affect SPDK's usage of the framework: https://github.com/NixOS/nixpkgs/pull/171648#issuecomment-1121964568
-> +  dpdk' = dpdk.overrideAttrs (old: rec {
+> I believe that since [lwindolf/liferea@ab84955](https://github.com/lwindolf/liferea/commit/ab849555164bc3a6a287bd6a88ad5f83633efe8f) fribidi is required, although for some reason liferea build process doesn't error on missing header.
 
-> One thing I might suggest though is using specifically spdk's dpdk fork rather than upstream dpdk?
-
-That's what I meant
+Probably it is automatically found because it is propagated from other dependencies. I see that [`gtk3` propagates `fribidi`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gtk/3.x.nix#L128).
