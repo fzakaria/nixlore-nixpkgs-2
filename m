@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Hydra updates 2
-Date: Tue, 10 May 2022 12:00:29 +0000
-Message-ID: <172242.c1122296629@nixpkgs.nixlore.dev>
-In-Reply-To: <172242@nixpkgs.nixlore.dev>
-References: <172242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: use non-binary wrapper for wrapGAppsHook where appropriate
+Date: Tue, 10 May 2022 12:00:43 +0000
+Message-ID: <172320.c1122296916@nixpkgs.nixlore.dev>
+In-Reply-To: <172320@nixpkgs.nixlore.dev>
+References: <172320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172242#issuecomment-1122296629
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172320#issuecomment-1122296916
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting `error: undefined variable 'CatalystPluginUnicodeEncoding'` now on my `nixpkgs-review` runs. Is this related?
+There are also cases like [this](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/window-managers/sway/wrapper.nix) where the implementation is "leaked" to users, but Its not very likely somebody relies on injecting shell code there?
