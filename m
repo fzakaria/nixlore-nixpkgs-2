@@ -1,15 +1,21 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nodejs inside docker image using dockerTools.buildImage cannot start in NixOS (but starts in Ubuntu)
-Date: Tue, 10 May 2022 04:54:02 +0000
-Message-ID: <170279.c1121931027@nixpkgs.nixlore.dev>
-In-Reply-To: <170279@nixpkgs.nixlore.dev>
-References: <170279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] featherpad: 1.1.1 -> 1.2.0
+Date: Tue, 10 May 2022 10:10:22 +0000
+Message-ID: <170219.r967514428@nixpkgs.nixlore.dev>
+In-Reply-To: <170219@nixpkgs.nixlore.dev>
+References: <170219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170279#issuecomment-1121931027
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170219#pullrequestreview-967514428
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's possible that some default docker configuration has changed recently.
+Approved.
+
+tested on nixos-unstable amd64, works fine
+
+changes looks good to me
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
