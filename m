@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recutils: disable Clang "format" hardening
-Date: Tue, 10 May 2022 01:36:46 +0000
-Message-ID: <172248.merged.1652146606@nixpkgs.nixlore.dev>
-In-Reply-To: <172248@nixpkgs.nixlore.dev>
-References: <172248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itpp: fix build
+Date: Tue, 10 May 2022 01:37:28 +0000
+Message-ID: <172254.r967061368@nixpkgs.nixlore.dev>
+In-Reply-To: <172254@nixpkgs.nixlore.dev>
+References: <172254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172248
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172254#pullrequestreview-967061368
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b428db12208598970f03a79e4a90053bb4f4fb34.
+Approved.
+
+Reviewed-by: andrew-d <andrew-d@users.noreply.github.com>
