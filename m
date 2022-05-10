@@ -1,27 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 29.4.6 -> 31.0.0
-Date: Tue, 10 May 2022 20:50:44 +0000
-Message-ID: <172384.rc869669159@nixpkgs.nixlore.dev>
-In-Reply-To: <172384.patch.0ae3ed37c198@nixpkgs.nixlore.dev>
-References: <172384@nixpkgs.nixlore.dev> <172384.patch.0ae3ed37c198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vyper: relax semantic-version dependency
+Date: Tue, 10 May 2022 20:52:40 +0000
+Message-ID: <172350.rc869670492@nixpkgs.nixlore.dev>
+In-Reply-To: <172350.rc869665353@nixpkgs.nixlore.dev>
+References: <172350@nixpkgs.nixlore.dev> <172350.rc869665353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172384#discussion_r869669159
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172350#discussion_r869670492
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-> @@ -139,14 +141,9 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
+> @@ -10,18 +23,27 @@ let
 > [...]
-> +    # Install official branding stuff
->      desktop-file-install --dir=$out/share/applications \
->        ./palemoon/branding/official/palemoon.desktop
-> -
-> -    # Install official branding icons
->      for iconname in default{16,22,24,32,48,256} mozicon128; do
->        n=''${iconname//[^0-9]/}
->        size=$n"x"$n
+>  
+> +in
+>  buildPythonPackage rec {
+>    pname = "vyper";
+>    version = "0.3.1";
+> +  format = "setuptools";
+> +
+> +  disabled = pythonOlder "3.7" || pythonAtLeast "3.10";
 
-The official branding wasn't moved out of these paths like in v30, yay.
+This version doesn't support Python 3.10, that's why I set it on disabled. If this was updated to the current version on upstream (which indicates it supports Python 3.10), then would agree on moving it to `meta.broken`.
