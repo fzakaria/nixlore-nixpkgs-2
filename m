@@ -1,41 +1,73 @@
-From: "grindhold" <grindhold@users.noreply.github.com>
+From: "grindhold" <grindhold@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] livechart: init at 1.9.1
-Date: Tue, 10 May 2022 12:38:12 +0000
-Message-ID: <172332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] livechart: init at 1.9.1
+Date: Tue, 10 May 2022 12:38:13 +0000
+Message-ID: <172332.patch.e23a6eba2232@nixpkgs.nixlore.dev>
+In-Reply-To: <172332@nixpkgs.nixlore.dev>
+References: <172332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172332/commits/e23a6eba223227c05abddc66e1fd4eb0f9b85692
 X-GitHub-Login: grindhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Packaged @lcallarec 's Gtk3 graphing library live-chart.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172332
-base-commit: 7d673c71c1a838dc8e2b51e3e48e719f6629fc67
+ .../libraries/livechart/default.nix           | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/libraries/livechart/default.nix
+
+diff --git a/pkgs/development/libraries/livechart/default.nix b/pkgs/development/libraries/livechart/default.nix
+new file mode 100644
+index 000000000000..42134eefef0a
+--- /dev/null
++++ b/pkgs/development/libraries/livechart/default.nix
+@@ -0,0 +1,34 @@
++{lib, stdenv, fetchFromGitHub, vala, meson, ninja, pkg-config, gtk3, glib, libgee}:
++
++stdenv.mkDerivation rec {
++  pname = "livechart";
++  version = "1.9.1";
++
++  src = fetchFromGitHub {
++    owner = "lcallarec";
++    repo = "live-chart";
++    rev = version;
++    hash = "sha256:0kiiih7ynjzppbks3zl3m3xj9gnl3slyf6n0ixyfr0j8nvgrwxgc";
++  };
++
++  nativeBuildInputs = [
++    vala
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    gtk3
++    glib
++    libgee
++  ];
++
++  meta = with lib; {
++    description = "Graph plotting widget for GTK 3";
++    homepage = "https://github.com/lcallarec/live-chart";
++    maintainers = with maintainers; [ grindhold ];
++    license = licenses.mit;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 786dcac3eea8..d3c0396cfd70 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -759,6 +759,8 @@ with pkgs;
+ 
+   libredirect = callPackage ../build-support/libredirect { };
+ 
++  livechart = callPackage ../development/libraries/livechart { };
++
+   madonctl = callPackage ../applications/misc/madonctl { };
+ 
+   copyDesktopItems = makeSetupHook { } ../build-support/setup-hooks/copy-desktop-items.sh;
