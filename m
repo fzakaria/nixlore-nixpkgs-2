@@ -1,63 +1,31 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fnc: 0.10 -> 0.12
-Date: Tue, 10 May 2022 09:17:26 +0000
-Message-ID: <172310.patch.6afb6d4032ad@nixpkgs.nixlore.dev>
-In-Reply-To: <172310@nixpkgs.nixlore.dev>
-References: <172310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpulseaudio: fix build on x86_64-darwin
+Date: Tue, 10 May 2022 09:24:52 +0000
+Message-ID: <172307.rc869020524@nixpkgs.nixlore.dev>
+In-Reply-To: <172307.patch.ee67a98c5850@nixpkgs.nixlore.dev>
+References: <172307@nixpkgs.nixlore.dev> <172307.patch.ee67a98c5850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172310/commits/6afb6d4032adb78d50bd52cbac9bd33ec6f23c01
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172307#discussion_r869020524
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Install checks are removed, courtesy: https://fnc.bsdbox.org/info/9b191697d6
----
- .../version-management/fnc/default.nix        | 21 ++-----------------
- 1 file changed, 2 insertions(+), 19 deletions(-)
+> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+> @@ -45,6 +45,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # TODO (not sent upstream)
+> +    ./0002-Ignore-SCM_CREDS-on-macOS.patch
+> +    ./0003-Disable-z-nodelete-on-darwin.patch
+> +    ./0004-Prefer-clock_gettime.patch
+> +    ./0005-Include-poll-posix.c-on-darwin.patch
+> +    ./0006-Only-use-version-script-on-GNU-ish-linkers.patch
+> +    ./0007-Adapt-undefined-link-args-per-linker.patch
+> +    ./0008-Use-correct-semaphore-on-darwin.patch
 
-diff --git a/pkgs/applications/version-management/fnc/default.nix b/pkgs/applications/version-management/fnc/default.nix
-index 3d0c7a9cd309..564bcdc5897b 100644
---- a/pkgs/applications/version-management/fnc/default.nix
-+++ b/pkgs/applications/version-management/fnc/default.nix
-@@ -2,22 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fnc";
--  version = "0.10";
-+  version = "0.12";
- 
-   src = fetchurl {
-     url = "https://fnc.bsdbox.org/tarball/${version}/fnc-${version}.tar.gz";
--    sha256 = "1phqxh0afky7q2qmhgjlsq1awbv4254yd8wpzxlww4p7a57cp0lk";
-+    sha256 = "05cg8id4d1ia8y60y3x23167bl1rn2fdpkf1jfj3aklhlihvkbxd";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "sqlite3-upgrade.patch";
--      url = "https://fnc.bsdbox.org/vpatch?from=12e8919d436f52ca&to=091ce838edf67f1d";
--      sha256 = "sha256-uKSO+lCY6h7Wkv5T7zeagMbpDxj6oirA/bty6i6Py8s=";
--    })
--  ];
--  patchFlags = [ "-p0" ];
--
-   buildInputs = [ libiconv ncurses zlib ];
- 
-   makeFlags = [ "PREFIX=$(out)" ];
-@@ -26,14 +17,6 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-   '';
- 
--  doInstallCheck = true;
--
--  installCheckPhase = ''
--    runHook preInstallCheck
--    test "$($out/bin/fnc --version)" = '${pname} ${version}'
--    runHook postInstallCheck
--  '';
--
-   meta = with lib; {
-     description = "Interactive ncurses browser for Fossil repositories";
-     longDescription = ''
+I am not sure how I feel about all those non-upstreamed patches. For one thing they should only affect Darwin, but for other I feel like this will introduce a huge amount of burden until we upstream them (and I am not really interested in doing so, since I have no context).
+
+I would propose that we make them conditional for Darwin and let it break on the next release (that is already cut in `master` but not released yet AFAIK), just to ship it to 22.05. Them on `master` after PA 16.0 bump it will probably break again, but we can go and merge and eventually someone interested in Darwin can fix the patches later. WDYT?
+
+BTW, my reasoning for this is that this package seems broken in `master` for a long time, and the only reason it got to our attention right now is the ZHF. So it doesn't seem a package that darwin users care too much (it is not dependency for a huge amount of packages there).
