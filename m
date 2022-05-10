@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envoy: fix sha256 for x86_64-linux/aarch64-linux
-Date: Tue, 10 May 2022 17:36:03 +0000
-Message-ID: <172284.c1122683324@nixpkgs.nixlore.dev>
-In-Reply-To: <172284@nixpkgs.nixlore.dev>
-References: <172284@nixpkgs.nixlore.dev>
+Subject: Re: spaceship not installed properly after upgrade - $fpath issue?
+Date: Tue, 10 May 2022 17:38:12 +0000
+Message-ID: <172213.c1122685127@nixpkgs.nixlore.dev>
+In-Reply-To: <172213@nixpkgs.nixlore.dev>
+References: <172213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172284#issuecomment-1122683324
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172213#issuecomment-1122685127
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually diffoscope cases like this to try to track it down
+Just did another nixos-rebuild and the problem went away!
