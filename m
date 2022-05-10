@@ -1,60 +1,44 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] libast: 0.7.1 -> 0.8
-Date: Tue, 10 May 2022 03:39:57 +0000
-Message-ID: <172276.patch.8cc63bb78667@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] eterm: reformat knownVulnerabilities message
+Date: Tue, 10 May 2022 03:39:58 +0000
+Message-ID: <172276.patch.3f898ed15a4b@nixpkgs.nixlore.dev>
 In-Reply-To: <172276@nixpkgs.nixlore.dev>
 References: <172276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172276/commits/8cc63bb7866788e582d05c6209abfb5006805b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172276/commits/3f898ed15a4bc20a14687b2384bd991ad7837d6c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also, with a link to CVE entry
 ---
- pkgs/development/libraries/libast/default.nix | 25 +++++++++++++------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+ pkgs/applications/terminal-emulators/eterm/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libast/default.nix b/pkgs/development/libraries/libast/default.nix
-index b48971bc4313..f4dae188f31c 100644
---- a/pkgs/development/libraries/libast/default.nix
-+++ b/pkgs/development/libraries/libast/default.nix
-@@ -1,20 +1,29 @@
--{ lib, stdenv, fetchurl
--, pkg-config }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, pkg-config
-+}:
+diff --git a/pkgs/applications/terminal-emulators/eterm/default.nix b/pkgs/applications/terminal-emulators/eterm/default.nix
+index 769104fea431..a0bccbfcb1ed 100644
+--- a/pkgs/applications/terminal-emulators/eterm/default.nix
++++ b/pkgs/applications/terminal-emulators/eterm/default.nix
+@@ -13,7 +13,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "libast";
--  version = "0.7.1";
-+  version = "0.8";
+   pname = "eterm";
+-  version = "0.9.6-unstable=2020-03-03";
++  version = "0.9.6+date=2020-03-03";
  
--  src = fetchurl {
--    url = "http://www.eterm.org/download/${pname}-${version}.tar.gz";
--    sha256 = "1w7bs46r4lykfd83kc3bg9i1rxzzlb4ydk23ikf8mx8avz05q1aj";
-+  src = fetchFromGitHub {
-+    owner = "mej";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-rnqToFi+d6D6O+JDHQxkVjTc/0RBag6Jqv4uDcE4PNc=";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
- 
-   meta = with lib; {
-+    inherit (src.meta) homepage;
-     description = "Library of Assorted Spiffy Things";
--    homepage = "https://www.eterm.org";
-     license = licenses.bsd2;
+   src = fetchFromGitHub {
+     owner = "mej";
+@@ -43,7 +43,10 @@ stdenv.mkDerivation rec {
      maintainers = [ maintainers.AndersonTorres ];
-     platforms = platforms.unix;
+     platforms = platforms.linux;
+     knownVulnerabilities = [
+-      "Usage of ANSI escape sequences causes unexpected newline-termination, leading to unexpected command execution (https://www.openwall.com/lists/oss-security/2021/05/17/1)"
++      ''Usage of ANSI escape sequences causes unexpected newline-termination,
++        leading to unexpected command execution. More info at:
++        - https://www.cve.org/CVERecord?id=CVE-2021-33477
++        - https://www.openwall.com/lists/oss-security/2021/05/17/1''
+     ];
+   };
+ }
