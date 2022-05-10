@@ -1,17 +1,24 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Hydra updates 2
-Date: Tue, 10 May 2022 12:06:10 +0000
-Message-ID: <172242.c1122302352@nixpkgs.nixlore.dev>
-In-Reply-To: <172242@nixpkgs.nixlore.dev>
-References: <172242@nixpkgs.nixlore.dev>
+Subject: Re: nixosTest: pass additional python libraries to testScript
+Date: Tue, 10 May 2022 12:06:55 +0000
+Message-ID: <172325.c1122303166@nixpkgs.nixlore.dev>
+In-Reply-To: <172325@nixpkgs.nixlore.dev>
+References: <172325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172242#issuecomment-1122302352
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172325#issuecomment-1122303166
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aww, that's an alias apparently. Needs a fixup (maybe I'll have time this evening to pick that up).
+Hi,
 
-https://github.com/NixOS/nixpkgs/blob/117f62e72ef58431d73ad6e903b71938ee13bc61/pkgs/top-level/perl-packages.nix#L25551
+yes, it totally makes sense to make this configurable.
+
+I think it could be done like this:
+
+- the test-driver derivation could be made an overridable package
+- the `makeTest` function in https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/testing-python.nix could take the test-driver out of those packages
+
+this way one could override the python interpreter package with some `python3.withPackages ...` selection and make the `makeTest` function use that. Does this sound sensible to you?
