@@ -1,67 +1,83 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] openbr: drop
-Date: Tue, 10 May 2022 20:40:59 +0000
-Message-ID: <172383.patch.0bd5909ea7ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] pdftk-legacy: drop
+Date: Tue, 10 May 2022 20:41:00 +0000
+Message-ID: <172383.patch.63453563237e@nixpkgs.nixlore.dev>
 In-Reply-To: <172383@nixpkgs.nixlore.dev>
 References: <172383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172383/commits/0bd5909ea7ae25fb5cd2667128d3c161abcbdb76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172383/commits/63453563237eb2868de6be359eb49a3090a836ac
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken since 2016-05-08
+Broken since 2020-08-24
 ---
- pkgs/development/libraries/openbr/default.nix | 27 -------------------
- pkgs/top-level/qt5-packages.nix               |  2 --
- 2 files changed, 29 deletions(-)
- delete mode 100644 pkgs/development/libraries/openbr/default.nix
+ pkgs/tools/typesetting/pdftk/legacy.nix | 44 -------------------------
+ pkgs/top-level/all-packages.nix         |  1 -
+ 2 files changed, 45 deletions(-)
+ delete mode 100644 pkgs/tools/typesetting/pdftk/legacy.nix
 
-diff --git a/pkgs/development/libraries/openbr/default.nix b/pkgs/development/libraries/openbr/default.nix
+diff --git a/pkgs/tools/typesetting/pdftk/legacy.nix b/pkgs/tools/typesetting/pdftk/legacy.nix
 deleted file mode 100644
-index 8e56e250ac40..000000000000
---- a/pkgs/development/libraries/openbr/default.nix
+index 189978870376..000000000000
+--- a/pkgs/tools/typesetting/pdftk/legacy.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, cmake, opencv, qtbase, qtsvg }:
+@@ -1,44 +0,0 @@
+-{ fetchurl, lib, stdenv, gcj, unzip }:
 -
--stdenv.mkDerivation {
+-stdenv.mkDerivation rec {
+-  pname = "pdftk";
+-  version = "2.02";
 -
--  version = "0.5";
--  pname = "openbr";
--
--  src = fetchFromGitHub {
--    owner = "biometrics";
--    repo = "openbr";
--    rev = "cc364a89a86698cd8d3052f42a3cb520c929b325";
--    sha256 = "12y00cf5dlzp9ciiwbihf6xhlkdxpydhscv5hwp83qjdllid9rrz";
+-  src = fetchurl {
+-    url = "https://www.pdflabs.com/tools/pdftk-the-pdf-toolkit/pdftk-${version}-src.zip";
+-    sha256 = "1hdq6zm2dx2f9h7bjrp6a1hfa1ywgkwydp14i2sszjiszljnm3qi";
 -  };
 -
--  buildInputs = [ opencv qtbase qtsvg ];
+-  nativeBuildInputs = [ gcj unzip ];
 -
--  nativeBuildInputs = [ cmake ];
+-  hardeningDisable = [ "fortify" "format" ];
+-
+-  preBuild = ''
+-    cd pdftk
+-    sed -e 's@/usr/bin/@@g' -i Makefile.*
+-    NIX_ENFORCE_PURITY= \
+-      make \
+-      LIBGCJ="${gcj.cc}/share/java/libgcj-${gcj.cc.version}.jar" \
+-      GCJ=gcj GCJH=gcjh GJAR=gjar \
+-      -iC ../java all
+-  '';
+-
+-  # Makefile.Debian has almost fitting defaults
+-  makeFlags = [ "-f" "Makefile.Debian" "VERSUFF=" ];
+-
+-  installPhase = ''
+-    mkdir -p $out/bin $out/share/man/man1
+-    cp pdftk $out/bin
+-    cp ../pdftk.1 $out/share/man/man1
+-  '';
+-
 -
 -  meta = {
--    description = "Open Source Biometric Recognition";
--    homepage = "http://openbiometrics.org/";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [flosse];
+-    description = "Simple tool for doing everyday things with PDF documents";
+-    homepage = "https://www.pdflabs.com/tools/pdftk-server/";
+-    license = lib.licenses.gpl2;
+-    maintainers = with lib.maintainers; [ raskin ];
 -    platforms = with lib.platforms; linux;
--    broken = true;
+-    broken = true; # Broken on Hydra since 2020-08-24
 -  };
 -}
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index 7629790d50d4..8551c5f9bff2 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -154,8 +154,6 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f48b2195a81a..f8d2ce064a78 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28856,7 +28856,6 @@ with pkgs;
+   pdftk = callPackage ../tools/typesetting/pdftk {
+     jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
+-  pdftk-legacy = lowPrio (callPackage ../tools/typesetting/pdftk/legacy.nix { });
+   pdfgrep  = callPackage ../tools/typesetting/pdfgrep { };
  
-   mlt = callPackage ../development/libraries/mlt/qt-5.nix { };
- 
--  openbr = callPackage ../development/libraries/openbr { };
--
-   phonon = callPackage ../development/libraries/phonon { };
- 
-   phonon-backend-gstreamer = callPackage ../development/libraries/phonon/backends/gstreamer.nix { };
+   pdfpc = callPackage ../applications/misc/pdfpc {
