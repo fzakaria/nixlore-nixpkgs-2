@@ -1,102 +1,47 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] makeShellWrapper: add explicitly named attribute
-Date: Tue, 10 May 2022 18:15:18 +0000
-Message-ID: <172366.patch.3c77d361b5e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] makeBinaryWrapper: add comment
+Date: Tue, 10 May 2022 18:15:19 +0000
+Message-ID: <172366.patch.3e385d9a8262@nixpkgs.nixlore.dev>
 In-Reply-To: <172366@nixpkgs.nixlore.dev>
 References: <172366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366/commits/3c77d361b5e8e8d9173282538067cce6bcc3cc29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366/commits/3e385d9a8262fedc647f59aebc5464d7a9212c1a
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So that things that use the makeShellWrapper/wrapProgramShell
-functions can depend on makeShellWrapper explicitly, which should ease
-migration in the future.
 ---
- .../networking/instant-messengers/discord/linux.nix           | 4 ++--
- pkgs/applications/science/logic/tlaplus/toolbox.nix           | 4 ++--
- pkgs/tools/security/cryptomator/default.nix                   | 4 ++--
- pkgs/top-level/all-packages.nix                               | 4 +++-
- 4 files changed, 9 insertions(+), 7 deletions(-)
+ .../build-support/setup-hooks/make-binary-wrapper/default.nix | 4 +---
+ pkgs/test/default.nix                                         | 2 ++
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index b36dc935f1ce..b960caa64d80 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -1,5 +1,5 @@
- { pname, version, src, meta, binaryName, desktopName, autoPatchelfHook
--, makeDesktopItem, lib, stdenv, wrapGAppsHook, makeWrapper, alsa-lib, at-spi2-atk
-+, makeDesktopItem, lib, stdenv, wrapGAppsHook, makeShellWrapper, alsa-lib, at-spi2-atk
- , at-spi2-core, atk, cairo, cups, dbus, expat, fontconfig, freetype, gdk-pixbuf
- , glib, gtk3, libcxx, libdrm, libnotify, libpulseaudio, libuuid, libX11
- , libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext, libXfixes
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     mesa
-     nss
-     wrapGAppsHook
--    makeWrapper
-+    makeShellWrapper
-   ];
+diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
+index 318624011b7a..fd0fa3ea0097 100644
+--- a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
++++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
+@@ -15,9 +15,7 @@ makeSetupHook {
+     ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) darwin.cctools;
  
-   dontWrapGApps = true;
-diff --git a/pkgs/applications/science/logic/tlaplus/toolbox.nix b/pkgs/applications/science/logic/tlaplus/toolbox.nix
-index ff763608cbab..3c53e66c8bd9 100644
---- a/pkgs/applications/science/logic/tlaplus/toolbox.nix
-+++ b/pkgs/applications/science/logic/tlaplus/toolbox.nix
-@@ -1,6 +1,6 @@
- { lib
- , fetchzip
--, makeWrapper
-+, makeShellWrapper
- , makeDesktopItem
- , stdenv
- , gtk3
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ gtk3 ];
+   substitutions = {
+-    cc = let
+-      san = lib.escapeShellArgs (map (s: "-fsanitize=${s}") sanitizers);
+-    in "${cc}/bin/cc ${san}";
++    cc = "${cc}/bin/cc ${lib.escapeShellArgs (map (s: "-fsanitize=${s}") sanitizers)}";
  
-   nativeBuildInputs = [
--    makeWrapper
-+    makeShellWrapper
-     wrapGAppsHook
-   ];
- 
-diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
-index 9517427fefd1..ccd5318ffb60 100644
---- a/pkgs/tools/security/cryptomator/default.nix
-+++ b/pkgs/tools/security/cryptomator/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub
- , autoPatchelfHook
- , fuse, jffi
--, maven, jdk, jre, makeWrapper, glib, wrapGAppsHook
-+, maven, jdk, jre, makeShellWrapper, glib, wrapGAppsHook
- }:
- 
- let
-@@ -101,7 +101,7 @@ in stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     autoPatchelfHook
-     maven
--    makeWrapper
-+    makeShellWrapper
-     wrapGAppsHook
-     jdk
-   ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2a01e4909ca4..f76663faff35 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -774,7 +774,9 @@ with pkgs;
-   makeInitrdNG = callPackage ../build-support/kernel/make-initrd-ng.nix;
-   makeInitrdNGTool = callPackage ../build-support/kernel/make-initrd-ng-tool.nix {};
- 
--  makeWrapper = makeSetupHook
-+  makeWrapper = makeShellWrapper;
-+
-+  makeShellWrapper = makeSetupHook
-     { deps = [ dieHook ];
-       substitutions = {
-         shell = targetPackages.runtimeShell;
+     # Extract the function call used to create a binary wrapper from its embedded docstring
+     passthru.extractCmd = writeShellScript "extract-binary-wrapper-cmd" ''
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index e32534989589..4b850f1509c2 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -74,6 +74,8 @@ with pkgs;
+   makeWrapper = callPackage ./make-wrapper { };
+   makeBinaryWrapper = callPackage ./make-binary-wrapper {
+     makeBinaryWrapper = pkgs.makeBinaryWrapper.override {
++      # Enable sanitizers in the tests only, to avoid the performance cost in regular usage.
++      # The sanitizers cause errors on aarch64-darwin, see https://github.com/NixOS/nixpkgs/pull/150079#issuecomment-994132734
+       sanitizers = pkgs.lib.optionals (! (pkgs.stdenv.isDarwin && pkgs.stdenv.isAarch64))
+         [ "undefined" "address" ];
+     };
