@@ -1,36 +1,27 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.nutils: Mark broken for aarch64
-Date: Tue, 10 May 2022 09:46:55 +0000
-Message-ID: <172316.patch.c0d01f15f927@nixpkgs.nixlore.dev>
-In-Reply-To: <172316@nixpkgs.nixlore.dev>
-References: <172316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch-lightning: add missing torchmetrics dependency
+Date: Tue, 10 May 2022 09:47:14 +0000
+Message-ID: <172300.rc869041395@nixpkgs.nixlore.dev>
+In-Reply-To: <172300.rc869029009@nixpkgs.nixlore.dev>
+References: <172300@nixpkgs.nixlore.dev> <172300.rc869029009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172316/commits/c0d01f15f9274c0314a29b5154ab24ab5ca675a5
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300#discussion_r869041395
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nutils/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  # Let the user bring their own instance
+> +  buildInputs = [
+> +    pytorch
+> +  ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "PyTorchLightning";
 
-diff --git a/pkgs/development/python-modules/nutils/default.nix b/pkgs/development/python-modules/nutils/default.nix
-index 84003ce30be5..3089093d9cd1 100644
---- a/pkgs/development/python-modules/nutils/default.nix
-+++ b/pkgs/development/python-modules/nutils/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchFromGitHub
- , numpy
-@@ -45,6 +46,7 @@ buildPythonPackage rec {
-     description = "Numerical Utilities for Finite Element Analysis";
-     homepage = "https://www.nutils.org/";
-     license = licenses.mit;
-+    broken = stdenv.hostPlatform.isAarch64;
-     maintainers = with maintainers; [ Scriptkiddi ];
-   };
- }
+Whoops, I had a bad rebase
