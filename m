@@ -1,27 +1,23 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliam: init at 1.0.0
-Date: Tue, 10 May 2022 17:20:46 +0000
-Message-ID: <172361.rc869500754@nixpkgs.nixlore.dev>
-In-Reply-To: <172361.patch.ba114515f67a@nixpkgs.nixlore.dev>
-References: <172361@nixpkgs.nixlore.dev> <172361.patch.ba114515f67a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] palemoon: Use gcc10Stdenv
+Date: Tue, 10 May 2022 17:22:08 +0000
+Message-ID: <172253.c1122668919@nixpkgs.nixlore.dev>
+In-Reply-To: <172253@nixpkgs.nixlore.dev>
+References: <172253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172361#discussion_r869500754
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172253#issuecomment-1122668919
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/cliam/default.nix b/pkgs/tools/security/cliam/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  postInstall = ''
-> +    mv $out/bin/cli $out/bin/$pname
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Cloud agnostic IAM permissions enumerator";
-> +    homepage = "https://github.com/securisec/cliam";
-> +    license = licenses.gpl3Only;
+Result of `nixpkgs-review pr 172253` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-do we need to check if this is Only or Plus?
+  1 package built:
+
+- palemoon
+
+![Bildschirmfoto von 2022-05-10 19-16-03](https://user-images.githubusercontent.com/23431373/167685443-28b30921-16db-48bf-8fb8-f7ad06da52e8.png)
+
+…and I noticed that they [*just*](https://forum.palemoon.org/viewtopic.php?t=28245&p=227357#p227357) released a new update that should make this workaround obsolete! I'll close this after testing the bump.
