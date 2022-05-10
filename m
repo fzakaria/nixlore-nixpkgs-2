@@ -1,19 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
-Date: Tue, 10 May 2022 00:31:41 +0000
-Message-ID: <172009.c1121714105@nixpkgs.nixlore.dev>
-In-Reply-To: <172009@nixpkgs.nixlore.dev>
-References: <172009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: init at 4.4.1
+Date: Tue, 10 May 2022 01:16:18 +0000
+Message-ID: <171862.rc868703173@nixpkgs.nixlore.dev>
+In-Reply-To: <171862.rc867488743@nixpkgs.nixlore.dev>
+References: <171862@nixpkgs.nixlore.dev> <171862.rc867488743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#issuecomment-1121714105
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171862#discussion_r868703173
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/3c5ae9be1f18c790ea890ef8decbd0946c0b4c04/nixos/modules/services/databases/mongodb.nix#L34
+> diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
+> @@ -0,0 +1,208 @@
+> [...]
+> +
+> +  dontBuild = true;
+> +  dontPatch = true;
+> +  dontConfigure = true;
+> +
+> +  meta = with lib; {
+> +    description = "VMWare tools for working with OVF, OVA, and VMX images";
+> +    license = licenses.unfree;
 
-https://search.nixos.org/options?channel=21.11&show=system.stateVersion&from=0&size=50&sort=relevance&type=packages&query=stateversion
-
-Should probably be added to the module
+These changes are all fine with me.
