@@ -1,107 +1,45 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DejaVu fonts take priority on Noto Color Emoji
-Date: Tue, 10 May 2022 23:15:52 +0000
-Message-ID: <172412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] perlPackages: add meta.mainProgram to many packages
+Date: Tue, 10 May 2022 23:20:14 +0000
+Message-ID: <172413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172412
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172413
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-The DejaVu fonts seem to contain emojis and take priority on Noto Color Emoji:
-```console
-$ fc-match -s monospace
-NotoSansMono-Regular.ttf: "Noto Sans Mono" "Regular"
-DejaVuSans.ttf: "DejaVu Sans" "Book"
-NotoSansArmenian-Regular.ttf: "Noto Sans Armenian" "Regular"
-<-- TRUNCATED -->
-NotoSerifTangut-Regular.ttf: "Noto Serif Tangut" "Regular"
-Arimo-Regular.ttf: "Arimo" "Regular"
-Tinos-Regular.ttf: "Tinos" "Regular"
-NotoEmoji-Regular.ttf: "Noto Emoji" "Regular"
-NotoSansTaiTham-Regular.ttf: "Noto Sans Tai Tham" "Regular"
-<-- TRUNCATED -->
-NotoSerifDogra-Regular.ttf: "Noto Serif Dogra" "Regular"
-NotoSansAdlam-Bold.ttf: "Noto Sans Adlam" "Bold"
-NotoColorEmoji.ttf: "Noto Color Emoji" "Regular"
-```
-I have removed the default fonts to try to work around it, but `dejavu_fonts.minimal` is still there as it seems to come with `fontconfig`:
+Add `meta.mainProgram` for packages in `perlPackages` where the package provides a single executable and that executable's name differs from the package's `name` or `pname`, for all packages available on `{aarch64,x86_64}-darwin` and `x86_64-linux`. Also add `meta.mainProgram` for packages with multiple executables where none of the executables match the package's `name` or `pname`, and one of the executables is the obvious `mainProgram`.
 
-https://github.com/NixOS/nixpkgs/blob/3c5ae9be1f18c790ea890ef8decbd0946c0b4c04/pkgs/development/libraries/fontconfig/default.nix#L61
+This will allow `nix run` to work with 160 additional packages.
 
-### Steps To Reproduce
+If a package I touched was missing key `meta` attributes like, `license` or `description`, I added them when the information was easy to find. I also fixed some indentation issues, and made a few other minor formatting tweaks/fixes.
 
-1. Example font config:
-```nix
-{
-  fonts.fontconfig = {
-    defaultFonts = {
-      emoji = [ "Noto Color Emoji" ];
-      monospace = [ "Noto Sans Mono" ];
-      sansSerif = [ "Noto Sans" ];
-      serif = [ "Noto Serif" ];
-    };
-  };
-  fonts.enableDefaultFonts = false;
-  fonts.fonts = with pkgs; [
-    noto-fonts
-    noto-fonts-emoji
-  ];
-}
-```
-2. Get a family fonts list: `fc-match -s monospace`
+###### Things done
 
-### Expected behavior
-
-Only emojis from Noto Color Emoji should be displayed
-
-### Screenshots
-
-![image](https://user-images.githubusercontent.com/32458727/167737616-9a41f4ab-553e-4508-a31e-dcfdf40092af.png)
-
-### Additional context
-
-I noticed that while using Alacritty, the loaded fonts can be observed with verbosity (`alacritty -vvv`), for example launch it and paste an emoji into it:
-```
-[2022-05-10 16:08:33.970465199] [TRACE] [crossfont] Got font path="/nix/store/g0miv1zxd0cffl4vs3f1rikjwcmydsdg-dejavu-fonts-minimal-2.37/share/fonts/truetype/DejaVuSans.ttf", index=0
-[2022-05-10 16:08:33.970589851] [DEBUG] [crossfont] Loaded Face Face { ft_face: Font Face: Book, load_flags: NO_BITMAP | TARGET_LIGHT, render_mode: "Lcd", lcd_filter: 1 }
-```
-For now, I work around it by adding the `emoji` family to the other preferred font families:
-```nix
-{
-  fonts.fontconfig = {
-    defaultFonts = {
-      emoji = [ "Noto Color Emoji" ];
-      monospace = [
-        "Noto Sans Mono"
-        "emoji"
-      ];
-      sansSerif = [
-        "Noto Sans"
-        "emoji"
-      ];
-      serif = [
-        "Noto Serif"
-        "emoji"
-      ];
-    };
-  };
-}
-```### Notify maintainers
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.113, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.337422.3c5ae9be1f1, nixos-hardware, nixos-unstable-22.05pre375061.c777cdf5c56"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172412
+GitHub: https://github.com/NixOS/nixpkgs/pull/172413
+base-commit: be96e2412471eb184491d2e0485357949cf65378
