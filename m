@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rtimush" <rtimush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.11] prometheus-nextcloud-exporter: 0.4.0 -> 0.5.1
-Date: Mon, 09 May 2022 20:45:08 +0000
-Message-ID: <169928.closed.1652129108@nixpkgs.nixlore.dev>
-In-Reply-To: <169928@nixpkgs.nixlore.dev>
-References: <169928@nixpkgs.nixlore.dev>
+Subject: Re: openjdk: Java vulnerable to CVE-2022-21449; Patch available
+Date: Tue, 10 May 2022 09:30:22 +0000
+Message-ID: <169633.c1122153423@nixpkgs.nixlore.dev>
+In-Reply-To: <169633@nixpkgs.nixlore.dev>
+References: <169633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169928
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169633#issuecomment-1122153423
+X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still probably open on darwin (#171269)
