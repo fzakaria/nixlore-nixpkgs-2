@@ -1,41 +1,76 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.phonemizer: fix build
-Date: Tue, 10 May 2022 02:56:13 +0000
-Message-ID: <172274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dlinfo: init at 1.2.1
+Date: Tue, 10 May 2022 02:56:14 +0000
+Message-ID: <172274.patch.dd9827019f3f@nixpkgs.nixlore.dev>
+In-Reply-To: <172274@nixpkgs.nixlore.dev>
+References: <172274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172274/commits/dd9827019f3ff0ad2c18ae07a0e987d46a09e8b0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/172160
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172274
-base-commit: d89d7af1ba23bd8a5341d00bdd862e8e9a808f56
+ .../python-modules/dlinfo/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dlinfo/default.nix
+
+diff --git a/pkgs/development/python-modules/dlinfo/default.nix b/pkgs/development/python-modules/dlinfo/default.nix
+new file mode 100644
+index 000000000000..a1f3ace78275
+--- /dev/null
++++ b/pkgs/development/python-modules/dlinfo/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchPypi
++, setuptools-scm
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "dlinfo";
++  version = "1.2.1";
++
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "5f6f43b47f3aa5fe12bd347cf536dc8fca6068c61a0a260e408bec7f6eb4bd38";
++  };
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "dlinfo" ];
++
++  meta = {
++    description = "Python wrapper for libc's dlinfo and dyld_find on Mac";
++    homepage = "https://github.com/cloudflightio/python-dlinfo";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++    broken = stdenv.isDarwin;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dec038f96923..e92216c5bdb3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2426,6 +2426,8 @@ in {
+     inherit (pkgs) dlib;
+   };
+ 
++  dlinfo = callPackage ../development/python-modules/dlinfo { };
++
+   dlx = callPackage ../development/python-modules/dlx { };
+ 
+   dmenu-python = callPackage ../development/python-modules/dmenu { };
