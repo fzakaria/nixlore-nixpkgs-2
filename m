@@ -1,40 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: run-scaled no longer works
-Date: Tue, 03 May 2022 10:33:15 +0000
-Message-ID: <122159.c1115953071@nixpkgs.nixlore.dev>
-In-Reply-To: <122159@nixpkgs.nixlore.dev>
-References: <122159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dbus: support dbus-broker
+Date: Tue, 10 May 2022 17:37:45 +0000
+Message-ID: <122547.c1122684751@nixpkgs.nixlore.dev>
+In-Reply-To: <122547@nixpkgs.nixlore.dev>
+References: <122547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122159#issuecomment-1115953071
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122547#issuecomment-1122684751
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still an issue. simply running `xpra start` throws the `SyntaxError`
-
-> making the `xpra` executable a bash/python polyglot
-
-nice : )
-```nix
-{
-  xpraPatched = xpra.overridePythonAttrs (old: {
-    # https://github.com/NixOS/nixpkgs/issues/122159
-    postFixup = ''
-      cat >$out/bin/xpra.polyglot <<EOF
-      $(head -n1 $out/bin/xpra)
-      # polyglot: bash + python
-      """:"
-      # bash
-      $(tail -n +2 $out/bin/xpra)
-      exit
-      """
-      # python
-      $(cat $out/bin/.xpra-wrapped)
-      EOF
-      mv $out/bin/xpra.polyglot $out/bin/xpra
-      chmod +x $out/bin/xpra
-    '';
-  });
-```
+is there a reason this is draft? After conflicts are resolved would this be good to go?
