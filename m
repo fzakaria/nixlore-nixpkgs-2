@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapGAppsHook taints build environment with wrong/its stdenv
-Date: Tue, 10 May 2022 11:02:33 +0000
-Message-ID: <172249.c1122242241@nixpkgs.nixlore.dev>
-In-Reply-To: <172249@nixpkgs.nixlore.dev>
-References: <172249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: use non-binary wrapper for wrapGAppsHook where appropriate
+Date: Tue, 10 May 2022 11:03:14 +0000
+Message-ID: <172320.c1122242845@nixpkgs.nixlore.dev>
+In-Reply-To: <172320@nixpkgs.nixlore.dev>
+References: <172320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172249#issuecomment-1122242241
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172320#issuecomment-1122242845
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like we're hitting https://github.com/NixOS/nixpkgs/issues/148189. Maybe we can add `cc` or `cctools` to `deps` only on aarch64-darwin for the time being.
+> I think we can fix the other programs in this PR as well
+
+will do that!
