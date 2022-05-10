@@ -1,34 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xxHash: Build with cmake and allow all platforms
-Date: Tue, 10 May 2022 15:19:19 +0000
-Message-ID: <163279.rc869370546@nixpkgs.nixlore.dev>
-In-Reply-To: <163279.patch.1cd975de311d@nixpkgs.nixlore.dev>
-References: <163279@nixpkgs.nixlore.dev> <163279.patch.1cd975de311d@nixpkgs.nixlore.dev>
+Subject: Re: JRE writes "Duplicate cpuset controllers detected." to stdout in a FHSUserEnv
+Date: Tue, 10 May 2022 15:54:29 +0000
+Message-ID: <163164.c1122582269@nixpkgs.nixlore.dev>
+In-Reply-To: <163164@nixpkgs.nixlore.dev>
+References: <163164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163279#discussion_r869370546
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163164#issuecomment-1122582269
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xxHash/default.nix b/pkgs/development/libraries/xxHash/default.nix
-> @@ -11,21 +17,16 @@ stdenv.mkDerivation rec {
-> [...]
-> -  postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
-> -    sed -i 's/lib: libxxhash.a libxxhash/lib: libxxhash.a/' Makefile
-> -    sed -i '/LIBXXH) $(DESTDIR/ d' Makefile
-> -  '';
-> +  patches = [ ./man_location.patch ];
->  
-> -  outputs = [ "out" "dev" ];
-> +  nativeBuildInputs = [ cmake ];
+The open upstream bug about this is https://bugs.openjdk.java.net/browse/JDK-8272121
 
-Maybe something like
+Apparently it was intentionally done as per https://bugs.openjdk.java.net/browse/JDK-8153723
 
-```suggestion
-  nativeBuildInputs = [
-    # Using unofficial CMake build script to install CMake module files.
-    cmake
-  ];
-```
+Unfortunately it seems `-Xlog` appenders are additive, so with `-Xlog:all=warning:file=warnings.txt` the warnings go to *both* stderr *and* warnings.txt.
+
+With `java -Xlog:disable -Xlog:all=warning:file=warnings.txt -Xlog:all=error:file=errors.txt` warnings and errors go (only) to the respective files
+
+With `java -Xlog:disable -Xlog:all=warning:stderr -Xlog:all=error:stderr`, however, the errors seem lost entirely?? That seems like a bug to me.
+
+All this is easy to test with `java -Xloggc:gc.log -version`, which shows the version on stdout, and the warning about `-Xloggc:gc.log` being deprecated whereever you have configured errors to go.
