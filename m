@@ -1,27 +1,33 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "zaphar" <zaphar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gidgethub: set format to flit
-Date: Tue, 10 May 2022 22:53:37 +0000
-Message-ID: <172405.rc869737041@nixpkgs.nixlore.dev>
-In-Reply-To: <172405.rc869735209@nixpkgs.nixlore.dev>
-References: <172405@nixpkgs.nixlore.dev> <172405.rc869735209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix sile wrapper issues on darwin.
+Date: Tue, 10 May 2022 22:54:30 +0000
+Message-ID: <172407.c1122988126@nixpkgs.nixlore.dev>
+In-Reply-To: <172407@nixpkgs.nixlore.dev>
+References: <172407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172405#discussion_r869737041
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172407#issuecomment-1122988126
+X-GitHub-Login: zaphar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gidgethub/default.nix b/pkgs/development/python-modules/gidgethub/default.nix
-> @@ -2,21 +2,21 @@
-> [...]
-> +, pytest-asyncio
-> +, pytest-tornasync
->  }:
->  
->  buildPythonPackage rec {
->    pname = "gidgethub";
->    version = "5.1.0";
-> +  format = "pyproject";
+This cannot be considered complete yet but it appears to work for
+sile at least. There is an issue in the checkPhase that has something to do with libtexpdf that seems unrelated but I'm still digging into it.
 
-Ah, no idea flit was a format. Let me try it.
+```
+/nix/store/kmhw99yxbwgqai9v8b3rwb4nf31z1cml-lua-5.2.4/bin/lua: error loading module 'justenoughlibtexpdf' from file './core/justenoughlibtexpdf.so':
+	dlopen(./core/justenoughlibtexpdf.so, 0x0006): Library not loaded: /nix/store/q97r3hiic0jg6ks95xylazf9m21hd1wh-sile-0.12.5/lib/libtexpdf.0.dylib
+  Referenced from: /Users/zaphar/projects/nixpkgs/sile-0.12.5/core/justenoughlibtexpdf.so
+  Reason: tried: '/nix/store/q97r3hiic0jg6ks95xylazf9m21hd1wh-sile-0.12.5/lib/libtexpdf.0.dylib' (no such file), '/usr/local/lib/libtexpdf.0.dylib' (no such file), '/usr/lib/libtexpdf.0.dylib' (no such file)
+stack traceback:
+	[C]: in ?
+	[C]: in function 'require'
+	./core/libtexpdf-output.lua:1: in main chunk
+	[C]: in function 'require'
+	./core/sile.lua:78: in function 'init'
+	./sile:44: in main chunk
+	[C]: in ?
+Syntax Error: Document stream is empty
+make: *** [Makefile:1381: selfcheck] Error 1
+```
