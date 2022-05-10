@@ -1,33 +1,19 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/nextcloud: add overwriteWebroot option
-Date: Tue, 10 May 2022 06:36:40 +0000
-Message-ID: <140898.r967241354@nixpkgs.nixlore.dev>
+Date: Tue, 10 May 2022 07:29:00 +0000
+Message-ID: <140898.r967299126@nixpkgs.nixlore.dev>
 In-Reply-To: <140898@nixpkgs.nixlore.dev>
 References: <140898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140898#pullrequestreview-967241354
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140898#pullrequestreview-967299126
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool work, thanks :+1: . I haven't yet had time to test if this works on my machines yet. Nevertheless, I was wondering if you have tried to use variables in the keys of `locations`.
+Thank you for this PR! I successfully ran my Nextcloud instance in `/nextcloud`, and can confirm that it works in general. I did not test another application in a separate webroot, like @beardhatcode suggested, so we should probably do that.
 
-Something like:
-```nix
-locations = {
-          "= ${webRootOrSlash}" = {
-            priority = 100;
-            extraConfig = ''
-              if ( $http_user_agent ~ ^DavClnt ) {
-                return 302 /remote.php/webdav/$is_args$args;
-              }
-            '';
-          };
- };
-```
+Further, it is really hard to see the changes to the nginx configuration (`location` setting). Did you change anything there apart from setting `root`? There is a sample configuration here: https://docs.nextcloud.com/server/latest/admin_manual/installation/nginx.html?highlight=nginx#nextcloud-in-a-subdir-of-the-nginx-webroot, but it is also not very clear what the difference to the `/` webroot configuration options are.
 
-This notation would make reviewing this PR easier as less lines will have changed. Also, could you introduce a variable `webRootOrSlash` wich captures the small if expression you repeat?
-
-Finally, If I would set webroot to "/nextcloud" could I still use /other for other things? I'm not sure another nginx configuration can be used that would server there, If this is not possible, that should be noted in the documentation.
+Finally, when setting `overwriteWebroot` to a value without an initial slash (e.g., `nextcloud`), I get a weird error `mkdir: missing operand`. Should we perform some sanity checks on this configuration option such as checking for an initial slash? (Or at least point at the slash in the documentation?)
