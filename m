@@ -1,27 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ibis-framework: add extras-require to passthru
-Date: Tue, 10 May 2022 10:41:38 +0000
-Message-ID: <171375.rc869087457@nixpkgs.nixlore.dev>
-In-Reply-To: <171375.rc868581174@nixpkgs.nixlore.dev>
-References: <171375@nixpkgs.nixlore.dev> <171375.rc868581174@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.easy-format:_1.2.0_=E2=86=92_1.3.?= =?utf-8?q?2?=
+Date: Tue, 10 May 2022 11:24:10 +0000
+Message-ID: <171544.merged.1652181850@nixpkgs.nixlore.dev>
+In-Reply-To: <171544@nixpkgs.nixlore.dev>
+References: <171544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171375#discussion_r869087457
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171544
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
-> @@ -136,12 +136,27 @@ buildPythonPackage rec {
-> [...]
-> -  ] ++ (map (backend: "ibis.backends.${backend}") backends);
-> +  ] ++ map (backend: "ibis.backends.${backend}") testBackends;
->  
->    meta = with lib; {
->      description = "Productivity-centric Python Big Data Framework";
->      homepage = "https://github.com/ibis-project/ibis";
->      license = licenses.asl20;
-> +    passthru = {
-
-Fixed, thanks!
+Merged into master as 10bb8b1818d309a144b2a0775ce1d0194a433852.
