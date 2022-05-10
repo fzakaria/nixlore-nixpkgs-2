@@ -1,21 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add "check cherry-picks" github action
-Date: Tue, 10 May 2022 03:05:14 +0000
-Message-ID: <172098.rc868769239@nixpkgs.nixlore.dev>
-In-Reply-To: <172098@nixpkgs.nixlore.dev>
-References: <172098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: only set mainProgram if isExecutable
+Date: Tue, 10 May 2022 05:13:54 +0000
+Message-ID: <172094.c1121940016@nixpkgs.nixlore.dev>
+In-Reply-To: <172094@nixpkgs.nixlore.dev>
+References: <172094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172098#discussion_r868769239
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172094#issuecomment-1121940016
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-cherry-pick.yml b/.github/workflows/check-cherry-pick.yml
-> @@ -0,0 +1,76 @@
-> +name: "Check cherry-picks"
-> +on:
-> +  pull_request_target:
+At first I thought, wouldn't this be better solved in cabal2nix, but then I realized that it's possible to override `isExecutable` afterwards.
 
-Shouldn't this be set to only run on the release branches?
+> Note that this is not 100% fool proof
+as e.g. buildTarget in some cases should cause mainProgram to be unset,
+but it's not really possible to determine this in the same way.
+
+Is this worth adding a comment to remind and explain?
