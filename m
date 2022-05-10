@@ -1,39 +1,40 @@
 From: "Will Young" <lost.networking@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] fix merge
-Date: Tue, 10 May 2022 19:45:57 +0000
-Message-ID: <172376.patch.06e58c71c97c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] xcbuildHook -> xcbuild: we can leave usage to make?
+Date: Tue, 10 May 2022 19:45:58 +0000
+Message-ID: <172376.patch.a95311e6941a@nixpkgs.nixlore.dev>
 In-Reply-To: <172376@nixpkgs.nixlore.dev>
 References: <172376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172376/commits/06e58c71c97cda76fdb6d10f190c2a286920dd14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172376/commits/a95311e6941ae89f000c5b7366bd2daf6b882733
 X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/spidermonkey/91.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/development/interpreters/spidermonkey/91.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/spidermonkey/91.nix b/pkgs/development/interpreters/spidermonkey/91.nix
-index 5ab0cb79b45a..cddf331a30c0 100644
+index cddf331a30c0..7ceaeb924132 100644
 --- a/pkgs/development/interpreters/spidermonkey/91.nix
 +++ b/pkgs/development/interpreters/spidermonkey/91.nix
-@@ -45,16 +45,7 @@ stdenv.mkDerivation rec {
+@@ -12,7 +12,7 @@
+ , rust-cbindgen
+ , rustc
+ , which
+-, xcbuildHook
++, xcbuild
+ , zip
+ 
+ # runtime
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
      rustc.llvmPackages.llvm # for llvm-objdump
      which
      zip
--<<<<<<< HEAD
--  ];
--=======
--    m4
--<<<<<<< HEAD
--  ] ++ lib.optionals stdenv.isDarwin [ xcbuildHook ];
-->>>>>>> a199edf1da3 (xcbuild needed on darwin)
--=======
-   ] ++ lib.optionals stdenv.isDarwin [ xcbuildHook libobjc ];
-->>>>>>> c29bd5ea4b3 (add libobjc)
+-  ] ++ lib.optionals stdenv.isDarwin [ xcbuildHook libobjc ];
++  ] ++ lib.optionals stdenv.isDarwin [ xcbuild libobjc ];
  
    buildInputs = [
      icu
