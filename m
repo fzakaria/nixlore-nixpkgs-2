@@ -1,23 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroc-ice: 3.7.6 -> 3.7.7
-Date: Tue, 10 May 2022 10:37:34 +0000
-Message-ID: <172294.rc869084066@nixpkgs.nixlore.dev>
-In-Reply-To: <172294.rc869082021@nixpkgs.nixlore.dev>
-References: <172294@nixpkgs.nixlore.dev> <172294.rc869082021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.prox-tv: ignore unstable test
+Date: Tue, 10 May 2022 10:39:03 +0000
+Message-ID: <172309.merged.1652179143@nixpkgs.nixlore.dev>
+In-Reply-To: <172309@nixpkgs.nixlore.dev>
+References: <172309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172294#discussion_r869084066
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172309
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/zeroc-ice/default.nix b/pkgs/development/libraries/zeroc-ice/default.nix
-> @@ -95,9 +73,7 @@ in stdenv.mkDerivation rec {
->      homepage = "https://www.zeroc.com/ice.html";
->      description = "The internet communications engine";
->      license = licenses.gpl2Only;
-> -    platforms = platforms.unix;
-> +    platforms = platforms.linux;
-
-OK, done.
+Merged into master as 54cb2255fa24190acb495e91d415cebc44e11c0e.
