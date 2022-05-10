@@ -1,17 +1,15 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] signal-desktop: 5.39.0 -> 5.42.0
-Date: Tue, 10 May 2022 21:23:36 +0000
-Message-ID: <172215.r968426454@nixpkgs.nixlore.dev>
-In-Reply-To: <172215@nixpkgs.nixlore.dev>
-References: <172215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: warn about use of stdenv.glibc
+Date: Tue, 10 May 2022 21:24:30 +0000
+Message-ID: <172391.c1122882551@nixpkgs.nixlore.dev>
+In-Reply-To: <172391@nixpkgs.nixlore.dev>
+References: <172391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172215#pullrequestreview-968426454
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172391#issuecomment-1122882551
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: equirosa <equirosa@users.noreply.github.com>
+Oh glad to see this cleaned up finally!! But I am afraid most of these `stdenv.glibc` should become `stdenv.cc.libc` not `glibc`.
