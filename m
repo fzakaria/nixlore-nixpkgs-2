@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yte: 1.4.0 -> 1.4.0
-Date: Tue, 10 May 2022 21:53:19 +0000
-Message-ID: <172402.c1122918837@nixpkgs.nixlore.dev>
-In-Reply-To: <172402@nixpkgs.nixlore.dev>
-References: <172402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: warn about use of stdenv.glibc
+Date: Tue, 10 May 2022 21:55:17 +0000
+Message-ID: <172391.c1122921348@nixpkgs.nixlore.dev>
+In-Reply-To: <172391@nixpkgs.nixlore.dev>
+References: <172391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172402#issuecomment-1122918837
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172391#issuecomment-1122921348
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python310Packages.yte
-- python39Packages.yte
-- snakemake
+i changed some of them to `stdenv.cc.libc` but most of the place that use this are for unfree programs
