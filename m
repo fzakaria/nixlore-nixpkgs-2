@@ -1,27 +1,16 @@
-From: "takeda" <takeda@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] salt: 3004.1 - bugfixes
-Date: Tue, 10 May 2022 17:45:24 +0000
-Message-ID: <172129.rc869523968@nixpkgs.nixlore.dev>
-In-Reply-To: <172129.rc869335678@nixpkgs.nixlore.dev>
-References: <172129@nixpkgs.nixlore.dev> <172129.rc869335678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] SDL_compat: init at 1.2.52
+Date: Tue, 10 May 2022 17:47:06 +0000
+Message-ID: <172299.c1122692794@nixpkgs.nixlore.dev>
+In-Reply-To: <172299@nixpkgs.nixlore.dev>
+References: <172299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172129#discussion_r869523968
-X-GitHub-Login: takeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299#issuecomment-1122692794
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -12313,6 +12313,12 @@
-> [...]
->      name = "Yuki Takagi";
->    };
-> +  takeda = {
-> +    email = "d@kulinski.us";
-> +    github = "takeda";
-> +    githubId = 411978;
-> +    name = "Derek Kulinski";
-> +  };
-
-@mweinelt removed it
+Come to think of it, I think we should get everything merged except for the `SDL = SDL_compat;` part. Those changes don’t cause any breakage and we can
+separately go through each package.
