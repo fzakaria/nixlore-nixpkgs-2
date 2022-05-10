@@ -1,17 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add "check cherry-picks" github action
-Date: Tue, 10 May 2022 21:49:19 +0000
-Message-ID: <172098.c1122913715@nixpkgs.nixlore.dev>
-In-Reply-To: <172098@nixpkgs.nixlore.dev>
-References: <172098@nixpkgs.nixlore.dev>
+Date: Tue, 10 May 2022 22:21:35 +0000
+Message-ID: <172098.rc869722981@nixpkgs.nixlore.dev>
+In-Reply-To: <172098.rc868769239@nixpkgs.nixlore.dev>
+References: <172098@nixpkgs.nixlore.dev> <172098.rc868769239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172098#issuecomment-1122913715
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172098#discussion_r869722981
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated with a version that's just a thin wrapper around a separate shell script now. Example run https://github.com/risicle/nixpkgs/runs/6377944756?check_suite_focus=true
+> diff --git a/.github/workflows/check-cherry-pick.yml b/.github/workflows/check-cherry-pick.yml
+> @@ -0,0 +1,76 @@
+> +name: "Check cherry-picks"
+> +on:
+> +  pull_request_target:
 
-Not the most beautiful or friendly output when run as a shell script but people are welcome to refine it in the future. Output was mostly designed around the limitations of github actions.
+Does that happen often enough to justify running the action (with a full depth checkout that takes several minutes) on every PR push against non-release branches? Likely not.
