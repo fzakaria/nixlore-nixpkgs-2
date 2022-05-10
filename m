@@ -1,33 +1,25 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] siesta: fix hardcoded path to rm
-Date: Tue, 10 May 2022 10:54:54 +0000
-Message-ID: <172322.patch.de869f039d59@nixpkgs.nixlore.dev>
-In-Reply-To: <172322@nixpkgs.nixlore.dev>
-References: <172322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch-lightning: add missing torchmetrics dependency
+Date: Tue, 10 May 2022 10:56:00 +0000
+Message-ID: <172300.rc869099304@nixpkgs.nixlore.dev>
+In-Reply-To: <172300.rc869030437@nixpkgs.nixlore.dev>
+References: <172300@nixpkgs.nixlore.dev> <172300.rc869030437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172322/commits/de869f039d591f205e6bf09fd4cc7a55246f1ee2
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300#discussion_r869099304
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/siesta/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/development/python-modules/pytorch-lightning/default.nix b/pkgs/development/python-modules/pytorch-lightning/default.nix
+> @@ -35,6 +41,10 @@ buildPythonPackage rec {
+>    # models, which doesn't work in the sandbox.
+>    doCheck = false;
+>  
+> +  pipInstallFlags = [
+> +    "--no-deps" # pipInstallPhase fails looking for setuptools
 
-diff --git a/pkgs/applications/science/chemistry/siesta/default.nix b/pkgs/applications/science/chemistry/siesta/default.nix
-index 4c3d1d4c1a7d..f49b9d1f45f9 100644
---- a/pkgs/applications/science/chemistry/siesta/default.nix
-+++ b/pkgs/applications/science/chemistry/siesta/default.nix
-@@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0lz8rfl5xwdj17zn7a30ipi7cgjwqki21a7wg9rdg7iwx27bpnmg";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace Src/siesta_init.F --replace '/bin/rm' 'rm'
-+  '';
-+
-   passthru = {
-     inherit mpi;
-   };
+- There doesn't seem to be anything to patch in this package (only `pyproject.toml` mentions setuptools as a requirement, but removing that doesn't help with the error; and tbh, this sort of absurd errors is why I'd rather not rely on pip for checking dependencies)
+- Repacking the wheel sounds like too big of a hammer to implement at a single sdist package level.
+- My concern is just to fix pytorch-lightning which is broken right now
