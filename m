@@ -1,33 +1,23 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.CryptOpenSSLRandom: mark broken for aarch64-darwin
-Date: Tue, 10 May 2022 20:55:57 +0000
-Message-ID: <172387.patch.a797299a78f4@nixpkgs.nixlore.dev>
-In-Reply-To: <172387@nixpkgs.nixlore.dev>
-References: <172387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 29.4.6 -> 31.0.0
+Date: Tue, 10 May 2022 20:57:56 +0000
+Message-ID: <172384.rc869674109@nixpkgs.nixlore.dev>
+In-Reply-To: <172384.patch.0ae3ed37c198@nixpkgs.nixlore.dev>
+References: <172384@nixpkgs.nixlore.dev> <172384.patch.0ae3ed37c198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172387/commits/a797299a78f4befb7dbd6bdb04a9687bd449a07d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172384#discussion_r869674109
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/applications/networking/browsers/palemoon/mozconfig b/pkgs/applications/networking/browsers/palemoon/mozconfig
+> @@ -20,8 +20,6 @@ ac_add_options --enable-strip
+>  ac_add_options --enable-devtools
+>  ac_add_options --enable-av1
+>  
+> -ac_add_options --disable-eme
+> -ac_add_options --disable-webrtc
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index adf03ae72717..274e07c098a2 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -4764,6 +4764,10 @@ let
-     NIX_CFLAGS_COMPILE = "-I${pkgs.openssl.dev}/include";
-     NIX_CFLAGS_LINK = "-L${lib.getLib pkgs.openssl}/lib -lcrypto";
-     buildInputs = [ CryptOpenSSLGuess ];
-+    meta = {
-+      # errors with: 74366 Abort trap: 6
-+      broken = stdenv.isDarwin && stdenv.isAarch64;
-+    };
-   };
- 
-   CryptOpenSSLRSA = buildPerlPackage {
+Only difference in required build flags that I could spot, the application to build wasn't renamed like in v30.
