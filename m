@@ -1,31 +1,30 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] k3d: add notice of rename in release notes
-Date: Tue, 10 May 2022 14:03:08 +0000
-Message-ID: <172340.patch.6b78c0b80ee7@nixpkgs.nixlore.dev>
-In-Reply-To: <172340@nixpkgs.nixlore.dev>
-References: <172340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add new dependencies for SILE devel builds
+Date: Tue, 10 May 2022 14:10:49 +0000
+Message-ID: <172341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172340/commits/6b78c0b80ee78c99ba2cc6e29bc7497445b3443d
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172341
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+- luaPackages: add new packages cldr, fluent, and loadkit
+- luaPackages: update (add cldr, fluent, loadkit; bump cassowary)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 7eafa6a9bef8..15ffbc09aff9 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -343,6 +343,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-   `services.dnsmasq.extraConfig` will be deprecated when NixOS 22.11 reaches
-   end of life.
- 
-+- `kube3d` has now been renamed to `k3d` since the 3d editor that originally took that name has been dropped from nixpkgs. `kube3d` will continue to work as an alias for now.
-+
- - The `dokuwiki` service is now configured via `services.dokuwiki.sites.<name>.settings` attribute set; `extraConfig` has been removed.
-   The `{aclUse,superUser,disableActions}` attributes have been renamed accordingly. `pluginsConfig` now only accepts an attribute set of booleans.
-   Passing plain PHP is no longer possible.
+These new dependencies (and the cassowary bump) and needed by SILE devel builds. The upstream Nix Flake doesn't work because they are missing, and the stable packaging will need these on the next release.
+
+Running:
+
+```console
+$ nix-shell maintainers/scripts/update-luarocks-shell.nix --run maintainers/scripts/update-luarocks-packages
+```
+
+...produces a lot more bumps and changes, many of which look good to me but many others look suspicious (https→http, etc.) so I excluded all the changes except the ones that are directly needed for SILE.
+
+See also upstream issue: https://github.com/sile-typesetter/sile/issues/1388
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172341
+base-commit: 7832347bc04fe6fa3c8f2b67ace8f395ba78a31f
