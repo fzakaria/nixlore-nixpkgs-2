@@ -1,83 +1,73 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] samsung-unified-linux-driver_4_00_39: drop
-Date: Tue, 10 May 2022 20:40:56 +0000
-Message-ID: <172383.patch.d14b6e65fffc@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] infobar: drop
+Date: Tue, 10 May 2022 20:40:57 +0000
+Message-ID: <172383.patch.bb38235dc683@nixpkgs.nixlore.dev>
 In-Reply-To: <172383@nixpkgs.nixlore.dev>
 References: <172383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172383/commits/d14b6e65fffc88872063d6e0c6f4635bfd6c887e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172383/commits/bb38235dc6835d83534d5265271ae35b5b36c1e4
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken since 2018-10-03
+Broken since 2019-06-12
 ---
- .../cups/drivers/samsung/4.00.39/default.nix  | 44 -------------------
+ .../audio/deadbeef/plugins/infobar.nix        | 34 -------------------
  pkgs/top-level/all-packages.nix               |  1 -
- 2 files changed, 45 deletions(-)
- delete mode 100644 pkgs/misc/cups/drivers/samsung/4.00.39/default.nix
+ 2 files changed, 35 deletions(-)
+ delete mode 100644 pkgs/applications/audio/deadbeef/plugins/infobar.nix
 
-diff --git a/pkgs/misc/cups/drivers/samsung/4.00.39/default.nix b/pkgs/misc/cups/drivers/samsung/4.00.39/default.nix
+diff --git a/pkgs/applications/audio/deadbeef/plugins/infobar.nix b/pkgs/applications/audio/deadbeef/plugins/infobar.nix
 deleted file mode 100644
-index 92f5fdc409c4..000000000000
---- a/pkgs/misc/cups/drivers/samsung/4.00.39/default.nix
+index 3f62e73e7e46..000000000000
+--- a/pkgs/applications/audio/deadbeef/plugins/infobar.nix
 +++ /dev/null
-@@ -1,44 +0,0 @@
--# Tested on linux-x86_64.  Might work on linux-i386.  Probably won't work on anything else.
+@@ -1,34 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, deadbeef, gtk3, libxml2 }:
 -
--# To use this driver in NixOS, add it to printing.drivers in configuration.nix.
--# configuration.nix might look like this when you're done:
--# { pkgs, ... }: {
--#   printing = {
--#     enable = true;
--#     drivers = [ pkgs.samsungUnifiedLinuxDriver ];
--#   };
--#   (more stuff)
--# }
--# (This advice was tested on 2010 August 2.)
--
--{ lib, stdenv, fetchurl, cups, gcc, ghostscript, glibc, patchelf }:
--
--# Do not bump lightly! Visit <http://www.bchemnet.com/suldr/supported.html>
--# to see what will break when upgrading. Consider a new versioned attribute.
--let
--  cups' = lib.getLib cups;
--in stdenv.mkDerivation rec {
--  pname = "samsung-UnifiedLinuxDriver";
--  version = "4.00.39";
+-stdenv.mkDerivation rec {
+-  pname = "deadbeef-infobar-plugin";
+-  version = "1.4";
 -
 -  src = fetchurl {
--    url = "http://www.bchemnet.com/suldr/driver/UnifiedLinuxDriver-${version}.tar.gz";
--    sha256 = "144b4xggbzjfq7ga5nza7nra2cf6qn63z5ls7ba1jybkx1vm369k";
+-    url = "https://bitbucket.org/dsimbiriatin/deadbeef-infobar/downloads/deadbeef-infobar-${version}.tar.gz";
+-    sha256 = "0c9wh3wh1hdww7v96i8cy797la06mylhfi0880k8vwh88079aapf";
 -  };
 -
--  nativeBuildInputs = [ patchelf ];
--  buildInputs = [ cups' gcc ghostscript glibc ];
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ deadbeef gtk3 libxml2 ];
 -
--  inherit gcc ghostscript glibc;
--  cups = cups';
+-  buildFlags = [ "gtk3" ];
 -
--  builder = ./builder.sh;
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/lib/deadbeef
+-    cp gtk3/ddb_infobar_gtk3.so $out/lib/deadbeef
+-
+-    runHook postInstall
+-  '';
 -
 -  meta = with lib; {
--    description = "Samsung's Linux printing drivers; includes binaries without source code";
--    homepage = "http://www.samsung.com/";
--    license = licenses.unfree;
+-    broken = true; # crashes DeaDBeeF and is abandoned (https://bitbucket.org/dsimbiriatin/deadbeef-infobar/issues/38/infobar-causes-deadbeef-180-to-crash)
+-    description = "DeaDBeeF Infobar Plugin";
+-    homepage = "https://bitbucket.org/dsimbiriatin/deadbeef-infobar";
+-    license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.jtojnar ];
 -    platforms = platforms.linux;
--    broken = true;   # libscmssc.so and libmfp.so can't find their library dependencies at run-time
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5d5945f9ab86..d51b392fb00b 100644
+index d51b392fb00b..1062cf167f7d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34520,7 +34520,6 @@ with pkgs;
+@@ -25727,7 +25727,6 @@ with pkgs;
  
-   samsung-unified-linux-driver_1_00_36 = callPackage ../misc/cups/drivers/samsung/1.00.36 { };
-   samsung-unified-linux-driver_1_00_37 = callPackage ../misc/cups/drivers/samsung/1.00.37.nix { };
--  samsung-unified-linux-driver_4_00_39 = callPackage ../misc/cups/drivers/samsung/4.00.39 { };
-   samsung-unified-linux-driver_4_01_17 = callPackage ../misc/cups/drivers/samsung/4.01.17.nix { };
-   samsung-unified-linux-driver = res.samsung-unified-linux-driver_4_01_17;
- 
+   deadbeefPlugins = {
+     headerbar-gtk3 = callPackage ../applications/audio/deadbeef/plugins/headerbar-gtk3.nix { };
+-    infobar = callPackage ../applications/audio/deadbeef/plugins/infobar.nix { };
+     lyricbar = callPackage ../applications/audio/deadbeef/plugins/lyricbar.nix { };
+     mpris2 = callPackage ../applications/audio/deadbeef/plugins/mpris2.nix { };
+     statusnotifier = callPackage ../applications/audio/deadbeef/plugins/statusnotifier.nix { };
