@@ -1,15 +1,15 @@
-From: "MetalNeo" <MetalNeo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librewolf-wayland is not building after most recent unstable package refresh
-Date: Tue, 10 May 2022 23:41:44 +0000
-Message-ID: <172415.c1123017857@nixpkgs.nixlore.dev>
-In-Reply-To: <172415@nixpkgs.nixlore.dev>
-References: <172415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.treq: fix aarch64-darwin
+Date: Tue, 10 May 2022 23:42:05 +0000
+Message-ID: <172117.closed.1652226125@nixpkgs.nixlore.dev>
+In-Reply-To: <172117@nixpkgs.nixlore.dev>
+References: <172117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172415#issuecomment-1123017857
-X-GitHub-Login: MetalNeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172117
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like issue may be resolved by pending PR #172358.
+Closed without merging.
