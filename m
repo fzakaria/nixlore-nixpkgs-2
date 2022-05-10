@@ -1,43 +1,63 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fnc: 0.10 -> 0.12
-Date: Tue, 10 May 2022 09:17:25 +0000
-Message-ID: <172310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fnc: 0.10 -> 0.12
+Date: Tue, 10 May 2022 09:17:26 +0000
+Message-ID: <172310.patch.6afb6d4032ad@nixpkgs.nixlore.dev>
+In-Reply-To: <172310@nixpkgs.nixlore.dev>
+References: <172310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172310/commits/6afb6d4032adb78d50bd52cbac9bd33ec6f23c01
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Install check is removed, courtesy: https://fnc.bsdbox.org/info/9b191697d6
-
-###### Description of changes
-
-https://fnc.bsdbox.org/doc/trunk/CHANGES.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Install checks are removed, courtesy: https://fnc.bsdbox.org/info/9b191697d6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172310
-base-commit: fad2084c7aec9b1cfa83ae5f4e0c941d6bcf1bac
+ .../version-management/fnc/default.nix        | 21 ++-----------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/version-management/fnc/default.nix b/pkgs/applications/version-management/fnc/default.nix
+index 3d0c7a9cd309..564bcdc5897b 100644
+--- a/pkgs/applications/version-management/fnc/default.nix
++++ b/pkgs/applications/version-management/fnc/default.nix
+@@ -2,22 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fnc";
+-  version = "0.10";
++  version = "0.12";
+ 
+   src = fetchurl {
+     url = "https://fnc.bsdbox.org/tarball/${version}/fnc-${version}.tar.gz";
+-    sha256 = "1phqxh0afky7q2qmhgjlsq1awbv4254yd8wpzxlww4p7a57cp0lk";
++    sha256 = "05cg8id4d1ia8y60y3x23167bl1rn2fdpkf1jfj3aklhlihvkbxd";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "sqlite3-upgrade.patch";
+-      url = "https://fnc.bsdbox.org/vpatch?from=12e8919d436f52ca&to=091ce838edf67f1d";
+-      sha256 = "sha256-uKSO+lCY6h7Wkv5T7zeagMbpDxj6oirA/bty6i6Py8s=";
+-    })
+-  ];
+-  patchFlags = [ "-p0" ];
+-
+   buildInputs = [ libiconv ncurses zlib ];
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+@@ -26,14 +17,6 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/bin
+   '';
+ 
+-  doInstallCheck = true;
+-
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-    test "$($out/bin/fnc --version)" = '${pname} ${version}'
+-    runHook postInstallCheck
+-  '';
+-
+   meta = with lib; {
+     description = "Interactive ncurses browser for Fossil repositories";
+     longDescription = ''
