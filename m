@@ -1,15 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.shellFor: fix value of NIX_GHC_DOCDIR
-Date: Mon, 09 May 2022 13:06:30 +0000
-Message-ID: <150968.c1121077383@nixpkgs.nixlore.dev>
-In-Reply-To: <150968@nixpkgs.nixlore.dev>
-References: <150968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uhk-agent: init at 1.15.16
+Date: Tue, 10 May 2022 12:15:29 +0000
+Message-ID: <150603.closed.1652184929@nixpkgs.nixlore.dev>
+In-Reply-To: <150603@nixpkgs.nixlore.dev>
+References: <150603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150968#issuecomment-1121077383
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150603
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping?
+Closed without merging.
