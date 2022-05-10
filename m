@@ -1,48 +1,43 @@
-From: "MetalNeo" <MetalNeo@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: librewolf-wayland is not building after most recent unstable package refresh
-Date: Tue, 10 May 2022 23:33:10 +0000
-Message-ID: <172415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.github3_py: update list of dependencies
+Date: Tue, 10 May 2022 23:37:53 +0000
+Message-ID: <172416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172415
-X-GitHub-Login: MetalNeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172416
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. upgrade `librewolf-wayland`using `sudo nixos-rebuild switch --upgrade`with package in configuration.nix
+###### Description of changes
 
-### Build log
-```
-error: builder for '/nix/store/jnr69pl8m1b7a2sgf1lxr3wmydn4ivn1-librewolf-100.0-2.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/7l5l1pdxn9995f5nlmy5cl16b9i5a2vp-system-path.drv' failed to build
-copying path '/nix/store/1v5vpif2l238whsl30x6ijwlchfzfy06-gnome-session-42.0' from 'https://cache.nixos.org'...
-error: 1 dependencies of derivation '/nix/store/i07rsq4v619x0rq5bsn0pvwx5hgl57wh-nixos-system-nixos-22.05pre376328.2a3aac479ca.drv' failed to build
+ZHF: #172160
 
-```
-### Additional context
-Using unstable package listings
+[According to Hydra](https://hydra.nixos.org/build/176039191/nixlog/2), this package does not build because of a missing dependency. After checking the repo, some of the dependencies used weren't needed and others were missing. Also enabled tests and added a Python version constraint.
 
-### Notify maintainers
+###### Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.06 MiB download, 0.30 MiB unpacked):
-  /nix/store/hk2mydhxsxbw7xalwa4s0dyk0c6gmgkf-bash-interactive-5.1-p16-dev
-copying path '/nix/store/hk2mydhxsxbw7xalwa4s0dyk0c6gmgkf-bash-interactive-5.1-p16-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.5-zen1, NixOS, 22.05 (Quokka), 22.05pre375061.c777cdf5c56`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0`
- - channels(root): `"nixos"`
- - channels(metalneo): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172415
+GitHub: https://github.com/NixOS/nixpkgs/pull/172416
+base-commit: 638091701f44ab876cb0d15805b0a85293d9c7a7
