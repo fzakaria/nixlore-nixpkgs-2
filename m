@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dsf2flac:_unstable-2018-01-02_=E2=86=92_unstabl?= =?utf-8?q?e-2021-07-31?=
-Date: Tue, 10 May 2022 13:42:51 +0000
-Message-ID: <172206.c1122414737@nixpkgs.nixlore.dev>
-In-Reply-To: <172206@nixpkgs.nixlore.dev>
-References: <172206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haste-server: 72863858338a57d54eb9dee55530e90ebbc22453 -> 68f6fe2b96ad02e21645480448113954bc87e1f5
+Date: Tue, 10 May 2022 13:43:07 +0000
+Message-ID: <172279.merged.1652190187@nixpkgs.nixlore.dev>
+In-Reply-To: <172279@nixpkgs.nixlore.dev>
+References: <172279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172206#issuecomment-1122414737
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172279
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maintainer doesn't seem very active, but let's at least wait for a bit to see if there's any comments on this.
-
-I don't think we will get answer from him.
-
-@artemist do you want to replace his maintainership?
+Merged into master as dd8fdc3ff0851292e21637e369658fd54e937729.
