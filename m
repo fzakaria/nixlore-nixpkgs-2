@@ -1,139 +1,99 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] makeWrapper,makeBinaryWrapper: introduce explicitly named functions
-Date: Tue, 10 May 2022 18:15:13 +0000
-Message-ID: <172366.patch.62245943aa12@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] wrapGAppsHook: rename argument to makeWrapper
+Date: Tue, 10 May 2022 18:15:14 +0000
+Message-ID: <172366.patch.81b9c712cec8@nixpkgs.nixlore.dev>
 In-Reply-To: <172366@nixpkgs.nixlore.dev>
 References: <172366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366/commits/62245943aa12a06cc976ca94c632d70049316415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366/commits/81b9c712cec8b0edf772c3ffb113e39867bfc86c
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because both versions might end up in a derivation's build inputs, it
-might be useful to be able to explicitly select which function to use.
+...and pass it makeBinaryWrapper in all-packages.nix
 ---
- .../networking/instant-messengers/discord/linux.nix         | 5 +++--
- pkgs/applications/science/logic/tlaplus/toolbox.nix         | 4 ++--
- .../setup-hooks/make-binary-wrapper/make-binary-wrapper.sh  | 6 ++++--
- pkgs/build-support/setup-hooks/make-wrapper.sh              | 6 ++++--
- pkgs/tools/security/cryptomator/default.nix                 | 4 ++--
- 5 files changed, 15 insertions(+), 10 deletions(-)
+ pkgs/applications/editors/vscode/generic.nix                  | 2 +-
+ pkgs/applications/networking/browsers/brave/default.nix       | 2 +-
+ .../networking/instant-messengers/signal-desktop/default.nix  | 2 +-
+ pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix    | 4 ++--
+ pkgs/top-level/all-packages.nix                               | 4 +++-
+ 5 files changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index f5d984bf3a67..b36dc935f1ce 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -24,7 +24,8 @@ stdenv.mkDerivation rec {
-     libxshmfence
-     mesa
-     nss
--    (wrapGAppsHook.override { makeBinaryWrapper = makeWrapper; })
-+    wrapGAppsHook
-+    makeWrapper
-   ];
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index e10031800502..b4731b5701c9 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -72,7 +72,7 @@ let
+       ++ lib.optionals stdenv.isLinux [
+         autoPatchelfHook
+         nodePackages.asar
+-        (wrapGAppsHook.override { makeBinaryWrapper = makeWrapper; })
++        (wrapGAppsHook.override { inherit makeWrapper; })
+       ];
  
-   dontWrapGApps = true;
-@@ -78,7 +79,7 @@ stdenv.mkDerivation rec {
-     patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
-         $out/opt/${binaryName}/${binaryName}
- 
--    wrapProgram $out/opt/${binaryName}/${binaryName} \
-+    wrapProgramShell $out/opt/${binaryName}/${binaryName} \
-         "''${gappsWrapperArgs[@]}" \
-         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}" \
-         --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
-diff --git a/pkgs/applications/science/logic/tlaplus/toolbox.nix b/pkgs/applications/science/logic/tlaplus/toolbox.nix
-index d84f0b2abf69..ff763608cbab 100644
---- a/pkgs/applications/science/logic/tlaplus/toolbox.nix
-+++ b/pkgs/applications/science/logic/tlaplus/toolbox.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+     dontBuild = true;
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index 79b9b498fbd7..1a3e74c558be 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -104,7 +104,7 @@ stdenv.mkDerivation rec {
  
    nativeBuildInputs = [
-     makeWrapper
+     dpkg
 -    (wrapGAppsHook.override { makeBinaryWrapper = makeWrapper; })
-+    wrapGAppsHook
++    (wrapGAppsHook.override { inherit makeWrapper; })
    ];
  
-   dontWrapGApps = true;
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-       --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-       "$(find "$out/toolbox" -name jspawnhelper)"
- 
--    makeWrapper $out/toolbox/toolbox $out/bin/tla-toolbox \
-+    makeShellWrapper $out/toolbox/toolbox $out/bin/tla-toolbox \
-       --chdir "$out/toolbox" \
-       --add-flags "-data ~/.tla-toolbox" \
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk3 libXtst glib zlib ]}"  \
-diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh b/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh
-index abcde2429eeb..9496c918580a 100644
---- a/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh
-+++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh
-@@ -32,7 +32,8 @@ assertExecutable() {
- 
- # To troubleshoot a binary wrapper after you compiled it,
- # use the `strings` command or open the binary file in a text editor.
--makeWrapper() {
-+makeWrapper() { makeBinaryWrapper "$@"; }
-+makeBinaryWrapper() {
-     local NIX_CFLAGS_COMPILE= NIX_CFLAGS_LINK=
-     local original="$1"
-     local wrapper="$2"
-@@ -52,7 +53,8 @@ makeWrapper() {
- }
- 
- # Syntax: wrapProgram <PROGRAM> <MAKE-WRAPPER FLAGS...>
--wrapProgram() {
-+wrapProgram() { wrapProgramBinary "$@"; }
-+wrapProgramBinary() {
-     local prog="$1"
-     local hidden
- 
-diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-index 7d598956168c..c6188c2cd96b 100644
---- a/pkgs/build-support/setup-hooks/make-wrapper.sh
-+++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
-@@ -29,7 +29,8 @@ assertExecutable() {
- # --prefix-contents ENV SEP FILES : like --suffix-each, but contents of FILES
- #                                   are read first and used as VALS
- # --suffix-contents
--makeWrapper() {
-+makeWrapper() { makeShellWrapper "$@"; }
-+makeShellWrapper() {
-     local original="$1"
-     local wrapper="$2"
-     local params varName value command separator n fileNames
-@@ -193,7 +194,8 @@ filterExisting() {
- }
- 
- # Syntax: wrapProgram <PROGRAM> <MAKE-WRAPPER FLAGS...>
--wrapProgram() {
-+wrapProgram() { wrapProgramShell "$@"; }
-+wrapProgramShell() {
-     local prog="$1"
-     local hidden
- 
-diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
-index 5a1886e49e55..9517427fefd1 100644
---- a/pkgs/tools/security/cryptomator/default.nix
-+++ b/pkgs/tools/security/cryptomator/default.nix
-@@ -65,7 +65,7 @@ in stdenv.mkDerivation rec {
-     rm $out/share/cryptomator/libs/jff*.jar
-     cp -f ${jffi}/share/java/jffi-complete.jar $out/share/cryptomator/libs/
- 
--    makeWrapper ${jre}/bin/java $out/bin/cryptomator \
-+    makeShellWrapper ${jre}/bin/java $out/bin/cryptomator \
-       --add-flags "--class-path '$out/share/cryptomator/libs/*'" \
-       --add-flags "--module-path '$out/share/cryptomator/mods'" \
-       --add-flags "-Dcryptomator.logDir='~/.local/share/Cryptomator/logs'" \
-@@ -102,7 +102,7 @@ in stdenv.mkDerivation rec {
+   buildInputs = [
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 96c6809b0453..0fe099c9d7eb 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -40,7 +40,7 @@ in stdenv.mkDerivation rec {
+   nativeBuildInputs = [
      autoPatchelfHook
-     maven
-     makeWrapper
+     dpkg
 -    (wrapGAppsHook.override { makeBinaryWrapper = makeWrapper; })
-+    wrapGAppsHook
-     jdk
++    (wrapGAppsHook.override { inherit makeWrapper; })
    ];
-   buildInputs = [ fuse jre glib jffi ];
+ 
+   buildInputs = [
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+index 8c10f67c152c..d7699b2557fc 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv
+ , lib
+ , makeSetupHook
+-, makeBinaryWrapper
++, makeWrapper
+ , gobject-introspection
+ , isGraphical ? true
+ , gtk3
+@@ -34,7 +34,7 @@ makeSetupHook {
+   ] ++ [
+ 
+     # We use the wrapProgram function.
+-    makeBinaryWrapper
++    makeWrapper
+   ];
+   substitutions = {
+     passthru.tests = let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a9b955db651b..2a01e4909ca4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -880,7 +880,9 @@ with pkgs;
+ 
+   findXMLCatalogs = makeSetupHook { } ../build-support/setup-hooks/find-xml-catalogs.sh;
+ 
+-  wrapGAppsHook = callPackage ../build-support/setup-hooks/wrap-gapps-hook { };
++  wrapGAppsHook = callPackage ../build-support/setup-hooks/wrap-gapps-hook {
++    makeWrapper = makeBinaryWrapper;
++  };
+ 
+   wrapGAppsHook4 = wrapGAppsHook.override { gtk3 = gtk4; };
+ 
