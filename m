@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "takeda" <takeda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.platformdirs: 2.5.1 -> 2.5.2
-Date: Tue, 10 May 2022 23:18:20 +0000
-Message-ID: <169926.rc869748255@nixpkgs.nixlore.dev>
+Date: Tue, 10 May 2022 23:48:57 +0000
+Message-ID: <169926.rc869760534@nixpkgs.nixlore.dev>
 In-Reply-To: <169926.rc868052624@nixpkgs.nixlore.dev>
 References: <169926@nixpkgs.nixlore.dev> <169926.rc868052624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169926#discussion_r869748255
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169926#discussion_r869760534
+X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    SETUPTOOLS_SCM_PRETEND_VERSION = version;
 
-No but setuptools-scm is removed from nativeBuildInputs. Does hatch also understand the variable?
+@SuperSandro2000 yes, looks like `hatch-vcs` is just a wrapper around `setuptools_scm` to make it work with hatch. @cpcloud confirmed that the variable still works.
