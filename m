@@ -1,29 +1,41 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
-Date: Tue, 10 May 2022 14:22:03 +0000
-Message-ID: <172237.c1122465137@nixpkgs.nixlore.dev>
-In-Reply-To: <172237@nixpkgs.nixlore.dev>
-References: <172237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nodePackages.prisma: 3.13.0 -> 3.14.0
+Date: Tue, 10 May 2022 14:23:02 +0000
+Message-ID: <172342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#issuecomment-1122465137
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172342
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> some fields to bootspec for secure boot certificates/keys
+###### Description of changes
 
-This is definitely out of scope for bootspec, as those are configuration options that apply to the bootloader installation tool, and are highly policy-driven. Note that the RFC specifically mentions SecureBoot. Indeed, I have implemented secureboot against bootspec.
+Changes: https://github.com/prisma/prisma/releases/tag/3.14.0
 
-> as well as a field for a hash of the current system closure for a TPM to verify against
-> [...]
-> Perhaps even some fields for kernel, bootloader, and any related hashes we could stick in a TPM and verify against
+###### Things done
 
-These may be useful fields, though I omitted them because those can be safely derived by the bootloader installation tool. For that reason, I'm not sure they should be included in the spec. This may be worth discussion in https://github.com/NixOS/rfcs/pull/125.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> NixOS is very unique in that we can guarantee a certain set of software and data to be present and be what we are booting into, and we can update the TPM and secure boot keys/certs every `nixos-rebuild`.
-
-This is one of the very reasons it isn't appropriate to make those keys part of the system's closure: the policy of which keys and when they rotate is infinitely variable, and these parameters are very likely independent of a specific system closure. Embedding this information into the bootspec encodes policy which shouldn't be encoded.
-
-As an aside, I didn't want to put too much of a point on it but: we worked on bootspec for precisely this reason: making SecureBoot work for different use cases.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172342
+base-commit: 2a5f9fcde65629554f39d683db02a98a6c054756
