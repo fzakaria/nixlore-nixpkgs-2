@@ -1,91 +1,102 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] makeBinaryWrapper: add extractCmd
-Date: Tue, 10 May 2022 18:15:17 +0000
-Message-ID: <172366.patch.88369997e1db@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] makeShellWrapper: add explicitly named attribute
+Date: Tue, 10 May 2022 18:15:18 +0000
+Message-ID: <172366.patch.3c77d361b5e8@nixpkgs.nixlore.dev>
 In-Reply-To: <172366@nixpkgs.nixlore.dev>
 References: <172366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366/commits/88369997e1db7e1819b7b940fc2740f188d6608d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366/commits/3c77d361b5e8e8d9173282538067cce6bcc3cc29
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A small shell script that can be used to extract a binary wrapper's
-makeCWrapper call from its embedded docstring, without depending on
-makeBinaryWrapper.
+So that things that use the makeShellWrapper/wrapProgramShell
+functions can depend on makeShellWrapper explicitly, which should ease
+migration in the future.
 ---
- pkgs/applications/networking/browsers/firefox/wrapper.nix  | 4 ++--
- .../setup-hooks/make-binary-wrapper/default.nix            | 6 ++++++
- .../setup-hooks/make-binary-wrapper/make-binary-wrapper.sh | 7 ++++---
- 3 files changed, 12 insertions(+), 5 deletions(-)
+ .../networking/instant-messengers/discord/linux.nix           | 4 ++--
+ pkgs/applications/science/logic/tlaplus/toolbox.nix           | 4 ++--
+ pkgs/tools/security/cryptomator/default.nix                   | 4 ++--
+ pkgs/top-level/all-packages.nix                               | 4 +++-
+ 4 files changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 3da36e520c37..438301583262 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, makeDesktopItem, makeWrapper, lndir, config
-+{ stdenv, lib, makeDesktopItem, makeWrapper, makeBinaryWrapper, lndir, config
- , fetchurl, zip, unzip, jq, xdg-utils, writeText
+diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+index b36dc935f1ce..b960caa64d80 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+@@ -1,5 +1,5 @@
+ { pname, version, src, meta, binaryName, desktopName, autoPatchelfHook
+-, makeDesktopItem, lib, stdenv, wrapGAppsHook, makeWrapper, alsa-lib, at-spi2-atk
++, makeDesktopItem, lib, stdenv, wrapGAppsHook, makeShellWrapper, alsa-lib, at-spi2-atk
+ , at-spi2-core, atk, cairo, cups, dbus, expat, fontconfig, freetype, gdk-pixbuf
+ , glib, gtk3, libcxx, libdrm, libnotify, libpulseaudio, libuuid, libX11
+ , libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext, libXfixes
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     mesa
+     nss
+     wrapGAppsHook
+-    makeWrapper
++    makeShellWrapper
+   ];
  
- ## various stuff that can be plugged in
-@@ -229,7 +229,7 @@ let
-           # Symbolic link: wrap the link's target.
-           oldExe="$(readlink -v --canonicalize-existing "$executablePath")"
-           rm "$executablePath"
--        elif wrapperCmd=$(strings -dw "$executablePath" | sed -n '/^makeCWrapper/,/^$/ p'); [[ $wrapperCmd ]]; then
-+        elif wrapperCmd=$(${makeBinaryWrapper.extractCmd} "$executablePath"); [[ $wrapperCmd ]]; then
-           # If the executable is a binary wrapper, we need to update its target to
-           # point to $out, but we can't just edit the binary in-place because of length
-           # issues. So we extract the command used to create the wrapper and add the
-diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-index a78d52fb42c7..318624011b7a 100644
---- a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-+++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-@@ -3,6 +3,7 @@
- , darwin
- , makeSetupHook
- , dieHook
-+, writeShellScript
- , tests
- , cc ? stdenv.cc
- , sanitizers ? []
-@@ -18,6 +19,11 @@ makeSetupHook {
-       san = lib.escapeShellArgs (map (s: "-fsanitize=${s}") sanitizers);
-     in "${cc}/bin/cc ${san}";
+   dontWrapGApps = true;
+diff --git a/pkgs/applications/science/logic/tlaplus/toolbox.nix b/pkgs/applications/science/logic/tlaplus/toolbox.nix
+index ff763608cbab..3c53e66c8bd9 100644
+--- a/pkgs/applications/science/logic/tlaplus/toolbox.nix
++++ b/pkgs/applications/science/logic/tlaplus/toolbox.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , fetchzip
+-, makeWrapper
++, makeShellWrapper
+ , makeDesktopItem
+ , stdenv
+ , gtk3
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ gtk3 ];
  
-+    # Extract the function call used to create a binary wrapper from its embedded docstring
-+    passthru.extractCmd = writeShellScript "extract-binary-wrapper-cmd" ''
-+      strings -dw "$1" | sed -n '/^makeCWrapper/,/^$/ p'
-+    '';
+   nativeBuildInputs = [
+-    makeWrapper
++    makeShellWrapper
+     wrapGAppsHook
+   ];
+ 
+diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
+index 9517427fefd1..ccd5318ffb60 100644
+--- a/pkgs/tools/security/cryptomator/default.nix
++++ b/pkgs/tools/security/cryptomator/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub
+ , autoPatchelfHook
+ , fuse, jffi
+-, maven, jdk, jre, makeWrapper, glib, wrapGAppsHook
++, maven, jdk, jre, makeShellWrapper, glib, wrapGAppsHook
+ }:
+ 
+ let
+@@ -101,7 +101,7 @@ in stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     autoPatchelfHook
+     maven
+-    makeWrapper
++    makeShellWrapper
+     wrapGAppsHook
+     jdk
+   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2a01e4909ca4..f76663faff35 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -774,7 +774,9 @@ with pkgs;
+   makeInitrdNG = callPackage ../build-support/kernel/make-initrd-ng.nix;
+   makeInitrdNGTool = callPackage ../build-support/kernel/make-initrd-ng-tool.nix {};
+ 
+-  makeWrapper = makeSetupHook
++  makeWrapper = makeShellWrapper;
 +
-     passthru.tests = tests.makeBinaryWrapper;
-   };
- } ./make-binary-wrapper.sh
-diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh b/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh
-index ff3f1d3f0c7f..6b8f5d60eb65 100644
---- a/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh
-+++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh
-@@ -311,8 +311,9 @@ void set_env_suffix(char *env, char *sep, char *suffix) {
- "
- }
- 
--# Embed a C string which shows up as readable text in the compiled binary wrapper
--# documentationString ARGS
-+# Embed a C string which shows up as readable text in the compiled binary wrapper,
-+# giving instructions for recreating the wrapper.
-+# Keep in sync with makeBinaryWrapper.extractCmd
- docstring() {
-     printf '%s' "const char * DOCSTRING = \"$(escapeStringLiteral "
- 
-@@ -333,7 +334,7 @@ makeCWrapper $(formatArgs "$@")
- 
- # formatArgs EXECUTABLE ARGS
- formatArgs() {
--    printf '%s' "$1"
-+    printf '%s' "${1@Q}"
-     shift
-     while [ $# -gt 0 ]; do
-         case "$1" in
++  makeShellWrapper = makeSetupHook
+     { deps = [ dieHook ];
+       substitutions = {
+         shell = targetPackages.runtimeShell;
