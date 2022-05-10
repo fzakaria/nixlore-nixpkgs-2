@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "robintown" <robintown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] evtx: init at 0.7.2, python310Packages.evtx: init at 0.7.3
-Date: Tue, 10 May 2022 21:58:29 +0000
-Message-ID: <172354.c1122925364@nixpkgs.nixlore.dev>
-In-Reply-To: <172354@nixpkgs.nixlore.dev>
-References: <172354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet: 1.0.6091 -> 1.0.6155
+Date: Tue, 10 May 2022 22:04:25 +0000
+Message-ID: <172285.r968457763@nixpkgs.nixlore.dev>
+In-Reply-To: <172285@nixpkgs.nixlore.dev>
+References: <172285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172354#issuecomment-1122925364
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172285#pullrequestreview-968457763
+X-GitHub-Login: robintown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Running on my server without issues
 
-- evtx
-- python310Packages.evtx
-- python39Packages.evtx
+Reviewed-by: robintown <robintown@users.noreply.github.com>
