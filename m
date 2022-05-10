@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: support JACK and sndio audio backends
-Date: Tue, 10 May 2022 00:15:54 +0000
-Message-ID: <172002.merged.1652141754@nixpkgs.nixlore.dev>
-In-Reply-To: <172002@nixpkgs.nixlore.dev>
-References: <172002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
+Date: Tue, 10 May 2022 00:31:41 +0000
+Message-ID: <172009.c1121714105@nixpkgs.nixlore.dev>
+In-Reply-To: <172009@nixpkgs.nixlore.dev>
+References: <172009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172002
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#issuecomment-1121714105
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e33498fb746df22d2ecb2c95b2df9588b5181371.
+https://github.com/NixOS/nixpkgs/blob/3c5ae9be1f18c790ea890ef8decbd0946c0b4c04/nixos/modules/services/databases/mongodb.nix#L34
+
+https://search.nixos.org/options?channel=21.11&show=system.stateVersion&from=0&size=50&sort=relevance&type=packages&query=stateversion
+
+Should probably be added to the module
