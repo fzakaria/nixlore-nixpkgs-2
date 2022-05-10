@@ -1,13 +1,13 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] treewide: use non-binary wrapper for wrapGAppsHook where appropriate
-Date: Tue, 10 May 2022 12:42:28 +0000
-Message-ID: <172320.rc869187355@nixpkgs.nixlore.dev>
+Date: Tue, 10 May 2022 12:43:01 +0000
+Message-ID: <172320.rc869187907@nixpkgs.nixlore.dev>
 In-Reply-To: <172320.rc869185973@nixpkgs.nixlore.dev>
 References: <172320@nixpkgs.nixlore.dev> <172320.rc869185973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172320#discussion_r869187355
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172320#discussion_r869187907
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        nodePackages.asar
 > +        (wrapGAppsHook.override { makeBinaryWrapper = makeWrapper; })
 
-I agree. I'm making a big "clean up" PR for `makeBinaryWrapper`, I'll include that.
+I am going to say that this is a minor nitpick though. I am not against merging this as-is. It just looks strange.
