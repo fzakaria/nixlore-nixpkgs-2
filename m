@@ -1,15 +1,20 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "dainslef" <dainslef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] haskellPackages: update stackage and hackage
-Date: Tue, 10 May 2022 13:57:02 +0000
-Message-ID: <171763.merged.1652191022@nixpkgs.nixlore.dev>
-In-Reply-To: <171763@nixpkgs.nixlore.dev>
-References: <171763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.66.2 -> 1.67.0
+Date: Tue, 10 May 2022 17:06:14 +0000
+Message-ID: <171748.c1122654037@nixpkgs.nixlore.dev>
+In-Reply-To: <171748@nixpkgs.nixlore.dev>
+References: <171748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171763
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171748#issuecomment-1122654037
+X-GitHub-Login: dainslef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67c5e7275ca91577b58fa4b0c3e2aa1ebc3c777e.
+After vscode upgrade to 1.67, it seems can't work.
+I run `code` command in terminal, get warning message:
+```
+Warning: 'ozone-platform' is not in the list of known options, but still passed to Electron/Chromium.
+```
+And no vscode window is opened.
