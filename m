@@ -1,19 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.38.1 -> 0.40.0
-Date: Tue, 10 May 2022 17:52:25 +0000
-Message-ID: <172359.c1122697247@nixpkgs.nixlore.dev>
-In-Reply-To: <172359@nixpkgs.nixlore.dev>
-References: <172359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: use non-binary wrapper for wrapGAppsHook where appropriate
+Date: Tue, 10 May 2022 17:52:32 +0000
+Message-ID: <172320.rc869529919@nixpkgs.nixlore.dev>
+In-Reply-To: <172320.patch.9709c5f4a4ba@nixpkgs.nixlore.dev>
+References: <172320@nixpkgs.nixlore.dev> <172320.patch.9709c5f4a4ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172359#issuecomment-1122697247
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172320#discussion_r869529919
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
+> @@ -98,7 +98,13 @@ in stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+> -  nativeBuildInputs = [ autoPatchelfHook maven makeWrapper wrapGAppsHook jdk ];
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +    maven
+> +    makeWrapper
+> +    (wrapGAppsHook.override { makeBinaryWrapper = makeWrapper; })
 
-  1 package built:
-
-- open-policy-agent
+Why is the override needed for cryptomator?
