@@ -1,24 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "medecau" <medecau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] frr: support rpki
-Date: Tue, 10 May 2022 23:50:29 +0000
-Message-ID: <172122.rc869761089@nixpkgs.nixlore.dev>
-In-Reply-To: <172122.rc867917335@nixpkgs.nixlore.dev>
-References: <172122@nixpkgs.nixlore.dev> <172122.rc867917335@nixpkgs.nixlore.dev>
+Subject: Packaging request: pkgs.vscode-extensions.TheaFlowers.witch-hazel
+Date: Tue, 10 May 2022 23:54:31 +0000
+Message-ID: <172418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172122#discussion_r869761089
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172418
+X-GitHub-Login: medecau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/frr.nix b/nixos/modules/services/networking/frr.nix
-> @@ -106,6 +106,14 @@ let
->            TCP Port to bind to for the VTY interface.
->          '';
->        };
-> +
-> +      extraOptions = mkOption {
-> +          type = types.str;
+**A dark, feminine color theme.**
+_A dark & feminine color scheme for Sublime, VS Code, JetBrains, and Pygments._
 
-Yeah... maybe `with types; listOf str;`.
+**Metadata**
+
+* homepage URL: https://witchhazel.thea.codes/
+* source URL: https://github.com/theacodes/witchhazel
+* license: apache2
+* platforms: any
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172418
