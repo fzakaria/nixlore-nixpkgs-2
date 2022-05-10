@@ -1,42 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] naabu: 2.0.6 -> 2.0.7
-Date: Tue, 10 May 2022 21:27:52 +0000
-Message-ID: <172398.patch.a8b95e6f28d3@nixpkgs.nixlore.dev>
-In-Reply-To: <172398@nixpkgs.nixlore.dev>
-References: <172398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.1118 -> 2.0.1132
+Date: Tue, 10 May 2022 21:28:01 +0000
+Message-ID: <172396.c1122887316@nixpkgs.nixlore.dev>
+In-Reply-To: <172396@nixpkgs.nixlore.dev>
+References: <172396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172398/commits/a8b95e6f28d3440cd3bd6a5d9509e0b71cc4caa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172396#issuecomment-1122887316
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/naabu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 172396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/naabu/default.nix b/pkgs/tools/security/naabu/default.nix
-index a9a6fe29e131..a93e8082a0c7 100644
---- a/pkgs/tools/security/naabu/default.nix
-+++ b/pkgs/tools/security/naabu/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "naabu";
--  version = "2.0.6";
-+  version = "2.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "naabu";
-     rev = "v${version}";
--    sha256 = "sha256-soYtm8vEkMJq9MeoUqOGJPWxZUrh3mGnApxG154W1wI=";
-+    sha256 = "sha256-pfaK2Hj6iHk8njEMEbeSHGIKTn5O3IF83At14iDNI34=";
-   };
- 
--  vendorSha256 = "sha256-MR1JUbeGC4N0jDuYdwVFMHBdZEy5BkID2BFdCwjtTAg=";
-+  vendorSha256 = "sha256-eco1e1A0cDk1Yc0KP9tc3Kf4E+z1av7EDHynVhoHhMk=";
- 
-   buildInputs = [
-     libpcap
+  1 package built:
+
+- checkov
