@@ -1,23 +1,27 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-mail: 4.12.7 -> 4.14.0
-Date: Tue, 10 May 2022 10:52:22 +0000
-Message-ID: <169628.r967563090@nixpkgs.nixlore.dev>
-In-Reply-To: <169628@nixpkgs.nixlore.dev>
-References: <169628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.platformdirs: 2.5.1 -> 2.5.2
+Date: Tue, 10 May 2022 23:18:20 +0000
+Message-ID: <169926.rc869748255@nixpkgs.nixlore.dev>
+In-Reply-To: <169926.rc868052624@nixpkgs.nixlore.dev>
+References: <169926@nixpkgs.nixlore.dev> <169926.rc868052624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169628#pullrequestreview-967563090
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169926#discussion_r869748255
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
+> @@ -2,31 +2,32 @@
+> [...]
+>      owner = pname;
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "sha256-z6WIwTWLlc/chNRxt3dqqa/IxYj1BBTcQ6OcfliHrvA=";
+> +    sha256 = "sha256-c7gGgqOUVYA6wYU4+nQsYYw4Gn+DpMoIq2nP8nEdPcg=";
+>    };
+>  
+>    SETUPTOOLS_SCM_PRETEND_VERSION = version;
 
-Changes looks good to me.
-
-Tested on linux amd64 nixos-unstable.
-
-I don't have an electron account but the program did start well, the systray icon is also working.
-
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+No but setuptools-scm is removed from nativeBuildInputs. Does hatch also understand the variable?
