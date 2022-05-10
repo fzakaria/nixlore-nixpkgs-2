@@ -1,15 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skytemple-files: mark broken on darwin
-Date: Tue, 10 May 2022 08:14:37 +0000
-Message-ID: <172198.merged.1652170477@nixpkgs.nixlore.dev>
-In-Reply-To: <172198@nixpkgs.nixlore.dev>
-References: <172198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.name-that-hash: init at 1.10
+Date: Tue, 10 May 2022 08:19:31 +0000
+Message-ID: <172296.rc868955511@nixpkgs.nixlore.dev>
+In-Reply-To: <172296.rc868907031@nixpkgs.nixlore.dev>
+References: <172296@nixpkgs.nixlore.dev> <172296.rc868907031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172198
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172296#discussion_r868955511
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d69be5b69ede8c71b7b020e7b277c4a77a0737a2.
+> diff --git a/pkgs/development/python-modules/name-that-hash/default.nix b/pkgs/development/python-modules/name-that-hash/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    click
+> +    rich
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Don't know what type of hash it is? Name That Hash will name that hash type! Identify MD5, SHA256 and 300+ other hashes.";
+> +    homepage = "https://github.com/HashPals/Name-That-Hash";
+> +    license = with licenses; [ gpl3Only ];
+
+Fixed
