@@ -1,15 +1,21 @@
-From: "zaphar" <zaphar@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fix sile for darwin platforms now that there is a makeBinaryWrapper solution
-Date: Tue, 10 May 2022 01:55:01 +0000
-Message-ID: <171473.c1121780700@nixpkgs.nixlore.dev>
-In-Reply-To: <171473@nixpkgs.nixlore.dev>
-References: <171473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termius: 7.39.0 -> 7.40.2
+Date: Tue, 10 May 2022 09:42:32 +0000
+Message-ID: <171507.r967479253@nixpkgs.nixlore.dev>
+In-Reply-To: <171507@nixpkgs.nixlore.dev>
+References: <171507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171473#issuecomment-1121780700
-X-GitHub-Login: zaphar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171507#pullrequestreview-967479253
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did some more digging and it looks like the issue is that we actually need the luaEnv wrapper to be a binary wrapper but I'm out of my depth with that package and it will take me some time to figure it out. If someone wanted to assist I can provide a Darwin M1 platform to test on if they can guide me through where I should be making changes.
+Approved.
+
+tested on amd64 nixos-unstable, works fine for me.
+
+changes looks fine.
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
