@@ -1,75 +1,55 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] dgen-sdl: fixup meta.homepage
-Date: Tue, 10 May 2022 03:39:55 +0000
-Message-ID: <172276.patch.18d7643c9d19@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] yex-lang: unstable-2021-12-25 -> 0.pre+date=2022-05-10
+Date: Tue, 10 May 2022 03:39:56 +0000
+Message-ID: <172276.patch.3d195260adae@nixpkgs.nixlore.dev>
 In-Reply-To: <172276@nixpkgs.nixlore.dev>
 References: <172276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172276/commits/18d7643c9d19d89658cc820b474201cea9135af6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172276/commits/3d195260adae3ed4436f456a80a563a8844d6aa9
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/dgen-sdl/default.nix            | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ .../interpreters/yex-lang/default.nix          | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/emulators/dgen-sdl/default.nix b/pkgs/applications/emulators/dgen-sdl/default.nix
-index e56ca12a4e96..cbcdad4a3c2b 100644
---- a/pkgs/applications/emulators/dgen-sdl/default.nix
-+++ b/pkgs/applications/emulators/dgen-sdl/default.nix
-@@ -1,39 +1,41 @@
--{ lib, stdenv
+diff --git a/pkgs/development/interpreters/yex-lang/default.nix b/pkgs/development/interpreters/yex-lang/default.nix
+index 7223b7aca780..cc4e7f31f318 100644
+--- a/pkgs/development/interpreters/yex-lang/default.nix
++++ b/pkgs/development/interpreters/yex-lang/default.nix
+@@ -1,21 +1,25 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub }:
 +{ lib
 +, stdenv
- , fetchurl
- , libarchive
- , SDL
- }:
++, rustPlatform
++, fetchFromGitHub
++}:
  
--let
-+stdenv.mkDerivation rec {
-   pname = "dgen-sdl";
-   version = "1.33";
--in stdenv.mkDerivation {
--  inherit pname version;
+ rustPlatform.buildRustPackage rec {
+   pname = "yex-lang";
+-  version = "unstable-2021-12-25";
++  version = "0.pre+date=2022-05-10";
  
-   src = fetchurl {
-     url = "https://sourceforge.net/projects/dgen/files/dgen/${version}/${pname}-${version}.tar.gz";
-     hash = "sha256-meLAYBfCKHPHf4gYbrzAmGckTrbgQsdjuwlLArje9h4=";
+   src = fetchFromGitHub {
+     owner = "nonamescm";
+     repo = "yex-lang";
+-    rev = "a97def1431b73b8693700f530ec023f1776eaf83";
+-    hash = "sha256-CEzJtlEVMvMnRyUKdko1UDTluv8Fc88tfOpKGIFMnRw=";
++    rev = "866c4decbb9340f5af687b145e2c4f47fcbee786";
++    hash = "sha256-sxzkZ2Rhn3HvZIfjnJ6Z2au/l/jV5705ecs/X3Iah6k=";
    };
  
--  buildInputs = [ SDL libarchive ];
-+  buildInputs = [
-+    SDL
-+    libarchive
-+  ];
- 
-   configureFlags = [
--    "--enable-joystick"
--    "--enable-debugger"
-     "--enable-debug-vdp"
-+    "--enable-debugger"
-+    "--enable-joystick"
-     "--enable-pico" # experimental
-     "--enable-vgmdump"
--    "--with-star=no" # Needs ASM support
--    "--with-musa"
-     "--with-cyclone=no" # Needs ASM support
--    "--with-mz80"
-     "--with-cz80"
-     "--with-drz80=no" # Needs ASM support
-     "--with-dz80"
-+    "--with-musa"
-+    "--with-mz80"
-+    "--with-star=no" # Needs ASM support
-   ];
+-  cargoSha256 = "sha256-mHMenqcdt9Yjm/6H1Ywf637Sv8ddq6a4Eu2/A/jX9gQ=";
++  cargoSha256 = "sha256-nX5FoPAk50wt0CXskyg7jQeHvD5YtBNnCe0CVOGXTMI=";
  
    meta = with lib; {
--    homepage = "https://dgen.sourceforge.net/";
-+    homepage = "http://dgen.sourceforge.net/";
-     description = "Sega Genesis/Mega Drive emulator";
-     longDescription = ''
-       DGen/SDL is a free, open source emulator for Sega Genesis/Mega Drive
+-    homepage = "https://github.com/nonamesc/yex-lang";
+-    description = "A cool functional scripting language written in rust";
++    homepage = "https://github.com/nonamescm/yex-lang";
++    description = "A functional scripting language written in rust";
+     license = licenses.mit;
+     maintainers = with maintainers; [ AndersonTorres ];
+     mainProgram = "yex";
