@@ -1,16 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] SDL_compat: init at 1.2.52
-Date: Tue, 10 May 2022 17:47:06 +0000
-Message-ID: <172299.c1122692794@nixpkgs.nixlore.dev>
-In-Reply-To: <172299@nixpkgs.nixlore.dev>
-References: <172299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] envoy: fix sha256 for x86_64-linux/aarch64-linux
+Date: Tue, 10 May 2022 17:48:32 +0000
+Message-ID: <172284.c1122694055@nixpkgs.nixlore.dev>
+In-Reply-To: <172284@nixpkgs.nixlore.dev>
+References: <172284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299#issuecomment-1122692794
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172284#issuecomment-1122694055
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Come to think of it, I think we should get everything merged except for the `SDL = SDL_compat;` part. Those changes don’t cause any breakage and we can
-separately go through each package.
+You can diffoscope the entire deps tarball, yeah.
+
+In this case, @Mindavi I think you're on a commit that doesn't include this one, because the specified hash in your output is the old fetchAttrs hash before this commit, and the got hash is the one _after_ this commit.
