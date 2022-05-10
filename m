@@ -1,116 +1,86 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] rott: build with SDL_compat
-Date: Tue, 10 May 2022 07:36:57 +0000
-Message-ID: <172299.patch.6bfcd51c8a1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] openxcom: build with SDL_compat
+Date: Tue, 10 May 2022 07:36:58 +0000
+Message-ID: <172299.patch.a41aa3383c81@nixpkgs.nixlore.dev>
 In-Reply-To: <172299@nixpkgs.nixlore.dev>
 References: <172299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299/commits/6bfcd51c8a1d4cd515bf936e119efa0cb9c4bfe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172299/commits/a41aa3383c81518bd8f693c01fddbc7247fdb0e5
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/rott/default.nix     | 55 +++++++++++++++++++++++----------
+ pkgs/games/openxcom/default.nix | 34 ++++++++++++++++++++++-----------
  pkgs/top-level/all-packages.nix |  2 +-
- 2 files changed, 39 insertions(+), 18 deletions(-)
+ 2 files changed, 24 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/games/rott/default.nix b/pkgs/games/rott/default.nix
-index b3a517dab02b..131745ac03eb 100644
---- a/pkgs/games/rott/default.nix
-+++ b/pkgs/games/rott/default.nix
-@@ -1,5 +1,26 @@
--{stdenv, lib, fetchurl, SDL, SDL_mixer, makeDesktopItem, copyDesktopItems, runtimeShell, buildShareware ? false}:
-+{ stdenv
-+, lib
-+, fetchurl
-+, writeShellScript
+diff --git a/pkgs/games/openxcom/default.nix b/pkgs/games/openxcom/default.nix
+index b877c3aac2fd..61f209aae4dc 100644
+--- a/pkgs/games/openxcom/default.nix
++++ b/pkgs/games/openxcom/default.nix
+@@ -1,26 +1,38 @@
+-{lib, stdenv, fetchFromGitHub, cmake, libGLU, libGL, zlib, openssl, libyamlcpp, boost
+-, SDL, SDL_image, SDL_mixer, SDL_gfx }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, libGLU
++, libGL
++, zlib
++, openssl
++, libyamlcpp
++, boost
 +, SDL
++, SDL_image
 +, SDL_mixer
-+, makeDesktopItem
-+, copyDesktopItems
-+, runtimeShell
-+, buildShareware ? false
++, SDL_gfx
 +}:
  
-+let
-+  # Allow the game to be launched from a user's PATH and load the game data from the user's home directory.
-+  launcher = writeShellScript "rott" ''
-+    set -eEuo pipefail
-+    dir=$HOME/.rott/data
-+    test -e $dir || mkdir -p $dir
-+    cd $dir
-+    exec @out@/libexec/rott "$@"
-+  '';
+-let version = "1.0.0.2019.10.18"; in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "openxcom";
+-  inherit version;
++  version = "1.0.0.2019.10.18";
 +
-+in
- stdenv.mkDerivation rec {
-   pname = "rott";
-   version = "1.1.2";
-@@ -10,27 +31,27 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "OpenXcom";
+     repo = "OpenXcom";
+     rev = "f9853b2cb8c8f741ac58707487ef493416d890a3";
+-    sha256 = "0kbfawj5wsp1mwfcm5mwpkq6s3d13pailjm5w268gqpxjksziyq0";
++    hash = "sha256-APv49ZT94oeM4KVKGtUdoQ1t8Ly8lsocr+FqXiRXbk0=";
    };
  
-   nativeBuildInputs = [ copyDesktopItems ];
-+
-   buildInputs = [ SDL SDL_mixer ];
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ SDL SDL_gfx SDL_image SDL_mixer boost libyamlcpp libGLU libGL openssl zlib ];
  
--  preBuild = ''
--    cd rott
--    make clean
--    make SHAREWARE=${if buildShareware then "1" else "0"}
--  '';
-+  sourceRoot = "rott-${version}/rott";
- 
--  # Include a wrapper script to allow the game to be launched from a user's PATH and load the game data from the user's home directory.
-+  makeFlags = [
-+    "SHAREWARE=${if buildShareware then "1" else "0"}"
-+  ];
- 
--  installPhase = ''
--    mkdir -p $out/bin
--    cp rott $out/bin
-+  # when using SDL_compat instead of SDL_classic, SDL_mixer isn't correctly
-+  # detected, but there is no harm just specifying it
-+  NIX_CFLAGS_COMPILE = [
-+    "-I${lib.getDev SDL_mixer}/include/SDL"
-+  ];
- 
--    cat > $out/bin/launch-rott <<EOF
--    #! ${runtimeShell} -e
--    cd ~/.rott/data
--    exec $out/bin/rott
--    EOF
-+  installPhase = ''
-+    runHook preInstall
- 
--    chmod +x $out/bin/launch-rott
-+    install -Dm555 -t $out/libexec rott
-+    install -Dm555 ${launcher} $out/bin/${launcher.name}
-+    substituteInPlace $out/bin/rott --subst-var out
- 
-     runHook postInstall
-   '';
-@@ -38,7 +59,7 @@ stdenv.mkDerivation rec {
-   desktopItems = [
-     (makeDesktopItem {
-       name = "rott";
--      exec = "launch-rott";
-+      exec = "rott";
-       desktopName = "Rise of the Triad: ${if buildShareware then "The HUNT Begins" else "Dark War"}";
-       categories = [ "Game" ];
-     })
+-  meta = {
++  meta = with lib; {
+     description = "Open source clone of UFO: Enemy Unknown";
+     homepage = "https://openxcom.org";
+-    maintainers = [ lib.maintainers.cpages ];
+-    platforms = lib.platforms.linux;
+-    license = lib.licenses.gpl3;
++    maintainers = with maintainers; [ cpages ];
++    platforms = platforms.linux;
++    license = licenses.gpl3;
+   };
+-
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2332027c3c28..ee66061b4cef 100644
+index ee66061b4cef..e3bc3fbdadc2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32072,7 +32072,7 @@ with pkgs;
+@@ -31968,7 +31968,7 @@ with pkgs;
  
-   rocksndiamonds = callPackage ../games/rocksndiamonds { };
+   opentyrian = callPackage ../games/opentyrian { };
  
--  rott = callPackage ../games/rott { };
-+  rott = callPackage ../games/rott { SDL = SDL_compat; };
+-  openxcom = callPackage ../games/openxcom { };
++  openxcom = callPackage ../games/openxcom { SDL = SDL_compat; };
  
-   rott-shareware = rott.override {
-     buildShareware = true;
+   openxray = callPackage ../games/openxray { };
+ 
