@@ -1,19 +1,17 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer: 15.26.4 -> 15.29.4
-Date: Tue, 10 May 2022 14:39:04 +0000
-Message-ID: <172157.c1122486121@nixpkgs.nixlore.dev>
-In-Reply-To: <172157@nixpkgs.nixlore.dev>
-References: <172157@nixpkgs.nixlore.dev>
+Subject: Re: wrapGAppsHook taints build environment with wrong/its stdenv
+Date: Tue, 10 May 2022 14:39:41 +0000
+Message-ID: <172249.c1122486854@nixpkgs.nixlore.dev>
+In-Reply-To: <172249@nixpkgs.nixlore.dev>
+References: <172249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172157#issuecomment-1122486121
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172249#issuecomment-1122486854
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172157` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Based on my tests, adding `cctools` to `deps` on aarch64-darwin is enough to make the tests pass. Hopefully that's acceptable regarding the current issue.
 
-  1 package built:
-
-- teamviewer
+I'll make a PR soon. EDIT: https://github.com/NixOS/nixpkgs/pull/172366
