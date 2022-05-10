@@ -1,15 +1,15 @@
-From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sysdig can't be compiled using clangStdenv
-Date: Mon, 09 May 2022 23:49:40 +0000
-Message-ID: <171994.closed.1652140180@nixpkgs.nixlore.dev>
-In-Reply-To: <171994@nixpkgs.nixlore.dev>
-References: <171994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: support JACK and sndio audio backends
+Date: Tue, 10 May 2022 00:15:50 +0000
+Message-ID: <172002.c1121705836@nixpkgs.nixlore.dev>
+In-Reply-To: <172002@nixpkgs.nixlore.dev>
+References: <172002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171994
-X-GitHub-Login: PAI5REECHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172002#issuecomment-1121705836
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+That's fine with me then. Thanks for testing both.
