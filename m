@@ -1,130 +1,78 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.torchmetrics: init at 0.8.1
-Date: Tue, 10 May 2022 07:39:16 +0000
-Message-ID: <172300.patch.defebc5bb9a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pytorch-lightning: unbreak
+Date: Tue, 10 May 2022 07:39:17 +0000
+Message-ID: <172300.patch.291a12d9a77c@nixpkgs.nixlore.dev>
 In-Reply-To: <172300@nixpkgs.nixlore.dev>
 References: <172300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300/commits/defebc5bb9a74a9abc27150f4990713e67f9713a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300/commits/291a12d9a77cf516afb0749cdb84389d95379e81
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...needed for pytorch-lightning
+...torchmetrics dependency was missing
 ---
- .../python-modules/py-deprecate/default.nix   |  2 +-
- .../python-modules/torchmetrics/default.nix   | 76 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 79 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/torchmetrics/default.nix
+ .../python-modules/pytorch-lightning/default.nix      | 11 +++++++++++
+ .../python-modules/torchmetrics/default.nix           |  2 ++
+ 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/py-deprecate/default.nix b/pkgs/development/python-modules/py-deprecate/default.nix
-index 12ea2b7ce9e2..ff921789bbfd 100644
---- a/pkgs/development/python-modules/py-deprecate/default.nix
-+++ b/pkgs/development/python-modules/py-deprecate/default.nix
-@@ -28,7 +28,7 @@ buildPythonPackage {
-   pythonImportsCheck = [ "deprecate" ];
- 
-   meta = with lib; {
--    description = "A python module for marking deprecated functions or classes and re-routing to the new successors' instance. Used by torchmetrics";
-+    description = "A module for marking deprecated functions or classes and re-routing to the new successors' instance. Used by torchmetrics";
-     homepage = "https://borda.github.io/pyDeprecate/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [
-diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
-new file mode 100644
-index 000000000000..fc2f6cf75356
---- /dev/null
-+++ b/pkgs/development/python-modules/torchmetrics/default.nix
-@@ -0,0 +1,76 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, cloudpickle
-+, scikit-learn
-+, scikitimage
+diff --git a/pkgs/development/python-modules/pytorch-lightning/default.nix b/pkgs/development/python-modules/pytorch-lightning/default.nix
+index d3c9a9655159..4e32226fe79a 100644
+--- a/pkgs/development/python-modules/pytorch-lightning/default.nix
++++ b/pkgs/development/python-modules/pytorch-lightning/default.nix
+@@ -3,10 +3,13 @@
+ , fetchFromGitHub
+ , isPy27
+ , future
++, fsspec
 +, packaging
-+, psutil
-+, py-deprecate
-+, pytorch
-+, pytestCheckHook
+ , pytestCheckHook
+ , pytorch
+ , pyyaml
+ , tensorboard
 +, torchmetrics
-+}:
+ , tqdm }:
+ 
+ buildPythonPackage rec {
+@@ -22,11 +25,19 @@ buildPythonPackage rec {
+     sha256 = "sha256-GP6/VZuRv8dS5wKQW7RbtOSa2vV9Af2Jp+ioEW3bIgc=";
+   };
+ 
++  postPatch = ''
++    sed -i '/setuptools==/d' requirements.txt
++    sed -i 's/pyDeprecate==/pyDeprecate>=/' requirements.txt
++  '';
 +
-+let
-+  pname = "torchmetrics";
-+  version = "0.8.1";
-+in
-+buildPythonPackage {
-+  inherit pname version;
-+
-+  src = fetchFromGitHub {
-+    owner = "PyTorchLightning";
-+    repo = "metrics";
-+    rev = "v${version}";
-+    hash = "sha256-AryEhYAeC97dO2pgHoz0Y9F//DVdX6RfCa80gI56iz4=";
-+  };
-+
-+  propagatedBuildInputs = [
+   propagatedBuildInputs = [
 +    packaging
-+    py-deprecate
-+  ];
-+
-+  # Let the user bring their own instance
-+  buildInputs = [
-+    pytorch
-+  ];
-+
-+  checkInputs = [
-+    scikit-learn
-+    scikitimage
-+    cloudpickle
-+    psutil
-+    pytestCheckHook
-+  ];
-+
-+  # A cyclic dependency in: integrations/test_lightning.py
-+  doCheck = false;
-+  passthru.tests.check = torchmetrics.overridePythonAttrs (_: {
-+    doCheck = true;
-+  });
-+
-+  disabledTestPaths = [
-+    # These require too many "leftpad-level" dependencies
-+    "tests/text"
-+    "tests/audio"
-+    "tests/image"
-+
-+    # A few non-deterministic things like test_check_compute_groups_is_faster
-+    "tests/bases/test_collections.py"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "torchmetrics"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Machine learning metrics for distributed, scalable PyTorch applications (used in pytorch-lightning)";
-+    homepage = "https://torchmetrics.readthedocs.io";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [
-+      SomeoneSerge
-+    ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a5607542ac62..e96811a02073 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10362,6 +10362,8 @@ in {
+     future
++    fsspec
+     pytorch
+     pyyaml
+     tensorboard
++    torchmetrics
+     tqdm
+   ];
  
-   torchgpipe = callPackage ../development/python-modules/torchgpipe { };
+diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
+index fc2f6cf75356..ddccb4d78657 100644
+--- a/pkgs/development/python-modules/torchmetrics/default.nix
++++ b/pkgs/development/python-modules/torchmetrics/default.nix
+@@ -10,6 +10,7 @@
+ , pytorch
+ , pytestCheckHook
+ , torchmetrics
++, pytorch-lightning
+ }:
  
-+  torchmetrics = callPackage ../development/python-modules/torchmetrics { };
-+
-   torchinfo = callPackage ../development/python-modules/torchinfo { };
+ let
+@@ -37,6 +38,7 @@ buildPythonPackage {
+   ];
  
-   torchvision = callPackage ../development/python-modules/torchvision { };
+   checkInputs = [
++    pytorch-lightning
+     scikit-learn
+     scikitimage
+     cloudpickle
