@@ -1,19 +1,21 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /run/opengl-driver is sometimes missing
-Date: Wed, 11 May 2022 19:23:49 +0000
-Message-ID: <172579.c1124202707@nixpkgs.nixlore.dev>
-In-Reply-To: <172579@nixpkgs.nixlore.dev>
-References: <172579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_3: init at 1.3.0
+Date: Wed, 11 May 2022 19:25:19 +0000
+Message-ID: <172594.r969885202@nixpkgs.nixlore.dev>
+In-Reply-To: <172594@nixpkgs.nixlore.dev>
+References: <172594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172579#issuecomment-1124202707
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172594#pullrequestreview-969885202
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sounds to me like a missing dependency between systemd units.
+Changes requested.
 
-`/run/opengl-driver` should be created by `systemd-tmpfiles-setup.service`. I get confused by systemd's dependency mechanisms pretty often, but I think `systemctl list-dependencies --before systemd-tmpfiles-setup.service` is the right one to look at. I believe your compositors need to show up in that list.
+We usually do not bump to the newest nomad release as soon as it is out, instead waiting until several point releases in to avoid any teething problems a new release might have. In the case of 1.3, I think it's super important we keep following that plan, considering:
 
-Since `sysinit.target` is ordered after tmpfiles, my current guess is that your compositors have `DefaultDependencies=no` in their systemd units, or are being started by a display manager with that setting. But that would be surprising, since there aren't any NixOS modules with that setting aside from basic things like filesystems or networking.
+> agent: The state database on both clients and servers will automatically migrate its underlying database on startup. Downgrading to a previous version of an agent after upgrading it to Nomad 1.3 is not supported.
+
+This is the first time in a while Nomad doesn't have a downgrade path. Let's not force anyone onto the very first stable release immediately.
