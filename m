@@ -1,39 +1,80 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.jsonschema: 4.4.0 -> 4.5.1
-Date: Wed, 11 May 2022 14:43:20 +0000
-Message-ID: <172575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.jsonschema: 4.4.0 -> 4.5.1
+Date: Wed, 11 May 2022 14:43:21 +0000
+Message-ID: <172575.patch.d82c0a58790d@nixpkgs.nixlore.dev>
+In-Reply-To: <172575@nixpkgs.nixlore.dev>
+References: <172575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172575/commits/d82c0a58790d932e99ae625b316a07dfdda4aa93
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172575
-base-commit: 8f43c6e3a77e94df4bd44e5efe0048763dbdad42
+ .../python-modules/jsonschema/default.nix     | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
+index dd2a47f1bcb6..202e047dd8ee 100644
+--- a/pkgs/development/python-modules/jsonschema/default.nix
++++ b/pkgs/development/python-modules/jsonschema/default.nix
+@@ -4,9 +4,7 @@
+ , fetchPypi
+ , importlib-metadata
+ , importlib-resources
+-, pyperf
+ , pyrsistent
+-, pytestCheckHook
+ , pythonOlder
+ , setuptools-scm
+ , twisted
+@@ -15,16 +13,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "jsonschema";
+-  version = "4.4.0";
++  version = "4.5.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "636694eb41b3535ed608fe04129f26542b59ed99808b4f688aa32dcf55317a83";
++    sha256 = "sha256-fG2IJhk0DDNHob9zFeFH5tPa5DkDOuY4PWrLkIwQHfw=";
+   };
+ 
++  postPatch = ''
++    patchShebangs json/bin/jsonschema_suite
++  '';
++
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   nativeBuildInputs = [
+@@ -42,18 +44,21 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    pyperf
+-    pytestCheckHook
+     twisted
+   ];
+ 
++  checkPhase = ''
++    export JSON_SCHEMA_TEST_SUITE=json
++    trial jsonschema
++  '';
++
+   pythonImportsCheck = [
+     "jsonschema"
+   ];
+ 
+   meta = with lib; {
+     description = "An implementation of JSON Schema validation for Python";
+-    homepage = "https://github.com/Julian/jsonschema";
++    homepage = "https://github.com/python-jsonschema/jsonschema";
+     license = licenses.mit;
+     maintainers = with maintainers; [ domenkozar ];
+   };
