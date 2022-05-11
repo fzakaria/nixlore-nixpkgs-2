@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Linux kernels 2022-05-11
-Date: Wed, 11 May 2022 12:10:50 +0000
-Message-ID: <172469.c1123669433@nixpkgs.nixlore.dev>
-In-Reply-To: <172469@nixpkgs.nixlore.dev>
-References: <172469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.66.2 -> 1.67.1
+Date: Wed, 11 May 2022 12:10:57 +0000
+Message-ID: <172549.r969226613@nixpkgs.nixlore.dev>
+In-Reply-To: <172549@nixpkgs.nixlore.dev>
+References: <172549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172469#issuecomment-1123669433
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172549#pullrequestreview-969226613
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #172562 for `release-21.11`.
+Approved.
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
