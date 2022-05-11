@@ -1,27 +1,15 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libnvidia-container: 1.5.0 -> 1.9.0
-Date: Wed, 11 May 2022 18:25:28 +0000
-Message-ID: <172336.rc870625067@nixpkgs.nixlore.dev>
-In-Reply-To: <172336.rc870549558@nixpkgs.nixlore.dev>
-References: <172336@nixpkgs.nixlore.dev> <172336.rc870549558@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2022 18:25:40 +0000
+Message-ID: <172336.merged.1652293540@nixpkgs.nixlore.dev>
+In-Reply-To: <172336@nixpkgs.nixlore.dev>
+References: <172336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172336#discussion_r870625067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172336
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/libnvidia-container/default.nix b/pkgs/applications/virtualization/libnvidia-container/default.nix
-> @@ -56,27 +53,54 @@ stdenv.mkDerivation rec {
-> [...]
-> +    cp -r ${nvidia-modprobe}/* deps/src/nvidia-modprobe-${modprobeVersion}
->      chmod -R u+w deps/src
->      pushd deps/src
-> -    patch -p0 < ${./modprobe.patch}
-> -    touch nvidia-modprobe-${modp-ver}/.download_stamp
-> +
-> +    patch -p0 < ${modprobePatch}
-> +    touch nvidia-modprobe-${modprobeVersion}/.download_stamp
-
-Yup, definitely
+Merged into master as 964a472f414339b48417563cc81fcea4394d07fd.
