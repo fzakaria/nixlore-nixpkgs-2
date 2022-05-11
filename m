@@ -1,15 +1,47 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 114: radare2-5.6.2: 14 advisories [9.1]
-Date: Wed, 11 May 2022 09:35:08 +0000
-Message-ID: <172519.c1123435014@nixpkgs.nixlore.dev>
-In-Reply-To: <172519@nixpkgs.nixlore.dev>
-References: <172519@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 114: radare2-5.6.8: 4 advisories [7.1]
+Date: Wed, 11 May 2022 09:35:10 +0000
+Message-ID: <172520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172519#issuecomment-1123435014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172520
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #168685, #166689
+[search](https://search.nix.gsc.io/?q=radare2&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=radare2+in%3Apath&type=Code)
+
+* [ ] [CVE-2022-1437](https://nvd.nist.gov/vuln/detail/CVE-2022-1437) CVSSv3=7.1 (nixos-unstable)
+* [ ] [CVE-2022-1451](https://nvd.nist.gov/vuln/detail/CVE-2022-1451) CVSSv3=7.1 (nixos-unstable)
+* [ ] [CVE-2022-1452](https://nvd.nist.gov/vuln/detail/CVE-2022-1452) CVSSv3=7.1 (nixos-unstable)
+* [ ] [CVE-2022-1444](https://nvd.nist.gov/vuln/detail/CVE-2022-1444) CVSSv3=5.5 (nixos-unstable)
+
+## CVE details
+
+### CVE-2022-1437
+
+Heap-based Buffer Overflow in GitHub repository radareorg/radare2 prior to 5.7.0. The bug causes the program reads data past the end of the intented buffer. Typically, this can allow attackers to read sensitive information from other memory locations or cause a crash.
+
+### CVE-2022-1451
+
+Out-of-bounds Read in r_bin_java_constant_value_attr_new function in GitHub repository radareorg/radare2 prior to 5.7.0. The bug causes the program reads data past the end 2f the intented buffer. Typically, this can allow attackers to read sensitive information from other memory locations or cause a crash. More details see [CWE-125: Out-of-bounds read](https://cwe.mitre.org/data/definitions/125.html).
+
+### CVE-2022-1452
+
+Out-of-bounds Read in r_bin_java_bootstrap_methods_attr_new function in GitHub repository radareorg/radare2 prior to 5.7.0. The bug causes the program reads data past the end 2f the intented buffer. Typically, this can allow attackers to read sensitive information from other memory locations or cause a crash. More details see [CWE-125: Out-of-bounds read](https://cwe.mitre.org/data/definitions/125.html).
+
+### CVE-2022-1444
+
+heap-use-after-free in GitHub repository radareorg/radare2 prior to 5.7.0. This vulnerability is capable of inducing denial of service.
+
+-----
+Scanned versions: nixos-unstable: f419dc5763c.
+
+Cc @7c6f434c
+Cc @arkivm
+Cc @makefu
+Cc @mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172520
