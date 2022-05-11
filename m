@@ -1,58 +1,66 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mold: wrap with ld-wrapper
-Date: Wed, 11 May 2022 05:57:49 +0000
-Message-ID: <172452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mold: wrap with ld-wrapper
+Date: Wed, 11 May 2022 05:57:50 +0000
+Message-ID: <172452.patch.e00094a06e68@nixpkgs.nixlore.dev>
+In-Reply-To: <172452@nixpkgs.nixlore.dev>
+References: <172452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172452/commits/e00094a06e68cbfa453355784d4eccbb66445f91
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Wrapping mold so it can find libraries from the nix build environment.
-
-See #24744 for additional context. The situation with lld is very similar, but mold was easier to fix.
-
-Demo:
-```
-$ printf '#include <iostream>\nint main(){std::cout << "Woo!\\\n";}\n' \
-  | c++ -B$(nix build --print-out-paths .#mold)/bin -x c++ - \
-  && readelf -p .comment a.out \
-  && ./a.out
-
-String dump of section '.comment':
-  [     0]  GCC: (GNU) 10.3.0
-  [    12]  mold 1.2.1 (compatible with GNU ld)
-  [    37]  GCC: (GNU) 8.3.0
-
-Woo!
-```
-- [ ] check in a `nix-shell` with additional dependencies
-- [ ] verify that this doesn't involuntarily break linking when used with rust
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172452
-base-commit: 6628ac797ff83bc9759ec60ba8c9135c76f792a7
+ pkgs/development/tools/mold/default.nix | 30 +++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+
+diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
+index 514835e81e4c..3a5659221ca7 100644
+--- a/pkgs/development/tools/mold/default.nix
++++ b/pkgs/development/tools/mold/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , fetchFromGitHub
+ , lib
++, coreutils
+ , autoPatchelfHook
+ , cmake
+ , llvmPackages_latest
+@@ -30,6 +31,35 @@ stdenv.mkDerivation rec {
+   LTO = 1;
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+ 
++  suffixSalt = lib.replaceStrings ["-" "."] ["_" "_"] stdenv.targetPlatform.config;
++  wrapperName = "MOLD_WRAPPER";
++  coreutils_bin = lib.getBin coreutils;
++  postInstall = let
++    targetPrefix = lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
++                                          (stdenv.targetPlatform.config + "-");
++  in ''
++    mkdir -p $out/nix-support
++
++    mv $out/bin/mold $out/bin/.mold
++
++    export prog=$out/bin/.mold
++    substituteAll \
++      ${../../../build-support/bintools-wrapper/ld-wrapper.sh} \
++      "$out/bin/${targetPrefix}mold"
++    chmod +x "$out/bin/${targetPrefix}mold"
++    ln -s $out/bin/${targetPrefix}mold $out/bin/${targetPrefix}ld
++
++    substituteAll \
++      ${../../../build-support/bintools-wrapper/add-flags.sh} \
++      $out/nix-support/add-flags.sh
++    substituteAll \
++      ${../../../build-support/bintools-wrapper/add-hardening.sh} \
++      $out/nix-support/add-hardening.sh
++    substituteAll \
++      ${../../../build-support/wrapper-common/utils.bash} \
++      $out/nix-support/utils.bash
++  '';
++
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = pname;
