@@ -1,29 +1,38 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Do not merge] autoconfCache: new hook
-Date: Wed, 11 May 2022 03:00:50 +0000
-Message-ID: <172395.rc869828721@nixpkgs.nixlore.dev>
-In-Reply-To: <172395.rc869723600@nixpkgs.nixlore.dev>
-References: <172395@nixpkgs.nixlore.dev> <172395.rc869723600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: add installCheckPhase to test binary successfully runs after build
+Date: Wed, 11 May 2022 03:01:58 +0000
+Message-ID: <172428.c1123128362@nixpkgs.nixlore.dev>
+In-Reply-To: <172428@nixpkgs.nixlore.dev>
+References: <172428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172395#discussion_r869828721
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172428#issuecomment-1123128362
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/autoconf-cache/default.nix b/pkgs/build-support/autoconf-cache/default.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +  src = ./src;
-> +
-> +  buildInputs = [ gettext autoconf automake ];
-> +  buildPhase = ''
-> +    autoreconf --install --force
-> +    echo 'declare -p > seed.1' >> configure
-> +    ./configure
-> +    grep -E -- '-- (ac|am|gl)_cv_' < seed.1 | sed 's/declare --/export/' > seed.2
+Yes, i was looking into this too:
 
-This is good, very good. Now `hello` is down from 17 seconds to 6 seconds for whole build; `./configure` is faster by factor 10.
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-172428-1]$ nix-build nixpkgs/ -A flyctl.tests
+this derivation will be built:
+  /nix/store/0qxn9fqpb1755idvwb3y3q862wyrv6z0-flyctl-0.0.323-test-version.drv
+building '/nix/store/0qxn9fqpb1755idvwb3y3q862wyrv6z0-flyctl-0.0.323-test-version.drv'...
+Error accessing config directory at $HOME/.fly mkdir /homeless-shelter: permission denied
+Error failed creating config directory: mkdir /homeless-shelter: permission denied
+error: builder for '/nix/store/0qxn9fqpb1755idvwb3y3q862wyrv6z0-flyctl-0.0.323-test-version.drv' failed with exit code 1;
+```
 
-I didn't find way to fit it into `stdenv`, though. I think merging `autoconfCache` hook with `autoreconfHook` though. Thoughts?
+I don't know how to fix it right now.
+
+I also found setting HOME to temp dir...
+
+https://github.com/NixOS/nixpkgs/issues/16144#issuecomment-225422439
+https://githubmemory.com/repo/svanderburg/node2nix/issues/217
+
+`export HOME=$(mktemp -d)`
+
+There seem to be no prePhase.
+
+Any idea how to fix this @Artturin?
