@@ -1,17 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman: 4.0.3 -> 4.1.0
-Date: Wed, 11 May 2022 18:16:57 +0000
-Message-ID: <172542.c1124139102@nixpkgs.nixlore.dev>
-In-Reply-To: <172542@nixpkgs.nixlore.dev>
-References: <172542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvidia-container: 1.5.0 -> 1.9.0
+Date: Wed, 11 May 2022 18:25:28 +0000
+Message-ID: <172336.rc870625067@nixpkgs.nixlore.dev>
+In-Reply-To: <172336.rc870549558@nixpkgs.nixlore.dev>
+References: <172336@nixpkgs.nixlore.dev> <172336.rc870549558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172542#issuecomment-1124139102
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172336#discussion_r870625067
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Artturin I'm assuming the labels are from a bot? Having it label PRs as approved when the approval is outdated (the PR has new commits or force-pushed) is misleading.
+> diff --git a/pkgs/applications/virtualization/libnvidia-container/default.nix b/pkgs/applications/virtualization/libnvidia-container/default.nix
+> @@ -56,27 +53,54 @@ stdenv.mkDerivation rec {
+> [...]
+> +    cp -r ${nvidia-modprobe}/* deps/src/nvidia-modprobe-${modprobeVersion}
+>      chmod -R u+w deps/src
+>      pushd deps/src
+> -    patch -p0 < ${./modprobe.patch}
+> -    touch nvidia-modprobe-${modp-ver}/.download_stamp
+> +
+> +    patch -p0 < ${modprobePatch}
+> +    touch nvidia-modprobe-${modprobeVersion}/.download_stamp
 
-done, i didn't make it remove the `approved-by: package-maintainer` on purpose.
+Yup, definitely
