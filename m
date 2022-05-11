@@ -1,70 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.boolean-py: 3.8 -> 4.0
-Date: Wed, 11 May 2022 08:12:49 +0000
-Message-ID: <172460.patch.dedc5dd9c797@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.license-expression: 21.6.14 -> 30.0.0
+Date: Wed, 11 May 2022 08:12:50 +0000
+Message-ID: <172460.patch.6507555ebf4d@nixpkgs.nixlore.dev>
 In-Reply-To: <172460@nixpkgs.nixlore.dev>
 References: <172460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172460/commits/dedc5dd9c7975583fca62df1090f101191f0d155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172460/commits/6507555ebf4d8944600c8a92d5df336cecb945b3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bastikr/boolean.py/blob/master/CHANGELOG.rst#40-2022-05-05
-
-- switch to pytestCheckHook
-- add pythonImportsCheck
-- disable on older Python releases
 ---
- .../python-modules/boolean-py/default.nix     | 27 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ .../python-modules/license-expression/default.nix      | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boolean-py/default.nix b/pkgs/development/python-modules/boolean-py/default.nix
-index dc1b1be0d81b..3ac516e5e1b7 100644
---- a/pkgs/development/python-modules/boolean-py/default.nix
-+++ b/pkgs/development/python-modules/boolean-py/default.nix
-@@ -1,21 +1,36 @@
--{ lib, buildPythonPackage, fetchFromGitHub
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/license-expression/default.nix b/pkgs/development/python-modules/license-expression/default.nix
+index 5ed61931a7d8..c6f2c678ba99 100644
+--- a/pkgs/development/python-modules/license-expression/default.nix
++++ b/pkgs/development/python-modules/license-expression/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
--  pname = "boolean.py";
--  version = "3.8";
-+  pname = "boolean-py";
-+  version = "4.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+   pname = "license-expression";
+-  version = "21.6.14";
++  version = "30.0.0";
  
-   src = fetchFromGitHub {
-     owner = "bastikr";
-     repo = "boolean.py";
+   disabled = pythonOlder "3.6";
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "nexB";
+     repo = "license-expression";
      rev = "v${version}";
--    sha256 = "02jznrfrihhk69ai1vnh26s3rshl4kfc2id7li6xccavc2ws5y3b";
-+    hash = "sha256-i6aNzGDhZip9YHXLiuh9crGm2qT2toBU2xze4PDLleg=";
+-    sha256 = "sha256-hwfYKKalo8WYFwPCsRRXNz+/F8/42PXA8jxbIQjJH/g=";
++    hash = "sha256-tGXNZm9xH8sXa7dtBFsTzGgT+hfbmkwps7breR7KUWU=";
    };
  
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
+   dontConfigure = true;
+@@ -34,10 +34,12 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "license_expression" ];
 +  pythonImportsCheck = [
-+    "boolean"
++    "license_expression"
 +  ];
-+
+ 
    meta = with lib; {
--    homepage = "https://github.com/bastikr/boolean.py";
-     description = "Implements boolean algebra in one module";
-+    homepage = "https://github.com/bastikr/boolean.py";
-     license = licenses.bsd2;
-+    maintainers = with maintainers; [ ];
-   };
--
- }
+-    description = "Utility library to parse, normalize and compare License expressions for Python";
++    description = "Utility library to parse, normalize and compare License expressions";
+     homepage = "https://github.com/nexB/license-expression";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
