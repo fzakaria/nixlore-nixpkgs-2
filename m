@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ssocr: unstable-2018-08-11 -> 2.22.1
-Date: Wed, 11 May 2022 23:37:51 +0000
-Message-ID: <172444.rc870832120@nixpkgs.nixlore.dev>
-In-Reply-To: <172444.patch.cf4c7f3861fc@nixpkgs.nixlore.dev>
-References: <172444@nixpkgs.nixlore.dev> <172444.patch.cf4c7f3861fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] make{,Binary}Wrapper: some cleanups
+Date: Wed, 11 May 2022 23:38:46 +0000
+Message-ID: <172366.c1124385877@nixpkgs.nixlore.dev>
+In-Reply-To: <172366@nixpkgs.nixlore.dev>
+References: <172366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172444#discussion_r870832120
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172366#issuecomment-1124385877
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ssocr/default.nix b/pkgs/applications/misc/ssocr/default.nix
-> @@ -1,17 +1,18 @@
-> -{ lib, stdenv, fetchFromGitHub, imlib2, libX11 }:
-> +{ lib, stdenv, fetchFromGitHub, imlib2, libX11, pkg-config }:
->  
->  stdenv.mkDerivation {
+With the extractCmd you added, the path should probably be escaped properly here (in case it contains spaces):
+https://github.com/NixOS/nixpkgs/blob/71637916319afa4aa752fa158f4eca392c937069/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh#L336-L337
 
-```suggestion
-stdenv.mkDerivation rec {
-```
+Like what is happening here:
+https://github.com/NixOS/nixpkgs/blob/71637916319afa4aa752fa158f4eca392c937069/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh#L391
