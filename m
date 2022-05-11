@@ -1,17 +1,22 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dpdk: 21.11 -> 22.03
-Date: Wed, 11 May 2022 12:43:14 +0000
-Message-ID: <171648.r969284458@nixpkgs.nixlore.dev>
-In-Reply-To: <171648@nixpkgs.nixlore.dev>
-References: <171648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.validict: init at 0.5.1
+Date: Wed, 11 May 2022 13:18:23 +0000
+Message-ID: <171558.c1123751660@nixpkgs.nixlore.dev>
+In-Reply-To: <171558@nixpkgs.nixlore.dev>
+References: <171558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171648#pullrequestreview-969284458
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171558#issuecomment-1123751660
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
+Result of `nixpkgs-review pr 171558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python310Packages.validobj
+- python39Packages.validobj
