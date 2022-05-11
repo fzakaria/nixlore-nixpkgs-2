@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "sengaya" <sengaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_3: init at 1.3.0
-Date: Wed, 11 May 2022 20:54:18 +0000
-Message-ID: <172594.c1124285947@nixpkgs.nixlore.dev>
-In-Reply-To: <172594@nixpkgs.nixlore.dev>
-References: <172594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ansible-lint: 6.0.2 -> 6.2.1
+Date: Wed, 11 May 2022 20:57:10 +0000
+Message-ID: <172564.c1124287860@nixpkgs.nixlore.dev>
+In-Reply-To: <172564@nixpkgs.nixlore.dev>
+References: <172564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172594#issuecomment-1124285947
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172564#issuecomment-1124287860
+X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maxeaubrey thanks for the feedback, I've updated per your suggestions :)
+I tried to build it, but it fails because pytest is only available in [version 7.1.1](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/pytest/default.nix#L26) while ansible-lint needs [version 7.1.2](https://github.com/ansible/ansible-lint/blob/v6.1.0/requirements.txt#L61).
