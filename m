@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add SIL Abyssinica font
-Date: Wed, 11 May 2022 15:01:14 +0000
-Message-ID: <170354.merged.1652281274@nixpkgs.nixlore.dev>
-In-Reply-To: <170354@nixpkgs.nixlore.dev>
-References: <170354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sov: init at 0.63
+Date: Wed, 11 May 2022 18:00:42 +0000
+Message-ID: <170459.c1124099268@nixpkgs.nixlore.dev>
+In-Reply-To: <170459@nixpkgs.nixlore.dev>
+References: <170459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170354
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170459#issuecomment-1124099268
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf40da20121bd5bfdc839be5a5f7a9ef1e9208cc.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/14
