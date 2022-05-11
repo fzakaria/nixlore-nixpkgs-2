@@ -1,29 +1,57 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 114: mutt-2.1.5: 1 advisory [5.3]
-Date: Wed, 11 May 2022 09:29:40 +0000
-Message-ID: <172508@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 114: mysql-5.7.37: 7 advisories [6.5]
+Date: Wed, 11 May 2022 09:29:42 +0000
+Message-ID: <172509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172509
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=mutt&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mutt+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=mysql&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mysql+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-1328](https://nvd.nist.gov/vuln/detail/CVE-2022-1328) CVSSv3=5.3 (nixos-21.11)
+* [ ] [CVE-2022-21454](https://nvd.nist.gov/vuln/detail/CVE-2022-21454) CVSSv3=6.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2019-7317](https://nvd.nist.gov/vuln/detail/CVE-2019-7317) CVSSv3=5.3 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-21417](https://nvd.nist.gov/vuln/detail/CVE-2022-21417) CVSSv3=4.9 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-21427](https://nvd.nist.gov/vuln/detail/CVE-2022-21427) CVSSv3=4.9 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-21444](https://nvd.nist.gov/vuln/detail/CVE-2022-21444) CVSSv3=4.4 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-21451](https://nvd.nist.gov/vuln/detail/CVE-2022-21451) CVSSv3=4.4 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-21460](https://nvd.nist.gov/vuln/detail/CVE-2022-21460) CVSSv3=4.4 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-1328
+### CVE-2022-21454
 
-Buffer Overflow in uudecoder in Mutt affecting all versions starting from 0.94.13 before 2.2.3 allows read past end of input line
+Vulnerability in the MySQL Server product of Oracle MySQL (component: Server: Group Replication Plugin). Supported versions that are affected are 5.7.37 and prior and 8.0.28 and prior. Easily exploitable vulnerability allows low privileged attacker with network access via multiple protocols to compromise MySQL Server. Successful attacks of this vulnerability can result in unauthorized ability to cause a hang or frequently repeatable crash (complete DOS) of MySQL Server. CVSS 3.1 Base Score 6.5 (Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+
+### CVE-2019-7317
+
+png_image_free in png.c in libpng 1.6.x before 1.6.37 has a use-after-free because png_image_free_function is called under png_safe_execute.
+
+### CVE-2022-21417
+
+Vulnerability in the MySQL Server product of Oracle MySQL (component: InnoDB). Supported versions that are affected are 5.7.37 and prior and 8.0.28 and prior. Easily exploitable vulnerability allows high privileged attacker with network access via multiple protocols to compromise MySQL Server. Successful attacks of this vulnerability can result in unauthorized ability to cause a hang or frequently repeatable crash (complete DOS) of MySQL Server. CVSS 3.1 Base Score 4.9 (Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H).
+
+### CVE-2022-21427
+
+Vulnerability in the MySQL Server product of Oracle MySQL (component: Server: FTS). Supported versions that are affected are 5.7.37 and prior and 8.0.28 and prior. Easily exploitable vulnerability allows high privileged attacker with network access via multiple protocols to compromise MySQL Server. Successful attacks of this vulnerability can result in unauthorized ability to cause a hang or frequently repeatable crash (complete DOS) of MySQL Server. CVSS 3.1 Base Score 4.9 (Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H).
+
+### CVE-2022-21444
+
+Vulnerability in the MySQL Server product of Oracle MySQL (component: Server: DDL). Supported versions that are affected are 5.7.37 and prior and 8.0.28 and prior. Difficult to exploit vulnerability allows high privileged attacker with network access via multiple protocols to compromise MySQL Server. Successful attacks of this vulnerability can result in unauthorized ability to cause a hang or frequently repeatable crash (complete DOS) of MySQL Server. CVSS 3.1 Base Score 4.4 (Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:H).
+
+### CVE-2022-21451
+
+Vulnerability in the MySQL Server product of Oracle MySQL (component: InnoDB). Supported versions that are affected are 5.7.37 and prior and 8.0.28 and prior. Difficult to exploit vulnerability allows high privileged attacker with network access via multiple protocols to compromise MySQL Server. Successful attacks of this vulnerability can result in unauthorized ability to cause a hang or frequently repeatable crash (complete DOS) of MySQL Server. CVSS 3.1 Base Score 4.4 (Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:H).
+
+### CVE-2022-21460
+
+Vulnerability in the MySQL Server product of Oracle MySQL (component: Server: Logging). Supported versions that are affected are 5.7.37 and prior and 8.0.28 and prior. Difficult to exploit vulnerability allows high privileged attacker with network access via multiple protocols to compromise MySQL Server. Successful attacks of this vulnerability can result in unauthorized access to critical data or complete access to all MySQL Server accessible data. CVSS 3.1 Base Score 4.4 (Confidentiality impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N).
 
 -----
-Scanned versions: nixos-21.11: 3c5ae9be1f1.
-
-Cc @rnhmjoj
+Scanned versions: nixos-21.11: 3c5ae9be1f1; nixos-unstable: f419dc5763c.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172508
+GitHub: https://github.com/NixOS/nixpkgs/issues/172509
