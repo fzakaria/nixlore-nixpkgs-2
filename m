@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnss-sdr:_0.0.16_=E2=86=92_0.0.17?=
-Date: Wed, 11 May 2022 10:19:36 +0000
-Message-ID: <172467.merged.1652264376@nixpkgs.nixlore.dev>
-In-Reply-To: <172467@nixpkgs.nixlore.dev>
-References: <172467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.stylish-nvim: init at 2022-02-11
+Date: Wed, 11 May 2022 10:20:11 +0000
+Message-ID: <172532.merged.1652264411@nixpkgs.nixlore.dev>
+In-Reply-To: <172532@nixpkgs.nixlore.dev>
+References: <172532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172467
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172532
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db49659b9f2dace3e0403c089e9227ed26c8dcb7.
+Merged into master as 8fc305d584e42e567c5f8550d17773ac734edf84.
