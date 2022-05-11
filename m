@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendrite: 0.8.1 -> 0.8.4
-Date: Wed, 11 May 2022 10:42:17 +0000
-Message-ID: <171101.c1123560948@nixpkgs.nixlore.dev>
-In-Reply-To: <171101@nixpkgs.nixlore.dev>
-References: <171101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: 0.7.6 -> 0.8.0
+Date: Wed, 11 May 2022 11:40:52 +0000
+Message-ID: <171465.r969177729@nixpkgs.nixlore.dev>
+In-Reply-To: <171465@nixpkgs.nixlore.dev>
+References: <171465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171101#issuecomment-1123560948
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171465#pullrequestreview-969177729
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test dentrite
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
