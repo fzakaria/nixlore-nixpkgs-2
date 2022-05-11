@@ -1,41 +1,62 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-{web,desktop}: 1.10.11 -> 1.10.12
-Date: Wed, 11 May 2022 14:36:01 +0000
-Message-ID: <172574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-{web,desktop}: 1.10.11 -> 1.10.12
+Date: Wed, 11 May 2022 14:36:02 +0000
+Message-ID: <172574.patch.8ca6240a8460@nixpkgs.nixlore.dev>
+In-Reply-To: <172574@nixpkgs.nixlore.dev>
+References: <172574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172574/commits/8ca6240a846001c14662600bc5e8d5ba99180711
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/vector-im/element-web/releases/tag/v1.10.12
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172574
-base-commit: f2ee28d13fd3fd506ff7022b2154af29d40eabdf
+ .../element/element-desktop-package.json                  | 8 ++++----
+ .../networking/instant-messengers/element/pin.json        | 8 ++++----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+index a244a2ab2a70..46a64d1b533c 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+@@ -2,7 +2,7 @@
+   "name": "element-desktop",
+   "productName": "Element",
+   "main": "lib/electron-main.js",
+-  "version": "1.10.11",
++  "version": "1.10.12",
+   "description": "A feature-rich client for Matrix.org",
+   "author": "Element",
+   "repository": {
+@@ -81,11 +81,11 @@
+     "rimraf": "^3.0.2",
+     "tar": "^6.1.2",
+     "ts-node": "^10.4.0",
+-    "typescript": "^4.5.3"
++    "typescript": "4.5.5"
+   },
+   "hakDependencies": {
+-    "matrix-seshat": "^2.3.0",
+-    "keytar": "^5.6.0"
++    "matrix-seshat": "^2.3.3",
++    "keytar": "^7.9.0"
+   },
+   "build": {
+     "appId": "im.riot.app",
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
+index 70b5f7f65efa..77058ce04c31 100644
+--- a/pkgs/applications/networking/instant-messengers/element/pin.json
++++ b/pkgs/applications/networking/instant-messengers/element/pin.json
+@@ -1,6 +1,6 @@
+ {
+-  "version": "1.10.11",
+-  "desktopSrcHash": "n74KFmHI6ZQWBEJCR55VZHS//myh2RePcJRVOmZ6XHo=",
+-  "desktopYarnHash": "0jm0i1yyfkg1ll11pb3qif1vdxx6rp0yl9kd8jg9nhsg2jzw66pr",
+-  "webHash": "02m64bhg1ls4a5igmizkkxnqfmbfhs0xy24ycr75vxmn0zmwa3yd"
++  "version": "1.10.12",
++  "desktopSrcHash": "K1p/+dZRtKb+AiU2EcikAsmiTIKPw0zaVzAfUDzsYZY=",
++  "desktopYarnHash": "09ri87ynfgxrv22sykggiy6nlcf20qwj7zj9qq0rz3c2acr6g9mn",
++  "webHash": "1m7pvliymyggg6qx8gj6l3j2f4rml0km1vmk1zdspxa4l6p0qxd8"
+ }
