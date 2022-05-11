@@ -1,21 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nbench: supply stdenv.glibc.static since Makefile uses -static
-Date: Wed, 11 May 2022 03:12:52 +0000
-Message-ID: <172173.c1123133954@nixpkgs.nixlore.dev>
-In-Reply-To: <172173@nixpkgs.nixlore.dev>
-References: <172173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] profanity: 0.12.0 -> 0.12.1
+Date: Wed, 11 May 2022 03:13:55 +0000
+Message-ID: <172433.merged.1652238835@nixpkgs.nixlore.dev>
+In-Reply-To: <172433@nixpkgs.nixlore.dev>
+References: <172433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172173#issuecomment-1123133954
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172433
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We usually create merge commits which are missing with this, that's why i haven't used it.
-
-I massively prefer squashing, it keeps the history readable and cherry-pickable (you can't `git cherry-pick` a merge commit).
-
-Git merges were never meant to be used the way the github web UI uses them -- for applying patchsets.  Git merges were always meant for long-lived branches that get merged more than once, like our `staging` and `staging-next`.
-
-Github pushes excessive use of merge commits because they don't like the fact that rebasing/cherrypicking a commit changes its hash.  This costs them more storage (less deduplication), but the real problem is that it breaks all their big data analytics.
+Merged into master as 84f1dcef1097fac773626b2ca06acd83b0b8910e.
