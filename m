@@ -1,23 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rc: fix static build
-Date: Wed, 11 May 2022 01:32:38 +0000
-Message-ID: <152020.rc869796322@nixpkgs.nixlore.dev>
-In-Reply-To: <152020.rc869760126@nixpkgs.nixlore.dev>
-References: <152020@nixpkgs.nixlore.dev> <152020.rc869760126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreclr: remove from nixpkgs
+Date: Wed, 11 May 2022 08:48:38 +0000
+Message-ID: <151788.c1123379381@nixpkgs.nixlore.dev>
+In-Reply-To: <151788@nixpkgs.nixlore.dev>
+References: <151788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152020#discussion_r869796322
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151788#issuecomment-1123379381
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/rc/default.nix b/pkgs/shells/rc/default.nix
-> @@ -17,6 +18,10 @@ stdenv.mkDerivation rec {
->    buildInputs = [ ncurses ]
->      ++ lib.optionals (readline != null) [ readline ];
->  
-> +  preConfigure = ''
-> +    export CPPFLAGS="$CPPFLAGS -DSIGCLD=SIGCHLD"
-
-Seems to work too.
+hmm when trying to use func tools with nix i now get `Failed to create CoreCLR, HRESULT: 0x80070008`
