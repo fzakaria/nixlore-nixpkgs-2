@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nearcore: 1.25.0 -> 1.26.0
-Date: Wed, 11 May 2022 13:02:47 +0000
-Message-ID: <172550.rc870274691@nixpkgs.nixlore.dev>
-In-Reply-To: <172550.rc870201606@nixpkgs.nixlore.dev>
-References: <172550@nixpkgs.nixlore.dev> <172550.rc870201606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.66.2 -> 1.67.1
+Date: Wed, 11 May 2022 13:17:14 +0000
+Message-ID: <172549.rc870290374@nixpkgs.nixlore.dev>
+In-Reply-To: <172549.patch.3cfa72c48590@nixpkgs.nixlore.dev>
+References: <172549@nixpkgs.nixlore.dev> <172549.patch.3cfa72c48590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172550#discussion_r870274691
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172549#discussion_r870290374
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/nearcore/default.nix b/pkgs/applications/blockchains/nearcore/default.nix
-> @@ -1,32 +1,46 @@
+> diff --git a/pkgs/applications/editors/vscode/update-vscodium.sh b/pkgs/applications/editors/vscode/update-vscodium.sh
+> @@ -27,7 +27,11 @@ update_vscodium () {
 > [...]
-> +  postPatch = ''
-> +    substituteInPlace neard/src/main.rs \
-> +      --replace 'git_version!(fallback = "unknown")' '"nix:${version}"' \
-> +      --replace 'use git_version' '//use git_version'
-> +  '';
+>  
+>  VSCODIUM_VER=$(curl -Ls -w %{url_effective} -o /dev/null https://github.com/VSCodium/vscodium/releases/latest | awk -F'/' '{print $NF}')
+> -sed -i "s/version = \".*\"/version = \"${VSCODIUM_VER}\"/" "$ROOT/vscodium.nix"
 > +
-> +  CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1";
-> +  CARGO_PROFILE_RELEASE_LTO = "thin";
+> +# TODO: update this as soon as the armv7l-linux build is fixed
+> +# https://github.com/VSCodium/vscodium/issues/1072
+> +# sed -i "s/version = \".*\"/version = \"${VSCODIUM_VER}\"/" "$ROOT/vscodium.nix"
+> +sed -i "s/version = if stdenv.isAarch32 then \"1.66.2\" else \".*\"/version = if stdenv.isAarch32 then \"1.66.2\" else \"${VSCODIUM_VER}\"/" "$ROOT/vscodium.nix"
 
-~3644M on my machine.
+Why not match on `version = .*`?
