@@ -1,27 +1,27 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Do not merge] autoconfCache: new hook
-Date: Wed, 11 May 2022 15:03:10 +0000
-Message-ID: <172395.rc870430379@nixpkgs.nixlore.dev>
-In-Reply-To: <172395.rc870378906@nixpkgs.nixlore.dev>
-References: <172395@nixpkgs.nixlore.dev> <172395.rc870378906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvidia-container: 1.5.0 -> 1.9.0
+Date: Wed, 11 May 2022 15:24:59 +0000
+Message-ID: <172336.rc870459272@nixpkgs.nixlore.dev>
+In-Reply-To: <172336.rc869728711@nixpkgs.nixlore.dev>
+References: <172336@nixpkgs.nixlore.dev> <172336.rc869728711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172395#discussion_r870430379
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172336#discussion_r870459272
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/autoconf-cache/src/configure.ac b/pkgs/build-support/autoconf-cache/src/configure.ac
-> @@ -0,0 +1,136 @@
+> diff --git a/pkgs/applications/virtualization/libnvidia-container/makefile.patch b/pkgs/applications/virtualization/libnvidia-container/makefile.patch
+> @@ -0,0 +1,75 @@
 > [...]
-> +dnl implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-> +
-> +AC_INIT([Autoconf Cache], [current])
-> +
-> +dnl Must come before AM_INIT_AUTOMAKE.
-> +AC_CONFIG_AUX_DIR([build-aux])
-> +AM_INIT_AUTOMAKE([1.11.1 readme-alpha subdir-objects foreign])
-> +AC_PREREQ([2.64])
+> +-	$(INSTALL) -m 644 $(LIB_STATIC) $(DESTDIR)$(libdir)
+> + 	$(INSTALL) -m 755 $(LIB_SHARED) $(DESTDIR)$(libdir)
+> + 	$(LN) -sf $(LIB_SONAME) $(DESTDIR)$(libdir)/$(LIB_SYMLINK)
+> + ifeq ($(WITH_NVCGO), yes)
+> +-	$(INSTALL) -m 755 $(DEPS_DIR)$(libdir)/$(LIBGO_SHARED) $(DESTDIR)$(libdir)
+> + 	$(LN) -sf $(LIBGO_SONAME) $(DESTDIR)$(libdir)/$(LIBGO_SYMLINK)
+> + endif
+> + 	$(LDCONFIG) -n $(DESTDIR)$(libdir)
 
-Maybe I can skip some of them, I'll look.
+Yeah, so instead of maintaining a patch that needs rebasing every release we can just use `substituteAll`, or even just `sed`
