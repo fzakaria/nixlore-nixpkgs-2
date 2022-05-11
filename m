@@ -1,37 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.sentry-sdk: 1.5.11 -> 1.5.12
-Date: Wed, 11 May 2022 21:18:39 +0000
-Message-ID: <172598.c1124304579@nixpkgs.nixlore.dev>
-In-Reply-To: <172598@nixpkgs.nixlore.dev>
-References: <172598@nixpkgs.nixlore.dev>
+Subject: Re: makeBinaryWrapper: Variable expansion at runtime
+Date: Wed, 11 May 2022 21:21:58 +0000
+Message-ID: <172583.c1124306926@nixpkgs.nixlore.dev>
+In-Reply-To: <172583@nixpkgs.nixlore.dev>
+References: <172583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172598#issuecomment-1124304579
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172583#issuecomment-1124306926
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172598` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I'm not sure we're talking about the same thing. Command substitution is the `$(...)` syntax, e.g. `--add-flags '--path $(foo)/bar'`.
 
-  19 packages built:
+Ah ok.
 
-- alerta-server
-- cura
-- gns3-gui
-- gns3-server
-- home-assistant-component-tests.sentry
-- moodle-dl
-- moz-phab
-- netbox
-- octoprint
-- openai (python39Packages.openai)
-- python39Packages.django-rq
-- python39Packages.sentry-sdk
-- python39Packages.spacy
-- python39Packages.spacy-loggers
-- python39Packages.spacy-transformers
-- python39Packages.textacy
-- python39Packages.wandb
-- skytemple
-- tribler
+I wasn't thinking of actually covering this case at all with `wordexp`, because this would basically involve a subprocess and I am almost sure that `wordexp` wouldn't cover those cases (if this does I am impressed... and I also kinda of fear how this library actually works).
+
+This would be probably the 5% that I said before that still needs `makeWrapper`.
