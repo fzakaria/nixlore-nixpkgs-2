@@ -1,50 +1,41 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeBinaryWrapper: Variable expansion at runtime
-Date: Wed, 11 May 2022 17:53:43 +0000
-Message-ID: <172583.c1124087547@nixpkgs.nixlore.dev>
-In-Reply-To: <172583@nixpkgs.nixlore.dev>
-References: <172583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ArchiSteamFarm: fix aarch64 build
+Date: Wed, 11 May 2022 17:56:34 +0000
+Message-ID: <172589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172583#issuecomment-1124087547
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172589
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm wondering if these errors would be possible to detect/rule out at build time already (like the string containing an explicit newline), or if there are some errors that would only be possible to detect at runtime by setting environment variables to something bad.
+###### Description of changes
 
-Another discovery, which seems like it could be very useful when it comes to flags in particular:
-```c
-// gcc main.c -o main
-#include <unistd.h>
-#include <stdlib.h>
-#include <stdio.h>
-#include <wordexp.h>
+ZHF: #172160
 
-int main(int argc, char **argv) {
-    const char *str = "$0 -before $@ -after";
-    wordexp_t p;
-    int err = wordexp(str, &p, 0);
-    if (err) {
-        printf("wordexp failed with error code %i\n", err);
-        return err;
-    }
+###### Things done
 
-    printf("p.offset = %lu\np.we_wordc = %lu\n", p.we_offs, p.we_wordc);
-    for (int i = 0; i < p.we_wordc; i++) {
-        printf("p.we_wordv[%i] = \"%s\"\n", i, p.we_wordv[i]);
-    }
-}
-```
-Running `./main -a -b -c`:
-```
-p.offset = 0
-p.we_wordc = 6
-p.we_wordv[0] = "./main"
-p.we_wordv[1] = "-before"
-p.we_wordv[2] = "-a"
-p.we_wordv[3] = "-b"
-p.we_wordv[4] = "-c"
-p.we_wordv[5] = "-after"
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172589
+base-commit: e680b5cf74e550508f1e2be2fcfdee688bbd3b74
