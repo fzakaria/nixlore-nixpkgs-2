@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests: nginx-http3 test
-Date: Wed, 11 May 2022 16:33:54 +0000
-Message-ID: <169105.c1123998206@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2022 16:39:17 +0000
+Message-ID: <169105.c1124003283@nixpkgs.nixlore.dev>
 In-Reply-To: <169105@nixpkgs.nixlore.dev>
 References: <169105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169105#issuecomment-1123998206
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169105#issuecomment-1124003283
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh interesting! So it was actually broken?
+Yes, after this PR - #169331
