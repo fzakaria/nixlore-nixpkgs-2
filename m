@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is it time to remove flatbuffers 1.12?
-Date: Wed, 11 May 2022 23:34:50 +0000
-Message-ID: <172596.c1124384095@nixpkgs.nixlore.dev>
-In-Reply-To: <172596@nixpkgs.nixlore.dev>
-References: <172596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage: fix build on Darwin
+Date: Wed, 11 May 2022 23:35:16 +0000
+Message-ID: <172610.merged.1652312116@nixpkgs.nixlore.dev>
+In-Reply-To: <172610@nixpkgs.nixlore.dev>
+References: <172610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172596#issuecomment-1124384095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172610
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`flatbuffers_1_12` is unused and can be safely removed.
+Merged into master as 997c1a8379a28514266871c0bf75b202c6bbe66d.
