@@ -1,15 +1,35 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 114: go-1.17.5: 2 advisories [7.5]
-Date: Wed, 11 May 2022 09:23:56 +0000
-Message-ID: <172491.c1123420476@nixpkgs.nixlore.dev>
-In-Reply-To: <172491@nixpkgs.nixlore.dev>
-References: <172491@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 114: gpac-2.0.0: 2 advisories [7.8]
+Date: Wed, 11 May 2022 09:23:57 +0000
+Message-ID: <172492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172491#issuecomment-1123420476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172492
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #166644, #160651
+[search](https://search.nix.gsc.io/?q=gpac&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gpac+in%3Apath&type=Code)
+
+* [ ] [CVE-2022-1441](https://nvd.nist.gov/vuln/detail/CVE-2022-1441) CVSSv3=7.8 (nixos-unstable)
+* [ ] [CVE-2022-29537](https://nvd.nist.gov/vuln/detail/CVE-2022-29537) CVSSv3=5.5 (nixos-unstable)
+
+## CVE details
+
+### CVE-2022-1441
+
+MP4Box is a component of GPAC-2.0.0, which is a widely-used third-party package on RPM Fusion. When MP4Box tries to parse a MP4 file, it calls the function `diST_box_read()` to read from video. In this function, it allocates a buffer `str` with fixed length. However, content read from `bs` is controllable by user, so is the length, which causes a buffer overflow.
+
+### CVE-2022-29537
+
+gp_rtp_builder_do_hevc in ietf/rtp_pck_mpeg4.c in GPAC 2.0.0 has a heap-based buffer over-read, as demonstrated by MP4Box.
+
+-----
+Scanned versions: nixos-unstable: f419dc5763c.
+
+Cc @bluescreen303
+Cc @mgdelacroix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172492
