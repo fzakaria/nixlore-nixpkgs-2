@@ -1,27 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39Packages.clickgen: 1.1.9 -> 1.2.0, mark as broken on darwin
-Date: Wed, 11 May 2022 21:43:46 +0000
-Message-ID: <172436.rc870778952@nixpkgs.nixlore.dev>
-In-Reply-To: <172436.rc870640901@nixpkgs.nixlore.dev>
-References: <172436@nixpkgs.nixlore.dev> <172436.rc870640901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dbus: 1.12.20 -> 1.14.0
+Date: Wed, 11 May 2022 21:46:47 +0000
+Message-ID: <172367.r970036982@nixpkgs.nixlore.dev>
+In-Reply-To: <172367@nixpkgs.nixlore.dev>
+References: <172367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172436#discussion_r870778952
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172367#pullrequestreview-970036982
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/clickgen/default.nix b/pkgs/development/python-modules/clickgen/default.nix
-> @@ -11,26 +14,36 @@
-> [...]
->    propagatedBuildInputs = [ pillow ];
->  
-> -  pythonImportsCheck = [ "clickgen" ];
-> +  checkInputs = [ pytestCheckHook ];
->  
->    postInstall = ''
-> -    install -m644 clickgen/xcursorgen.so $out/${python.sitePackages}/clickgen/xcursorgen.so
-> +    # Needs to build xcursorgen.so
+Approved.
 
-Sounds reasonable. As I was just replacing this step, I didn't focus on the step it was located, but it makes a lot of sense.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
