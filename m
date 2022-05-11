@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeBinaryWrapper: breaks downstream derivations which edit wrappers
-Date: Wed, 11 May 2022 19:19:30 +0000
-Message-ID: <172592.c1124198944@nixpkgs.nixlore.dev>
-In-Reply-To: <172592@nixpkgs.nixlore.dev>
-References: <172592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: rename Gabriel439 to Gabriella439
+Date: Wed, 11 May 2022 19:21:45 +0000
+Message-ID: <172593.r969883227@nixpkgs.nixlore.dev>
+In-Reply-To: <172593@nixpkgs.nixlore.dev>
+References: <172593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172592#issuecomment-1124198944
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172593#pullrequestreview-969883227
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A similar issue came up with the firefox wrapper: https://github.com/NixOS/nixpkgs/pull/171985. Do you happen to know why exactly editing the wrapper is needed? How does discord decide where to look for its resources?
+Approved.
+
+Reviewed-by: Gabriella439 <Gabriella439@users.noreply.github.com>
