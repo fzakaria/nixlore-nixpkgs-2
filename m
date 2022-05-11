@@ -1,30 +1,35 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 114: plantuml-1.2022.3: 1 advisory [6.1]
-Date: Wed, 11 May 2022 09:35:01 +0000
-Message-ID: <172517@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 114: qemu-6.1.1: 2 advisories [8.8]
+Date: Wed, 11 May 2022 09:35:03 +0000
+Message-ID: <172518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172518
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=plantuml&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=plantuml+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=qemu&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qemu+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-1231](https://nvd.nist.gov/vuln/detail/CVE-2022-1231) CVSSv3=6.1 (nixos-unstable)
+* [x] [CVE-2021-4207](https://nvd.nist.gov/vuln/detail/CVE-2021-4207) CVSSv3=8.8 (nixos-21.11)
+* [x] [CVE-2021-4206](https://nvd.nist.gov/vuln/detail/CVE-2021-4206) CVSSv3=8.2 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-1231
+### CVE-2021-4207
 
-XSS via Embedded SVG in SVG Diagram Format in GitHub repository plantuml/plantuml prior to 1.2022.4. Stored XSS in the context of the diagram embedder. Depending on the actual context, this ranges from stealing secrets to account hijacking or even to code execution for example in desktop applications. Web based applications are the ones most affected. Since the SVG format allows clickable links in diagrams, it is commonly used in plugins for web based projects (like the Confluence plugin, etc. see https://plantuml.com/de/running).
+A flaw was found in the QXL display device emulation in QEMU. A double fetch of guest controlled values `cursor->header.width` and `cursor->header.height` can lead to the allocation of a small cursor object followed by a subsequent heap-based buffer overflow. A malicious privileged guest user could use this flaw to crash the QEMU process on the host or potentially execute arbitrary code within the context of the QEMU process.
+
+### CVE-2021-4206
+
+A flaw was found in the QXL display device emulation in QEMU. An integer overflow in the cursor_alloc() function can lead to the allocation of a small cursor object followed by a subsequent heap-based buffer overflow. This flaw allows a malicious privileged guest user to crash the QEMU process on the host or potentially execute arbitrary code within the context of the QEMU process.
 
 -----
-Scanned versions: nixos-unstable: f419dc5763c.
+Scanned versions: nixos-21.11: 3c5ae9be1f1.
 
-Cc @bjornfor
-Cc @mogria
+Cc @alyssais
+Cc @edolstra
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172517
+GitHub: https://github.com/NixOS/nixpkgs/issues/172518
