@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "omgbebebe" <omgbebebe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing dependencies for qmk
-Date: Fri, 29 Apr 2022 04:24:28 +0000
-Message-ID: <134530.c1112863849@nixpkgs.nixlore.dev>
-In-Reply-To: <134530@nixpkgs.nixlore.dev>
-References: <134530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoflare: 1.6.7.1 -> 1.6.9
+Date: Wed, 11 May 2022 07:36:35 +0000
+Message-ID: <134442.c1123293691@nixpkgs.nixlore.dev>
+In-Reply-To: <134442@nixpkgs.nixlore.dev>
+References: <134442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134530#issuecomment-1112863849
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134442#issuecomment-1123293691
+X-GitHub-Login: omgbebebe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+1.6.10 is out. Let's close this.
