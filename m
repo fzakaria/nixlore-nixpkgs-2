@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Do not merge] autoconfCache: new hook
-Date: Wed, 11 May 2022 14:31:47 +0000
-Message-ID: <172395.rc870383247@nixpkgs.nixlore.dev>
-In-Reply-To: <172395.patch.34ca5d865163@nixpkgs.nixlore.dev>
-References: <172395@nixpkgs.nixlore.dev> <172395.patch.34ca5d865163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tensorflow-metadata: 1.7.0 -> 1.8.0
+Date: Wed, 11 May 2022 14:35:59 +0000
+Message-ID: <172333.c1123857104@nixpkgs.nixlore.dev>
+In-Reply-To: <172333@nixpkgs.nixlore.dev>
+References: <172333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172395#discussion_r870383247
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172333#issuecomment-1123857104
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/autoconf-cache/default.nix b/pkgs/build-support/autoconf-cache/default.nix
-> @@ -0,0 +1,19 @@
-> +{ stdenv, gnulib, gettext, autoconf, automake }:
-> +
-> +stdenv.mkDerivation {
-
-I think we want to use makeSetupHook.
+@ofborg eval
