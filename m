@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud24: init at 24.0.0
-Date: Wed, 11 May 2022 17:13:08 +0000
-Message-ID: <171736.r969728694@nixpkgs.nixlore.dev>
-In-Reply-To: <171736@nixpkgs.nixlore.dev>
-References: <171736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.sphinx-better-theme: init at 0.1.5
+Date: Wed, 11 May 2022 20:00:35 +0000
+Message-ID: <171595.c1124234273@nixpkgs.nixlore.dev>
+In-Reply-To: <171595@nixpkgs.nixlore.dev>
+References: <171595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171736#pullrequestreview-969728694
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171595#issuecomment-1124234273
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-An eval-warning for Nextcloud 23 would be now needed. I'm happy to implement this, but I won't make it before the weekend.
+@SuperSandro2000 Can you review this one, please?
