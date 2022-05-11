@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2c: add some key reverse dependencies to passthru.tests
-Date: Tue, 10 May 2022 20:56:28 +0000
-Message-ID: <168921.merged.1652216188@nixpkgs.nixlore.dev>
-In-Reply-To: <168921@nixpkgs.nixlore.dev>
-References: <168921@nixpkgs.nixlore.dev>
+Subject: Re: Neovide failes in mixed glibc configuration
+Date: Wed, 11 May 2022 09:28:08 +0000
+Message-ID: <168769.c1123426514@nixpkgs.nixlore.dev>
+In-Reply-To: <168769@nixpkgs.nixlore.dev>
+References: <168769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168921
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168769#issuecomment-1123426514
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d589feb6ebd595d1794c53df43dc3606fc7d0f5.
+can we close this ?
