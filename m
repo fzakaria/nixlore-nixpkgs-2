@@ -1,39 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.datatable: mark broken
-Date: Wed, 11 May 2022 23:37:55 +0000
-Message-ID: <172633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.datatable: mark broken
+Date: Wed, 11 May 2022 23:37:56 +0000
+Message-ID: <172633.patch.ad630d5a7f53@nixpkgs.nixlore.dev>
+In-Reply-To: <172633@nixpkgs.nixlore.dev>
+References: <172633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172633/commits/ad630d5a7f53fca0a762c4af15fcd6fd09c7c6c4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172633
-base-commit: 143aa3e88ca9250520d323083191bdc91fb79ad7
+ pkgs/development/python-modules/datatable/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/datatable/default.nix b/pkgs/development/python-modules/datatable/default.nix
+index 004e47a60b5c..3d3279bb2b3e 100644
+--- a/pkgs/development/python-modules/datatable/default.nix
++++ b/pkgs/development/python-modules/datatable/default.nix
+@@ -61,5 +61,8 @@ buildPythonPackage rec {
+     homepage = "https://github.com/h2oai/datatable";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ abbradar ];
++    # uses custom build system and adds -Wunused-variable -Werror
++    # warning: ‘dt::expr::doc_first’ defined but not used [-Wunused-variable]
++    broken = true;
+   };
+ }
