@@ -1,20 +1,19 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] svt-av1: 0.9.1 -> 1.0.0
-Date: Wed, 11 May 2022 02:00:01 +0000
-Message-ID: <172364.r968586030@nixpkgs.nixlore.dev>
-In-Reply-To: <172364@nixpkgs.nixlore.dev>
-References: <172364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: add installCheckPhase to test binary successfully runs after build
+Date: Wed, 11 May 2022 02:00:52 +0000
+Message-ID: <172428.c1123096289@nixpkgs.nixlore.dev>
+In-Reply-To: <172428@nixpkgs.nixlore.dev>
+References: <172428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172364#pullrequestreview-968586030
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172428#issuecomment-1123096289
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 172428` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Builds, tests, runs.
-LGTM
+  1 package built:
 
-Reviewed-by: Madouura <Madouura@users.noreply.github.com>
+- flyctl
