@@ -1,15 +1,15 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendrite: 0.8.1 -> 0.8.4
-Date: Wed, 11 May 2022 01:11:45 +0000
-Message-ID: <171101.c1123071623@nixpkgs.nixlore.dev>
-In-Reply-To: <171101@nixpkgs.nixlore.dev>
-References: <171101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xca: 2.2.1 -> 2.4.0
+Date: Wed, 11 May 2022 01:34:54 +0000
+Message-ID: <171481.merged.1652232894@nixpkgs.nixlore.dev>
+In-Reply-To: <171481@nixpkgs.nixlore.dev>
+References: <171481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171101#issuecomment-1123071623
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171481
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 547f9bf973df9eaba3941cc19d0d149607cd6445.
