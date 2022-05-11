@@ -1,22 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_17: 1.17.9 -> 1.17.10
-Date: Wed, 11 May 2022 12:04:46 +0000
-Message-ID: <172553.rc870218114@nixpkgs.nixlore.dev>
-In-Reply-To: <172553.rc870204168@nixpkgs.nixlore.dev>
-References: <172553@nixpkgs.nixlore.dev> <172553.rc870204168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Linux kernels 2022-05-11
+Date: Wed, 11 May 2022 12:05:25 +0000
+Message-ID: <172469.c1123662138@nixpkgs.nixlore.dev>
+In-Reply-To: <172469@nixpkgs.nixlore.dev>
+References: <172469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172553#discussion_r870218114
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172469#issuecomment-1123662138
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
-> @@ -167,7 +167,6 @@ stdenv.mkDerivation rec {
->      ./remove-test-pie-1.15.patch
->      ./creds-test.patch
->      ./go-1.9-skip-flaky-19608.patch
-> -    ./go-1.9-skip-flaky-20072.patch
-
-Original issue was closed years ago so I guess it is fine to drop it.
+Also in 5.10 and 5.4; however, I don't see the fix commit on 5.15 for some reason... Regardless, LGTM :+1:
