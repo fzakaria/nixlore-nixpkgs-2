@@ -1,24 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "MetalNeo" <MetalNeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dovecot: 2.3.18 -> 2.3.19
-Date: Wed, 11 May 2022 00:49:23 +0000
-Message-ID: <172306.c1123057200@nixpkgs.nixlore.dev>
-In-Reply-To: <172306@nixpkgs.nixlore.dev>
-References: <172306@nixpkgs.nixlore.dev>
+Subject: Re: librewolf-wayland is not building after most recent unstable package refresh
+Date: Wed, 11 May 2022 00:50:30 +0000
+Message-ID: <172415.c1123057921@nixpkgs.nixlore.dev>
+In-Reply-To: <172415@nixpkgs.nixlore.dev>
+References: <172415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172306#issuecomment-1123057200
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172415#issuecomment-1123057921
+X-GitHub-Login: MetalNeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On aarch64-linux (emulated) I get:
-
-```
-file_cache_switch_fd ................................................. : ok
-test-file-cache.c:266: Assert failed: file_cache_set_size(cache, 1024) == -1
-Panic: file test-common.c: line 211 (test_expect_error_string_n_times): assertion failed: (expected_errors == 0)
-test-common.c:245: Assert failed: suppress == TRUE
-```
-
-building `dovecot`. But ofborg appears ok so :shrug:
+The preceding lines are just relating to fetching/building other packages and system functions. Running with --verbose didn't cause the output to be any different either.
