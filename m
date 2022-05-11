@@ -1,15 +1,28 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pls: init at 4.0.3
-Date: Wed, 11 May 2022 08:16:49 +0000
-Message-ID: <171814.c1123333468@nixpkgs.nixlore.dev>
-In-Reply-To: <171814@nixpkgs.nixlore.dev>
-References: <171814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwbuilder: add wayland support
+Date: Wed, 11 May 2022 09:40:28 +0000
+Message-ID: <171991.rc870090942@nixpkgs.nixlore.dev>
+In-Reply-To: <171991.patch.470c724f83fa@nixpkgs.nixlore.dev>
+References: <171991@nixpkgs.nixlore.dev> <171991.patch.470c724f83fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171814#issuecomment-1123333468
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171991#discussion_r870090942
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, I had to disable the e2e tests because of how they work. But I will work on that again tonight.
+> diff --git a/pkgs/tools/security/fwbuilder/default.nix b/pkgs/tools/security/fwbuilder/default.nix
+> @@ -1,4 +1,13 @@
+> [...]
+> +, stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +, qtbase
+> +, wrapQtAppsHook
+> +, wayland
+> +, wayland-protocols
+> +, qtwayland
+
+```suggestion
+```
