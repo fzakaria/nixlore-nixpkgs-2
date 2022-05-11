@@ -1,42 +1,99 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.python-rabbitair: init at 0.0.8
-Date: Wed, 11 May 2022 21:31:40 +0000
-Message-ID: <172609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.python-rabbitair: init at 0.0.8
+Date: Wed, 11 May 2022 21:31:41 +0000
+Message-ID: <172609.patch.a0db18f052dc@nixpkgs.nixlore.dev>
+In-Reply-To: <172609@nixpkgs.nixlore.dev>
+References: <172609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172609/commits/a0db18f052dc4104e60d44e662059a79caf070bf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Module for the control of Rabbit Air air purifiers
-
-https://github.com/rabbit-air/python-rabbitair
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172609
-base-commit: cdb8f017e7e4ca155646b87bd56dc5a57dec0fd4
+ .../python-rabbitair/default.nix              | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-rabbitair/default.nix
+
+diff --git a/pkgs/development/python-modules/python-rabbitair/default.nix b/pkgs/development/python-modules/python-rabbitair/default.nix
+new file mode 100644
+index 000000000000..7ebc98426d99
+--- /dev/null
++++ b/pkgs/development/python-modules/python-rabbitair/default.nix
+@@ -0,0 +1,60 @@
++{ lib
++, buildPythonPackage
++, cryptography
++, fetchFromGitHub
++, pytest-asyncio
++, pytestCheckHook
++, pythonOlder
++, typing-extensions
++, zeroconf
++}:
++
++buildPythonPackage rec {
++  pname = "python-rabbitair";
++  version = "0.0.8";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "rabbit-air";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-CGr7NvnGRNTiKq5BpB/zmfgyd/2ggTbO0nj+Q+MavTs=";
++  };
++
++  propagatedBuildInputs = [
++    cryptography
++    zeroconf
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    typing-extensions
++  ];
++
++  checkInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "rabbitair"
++  ];
++
++  disabledTests = [
++    # Tests require network access
++    "test_info"
++    "test_no_response"
++    "test_protocol_error"
++    "test_sequential_requests"
++    "test_set_state"
++    "test_state_a2"
++    "test_state_a3"
++    "test_zeroconf"
++  ];
++
++  meta = with lib; {
++    description = "Module for the control of Rabbit Air air purifiers";
++    homepage = "https://github.com/rabbit-air/python-rabbitair";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d6a95d902170..4fd36133f4e0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8470,6 +8470,8 @@ in {
+ 
+   python-rapidjson = callPackage ../development/python-modules/python-rapidjson { };
+ 
++  python-rabbitair = callPackage ../development/python-modules/python-rabbitair { };
++
+   python-redis-lock = callPackage ../development/python-modules/python-redis-lock { };
+ 
+   python-registry = callPackage ../development/python-modules/python-registry { };
