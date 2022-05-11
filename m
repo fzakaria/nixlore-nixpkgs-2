@@ -1,54 +1,88 @@
-From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.coconut-vim: init at 2017-10-10
-Date: Wed, 11 May 2022 11:52:46 +0000
-Message-ID: <172557.patch.9996dbe3ce7d@nixpkgs.nixlore.dev>
-In-Reply-To: <172557@nixpkgs.nixlore.dev>
-References: <172557@nixpkgs.nixlore.dev>
+Subject: dotnet-sdk_3 broken build
+Date: Wed, 11 May 2022 11:57:53 +0000
+Message-ID: <172558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172557/commits/9996dbe3ce7dd34061c356a22fdd96b03ecad83d
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172558
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+### Steps To Reproduce
+```
+nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/c5dbc6d16165577428f03a50fad798088c5a7c58.tar.gz  -p azure-functions-core-tools
+```
+### Build log
+```
+⋊> ~/r/p/nixpkgs on master ◦ nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/c5dbc6d16165577428f03a50fad798088c5a7c58.tar.gz  -p azure-functions-core-tools                                                           14:43:24
+unpacking 'https://github.com/NixOS/nixpkgs/archive/c5dbc6d16165577428f03a50fad798088c5a7c58.tar.gz'...
+these derivations will be built:
+  /nix/store/ahnb5d1i6x09n5cvhpi29i04diysv33a-dotnet-sdk-3.1.415.drv
+  /nix/store/yxjj9xnzhbgmk137jj73jkfqy24b9xwf-azure-functions-core-tools-3.0.3785.drv
+building '/nix/store/ahnb5d1i6x09n5cvhpi29i04diysv33a-dotnet-sdk-3.1.415.drv'...
+unpacking sources
+unpacking source archive /nix/store/v341z9d3h8f9kxx1k84r5wh60akz3ysw-dotnet-sdk-3.1.415-linux-x64.tar.gz
+source root is .
+setting SOURCE_DATE_EPOCH to timestamp 1635274917 of file ./sdk/3.1.415/Sdks/NuGet.Build.Tasks.Pack/CoreCLR/NuGet.Build.Tasks.Pack.dll
+patching sources
+configuring
+no configure script, doing nothing
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+rewriting symlink /nix/store/zaak5j4w1hm1cdl4iijks8afgcb51gz0-dotnet-sdk-3.1.415/bin/dotnet to be relative to /nix/store/zaak5j4w1hm1cdl4iijks8afgcb51gz0-dotnet-sdk-3.1.415
+strip is /nix/store/bg35nfwn6zd616facdywiysgpprfvsji-gcc-wrapper-11.3.0/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zaak5j4w1hm1cdl4iijks8afgcb51gz0-dotnet-sdk-3.1.415/bin
+patching script interpreter paths in /nix/store/zaak5j4w1hm1cdl4iijks8afgcb51gz0-dotnet-sdk-3.1.415
+checking for references to /build/ in /nix/store/zaak5j4w1hm1cdl4iijks8afgcb51gz0-dotnet-sdk-3.1.415...
+running install tests
+Process terminated. Couldn't find a valid ICU package installed on the system. Set the configuration flag System.Globalization.Invariant to true if you want to run with no globalization support.
+   at System.Environment.FailFast(System.String)
+   at System.Globalization.GlobalizationMode.GetGlobalizationInvariantMode()
+   at System.Globalization.GlobalizationMode..cctor()
+   at System.Globalization.CultureData.CreateCultureWithInvariantData()
+   at System.Globalization.CultureData.get_Invariant()
+   at System.Globalization.CultureInfo..cctor()
+   at System.String.ToLowerInvariant()
+   at Microsoft.DotNet.PlatformAbstractions.RuntimeEnvironment.GetArch()
+   at Microsoft.DotNet.PlatformAbstractions.RuntimeEnvironment..cctor()
+   at Microsoft.DotNet.PlatformAbstractions.RuntimeEnvironment.GetRuntimeIdentifier()
+   at Microsoft.DotNet.Cli.MulticoreJitProfilePathCalculator.CalculateProfileRootPath()
+   at Microsoft.DotNet.Cli.MulticoreJitActivator.StartCliProfileOptimization()
+   at Microsoft.DotNet.Cli.MulticoreJitActivator.TryActivateMulticoreJit()
+   at Microsoft.DotNet.Cli.Program.Main(System.String[])
+/nix/store/crpnj8ssz0va2q0p5ibv9i6k6n52gcya-stdenv-linux/setup: line 1373:   125 Aborted                 (core dumped) $out/bin/dotnet --info
+builder for '/nix/store/ahnb5d1i6x09n5cvhpi29i04diysv33a-dotnet-sdk-3.1.415.drv' failed with exit code 134
+cannot build derivation '/nix/store/yxjj9xnzhbgmk137jj73jkfqy24b9xwf-azure-functions-core-tools-3.0.3785.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/yxjj9xnzhbgmk137jj73jkfqy24b9xwf-azure-functions-core-tools-3.0.3785.drv' failed
+```
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index d9cfc6873c4f..d491bb7f8050 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -1384,6 +1384,18 @@ final: prev:
-     meta.homepage = "https://github.com/neoclide/coc.nvim/";
-   };
- 
-+  coconut-vim = buildVimPluginFrom2Nix {
-+    pname = "coconut.vim";
-+    version = "2017-10-10";
-+    src = fetchFromGitHub {
-+      owner = "manicmaniac";
-+      repo = "coconut.vim";
-+      rev = "cea47739aab9f163d240d1609e7eea326fd55072";
-+      sha256 = "03rq3lpplgywvm620jzx085l74180163q8gls4gjrad2fgm9n96n";
-+    };
-+    meta.homepage = "https://github.com/manicmaniac/coconut.vim/";
-+  };
-+
-   codi-vim = buildVimPluginFrom2Nix {
-     pname = "codi.vim";
-     version = "2022-04-30";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 49f8f44334dd..6369d0ca7c42 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -116,6 +116,7 @@ https://github.com/iamcco/coc-spell-checker/,,
- https://github.com/coc-extensions/coc-svelte/,,
- https://github.com/iamcco/coc-tailwindcss/,,
- https://github.com/neoclide/coc.nvim/,release,
-+https://github.com/manicmaniac/coconut.vim/,HEAD,
- https://github.com/metakirby5/codi.vim/,,
- https://github.com/tjdevries/colorbuddy.nvim/,,
- https://github.com/lilydjwg/colorizer/,,
+### Additional context
+was working fine previously:
+```
+nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/263ef4cc4146c9fab808085487438c625d4426a9.tar.gz  -p azure-functions-core-tools
+```
+
+### Notify maintainers
+@jshcmpbll
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.5, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.337422.3c5ae9be1f1, home-manager"`
+ - channels(peter): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172558
