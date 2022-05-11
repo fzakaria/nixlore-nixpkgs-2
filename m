@@ -1,47 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 114: radare2-5.6.8: 4 advisories [7.1]
-Date: Wed, 11 May 2022 09:35:10 +0000
-Message-ID: <172520@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 114: rippled-1.7.3: 1 advisory [9.8]
+Date: Wed, 11 May 2022 09:35:12 +0000
+Message-ID: <172521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172521
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=radare2&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=radare2+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=rippled&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=rippled+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-1437](https://nvd.nist.gov/vuln/detail/CVE-2022-1437) CVSSv3=7.1 (nixos-unstable)
-* [ ] [CVE-2022-1451](https://nvd.nist.gov/vuln/detail/CVE-2022-1451) CVSSv3=7.1 (nixos-unstable)
-* [ ] [CVE-2022-1452](https://nvd.nist.gov/vuln/detail/CVE-2022-1452) CVSSv3=7.1 (nixos-unstable)
-* [ ] [CVE-2022-1444](https://nvd.nist.gov/vuln/detail/CVE-2022-1444) CVSSv3=5.5 (nixos-unstable)
+* [ ] [CVE-2022-29077](https://nvd.nist.gov/vuln/detail/CVE-2022-29077) CVSSv3=9.8 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-1437
+### CVE-2022-29077
 
-Heap-based Buffer Overflow in GitHub repository radareorg/radare2 prior to 5.7.0. The bug causes the program reads data past the end of the intented buffer. Typically, this can allow attackers to read sensitive information from other memory locations or cause a crash.
-
-### CVE-2022-1451
-
-Out-of-bounds Read in r_bin_java_constant_value_attr_new function in GitHub repository radareorg/radare2 prior to 5.7.0. The bug causes the program reads data past the end 2f the intented buffer. Typically, this can allow attackers to read sensitive information from other memory locations or cause a crash. More details see [CWE-125: Out-of-bounds read](https://cwe.mitre.org/data/definitions/125.html).
-
-### CVE-2022-1452
-
-Out-of-bounds Read in r_bin_java_bootstrap_methods_attr_new function in GitHub repository radareorg/radare2 prior to 5.7.0. The bug causes the program reads data past the end 2f the intented buffer. Typically, this can allow attackers to read sensitive information from other memory locations or cause a crash. More details see [CWE-125: Out-of-bounds read](https://cwe.mitre.org/data/definitions/125.html).
-
-### CVE-2022-1444
-
-heap-use-after-free in GitHub repository radareorg/radare2 prior to 5.7.0. This vulnerability is capable of inducing denial of service.
+A heap-based buffer overflow exists in rippled before 1.8.5. The vulnerability allows attackers to cause a crash or execute commands remotely on a rippled node, which may lead to XRPL mainnet DoS or compromise. This exposes all digital assets on the XRPL to a security threat.
 
 -----
-Scanned versions: nixos-unstable: f419dc5763c.
+Scanned versions: nixos-21.11: 3c5ae9be1f1; nixos-unstable: f419dc5763c.
 
-Cc @7c6f434c
-Cc @arkivm
-Cc @makefu
-Cc @mic92
+Cc @RaghavSood
+Cc @offlinehacker
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172520
+GitHub: https://github.com/NixOS/nixpkgs/issues/172521
