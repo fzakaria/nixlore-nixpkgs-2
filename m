@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomhoule" <tomhoule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] config.enableParallelBuildingByDefault: init option
-Date: Wed, 11 May 2022 14:26:17 +0000
-Message-ID: <172570.c1123844138@nixpkgs.nixlore.dev>
-In-Reply-To: <172570@nixpkgs.nixlore.dev>
-References: <172570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.prisma: package tests to validate binary interop
+Date: Wed, 11 May 2022 14:28:14 +0000
+Message-ID: <172563.r969474698@nixpkgs.nixlore.dev>
+In-Reply-To: <172563@nixpkgs.nixlore.dev>
+References: <172563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172570#issuecomment-1123844138
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172563#pullrequestreview-969474698
+X-GitHub-Login: tomhoule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this trigger a mass rebuild?
+Approved.
+
+Reviewed-by: tomhoule <tomhoule@users.noreply.github.com>
