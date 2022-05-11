@@ -1,15 +1,15 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeBinaryWrapper: Variable expansion at runtime
-Date: Wed, 11 May 2022 18:13:07 +0000
-Message-ID: <172583.c1124129106@nixpkgs.nixlore.dev>
-In-Reply-To: <172583@nixpkgs.nixlore.dev>
-References: <172583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.83.0 -> 7.83.1
+Date: Wed, 11 May 2022 18:17:58 +0000
+Message-ID: <172576.c1124141325@nixpkgs.nixlore.dev>
+In-Reply-To: <172576@nixpkgs.nixlore.dev>
+References: <172576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172583#issuecomment-1124129106
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172576#issuecomment-1124141325
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Executing the wrapper will have the side effect of executing the program it wraps though. How would we know if the wrapper crashes or the program itself does? A solution to this might be to replace EXECUTABLE with a dummy shell script and rebuild/run in the post build phase.
+Um :shrug: seems to be what we do in this package, but I'd have thought the commit hash being included in the patch's header would do it.
