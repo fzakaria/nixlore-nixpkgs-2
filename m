@@ -1,43 +1,79 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wdomirror: avoid adding a patch
-Date: Wed, 11 May 2022 08:30:33 +0000
-Message-ID: <172466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wdomirror: avoid adding a patch
+Date: Wed, 11 May 2022 08:30:34 +0000
+Message-ID: <172466.patch.f35d9453f7a0@nixpkgs.nixlore.dev>
+In-Reply-To: <172466@nixpkgs.nixlore.dev>
+References: <172466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172466/commits/f35d9453f7a0eee735418c2fabcf0f73130a98a4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+A few hours after my previous PR #172441 was merged, one of the
+upstream contributors responded to my comment that their PR did not
+adequately address this issue:
 
-A few hours after my previous PR #172441 was merged, one of the upstream contributors responded to [my comment](https://github.com/progandy/wdomirror/pull/7#issuecomment-1123141326) which pointed out that their PR did not adequately address the build failure.   That PR has now been updated, and the updated PR does correct it.
+  https://github.com/progandy/wdomirror/pull/7
 
-The updated PR has not yet merged, but at least now we can reference its commit instead of having a patch in nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The PR has not yet merged, but at least now we can reference this
+commit instead of having a patch in nixpkgs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172466
-base-commit: 08dc90729fc8b4ab072607cf7257900a9cacb1f6
+ .../wayland/wdomirror/configure-bounds.patch      | 15 ---------------
+ pkgs/tools/wayland/wdomirror/default.nix          | 12 ++++++------
+ 2 files changed, 6 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/tools/wayland/wdomirror/configure-bounds.patch
+
+diff --git a/pkgs/tools/wayland/wdomirror/configure-bounds.patch b/pkgs/tools/wayland/wdomirror/configure-bounds.patch
+deleted file mode 100644
+index c42563741df7..000000000000
+--- a/pkgs/tools/wayland/wdomirror/configure-bounds.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-From https://github.com/progandy/wdomirror/issues/5#issuecomment-1103265438
+-
+---- a/main.c
+-+++ b/main.c
+-@@ -409,9 +409,12 @@ xdg_toplevel_handle_close(void *data, struct xdg_toplevel *xdg_toplevel)
+-   ctx->quit = true;
+- }
+-
+-+static void xdg_toplevel_handle_configure_bounds(void *data, struct xdg_toplevel *toplevel, int32_t width, int32_t height) {}
+-+
+- static const struct xdg_toplevel_listener xdg_toplevel_listener = {
+-   xdg_toplevel_handle_configure,
+-   xdg_toplevel_handle_close,
+-+  xdg_toplevel_handle_configure_bounds,
+- };
+diff --git a/pkgs/tools/wayland/wdomirror/default.nix b/pkgs/tools/wayland/wdomirror/default.nix
+index 67d8a7cf299a..5c3b7ddbb72f 100644
+--- a/pkgs/tools/wayland/wdomirror/default.nix
++++ b/pkgs/tools/wayland/wdomirror/default.nix
+@@ -6,6 +6,7 @@
+ , pkg-config
+ , wayland
+ , wayland-protocols
++, fetchurl
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -24,12 +25,11 @@ stdenv.mkDerivation {
+   buildInputs = [ wayland ];
+ 
+   patches = [
+-    # A recent change to xdg-shell-client-protocol causes a build
+-    # failure.  This was reported upstream as GH #5.  User @AlexBMJ
+-    # posted the following two-line fix in that issue, but the
+-    # developer has not yet responded:
+-    # https://github.com/progandy/wdomirror/issues/5#issuecomment-1103265438
+-    ./configure-bounds.patch
++    # https://github.com/progandy/wdomirror/pull/7
++    (fetchurl {
++      url = "https://github.com/progandy/wdomirror/commit/142632208e9ea2b4a4ebd784532efdb8cad7b87c.patch";
++      hash = "sha256-z6/8q2vOtmlGFbDVG5BVWWbLQT8kBvJXT9/oZkWS9gw=";
++    })
+   ];
+ 
+   installPhase = ''
