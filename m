@@ -1,30 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 114: rippled-1.7.3: 1 advisory [9.8]
-Date: Wed, 11 May 2022 09:35:12 +0000
-Message-ID: <172521@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 114: rtl_433-21.12: 1 advisory [5.5]
+Date: Wed, 11 May 2022 09:35:14 +0000
+Message-ID: <172522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172522
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=rippled&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=rippled+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=rtl_433&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=rtl_433+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-29077](https://nvd.nist.gov/vuln/detail/CVE-2022-29077) CVSSv3=9.8 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-27419](https://nvd.nist.gov/vuln/detail/CVE-2022-27419) CVSSv3=5.5 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-29077
+### CVE-2022-27419
 
-A heap-based buffer overflow exists in rippled before 1.8.5. The vulnerability allows attackers to cause a crash or execute commands remotely on a rippled node, which may lead to XRPL mainnet DoS or compromise. This exposes all digital assets on the XRPL to a security threat.
+rtl_433 21.12 was discovered to contain a stack overflow in the function acurite_00275rm_decode at /devices/acurite.c. This vulnerability allows attackers to cause a Denial of Service (DoS) via a crafted file.
 
 -----
-Scanned versions: nixos-21.11: 3c5ae9be1f1; nixos-unstable: f419dc5763c.
+Scanned versions: nixos-unstable: f419dc5763c.
 
-Cc @RaghavSood
-Cc @offlinehacker
+Cc @earldouglas
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172521
+GitHub: https://github.com/NixOS/nixpkgs/issues/172522
