@@ -1,21 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_3: init at 1.3.0
-Date: Wed, 11 May 2022 19:25:19 +0000
-Message-ID: <172594.r969885202@nixpkgs.nixlore.dev>
-In-Reply-To: <172594@nixpkgs.nixlore.dev>
-References: <172594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singular: fix darwin build
+Date: Wed, 11 May 2022 19:28:35 +0000
+Message-ID: <172580.c1124206679@nixpkgs.nixlore.dev>
+In-Reply-To: <172580@nixpkgs.nixlore.dev>
+References: <172580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172594#pullrequestreview-969885202
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172580#issuecomment-1124206679
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-We usually do not bump to the newest nomad release as soon as it is out, instead waiting until several point releases in to avoid any teething problems a new release might have. In the case of 1.3, I think it's super important we keep following that plan, considering:
-
-> agent: The state database on both clients and servers will automatically migrate its underlying database on startup. Downgrading to a previous version of an agent after upgrading it to Nomad 1.3 is not supported.
-
-This is the first time in a while Nomad doesn't have a downgrade path. Let's not force anyone onto the very first stable release immediately.
+Ddocbuilding seem to fail on ofBorg. Since this failed way before docbuilding before, I think this is still worth merging in case it is an ofBorg-specific failure. I also don't have a Mac to diagnose the failure.
