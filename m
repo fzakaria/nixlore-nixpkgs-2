@@ -1,17 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: Enable crash reporter by default.
-Date: Wed, 11 May 2022 19:42:43 +0000
-Message-ID: <171900.c1124219280@nixpkgs.nixlore.dev>
-In-Reply-To: <171900@nixpkgs.nixlore.dev>
-References: <171900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] chromium: 101.0.4951.41 -> 101.0.4951.54
+Date: Wed, 11 May 2022 19:54:19 +0000
+Message-ID: <171849.merged.1652298859@nixpkgs.nixlore.dev>
+In-Reply-To: <171849@nixpkgs.nixlore.dev>
+References: <171849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171900#issuecomment-1124219280
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171849
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As stated in https://github.com/NixOS/nixpkgs/pull/146784#issuecomment-974700781, fixing crash reporting requires that someone packages https://github.com/mozilla/dump_syms and uses it to upload debug symbols to Mozilla servers on a per-build basis.
-
-Edit: Ah, I see that https://github.com/NixOS/nixpkgs/pull/171900#issuecomment-1120503983 says basically the same thing.
+Merged into release-21.11 as 051448e41537c3463ae776d46115d01afb6c498d.
