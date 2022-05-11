@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dendrite: 0.8.1 -> 0.8.4
-Date: Wed, 11 May 2022 09:02:00 +0000
-Message-ID: <171101.rc870052093@nixpkgs.nixlore.dev>
-In-Reply-To: <171101.patch.82f0b5358896@nixpkgs.nixlore.dev>
-References: <171101@nixpkgs.nixlore.dev> <171101.patch.82f0b5358896@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2022 09:02:29 +0000
+Message-ID: <171101.rc870052526@nixpkgs.nixlore.dev>
+In-Reply-To: <171101.rc870052093@nixpkgs.nixlore.dev>
+References: <171101@nixpkgs.nixlore.dev> <171101.rc870052093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171101#discussion_r870052093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171101#discussion_r870052526
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      default = false;
 > +      internal = true;
 
-Is this on purpose? This would make this option not appear on documentation, and is generally used only for options that shouldn't be user setable.
+If this is really on purpose, please add a comment explaining why.
