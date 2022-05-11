@@ -1,66 +1,41 @@
-From: "Jules Aguillon" <jules@j3s.fr>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Don't allow user paths in `linkFarm`
-Date: Wed, 11 May 2022 13:43:58 +0000
-Message-ID: <172569.patch.769e55812647@nixpkgs.nixlore.dev>
-In-Reply-To: <172569@nixpkgs.nixlore.dev>
-References: <172569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] config.enableParallelBuildingByDefault: init option
+Date: Wed, 11 May 2022 13:44:02 +0000
+Message-ID: <172570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172569/commits/769e558126474ac87ffe438ec76cb3ffecac1c86
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172570
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-let pkgs = import ./. {}; in
-pkgs.linkFarm "test" [
-  { name = "foo"; path = ./README.md; }
-]
-```
+useful for testing if some builds could be faster
 
-The nix code above generates this result: (`nix build -f test.nix`)
+###### Description of changes
 
-```
-lrwxrwxrwx 1 root root 31 Jan  1  1970 /nix/store/98mdz626n99w0467q4r203q154bnnli9-test/foo -> /home/juloo/w/nixpkgs/README.md
-```
+###### Things done
 
-I have been living with such derivations for a while before noticing the hard way. With this patch, this is now an error:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-error: path '/home/juloo/w/nixpkgs/README.md' is not in the Nix store
-
-       at /home/juloo/w/nixpkgs/pkgs/build-support/trivial-builders.nix:480:39:
-
-          479|           mkdir -p "$(dirname ${lib.escapeShellArg x.name})"
-          480|           ln -s ${lib.escapeShellArg (builtins.storePath x.path)} ${lib.escapeShellArg x.na
-me}
-             |                                       ^
-          481|       '') entries}
-(use '--show-trace' to show detailed location information)
-```
-
-I realise this might be a breaking change, I can think of other solutions:
-
-- Copy link destination to the store with `builtins.path`.
-- Keep the error above but continue to allow absolute paths.
-- Keep the old behavior but document it clearly. The current
-  documentation almost sound like the paths would be copied to the store
-  automatically.
 ---
- pkgs/build-support/trivial-builders.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index bd14971fe78b..87058967f73e 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -477,7 +477,7 @@ rec {
-       cd $out
-       ${lib.concatMapStrings (x: ''
-           mkdir -p "$(dirname ${lib.escapeShellArg x.name})"
--          ln -s ${lib.escapeShellArg x.path} ${lib.escapeShellArg x.name}
-+          ln -s ${lib.escapeShellArg (builtins.storePath x.path)} ${lib.escapeShellArg x.name}
-       '') entries}
-     '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/172570
+base-commit: eb6c3e15915322b43641094063118d306c88900f
