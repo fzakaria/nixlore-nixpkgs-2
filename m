@@ -1,40 +1,54 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.coconut-vim: init at 2017-10-10
-Date: Wed, 11 May 2022 11:52:45 +0000
-Message-ID: <172557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.coconut-vim: init at 2017-10-10
+Date: Wed, 11 May 2022 11:52:46 +0000
+Message-ID: <172557.patch.9996dbe3ce7d@nixpkgs.nixlore.dev>
+In-Reply-To: <172557@nixpkgs.nixlore.dev>
+References: <172557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172557/commits/9996dbe3ce7dd34061c356a22fdd96b03ecad83d
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Closes #151515
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172557
-base-commit: 602471c8ec16448ad858b7d0ea83ec2256653ca9
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index d9cfc6873c4f..d491bb7f8050 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1384,6 +1384,18 @@ final: prev:
+     meta.homepage = "https://github.com/neoclide/coc.nvim/";
+   };
+ 
++  coconut-vim = buildVimPluginFrom2Nix {
++    pname = "coconut.vim";
++    version = "2017-10-10";
++    src = fetchFromGitHub {
++      owner = "manicmaniac";
++      repo = "coconut.vim";
++      rev = "cea47739aab9f163d240d1609e7eea326fd55072";
++      sha256 = "03rq3lpplgywvm620jzx085l74180163q8gls4gjrad2fgm9n96n";
++    };
++    meta.homepage = "https://github.com/manicmaniac/coconut.vim/";
++  };
++
+   codi-vim = buildVimPluginFrom2Nix {
+     pname = "codi.vim";
+     version = "2022-04-30";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 49f8f44334dd..6369d0ca7c42 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -116,6 +116,7 @@ https://github.com/iamcco/coc-spell-checker/,,
+ https://github.com/coc-extensions/coc-svelte/,,
+ https://github.com/iamcco/coc-tailwindcss/,,
+ https://github.com/neoclide/coc.nvim/,release,
++https://github.com/manicmaniac/coconut.vim/,HEAD,
+ https://github.com/metakirby5/codi.vim/,,
+ https://github.com/tjdevries/colorbuddy.nvim/,,
+ https://github.com/lilydjwg/colorizer/,,
