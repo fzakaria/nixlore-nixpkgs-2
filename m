@@ -1,37 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.fontmath: 0.9.1 -> 0.9.2
-Date: Wed, 11 May 2022 07:07:55 +0000
-Message-ID: <172455.patch.dd6e29f6cbad@nixpkgs.nixlore.dev>
-In-Reply-To: <172455@nixpkgs.nixlore.dev>
-References: <172455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.virt-backup: init 0.5.4
+Date: Wed, 11 May 2022 07:09:45 +0000
+Message-ID: <172414.rc869944988@nixpkgs.nixlore.dev>
+In-Reply-To: <172414.patch.2cfb998c1c1a@nixpkgs.nixlore.dev>
+References: <172414@nixpkgs.nixlore.dev> <172414.patch.2cfb998c1c1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172455/commits/dd6e29f6cbadee6dc8385ef13cd0c71323ca3eb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172414#discussion_r869944988
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fontmath/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/virt-backup/default.nix b/pkgs/development/python-modules/virt-backup/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  };
+> +
+> +  disabled = pythonOlder "3.5";
+> +
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace '"appdirs", "argparse", "arrow", "libvirt-python", "lxml", "packaging", "PyYAML"' \
+> +                '"appdirs", "arrow", "libvirt-python", "lxml", "packaging", "PyYAML"'
 
-diff --git a/pkgs/development/python-modules/fontmath/default.nix b/pkgs/development/python-modules/fontmath/default.nix
-index c0e4bc85773d..2d5f90ebb686 100644
---- a/pkgs/development/python-modules/fontmath/default.nix
-+++ b/pkgs/development/python-modules/fontmath/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "fontMath";
--  version = "0.9.1";
-+  version = "0.9.2";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1c5e76e135409f49b15809d0ce94dfd00850f893f86d4d6a336808dbbf292700";
-+    sha256 = "sha256-TIsccR4cv0upPD0IQ5NbBmGXMTEmGvCGCL3hfeEBhAQ=";
-     extension = "zip";
-   };
- 
+
+
+```suggestion
+    # https://github.com/aruhier/virt-backup/pull/46
+    substituteInPlace setup.py \
+     --replace '"argparse", ' ""
+```
