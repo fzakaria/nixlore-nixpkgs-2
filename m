@@ -1,33 +1,36 @@
-From: "marius david" <mariusdavid@laposte.net>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azimuth: fix compilation
-Date: Wed, 11 May 2022 09:37:19 +0000
-Message-ID: <172527.patch.d77b0fc315bc@nixpkgs.nixlore.dev>
-In-Reply-To: <172527@nixpkgs.nixlore.dev>
-References: <172527@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 114: zammad-5.1.0: 2 advisories [7.5]
+Date: Wed, 11 May 2022 09:40:31 +0000
+Message-ID: <172528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172527/commits/d77b0fc315bc11fda969a88706ed2da304948b2d
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172528
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/azimuth/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+[search](https://search.nix.gsc.io/?q=zammad&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=zammad+in%3Apath&type=Code)
 
-diff --git a/pkgs/games/azimuth/default.nix b/pkgs/games/azimuth/default.nix
-index dcc67533fac1..301fa231122d 100644
---- a/pkgs/games/azimuth/default.nix
-+++ b/pkgs/games/azimuth/default.nix
-@@ -14,8 +14,9 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ which ];
-   buildInputs = [ SDL ];
- 
-+  NIX_CFLAGS_COMPILE = [ "-Wno-error=maybe-uninitialized" ];
-+
-   preConfigure = ''
--    cat Makefile
-     substituteInPlace data/azimuth.desktop \
-       --replace Exec=azimuth "Exec=$out/bin/azimuth" \
-       --replace "Version=%AZ_VERSION_NUMBER" "Version=${version}"
+* [ ] [CVE-2022-29700](https://nvd.nist.gov/vuln/detail/CVE-2022-29700) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2022-29701](https://nvd.nist.gov/vuln/detail/CVE-2022-29701) CVSSv3=7.5 (nixos-unstable)
+
+## CVE details
+
+### CVE-2022-29700
+
+A lack of password length restriction in Zammad v5.1.0 allows for the creation of extremely long passwords which can cause a Denial of Service (DoS) during password verification.
+
+### CVE-2022-29701
+
+A lack of rate limiting in the 'forgot password' feature of Zammad v5.1.0 allows attackers to send an excessive amount of reset requests for a legitimate user, leading to a possible Denial of Service (DoS) via a large amount of generated e-mail messages.
+
+-----
+Scanned versions: nixos-unstable: f419dc5763c.
+
+Cc @Radvendii
+Cc @garbas
+Cc @n0emis
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172528
