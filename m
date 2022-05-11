@@ -1,50 +1,51 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sentry-sdk: fix build, python3Packages.weasyprint:
-Date: Wed, 11 May 2022 09:52:28 +0000
-Message-ID: <172180.c1123466417@nixpkgs.nixlore.dev>
-In-Reply-To: <172180@nixpkgs.nixlore.dev>
-References: <172180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mini-httpd: fix the build
+Date: Wed, 11 May 2022 09:53:31 +0000
+Message-ID: <172535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172180#issuecomment-1123466417
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172535
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+###### Description of changes
 
-Result of `nixpkgs-review pr 172180` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Moved back to C++14 where dynamic exception specifications are deprecated but still present.
 
-30 packages built:
+ZHF: #172160
 
-- alerta-server
-- cura
-- gns3-gui
-- gns3-server
-- home-assistant-component-tests.sentry
-- moodle-dl
-- moz-phab
-- netbox
-- octoprint
-- openai (python39Packages.openai)
-- python310Packages.dnachisel
-- python310Packages.flametree
-- python310Packages.trytond
-- python310Packages.weasyprint
-- python310Packages.xml2rfc
-- python39Packages.django-rq
-- python39Packages.dnachisel
-- python39Packages.flametree
-- python39Packages.sentry-sdk
-- python39Packages.spacy
-- python39Packages.spacy-loggers
-- python39Packages.spacy-transformers
-- python39Packages.textacy
-- trytond (python39Packages.trytond)
-- python39Packages.wandb
-- python39Packages.weasyprint
-- xml2rfc (python39Packages.xml2rfc)
-- skytemple
-- sourcehut.metasrht
-- tribler
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- miniHttpd
+
+@NixOS/nixos-release-managers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/172535
+base-commit: 676e4d42d68a26b758e47981bd4b2df8da1cec94
