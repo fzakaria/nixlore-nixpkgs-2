@@ -1,38 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickclack: 0.2.2 -> 0.2.3
-Date: Wed, 11 May 2022 00:36:03 +0000
-Message-ID: <172426.patch.c88c4da34c33@nixpkgs.nixlore.dev>
-In-Reply-To: <172426@nixpkgs.nixlore.dev>
-References: <172426@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_n8n:_0.175.1_=E2=86=92_0.176.0?=
+Date: Wed, 11 May 2022 00:36:47 +0000
+Message-ID: <172363.merged.1652229407@nixpkgs.nixlore.dev>
+In-Reply-To: <172363@nixpkgs.nixlore.dev>
+References: <172363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172426/commits/c88c4da34c33c5335c1f469a5d61daffabda4aab
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172363
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/clickclack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/clickclack/default.nix b/pkgs/tools/misc/clickclack/default.nix
-index c7e1cbee79a5..da351dbbc69c 100644
---- a/pkgs/tools/misc/clickclack/default.nix
-+++ b/pkgs/tools/misc/clickclack/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clickclack";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromSourcehut {
-     owner = "~proycon";
-     repo = "clickclack";
-     rev = version;
--    hash = "sha256-ABVfJRSzbQ6jIpON2g2wS52QsyNQVfW6+AhTvjkkf6s=";
-+    hash = "sha256-YmlbGEmZgT/30c+mWQzdz4rKc69d75zhoNUA5FdxdMc=";
-   };
- 
-   buildInputs = [
+Merged into master as 7c08048c9f2eaeef357b625f1675d157b42744da.
