@@ -1,13 +1,13 @@
-From: "takeda" <takeda@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.platformdirs: 2.5.1 -> 2.5.2
-Date: Tue, 10 May 2022 23:48:57 +0000
-Message-ID: <169926.rc869760534@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2022 11:50:49 +0000
+Message-ID: <169926.rc870205792@nixpkgs.nixlore.dev>
 In-Reply-To: <169926.rc868052624@nixpkgs.nixlore.dev>
 References: <169926@nixpkgs.nixlore.dev> <169926.rc868052624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169926#discussion_r869760534
-X-GitHub-Login: takeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169926#discussion_r870205792
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    SETUPTOOLS_SCM_PRETEND_VERSION = version;
 
-@SuperSandro2000 yes, looks like `hatch-vcs` is just a wrapper around `setuptools_scm` to make it work with hatch. @cpcloud confirmed that the variable still works.
+Yep, see https://github.com/NixOS/nixpkgs/pull/169926#discussion_r866434262 in the same discussion.
