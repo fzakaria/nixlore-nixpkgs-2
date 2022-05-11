@@ -1,15 +1,19 @@
-From: "MetalNeo" <MetalNeo@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librewolf-wayland is not building after most recent unstable package refresh
-Date: Wed, 11 May 2022 00:50:30 +0000
-Message-ID: <172415.c1123057921@nixpkgs.nixlore.dev>
-In-Reply-To: <172415@nixpkgs.nixlore.dev>
-References: <172415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.38.1 -> 0.40.0
+Date: Wed, 11 May 2022 00:51:15 +0000
+Message-ID: <172359.c1123058426@nixpkgs.nixlore.dev>
+In-Reply-To: <172359@nixpkgs.nixlore.dev>
+References: <172359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172415#issuecomment-1123057921
-X-GitHub-Login: MetalNeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172359#issuecomment-1123058426
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The preceding lines are just relating to fetching/building other packages and system functions. Running with --verbose didn't cause the output to be any different either.
+Result of `nixpkgs-review pr 172359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- open-policy-agent
