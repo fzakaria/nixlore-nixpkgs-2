@@ -1,25 +1,15 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: univers
-Date: Wed, 11 May 2022 06:57:14 +0000
-Message-ID: <172454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: add meta.mainProgram to many packages
+Date: Wed, 11 May 2022 07:02:37 +0000
+Message-ID: <172228.merged.1652252557@nixpkgs.nixlore.dev>
+In-Reply-To: <172228@nixpkgs.nixlore.dev>
+References: <172228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172454
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172228
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Python project to parse and compare package versions and ranges.
-
-**Metadata**
-
-* homepage URL: https://github.com/nexB/univers
-* source URL: https://github.com/nexB/univers
-* license: Apache-2.0
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/172454
+Merged into master as bca4ad048701d2b0a472c0e0f0e3e24d62ccc9b0.
