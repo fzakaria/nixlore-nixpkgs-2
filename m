@@ -1,43 +1,60 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vagrant: libvirt-provider: 0.7.0 -> 0.8.2
-Date: Wed, 11 May 2022 09:15:35 +0000
-Message-ID: <172470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vagrant: libvirt-provider: 0.7.0 -> 0.8.2
+Date: Wed, 11 May 2022 09:15:36 +0000
+Message-ID: <172470.patch.a7f739670ca8@nixpkgs.nixlore.dev>
+In-Reply-To: <172470@nixpkgs.nixlore.dev>
+References: <172470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172470/commits/a7f739670ca81edbb09ec0506d76026863eb54fc
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* https://github.com/vagrant-libvirt/vagrant-libvirt/releases/tag/0.8.0
-* https://github.com/vagrant-libvirt/vagrant-libvirt/releases/tag/0.8.1
-* https://github.com/vagrant-libvirt/vagrant-libvirt/releases/tag/0.8.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172470
-base-commit: b0c6c8c92b86b16cab9fad72bd836cc1d2aba8f8
+ pkgs/development/tools/vagrant/gemset_libvirt.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/vagrant/gemset_libvirt.nix b/pkgs/development/tools/vagrant/gemset_libvirt.nix
+index 0cec878d3047..438d436869f6 100644
+--- a/pkgs/development/tools/vagrant/gemset_libvirt.nix
++++ b/pkgs/development/tools/vagrant/gemset_libvirt.nix
+@@ -14,10 +14,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1yff4s5b8wcrk9ldils2k84l46m9nxr0my0wxchzdmgjbjdfsvww";
++      sha256 = "1rv2hq29lx2337214a1p2qy70fi77ch6p0p77nw9h6x84q028qr0";
+       type = "gem";
+     };
+-    version = "0.92.0";
++    version = "0.92.3";
+   };
+   fog-core = {
+     dependencies = ["builder" "excon" "formatador" "mime-types"];
+@@ -130,10 +130,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1p6b3q411h2mw4dsvhjrp1hh66hha5cm69fqg85vn2lizz71n6xz";
++      sha256 = "11w59ga9324yx6339dgsflz3dsqq2mky1qqdwcg6wi5s1bf2yldi";
+       type = "gem";
+     };
+-    version = "1.13.3";
++    version = "1.13.6";
+   };
+   racc = {
+     groups = ["default"];
+@@ -171,9 +171,9 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "07fhsgqx9iyni41z1lhfmm4wq6cbiyydkmvmib28jbgyznlxjmzv";
++      sha256 = "1j31y6sjhslj5yr0ssvb36ngm7prfsbdfj6131757jl0l0ri8pyv";
+       type = "gem";
+     };
+-    version = "0.7.0";
++    version = "0.8.2";
+   };
+ }
