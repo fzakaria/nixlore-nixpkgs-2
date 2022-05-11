@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wdomirror: fix build failure by applying patch from GH #5
-Date: Wed, 11 May 2022 04:20:20 +0000
-Message-ID: <172441.c1123168230@nixpkgs.nixlore.dev>
-In-Reply-To: <172441@nixpkgs.nixlore.dev>
-References: <172441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhd2vl: fix the tests
+Date: Wed, 11 May 2022 04:20:29 +0000
+Message-ID: <172443.c1123168283@nixpkgs.nixlore.dev>
+In-Reply-To: <172443@nixpkgs.nixlore.dev>
+References: <172443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172441#issuecomment-1123168230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172443#issuecomment-1123168283
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
