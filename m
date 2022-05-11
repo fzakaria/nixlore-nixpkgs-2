@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 114: asterisk-16.25.1: 3 advisories [9.8]
-Date: Wed, 11 May 2022 09:21:52 +0000
-Message-ID: <172473@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 114: asterisk-18.11.1: 3 advisories [9.8]
+Date: Wed, 11 May 2022 09:21:54 +0000
+Message-ID: <172474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172474
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -38,4 +38,4 @@ Cc @auntieNeo
 Cc @yorickvp
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172473
+GitHub: https://github.com/NixOS/nixpkgs/issues/172474
