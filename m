@@ -1,24 +1,29 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] beets: major refactoring
-Date: Wed, 11 May 2022 15:23:11 +0000
-Message-ID: <172032.rc870456893@nixpkgs.nixlore.dev>
-In-Reply-To: <172032.rc870162923@nixpkgs.nixlore.dev>
-References: <172032@nixpkgs.nixlore.dev> <172032.rc870162923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pls: init at 4.0.3
+Date: Wed, 11 May 2022 15:32:00 +0000
+Message-ID: <171814.rc870467126@nixpkgs.nixlore.dev>
+In-Reply-To: <171814.patch.fd33656e3d31@nixpkgs.nixlore.dev>
+References: <171814@nixpkgs.nixlore.dev> <171814.patch.fd33656e3d31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172032#discussion_r870456893
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171814#discussion_r870467126
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-> @@ -39,6 +39,7 @@ lib.makeExtensible (self: {
->        hash = "sha256-yWwxYSzSSmx2UfCn0EBH23hQGZKSRn/c8ryvxLUeHdM=";
->      };
->      pluginOverrides = {
-> +      # unstable has a new plugin, so we register it here.
+> diff --git a/pkgs/tools/misc/pls/default.nix b/pkgs/tools/misc/pls/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  pname = "pls";
+> +  version = "4.0.3";
+> +  format = "pyproject";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "dhruvkb";
+> +    repo = "pls";
+> +    rev = "4.0.3";
 
-Because it defaults to `enable = !disableAllPlugins`.
-
-That's what you want for builtin plug-ins. When you explicitly want to make sure something will be enabled, you set it to `enable = true` explicitly.
+```suggestion
+    rev = version;
+```
