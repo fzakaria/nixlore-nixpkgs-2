@@ -1,47 +1,19 @@
-From: "elatov" <elatov@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwbuilder: add wayland support
-Date: Wed, 11 May 2022 17:43:06 +0000
-Message-ID: <171991.rc870587919@nixpkgs.nixlore.dev>
-In-Reply-To: <171991.rc870090942@nixpkgs.nixlore.dev>
-References: <171991@nixpkgs.nixlore.dev> <171991.rc870090942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nodePackages: cleanup overrides and add meta.mainProgram to many packages
+Date: Wed, 11 May 2022 18:11:20 +0000
+Message-ID: <171863.c1124125167@nixpkgs.nixlore.dev>
+In-Reply-To: <171863@nixpkgs.nixlore.dev>
+References: <171863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171991#discussion_r870587919
-X-GitHub-Login: elatov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863#issuecomment-1124125167
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/fwbuilder/default.nix b/pkgs/tools/security/fwbuilder/default.nix
-> @@ -1,4 +1,13 @@
-> [...]
-> +, stdenv
-> +, fetchFromGitHub
-> +, cmake
-> +, qtbase
-> +, wrapQtAppsHook
-> +, wayland
-> +, wayland-protocols
-> +, qtwayland
+I tried building some of the packages with diffs and that seems to be ok.
 
-@Artturin after removing that line the build fails:
+Note that nodePackages is not recursed into by hydra, ofborg or nixpkgs-review, so it's no surprise there are no rebuilds to me. Even if all of nodePackages was rebuilt none of those tools would report rebuilds.
 
-```
-$ head ./pkgs/tools/security/fwbuilder/default.nix
-{ lib
-, stdenv
-, fetchFromGitHub
-, cmake
-, qtbase
-, wrapQtAppsHook
-, wayland
-, wayland-protocols
-}:
-```
-
-With this error:
-
-```
-$ nix-build $NIXPKGS -A fwbuilder
-error: undefined variable 'qtwayland' at /data/nixpkgs/pkgs/tools/security/fwbuilder/default.nix:30:5
-```
+In general the diff for the first 2 commit looks ok (still need to look at the third), although it's quite messy. But not seeing any big surprises.
