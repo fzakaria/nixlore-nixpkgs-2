@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nearcore: 1.25.0 -> 1.26.0
-Date: Wed, 11 May 2022 11:23:25 +0000
-Message-ID: <172550.c1123603600@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2022 11:24:38 +0000
+Message-ID: <172550.r969157252@nixpkgs.nixlore.dev>
 In-Reply-To: <172550@nixpkgs.nixlore.dev>
 References: <172550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172550#issuecomment-1123603600
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172550#pullrequestreview-969157252
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nearcore
+Approved.
+
+LGTM
+
+Reviewed-by: mikroskeem <mikroskeem@users.noreply.github.com>
