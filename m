@@ -1,41 +1,63 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python310Packages.chainer:_fix_tests_with_new_pytes?= =?utf-8?q?t_warnings,_little=E2=80=A6?=
-Date: Wed, 11 May 2022 22:56:18 +0000
-Message-ID: <172623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.chainer: fix tests with new pytest warnings, little cleanup
+Date: Wed, 11 May 2022 22:56:19 +0000
+Message-ID: <172623.patch.d6d8e9dba72f@nixpkgs.nixlore.dev>
+In-Reply-To: <172623@nixpkgs.nixlore.dev>
+References: <172623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172623/commits/d6d8e9dba72fd7502aa9fb70f7915f0614519f4e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… cleanup
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172623
-base-commit: 434643eee71245ffb916ff3d8cccfaab8151268c
+ .../python-modules/chainer/default.nix           | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/chainer/default.nix b/pkgs/development/python-modules/chainer/default.nix
+index 79260173c547..1585d6d5e895 100644
+--- a/pkgs/development/python-modules/chainer/default.nix
++++ b/pkgs/development/python-modules/chainer/default.nix
+@@ -8,7 +8,6 @@ buildPythonPackage rec {
+   version = "7.8.1";
+   disabled = !isPy3k; # python2.7 abandoned upstream
+ 
+-  # no tests in Pypi tarball
+   src = fetchFromGitHub {
+     owner = "chainer";
+     repo = "chainer";
+@@ -16,11 +15,6 @@ buildPythonPackage rec {
+     sha256 = "1n07zjzc4g92m1sbgxvnansl0z00y4jnhma2mw06vnahs7s9nrf6";
+   };
+ 
+-  checkInputs = [
+-    pytestCheckHook
+-    mock
+-  ];
+-
+   propagatedBuildInputs = [
+     filelock
+     protobuf
+@@ -28,11 +22,19 @@ buildPythonPackage rec {
+     typing-extensions
+   ] ++ lib.optionals cudaSupport [ cupy ];
+ 
++  checkInputs = [
++    pytestCheckHook
++    mock
++  ];
++
+   pytestFlagsArray = [ "tests/chainer_tests/utils_tests" ];
+ 
+-  # cf. https://github.com/chainer/chainer/issues/8621
+   preCheck = ''
++    # cf. https://github.com/chainer/chainer/issues/8621
+     export CHAINER_WARN_VERSION_MISMATCH=0
++
++    # ignore pytest warnings not listed
++    rm setup.cfg
+   '';
+ 
+   disabledTests = [
