@@ -1,23 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gtk: fix missing immodules.cache
-Date: Wed, 11 May 2022 23:20:16 +0000
-Message-ID: <172616.rc870825239@nixpkgs.nixlore.dev>
-In-Reply-To: <172616.rc870808398@nixpkgs.nixlore.dev>
-References: <172616@nixpkgs.nixlore.dev> <172616.rc870808398@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2022 23:21:02 +0000
+Message-ID: <172616.c1124377525@nixpkgs.nixlore.dev>
+In-Reply-To: <172616@nixpkgs.nixlore.dev>
+References: <172616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172616#discussion_r870825239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172616#issuecomment-1124377525
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-> @@ -201,6 +201,8 @@ stdenv.mkDerivation rec {
->      for f in $dev/bin/gtk-encode-symbolic-svg; do
->        wrapProgram $f --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
->      done
-> +
-> +    GTK_PATH="''${out:?}/lib/gtk-3.0/3.0.0/immodules/" ''${dev:?}/bin/gtk-query-immodules-3.0 > "''${out:?}/lib/gtk-3.0/3.0.0/immodules.cache"
-
-`++` is for joining lists, strings need `+`. But otherwise looks good.
+Oh, and this needs to target staging due to the huge number of rebuilds.
