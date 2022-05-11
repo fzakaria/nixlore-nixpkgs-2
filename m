@@ -1,21 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "zzschmidc" <zzschmidc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.prisma: package tests to validate binary interop
-Date: Wed, 11 May 2022 13:58:35 +0000
-Message-ID: <172563.c1123799216@nixpkgs.nixlore.dev>
-In-Reply-To: <172563@nixpkgs.nixlore.dev>
-References: <172563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: 5.1.0 -> 5.1.1
+Date: Wed, 11 May 2022 14:03:29 +0000
+Message-ID: <172571.c1123805663@nixpkgs.nixlore.dev>
+In-Reply-To: <172571@nixpkgs.nixlore.dev>
+References: <172571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172563#issuecomment-1123799216
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172571#issuecomment-1123805663
+X-GitHub-Login: zzschmidc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Btw, is there a nice way to get tools like `npm` in scope in the tests? The `prisma generate` command invokes npm...
+Result of `nixpkgs-review pr 172571` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Err... When I have to use network usually I end using `outputHash` when output hash matches every time. Or end up patching something which can get very specific.
+  1 package built:
 
-=> What is `prisma generate` trying to accomplish?
-
-If it is downloading a JS dependency only, maybe it could be provided somehow (as is usually done with JS packages)?
+- zammad
