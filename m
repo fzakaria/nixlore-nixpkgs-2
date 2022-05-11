@@ -1,15 +1,17 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /run/opengl-driver is sometimes missing
-Date: Wed, 11 May 2022 21:55:52 +0000
-Message-ID: <172579.closed.1652306152@nixpkgs.nixlore.dev>
-In-Reply-To: <172579@nixpkgs.nixlore.dev>
-References: <172579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kgpg: update description to reflect gnupg
+Date: Wed, 11 May 2022 21:56:57 +0000
+Message-ID: <172604.r970044630@nixpkgs.nixlore.dev>
+In-Reply-To: <172604@nixpkgs.nixlore.dev>
+References: <172604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172579
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172604#pullrequestreview-970044630
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
