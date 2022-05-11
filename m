@@ -1,42 +1,70 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.stylish-nvim: init at 2022-02-11
-Date: Wed, 11 May 2022 09:45:41 +0000
-Message-ID: <172532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.stylish-nvim: init at 2022-02-11
+Date: Wed, 11 May 2022 09:45:42 +0000
+Message-ID: <172532.patch.690d3776877f@nixpkgs.nixlore.dev>
+In-Reply-To: <172532@nixpkgs.nixlore.dev>
+References: <172532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172532/commits/690d3776877ff19b4c2c2756422fb4f399951b8d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-stylish maintainer has been busy recently so I've pointed the plugin at my fork solving an issue with nix https://github.com/sunjon/stylish.nvim/pull/3
-The plugin generates a very fancy menu in neovim.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172532
-base-commit: 676e4d42d68a26b758e47981bd4b2df8da1cec94
+ pkgs/applications/editors/vim/plugins/generated.nix | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix | 10 ++++++++++
+ 2 files changed, 22 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index dcbadc30a251..d01b240e3470 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6326,6 +6326,18 @@ final: prev:
+     meta.homepage = "https://github.com/darfink/starsearch.vim/";
+   };
+ 
++  stylish-nvim = buildVimPluginFrom2Nix {
++    pname = "stylish.nvim";
++    version = "2022-02-11";
++    src = fetchFromGitHub {
++      owner = "teto";
++      repo = "stylish.nvim";
++      rev = "ea745ebf446410ef3d75f9890b2e7fd59be42e19";
++      sha256 = "1kl2g32ls4s7kpr6395rdmsa7gdzkpfiypphmnxg8n75n0b0mwb3";
++    };
++    meta.homepage = "https://github.com/teto/stylish.nvim/";
++  };
++
+   suda-vim = buildVimPluginFrom2Nix {
+     pname = "suda.vim";
+     version = "2022-02-10";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index e294ea0b5a2b..bbdd19f22f12 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -41,6 +41,8 @@
+ , ycmd
+ , zoxide
+ , nodejs
++, xdotool
++, xorg
+ 
+ # test dependencies
+ , neovim-unwrapped
+@@ -606,6 +608,14 @@ self: super: {
+     '';
+   };
+ 
++  stylish-nvim = super.stylish-nvim.overrideAttrs (old: {
++      postPatch = ''
++        substituteInPlace lua/stylish/common/mouse_hover_handler.lua --replace xdotool ${xdotool}/bin/xdotool
++        substituteInPlace lua/stylish/components/menu.lua --replace xdotool ${xdotool}/bin/xdotool
++        substituteInPlace lua/stylish/components/menu.lua --replace xwininfo ${xorg.xwininfo}/bin/xwininfo
++      '';
++  });
++
+   sved =
+     let
+       # we put the script in its own derivation to benefit the magic of wrapGAppsHook
