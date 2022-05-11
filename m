@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: 1.8.2 -> 2.0.0
-Date: Wed, 11 May 2022 00:39:25 +0000
-Message-ID: <172304.merged.1652229565@nixpkgs.nixlore.dev>
-In-Reply-To: <172304@nixpkgs.nixlore.dev>
-References: <172304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages: add meta.mainProgram to many packages
+Date: Wed, 11 May 2022 00:39:34 +0000
+Message-ID: <172413.c1123051263@nixpkgs.nixlore.dev>
+In-Reply-To: <172413@nixpkgs.nixlore.dev>
+References: <172413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172304
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172413#issuecomment-1123051263
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 990a75509881604a2b1449b16543458c7b46e2ef.
+Result of `nixpkgs-review pr 172413` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
