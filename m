@@ -1,8 +1,8 @@
 From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beam-book: init at 0.0.14.fix
-Date: Wed, 11 May 2022 21:47:57 +0000
-Message-ID: <129176.closed.1652305677@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2022 21:48:11 +0000
+Message-ID: <129176.reopened.1652305691@nixpkgs.nixlore.dev>
 In-Reply-To: <129176@nixpkgs.nixlore.dev>
 References: <129176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
