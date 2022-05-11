@@ -1,12 +1,12 @@
 From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nginx: build offline documentation
-Date: Wed, 11 May 2022 21:43:28 +0000
-Message-ID: <172016.rc870778812@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2022 21:43:51 +0000
+Message-ID: <172016.rc870779004@nixpkgs.nixlore.dev>
 In-Reply-To: <172016.rc870742206@nixpkgs.nixlore.dev>
 References: <172016@nixpkgs.nixlore.dev> <172016.rc870742206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172016#discussion_r870778812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172016#discussion_r870779004
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $doc
 > +    cp -r $nginx_doc/* $doc
 
-I don't like it. I interacts poorly with `overrideAttrs`.
+Fine.
