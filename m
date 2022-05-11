@@ -1,15 +1,16 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice-qt: fix build
-Date: Wed, 11 May 2022 15:08:27 +0000
-Message-ID: <172577.closed.1652281707@nixpkgs.nixlore.dev>
-In-Reply-To: <172577@nixpkgs.nixlore.dev>
-References: <172577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.83.0 -> 7.83.1
+Date: Wed, 11 May 2022 15:13:49 +0000
+Message-ID: <172576.c1123912855@nixpkgs.nixlore.dev>
+In-Reply-To: <172576@nixpkgs.nixlore.dev>
+References: <172576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172577
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172576#issuecomment-1123912855
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Let's do at least very basic darwin test
+@OfBorg build curl
