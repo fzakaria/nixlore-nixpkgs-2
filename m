@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmake: add check-pc-files hook to check broken pc files
-Date: Wed, 11 May 2022 09:54:56 +0000
-Message-ID: <172347.rc870106718@nixpkgs.nixlore.dev>
-In-Reply-To: <172347.rc869750623@nixpkgs.nixlore.dev>
-References: <172347@nixpkgs.nixlore.dev> <172347.rc869750623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmpmail: 1.1.9 -> 1.2.3
+Date: Wed, 11 May 2022 09:59:23 +0000
+Message-ID: <172437.merged.1652263163@nixpkgs.nixlore.dev>
+In-Reply-To: <172437@nixpkgs.nixlore.dev>
+References: <172437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172347#discussion_r870106718
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172437
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/check-pc-files.sh b/pkgs/development/tools/build-managers/cmake/check-pc-files.sh
-> @@ -0,0 +1,13 @@
-> +pcfileCheckPhase() {
-> +    for file in $(find ''${!outputDev} -iname "*.pc" -print); do
-> +      local grepout=$(grep --line-number '}//' $file || true)
-
-I think we should make this stricter if possible to reduce the chance for false positives.
+Merged into master as 8f9bdf629e837d6906567d1c13d63ab91148ec48.
