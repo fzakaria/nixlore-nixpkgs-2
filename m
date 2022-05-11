@@ -1,15 +1,26 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapFirefox: move back into $out
-Date: Wed, 11 May 2022 03:59:45 +0000
-Message-ID: <172323.c1123156933@nixpkgs.nixlore.dev>
-In-Reply-To: <172323@nixpkgs.nixlore.dev>
-References: <172323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: add installCheckPhase to test binary successfully runs after build
+Date: Wed, 11 May 2022 04:03:54 +0000
+Message-ID: <172428.c1123158991@nixpkgs.nixlore.dev>
+In-Reply-To: <172428@nixpkgs.nixlore.dev>
+References: <172428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172323#issuecomment-1123156933
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172428#issuecomment-1123158991
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This worked for me :checkered_flag:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-172428-2]$ grep -Fw "0.0.323" - <<< "flyctl v0.0.323 linux/amd64 Commit: v0.0.323 BuildDate: 1970-01-01T00:00:00Z"
+
+[nix-shell:~/.cache/nixpkgs-review/pr-172428-2]$ echo $?
+1
+
+[nix-shell:~/.cache/nixpkgs-review/pr-172428-2]$ grep -Fw "v0.0.323" - <<< "flyctl v0.0.323 linux/amd64 Commit: v0.0.323 BuildDate: 1970-01-01T00:00:00Z"
+flyctl v0.0.323 linux/amd64 Commit: v0.0.323 BuildDate: 1970-01-01T00:00:00Z
+
+[nix-shell:~/.cache/nixpkgs-review/pr-172428-2]$ echo $?
+0
+```
