@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgs/tools/wayland: enable strictDeps
-Date: Wed, 11 May 2022 20:10:53 +0000
-Message-ID: <172186.r969935029@nixpkgs.nixlore.dev>
-In-Reply-To: <172186@nixpkgs.nixlore.dev>
-References: <172186@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2022 20:14:45 +0000
+Message-ID: <172186.rc870708934@nixpkgs.nixlore.dev>
+In-Reply-To: <172186.rc870699306@nixpkgs.nixlore.dev>
+References: <172186@nixpkgs.nixlore.dev> <172186.rc870699306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172186#pullrequestreview-969935029
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172186#discussion_r870708934
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/wayland/wdomirror/default.nix b/pkgs/tools/wayland/wdomirror/default.nix
+> @@ -20,18 +21,19 @@ stdenv.mkDerivation {
+> [...]
+> -  buildInputs = [ wayland ];
+> -
+>    patches = [
+>      # https://github.com/progandy/wdomirror/pull/7
+> -    (fetchurl {
+> +    (fetchpatch {
+>        url = "https://github.com/progandy/wdomirror/commit/142632208e9ea2b4a4ebd784532efdb8cad7b87c.patch";
+>        hash = "sha256-z6/8q2vOtmlGFbDVG5BVWWbLQT8kBvJXT9/oZkWS9gw=";
+
+changed it, thanks
