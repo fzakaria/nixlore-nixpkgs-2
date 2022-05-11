@@ -1,29 +1,15 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: add installCheckPhase to test binary successfully runs after build
-Date: Wed, 11 May 2022 01:15:44 +0000
-Message-ID: <172428.rc869790232@nixpkgs.nixlore.dev>
-In-Reply-To: <172428.patch.89c7a24cef20@nixpkgs.nixlore.dev>
-References: <172428@nixpkgs.nixlore.dev> <172428.patch.89c7a24cef20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jenkinsapi: disable python 3.6 onwards
+Date: Wed, 11 May 2022 01:17:35 +0000
+Message-ID: <172427.merged.1652231855@nixpkgs.nixlore.dev>
+In-Reply-To: <172427@nixpkgs.nixlore.dev>
+References: <172427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172428#discussion_r869790232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172427
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-> @@ -35,6 +35,12 @@ buildGoModule rec {
->      go test ./... -ldflags="-X 'github.com/superfly/flyctl/internal/buildinfo.buildDate=1970-01-01T00:00:00+0000'"
->    '';
->  
-> +  doInstallCheck = true;
-> +
-> +  installCheckPhase = ''
-> +    $out/bin/flyctl version | grep ${version} > /dev/null
-
-hi @techknowlogick 
-
-we now have `testVersion` for this
-
-https://nixos.org/manual/nixpkgs/unstable/#chap-testers
+Merged into master as 2200a522e29612bdc9b1d6cf444efdda986a2507.
