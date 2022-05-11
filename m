@@ -1,40 +1,41 @@
-From: "andreisergiu98" <andreisergiu98@users.noreply.github.com>
+From: "Andrei Pampu" <pampu.s.andrei@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ombi: 4.10.2 -> 4.16.12
-Date: Wed, 11 May 2022 21:35:19 +0000
-Message-ID: <172611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ombi: 4.10.2 -> 4.16.12
+Date: Wed, 11 May 2022 21:35:20 +0000
+Message-ID: <172611.patch.9cdae4a776ff@nixpkgs.nixlore.dev>
+In-Reply-To: <172611@nixpkgs.nixlore.dev>
+References: <172611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172611/commits/9cdae4a776ff5f8373a0bbd10e572de49a09680c
 X-GitHub-Login: andreisergiu98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Should also close https://github.com/NixOS/nixpkgs/pull/168758
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172611
-base-commit: cdb8f017e7e4ca155646b87bd56dc5a57dec0fd4
+ pkgs/servers/ombi/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/ombi/default.nix b/pkgs/servers/ombi/default.nix
+index e0eac1b8c04c..7215571b3aec 100644
+--- a/pkgs/servers/ombi/default.nix
++++ b/pkgs/servers/ombi/default.nix
+@@ -10,14 +10,14 @@ let
+     "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   hash = {
+-    x64-linux_hash = "sha256-O/dfLZst7RFnqDZj8UX6ejL2EBjGnCBY3e8JB3peRgY=";
+-    arm64-linux_hash = "sha256-DkCOK1A7L1gMqY/XPIJFFz7qvUvxA6aJa24Hrh3dT/U=";
+-    x64-osx_hash = "sha256-4N0/FTVhxUooauhh+7u527aViSBILiCb+a4cI17QTAg=";
++    x64-linux_hash = "sha256-8Y6I6vitkgIV6WMXF1YXzgRfhJd/O6hcdpC9yZLpDA4=";
++    arm64-linux_hash = "sha256-OXbJbwjNDd3GNL4bvuZLwNOjfAp8YBnJiylid0w8kLI=";
++    x64-osx_hash = "sha256-BoYqplC8ahMhpgntZVozyPCp08YqmiZ3ED7TgKlXPXc=";
+   }."${arch}-${os}_hash";
+ 
+ in stdenv.mkDerivation rec {
+   pname = "ombi";
+-  version = "4.10.2";
++  version = "4.16.12";
+ 
+   sourceRoot = ".";
+ 
