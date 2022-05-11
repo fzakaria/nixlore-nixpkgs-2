@@ -1,38 +1,53 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME 42: On-screen keyboard broken
-Date: Wed, 11 May 2022 23:12:59 +0000
-Message-ID: <172629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.notify-py: fix tests
+Date: Wed, 11 May 2022 23:15:48 +0000
+Message-ID: <172622.c1124374939@nixpkgs.nixlore.dev>
+In-Reply-To: <172622@nixpkgs.nixlore.dev>
+References: <172622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172629
-X-GitHub-Login: lorenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172622#issuecomment-1124374939
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-In GNOME 42 in Tablet mode the on-screen keyboard (OSK) is very broken. On Gnome's own UI it shows up but was not reacting to touches (that was https://gitlab.gnome.org/GNOME/gnome-shell/-/issues/5273, https://github.com/NixOS/nixpkgs/pull/169429), but on normal applications (tried GTK3, GTK4 and QT5) it doesn't even show up. When manually enabling it through accessibility options it doesn't show up either. The gesture is broken upstream (https://gitlab.gnome.org/GNOME/gnome-shell/-/issues/5335), but it not working at all is AFAIK a NixOS issue.
+Something new since I last ran the tests on my machine is it pops up a window with "run" or "quit" choices that hangs the tests until you choose one by clicking 😞 .
 
-This should really be fixed for 22.05 as otherwise this release is basically unusable on 2-in-1s and tablets.
+I'll see if I can suggest any improvements there.
+```
+============================= test session starts ==============================
+platform darwin -- Python 3.9.12, pytest-7.1.1, pluggy-1.0.0
+rootdir: /private/tmp/nix-build-python3.9-notify-py-0.3.3.drv-0/source
+collecting ... ^Mcollected 20 items
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use a Tablet or a 2-in-1 (with SW_TABLET_MODE working) in tablet mode
-2. Open a GTK3 (known-working) application and tap into a text field
-3. Use the swipe gesture to pull up the text field
+tests/test_notification.py .F..................                          [100%]
 
-### Expected behavior
-The On-screen keyboard should appear and take touch input.
+=================================== FAILURES ===================================
+_________________________ test_multiline_notification __________________________
 
-### Notify maintainers
-@bobby285271
-@hedning
-@jtojnar
-@dasj19
-@maxeaubrey
+    def test_multiline_notification():
+        n = notifypy.Notify(enable_logging=True)
+        n.message = """
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+    sed do eiusmod tempor incididunt ut labore et dolore magna
+    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+    ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    Duis aute irure dolor in reprehenderit in voluptate velit
+    esse cillum dolore eu fugiat nulla pariatur.
+    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+    """
+>       assert n.send() == True
+E       assert False == True
+E        +  where False = <bound method Notify.send of <notifypy.notify.Notify object at 0x1070457f0>>()
+E        +    where <bound method Notify.send of <notifypy.notify.Notify object at 0x1070457f0>> = <notifypy.notify.Notify object at 0x1070457f0>.send
 
-### Metadata
-Not currently on the machine, was running nixos-unstable from ~7 days ago with my backport for the first issue.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/172629
+tests/test_notification.py:26: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2022-05-11 23:07:15.101 | INFO     | notifypy.notify:__init__:49 - Logging is enabled.
+2022-05-11 23:07:15.106 | WARNING  | notifypy.os_notifiers.macos:send_notification:96 - Notification icon is not supported. Read the docs for more information.
+/private/tmp/nix-build-python3.9-notify-py-0.3.3.drv-0/source/notifypy/os_notifiers/binaries/Notificator.app/Contents/Resources/Scripts/notificator: line 65: osascript: command not found
+=========================== short test summary info ============================
+FAILED tests/test_notification.py::test_multiline_notification - assert False...
+======================== 1 failed, 19 passed in 38.14s =========================
+```
