@@ -1,21 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: stabilize USB EHCI
-Date: Wed, 11 May 2022 20:05:48 +0000
-Message-ID: <172070.r969930006@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2022 20:39:32 +0000
+Message-ID: <172070.merged.1652301572@nixpkgs.nixlore.dev>
 In-Reply-To: <172070@nixpkgs.nixlore.dev>
 References: <172070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172070#pullrequestreview-969930006
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172070
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The explanation and patch make sense to me. Since it resolves the issue for you when reproducing and others have encountered the same issue (here and elsewhere), I think it makes sense to go for it and see if this improves the situation for us (in the longer term).
-
-Hopefully it'll also be picked up on the mailing list, but I've no clue how busy it is and how well managed the process for qemu is.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Merged into master as 5c87d385f779c3ea7092f4d2efd7a5569ed0cef7.
