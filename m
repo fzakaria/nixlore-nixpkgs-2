@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singular: fix darwin build
-Date: Wed, 11 May 2022 23:33:52 +0000
-Message-ID: <172580.merged.1652312032@nixpkgs.nixlore.dev>
-In-Reply-To: <172580@nixpkgs.nixlore.dev>
-References: <172580@nixpkgs.nixlore.dev>
+Subject: Re: Is it time to remove flatbuffers 1.12?
+Date: Wed, 11 May 2022 23:34:50 +0000
+Message-ID: <172596.c1124384095@nixpkgs.nixlore.dev>
+In-Reply-To: <172596@nixpkgs.nixlore.dev>
+References: <172596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172596#issuecomment-1124384095
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 324a5be95cbfc15b8c13fbdcd1c9e97986114998.
+`flatbuffers_1_12` is unused and can be safely removed.
