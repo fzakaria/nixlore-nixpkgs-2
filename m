@@ -1,22 +1,25 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.graphviz: 0.19.1 -> 0.20
-Date: Wed, 11 May 2022 15:43:09 +0000
-Message-ID: <168350.c1123946907@nixpkgs.nixlore.dev>
-In-Reply-To: <168350@nixpkgs.nixlore.dev>
-References: <168350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/users-group: Add 'homeMode' option.
+Date: Wed, 11 May 2022 17:14:31 +0000
+Message-ID: <168168.rc870562575@nixpkgs.nixlore.dev>
+In-Reply-To: <168168.patch.311aa6d05d57@nixpkgs.nixlore.dev>
+References: <168168@nixpkgs.nixlore.dev> <168168.patch.311aa6d05d57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168350#issuecomment-1123946907
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168168#discussion_r870562575
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-catboost seems like using python2
-https://github.com/NixOS/nixpkgs/blob/aefcb8f476980ad813140983e3c40f1701efe68f/pkgs/development/python-modules/catboost/default.nix#L2
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -139,6 +139,12 @@ let
+>          description = "The user's home directory.";
+>        };
+>  
+> +      homeMode = mkOption {
+> +        type = types.strMatching "[0-7]{1,5}";
+> +        default = "700";
+> +        description = "The user's home directory mode in numeric format. See chmod(1).";
 
-I am not sure why catboost is ended up in python-modules while using python2
-
-EDIT:
-catboost is patched by `nix-support.patch`, this patch contains PYTHON=python2 hard-coded.
-https://github.com/NixOS/nixpkgs/blob/aefcb8f476980ad813140983e3c40f1701efe68f/pkgs/development/python-modules/catboost/nix-support.patch#L26
+I think it would be important to document that the `homeMode` only has an effect if `createHome` is true, and is only applied when creating the home.
