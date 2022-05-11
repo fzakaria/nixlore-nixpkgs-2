@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: programs.neovim.configure doesn't work
-Date: Mon, 25 Apr 2022 06:56:37 +0000
-Message-ID: <141982.c1108145052@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2022 09:48:34 +0000
+Message-ID: <141982.c1123462465@nixpkgs.nixlore.dev>
 In-Reply-To: <141982@nixpkgs.nixlore.dev>
 References: <141982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141982#issuecomment-1108145052
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141982#issuecomment-1123462465
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@piotrKantor do you still have the issue ?  If you can add a failing test to pkgs/applications/editors/neovim/tests.nix  I can  have a look otherwise maybe we can close
