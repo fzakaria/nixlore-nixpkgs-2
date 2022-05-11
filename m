@@ -1,22 +1,17 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anbox: drop kernel modules package
-Date: Wed, 11 May 2022 11:03:16 +0000
-Message-ID: <172374.rc870166364@nixpkgs.nixlore.dev>
-In-Reply-To: <172374.rc869610030@nixpkgs.nixlore.dev>
-References: <172374@nixpkgs.nixlore.dev> <172374.rc869610030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Hydra updates 3
+Date: Wed, 11 May 2022 11:05:16 +0000
+Message-ID: <172378.c1123583225@nixpkgs.nixlore.dev>
+In-Reply-To: <172378@nixpkgs.nixlore.dev>
+References: <172378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172374#discussion_r870166364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172378#issuecomment-1123583225
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/anbox.nix b/nixos/modules/virtualisation/anbox.nix
-> @@ -73,9 +73,6 @@ in
->  
->      environment.systemPackages = with pkgs; [ anbox ];
->  
-> -    boot.kernelModules = [ "ashmem_linux" "binder_linux" ];
+Thanks for the review! I will drop the (auto-)formatting commit, no big deal. But I didn't look at the upstream flake to mirror it, are you willing to fix that up?
 
-Hopefully an anbox user can support with that.
+I'll look into the hydra multi-versioning.
