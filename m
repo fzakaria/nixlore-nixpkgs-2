@@ -1,15 +1,52 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 114: mediawiki-1.36.4: 6 advisories [9.8]
-Date: Wed, 11 May 2022 09:29:24 +0000
-Message-ID: <172501.c1123427842@nixpkgs.nixlore.dev>
-In-Reply-To: <172501@nixpkgs.nixlore.dev>
-References: <172501@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 114: mediawiki-1.37.2: 6 advisories [9.8]
+Date: Wed, 11 May 2022 09:29:25 +0000
+Message-ID: <172502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172501#issuecomment-1123427842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172502
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #168675
+[search](https://search.nix.gsc.io/?q=mediawiki&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mediawiki+in%3Apath&type=Code)
+
+* [ ] [CVE-2022-29904](https://nvd.nist.gov/vuln/detail/CVE-2022-29904) CVSSv3=9.8 (nixos-unstable)
+* [ ] [CVE-2022-29906](https://nvd.nist.gov/vuln/detail/CVE-2022-29906) CVSSv3=9.8 (nixos-unstable)
+* [ ] [CVE-2022-28323](https://nvd.nist.gov/vuln/detail/CVE-2022-28323) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2022-29907](https://nvd.nist.gov/vuln/detail/CVE-2022-29907) CVSSv3=6.1 (nixos-unstable)
+* [ ] [CVE-2022-29903](https://nvd.nist.gov/vuln/detail/CVE-2022-29903) CVSSv3=4.3 (nixos-unstable)
+* [ ] [CVE-2022-29905](https://nvd.nist.gov/vuln/detail/CVE-2022-29905) CVSSv3=4.3 (nixos-unstable)
+
+## CVE details
+
+### CVE-2022-29904
+
+The SemanticDrilldown extension for MediaWiki through 1.37.2 (before e688bdba6434591b5dff689a45e4d53459954773) allows SQL injection with certain '-' and '_' constraints.
+
+### CVE-2022-29906
+
+The admin API module in the QuizGame extension for MediaWiki through 1.37.2 (before 665e33a68f6fa1167df99c0aa18ed0157cdf9f66) omits a check for the quizadmin user.
+
+### CVE-2022-28323
+
+An issue was discovered in MediaWiki through 1.37.2. The SecurePoll extension allows a leak because sorting by timestamp is supported,
+
+### CVE-2022-29907
+
+The Nimbus skin for MediaWiki through 1.37.2 (before 6f9c8fb868345701d9544a54d9752515aace39df) allows XSS in Advertise link messages.
+
+### CVE-2022-29903
+
+The Private Domains extension for MediaWiki through 1.37.2 (before 1ad65d4c1c199b375ea80988d99ab51ae068f766) allows CSRF for editing pages that store the extension's configuration. The attacker must trigger a POST request to Special:PrivateDomains.
+
+### CVE-2022-29905
+
+The FanBoxes extension for MediaWiki through 1.37.2 (before 027ffb0b9d6fe0d823810cf03f5b562a212162d4) allows Special:UserBoxes CSRF.
+
+-----
+Scanned versions: nixos-unstable: f419dc5763c.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172502
