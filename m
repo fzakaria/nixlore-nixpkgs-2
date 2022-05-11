@@ -1,27 +1,22 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodePackages: cleanup overrides and add meta.mainProgram to many packages
-Date: Wed, 11 May 2022 16:39:19 +0000
-Message-ID: <171863.rc870532872@nixpkgs.nixlore.dev>
-In-Reply-To: <171863.rc869726787@nixpkgs.nixlore.dev>
-References: <171863@nixpkgs.nixlore.dev> <171863.rc869726787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
+Date: Wed, 11 May 2022 16:50:40 +0000
+Message-ID: <172009.rc870542582@nixpkgs.nixlore.dev>
+In-Reply-To: <172009.rc869056973@nixpkgs.nixlore.dev>
+References: <172009@nixpkgs.nixlore.dev> <172009.rc869056973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863#discussion_r870532872
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#discussion_r870542582
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-> @@ -67,38 +67,34 @@ let
-> [...]
->      # NOTE: this is a stub package to fetch npm dependencies for
->      # ../../applications/video/epgstation
-> -    epgstation = super."epgstation-../../applications/video/epgstation".override (drv: {
-> -      meta = drv.meta // {
-> -        platforms = pkgs.lib.platforms.none;
-> -      };
-> +    epgstation = super."epgstation-../../applications/video/epgstation".override (oldAttrs: {
-> +      meta = oldAttrs.meta // { platforms = pkgs.lib.platforms.none; };
+> diff --git a/pkgs/servers/nosql/mongodb/v4_4.nix b/pkgs/servers/nosql/mongodb/v4_4.nix
+> @@ -10,5 +10,6 @@ buildMongoDB {
+>    sha256 = "sha256-ebg3R6P+tjRvizDzsl7mZzhTfqIaRJPfHBu0IfRvtS8=";
+>    patches = [
+>      ./forget-build-dependencies-4-4.patch
+> +    ./mongodb-4.4.1-gcc11.patch # https://gitweb.gentoo.org/repo/gentoo.git/tree/dev-db/mongodb/files/mongodb-4.4.1-gcc11.patch
 
-Probably related to comment on L102-103
+Done.
