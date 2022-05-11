@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwbuilder: add wayland support
-Date: Wed, 11 May 2022 21:09:20 +0000
-Message-ID: <171991.merged.1652303360@nixpkgs.nixlore.dev>
-In-Reply-To: <171991@nixpkgs.nixlore.dev>
-References: <171991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nodePackages: cleanup overrides and add meta.mainProgram to many packages
+Date: Wed, 11 May 2022 21:27:39 +0000
+Message-ID: <171863.c1124311099@nixpkgs.nixlore.dev>
+In-Reply-To: <171863@nixpkgs.nixlore.dev>
+References: <171863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171991
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863#issuecomment-1124311099
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdb8f017e7e4ca155646b87bd56dc5a57dec0fd4.
+@Mindavi, just pushed the changes, with notes in the commit message. Looks like there's a merge conflict now, so I'll go head and rebase on `master` to address those.
