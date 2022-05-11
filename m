@@ -1,15 +1,25 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodePackages: cleanup overrides and add meta.mainProgram to many packages
-Date: Wed, 11 May 2022 21:27:39 +0000
-Message-ID: <171863.c1124311099@nixpkgs.nixlore.dev>
-In-Reply-To: <171863@nixpkgs.nixlore.dev>
-References: <171863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: build offline documentation
+Date: Wed, 11 May 2022 21:43:28 +0000
+Message-ID: <172016.rc870778812@nixpkgs.nixlore.dev>
+In-Reply-To: <172016.rc870742206@nixpkgs.nixlore.dev>
+References: <172016@nixpkgs.nixlore.dev> <172016.rc870742206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863#issuecomment-1124311099
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172016#discussion_r870778812
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mindavi, just pushed the changes, with notes in the commit message. Looks like there's a merge conflict now, so I'll go head and rebase on `master` to address those.
+> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+> @@ -145,6 +152,12 @@ stdenv.mkDerivation {
+>  
+>    enableParallelBuilding = true;
+>  
+> +  nginx_doc = nginx-doc;
+> +  preInstall = ''
+> +    mkdir -p $doc
+> +    cp -r $nginx_doc/* $doc
+
+I don't like it. I interacts poorly with `overrideAttrs`.
