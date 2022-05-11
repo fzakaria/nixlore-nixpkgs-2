@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.plugwise: 0.18.0 -> 0.18.2
-Date: Wed, 11 May 2022 10:27:23 +0000
-Message-ID: <172539.patch.69acfdf0c8cd@nixpkgs.nixlore.dev>
-In-Reply-To: <172539@nixpkgs.nixlore.dev>
-References: <172539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Misc
+Date: Wed, 11 May 2022 10:27:39 +0000
+Message-ID: <172276.rc870136087@nixpkgs.nixlore.dev>
+In-Reply-To: <172276.rc869099332@nixpkgs.nixlore.dev>
+References: <172276@nixpkgs.nixlore.dev> <172276.rc869099332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172539/commits/69acfdf0c8cd8d7fc5547abcfa31f84d8f6f7d04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172276#discussion_r870136087
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/yex-lang/default.nix b/pkgs/development/interpreters/yex-lang/default.nix
+> @@ -1,21 +1,25 @@
+> [...]
+> +, rustPlatform
+> +, fetchFromGitHub
+> +}:
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "yex-lang";
+> -  version = "unstable-2021-12-25";
+> +  version = "0.pre+date=2022-05-10";
 
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index 396583b9ee4e..b2c8bef9d495 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "plugwise";
--  version = "0.18.0";
-+  version = "0.18.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "python-plugwise";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-kpEs5LvUz61Wm2IUI6sNXx2R+vtuHq1Y6aaj+zLrr+Q=";
-+    sha256 = "sha256-l97GF5dZlwps2mhw84A+8IBmTmvnaJ/5MeWYdeAu4Zw=";
-   };
- 
-   propagatedBuildInputs = [
+Since it's still in discussion should it actually be used in nixpkgs already?
+Does this play nicely with repology as it is currently?
