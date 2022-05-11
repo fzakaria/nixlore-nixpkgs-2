@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
-Date: Wed, 11 May 2022 22:31:27 +0000
-Message-ID: <172009.c1124353413@nixpkgs.nixlore.dev>
-In-Reply-To: <172009@nixpkgs.nixlore.dev>
-References: <172009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nodePackages: cleanup overrides and add meta.mainProgram to many packages
+Date: Wed, 11 May 2022 22:48:25 +0000
+Message-ID: <171863.c1124361616@nixpkgs.nixlore.dev>
+In-Reply-To: <171863@nixpkgs.nixlore.dev>
+References: <171863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#issuecomment-1124353413
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863#issuecomment-1124361616
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+According to me things look good here now, aside from making some quick tweaks to the documentation which I'll do now.
