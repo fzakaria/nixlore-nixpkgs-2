@@ -1,19 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodePackages: cleanup overrides and add meta.mainProgram to many packages
-Date: Wed, 11 May 2022 19:05:04 +0000
-Message-ID: <171863.c1124187100@nixpkgs.nixlore.dev>
-In-Reply-To: <171863@nixpkgs.nixlore.dev>
-References: <171863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: Enable crash reporter by default.
+Date: Wed, 11 May 2022 19:42:43 +0000
+Message-ID: <171900.c1124219280@nixpkgs.nixlore.dev>
+In-Reply-To: <171900@nixpkgs.nixlore.dev>
+References: <171900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863#issuecomment-1124187100
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171900#issuecomment-1124219280
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm playing around with it now, I think it should be pretty easy.
+As stated in https://github.com/NixOS/nixpkgs/pull/146784#issuecomment-974700781, fixing crash reporting requires that someone packages https://github.com/mozilla/dump_syms and uses it to upload debug symbols to Mozilla servers on a per-build basis.
 
-I do think this would be better in a bunch of ways, and generally make things more robust.
-
-If I don't run into any significant road blocks I'll update this PR with that change (and let you know if I do end up abandoning this attempt).
+Edit: Ah, I see that https://github.com/NixOS/nixpkgs/pull/171900#issuecomment-1120503983 says basically the same thing.
