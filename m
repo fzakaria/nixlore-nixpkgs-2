@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] chromium: 101.0.4951.41 -> 101.0.4951.54
-Date: Wed, 11 May 2022 19:54:19 +0000
-Message-ID: <171849.merged.1652298859@nixpkgs.nixlore.dev>
-In-Reply-To: <171849@nixpkgs.nixlore.dev>
-References: <171849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: Enable crash reporter by default.
+Date: Wed, 11 May 2022 19:55:14 +0000
+Message-ID: <171900.c1124229512@nixpkgs.nixlore.dev>
+In-Reply-To: <171900@nixpkgs.nixlore.dev>
+References: <171900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171849
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171900#issuecomment-1124229512
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 051448e41537c3463ae776d46115d01afb6c498d.
+@davidak It would be great if you not just think but also communicate with others before you do any action. Leave decisions to the package maintainers and wait for their approvements, especially when the package maintainer mentioned issues.
