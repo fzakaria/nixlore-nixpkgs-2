@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ena: 2.5.0 -> 2.7.1 & nixos/amazon-image: default to 5.15 kernel
-Date: Wed, 11 May 2022 22:38:24 +0000
-Message-ID: <172131.merged.1652308704@nixpkgs.nixlore.dev>
-In-Reply-To: <172131@nixpkgs.nixlore.dev>
-References: <172131@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 22.05
+Date: Wed, 11 May 2022 22:42:56 +0000
+Message-ID: <172160.c1124359177@nixpkgs.nixlore.dev>
+In-Reply-To: <172160@nixpkgs.nixlore.dev>
+References: <172160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172131
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172160#issuecomment-1124359177
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7b10b6df9f3d2b1c9833db13aa53d9973b0f030.
+Most Octave packages are broken because of a change in the way Octave handles it packages. #168943 has further discussion of this issue.
