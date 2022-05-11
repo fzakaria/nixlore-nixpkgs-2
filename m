@@ -1,49 +1,82 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils: add upstream patch to fix issue with parallel use of dlltool
-Date: Wed, 11 May 2022 22:14:33 +0000
-Message-ID: <172617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils: add upstream patch to fix issue with parallel use of dlltool
+Date: Wed, 11 May 2022 22:14:34 +0000
+Message-ID: <172617.patch.4b0f59afccb0@nixpkgs.nixlore.dev>
+In-Reply-To: <172617@nixpkgs.nixlore.dev>
+References: <172617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172617/commits/4b0f59afccb060fd7bfd9b107a21bd8a0fdac775
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+https://sourceware.org/bugzilla/show_bug.cgi?id=28885
 
-binutils-2.38 contains a bug that can cause parallel invocations of dlltool to fail: https://sourceware.org/bugzilla/show_bug.cgi?id=28885
-
-This causes issues like https://github.com/NixOS/nixpkgs/issues/170946 in nixpkgs.
-
-A patch is available upstream and will be included in 2.39, but in the mean time I would be nice to be able to build wine in parallel again.
-
-This probably causes a huge rebuild, so it should target... staging?
-
-###### Things done
-
-Currently trying to build wine to test if this actually fixes that particular issue.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Patch taken from the upstream binutils-2_38-branch branch.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172617
-base-commit: 5a4412d6eeec62bcba110df494ac25dad8e3a575
+ .../tools/misc/binutils/default.nix           |  6 ++++
+ .../deterministic-temp-prefixes.patch         | 36 +++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/binutils/deterministic-temp-prefixes.patch
+
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index da2b4864552e..88b6d3a705e8 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -82,6 +82,12 @@ stdenv.mkDerivation {
+     # override this behavior, forcing ld to search DT_RPATH even when
+     # cross-compiling.
+     ./always-search-rpath.patch
++
++    # Fixed in 2.39
++    # https://sourceware.org/bugzilla/show_bug.cgi?id=28885
++    # https://sourceware.org/git/?p=binutils-gdb.git;a=patch;h=99852365513266afdd793289813e8e565186c9e6
++    # https://github.com/NixOS/nixpkgs/issues/170946
++    ./deterministic-temp-prefixes.patch
+   ]
+   ++ lib.optional targetPlatform.isiOS ./support-ios.patch
+   # This patch was suggested by Nick Clifton to fix
+diff --git a/pkgs/development/tools/misc/binutils/deterministic-temp-prefixes.patch b/pkgs/development/tools/misc/binutils/deterministic-temp-prefixes.patch
+new file mode 100644
+index 000000000000..3c27340b9c04
+--- /dev/null
++++ b/pkgs/development/tools/misc/binutils/deterministic-temp-prefixes.patch
+@@ -0,0 +1,36 @@
++From 99852365513266afdd793289813e8e565186c9e6 Mon Sep 17 00:00:00 2001
++From: Nick Clifton <nickc@redhat.com>
++Date: Wed, 23 Mar 2022 11:39:49 +0000
++Subject: [PATCH] dlltool: Use the output name as basis for deterministic temp
++ prefixes
++
++        PR 28885
++        * dlltool.c (main): use imp_name rather than dll_name when
++        generating a temporary file name.
++---
++ binutils/ChangeLog | 9 +++++++++
++ binutils/dlltool.c | 7 ++++---
++ 2 files changed, 13 insertions(+), 3 deletions(-)
++
++diff --git a/binutils/dlltool.c b/binutils/dlltool.c
++index d95bf3f5470..89871510b45 100644
++--- a/binutils/dlltool.c
+++++ b/binutils/dlltool.c
++@@ -3992,10 +3992,11 @@ main (int ac, char **av)
++   if (tmp_prefix == NULL)
++     {
++       /* If possible use a deterministic prefix.  */
++-      if (dll_name)
+++      if (imp_name || delayimp_name)
++         {
++-          tmp_prefix = xmalloc (strlen (dll_name) + 2);
++-          sprintf (tmp_prefix, "%s_", dll_name);
+++          const char *input = imp_name ? imp_name : delayimp_name;
+++          tmp_prefix = xmalloc (strlen (input) + 2);
+++          sprintf (tmp_prefix, "%s_", input);
++           for (i = 0; tmp_prefix[i]; i++)
++             if (!ISALNUM (tmp_prefix[i]))
++               tmp_prefix[i] = '_';
++-- 
++2.31.1
++
