@@ -1,41 +1,63 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.ansible-lint: 6.0.2 -> 6.2.1
-Date: Wed, 11 May 2022 12:29:33 +0000
-Message-ID: <172564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.ansible-lint: 6.0.2 -> 6.1.0
+Date: Wed, 11 May 2022 12:29:34 +0000
+Message-ID: <172564.patch.358b2ca07003@nixpkgs.nixlore.dev>
+In-Reply-To: <172564@nixpkgs.nixlore.dev>
+References: <172564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172564/commits/358b2ca070037d63ef9cf8b74761a14e05a07741
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-Depends on #172575
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172564
-base-commit: 05c89fa88e4f7261417372e6b4e7e7b21b19e0e4
+ pkgs/development/python-modules/ansible-lint/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ansible-lint/default.nix b/pkgs/development/python-modules/ansible-lint/default.nix
+index 37538088b226..870b058bd305 100644
+--- a/pkgs/development/python-modules/ansible-lint/default.nix
++++ b/pkgs/development/python-modules/ansible-lint/default.nix
+@@ -6,6 +6,7 @@
+ , ansible-core
+ , enrich
+ , flaky
++, jsonschema
+ , pyyaml
+ , rich
+ , ruamel-yaml
+@@ -18,13 +19,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "ansible-lint";
+-  version = "6.0.2";
++  version = "6.1.0";
+   format = "pyproject";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-tTm8ItE+beDMLiV1jh0osrwBVhpBSuN87aNwi1oqee0=";
++    sha256 = "sha256-NEkSQNPlQF7uJkcfOgCrDVRyTrYKNZ4kJIZKVE5gl9Q=";
+   };
+ 
+   postPatch = ''
+@@ -41,6 +42,7 @@ buildPythonPackage rec {
+     ansible-compat
+     ansible-core
+     enrich
++    jsonschema
+     pyyaml
+     rich
+     ruamel-yaml
+@@ -90,7 +92,7 @@ buildPythonPackage rec {
+   makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ ansible-core ]}" ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/ansible-community/ansible-lint";
++    homepage = "https://github.com/ansible/ansible-lint";
+     description = "Best practices checker for Ansible";
+     license = licenses.mit;
+     maintainers = with maintainers; [ sengaya SuperSandro2000 ];
