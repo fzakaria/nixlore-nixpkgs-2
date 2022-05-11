@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-eventhub: 5.7.0 -> 5.9.0
-Date: Wed, 11 May 2022 06:49:37 +0000
-Message-ID: <172453.r968762011@nixpkgs.nixlore.dev>
-In-Reply-To: <172453@nixpkgs.nixlore.dev>
-References: <172453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pur: 6.1.0 -> 7.0.0
+Date: Wed, 11 May 2022 06:50:41 +0000
+Message-ID: <172422.r968763031@nixpkgs.nixlore.dev>
+In-Reply-To: <172422@nixpkgs.nixlore.dev>
+References: <172422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172453#pullrequestreview-968762011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172422#pullrequestreview-968763031
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #172425
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
