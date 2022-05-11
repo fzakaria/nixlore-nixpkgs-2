@@ -1,46 +1,99 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "Julius de Bruijn" <julius+github@nauk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages.prisma: package tests to validate binary interop
-Date: Wed, 11 May 2022 12:24:46 +0000
-Message-ID: <172563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.prisma: package tests to validate binary interop
+Date: Wed, 11 May 2022 12:24:47 +0000
+Message-ID: <172563.patch.03651228c4bc@nixpkgs.nixlore.dev>
+In-Reply-To: <172563@nixpkgs.nixlore.dev>
+References: <172563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172563/commits/03651228c4bc8aa860f64cda233fab722a06d9ee
 X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adding package tests for Prisma
-
-- Testing `prisma --help`
-- Testing to format a data model with `prisma --format` (WASM interop)
-- Testing to create a database schema with SQLite (binary interop, migration-engine)
-- Testing to read a schema from the database (binary interop, introspection-engine)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172563
-base-commit: 295a580dbd9389e6c2b8a9e7449391893d44965d
+ pkgs/development/node-packages/default.nix    |  6 ++
+ .../node-packages/package-tests/prisma.nix    | 56 +++++++++++++++++++
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/node-packages/package-tests/prisma.nix
+
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index b2da0f16eb53..d9b6626e72b4 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -339,6 +339,12 @@ let
+           --set PRISMA_INTROSPECTION_ENGINE_BINARY ${prisma-engines}/bin/introspection-engine \
+           --set PRISMA_FMT_BINARY ${prisma-engines}/bin/prisma-fmt
+       '';
++
++      passthru.tests = {
++        simple-execution = pkgs.callPackage ./package-tests/prisma.nix {
++          inherit (self) prisma;
++        };
++      };
+     };
+ 
+     pulp = super.pulp.override {
+diff --git a/pkgs/development/node-packages/package-tests/prisma.nix b/pkgs/development/node-packages/package-tests/prisma.nix
+new file mode 100644
+index 000000000000..35a5516a3b5b
+--- /dev/null
++++ b/pkgs/development/node-packages/package-tests/prisma.nix
+@@ -0,0 +1,56 @@
++{ lib, pkgs, runCommand, prisma }:
++
++let
++  inherit (prisma) packageName;
++  prismaMajorVersion = lib.versions.majorMinor prisma.version;
++  enginesMajorVersion = lib.versions.majorMinor pkgs.prisma-engines.version;
++in
++
++runCommand "${packageName}-tests" {
++  nativeBuildInputs = with pkgs; [ prisma sqlite-interactive ];
++  meta.timeout = 60;
++}
++  ''
++    mkdir $out
++    cd $out
++
++    if [ "${prismaMajorVersion}" != "${enginesMajorVersion}" ]; then
++      echo "nodePackages.prisma in version ${prismaMajorVersion} and prisma-engines in ${enginesMajorVersion}. Major versions must match."
++      exit 1
++    fi
++
++    # Ensure CLI runs
++    prisma --help > /dev/null
++
++    # Init a new project
++    prisma init > /dev/null
++
++    # Create a simple data model
++    cat << EOF > prisma/schema.prisma
++    datasource db {
++      provider = "sqlite"
++      url      = "file:test.db"
++    }
++
++    generator js {
++      provider = "prisma-client-js"
++    }
++
++    model A {
++      id Int    @id @default(autoincrement())
++      b  String @default("foo")
++    }
++    EOF
++
++    # Format
++    prisma format > /dev/null
++
++    # Create the database
++    prisma db push --skip-generate > /dev/null
++
++    # The database file should exist and be a SQLite database
++    sqlite3 prisma/test.db "SELECT id, b FROM A" > /dev/null
++
++    # Introspect the database
++    prisma db pull > /dev/null
++  ''
