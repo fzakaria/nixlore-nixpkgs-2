@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.hypothesis: 6.40.0 -> 6.46.3
-Date: Wed, 11 May 2022 23:43:02 +0000
-Message-ID: <172634.c1124387752@nixpkgs.nixlore.dev>
-In-Reply-To: <172634@nixpkgs.nixlore.dev>
-References: <172634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioimaplib: disable python 3.10
+Date: Wed, 11 May 2022 23:49:13 +0000
+Message-ID: <172632.c1124390155@nixpkgs.nixlore.dev>
+In-Reply-To: <172632@nixpkgs.nixlore.dev>
+References: <172632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172634#issuecomment-1124387752
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172632#issuecomment-1124390155
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin any other ideas for passthru packages?
-
----
-
-@ofborg build python39Packages.pytest python310Packages.pytest python39Packages.cryptography python310Packages.cryptography
+Result of `nixpkgs-review pr 172632` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
