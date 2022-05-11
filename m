@@ -1,17 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dovecot: 2.3.18 -> 2.3.19
-Date: Wed, 11 May 2022 12:23:29 +0000
-Message-ID: <172306.c1123687741@nixpkgs.nixlore.dev>
-In-Reply-To: <172306@nixpkgs.nixlore.dev>
-References: <172306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nearcore: 1.25.0 -> 1.26.0
+Date: Wed, 11 May 2022 12:26:30 +0000
+Message-ID: <172550.rc870238382@nixpkgs.nixlore.dev>
+In-Reply-To: <172550.rc870186911@nixpkgs.nixlore.dev>
+References: <172550@nixpkgs.nixlore.dev> <172550.rc870186911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172306#issuecomment-1123687741
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172550#discussion_r870238382
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On aarch64-linux (emulated) I get:
+> diff --git a/pkgs/applications/blockchains/nearcore/default.nix b/pkgs/applications/blockchains/nearcore/default.nix
+> @@ -1,32 +1,46 @@
+> [...]
+>    };
+>  
+> -  cargoSha256 = "sha256-EGv4CibSHL9oTAdWK7d/SOzZWPcEB16hTWlWHjKU4wc=";
+> +  cargoSha256 = "sha256-nadJn8irq7ZsXFXaYIy2ub0ZdDKhfFBaOaH/DOZTUVk=";
+> +
+> +  postPatch = ''
+> +    substituteInPlace neard/src/main.rs \
+> +      --replace 'git_version!(fallback = "unknown")' '"nix:${version}"' \
 
-seems like maybe an emulation issue? It builds on my aarch64 hardware.
+Having `.git` introduces a lot of headaches because it makes the whole thing non-reproducible and leads to breaking checksums when fetching a repo.
