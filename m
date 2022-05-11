@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Small_fix:_removed_redundant_"lib."_namespace_p?= =?utf-8?q?refix_because_"with_lib;"_is_already_=E2=80=A6?=
-Date: Tue, 10 May 2022 17:27:27 +0000
-Message-ID: <168616.closed.1652203647@nixpkgs.nixlore.dev>
-In-Reply-To: <168616@nixpkgs.nixlore.dev>
-References: <168616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-headless: 1.1.53 -> 1.1.57
+Date: Wed, 11 May 2022 20:23:44 +0000
+Message-ID: <168684.c1124253353@nixpkgs.nixlore.dev>
+In-Reply-To: <168684@nixpkgs.nixlore.dev>
+References: <168684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168616
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168684#issuecomment-1124253353
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Factorio is not at 1.1.59 in master, so I'm closing this.
+
+Thanks again @greak. ;-)
