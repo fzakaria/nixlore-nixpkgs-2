@@ -1,39 +1,30 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runc: 1.1.1 -> 1.1.2
-Date: Wed, 11 May 2022 23:04:20 +0000
-Message-ID: <172625.patch.98a2e49dd102@nixpkgs.nixlore.dev>
-In-Reply-To: <172625@nixpkgs.nixlore.dev>
-References: <172625@nixpkgs.nixlore.dev>
+Subject: {i686,aarch32}-linux: `-D_FILE_OFFSET_BITS=64` should be set systemwide [if we want NixOS to run in qemu]
+Date: Wed, 11 May 2022 23:04:34 +0000
+Message-ID: <172626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172625/commits/98a2e49dd102663736d656724205f677a10598d1
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172626
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/opencontainers/runc/releases/tag/v1.1.2
----
- pkgs/applications/virtualization/runc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
-index e295a51637a7..dbe434578963 100644
---- a/pkgs/applications/virtualization/runc/default.nix
-+++ b/pkgs/applications/virtualization/runc/default.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule rec {
-   pname = "runc";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "opencontainers";
-     repo = "runc";
-     rev = "v${version}";
--    sha256 = "sha256-6g2km+Y45INo2MTWMFFQFhfF8DAR5Su+YrJS8k3LYBY=";
-+    sha256 = "sha256-tMneqB81w8lQp5RWWCjALyKbOY3xog+oqb6cYKasG/8=";
-   };
- 
-   vendorSha256 = null;
+There is a known issue with glibc's `readdir()` not working properly on 32-bit platforms when they run in `qemu` on 64-bit host and access filesystem via `9p` or `virtiofs` - a quite common case for `nixpkgs`'s test suite.
+More details here: https://sourceware.org/bugzilla/show_bug.cgi?id=23960 and https://www.google.com/search?q=_FILE_OFFSET_BITS+getdents64+qemu
+
+The workaround is to build 32-bit programs with `-D_FILE_OFFSET_BITS=64` making some fields in `struct dirent` 64-bit (that would also address possible issues with files bigger than 4GB)
+
+It is done in https://github.com/NixOS/nixpkgs/pull/87704 but only for the programs build by `cmake`.
+
+But the software build by non-`cmake` build systems are also affected, there is nothing special to `cmake`.
+
+For example, `pkgs.kbd` which provides `loadfont` executable fails to enumerate files in `/etc/kbd/keymaps` (it is symlink to nix store) when nix store is on `9p`/`virtiofs`.
+That means `systemd-vconsole-setup.service` always fails in `i686-linux` NixOS VMs run on `x86_64-linux`
+
+`-D_FILE_OFFSET_BITS=64` should be set systemwide, in cc-wrapper.sh or somethere alike
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172626
