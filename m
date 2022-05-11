@@ -1,15 +1,38 @@
-From: "sengaya" <sengaya@users.noreply.github.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.ansible-lint: 6.0.2 -> 6.2.1
-Date: Wed, 11 May 2022 20:57:10 +0000
-Message-ID: <172564.c1124287860@nixpkgs.nixlore.dev>
-In-Reply-To: <172564@nixpkgs.nixlore.dev>
-References: <172564@nixpkgs.nixlore.dev>
+Subject: Re: makeBinaryWrapper: Variable expansion at runtime
+Date: Wed, 11 May 2022 20:58:20 +0000
+Message-ID: <172583.c1124288796@nixpkgs.nixlore.dev>
+In-Reply-To: <172583@nixpkgs.nixlore.dev>
+References: <172583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172564#issuecomment-1124287860
-X-GitHub-Login: sengaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172583#issuecomment-1124288796
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to build it, but it fails because pytest is only available in [version 7.1.1](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/pytest/default.nix#L26) while ansible-lint needs [version 7.1.2](https://github.com/ansible/ansible-lint/blob/v6.1.0/requirements.txt#L61).
+For testing the validity of a wordexp-string at build-time, how about simply doing something like this when the C code is being generated:
+```c
+#include <stdio.h>
+#include <wordexp.h>
+
+int main(int argc, char **argv) {
+  if (argc != 2) {
+    printf("Usage: %s INPUT_STRING\n", argv[0]);
+    return -1;
+  }
+  wordexp_t p;
+  return wordexp(argv[1], &p, 0);
+}
+```
+```sh
+# This could be packaged in nixpkgs, so that we don't need to compile every time we generate C-code
+gcc wordexp-is-valid.c -o wordexp-is-valid
+
+if ./wordexp-is-valid "test-string"; then
+  # print out wordexp-code
+else
+  # print out compiler error macro complaining about bad wordexp
+fi
+```
