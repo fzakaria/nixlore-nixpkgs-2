@@ -1,32 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: add installCheckPhase to test binary successfully runs after build
-Date: Wed, 11 May 2022 15:39:59 +0000
-Message-ID: <172428.rc870475442@nixpkgs.nixlore.dev>
-In-Reply-To: <172428.rc869851210@nixpkgs.nixlore.dev>
-References: <172428@nixpkgs.nixlore.dev> <172428.rc869851210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinystatus: init at unstable-2021-07-09
+Date: Wed, 11 May 2022 15:48:08 +0000
+Message-ID: <172373.rc870483847@nixpkgs.nixlore.dev>
+In-Reply-To: <172373.rc870023002@nixpkgs.nixlore.dev>
+References: <172373@nixpkgs.nixlore.dev> <172373.rc870023002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172428#discussion_r870475442
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172373#discussion_r870483847
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-> @@ -32,9 +32,14 @@ buildGoModule rec {
+> diff --git a/pkgs/tools/networking/tinystatus/default.nix b/pkgs/tools/networking/tinystatus/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
->  
->    postCheck = ''
-> -    go test ./... -ldflags="-X 'github.com/superfly/flyctl/internal/buildinfo.buildDate=1970-01-01T00:00:00+0000'"
-> +    go test ./... -ldflags="-X 'github.com/superfly/flyctl/internal/buildinfo.buildDate=1970-01-01T00:00:00Z'"
->    '';
->  
-> +  passthru.tests.version = testers.testVersion {
-> +    package = flyctl;
+> +    sha256 = "sha256-FvQwibm6F10l9/U3RnNTGu+C2JjHOwbv62VxXAfI7/s=";
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 tinystatus $out/bin/tinystatus
+> +    wrapProgram $out/bin/tinystatus \
+> +      --set PATH "${lib.makeBinPath [stdenvNoCC curl netcat unixtools.ping coreutils mktemp findutils gnugrep]}"
 
-i asked in chat and got the explanation:
-
-> `package.version` where package is dependency-injected will be updated when the version is changed in an overlay
-> whereas using `version` from rec attrset will never change
-
-so my suggested way supports more edge-cases and causes less issues. i suggest to use that
+@06kellyjac Sure, but `--prefix` would allow impurities to enter. Therefore it would work on some people's systems, and some not, depending on whether `findutils` is installed or not.
