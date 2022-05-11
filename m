@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtree: 2.0.0 -> 3.1.0
-Date: Wed, 11 May 2022 23:36:52 +0000
-Message-ID: <172446.rc870831808@nixpkgs.nixlore.dev>
-In-Reply-To: <172446.patch.3a71b23011f0@nixpkgs.nixlore.dev>
-References: <172446@nixpkgs.nixlore.dev> <172446.patch.3a71b23011f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ssocr: unstable-2018-08-11 -> 2.22.1
+Date: Wed, 11 May 2022 23:37:33 +0000
+Message-ID: <172444.rc870832017@nixpkgs.nixlore.dev>
+In-Reply-To: <172444.patch.cf4c7f3861fc@nixpkgs.nixlore.dev>
+References: <172444@nixpkgs.nixlore.dev> <172444.patch.cf4c7f3861fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172446#discussion_r870831808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172444#discussion_r870832017
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/libtree/default.nix b/pkgs/development/tools/misc/libtree/default.nix
-> @@ -13,39 +13,25 @@
+> diff --git a/pkgs/applications/misc/ssocr/default.nix b/pkgs/applications/misc/ssocr/default.nix
+> @@ -1,17 +1,18 @@
 > [...]
-> -    sha256 = "sha256-j54fUwMkX4x4MwL8gMraguK9GqQRBjCC+W6ojFnQdHQ=";
-> +    sha256 = "sha256-C5QlQsBL9Als80Tv13ex2XS5Yj50Ht8eDfGYAtnh/HI=";
+> -    rev = "5e47e26b125a1a13bc79de93a5e87dd0b51354ca";
+> -    sha256 = "0yzprwflky9a7zxa3zic7gvdwqg0zy49zvrqkdxng2k1ng78k3s7";
+> +    rev = "629ecd05f65f9a48d8330100380c30b5fd9147e4";
+> +    sha256 = "sha256-j1l1o1wtVQo+G9HfXZ1sJQ8amsUQhuYxFguWFQoRe/s=";
 >    };
 >  
-> -  patches = [
-> -    # add missing include
-> -    # https://github.com/haampie/libtree/pull/42
-> -    (fetchpatch {
+> -  nativeBuildInputs = [ imlib2 libX11 ];
+> +  nativeBuildInputs = [ imlib2 pkg-config ];
 
-Please remove the unused fetchpatch from inputs.
+```suggestion
+  nativeBuildInputs = [ pkg-config ];
+```
