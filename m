@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.scikit-hep-testdata: 0.4.12 -> 0.4.13
-Date: Wed, 11 May 2022 11:41:05 +0000
-Message-ID: <172554.patch.22b3c328f9d8@nixpkgs.nixlore.dev>
-In-Reply-To: <172554@nixpkgs.nixlore.dev>
-References: <172554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nearcore: 1.25.0 -> 1.26.0
+Date: Wed, 11 May 2022 11:45:57 +0000
+Message-ID: <172550.rc870201606@nixpkgs.nixlore.dev>
+In-Reply-To: <172550.patch.3eac5383b103@nixpkgs.nixlore.dev>
+References: <172550@nixpkgs.nixlore.dev> <172550.patch.3eac5383b103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172554/commits/22b3c328f9d8b8080cfb7facdd2b290cdcd11191
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172550#discussion_r870201606
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/scikit-hep-testdata/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/blockchains/nearcore/default.nix b/pkgs/applications/blockchains/nearcore/default.nix
+> @@ -1,32 +1,46 @@
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace neard/src/main.rs \
+> +      --replace 'git_version!(fallback = "unknown")' '"nix:${version}"' \
+> +      --replace 'use git_version' '//use git_version'
+> +  '';
+> +
+> +  CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1";
+> +  CARGO_PROFILE_RELEASE_LTO = "thin";
 
-diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-index 803daeb2ab3a..1de108716616 100644
---- a/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-+++ b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-hep-testdata";
--  version = "0.4.12";
-+  version = "0.4.13";
-   format = "pyproject";
- 
-   # fetch from github as we want the data files
-@@ -18,8 +18,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-ZnsOmsajW4dDv53I/Cuu97mPJywGiwFhNGpT1WRfxSw=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-+8fqevg5stLCMxArEvSsSxvsRnPNjIOgH0rKdMRcKvY=";
-   };
- 
-   nativeBuildInputs = [
+One more thing - nearcore Makefile is using [fat LTO](https://github.com/near/nearcore/blob/c164b7df5f94f54c8f36305348dcd9f9b9994ddc/Makefile#L2=) officially. Might want to match that as well?
