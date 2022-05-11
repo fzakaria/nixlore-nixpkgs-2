@@ -1,23 +1,19 @@
-From: "theklaaa" <theklaaa@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk: fix missing immodules.cache
-Date: Wed, 11 May 2022 22:56:57 +0000
-Message-ID: <172616.rc870815652@nixpkgs.nixlore.dev>
-In-Reply-To: <172616.rc870808398@nixpkgs.nixlore.dev>
-References: <172616@nixpkgs.nixlore.dev> <172616.rc870808398@nixpkgs.nixlore.dev>
+Subject: Re: makeBinaryWrapper: Variable expansion at runtime
+Date: Wed, 11 May 2022 22:57:05 +0000
+Message-ID: <172583.c1124365674@nixpkgs.nixlore.dev>
+In-Reply-To: <172583@nixpkgs.nixlore.dev>
+References: <172583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172616#discussion_r870815652
-X-GitHub-Login: theklaaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172583#issuecomment-1124365674
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-> @@ -201,6 +201,8 @@ stdenv.mkDerivation rec {
->      for f in $dev/bin/gtk-encode-symbolic-svg; do
->        wrapProgram $f --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
->      done
-> +
-> +    GTK_PATH="''${out:?}/lib/gtk-3.0/3.0.0/immodules/" ''${dev:?}/bin/gtk-query-immodules-3.0 > "''${out:?}/lib/gtk-3.0/3.0.0/immodules.cache"
+> Another option: disallow command substitution altogether - and set the flag WRDE_NOCMD. Then wordexp shouldn't be able to cause any side-effects - and we could use it safely as a build-time check.
 
-like so? [41e9b1d](https://github.com/NixOS/nixpkgs/pull/172616/commits/41e9b1d60418c1c021eb306200d37efe22e07859)
+This actually don't see that a bad idea actually. I mean, I still want to see an actual example of this being useful, and even if we found one that it is, this will probably negate most performance advantages that we have with binary wrappers since we will run a subprocess in those cases.
+
+I would be totally fine disabling variable expansion by default and only enabling it by a unsafe flag or something.
