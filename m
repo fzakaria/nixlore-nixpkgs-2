@@ -1,15 +1,20 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anbox: drop kernel modules package
-Date: Wed, 11 May 2022 00:55:30 +0000
-Message-ID: <172374.merged.1652230530@nixpkgs.nixlore.dev>
-In-Reply-To: <172374@nixpkgs.nixlore.dev>
-References: <172374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gidgethub: set format to flit
+Date: Wed, 11 May 2022 00:56:58 +0000
+Message-ID: <172405.c1123062611@nixpkgs.nixlore.dev>
+In-Reply-To: <172405@nixpkgs.nixlore.dev>
+References: <172405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172374
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172405#issuecomment-1123062611
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3469fde695dd3b6bcdb18fe84a6a703ae8ab708.
+Result of `nixpkgs-review pr 172405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.gidgethub
+- python39Packages.gidgethub
