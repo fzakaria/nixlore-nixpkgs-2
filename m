@@ -1,41 +1,82 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pantheon 7 updates 2022-05-10
-Date: Wed, 11 May 2022 01:06:40 +0000
-Message-ID: <172429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pantheon.elementary-calculator: 1.7.2 -> 2.0.0
+Date: Wed, 11 May 2022 01:06:41 +0000
+Message-ID: <172429.patch.02632f304e10@nixpkgs.nixlore.dev>
+In-Reply-To: <172429@nixpkgs.nixlore.dev>
+References: <172429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172429/commits/02632f304e102cacdb0f99ad3dd486b5fb9242e7
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#170361
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/172429
-base-commit: d4a6c69e624d5b67649489a1008d90c991e97397
+ .../apps/elementary-calculator/default.nix    | 28 +++++++------------
+ 1 file changed, 10 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
+index 703913998a45..17b241e7a9cb 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
+@@ -2,49 +2,41 @@
+ , stdenv
+ , fetchFromGitHub
+ , nix-update-script
+-, pkg-config
+ , meson
+ , ninja
+-, vala
+-, desktop-file-utils
+-, libxml2
+-, gtk3
++, pkg-config
+ , python3
+-, granite
++, vala
++, wrapGAppsHook4
++, granite7
++, gtk4
+ , libgee
+-, libhandy
+-, appstream
+-, wrapGAppsHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-calculator";
+-  version = "1.7.2";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "calculator";
+     rev = version;
+-    sha256 = "sha256-U0wXrw9ZJwkqZAtTTHmTzqYhwF9V2JZEZZdDak3kPIc=";
++    sha256 = "sha256-NE7x5vSfwakwJJe2VGRFiYc7GCB1M6xU5945EC6Em34=";
+   };
+ 
+   nativeBuildInputs = [
+-    appstream
+-    desktop-file-utils
+-    libxml2
+     meson
+     ninja
+     pkg-config
+     python3
+     vala
+-    wrapGAppsHook
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+-    granite
+-    gtk3
++    granite7
++    gtk4
+     libgee
+-    libhandy
+   ];
+ 
+   postPatch = ''
