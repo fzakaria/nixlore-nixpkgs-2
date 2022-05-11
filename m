@@ -1,36 +1,23 @@
-From: "James Guthrie" <james@prodigi.ch>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update pglast 3.9 -> 3.10
-Date: Wed, 11 May 2022 22:38:38 +0000
-Message-ID: <172619.patch.098c9cef6108@nixpkgs.nixlore.dev>
-In-Reply-To: <172619@nixpkgs.nixlore.dev>
-References: <172619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk: fix missing immodules.cache
+Date: Wed, 11 May 2022 22:40:15 +0000
+Message-ID: <172616.rc870808398@nixpkgs.nixlore.dev>
+In-Reply-To: <172616.patch.8e8577806de0@nixpkgs.nixlore.dev>
+References: <172616@nixpkgs.nixlore.dev> <172616.patch.8e8577806de0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172619/commits/098c9cef6108554d8de3f57bf64da527bf1602bb
-X-GitHub-Login: JamesGuthrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172616#discussion_r870808398
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pglast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+> @@ -201,6 +201,8 @@ stdenv.mkDerivation rec {
+>      for f in $dev/bin/gtk-encode-symbolic-svg; do
+>        wrapProgram $f --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
+>      done
+> +
+> +    GTK_PATH="''${out:?}/lib/gtk-3.0/3.0.0/immodules/" ''${dev:?}/bin/gtk-query-immodules-3.0 > "''${out:?}/lib/gtk-3.0/3.0.0/immodules.cache"
 
-diff --git a/pkgs/development/python-modules/pglast/default.nix b/pkgs/development/python-modules/pglast/default.nix
-index a3836570f04b..1684f2f391e9 100644
---- a/pkgs/development/python-modules/pglast/default.nix
-+++ b/pkgs/development/python-modules/pglast/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "pglast";
--  version = "3.9";
-+  version = "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-fwXOfQW+ybhROdgayOAsgaFjf8HHh5jr5xczkBnA40w=";
-+    sha256 = "sha256-rkoCtcBe5LBTTpmd+cj6s80UWXyTpMk74FipyK0t5go=";
-   };
- 
-   disabled = !isPy3k;
+Looking at `git checkout ca3f089a836 && nix-build -A gtk3 --system x86_64-darwin`, we probably want to do that on Darwin as well.
