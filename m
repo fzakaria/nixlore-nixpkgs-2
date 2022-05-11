@@ -1,31 +1,21 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] podman: mark as broken on x86_64-darwin
-Date: Wed, 11 May 2022 10:44:53 +0000
-Message-ID: <172542.patch.73d152e62308@nixpkgs.nixlore.dev>
-In-Reply-To: <172542@nixpkgs.nixlore.dev>
-References: <172542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix sile wrapper issues on darwin.
+Date: Wed, 11 May 2022 10:45:14 +0000
+Message-ID: <172407.c1123563771@nixpkgs.nixlore.dev>
+In-Reply-To: <172407@nixpkgs.nixlore.dev>
+References: <172407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172542/commits/73d152e6230812c80b8b859ff69c2e6ca88162ce
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172407#issuecomment-1123563771
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/podman/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Hello!
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index 8f9c1c1b7744..0c9ecf7e4d8f 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -97,5 +97,8 @@ buildGoModule rec {
-     changelog = "https://github.com/containers/podman/blob/v${version}/RELEASE_NOTES.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ marsam ] ++ teams.podman.members;
-+    # requires >= 10.13 SDK https://github.com/NixOS/nixpkgs/issues/101229
-+    # Undefined symbols for architecture x86_64: "_utimensat"
-+    broken = stdenv.isDarwin && stdenv.isx86_64;
-   };
- }
+1. Diff looks pretty good, though I doubt there aren't any other small fixes for individual packages this affects, that need to be taken care of.
+2. Could you please not cc me in the commit message? If that commit would have been merged, every user pushing that commit to their fork will send me an email notification.
+3. cc @alerque for the `libtexpdf` issue.
+4. This should target branch `staging`, as it triggers too many rebuilds.
+5. It'd be nice to see a few examples of packages that build fine with this patch, just to see that it doesn't ruin every package that uses `lua`. Try packages from the `luaPackages` attribute set, such as `luacheck` (it has a CLI interface) and check whether it's wrapper works as expected. It'd be also nice to test packages that plainly use `lua` as a dependency but don't use `luaEnv = lua.withPackages` like `sile` - check whether this patch affects them (it will most likely not, if the `lua` setup-hook works just like before.
