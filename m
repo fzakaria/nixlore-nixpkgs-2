@@ -1,31 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 114: minio-2022-03-22T02-05-10Z: 1 advisory [8.8]
-Date: Wed, 11 May 2022 09:29:32 +0000
-Message-ID: <172505@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 114: moodle-3.11.4: 1 advisory [4.3]
+Date: Wed, 11 May 2022 09:29:34 +0000
+Message-ID: <172506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172506
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=minio&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=minio+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=moodle&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=moodle+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-24842](https://nvd.nist.gov/vuln/detail/CVE-2022-24842) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-0984](https://nvd.nist.gov/vuln/detail/CVE-2022-0984) CVSSv3=4.3 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-24842
+### CVE-2022-0984
 
-MinIO is a High Performance Object Storage released under GNU Affero General Public License v3.0. A security issue was found where an non-admin user is able to create service accounts for root or other admin users and then is able to assume their access policies via the generated credentials. This in turn allows the user to escalate privilege to that of the root user. This vulnerability has been resolved in pull request #14729 and is included in `RELEASE.2022-04-12T06-55-35Z`. Users unable to upgrade may workaround this issue by explicitly adding a `admin:CreateServiceAccount` deny policy, however, this, in turn, denies the user the ability to create their own service accounts as well.
+Users with the capability to configure badge criteria (teachers and managers by default) were able to configure course badges with profile field criteria, which should only be available for site badges.
 
 -----
-Scanned versions: nixos-unstable: f419dc5763c.
+Scanned versions: nixos-21.11: 3c5ae9be1f1.
 
-Cc @bachp
-Cc @edolstra
-Cc @kalbasit
+Cc @freezeboy
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/172505
+GitHub: https://github.com/NixOS/nixpkgs/issues/172506
