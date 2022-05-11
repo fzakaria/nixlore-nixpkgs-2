@@ -1,29 +1,17 @@
-From: "RasmusRendal" <RasmusRendal@users.noreply.github.com>
+From: "Cjen1" <Cjen1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xxHash: Build with cmake and allow all platforms
-Date: Wed, 11 May 2022 10:45:51 +0000
-Message-ID: <163279.rc870151487@nixpkgs.nixlore.dev>
-In-Reply-To: <163279.rc870149586@nixpkgs.nixlore.dev>
-References: <163279@nixpkgs.nixlore.dev> <163279.rc870149586@nixpkgs.nixlore.dev>
+Subject: Re: JRE writes "Duplicate cpuset controllers detected." to stdout in a FHSUserEnv
+Date: Wed, 11 May 2022 21:00:19 +0000
+Message-ID: <163164.c1124290311@nixpkgs.nixlore.dev>
+In-Reply-To: <163164@nixpkgs.nixlore.dev>
+References: <163164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163279#discussion_r870151487
-X-GitHub-Login: RasmusRendal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163164#issuecomment-1124290311
+X-GitHub-Login: Cjen1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xxHash/default.nix b/pkgs/development/libraries/xxHash/default.nix
-> @@ -11,21 +17,25 @@ stdenv.mkDerivation rec {
-> [...]
-> -  # pkgs/build-support/setup-hooks/compress-man-pages.sh hook fails
-> -  # to compress symlinked manpages. Avoid compressing manpages until
-> -  # it's fixed.
-> -  dontGzipMan = true;
-> +  cmakeDir = "../cmake_unofficial";
-> +
-> +  cmakeFlags = [
-> +    "-DBUILD_SHARED_LIBS=${if buildSharedLibs then "ON" else "OFF"}"
+@raboof The underlying problem I believe is the duplicate cpuset error, which I couldn't work out how to debug...
 
-Don't we want to keep the option though? A lot of nix packages does seem to have this pattern (although `buildSharedLibs` should probably be renamed to `enableStatic`).
-
-EDIT: Did the rename now, while squashing your other comment.
+Its annoying that java logs the error to stdout (borking anything that communicates over stdout), but that is fixable in most cases by adding the relevant flags (in others it becomes... inconvenient, see gradle and various language servers).
