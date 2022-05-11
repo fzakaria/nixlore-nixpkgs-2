@@ -1,15 +1,21 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to open VSCode
-Date: Wed, 11 May 2022 08:23:15 +0000
-Message-ID: <172450.closed.1652257395@nixpkgs.nixlore.dev>
-In-Reply-To: <172450@nixpkgs.nixlore.dev>
-References: <172450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plugwise: 0.18.0 -> 0.18.1
+Date: Wed, 11 May 2022 08:23:22 +0000
+Message-ID: <172463.c1123340146@nixpkgs.nixlore.dev>
+In-Reply-To: <172463@nixpkgs.nixlore.dev>
+References: <172463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172450
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172463#issuecomment-1123340146
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 172463` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.plugwise
+- python310Packages.plugwise
+- python39Packages.plugwise
