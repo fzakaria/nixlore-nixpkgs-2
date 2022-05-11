@@ -1,15 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Hydra updates 3
-Date: Wed, 11 May 2022 12:53:16 +0000
-Message-ID: <172378.c1123722633@nixpkgs.nixlore.dev>
-In-Reply-To: <172378@nixpkgs.nixlore.dev>
-References: <172378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nearcore: 1.25.0 -> 1.26.0
+Date: Wed, 11 May 2022 13:02:47 +0000
+Message-ID: <172550.rc870274691@nixpkgs.nixlore.dev>
+In-Reply-To: <172550.rc870201606@nixpkgs.nixlore.dev>
+References: <172550@nixpkgs.nixlore.dev> <172550.rc870201606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172378#issuecomment-1123722633
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172550#discussion_r870274691
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The indentation on the upstream flake is deeper, so it's not feasible to have it 100% the same; and I just noticed that the formatting is quite different anyway, so disregard and let's keep the nixpkgs-fmt change in, and maybe also apply that upstream.
+> diff --git a/pkgs/applications/blockchains/nearcore/default.nix b/pkgs/applications/blockchains/nearcore/default.nix
+> @@ -1,32 +1,46 @@
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace neard/src/main.rs \
+> +      --replace 'git_version!(fallback = "unknown")' '"nix:${version}"' \
+> +      --replace 'use git_version' '//use git_version'
+> +  '';
+> +
+> +  CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1";
+> +  CARGO_PROFILE_RELEASE_LTO = "thin";
+
+~3644M on my machine.
