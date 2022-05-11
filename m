@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.ducc0: init at 0.23.0
-Date: Wed, 11 May 2022 19:37:26 +0000
-Message-ID: <172545.rc870681718@nixpkgs.nixlore.dev>
+Date: Wed, 11 May 2022 19:37:30 +0000
+Message-ID: <172545.rc870681765@nixpkgs.nixlore.dev>
 In-Reply-To: <172545.patch.47055affcb95@nixpkgs.nixlore.dev>
 References: <172545@nixpkgs.nixlore.dev> <172545.patch.47055affcb95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172545#discussion_r870681718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172545#discussion_r870681765
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +  version = "0.23.0";
 > +  myversion = "0_23_0";
 > +
+> +  src = fetchgit {
 
-Please add `  disabled = pythonOlder "3.7";`
-
-See https://gitlab.mpcdf.mpg.de/mtr/ducc/-/blob/ducc0/setup.py#L138
+There is [`fetchFromGitLab`](https://nixos.org/manual/nixpkgs/stable/#fetchfromgitlab) could be used here to get the source.
