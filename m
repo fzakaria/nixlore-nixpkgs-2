@@ -1,19 +1,41 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Hydra updates 3
-Date: Wed, 11 May 2022 09:23:51 +0000
-Message-ID: <172378.c1123420394@nixpkgs.nixlore.dev>
-In-Reply-To: <172378@nixpkgs.nixlore.dev>
-References: <172378@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 114: go-1.16.15: 2 advisories [7.5]
+Date: Wed, 11 May 2022 09:23:52 +0000
+Message-ID: <172490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172378#issuecomment-1123420394
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172490
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not so sure about the autoformatting, it makes it harder to compare with the upstream expression (which I'd consider "canonical").
+[search](https://search.nix.gsc.io/?q=go&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go+in%3Apath&type=Code)
 
-If we're getting rid of multi-versioning (I'm in favour!), we should also remove the multi-versioning from the nixos test for hydra.
+* [ ] [CVE-2022-24675](https://nvd.nist.gov/vuln/detail/CVE-2022-24675) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2022-28327](https://nvd.nist.gov/vuln/detail/CVE-2022-28327) CVSSv3=7.5 (nixos-unstable)
 
-Other than that, LGTM :+1:
+## CVE details
+
+### CVE-2022-24675
+
+encoding/pem in Go before 1.17.9 and 1.18.x before 1.18.1 has a Decode stack overflow via a large amount of PEM data.
+
+### CVE-2022-28327
+
+The generic P-256 feature in crypto/elliptic in Go before 1.17.9 and 1.18.x before 1.18.1 allows a panic via long scalar input.
+
+-----
+Scanned versions: nixos-unstable: f419dc5763c.
+
+Cc @Frostman
+Cc @c00w
+Cc @cstrahan
+Cc @kalbasit
+Cc @mic92
+Cc @orivej
+Cc @rvolosatovs
+Cc @zowoq
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172490
