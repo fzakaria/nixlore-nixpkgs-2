@@ -1,26 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "elatov" <elatov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodePackages: cleanup overrides and add meta.mainProgram to many packages
-Date: Wed, 11 May 2022 00:35:10 +0000
-Message-ID: <171863.rc869776785@nixpkgs.nixlore.dev>
-In-Reply-To: <171863.rc869738464@nixpkgs.nixlore.dev>
-References: <171863@nixpkgs.nixlore.dev> <171863.rc869738464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwbuilder: add wayland support
+Date: Wed, 11 May 2022 03:54:19 +0000
+Message-ID: <171991.c1123154836@nixpkgs.nixlore.dev>
+In-Reply-To: <171991@nixpkgs.nixlore.dev>
+References: <171991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171863#discussion_r869776785
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171991#issuecomment-1123154836
+X-GitHub-Login: elatov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-> @@ -8,49 +8,35 @@ let
->      inherit pkgs nodejs;
->      inherit (stdenv.hostPlatform) system;
->    };
-> -  self = super // {
-> +  addMainPrograms = lib.mapAttrs (pkgName: mainProgram:
-> +    super.${pkgName}.override (oldAttrs: {
-> +      meta = oldAttrs.meta // { inherit mainProgram; };
-> +    })
+@Artturin and @SuperSandro2000 did I miss anything in my last push?
 
-Done.
+Thanks,
