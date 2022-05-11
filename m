@@ -1,46 +1,22 @@
-From: "linsui" <linsui555@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amberol: 0.6.0 -> 0.6.1
-Date: Wed, 11 May 2022 11:48:09 +0000
-Message-ID: <172555.patch.181a365076a4@nixpkgs.nixlore.dev>
-In-Reply-To: <172555@nixpkgs.nixlore.dev>
-References: <172555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_17: 1.17.9 -> 1.17.10
+Date: Wed, 11 May 2022 11:49:07 +0000
+Message-ID: <172553.rc870204168@nixpkgs.nixlore.dev>
+In-Reply-To: <172553.patch.a0750ec9a4e6@nixpkgs.nixlore.dev>
+References: <172553@nixpkgs.nixlore.dev> <172553.patch.a0750ec9a4e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172555/commits/181a365076a43bb5b350b3666e0977b1e607d64e
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172553#discussion_r870204168
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/amberol/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
+> @@ -167,7 +167,6 @@ stdenv.mkDerivation rec {
+>      ./remove-test-pie-1.15.patch
+>      ./creds-test.patch
+>      ./go-1.9-skip-flaky-19608.patch
+> -    ./go-1.9-skip-flaky-20072.patch
 
-diff --git a/pkgs/applications/audio/amberol/default.nix b/pkgs/applications/audio/amberol/default.nix
-index e337af93ec1e..c0b90592cd24 100644
---- a/pkgs/applications/audio/amberol/default.nix
-+++ b/pkgs/applications/audio/amberol/default.nix
-@@ -19,20 +19,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "amberol";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = pname;
-     rev = version;
--    hash = "sha256-7cwoP2Dvlrq44orckhCjFGrSVDuG8WdW8wbpAjD5zhI=";
-+    hash = "sha256-mbRBLhnALPFoHwvx05o0lH5Ld4BN+hPY2OyajgTFsek=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-CGPDaVS8F7H/tH0lRjFloWmZmW8NHheyZRCCqEavWeo=";
-+    hash = "sha256-/5AHwbolEWsj3ChLFJxQaccfookEGvSSkehw0THYnSE=";
-   };
- 
-   postPatch = ''
+Committed by accident?
