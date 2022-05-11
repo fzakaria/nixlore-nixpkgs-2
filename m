@@ -1,55 +1,21 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode: UI never comes up Warning: 'ozone-platform' is not in the list of known options, but still passed to Electron/Chromium.
-Date: Wed, 11 May 2022 19:33:55 +0000
-Message-ID: <172597@nixpkgs.nixlore.dev>
+Subject: Re: makeBinaryWrapper: Variable expansion at runtime
+Date: Wed, 11 May 2022 19:37:24 +0000
+Message-ID: <172583.c1124215132@nixpkgs.nixlore.dev>
+In-Reply-To: <172583@nixpkgs.nixlore.dev>
+References: <172583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172597
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172583#issuecomment-1124215132
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am trying to run `code` in a directory and the UI never comes up.  I see the following on the console
-```
-Warning: 'ozone-platform' is not in the list of known options, but still passed to Electron/Chromium.
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run `vscode-fhs` with `code`
-2. Observe the above warning
-3. Observe that the UI never comes up
+> Executing the wrapper will have the side effect of executing the program it wraps though. How would we know if the wrapper crashes or the program itself does? A solution to this might be to replace EXECUTABLE with a dummy shell script and rebuild/run in the post build phase.
 
-### Expected behavior
-VSCode runs
+Yeah, I think substituting the wrapper with a dummy should be doable during testing.
 
-### Screenshots
-![image](https://user-images.githubusercontent.com/4325700/167930674-d972a12d-e4be-4d63-9d82-c07303b2e8ea.png)
+However, we can also ignore this issue for now. I mean, most people should run the binary at least once.
 
-### Additional context
-This is on Wayland
-
-### Notify maintainers
-
-@eadwu
-@Synthetica9
-@maxeaubrey
-@bobby285271
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.37, NixOS, 22.05 (Quokka), 22.05.20220510.f419dc5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.9.0pre20220505_f4102de`
- - channels(root): `"nixos"`
- - channels(jkolb): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/172597
+The main issue would be during mass migrations though.
