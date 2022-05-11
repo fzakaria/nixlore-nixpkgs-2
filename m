@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: fix darwin build issues
-Date: Wed, 11 May 2022 19:35:38 +0000
-Message-ID: <172548.c1124213813@nixpkgs.nixlore.dev>
-In-Reply-To: <172548@nixpkgs.nixlore.dev>
-References: <172548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ducc0: init at 0.23.0
+Date: Wed, 11 May 2022 19:37:26 +0000
+Message-ID: <172545.rc870681718@nixpkgs.nixlore.dev>
+In-Reply-To: <172545.patch.47055affcb95@nixpkgs.nixlore.dev>
+References: <172545@nixpkgs.nixlore.dev> <172545.patch.47055affcb95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172548#issuecomment-1124213813
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172545#discussion_r870681718
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there's a real good way to test this better. Sometimes there's just differences in hardware and environment in hydra.
+> diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib, buildPythonPackage, fetchgit, pytest, pybind11, numpy }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "ducc0";
+> +  version = "0.23.0";
+> +  myversion = "0_23_0";
+> +
+
+Please add `  disabled = pythonOlder "3.7";`
+
+See https://gitlab.mpcdf.mpg.de/mtr/ducc/-/blob/ducc0/setup.py#L138
