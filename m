@@ -1,27 +1,23 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnvidia-container: 1.5.0 -> 1.9.0
-Date: Wed, 11 May 2022 17:55:09 +0000
-Message-ID: <172336.rc870598038@nixpkgs.nixlore.dev>
-In-Reply-To: <172336.rc870550473@nixpkgs.nixlore.dev>
-References: <172336@nixpkgs.nixlore.dev> <172336.rc870550473@nixpkgs.nixlore.dev>
+Subject: Re: emacs28Packages.pdf-tools fails to build
+Date: Wed, 11 May 2022 18:15:27 +0000
+Message-ID: <172178.c1124134808@nixpkgs.nixlore.dev>
+In-Reply-To: <172178@nixpkgs.nixlore.dev>
+References: <172178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172336#discussion_r870598038
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172178#issuecomment-1124134808
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/libnvidia-container/default.nix b/pkgs/applications/virtualization/libnvidia-container/default.nix
-> @@ -56,27 +53,54 @@ stdenv.mkDerivation rec {
-> [...]
->      popd
-> +
-> +    sed -i Makefile \
-> +      -e 's#DESTDIR=\$(DEPS_DIR)#DESTDIR=""#g' \
-> +      -e 's#\$(DEPS_DIR)\$#\$#g' \
-> +      -e 's#all: shared static tools#all: shared tools#g' \
-> +      -e '/$(INSTALL) -m 644 $(LIB_STATIC) $(DESTDIR)$(libdir)/d' \
-> +      -e '/$(INSTALL) -m 755 $(libdir)\/$(LIBGO_SHARED) $(DESTDIR)$(libdir)/d'
+Here's a work around:
 
-Done.
+```nix
+  emacsWithOverrides = (emacsPackagesFor emacs).overrideScope' (self: super: {
+    pdf-tools = super.pdf-tools.overrideAttrs (orig: {
+      CXXFLAGS = "-std=c++17";
+    });
+  });
+```
