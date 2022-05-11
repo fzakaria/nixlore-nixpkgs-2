@@ -1,15 +1,16 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uhk-agent: init at 1.15.16
-Date: Tue, 10 May 2022 12:15:29 +0000
-Message-ID: <150603.closed.1652184929@nixpkgs.nixlore.dev>
-In-Reply-To: <150603@nixpkgs.nixlore.dev>
-References: <150603@nixpkgs.nixlore.dev>
+Subject: Re: telescope-nvim broken in nixos-21.05
+Date: Wed, 11 May 2022 09:26:50 +0000
+Message-ID: <150899.c1123424562@nixpkgs.nixlore.dev>
+In-Reply-To: <150899@nixpkgs.nixlore.dev>
+References: <150899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150603
-X-GitHub-Login: poelzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150899#issuecomment-1123424562
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing since either it has been fixed by now or no one will.
+Note that I am working towards a soluton that should spot this https://github.com/NixOS/nixpkgs/pull/171064
