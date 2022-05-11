@@ -1,22 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_17: 1.17.9 -> 1.17.10
-Date: Wed, 11 May 2022 11:57:50 +0000
-Message-ID: <172553.rc870211978@nixpkgs.nixlore.dev>
-In-Reply-To: <172553.rc870204168@nixpkgs.nixlore.dev>
-References: <172553@nixpkgs.nixlore.dev> <172553.rc870204168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvidia-container: 1.5.0 -> 1.9.0
+Date: Wed, 11 May 2022 11:58:37 +0000
+Message-ID: <172336.reopened.1652270317@nixpkgs.nixlore.dev>
+In-Reply-To: <172336@nixpkgs.nixlore.dev>
+References: <172336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172553#discussion_r870211978
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172336
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
-> @@ -167,7 +167,6 @@ stdenv.mkDerivation rec {
->      ./remove-test-pie-1.15.patch
->      ./creds-test.patch
->      ./go-1.9-skip-flaky-19608.patch
-> -    ./go-1.9-skip-flaky-20072.patch
-
-No. It fails to build.
+Reopened.
