@@ -1,36 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: use non-binary wrapper for wrapGAppsHook where appropriate
-Date: Wed, 11 May 2022 09:08:27 +0000
-Message-ID: <172320.c1123402707@nixpkgs.nixlore.dev>
-In-Reply-To: <172320@nixpkgs.nixlore.dev>
-References: <172320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyopenssl: mark broken on aarch64-darwin
+Date: Wed, 11 May 2022 09:14:04 +0000
+Message-ID: <172397.c1123409120@nixpkgs.nixlore.dev>
+In-Reply-To: <172397@nixpkgs.nixlore.dev>
+References: <172397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172320#issuecomment-1123402707
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172397#issuecomment-1123409120
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @thiagokokada - wordexp looks interesting. As for patterns like `${VAR:-VALUE}` and `${VAR:+VALUE}`, it would be nice if we had some replacement for these in the binary wrappers.
-> 
-> I think
-> 
-> ```shell
-> --set X '${Y:-$Z}'
-> ```
-> 
-> would be equivalent to this (assuming wordexp is able to expand '$Y' and '$Z' at runtime)
-> 
-> ```shell
-> --set X '$Y'
-> --set-default X '$Z'
-> ```
-> 
-> Need to think a bit more about `${VAR:+VALUE}` though. It might make sense to introduce some new "primitive" to make something equivalent to this possible in binary wrappers. I'm also curious about the performance impact of using wordexp.
+> You don't have to use callbacks in pyopenssl.
 
-Huh... Actually re-reading wordexp documentation it really looks like what we want (it expand env vars too, I thought it only expanded things like `~`). So yeah, looks exactly what we want. Needs more testing though.
+There is no reasonable way we can figure out which packages uses callbacks and which not and this could change with every update. Keeping maintainers busy with marking downstream packages broken which happen to use callbacks is also not a great solution or maintainable. Since I am the maintainer I'd rather mark pyopenssl broken on aarch64-darwin because it is not fully working or has proper upstream support. If we find a good solution I am more than happy to add a workaround but I don't have the darwin knowledge or time to find one especially if most likely code changes are required.
 
-I also wouldn't worry too much about the performance. I think this would be better to be behind a flag anyway, since I think having it enabled by default (at least for now) can cause some issues.
+> were working perfectly fine.
 
-@bergkvist Can you open an issue for this? I think it would be useful to concentrate the discussion there, instead of a closed PR.
+I am not fully sure on this one. It could also be that we ignored problematic tests on darwin in other packages which actually where caused by pyopenssl. 
+
+
+> 1703 were removed in the latest evaluation:
+
+762 of them are duplicates between python39 and python310, so only 941 got removed.
