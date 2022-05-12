@@ -1,16 +1,30 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Bug_compiling_using_Agda_when_Unicode_=E2=9F=A8=E2=9F=A9_is?= =?utf-8?q?_in_file_system?=
-Date: Thu, 12 May 2022 22:41:12 +0000
-Message-ID: <172752.c1125482820@nixpkgs.nixlore.dev>
-In-Reply-To: <172752@nixpkgs.nixlore.dev>
-References: <172752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xow: install firmware manually
+Date: Thu, 12 May 2022 22:43:03 +0000
+Message-ID: <172774.c1125483763@nixpkgs.nixlore.dev>
+In-Reply-To: <172774@nixpkgs.nixlore.dev>
+References: <172774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172752#issuecomment-1125482820
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172774#issuecomment-1125483763
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of interest, we already have this flag set for the cubical derivation https://github.com/NixOS/nixpkgs/blob/73feaeda91a9e961b9fb65d6945210e241aaf846/pkgs/development/libraries/agda/cubical/default.nix#L14 
-Perhaps it should be default for agda, would there be any downside to this?
+Since there is a make flag to specify the full path for the firmware blob, why not use the `xow_dongle-firmware` and drop the separate firmware download here altogether? They appear to be referring to the exact same .cab download:
+
+[xow_dongle-firmware](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/firmware/xow_dongle-firmware/default.nix#L11):
+```nix
+  src = fetchurl {
+    url = "http://download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/07/1cd6a87c-623f-4407-a52d-c31be49e925c_e19f60808bdcbfbd3c3df6be3e71ffc52e43261e.cab";
+    sha256 = "013g1zngxffavqrk5jy934q3bdhsv6z05ilfixdn8dj0zy26lwv5";
+  };
+```
+the firmware in this pkg:
+```nix
+  firmware = fetchurl {
+    url = "http://download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/07/1cd6a87c-623f-4407-a52d-c31be49e925c_e19f60808bdcbfbd3c3df6be3e71ffc52e43261e.cab";
+    sha256 = "013g1zngxffavqrk5jy934q3bdhsv6z05ilfixdn8dj0zy26lwv5";
+  };
+```
