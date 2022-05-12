@@ -1,17 +1,28 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_18: 1.18.1 -> 1.18.2
-Date: Thu, 12 May 2022 06:45:59 +0000
-Message-ID: <172559.c1124596340@nixpkgs.nixlore.dev>
-In-Reply-To: <172559@nixpkgs.nixlore.dev>
-References: <172559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
+Date: Thu, 12 May 2022 06:47:53 +0000
+Message-ID: <172660.rc871006102@nixpkgs.nixlore.dev>
+In-Reply-To: <172660.patch.e84828b97336@nixpkgs.nixlore.dev>
+References: <172660@nixpkgs.nixlore.dev> <172660.patch.e84828b97336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172559#issuecomment-1124596340
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#discussion_r871006102
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> go1.18.2 (released 2022-05-10) includes security fixes to the syscall package, as well as bug fixes to the compiler, runtime, the go command, and the crypto/x509, go/types, net/http/httptest, reflect, and sync/atomic packages. See the [Go 1.18.2 milestone](https://github.com/golang/go/issues?q=milestone%3AGo1.18.2+label%3ACherryPickApproved) on our issue tracker for details.
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -348,15 +356,17 @@ in
+>        ++ optional (nvidia_x11.persistenced != null && config.virtualisation.docker.enableNvidia)
+>          "L+ /run/nvidia-docker/extras/bin/nvidia-persistenced - - - - ${nvidia_x11.persistenced}/origBin/nvidia-persistenced";
+>  
+> -    boot.extraModulePackages = [ nvidia_x11.bin ];
+> +    boot.extraModulePackages = if cfg.open then [ nvidia_x11.open ] else [ nvidia_x11.bin ];
 
-https://go.dev/doc/devel/release#go1.18.minor
+So, just to make sure if I understand:
+-  `.out` comes from the runfiel and contains userspace drivers and the `.bin` firmware?
+- `.bin` output contains the `.ko` modules?
+- `.open` passthru contains the same `.ko` modules but built from source?
+
+Is it explained somewhere in the expression?
