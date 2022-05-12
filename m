@@ -1,15 +1,22 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fltk: support cross-compilation
-Date: Thu, 12 May 2022 20:54:10 +0000
-Message-ID: <172280.merged.1652388850@nixpkgs.nixlore.dev>
-In-Reply-To: <172280@nixpkgs.nixlore.dev>
-References: <172280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.phonemizer: fix build
+Date: Thu, 12 May 2022 20:57:14 +0000
+Message-ID: <172274.c1125414787@nixpkgs.nixlore.dev>
+In-Reply-To: <172274@nixpkgs.nixlore.dev>
+References: <172274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172280
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172274#issuecomment-1125414787
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e45ca94ce1f93a8ed191bea2f8a597fd615e4d0.
+Result of `nixpkgs-review pr 172274` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.dlinfo
+- python310Packages.phonemizer
+- python39Packages.dlinfo
+- python39Packages.phonemizer
