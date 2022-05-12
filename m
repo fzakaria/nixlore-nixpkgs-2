@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rflink: disable failing test
-Date: Thu, 12 May 2022 08:41:26 +0000
-Message-ID: <172645.c1124697951@nixpkgs.nixlore.dev>
-In-Reply-To: <172645@nixpkgs.nixlore.dev>
-References: <172645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pglast: 3.9 -> 3.10
+Date: Thu, 12 May 2022 08:42:14 +0000
+Message-ID: <172649.r970477125@nixpkgs.nixlore.dev>
+In-Reply-To: <172649@nixpkgs.nixlore.dev>
+References: <172649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172645#issuecomment-1124697951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172649#pullrequestreview-970477125
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 172645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- python310Packages.rflink
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
