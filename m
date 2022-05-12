@@ -1,13 +1,13 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CrystFEL: init at 0.10.1
-Date: Thu, 12 May 2022 11:58:53 +0000
-Message-ID: <147486.rc871291616@nixpkgs.nixlore.dev>
+Date: Thu, 12 May 2022 18:03:17 +0000
+Message-ID: <147486.rc871670344@nixpkgs.nixlore.dev>
 In-Reply-To: <147486.rc869371278@nixpkgs.nixlore.dev>
 References: <147486@nixpkgs.nixlore.dev> <147486.rc869371278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147486#discussion_r871291616
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147486#discussion_r871670344
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              sha256 = "1da5wimv3kl8bccp49j69vh8gi28cn7axg59lrmb38s68c618h7j";
 > +            }
 
-I tried this, but nixpkgs-fmt reverts the change. I'd like to stick with that if it's okay with you
+Probably the if then causes this. Whatever tbh.
