@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jordan Justen" <jljusten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] libbsd: 0.11.5 -> 0.11.6
-Date: Thu, 12 May 2022 18:00:46 +0000
-Message-ID: <172729.patch.ff6eb9293739@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] SPIRV-LLVM-Translator: Build and install llvm-spirv tool
+Date: Thu, 12 May 2022 18:00:47 +0000
+Message-ID: <172729.patch.266b01d1d421@nixpkgs.nixlore.dev>
 In-Reply-To: <172729@nixpkgs.nixlore.dev>
 References: <172729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/ff6eb9293739279c81f1e8e73c058ff6bcd4ed0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/266b01d1d421844a42571dc9b09ca27c28c211d9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libbsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This will make ${self.spirv-llvm-translator}/bin/llvm-spirv available.
 
-diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-index 8c8e47b98a4d..b8f6aac0b388 100644
---- a/pkgs/development/libraries/libbsd/default.nix
-+++ b/pkgs/development/libraries/libbsd/default.nix
-@@ -2,11 +2,11 @@
+As of llvmorg-12.0.0, libclc can now build SPIR-V based libraries, but
+requires the llvm-spirv build tool for this.
+
+Ref: https://github.com/llvm/llvm-project/blob/llvmorg-12.0.0/libclc/CMakeLists.txt#L98
+Signed-off-by: Jordan Justen <jljusten@gmail.com>
+---
+ .../development/compilers/spirv-llvm-translator/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+index 0dff7f0e1b09..7c37c4789f4b 100644
+--- a/pkgs/development/compilers/spirv-llvm-translator/default.nix
++++ b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+@@ -30,6 +30,12 @@ stdenv.mkDerivation rec {
+   # FIXME: CMake tries to run "/llvm-lit" which of course doesn't exist
+   doCheck = false;
  
- stdenv.mkDerivation rec {
-   pname = "libbsd";
--  version = "0.11.5";
-+  version = "0.11.6";
- 
-   src = fetchurl {
-     url = "https://libbsd.freedesktop.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-GpyVJSVjXBu2dwyyLpabk42Oap15EjYrmO6DcFmbDv0=";
-+    sha256 = "sha256-GbOPMXLq9pPm4caHFGNhkMfkiFHkUiTXILO1vASZtd8=";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
++  makeFlags = [ "all" "llvm-spirv" ];
++
++  postInstall = ''
++    install -D tools/llvm-spirv/llvm-spirv $out/bin/llvm-spirv
++  '';
++
+   meta = with lib; {
+     homepage    = "https://github.com/KhronosGroup/SPIRV-LLVM-Translator";
+     description = "A tool and a library for bi-directional translation between SPIR-V and LLVM IR";
