@@ -1,15 +1,27 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ssocr: unstable-2018-08-11 -> 2.22.1
-Date: Thu, 12 May 2022 06:56:28 +0000
-Message-ID: <172444.c1124604077@nixpkgs.nixlore.dev>
-In-Reply-To: <172444@nixpkgs.nixlore.dev>
-References: <172444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtree: 2.0.0 -> 3.1.0
+Date: Thu, 12 May 2022 06:57:54 +0000
+Message-ID: <172446.rc871013328@nixpkgs.nixlore.dev>
+In-Reply-To: <172446.rc870831808@nixpkgs.nixlore.dev>
+References: <172446@nixpkgs.nixlore.dev> <172446.rc870831808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172444#issuecomment-1124604077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172446#discussion_r871013328
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and squashed.  Thanks!
+> diff --git a/pkgs/development/tools/misc/libtree/default.nix b/pkgs/development/tools/misc/libtree/default.nix
+> @@ -13,39 +13,25 @@
+> [...]
+> -    sha256 = "sha256-j54fUwMkX4x4MwL8gMraguK9GqQRBjCC+W6ojFnQdHQ=";
+> +    sha256 = "sha256-C5QlQsBL9Als80Tv13ex2XS5Yj50Ht8eDfGYAtnh/HI=";
+>    };
+>  
+> -  patches = [
+> -    # add missing include
+> -    # https://github.com/haampie/libtree/pull/42
+> -    (fetchpatch {
+
+Thanks, sorry about that.
