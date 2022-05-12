@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: add aarch64-darwin to the list of supported platforms
-Date: Thu, 12 May 2022 12:36:16 +0000
-Message-ID: <172672.merged.1652358976@nixpkgs.nixlore.dev>
-In-Reply-To: <172672@nixpkgs.nixlore.dev>
-References: <172672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nvidia-open: init at 515.43.04
+Date: Thu, 12 May 2022 12:37:35 +0000
+Message-ID: <172660.c1124941300@nixpkgs.nixlore.dev>
+In-Reply-To: <172660@nixpkgs.nixlore.dev>
+References: <172660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172672
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172660#issuecomment-1124941300
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcdff24b02d29d4d2a039e07bcffb686f6fa1277.
+```
+❯ NIXPKGS_ALLOW_UNFREE=1 nix eval --impure .#legacyPackages.i686-linux.linuxPackages.nvidiaPackages.beta
+null
+```
