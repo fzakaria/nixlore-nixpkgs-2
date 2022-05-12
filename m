@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojupyter: 0.3.2 -> 0.3.3
-Date: Thu, 12 May 2022 20:15:05 +0000
-Message-ID: <172712.r971406082@nixpkgs.nixlore.dev>
-In-Reply-To: <172712@nixpkgs.nixlore.dev>
-References: <172712@nixpkgs.nixlore.dev>
+Subject: package request: sfz - simple static file server (rust)
+Date: Thu, 12 May 2022 20:17:31 +0000
+Message-ID: <172753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172712#pullrequestreview-971406082
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172753
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+https://github.com/weihanglo/sfz
+
+ A simple static file serving command-line tool written in Rust. 
+
+**Metadata**
+
+* homepage URL: https://github.com/weihanglo/sfz
+* source URL: https://github.com/weihanglo/sfz
+* license: apl2
+* platforms: *
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172753
