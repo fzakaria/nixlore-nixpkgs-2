@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport: 8.1.3 -> 9.1.2, add rdpclient
-Date: Thu, 12 May 2022 18:08:26 +0000
-Message-ID: <171165.merged.1652378906@nixpkgs.nixlore.dev>
-In-Reply-To: <171165@nixpkgs.nixlore.dev>
-References: <171165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdb: 11.2 -> 12.1
+Date: Thu, 12 May 2022 22:03:14 +0000
+Message-ID: <171216.r971503151@nixpkgs.nixlore.dev>
+In-Reply-To: <171216@nixpkgs.nixlore.dev>
+References: <171216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171165
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171216#pullrequestreview-971503151
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d89d7af1ba23bd8a5341d00bdd862e8e9a808f56.
+Approved.
+
+Sorry for the delay, this LGTM.
+
+Thanks.
+
+Reviewed-by: lsix <lsix@users.noreply.github.com>
