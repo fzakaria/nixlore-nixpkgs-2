@@ -1,34 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytorch-lightning: add missing torchmetrics dependency
-Date: Thu, 12 May 2022 12:48:51 +0000
-Message-ID: <172300.rc871338012@nixpkgs.nixlore.dev>
-In-Reply-To: <172300.patch.291a12d9a77c@nixpkgs.nixlore.dev>
-References: <172300@nixpkgs.nixlore.dev> <172300.patch.291a12d9a77c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krb5: 1.19.2 -> 1.19.3
+Date: Thu, 12 May 2022 12:55:23 +0000
+Message-ID: <172252.c1124958894@nixpkgs.nixlore.dev>
+In-Reply-To: <172252@nixpkgs.nixlore.dev>
+References: <172252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172300#discussion_r871338012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172252#issuecomment-1124958894
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    py-deprecate
-> +  ];
-> +
-> +  # Let the user bring their own instance
-> +  buildInputs = [
-> +    packaging
+changelog https://web.mit.edu/kerberos/krb5-1.19/
 
-```suggestion
-    packaging
-    py-deprecate
-  ];
+https://nvd.nist.gov/vuln/detail/CVE-2021-37750
 
-  # Let the user bring their own instance
-  buildInputs = [
-```
+Can you add a changelog link to meta?
