@@ -1,13 +1,13 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fpc: fix build on aarch64
-Date: Thu, 12 May 2022 20:58:27 +0000
-Message-ID: <172747.rc871804648@nixpkgs.nixlore.dev>
+Date: Thu, 12 May 2022 20:59:13 +0000
+Message-ID: <172747.rc871805111@nixpkgs.nixlore.dev>
 In-Reply-To: <172747.rc871803549@nixpkgs.nixlore.dev>
 References: <172747@nixpkgs.nixlore.dev> <172747.rc871803549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172747#discussion_r871804648
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172747#discussion_r871805111
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # backport upstream patch for aarch64 glibc 2.34
 > +    url = "https://gitlab.com/freepascal.org/fpc/source/-/commit/a20a7e3497bccf3415bf47ccc55f133eb9d6d6a0.patch";
 
-??
+I was just double checking if the commit was already merged on master.
