@@ -1,80 +1,70 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] gst_all_1.base: fix strictDeps
-Date: Thu, 12 May 2022 18:00:55 +0000
-Message-ID: <172729.patch.8473cb3a2a10@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] elfutils: 0.186 -> 0.187
+Date: Thu, 12 May 2022 18:00:56 +0000
+Message-ID: <172729.patch.5e2a1ebdc4e0@nixpkgs.nixlore.dev>
 In-Reply-To: <172729@nixpkgs.nixlore.dev>
 References: <172729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/8473cb3a2a108c3c089845e8164266943363fc51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172729/commits/5e2a1ebdc4e000bc6e1316ab81c38a87a8ed417a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/gstreamer/base/default.nix            | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Added trivial updater.
+Dropped unneeded -Werror workaround (`pkgsMusl.elfutils` builds successfully now).
 
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index a6942445fc5f..599e6586ea03 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -5,7 +5,6 @@
- , meson
- , ninja
- , gettext
--, gobject-introspection
- , python3
- , gstreamer
- , orc
-@@ -37,6 +36,8 @@
- , enableCdparanoia ? (!stdenv.isDarwin)
- , cdparanoia
- , glib
-+, withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
-+, gobject-introspection
+changelog: https://sourceware.org/git/?p=elfutils.git;a=blob_plain;f=NEWS;hb=HEAD
+---
+ pkgs/development/tools/misc/elfutils/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
+index adee94dafa91..cd673ec06b41 100644
+--- a/pkgs/development/tools/misc/elfutils/default.nix
++++ b/pkgs/development/tools/misc/elfutils/default.nix
+@@ -2,16 +2,17 @@
+ , musl-obstack, m4, zlib, zstd, bzip2, bison, flex, gettext, xz, setupDebugInfoDirs
+ , argp-standalone
+ , enableDebuginfod ? false, sqlite, curl, libmicrohttpd_0_9_70, libarchive
++, gitUpdater
  }:
  
+ # TODO: Look at the hardcoded paths to kernel, modules etc.
  stdenv.mkDerivation rec {
-@@ -50,6 +51,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0162ly7pscymq6bsf1d5fva2k9s16zvfwyi1q6z4yfd97d0sdn4n";
+   pname = "elfutils";
+-  version = "0.186";
++  version = "0.187";
+ 
+   src = fetchurl {
+     url = "https://sourceware.org/elfutils/ftp/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-f2+5FJsWc9ONkXig0+D7ih7E9TqfTC/4lGlgmHlkEXc=";
++    sha256 = "sha256-5wsN++YQ+QxNH+DXGvFCpOJcPE7566uNLXK2UVnUVMg=";
    };
  
-+  strictDeps = true;
-   nativeBuildInputs = [
-     meson
-     ninja
-@@ -58,10 +60,11 @@ stdenv.mkDerivation rec {
-     gettext
-     orc
-     glib
--    gobject-introspection
+   patches = [
+@@ -62,10 +63,6 @@ stdenv.mkDerivation rec {
+ 
+   propagatedNativeBuildInputs = [ setupDebugInfoDirs ];
+ 
+-  NIX_CFLAGS_COMPILE = lib.optionals stdenv.hostPlatform.isMusl [
+-    "-Wno-null-dereference"
+-  ];
 -
-+    gstreamer
-     # docs
-     # TODO add hotdoc here
-+  ] ++ lib.optionals withIntrospection [
-+    gobject-introspection
-   ] ++ lib.optional enableWayland wayland;
+   configureFlags = [
+     "--program-prefix=eu-" # prevent collisions with binutils
+     "--enable-deterministic-archives"
+@@ -81,6 +78,12 @@ stdenv.mkDerivation rec {
+   doCheck = !stdenv.hostPlatform.isMusl;
+   doInstallCheck = !stdenv.hostPlatform.isMusl;
  
-   buildInputs = [
-@@ -88,6 +91,8 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals enableWayland [
-     wayland
-     wayland-protocols
-+  ] ++ lib.optionals withIntrospection [
-+    gobject-introspection
-   ] ++ lib.optional enableCocoa Cocoa
-     ++ lib.optional enableCdparanoia cdparanoia;
- 
-@@ -101,8 +106,8 @@ stdenv.mkDerivation rec {
-     "-Dgl-graphene=disabled" # not packaged in nixpkgs as of writing
-     # See https://github.com/GStreamer/gst-plugins-base/blob/d64a4b7a69c3462851ff4dcfa97cc6f94cd64aef/meson_options.txt#L15 for a list of choices
-     "-Dgl_winsys=${lib.concatStringsSep "," (lib.optional enableX11 "x11" ++ lib.optional enableWayland "wayland" ++ lib.optional enableCocoa "cocoa")}"
-+    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
-   ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
--    "-Dintrospection=disabled"
-     "-Dtests=disabled"
-   ]
-   ++ lib.optional (!enableX11) "-Dx11=disabled"
++  passthru.updateScript = gitUpdater {
++    inherit pname version;
++    url = "https://sourceware.org/git/elfutils.git";
++    rev-prefix = "elfutils-";
++  };
++
+   meta = with lib; {
+     homepage = "https://sourceware.org/elfutils/";
+     description = "A set of utilities to handle ELF objects";
