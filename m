@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.38.111 -> 1.38.115
-Date: Thu, 12 May 2022 13:36:30 +0000
-Message-ID: <172612.merged.1652362590@nixpkgs.nixlore.dev>
-In-Reply-To: <172612@nixpkgs.nixlore.dev>
-References: <172612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ombi: 4.10.2 -> 4.16.12
+Date: Thu, 12 May 2022 13:36:41 +0000
+Message-ID: <172611.merged.1652362601@nixpkgs.nixlore.dev>
+In-Reply-To: <172611@nixpkgs.nixlore.dev>
+References: <172611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172611
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4a1107bf7e9cb6d193a289d53c2e96056bc51b1.
+Merged into master as bc5cf023af3c32f8f7d90e90b0b4bcad3b3dd72c.
