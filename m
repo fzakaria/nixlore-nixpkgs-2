@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3fs: 1.90 -> 1.91
-Date: Wed, 11 May 2022 10:40:04 +0000
-Message-ID: <163827.merged.1652265604@nixpkgs.nixlore.dev>
-In-Reply-To: <163827@nixpkgs.nixlore.dev>
-References: <163827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmd: Fix sed incompatibility on Darwin
+Date: Thu, 12 May 2022 21:56:37 +0000
+Message-ID: <163989.c1125456734@nixpkgs.nixlore.dev>
+In-Reply-To: <163989@nixpkgs.nixlore.dev>
+References: <163989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163827
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163989#issuecomment-1125456734
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c48d3aefed5b91ce7bdd0cee46b1df692efc5106.
+@ofborg build dmd
